@@ -84,9 +84,11 @@ BEHAVIOR_OVERRIDES = {
     "MB_UNION_ROOM_WARP": "MB_NORMAL",
     "MB_CYCLING_ROAD_PULL_DOWN": "MB_NORMAL",
     "MB_CYCLING_ROAD_PULL_DOWN_GRASS": "MB_TALL_GRASS",
-    # Step-on warps: cave mouths, warp pads and holes all become plain step-on warps.
+    # Step-on warps: cave mouths and holes become plain step-on warps. Warp pads (Saffron
+    # Gym, Silph Co.) become Emerald's teleport tile: arriving on a non-animated door makes
+    # the player step off it southwards, which on a pad walks them into the wall below.
     "MB_CAVE_DOOR": "MB_NON_ANIMATED_DOOR",
-    "MB_REGULAR_WARP": "MB_NON_ANIMATED_DOOR",
+    "MB_REGULAR_WARP": "MB_AQUA_HIDEOUT_WARP",
     "MB_FALL_WARP": "MB_NON_ANIMATED_DOOR",
     # Spinner tiles (Rocket Hideout, Viridian Gym) need engine support we do not have.
     **{f"MB_SPIN_{d}": "MB_NORMAL" for d in ("LEFT", "RIGHT", "UP", "DOWN")},
