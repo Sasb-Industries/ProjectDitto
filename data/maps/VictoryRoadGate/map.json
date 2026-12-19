@@ -13,7 +13,36 @@
   "show_map_name": false,
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
   "connections": null,
-  "object_events": [],
+  "object_events": [
+    {
+      "local_id": "LOCALID_VICTORY_ROAD_GATE_JOHTO_GUARD",
+      "graphics_id": "OBJ_EVENT_GFX_MAN_3",
+      "x": 10,
+      "y": 11,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "VictoryRoadGate_EventScript_JohtoGuard",
+      "flag": "FLAG_DITTO_JOHTO_GATE_OPEN"
+    },
+    {
+      "local_id": "LOCALID_VICTORY_ROAD_GATE_MT_SILVER_GUARD",
+      "graphics_id": "OBJ_EVENT_GFX_MAN_3",
+      "x": 3,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "VictoryRoadGate_EventScript_MtSilverGuard",
+      "flag": "FLAG_SYS_GAME_CLEAR"
+    }
+  ],
   "warp_events": [
     {
       "x": 17,
@@ -73,5 +102,22 @@
     }
   ],
   "coord_events": [],
-  "bg_events": []
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 9,
+      "y": 0,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "VictoryRoadGate_EventScript_SealedPassage"
+    },
+    {
+      "type": "sign",
+      "x": 10,
+      "y": 0,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "VictoryRoadGate_EventScript_SealedPassage"
+    }
+  ]
 }

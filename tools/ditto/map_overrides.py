@@ -50,6 +50,11 @@ LAYOUT_PATCHES = {
     "TohjoFalls": [
         ("wall", 0, 16, 30, 2),
     ],
+    # The League gate's north door led to Crystal's Victory Road; here it would warp onto
+    # itself. Its two door tiles become walls, and a sign on them says it is sealed.
+    "VictoryRoadGate": [
+        ("wall", 9, 0, 2, 1),
+    ],
 }
 
 # Warps added after a map's imported warps, so imported warp ids stay stable.
