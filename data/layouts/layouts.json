@@ -7930,6 +7930,16 @@
       "secondary_tileset": "gTileset_KantoGenericBuilding2",
       "border_filepath": "data/layouts/SaffronCity_RailwayStation/border.bin",
       "blockdata_filepath": "data/layouts/SaffronCity_RailwayStation/map.bin"
+    },
+    {
+      "id": "LAYOUT_MAUVILLE_CITY_RAILWAY_STATION",
+      "name": "MauvilleCity_RailwayStation_Layout",
+      "width": 15,
+      "height": 6,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_Shop",
+      "border_filepath": "data/layouts/MauvilleCity_RailwayStation/border.bin",
+      "blockdata_filepath": "data/layouts/MauvilleCity_RailwayStation/map.bin"
     }
   ]
 }

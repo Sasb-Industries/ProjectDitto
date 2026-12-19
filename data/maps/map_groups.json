@@ -1249,7 +1249,8 @@
     "Route21_TidalIsle"
   ],
   "gMapGroup_DittoRailway": [
-    "SaffronCity_RailwayStation"
+    "SaffronCity_RailwayStation",
+    "MauvilleCity_RailwayStation"
   ],
   "connections_include_order": [
     "LittlerootTown",
