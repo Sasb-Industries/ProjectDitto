@@ -2,7 +2,7 @@
 
 A Game Boy Advance game built on the `pret/pokeemerald` decompilation. The goal is one game spanning Hoenn, Kanto (with the Sevii Islands) and Johto, with a single authored story route and all 386 Gen 1–3 Pokémon obtainable in one solo playthrough.
 
-Decisions made so far, and the questions still open for the group, live in [docs/ditto/design.md](docs/ditto/design.md). Read it before proposing design changes; do not treat an open question as decided.
+Decisions made so far, and the questions still open for the group, live in [docs/ditto/design.md](docs/ditto/design.md). The story route, region links, field-move schedule and legendaries are detailed in [docs/ditto/route.md](docs/ditto/route.md); ideas that are liked but not committed are in [docs/ditto/ideas.md](docs/ditto/ideas.md). Read them before proposing design changes; do not treat an open question or an idea as decided.
 
 ## Build and run
 
@@ -21,7 +21,7 @@ open -a mGBA pokeemerald_modern.gba  # play it
 ## Hard rules
 
 - Never commit ROM files (`*.gba`), saves or build output. `.gitignore` already covers them; do not override it.
-- Only Gen 1–3 content: 386 species, no later-gen Pokémon, moves, abilities or Megas. The one decided exception is the Fairy type, which is in; which Fairy moves and other Gen 6 type changes come with it is still open in the design doc, so ask before adding any.
+- Only Gen 1–3 content: 386 species, no later-gen Pokémon, moves, abilities or Megas. The decided exceptions are the Fairy type and the move Rock Climb (HM10). Which Fairy moves and other Gen 6 type changes come with Fairy is still open in the design doc, so ask before adding any.
 - Levels are fixed per area and authored along the story route. Do not add runtime level scaling.
 - One person or agent edits a given map at a time. `map.json` and `map.bin` merge badly.
 - Kanto and Sevii content is ported from `pret/pokefirered`, keeping FireRed tilesets for now. Johto is converted from `pret/pokecrystal`, keeping Crystal's own tiles for now. Port layouts faithfully; redesign comes later. The Sevii Islands are not imported yet.

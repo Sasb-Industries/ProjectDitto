@@ -1,6 +1,6 @@
 # Project Ditto — design notes
 
-Last updated 2026-11-21, with the first round of 1.0 decisions. The group should keep working through the "Open" list.
+Last updated 2026-12-19, with the route, links, field moves, leagues and legendaries decided by Sasha. The detail is in [route.md](route.md); ideas liked but not committed are in [ideas.md](ideas.md). The group should keep working through the "Open" list.
 
 ## What the game is
 
@@ -14,16 +14,26 @@ One Game Boy Advance game on the Emerald engine covering Hoenn, Kanto, the Sevii
 |---|---|
 | Engine | `pret/pokeemerald`, built with the modern compiler (`make modern`). |
 | Roster | The 386 Gen 1–3 Pokémon only. No later generations and no Megas for 1.0. |
+| Later-gen moves | None, with one named exception: Rock Climb (Gen 4), added as HM10. Fairy moves are still open item 19. |
 | Battle mechanics | Gen 3, plus the modern physical/special split (each move has its own category, as from Gen 4 on), which we add ourselves. |
-| Story shape | One authored route: start in Hoenn, the story carries you to the other regions and back. A choice of starting region may be revisited later. |
-| Region links | Regions are joined by new routes, each blocked until the player has done something (as Waterfall gated the Johto–Kanto link in Gen 2). The gates keep the player on the story route. |
-| Region order | Working assumption, to be confirmed: start in Hoenn → Kanto → Johto → return to finish Hoenn. |
-| Finale | Hoenn's last gym is the last gym of the game. The Hoenn Elite Four is the final, hardest challenge, with the rival as part of it. Where the story leaves Hoenn the first time is decided with the story. |
-| Level curve and badges | One planned level curve across the whole route. Badges matter all game long, not only inside their own region. |
+| Story shape | One authored route starting in Littleroot. A choice of starting town is a post-1.0 idea (ideas.md). |
+| Region order | Nested: Hoenn badges 1–5 → Kanto badges 1–7 and Sevii 1–3 → all of Johto, ending at Blackthorn → back through Kanto for Viridian Gym, Indigo and Sevii 4–7 → back to Hoenn for badges 6–8 and the league. Details in route.md. |
+| Region links | Real, walkable routes, each different, each gated; no boat or cutscene travel between regions. Hoenn–Kanto: a new sea route west of Dewford into a sea-cave dungeon, out south of Pallet Town, gated by Surf. Kanto–Johto: Tohjo Falls unchanged, gated by Waterfall. Both stay open once passed. The regions need not sit in a line. |
+| Railway | A loop through Goldenrod, Saffron and Mauville. It opens when the player walks back into Hoenn, and must never shorten the story. |
+| Eastern Hoenn | Shut by storms at the Route 118 → Route 119 path until the Hoenn return, where Dig reopens it. |
+| Gyms and leagues | All 24 gyms. Two leagues: Indigo, fought once for Kanto and Johto with FireRed's line-up and Kanto's rival as champion; and Hoenn's, the finale. No Johto league for now. Red on Mt. Silver is the post-credits superboss. |
+| Finale | Hoenn's last gym is the last gym of the game. The Hoenn Elite Four is the final, hardest challenge, with the rival as part of it. |
+| Level curve and badges | One planned level curve across the whole route (starting estimate in route.md). Badges matter all game long: Pokémon above the level the player's badges allow sometimes disobey. The cap is generous, about ten levels above the next gym leader's strongest. |
 | Field moves | No HM slaves. If the player has the HM in the bag and the badge it needs, and a party Pokémon can learn the move, they can use it in the field (for example, Scyther cuts the tree, and it is Scyther the player sees doing it). HMs can still be taught as ordinary moves. |
+| Field move spread | Each leg of the route hands out something new: Cut, Rock Smash, Surf (Hoenn); Flash, Fly, Strength, Waterfall (Kanto); Headbutt, Whirlpool, Rock Climb (Johto); Dig (Kanto return); Dive (Hoenn return). Rock Climb is HM10 and Dig becomes HM11. New HMs are story gates, and every gate tells the player what it needs. |
+| Moonlight | A non-HM field move that reveals secrets at marked spots at night. In for now; Sasha will raise it with the group. |
+| Through-line | One thread over the three regional plots, which keep their original beats: Team Rocket is behind both Aqua and Magma, and Giovanni's role grows. Working outline in route.md; the group can add to it. |
+| Starters | Pick one from each professor on arrival; the rival's comes as an egg after the last battle with them; the third comes from the professor when the region is closed. |
+| Legendaries and mythicals | Keep each original in-game method where one existed. Ticket-only ones (Mew, Jirachi, Deoxys, the second Lati) get new designs. Full table in route.md. |
+| Build order | Skeleton first: the whole route walkable start to credits with links, gates and new HMs working, then content region by region. |
 | Day/night | Throughout the game, in every region. Some Pokémon appear only at certain times in certain areas. Hotels let the player sleep through the night. |
 | Johto systems | Everything Johto-specific comes along: headbutt trees, Apricorns and Kurt's balls, and the rest. |
-| TMs | Single-use, as in Gen 3, but every TM can be bought again and again somewhere. Which shops sell which TMs is decided later. |
+| TMs | Single-use, as in Gen 3, but every TM can be bought again and again somewhere. Which shops sell which TMs is decided later. Dig stops being a TM when it becomes HM11. |
 | Move relearner and tutors | Yes. |
 | Exp. Share | As in Gen 3: a held item that shares with one Pokémon. |
 | Shiny rate | 1/4096 (Gen 3 is 1/8192). |
@@ -50,9 +60,10 @@ One Game Boy Advance game on the Emerald engine covering Hoenn, Kanto, the Sevii
 | Weather and battle tweaks | In, following Emerald Legacy (e.g. hail and sandstorm boosts). Weather is added to the other regions where it fits. |
 | Levels | Fixed per area, set along the story route. Early areas stay easy when revisited; late areas are hard if reached early, which acts as a soft wall. No runtime scaling. |
 | Plots | Keep each region's storyline. Change them only where needed for one region to lead into the next, and keep those changes small, but a game that flows well comes first. |
-| Sevii Islands | In 1.0. |
-| Kanto and Sevii maps | Ported 1:1 from `pret/pokefirered`, with FireRed's tilesets. The player character keeps the Emerald look. Retiling to Emerald's style is a later tooling job. |
-| Johto maps | Converted 1:1 from `pret/pokecrystal` by `tools/ditto/import_crystal.py`, with Crystal's own tiles for now. GBA-style Johto tilesets come later, ideally CrystalDust's if its author agrees. |
+| Sevii Islands | In 1.0, all seven, working as in FireRed: islands 1–3 after Cinnabar, 4–7 after Indigo. Extra Pokémon can be hidden there. |
+| Art | For 1.0, every region is drawn in Emerald's tiles, using a conversion tool plus hand cleanup. Game Boy Color tiles in Johto are not acceptable for 1.0. |
+| Kanto and Sevii maps | Ported 1:1 from `pret/pokefirered`. They use FireRed's tilesets until the conversion tool exists. The player character keeps the Emerald look. |
+| Johto maps | Converted 1:1 from `pret/pokecrystal` by `tools/ditto/import_crystal.py`. They use Crystal's own tiles until the conversion tool exists. |
 | Completeness | All 386 obtainable in one solo playthrough. Trade evolutions become item or level evolutions. All nine starters, both fossils of each pair and the event-only mythicals are obtainable in-game. |
 | Old Emerald features | Battle Frontier, contests and the rest stay for now. Nothing is cut yet. |
 | Map tooling | Porymap for humans, plus our own Python toolkit in `tools/ditto/` that AI agents drive. No custom map editor. |
@@ -61,21 +72,23 @@ One Game Boy Advance game on the Emerald engine covering Hoenn, Kanto, the Sevii
 
 ## Open — for the group
 
-1. **Gyms and leagues.** Keep all 24 gyms or repurpose some? What happens to the Kanto and Johto Elite Fours, given Hoenn's is the finale? What does the level curve look like across the whole route?
-2. **Region links.** Where each new route runs and what blocks it. Can you return freely once a link opens? Are ships or the Magnet Train also used?
-3. **Sevii Islands.** On the main story route, or optional?
-4. **Story.** The linking storyline and the changes each regional plot needs to fit it. What happens to Aqua/Magma and Team Rocket?
-5. **Starters and mythicals.** How the player earns the other eight starters, and Mew, Celebi, Jirachi and Deoxys: challenges, story rewards, hidden areas?
-6. **Legendaries and former version exclusives.** Where each one lives, and which new areas we add to house them.
+Items marked "Resolved" were decided on 2026-12-19 and keep their numbers so older references still work.
+
+1. **Gyms and leagues.** Resolved; see Decided. Still open: tuning the level curve by play.
+2. **Region links.** Resolved; see Decided.
+3. **Sevii Islands.** Resolved; see Decided.
+4. **Story.** The through-line is decided in outline (route.md). Still open: the scenes and dialogue, and the story gate for Strength.
+5. **Starters and mythicals.** Resolved; see route.md.
+6. **Legendaries and former version exclusives.** Legendaries resolved; see route.md. Still open: where former version exclusives live, what occupies Navel Rock, and which hidden Dig areas we add.
 7. **Link features.** Trading and link battles may not survive the changes. Do we care?
-8. **First milestone.** Proposed: walk from Littleroot onto a boat, arrive in a ported Kanto town, fight one trainer there. It proves a second region can be wired in before anyone commits to story.
+8. **First milestone.** Resolved: the route skeleton. See "Build order" in Decided.
 9. **Name.** What the game is called at 1.0.
 10. **Who does what.** Code, maps, art, writing, music.
-11. **Region order.** Confirm the working order above, and the point in Hoenn's story where the player first leaves for Kanto.
+11. **Region order.** Resolved; see Decided. The player first leaves Hoenn after beating Norman.
 12. **Changing natures and IVs.** Whether, and how. Needs its own discussion. (Showing them is decided.)
 13. **Physical/special details.** Moves that need a call, such as Hidden Power and Curse.
 14. **TM shops.** Where each TM is sold.
-15. **Badge level cap.** Should badges raise a level cap, to back up the fixed level curve?
+15. **Badge level cap.** Resolved: a generous disobedience cap. See Decided.
 16. **Changing the clock.** Can players set the time freely, or only skip the night at hotels?
 17. **Incubator details.** How many eggs it holds, and how they hatch (steps walked, time, or both).
 18. **Room for 16 boxes.** Free the two save blocks used by Trainer Hill and recorded battles (cuts those saves), store boxed Pokémon more compactly (more work, cuts nothing), or drop the backup save copy (last resort).
@@ -94,4 +107,5 @@ One Game Boy Advance game on the Emerald engine covering Hoenn, Kanto, the Sevii
 - 2026-11-13: repo set up, unmodified Emerald builds and runs from source.
 - 2026-11-13: Kanto mainland imported from FireRed (256 maps, 51 tilesets) as empty, walkable maps. A sailor in Littleroot Town and one in Pallet Town carry you between the regions. This is the proposed first milestone minus the trainer battle. Kanto still needs NPCs, scripts, trainers, wild encounters, tile animations and a town map.
 - 2026-11-21: Johto imported from pokecrystal (230 maps, 34 tilesets) as empty, walkable maps with Crystal's own graphics. A sailor in Pallet Town and one in New Bark Town carry you between Kanto and Johto.
+- 2026-12-19: route, links, field moves, leagues, starters and legendaries decided (route.md). Nothing built from it yet.
 - 2026-11-22: Johto gets tile animations, Crystal's morning/day/night palettes, map names on entry, cut trees, HM09 Whirlpool and Headbutt trees. Day/night runs everywhere (tinted in Hoenn and Kanto). Gold/Silver music converted in its original Game Boy sound.
