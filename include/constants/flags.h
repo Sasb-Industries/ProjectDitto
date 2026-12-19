@@ -67,7 +67,7 @@
 #define FLAG_DITTO_RECEIVED_HM11         0x35 // Project Ditto: Dig
 #define FLAG_DITTO_SEA_LINK_VISITED      0x36 // Project Ditto: came out of the Hoenn-Kanto sea cave on the Kanto side
 #define FLAG_DITTO_RETURNED_TO_HOENN     0x37 // Project Ditto: walked back into Hoenn on the last leg
-#define FLAG_UNUSED_0x038    0x38 // Unused Flag
+#define FLAG_DITTO_JOHTO_GATE_OPEN       0x38 // Project Ditto: the League gate guard has let the player through to Route 26
 #define FLAG_UNUSED_0x039    0x39 // Unused Flag
 #define FLAG_UNUSED_0x03A    0x3A // Unused Flag
 #define FLAG_UNUSED_0x03B    0x3B // Unused Flag
