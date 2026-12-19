@@ -961,33 +961,170 @@ LittlerootTown_Text_BirchSomethingToShowYouAtLab:
 	.string "Let's go to my LAB.$"
 
 
-@ Project Ditto: proof-of-concept boat link to Kanto. Replace once region travel is designed.
+@ Project Ditto: ROUTE TESTER. A development aid, not part of the game: remove
+@ it (and its object in map.json) before 1.0. It stands where the placeholder
+@ sailor to Kanto used to be. It hands out test Pokemon that know the field
+@ moves, and jumps to the end of any leg of the story route (docs/ditto/route.md)
+@ with that leg's badges and HMs. Jumping twice gives duplicate HMs, which is
+@ harmless.
 LittlerootTown_EventScript_KantoSailor::
 	lock
 	faceplayer
-	msgbox LittlerootTown_Text_SailToPallet, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, LittlerootTown_EventScript_KantoSailorDecline
-	msgbox LittlerootTown_Text_SetSailForPallet, MSGBOX_DEFAULT
+	getpartysize
+	goto_if_eq VAR_RESULT, 0, LittlerootTown_EventScript_TesterNoMon
+	goto_if_ne VAR_RESULT, 1, LittlerootTown_EventScript_TesterLegs
+	msgbox LittlerootTown_Text_TesterWantMons, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, LittlerootTown_EventScript_TesterLegs
+	givemon SPECIES_TROPIUS, 50
+	setmonmove 1, 0, MOVE_CUT
+	setmonmove 1, 1, MOVE_FLY
+	setmonmove 1, 2, MOVE_STRENGTH
+	setmonmove 1, 3, MOVE_FLASH
+	givemon SPECIES_GYARADOS, 50
+	setmonmove 2, 0, MOVE_SURF
+	setmonmove 2, 1, MOVE_WATERFALL
+	setmonmove 2, 2, MOVE_DIVE
+	setmonmove 2, 3, MOVE_ROCK_SMASH
+	givemon SPECIES_RHYDON, 50
+	playfanfare MUS_OBTAIN_ITEM
+	msgbox LittlerootTown_Text_TesterGaveMons, MSGBOX_DEFAULT
+	waitfanfare
+LittlerootTown_EventScript_TesterLegs::
+	msgbox LittlerootTown_Text_TesterLeg1, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, LittlerootTown_EventScript_TesterGoLeg1
+	msgbox LittlerootTown_Text_TesterLeg2, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, LittlerootTown_EventScript_TesterGoLeg2
+	msgbox LittlerootTown_Text_TesterLeg3, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, LittlerootTown_EventScript_TesterGoLeg3
+	msgbox LittlerootTown_Text_TesterLeg4, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, LittlerootTown_EventScript_TesterGoLeg4
+	msgbox LittlerootTown_Text_TesterBye, MSGBOX_DEFAULT
+	release
+	end
+
+LittlerootTown_EventScript_TesterNoMon::
+	msgbox LittlerootTown_Text_TesterNoMon, MSGBOX_DEFAULT
+	release
+	end
+
+LittlerootTown_EventScript_TesterGoLeg1::
+	call LittlerootTown_EventScript_TesterSetLeg1
 	closemessage
-	playse SE_SHIP
-	warp MAP_PALLET_TOWN, 9, 15
+	warp MAP_DEWFORD_TOWN, 2, 12
 	waitstate
 	release
 	end
 
-LittlerootTown_EventScript_KantoSailorDecline::
-	msgbox LittlerootTown_Text_SailorComeBack, MSGBOX_DEFAULT
+LittlerootTown_EventScript_TesterSetLeg1::
+	setflag FLAG_BADGE01_GET
+	setflag FLAG_BADGE02_GET
+	setflag FLAG_BADGE03_GET
+	setflag FLAG_BADGE04_GET
+	setflag FLAG_BADGE05_GET
+	additem ITEM_HM01
+	additem ITEM_HM06
+	additem ITEM_HM03
+	return
+
+LittlerootTown_EventScript_TesterGoLeg2::
+	call LittlerootTown_EventScript_TesterSetLeg2
+	closemessage
+	warp MAP_VIRIDIAN_CITY, 26, 28
+	waitstate
 	release
 	end
 
-LittlerootTown_Text_SailToPallet:
-	.string "Ahoy! My boat's moored just past\n"
-	.string "the trees.\p"
-	.string "Would you like me to sail you over\n"
-	.string "to PALLET TOWN in KANTO?$"
+LittlerootTown_EventScript_TesterSetLeg2::
+	call LittlerootTown_EventScript_TesterSetLeg1
+	setflag FLAG_BADGE_KANTO_1_GET
+	setflag FLAG_BADGE_KANTO_2_GET
+	setflag FLAG_BADGE_KANTO_3_GET
+	setflag FLAG_BADGE_KANTO_4_GET
+	setflag FLAG_BADGE_KANTO_5_GET
+	setflag FLAG_BADGE_KANTO_6_GET
+	setflag FLAG_BADGE_KANTO_7_GET
+	setflag FLAG_DITTO_SEA_LINK_VISITED
+	additem ITEM_HM05
+	additem ITEM_HM02
+	additem ITEM_HM04
+	additem ITEM_HM07
+	return
 
-LittlerootTown_Text_SetSailForPallet:
-	.string "All aboard! Next stop, PALLET TOWN!$"
+LittlerootTown_EventScript_TesterGoLeg3::
+	call LittlerootTown_EventScript_TesterSetLeg3
+	closemessage
+	warp MAP_BLACKTHORN_CITY, 18, 13
+	waitstate
+	release
+	end
 
-LittlerootTown_Text_SailorComeBack:
-	.string "No rush. The sea's not going anywhere.$"
+LittlerootTown_EventScript_TesterSetLeg3::
+	call LittlerootTown_EventScript_TesterSetLeg2
+	setflag FLAG_DITTO_JOHTO_GATE_OPEN
+	setflag FLAG_BADGE_JOHTO_1_GET
+	setflag FLAG_BADGE_JOHTO_2_GET
+	setflag FLAG_BADGE_JOHTO_3_GET
+	setflag FLAG_BADGE_JOHTO_4_GET
+	setflag FLAG_BADGE_JOHTO_5_GET
+	setflag FLAG_BADGE_JOHTO_6_GET
+	setflag FLAG_BADGE_JOHTO_7_GET
+	setflag FLAG_BADGE_JOHTO_8_GET
+	additem ITEM_HM09
+	additem ITEM_HM10
+	setflag FLAG_DITTO_RECEIVED_HM09
+	setflag FLAG_DITTO_RECEIVED_HM10
+	return
+
+LittlerootTown_EventScript_TesterGoLeg4::
+	call LittlerootTown_EventScript_TesterSetLeg4
+	closemessage
+	warp MAP_MAUVILLE_CITY, 22, 7
+	waitstate
+	release
+	end
+
+LittlerootTown_EventScript_TesterSetLeg4::
+	call LittlerootTown_EventScript_TesterSetLeg3
+	setflag FLAG_BADGE_KANTO_8_GET
+	setflag FLAG_DITTO_INDIGO_CLEARED
+	additem ITEM_HM11
+	setflag FLAG_DITTO_RECEIVED_HM11
+	return
+
+LittlerootTown_Text_TesterNoMon:
+	.string "ROUTE TESTER: I'm a development aid.\n"
+	.string "Come back once you have a POKéMON.$"
+
+LittlerootTown_Text_TesterWantMons:
+	.string "ROUTE TESTER: I'm a development aid.\p"
+	.string "Want three test POKéMON that know\n"
+	.string "or can learn every field move?$"
+
+LittlerootTown_Text_TesterGaveMons:
+	.string "TROPIUS, GYARADOS and RHYDON joined\n"
+	.string "your party.$"
+
+LittlerootTown_Text_TesterBye:
+	.string "ROUTE TESTER: Talk to me again to\n"
+	.string "jump somewhere.$"
+
+LittlerootTown_Text_TesterLeg1:
+	.string "Leg 1 done: 5 HOENN BADGES, CUT,\n"
+	.string "ROCK SMASH and SURF.\p"
+	.string "Jump to DEWFORD TOWN?$"
+
+LittlerootTown_Text_TesterLeg2:
+	.string "Leg 2 done: 7 KANTO BADGES, FLASH,\n"
+	.string "FLY, STRENGTH and WATERFALL.\p"
+	.string "Jump to VIRIDIAN CITY?$"
+
+LittlerootTown_Text_TesterLeg3:
+	.string "Leg 3 done: 8 JOHTO BADGES,\n"
+	.string "WHIRLPOOL and ROCK CLIMB.\p"
+	.string "Jump to BLACKTHORN CITY?$"
+
+LittlerootTown_Text_TesterLeg4:
+	.string "Leg 4 done: all 16 BADGES, INDIGO\n"
+	.string "beaten, and DIG.\p"
+	.string "Jump to MAUVILLE CITY?$"
+
