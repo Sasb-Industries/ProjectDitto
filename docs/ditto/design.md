@@ -30,6 +30,7 @@ One Game Boy Advance game on the Emerald engine covering Hoenn, Kanto, the Sevii
 | Through-line | One thread over the three regional plots, which keep their original beats: Team Rocket is behind both Aqua and Magma, and Giovanni's role grows. Working outline in route.md; the group can add to it. |
 | Starters | Pick one from each professor on arrival; the rival's comes as an egg after the last battle with them; the third comes from the professor when the region is closed. |
 | Legendaries and mythicals | Keep each original in-game method where one existed. Ticket-only ones (Mew, Jirachi, Deoxys, the second Lati) get new designs. Full table in route.md. |
+| Faithfulness | Kanto's and Johto's original roadblocks, events and puzzles (Snorlax, Sudowoodo, the Ilex Forest Farfetch'd, gym puzzles and the rest) all go back in with each region's content. Leave one out only if it conflicts with the new story. |
 | Build order | Skeleton first: the whole route walkable start to credits with links, gates and new HMs working, then content region by region. |
 | Day/night | Throughout the game, in every region. Some Pokémon appear only at certain times in certain areas. Hotels let the player sleep through the night. |
 | Johto systems | Everything Johto-specific comes along: headbutt trees, Apricorns and Kurt's balls, and the rest. |
@@ -108,4 +109,5 @@ Items marked "Resolved" were decided on 2026-12-19 and keep their numbers so old
 - 2026-11-13: Kanto mainland imported from FireRed (256 maps, 51 tilesets) as empty, walkable maps. A sailor in Littleroot Town and one in Pallet Town carry you between the regions. This is the proposed first milestone minus the trainer battle. Kanto still needs NPCs, scripts, trainers, wild encounters, tile animations and a town map.
 - 2026-11-21: Johto imported from pokecrystal (230 maps, 34 tilesets) as empty, walkable maps with Crystal's own graphics. A sailor in Pallet Town and one in New Bark Town carry you between Kanto and Johto.
 - 2026-12-19: route, links, field moves, leagues, starters and legendaries decided (route.md). Nothing built from it yet.
+- 2026-12-19: route skeleton under way on the `route-skeleton` branch: both region links walkable, Rock Climb (HM10) and Dig (HM11), a badge table for field moves, the Route 118 storm blocker and dig gate, the Route 23 cliff, placeholder gyms and HM givers in Kanto and Johto, and a route tester in Littleroot. Built but not yet played.
 - 2026-11-22: Johto gets tile animations, Crystal's morning/day/night palettes, map names on entry, cut trees, HM09 Whirlpool and Headbutt trees. Day/night runs everywhere (tinted in Hoenn and Kanto). Gold/Silver music converted in its original Game Boy sound.
