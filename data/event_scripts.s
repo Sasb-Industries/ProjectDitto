@@ -136,6 +136,8 @@ gStdScripts_End::
 	.include "data/maps/TidalHollow_Hall/scripts.inc"
 	.include "data/maps/TidalHollow_West/scripts.inc"
 	.include "data/maps/Route21_TidalIsle/scripts.inc"
+@ Project Ditto: railway stations for Saffron and Mauville (gMapGroup_DittoRailway)
+	.include "data/maps/SaffronCity_RailwayStation/scripts.inc"
 	.include "data/maps/Route107/scripts.inc"
 	.include "data/maps/Route108/scripts.inc"
 	.include "data/maps/Route109/scripts.inc"

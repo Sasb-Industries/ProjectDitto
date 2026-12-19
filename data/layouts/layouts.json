@@ -7920,6 +7920,16 @@
       "secondary_tileset": "gTileset_KantoCinnabarIsland",
       "border_filepath": "data/layouts/Route21_TidalIsle/border.bin",
       "blockdata_filepath": "data/layouts/Route21_TidalIsle/map.bin"
+    },
+    {
+      "id": "LAYOUT_SAFFRON_CITY_RAILWAY_STATION",
+      "name": "SaffronCity_RailwayStation_Layout",
+      "width": 9,
+      "height": 11,
+      "primary_tileset": "gTileset_KantoBuilding",
+      "secondary_tileset": "gTileset_KantoGenericBuilding2",
+      "border_filepath": "data/layouts/SaffronCity_RailwayStation/border.bin",
+      "blockdata_filepath": "data/layouts/SaffronCity_RailwayStation/map.bin"
     }
   ]
 }
