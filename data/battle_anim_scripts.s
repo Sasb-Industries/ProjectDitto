@@ -371,7 +371,8 @@ gBattleAnims_Moves::
 	.4byte Move_WATER_PULSE
 	.4byte Move_DOOM_DESIRE
 	.4byte Move_PSYCHO_BOOST
-	.4byte Move_COUNT @ cannot be reached, because last move is Psycho Boost
+	.4byte Move_ROCK_CLIMB
+	.4byte Move_COUNT @ cannot be reached, because last move is Rock Climb
 
 	.align 2
 gBattleAnims_StatusConditions::
@@ -9528,6 +9529,10 @@ Move_WATER_PULSE:
 	waitforvisualfinish
 	clearmonbg ANIM_DEF_PARTNER
 	end
+
+@ Project Ditto: Rock Climb has no animation of its own yet and borrows Take Down's charge.
+Move_ROCK_CLIMB:
+	goto Move_TAKE_DOWN
 
 Move_PSYCHO_BOOST:
 	loadspritegfx ANIM_TAG_CIRCLE_OF_LIGHT

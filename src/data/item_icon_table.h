@@ -337,7 +337,7 @@ const u32 *const gItemIconTable[ITEMS_COUNT + 1][2] =
     [ITEM_TM25] = {gItemIcon_TM, gItemIconPalette_ElectricTMHM},
     [ITEM_TM26] = {gItemIcon_TM, gItemIconPalette_GroundTMHM},
     [ITEM_TM27] = {gItemIcon_TM, gItemIconPalette_NormalTMHM},
-    [ITEM_TM28] = {gItemIcon_TM, gItemIconPalette_GroundTMHM},
+    [ITEM_TM28] = {gItemIcon_TM, gItemIconPalette_RockTMHM},
     [ITEM_TM29] = {gItemIcon_TM, gItemIconPalette_PsychicTMHM},
     [ITEM_TM30] = {gItemIcon_TM, gItemIconPalette_GhostTMHM},
     [ITEM_TM31] = {gItemIcon_TM, gItemIconPalette_FightingTMHM},
@@ -370,7 +370,8 @@ const u32 *const gItemIconTable[ITEMS_COUNT + 1][2] =
     [ITEM_HM08] = {gItemIcon_HM, gItemIconPalette_WaterTMHM},
     // ????????
     [ITEM_HM09] = {gItemIcon_HM, gItemIconPalette_WaterTMHM},
-    [ITEM_15C] = {gItemIcon_QuestionMark, gItemIconPalette_QuestionMark},
+    [ITEM_HM10] = {gItemIcon_HM, gItemIconPalette_NormalTMHM},
+    [ITEM_HM11] = {gItemIcon_HM, gItemIconPalette_GroundTMHM},
     // FireRed/LeafGreen key items
     [ITEM_OAKS_PARCEL] = {gItemIcon_OaksParcel, gItemIconPalette_OaksParcel},
     [ITEM_POKE_FLUTE] = {gItemIcon_PokeFlute, gItemIconPalette_PokeFlute},

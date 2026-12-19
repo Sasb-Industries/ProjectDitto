@@ -1,5 +1,6 @@
 #include "global.h"
 #include "braille_puzzles.h"
+#include "ditto_field_moves.h"
 #include "field_effect.h"
 #include "field_player_avatar.h"
 #include "fldeff.h"
@@ -16,6 +17,14 @@ static void StartDigFieldEffect(void);
 // text
 bool8 SetUpFieldMove_Dig(void)
 {
+    // Project Ditto: at a soft-ground spot, HM11 Dig tunnels to the partner spot.
+    if (DittoCanDigToPartnerSpot())
+    {
+        gFieldCallback2 = FieldCallback_PrepareFadeInFromMenu;
+        gPostMenuFieldCallback = DittoFieldCallback_DigSpot;
+        return TRUE;
+    }
+    DittoCancelDigSpotWarp();
     if (CanUseDigOrEscapeRopeOnCurMap() == TRUE)
     {
         gFieldCallback2 = FieldCallback_PrepareFadeInFromMenu;

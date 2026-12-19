@@ -356,8 +356,9 @@
 #define MOVE_WATER_PULSE 352
 #define MOVE_DOOM_DESIRE 353
 #define MOVE_PSYCHO_BOOST 354
+#define MOVE_ROCK_CLIMB 355 // Project Ditto: HM10, a Gen 4 move (a decided exception to the Gen 1-3 rule)
 
-#define MOVES_COUNT 355
+#define MOVES_COUNT 356
 
 // Used for checks for moves affected by Disable, Mimic, etc.
 #define MOVE_UNAVAILABLE 0xFFFF
