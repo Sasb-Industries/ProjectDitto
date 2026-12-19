@@ -132,3 +132,34 @@ function badgetalk(name, badge)
     local n2 = dismiss()
     expect(n2 > 0 and n2 < n1, name .. ": the second talk is the short 'already have it' line (" .. n2 .. " presses)")
 end
+
+-- The metatile id at (x, y) on the current map, as the game has it now.
+function metatile(x, y)
+    local w = emu:read32(SYM.gBackupMapLayout)
+    local grid = emu:read32(SYM.gBackupMapLayout + 8)
+    return emu:read16(grid + 2 * ((y + 7) * w + (x + 7))) & 0x3FF
+end
+
+-- Starts surfing from land facing water: A, then A again for YES, and waits. True if surfing.
+function startsurf(dir)
+    face(dir)
+    for _ = 1, 8 do
+        if surfing() and incontrol() then return true end
+        hold(KEY.A, 4); wait(45)
+    end
+    wait(60)
+    return surfing()
+end
+
+-- Gets out of a wild battle by choosing RUN, and waits for the overworld. Needs a lead
+-- Pokemon fast enough to always escape (a high level does it). True if back in control.
+function fleebattle()
+    wait(300)
+    for _ = 1, 40 do
+        if incontrol() then return true end
+        hold(KEY.B, 4); wait(20)
+        hold(KEY.RIGHT, 4); wait(6); hold(KEY.DOWN, 4); wait(6)
+        hold(KEY.A, 4); wait(60)
+    end
+    return incontrol()
+end
