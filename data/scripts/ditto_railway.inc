@@ -83,11 +83,13 @@ DittoRailway_EventScript_RideToMauville::
 	end
 
 @ The warp's own fade to black follows this; the facing set here carries through it.
+@ SE_TRUCK_MOVE loops forever, so never waitse on it: SE_TRUCK_STOP plays on the
+@ same music player at the same priority and replaces it.
 DittoRailway_EventScript_Depart::
 	closemessage
 	turnobject OBJ_EVENT_ID_PLAYER, DIR_SOUTH
 	playse SE_TRUCK_MOVE
-	waitse
+	delay 60
 	playse SE_TRUCK_STOP
 	waitse
 	return
