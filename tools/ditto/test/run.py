@@ -3,6 +3,7 @@
 
     python3 tools/ditto/test/run.py              # every test in tools/ditto/test/tests
     python3 tools/ditto/test/run.py storm dig    # tests whose file name contains a word
+    python3 tools/ditto/test/run.py -v           # print every log line, not only failures
     python3 tools/ditto/test/run.py --out DIR    # where screenshots go (default: build/ditto-test)
 
 Needs pokeemerald_modern.gba built with DITTO_TEST_HOOKS (include/config.h) and an
@@ -73,6 +74,7 @@ def run(test, outdir):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("words", nargs="*")
+    ap.add_argument("-v", "--verbose", action="store_true", help="print every log line, not only failures")
     ap.add_argument("--out", default=str(REPO / "build/ditto-test"))
     args = ap.parse_args()
     for need in (ROM, ELF, MGBA):
@@ -85,7 +87,7 @@ def main():
         ok, lines = run(t, outdir)
         print(("ok   " if ok else "FAIL ") + t.name)
         for l in lines:
-            if not ok or l.startswith("FAIL"):
+            if args.verbose or not ok or l.startswith("FAIL"):
                 print("       " + l)
         failed += not ok
     print(f"{len(tests) - failed}/{len(tests)} passed; screenshots in {outdir}")
