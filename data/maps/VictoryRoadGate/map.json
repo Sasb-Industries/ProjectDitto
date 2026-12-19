@@ -19,15 +19,15 @@
       "x": 17,
       "y": 7,
       "elevation": 0,
-      "dest_map": "MAP_VICTORY_ROAD_GATE",
-      "dest_warp_id": "0"
+      "dest_map": "MAP_ROUTE22",
+      "dest_warp_id": "2"
     },
     {
       "x": 18,
       "y": 7,
       "elevation": 0,
-      "dest_map": "MAP_VICTORY_ROAD_GATE",
-      "dest_warp_id": "1"
+      "dest_map": "MAP_ROUTE22",
+      "dest_warp_id": "2"
     },
     {
       "x": 9,

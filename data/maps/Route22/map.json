@@ -39,6 +39,13 @@
       "elevation": 0,
       "dest_map": "MAP_ROUTE22_NORTH_ENTRANCE",
       "dest_warp_id": "2"
+    },
+    {
+      "x": 7,
+      "y": 17,
+      "elevation": 0,
+      "dest_map": "MAP_VICTORY_ROAD_GATE",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],

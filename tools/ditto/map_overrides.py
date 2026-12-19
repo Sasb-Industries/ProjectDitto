@@ -9,18 +9,46 @@ change to the generated file by hand (or re-run the importer).
 Keys are map or layout folder names (data/maps/<Name>, data/layouts/<Name>).
 """
 
+# --------------------------------------------------------------- the Kanto-Johto link
+# As in Gold/Silver/Crystal: Route 22's west end leads into the Pokemon League
+# reception gate (Crystal's VictoryRoadGate), which opens onto Route 26 (south)
+# and Route 28 (west). Route 22 gets a FireRed side-entry gatehouse at the west
+# end of its lower path, built from the gatehouse on FireRed's Route 8; its east
+# doorway (7,17) is a west arrow warp into the gate's Route 22 exit.
+
 # Rectangles of metatiles written over an imported layout. Each entry is either
 #   ("tiles", x, y, rows)       rows of raw map.bin values (metatile | collision << 10 | elevation << 12)
 #   ("wall", x, y, width, height)  keep the metatiles, set collision to impassable
 LAYOUT_PATCHES = {
+    "Route22": [
+        # cliff above the gatehouse ends one row higher; nook of grass beside it
+        ("tiles", 0, 13, [[0x0479, 0x047A, 0x3010, 0x3011]]),
+        # the gatehouse (FireRed Route 8, x 0-7, y 7-11), replacing the cliff and the
+        # west end of the ledge and lower path
+        ("tiles", 0, 14, [
+            [0x04E7, 0x0444, 0x0445, 0x0445, 0x0445, 0x0445, 0x0446, 0x04E7],
+            [0x318D, 0x044C, 0x044D, 0x044D, 0x044D, 0x044D, 0x044E, 0x318E],
+            [0x3138, 0x0583, 0x0584, 0x0584, 0x0584, 0x0584, 0x0585, 0x313C],
+            [0x3140, 0x05B6, 0x05B5, 0x05B5, 0x05B5, 0x05B5, 0x05B7, 0x3144],
+            [0x3148, 0x0464, 0x0465, 0x0465, 0x0465, 0x0465, 0x0466, 0x314C],
+        ]),
+        # the cliff below the lower path now runs straight under the gatehouse
+        ("tiles", 0, 19, [[0x0469] * 4, [0x046C] * 4]),
+    ],
 }
 
 # Warps added after a map's imported warps, so imported warp ids stay stable.
 EXTRA_WARPS = {
+    "Route22": [
+        {"x": 7, "y": 17, "elevation": 0, "dest_map": "MAP_VICTORY_ROAD_GATE", "dest_warp_id": "0"},  # warp 2
+    ],
 }
 
 # Imported warps whose destination is replaced: (map, warp index) -> (dest_map, dest_warp_id).
 WARP_DESTINATIONS = {
+    # the gate's Route 22 exit pointed at Crystal's Route 22, which is not imported
+    ("VictoryRoadGate", 0): ("MAP_ROUTE22", "2"),
+    ("VictoryRoadGate", 1): ("MAP_ROUTE22", "2"),
 }
 
 
