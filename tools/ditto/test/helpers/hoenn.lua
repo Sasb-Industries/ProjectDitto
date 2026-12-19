@@ -196,3 +196,50 @@ function untilmenu(limit)
     wait(30)
     return menuopen()
 end
+
+-- The graphics id of the active object standing at a map tile, or nil.
+function objat(x, y)
+    local base = sym("gObjectEvents")
+    for i = 0, 15 do
+        local o = base + i * 0x24
+        if emu:read8(o) & 1 == 1 then
+            local ox, oy = emu:read16(o + 0x10) - 7, emu:read16(o + 0x12) - 7
+            if ox == x and oy == y then return emu:read8(o + 5) end
+        end
+    end
+    return nil
+end
+
+-- Uses a field move from the party menu: START > POKEMON, the Pokemon in `slot`
+-- (0-based), then its field move number `index` (0-based, in move order; the action
+-- list starts with SUMMARY, then the field moves). Needs FLAG_SYS_POKEMON_GET and no Pokedex. Returns with the
+-- menu's result on screen: back in the field, or a message in the party menu.
+function partymove(slot, index)
+    hold(KEY.START, 4); wait(40)
+    hold(KEY.A, 4); wait(100)
+    for _ = 1, slot do hold(KEY.DOWN, 4); wait(16) end
+    hold(KEY.A, 4); wait(50)
+    for _ = 1, index + 1 do hold(KEY.DOWN, 4); wait(16) end
+    hold(KEY.A, 4); wait(90)
+end
+
+-- Backs out of any menus with B until the player has control in the field.
+function leavemenus()
+    for _ = 1, 15 do
+        if control() then return true end
+        hold(KEY.B, 4); wait(40)
+    end
+    return control()
+end
+
+-- A plain numeric #define from a header run.py does not read, e.g.
+-- hconst("constants/event_objects.h", "OBJ_EVENT_GFX_PUSHABLE_BOULDER").
+function hconst(header, name)
+    local f = io.open(OUT .. "/../../include/" .. header)
+    for line in f:lines() do
+        local v = line:match("^#define " .. name .. "%s+(%w+)")
+        if v then f:close(); return tonumber(v) end
+    end
+    f:close()
+    error("no " .. name .. " in " .. header)
+end
