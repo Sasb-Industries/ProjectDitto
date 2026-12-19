@@ -62,7 +62,8 @@
     F(ROCK_SMASH) \
     F(WATERFALL) \
     F(DIVE) \
-    F(WHIRLPOOL) /* Project Ditto: HM09 */
+    F(WHIRLPOOL) /* Project Ditto: HM09 */ \
+    F(ROCK_CLIMB) /* Project Ditto: HM10 */
 
 #define FOREACH_TMHM(F) \
     FOREACH_TM(F) \

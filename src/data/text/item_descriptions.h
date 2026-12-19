@@ -1408,6 +1408,11 @@ static const u8 sHM09Desc[] = _(
     "vortex. Can cross\n"
     "whirlpools.");
 
+static const u8 sHM10Desc[] = _(
+    "A charging attack.\n"
+    "Can scale rocky\n"
+    "walls.");
+
 static const u8 sHM08Desc[] = _(
     "Dives underwater\n"
     "the 1st turn, then\n"

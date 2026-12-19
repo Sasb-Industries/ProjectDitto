@@ -374,9 +374,7 @@ enum {
     ITEM_HM08,
 
     ITEM_HM09, // Project Ditto: Whirlpool (was the unused ITEM_15B)
-
-    // Unknown
-    ITEM_15C,
+    ITEM_HM10, // Project Ditto: Rock Climb (was the unused ITEM_15C)
 
     // FireRed/LeafGreen
     ITEM_OAKS_PARCEL,
@@ -449,7 +447,7 @@ enum {
 #define MAIL_NONE 0xFF
 
 #define NUM_TECHNICAL_MACHINES 50
-#define NUM_HIDDEN_MACHINES     9
+#define NUM_HIDDEN_MACHINES    10
 
 #define MAX_BAG_ITEM_CAPACITY  99
 #define MAX_PC_ITEM_CAPACITY   999

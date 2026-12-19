@@ -4171,15 +4171,16 @@ const struct Item gItems[] =
         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
-    [ITEM_15C] =
+    [ITEM_HM_ROCK_CLIMB] =
     {
-        .name = _("????????"),
-        .itemId = ITEM_NONE,
+        .name = _("HM10"),
+        .itemId = ITEM_HM10,
         .price = 0,
-        .description = sDummyDesc,
-        .pocket = POCKET_ITEMS,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .description = sHM10Desc,
+        .importance = 1,
+        .pocket = POCKET_TM_HM,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
 // FireRed/LeafGreen key items
