@@ -207,7 +207,24 @@ EventScript_EndWaterfall::
 
 Text_CantWaterfall:
 	.string "A wall of water is crashing down with\n"
-	.string "a mighty roar.$"
+	.string "a mighty roar.\p"
+	.string "A POKéMON may be able to climb it.$"
+
+@ Project Ditto: hints for Surf and Dive when the player lacks the means.
+EventScript_CannotUseSurf::
+	lockall
+	msgbox Text_CantSurf, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Text_CantSurf:
+	.string "The water is a deep blue.\p"
+	.string "A POKéMON may be able to carry you\n"
+	.string "across it.$"
+
+EventScript_CannotUseDive::
+	lockall
+	goto EventScript_CantDive
 
 Text_WantToWaterfall:
 	.string "It's a large waterfall.\n"

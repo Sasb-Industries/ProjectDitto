@@ -464,6 +464,11 @@ static const u8 *GetInteractedWaterScript(struct MapPosition *unused1, u8 metati
     if (FlagGet(FIELD_MOVE_BADGE_SURF) == TRUE && PartyHasMonWithSurf() == TRUE && IsPlayerFacingSurfableFishableWater() == TRUE)
         return EventScript_UseSurf;
 
+    // Project Ditto: every gate says what it needs. Facing water without the means to
+    // cross it hints at Surf, as FireRed does.
+    if (IsPlayerFacingSurfableFishableWater() == TRUE)
+        return EventScript_CannotUseSurf;
+
     if (MetatileBehavior_IsWaterfall(metatileBehavior) == TRUE)
     {
         if (FlagGet(FIELD_MOVE_BADGE_WATERFALL) == TRUE && IsPlayerSurfingNorth() == TRUE)
@@ -476,9 +481,13 @@ static const u8 *GetInteractedWaterScript(struct MapPosition *unused1, u8 metati
 
 static bool32 TrySetupDiveDownScript(void)
 {
-    if (FlagGet(FIELD_MOVE_BADGE_DIVE) && TrySetDiveWarp() == 2)
+    if (TrySetDiveWarp() == 2)
     {
-        ScriptContext_SetupScript(EventScript_UseDive);
+        // Project Ditto: without the badge, deep water still hints at Dive.
+        if (FlagGet(FIELD_MOVE_BADGE_DIVE))
+            ScriptContext_SetupScript(EventScript_UseDive);
+        else
+            ScriptContext_SetupScript(EventScript_CannotUseDive);
         return TRUE;
     }
     return FALSE;
