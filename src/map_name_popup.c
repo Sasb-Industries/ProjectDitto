@@ -85,9 +85,30 @@ struct JohtoMapName
 
 #include "data/johto_map_names.h"
 
+// Project Ditto: hand-made maps that borrow a neighbour's map section get their name here.
+static const u8 sDittoMapName_Route135[] = _("ROUTE 135");
+static const u8 sDittoMapName_TidalHollow[] = _("TIDAL HOLLOW");
+static const u8 sDittoMapName_TidalIsle[] = _("TIDAL ISLE");
+
+static const struct JohtoMapName sDittoMapNames[] =
+{
+    { MAP_GROUP(MAP_ROUTE135), MAP_NUM(MAP_ROUTE135), sDittoMapName_Route135, MAPPOPUP_THEME_UNDERWATER },
+    { MAP_GROUP(MAP_TIDAL_HOLLOW_EAST), MAP_NUM(MAP_TIDAL_HOLLOW_EAST), sDittoMapName_TidalHollow, MAPPOPUP_THEME_STONE },
+    { MAP_GROUP(MAP_TIDAL_HOLLOW_HALL), MAP_NUM(MAP_TIDAL_HOLLOW_HALL), sDittoMapName_TidalHollow, MAPPOPUP_THEME_STONE },
+    { MAP_GROUP(MAP_TIDAL_HOLLOW_WEST), MAP_NUM(MAP_TIDAL_HOLLOW_WEST), sDittoMapName_TidalHollow, MAPPOPUP_THEME_STONE },
+    { MAP_GROUP(MAP_ROUTE21_TIDAL_ISLE), MAP_NUM(MAP_ROUTE21_TIDAL_ISLE), sDittoMapName_TidalIsle, MAPPOPUP_THEME_UNDERWATER },
+};
+
 static const struct JohtoMapName *GetJohtoMapName(void)
 {
     u32 i;
+
+    for (i = 0; i < ARRAY_COUNT(sDittoMapNames); i++)
+    {
+        if (sDittoMapNames[i].mapGroup == gSaveBlock1Ptr->location.mapGroup
+         && sDittoMapNames[i].mapNum == gSaveBlock1Ptr->location.mapNum)
+            return &sDittoMapNames[i];
+    }
 
     for (i = 0; i < ARRAY_COUNT(sJohtoMapNames); i++)
     {
