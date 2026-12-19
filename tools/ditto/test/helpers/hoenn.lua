@@ -187,9 +187,10 @@ end
 
 -- Presses A until a script menu is open (or `limit` presses). Returns menuopen().
 function untilmenu(limit)
-    for _ = 1, (limit or 10) do
+    for _ = 1, (limit or 25) do
         wait(30)
-        if menuopen() then return true end
+        -- a yes/no box ignores input for its first few frames
+        if menuopen() then wait(10); return true end
         hold(KEY.A, 4)
     end
     wait(30)
