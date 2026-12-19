@@ -764,6 +764,22 @@ static const u16 sFieldMoves[FIELD_MOVES_COUNT + 1] =
     [FIELD_MOVES_COUNT]       = MOVE_NONE
 };
 
+// Project Ditto: the badge needed to use each field move from the party menu. 0 = none.
+// Dig is 0 because escaping a cave needs no badge; tunnelling between soft-ground spots
+// checks FIELD_MOVE_BADGE_DIG_SPOT itself (DittoCanDigToPartnerSpot).
+static const u16 sFieldMoveBadges[FIELD_MOVES_COUNT] =
+{
+    [FIELD_MOVE_CUT]        = FIELD_MOVE_BADGE_CUT,
+    [FIELD_MOVE_FLASH]      = FIELD_MOVE_BADGE_FLASH,
+    [FIELD_MOVE_ROCK_SMASH] = FIELD_MOVE_BADGE_ROCK_SMASH,
+    [FIELD_MOVE_STRENGTH]   = FIELD_MOVE_BADGE_STRENGTH,
+    [FIELD_MOVE_SURF]       = FIELD_MOVE_BADGE_SURF,
+    [FIELD_MOVE_FLY]        = FIELD_MOVE_BADGE_FLY,
+    [FIELD_MOVE_DIVE]       = FIELD_MOVE_BADGE_DIVE,
+    [FIELD_MOVE_WATERFALL]  = FIELD_MOVE_BADGE_WATERFALL,
+    [FIELD_MOVE_ROCK_CLIMB] = FIELD_MOVE_BADGE_ROCK_CLIMB,
+};
+
 struct
 {
     bool8 (*fieldMoveFunc)(void);

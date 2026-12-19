@@ -3,6 +3,9 @@
 
 // Project Ditto field moves. See src/ditto_field_moves.c.
 
+#include "constants/flags.h"
+#include "constants/ditto_field_moves.h" // FIELD_MOVE_BADGE_*
+
 u8 DittoFindFieldMoveUser(u16 hmItem, u16 move, u16 badgeFlag);
 
 // HM10 Rock Climb
