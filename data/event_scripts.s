@@ -130,6 +130,12 @@ gStdScripts_End::
 	.include "data/maps/Route104/scripts.inc"
 	.include "data/maps/Route105/scripts.inc"
 	.include "data/maps/Route106/scripts.inc"
+@ Project Ditto: the Hoenn-Kanto sea link (Route 135, Tidal Hollow, the Route 21 islet)
+	.include "data/maps/Route135/scripts.inc"
+	.include "data/maps/TidalHollow_East/scripts.inc"
+	.include "data/maps/TidalHollow_Hall/scripts.inc"
+	.include "data/maps/TidalHollow_West/scripts.inc"
+	.include "data/maps/Route21_TidalIsle/scripts.inc"
 	.include "data/maps/Route107/scripts.inc"
 	.include "data/maps/Route108/scripts.inc"
 	.include "data/maps/Route109/scripts.inc"
