@@ -1,0 +1,88 @@
+-- Each Johto placeholder gym leader, reached on foot from the gym door: talking gives the
+-- badge once, and a second talk only says the player already has it.
+-- The pit tiles (MB_LADDER) of Ecruteak Gym. Crystal also lists a warp at (6,7), but that
+-- tile is floor there and here: it is the one way through.
+local ECRUTEAK_PITS = {{2,4},{3,4},{4,4},{6,4},{7,4},{4,5},{2,6},{3,6},{4,6},{5,6},{7,6},{7,7},{2,8},{4,8},{5,8},
+    {6,8},{7,8},{2,9},{2,10},{4,10},{5,10},{7,10},{2,11},{7,11},{2,12},{3,12},{4,12},{5,12},{7,12},{7,13}}
+
+-- Slides (or steps) one move on ice: holds the key until the player starts moving, then
+-- waits for them to stop. Returns the tile they stop on.
+local function slide(dir)
+    local x0, y0 = pos()
+    emu:setKeys(dir)
+    for _ = 1, 40 do
+        wait(1)
+        local x, y = pos()
+        if x ~= x0 or y ~= y0 then break end
+    end
+    emu:setKeys(0)
+    local lx, ly, still = -1, -1, 0
+    while still < 20 do
+        wait(1)
+        local x, y = pos()
+        if x == lx and y == ly then still = still + 1 else still = 0; lx, ly = x, y end
+    end
+    return pos()
+end
+
+local function simple(name, town, dx, dy, gym, lx, ly, badge)
+    if not expect(enter(town, dx, dy, gym), name .. ": entered the gym (" .. where() .. ")") then return end
+    local mx, my = pos()
+    step(KEY.UP) -- off the exit mat, so the path never presses south on it
+    local ok = goavoid(lx, ly + 1, {{mx, my}, {mx + 1, my}, {mx - 1, my}})
+    expect(ok, name .. ": walked from the door to below the leader at (" .. lx .. "," .. ly + 1 .. ") (" .. where() .. ")")
+    if not ok then shot("johto_leader_" .. name .. "_stuck"); return end
+    face(KEY.UP)
+    badgetalk(name, badge)
+end
+
+test(function()
+    newgame()
+    simple("falkner", C.MAP_VIOLET_CITY, 18, 17, C.MAP_VIOLET_GYM, 5, 1, C.FLAG_BADGE_JOHTO_1_GET)
+    simple("bugsy", C.MAP_AZALEA_TOWN, 10, 15, C.MAP_AZALEA_GYM, 5, 7, C.FLAG_BADGE_JOHTO_2_GET)
+    simple("whitney", C.MAP_GOLDENROD_CITY, 24, 7, C.MAP_GOLDENROD_GYM, 8, 3, C.FLAG_BADGE_JOHTO_3_GET)
+    simple("chuck", C.MAP_CIANWOOD_CITY, 8, 43, C.MAP_CIANWOOD_GYM, 4, 1, C.FLAG_BADGE_JOHTO_5_GET)
+    simple("jasmine", C.MAP_OLIVINE_CITY, 10, 11, C.MAP_OLIVINE_GYM, 5, 3, C.FLAG_BADGE_JOHTO_6_GET)
+
+    -- Ecruteak: invisible floor; the pits drop the player back at the entrance.
+    enter(C.MAP_ECRUTEAK_CITY, 6, 27, C.MAP_ECRUTEAK_GYM)
+    local ex, ey = pos()
+    -- First fall into a pit on purpose.
+    step(KEY.UP) -- (x,14)
+    goavoid(5, 13, {})
+    step(KEY.UP) -- (5,12) is a pit
+    waitmap(C.MAP_ECRUTEAK_GYM, 10); wait(150)
+    shot("johto_leader_morty_pit")
+    local px, py = pos()
+    expect(at(C.MAP_ECRUTEAK_GYM) and py >= 13 and incontrol(), "morty: a pit sends the player back near the entrance, in control (" .. where() .. ")")
+    local ok = goavoid(5, 2, ECRUTEAK_PITS)
+    expect(ok, "morty: walked the safe path to below MORTY (" .. where() .. ")")
+    if ok then face(KEY.UP); badgetalk("morty", C.FLAG_BADGE_JOHTO_4_GET) else shot("johto_leader_morty_stuck") end
+
+    -- Mahogany: ice. From the mat: up, up, right, up (slide to (5,10)), up (slide to (5,4), stopped by PRYCE).
+    enter(C.MAP_MAHOGANY_TOWN, 6, 13, C.MAP_MAHOGANY_GYM)
+    expect(at(C.MAP_MAHOGANY_GYM, 4, 17), "mahogany: arrives on the mat at (4,17) (" .. where() .. ")")
+    local moves = {{KEY.UP, 4, 16}, {KEY.UP, 4, 15}, {KEY.UP, 4, 14}, {KEY.RIGHT, 5, 14}, {KEY.UP, 5, 10}, {KEY.UP, 5, 4}}
+    for i, mv in ipairs(moves) do
+        local x, y = slide(mv[1])
+        if not expect(x == mv[2] and y == mv[3], "mahogany ice: move " .. i .. " stops on (" .. mv[2] .. "," .. mv[3] .. ") (" .. where() .. ")") then break end
+        if i == 5 then shot("johto_leader_pryce_ice") end
+    end
+    if at(C.MAP_MAHOGANY_GYM, 5, 4) then face(KEY.UP); badgetalk("pryce", C.FLAG_BADGE_JOHTO_7_GET) end
+
+    -- Blackthorn: 1F ladder (1,7) -> 2F -> ladder (7,9) -> 1F beside CLAIR.
+    enter(C.MAP_BLACKTHORN_CITY, 18, 11, C.MAP_BLACKTHORN_GYM_1F)
+    ok = go(1, 8) and step(KEY.UP)
+    ok = waitmap(C.MAP_BLACKTHORN_GYM_2F, 200); wait(100)
+    expect(ok, "clair: 1F ladder (1,7) leads to 2F (" .. where() .. ")")
+    shot("johto_leader_clair_2f")
+    if ok then
+        ok = goavoid(7, 9, {{2, 5}, {8, 7}, {8, 3}})
+        ok = ok or waitmap(C.MAP_BLACKTHORN_GYM_1F, 200)
+        waitmap(C.MAP_BLACKTHORN_GYM_1F, 200); wait(100)
+        expect(at(C.MAP_BLACKTHORN_GYM_1F, 7, 9), "clair: 2F ladder (7,9) leads back to 1F (7,9) (" .. where() .. ")")
+        ok = go(6, 7)
+        expect(ok, "clair: walked to below CLAIR (" .. where() .. ")")
+        if ok then face(KEY.UP); badgetalk("clair", C.FLAG_BADGE_JOHTO_8_GET) else shot("johto_leader_clair_stuck") end
+    end
+end)
