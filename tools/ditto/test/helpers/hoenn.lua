@@ -179,3 +179,19 @@ end
 
 -- Empties the party.
 function clearparty() cmd(7) end
+
+-- Is the script stopped, waiting on a menu (multichoice, yes/no box) to close?
+function menuopen()
+    return emu:read8(sym("sGlobalScriptContextStatus")) == 1
+end
+
+-- Presses A until a script menu is open (or `limit` presses). Returns menuopen().
+function untilmenu(limit)
+    for _ = 1, (limit or 10) do
+        wait(30)
+        if menuopen() then return true end
+        hold(KEY.A, 4)
+    end
+    wait(30)
+    return menuopen()
+end
