@@ -7880,6 +7880,36 @@
       "secondary_tileset": "gTileset_Dewford",
       "border_filepath": "data/layouts/Route135/border.bin",
       "blockdata_filepath": "data/layouts/Route135/map.bin"
+    },
+    {
+      "id": "LAYOUT_TIDALHOLLOW_EAST",
+      "name": "TidalHollow_East_Layout",
+      "width": 30,
+      "height": 23,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Cave",
+      "border_filepath": "data/layouts/TidalHollow_East/border.bin",
+      "blockdata_filepath": "data/layouts/TidalHollow_East/map.bin"
+    },
+    {
+      "id": "LAYOUT_TIDALHOLLOW_HALL",
+      "name": "TidalHollow_Hall_Layout",
+      "width": 44,
+      "height": 25,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Cave",
+      "border_filepath": "data/layouts/TidalHollow_Hall/border.bin",
+      "blockdata_filepath": "data/layouts/TidalHollow_Hall/map.bin"
+    },
+    {
+      "id": "LAYOUT_TIDALHOLLOW_WEST",
+      "name": "TidalHollow_West_Layout",
+      "width": 30,
+      "height": 19,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Cave",
+      "border_filepath": "data/layouts/TidalHollow_West/border.bin",
+      "blockdata_filepath": "data/layouts/TidalHollow_West/map.bin"
     }
   ]
 }

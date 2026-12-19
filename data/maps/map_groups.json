@@ -1241,7 +1241,10 @@
     "Route31VioletGate"
   ],
   "gMapGroup_DittoSeaLink": [
-    "Route135"
+    "Route135",
+    "TidalHollow_East",
+    "TidalHollow_Hall",
+    "TidalHollow_West"
   ],
   "connections_include_order": [
     "LittlerootTown",
