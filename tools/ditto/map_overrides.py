@@ -35,6 +35,11 @@ LAYOUT_PATCHES = {
         # the cliff below the lower path now runs straight under the gatehouse
         ("tiles", 0, 19, [[0x0469] * 4, [0x046C] * 4]),
     ],
+    # Crystal's bottom rows of Tohjo Falls are open floor in the converted collision,
+    # which joins the two exits without crossing the water and so skips the waterfall.
+    "TohjoFalls": [
+        ("wall", 0, 16, 30, 2),
+    ],
 }
 
 # Warps added after a map's imported warps, so imported warp ids stay stable.
