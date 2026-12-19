@@ -17,6 +17,8 @@ open -a mGBA pokeemerald_modern.gba  # play it
 - A full build takes about 45 seconds; incremental builds are a few seconds.
 - After changing a tileset or graphics file, if the result looks stale, run `make tidymodern` and rebuild.
 - "It builds" is the minimum bar for every change. For anything visible, also load the ROM in mGBA and look.
+- In-game tests play the built ROM in a headless emulator: `python3 tools/ditto/test/run.py` (setup and helpers in [tools/ditto/test/README.md](tools/ditto/test/README.md)). Run them after changing a gate, link, field move or placeholder, add a test for anything new on the story route, and look at the screenshots they save in `build/ditto-test/`.
+- `DITTO_TEST_HOOKS` in `include/config.h` compiles in the hooks those tests drive. Comment it out for a release build.
 
 ## Hard rules
 
@@ -57,6 +59,8 @@ Our own tooling goes in `tools/ditto/` and is written in Python (needs Pillow).
 - `import_frlg.py <pokefirered checkout>` imports the Kanto mainland. See below.
 - `import_crystal.py <pokecrystal checkout>` imports Johto. See below.
 - `convert_crystal_music.py <pokecrystal checkout>` converts Crystal's 102 songs to GBA songs (`MUS_GSC_*`, in `sound/songs/gsc/`) in their original Game Boy sound, and writes `crystal_music_map.json`. Run it before `import_crystal.py`, which reads that file.
+
+`tools/ditto/test/` holds the in-game tests.
 
 Still planned: a FireRed-to-Emerald retiler and a checker that every one of the 386 species has an obtainable source.
 

@@ -41,6 +41,15 @@ One local patch is needed before building, or screenshots come out empty: in `sr
 - `helpers/*.lua` are loaded after `lib.lua`, for helpers shared by several tests.
 - `tests/*.lua` each call `test(function() ... end)`. Game constants are written as `C.NAME` (`C.MAP_ROUTE118`, `C.FLAG_BADGE05_GET`, `C.ITEM_HM11`, `C.SPECIES_RHYDON`, `C.MOVE_SURF`); `run.py` resolves them from the game's own headers.
 
+## Writing tests
+
+- One `test()` call per file. Two in one file run at the same time and corrupt each other.
+- Every file in `helpers/` is loaded into every test as globals, so helper names must be unique across files. Check the other helper files before naming one.
+- `dismiss()` presses B, which answers NO at a yes/no box. To answer YES, wait for the box (text prints slowly; allow about 170 frames) and press A.
+- `run.py -v` prints every log line; without it only failures print.
+- From a git worktree, set `DITTO_MGBA` to the emulator's full path.
+- The region helper files have more than `lib.lua` does: surfing, waterfalls, party-menu field moves, item counts, battle escape, and path planning across land and water.
+
 ## Limits
 
 - `newgame()` skips the intro, so the intro, the truck and the first rival scenes are not covered.
