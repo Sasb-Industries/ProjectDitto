@@ -1,0 +1,19 @@
+-- Without Kanto's seventh badge the falls cannot be climbed, and say why.
+test(function()
+    newgame()
+    givemon(C.SPECIES_GYARADOS, 50, C.MOVE_SURF, C.MOVE_WATERFALL)
+    setflag(C.FLAG_BADGE05_GET)
+    kantobadges(6)
+    warp(C.MAP_TOHJO_FALLS, 22, 14)
+    expect(startsurf(KEY.LEFT) and goany(20, 10), "surfed to the foot of the east falls (" .. where() .. ")")
+    -- Surfing into the falls carries the player straight back down (Emerald's waterfall
+    -- tiles are southward currents).
+    walk(KEY.UP, 3); wait(60)
+    expect(at(C.MAP_TOHJO_FALLS, 20, 10), "the falls cannot be surfed up (" .. where() .. ")")
+    face(KEY.UP)
+    interact()
+    shot("kjlink_waterfall_no_badge")
+    expect(dismiss() > 0, "pressing A at the falls shows a message")
+    wait(30)
+    expect(at(C.MAP_TOHJO_FALLS, 20, 10) and incontrol(), "and the player stays below (" .. where() .. ")")
+end)
