@@ -45,11 +45,6 @@ LAYOUT_PATCHES = {
         ("tiles", 12, 61, [[0x3291, 0x3292, 0x3293]]),
         ("tiles", 8, 62, [[0x0469] * 11, [0x0471] * 11, [0x0479] * 11]),
     ],
-    # Crystal's bottom rows of Tohjo Falls are open floor in the converted collision,
-    # which joins the two exits without crossing the water and so skips the waterfall.
-    "TohjoFalls": [
-        ("wall", 0, 16, 30, 2),
-    ],
     # The League gate's north door led to Crystal's Victory Road; here it would warp onto
     # itself. Its two door tiles become walls, and a sign on them says it is sealed.
     "VictoryRoadGate": [
