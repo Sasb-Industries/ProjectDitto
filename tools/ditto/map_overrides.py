@@ -35,10 +35,25 @@ LAYOUT_PATCHES = {
         # the cliff below the lower path now runs straight under the gatehouse
         ("tiles", 0, 19, [[0x0469] * 4, [0x046C] * 4]),
     ],
+    # The Rock Climb gate into Victory Road. A rock face three tiles tall (FireRed's
+    # mountain top edge, interior and bottom face) is drawn across the foot of the badge
+    # gate, x 8-18, y 62-64, between the stone walls on either side. Everything north of
+    # it, both Victory Road doors and Indigo Plateau included, is reached only by climbing
+    # it where the gate's path meets it (x 13 and 14; see src/data/ditto_rock_climb_spots.h).
+    # The path through the gate now ends one row higher, at y 61.
+    "Route23": [
+        ("tiles", 12, 61, [[0x3291, 0x3292, 0x3293]]),
+        ("tiles", 8, 62, [[0x0469] * 11, [0x0471] * 11, [0x0479] * 11]),
+    ],
     # Crystal's bottom rows of Tohjo Falls are open floor in the converted collision,
     # which joins the two exits without crossing the water and so skips the waterfall.
     "TohjoFalls": [
         ("wall", 0, 16, 30, 2),
+    ],
+    # The League gate's north door led to Crystal's Victory Road; here it would warp onto
+    # itself. Its two door tiles become walls, and a sign on them says it is sealed.
+    "VictoryRoadGate": [
+        ("wall", 9, 0, 2, 1),
     ],
 }
 

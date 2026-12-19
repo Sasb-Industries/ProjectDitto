@@ -47,4 +47,10 @@ static const struct RockClimbSpot sRockClimbSpots[] =
 {
     // Example: a cliff three tiles tall on Route 45, climbed north from (10, 21) to (10, 17).
     // {MAP_GROUP(MAP_ROUTE45), MAP_NUM(MAP_ROUTE45), 10, 20, DIR_NORTH, 3},
+
+    // Route 23: the rock face across the foot of the badge gate (tools/ditto/map_overrides.py),
+    // the only way on to Victory Road and Indigo Plateau. Climbed where the gate's path meets
+    // it, from (13, 65)/(14, 65) up to (13, 61)/(14, 61).
+    {MAP_GROUP(MAP_ROUTE23), MAP_NUM(MAP_ROUTE23), 13, 64, DIR_NORTH, 3},
+    {MAP_GROUP(MAP_ROUTE23), MAP_NUM(MAP_ROUTE23), 14, 64, DIR_NORTH, 3},
 };
