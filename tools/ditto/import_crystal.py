@@ -27,8 +27,9 @@ How Game Boy Color data becomes GBA data:
   Secondaries hold the 7 map palettes in slots 6-12, the 9 roof tiles at tile
   512, and any metatiles beyond the primary's 512.
 * Only the daytime palettes are used. Day/night is a later engine feature.
-* Not ported: tile animations (water, flowers), cut trees and whirlpools as
-  field-move obstacles (they are walls for now), headbutt trees.
+* One-sided walls (COLL_*_WALL, the cliff edges you cannot step across) become
+  MB_IMPASSABLE_*: both engines block crossing that one edge of the tile, in
+  either direction.
 
 Safe to re-run: generated sections are replaced, not duplicated, and hand-added
 object_events, coord_events, bg_events and scripts.inc are kept.
@@ -121,6 +122,18 @@ ENV_MUSIC = {"TOWN": "MUS_RG_PEWTER", "ROUTE": "MUS_RG_ROUTE3", "CAVE": "MUS_RG_
 CELL_KIND = {"wall": (1, 0), "water": (0, 1), "land": (0, 3), "whirlpool": (1, 1)}  # collision, elevation
 
 
+# Crystal blocks a step if the tile being left has a wall on the edge being crossed
+# (GetMovementPermissions.MovementPermissionsData) or the tile being entered has one on
+# the edge facing the player (.Down/.Up/.Left/.Right in home/map.asm). Emerald's
+# IsMetatileDirectionallyImpassable tests MB_IMPASSABLE_* the same two ways, so the
+# mapping is one to one. The *_BUOY versions are the same thing on water; Emerald has no
+# surfable one-sided wall, so they stop the import (Crystal's maps use none).
+SIDE_WALLS = {"RIGHT_WALL": "MB_IMPASSABLE_EAST", "LEFT_WALL": "MB_IMPASSABLE_WEST",
+              "UP_WALL": "MB_IMPASSABLE_NORTH", "DOWN_WALL": "MB_IMPASSABLE_SOUTH",
+              "DOWN_RIGHT_WALL": "MB_IMPASSABLE_SOUTHEAST", "DOWN_LEFT_WALL": "MB_IMPASSABLE_SOUTHWEST",
+              "UP_RIGHT_WALL": "MB_IMPASSABLE_NORTHEAST", "UP_LEFT_WALL": "MB_IMPASSABLE_NORTHWEST"}
+SIDE_BUOYS = {w.replace("WALL", "BUOY") for w in SIDE_WALLS}
+
 def behavior_for(name):
     """Emerald behaviour for a Crystal collision constant name (without COLL_)."""
     if name is None:
@@ -145,6 +158,8 @@ def behavior_for(name):
             "HOP_UP_RIGHT": "MB_JUMP_NORTHEAST"}
     if name in hops:
         return hops[name]
+    if name in SIDE_WALLS:
+        return SIDE_WALLS[name]
     carpets = {"WARP_CARPET_DOWN": "MB_SOUTH_ARROW_WARP", "WARP_CARPET_UP": "MB_NORTH_ARROW_WARP",
                "WARP_CARPET_LEFT": "MB_WEST_ARROW_WARP", "WARP_CARPET_RIGHT": "MB_EAST_ARROW_WARP"}
     if name in carpets:
@@ -483,7 +498,7 @@ class AnimSimulator:
             img = Image.open(cr.root / path.replace(".2bpp", ".png")).convert("L")
             return [encode_2bpp(tile_pixels(img, i)) for i in range((img.width // 8) * (img.height // 8))]
         self.pointers = {}
-        for name, tile, src in re.findall(r"^(\w+):\s*dw vTiles2 tile \$(\w+),\s*(\w+)", engine, re.M):
+        for name, tile, src in re.findall(r"^(\w+):[ \t]*dw vTiles2 tile \$(\w+),[ \t]*(\w+)", engine, re.M):
             self.pointers[name] = (int(tile, 16), png_tiles(incbin[src]))
         g = lambda f: png_tiles(f"gfx/tilesets/{f}.2bpp")
         self.water = [t for t in g("water/water")]
@@ -492,7 +507,16 @@ class AnimSimulator:
         self.lava = [g(f"lava/{i}")[0] for i in range(1, 5)]
         self.tree = [g(f"forest-tree/{i}")[0] for i in range(1, 5)]
         self.scripts, pending, last_was_frame = {}, [], False
-        for line in asm_lines(cr.root / "data/tileset_anims.asm"):
+        # Newer pokecrystal keeps the scripts in data/tileset_anims.asm as "tileframe Func, arg";
+        # older checkouts have them in the engine file as "dw arg, Func".
+        script_file = cr.root / "data/tileset_anims.asm"
+        if not script_file.exists():
+            script_file = cr.root / "engine/tilesets/tileset_anims.asm"
+        for line in asm_lines(script_file):
+            old = re.match(r"dw\s+(.+),\s*(\w+)$", line)
+            if old:
+                arg = old.group(1).strip()
+                line = f"tileframe {old.group(2)}" + ("" if arg == "NULL" else f", {arg}")
             m = re.match(r"(\w+):", line)
             if m:
                 if last_was_frame:
@@ -652,6 +676,8 @@ class TilesetBuilder:
                 qx, qy = q % 2, q // 2
                 tiles = [blk[(2 * qy + dy) * 4 + 2 * qx + dx] for dy in range(2) for dx in range(2)]
                 entries = tuple(entry(t) for t in tiles)
+                if cr.coll_name.get(cv[q]) in SIDE_BUOYS:
+                    raise SystemExit(f"{const}: block {b} uses COLL_{cr.coll_name[cv[q]]}, which has no Emerald behaviour")
                 beh = em_behaviors[behavior_for(cr.coll_name.get(cv[q]))]
                 key = (entries, beh)
                 if key not in index:
@@ -663,8 +689,6 @@ class TilesetBuilder:
             self.quad.append(ids)
             self.quad_kind.append(kinds)
             self.quad_coll.append(list(cv))
-        if len(self.metatiles) > 1024:
-            raise SystemExit(f"{const}: {len(self.metatiles)} metatiles, more than 1024")
         self.variants = {}  # key -> secondary symbol suffix
         self.timed = {}  # secondary symbol -> {period: palette folder} for authored morning/night
         # tile animations: Crystal tile id -> GBA primary tile index
@@ -695,6 +719,8 @@ class TilesetBuilder:
         return self.variants[key]
 
     def write(self):
+        if len(self.metatiles) > 1024:
+            raise SystemExit(f"{self.const}: {len(self.metatiles)} metatiles, more than 1024")
         made = []
         d = REPO / "data/tilesets/primary" / f"johto_{snake(self.name)}"
         (d / "palettes").mkdir(parents=True, exist_ok=True)
@@ -951,12 +977,6 @@ def main():
             tag += m["group"]
         sec = b.variant(pals, roof, tag)
         layout_key[m["const"]] = (cr.blocks[m["name"]], ts, sec)
-    made = []
-    for b in builders.values():
-        made += b.write()
-    tileset_c(made, {b.sym: f"InitTilesetAnim_{b.sym}" for b in builders.values() if b.anims})
-    anim_c(builders.values())
-    time_palettes_c(builders.values())
 
     # 4. layouts: one per (block file, tileset, variant)
     layout_of, new_layouts, seen, cut_trees = {}, [], {}, {}
@@ -1005,8 +1025,20 @@ def main():
             "border_filepath": f"data/layouts/{name}/border.bin",
             "blockdata_filepath": f"data/layouts/{name}/map.bin",
         })
-    em_layouts["layouts"] = [l for l in em_layouts["layouts"] if not l or l["id"] not in ours_layouts] + new_layouts
+    # Our layouts go back where they were in the list, so a re-run does not shuffle the file.
+    kept = [l for l in em_layouts["layouts"] if not l or l["id"] not in ours_layouts]
+    at = next((i for i, l in enumerate(em_layouts["layouts"]) if l and l["id"] in ours_layouts), len(kept))
+    at = sum(1 for l in em_layouts["layouts"][:at] if not l or l["id"] not in ours_layouts)
+    em_layouts["layouts"] = kept[:at] + new_layouts + kept[at:]
     layouts_path.write_text(json.dumps(em_layouts, indent=2) + "\n")
+
+    # Tilesets.
+    made = []
+    for b in builders.values():
+        made += b.write()
+    tileset_c(made, {b.sym: f"InitTilesetAnim_{b.sym}" for b in builders.values() if b.anims})
+    anim_c(builders.values())
+    time_palettes_c(builders.values())
 
     # 5. map sections (met locations) and per-map names shown on entry
     def mapsec_of(m):
@@ -1109,22 +1141,31 @@ def main():
     field_moves_c(cr, builders, chosen, map_id)
 
     # 7. map groups and script includes
+    # Our groups and maps go back where they were in each list, so a re-run does not
+    # shuffle the file (or renumber map groups added after the first import).
     ours_maps = {n for g in ours_groups for n in em_groups[g]}
-    for g in ours_groups:
-        del em_groups[g]
-    em_groups["group_order"] = [g for g in em_groups["group_order"] if g not in ours_groups]
-    order = [n for n in em_groups["connections_include_order"] if n not in ours_maps]
-    rebuilt = {k: v for k, v in em_groups.items() if k != "connections_include_order"}
-    all_names = []
+
+    def splice(old, mine, new):
+        """`old` with its `mine` entries replaced, at the first one's place, by `new`."""
+        kept = [e for e in old if e not in mine]
+        at = next((i for i, e in enumerate(old) if e in mine), len(old))
+        at = sum(1 for e in old[:at] if e not in mine)
+        return kept[:at] + new + kept[at:]
+
+    new_groups, all_names, conn_names = {}, [], []
     for gname in dict.fromkeys(m["group"] for m in chosen):
         key = f"gMapGroup_{PREFIX}{gname}"
         members = [m for m in chosen if m["group"] == gname]
-        rebuilt[key] = [map_name[m["const"]] for m in members]
-        rebuilt["group_order"].append(key)
-        all_names += rebuilt[key]
-        order += [map_name[m["const"]] for m in members if cr.connections.get(m["const"], {}).get("list")
-                  and any(t in chosen_consts for _, t, _ in cr.connections[m["const"]]["list"])]
-    rebuilt["connections_include_order"] = order
+        new_groups[key] = [map_name[m["const"]] for m in members]
+        all_names += new_groups[key]
+        conn_names += [map_name[m["const"]] for m in members if cr.connections.get(m["const"], {}).get("list")
+                       and any(t in chosen_consts for _, t, _ in cr.connections[m["const"]]["list"])]
+    rebuilt = {}
+    for k in splice([k for k in em_groups if k not in ("group_order", "connections_include_order")],
+                    ours_groups, list(new_groups)):
+        rebuilt[k] = new_groups[k] if k in new_groups else em_groups[k]
+    rebuilt = {"group_order": splice(em_groups["group_order"], ours_groups, list(new_groups)), **rebuilt,
+               "connections_include_order": splice(em_groups["connections_include_order"], ours_maps, conn_names)}
     groups_path.write_text(json.dumps(rebuilt, indent=2) + "\n")
     includes = "\n".join(f'\t.include "data/maps/{n}/scripts.inc"' for n in all_names)
     replace_block(REPO / "data/event_scripts.s", includes, comment="@")
