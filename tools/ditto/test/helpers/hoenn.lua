@@ -96,6 +96,11 @@ end
 -- question) until the player has control. Use dismiss() to answer NO instead.
 function talkYes(limit)
     interact()
+    return advance(limit)
+end
+
+-- Advances open text with A (answering YES to any question) until the player has control.
+function advance(limit)
     local n = 0
     while true do
         for i = 1, 6 do emu:write16(SYM.gDittoTest + 8 + (i - 1) * 2, 0) end
