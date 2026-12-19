@@ -25,7 +25,14 @@ def tileset_dirs():
     # A few tilesets (General among them) are declared in graphics.c instead of graphics.h.
     text = (REPO / "src/data/tilesets/graphics.h").read_text() + (REPO / "src/graphics.c").read_text()
     tiles = dict(re.findall(r"gTilesetTiles_(\w+)\[\]\s*=\s*INC\w+\(\"([^\"]+)/tiles", text))
-    return {"gTileset_" + k: REPO / v for k, v in tiles.items()}
+    dirs = {"gTileset_" + k: REPO / v for k, v in tiles.items()}
+    # Some tilesets use graphics under another name (gTileset_Building uses
+    # gTilesetTiles_InsideBuilding), so follow each header's .tiles field.
+    headers = "".join(f.read_text() for f in sorted((REPO / "src/data/tilesets").glob("*.h")))
+    for name, gfx in re.findall(r"struct Tileset (gTileset_\w+)\s*=\s*\{[^}]*?\.tiles\s*=\s*gTilesetTiles_(\w+)", headers):
+        if gfx in tiles:
+            dirs[name] = REPO / tiles[gfx]
+    return dirs
 
 
 class Tileset:
