@@ -30,6 +30,11 @@ How Game Boy Color data becomes GBA data:
 * One-sided walls (COLL_*_WALL, the cliff edges you cannot step across) become
   MB_IMPASSABLE_*: both engines block crossing that one edge of the tile, in
   either direction.
+* Ledges move one tile. Crystal puts the hop on the floor tile at the top of the
+  ledge (COLL_HOP_*): walking off it into the wall beyond jumps two tiles.
+  Emerald puts it on the ledge itself: walking into a wall tile with MB_JUMP_*
+  jumps over it. So the hop tile becomes plain floor and the wall tile next to it
+  in the hop direction gets a copy of its metatile with the jump behaviour.
 
 Safe to re-run: generated sections are replaced, not duplicated, and hand-added
 object_events, coord_events, bg_events and scripts.inc are kept.
@@ -134,6 +139,18 @@ SIDE_WALLS = {"RIGHT_WALL": "MB_IMPASSABLE_EAST", "LEFT_WALL": "MB_IMPASSABLE_WE
               "UP_RIGHT_WALL": "MB_IMPASSABLE_NORTHEAST", "UP_LEFT_WALL": "MB_IMPASSABLE_NORTHWEST"}
 SIDE_BUOYS = {w.replace("WALL", "BUOY") for w in SIDE_WALLS}
 
+# Direction name -> (dx, dy, Emerald ledge behaviour for the tile jumped over).
+HOP_STEP = {"DOWN": (0, 1, "MB_JUMP_SOUTH"), "UP": (0, -1, "MB_JUMP_NORTH"),
+            "LEFT": (-1, 0, "MB_JUMP_WEST"), "RIGHT": (1, 0, "MB_JUMP_EAST")}
+
+
+def hop_directions(name):
+    """Directions a Crystal hop tile jumps in: HOP_DOWN_LEFT hops both down and left."""
+    if not name or not name.startswith("HOP_"):
+        return []
+    return name[len("HOP_"):].split("_")
+
+
 def behavior_for(name):
     """Emerald behaviour for a Crystal collision constant name (without COLL_)."""
     if name is None:
@@ -152,12 +169,8 @@ def behavior_for(name):
         return "MB_POND_WATER"
     if name.startswith("ICE"):
         return "MB_ICE"
-    hops = {"HOP_DOWN": "MB_JUMP_SOUTH", "HOP_UP": "MB_JUMP_NORTH", "HOP_LEFT": "MB_JUMP_WEST",
-            "HOP_RIGHT": "MB_JUMP_EAST", "HOP_DOWN_LEFT": "MB_JUMP_SOUTHWEST",
-            "HOP_DOWN_RIGHT": "MB_JUMP_SOUTHEAST", "HOP_UP_LEFT": "MB_JUMP_NORTHWEST",
-            "HOP_UP_RIGHT": "MB_JUMP_NORTHEAST"}
-    if name in hops:
-        return hops[name]
+    if name.startswith("HOP_"):
+        return "MB_NORMAL"  # the jump goes on the ledge tile beside it: see hop_directions()
     if name in SIDE_WALLS:
         return SIDE_WALLS[name]
     carpets = {"WARP_CARPET_DOWN": "MB_SOUTH_ARROW_WARP", "WARP_CARPET_UP": "MB_NORTH_ARROW_WARP",
@@ -668,6 +681,7 @@ class TilesetBuilder:
         self.quad = []  # block -> [metatile id for TL, TR, BL, BR]
         self.quad_kind = []  # block -> [land/water/wall per quadrant]
         self.quad_coll = []  # block -> Crystal collision value per quadrant
+        self.em_behaviors, self.index = em_behaviors, index
         for b in range(n_blocks):
             blk = meta[b * 16:(b + 1) * 16]
             cv = coll[b] if b < len(coll) else [0, 0, 0, 0]
@@ -701,6 +715,17 @@ class TilesetBuilder:
         if anims:
             self.anim_period = period
             self.anims = {1 + t: frames for t, frames in anims.items()}
+
+    def with_behavior(self, metatile, behavior):
+        """Id of a metatile drawn like `metatile` but with another behaviour, added if new.
+        Layouts ask for these (ledges), so tilesets are written after the layouts."""
+        beh = self.em_behaviors[behavior]
+        key = (self.metatiles[metatile], beh)
+        if key not in self.index:
+            self.index[key] = len(self.metatiles)
+            self.metatiles.append(self.metatiles[metatile])
+            self.attrs.append(beh | (1 << 12))
+        return self.index[key]
 
     def metatile_bytes(self, mts):
         out = bytearray()
@@ -980,6 +1005,7 @@ def main():
 
     # 4. layouts: one per (block file, tileset, variant)
     layout_of, new_layouts, seen, cut_trees = {}, [], {}, {}
+    ledges, unconverted_hops = 0, []
     for m in sorted(chosen, key=lambda m: m["const"]):
         key = layout_key[m["const"]]
         if key in seen:
@@ -994,6 +1020,7 @@ def main():
         w, h = m["size"]
         blk = key[0].read_bytes()
         cells = [0] * (4 * w * h)
+        crystal = [None] * (4 * w * h)  # Crystal collision name per step
         cut = dict(cr.field_blocks["cut"].get(m["tileset"], []))
         cut_trees[lid] = []
         for by in range(h):
@@ -1010,6 +1037,24 @@ def main():
                         cut_trees[lid].append((x, y))
                     coll, elev = CELL_KIND[b.quad_kind[src][q]]
                     cells[y * 2 * w + x] = b.quad[src][q] | (coll << 10) | (elev << 12)
+                    crystal[y * 2 * w + x] = cr.coll_name.get(b.quad_coll[src][q])
+        # Ledges: the wall next to each hop tile, in the hop direction, becomes the Emerald
+        # ledge. Crystal only hops when the step itself fails, so a hop tile facing open
+        # ground (or water, or the map edge) is left as floor and reported.
+        jumps = {}
+        for i, cname in enumerate(crystal):
+            for d in hop_directions(cname):
+                dx, dy, beh = HOP_STEP[d]
+                tx, ty = i % (2 * w) + dx, i // (2 * w) + dy
+                t = ty * 2 * w + tx
+                if not (0 <= tx < 2 * w and 0 <= ty < 2 * h) or (cells[t] >> 10) & 3 != 1 \
+                        or (cells[t] >> 12) != 0 or behavior_for(crystal[t]) != "MB_NORMAL":
+                    unconverted_hops.append(f"{name} ({i % (2 * w)}, {i // (2 * w)}) {cname} {d}")
+                elif jumps.setdefault(t, beh) != beh:
+                    raise SystemExit(f"{name}: the wall at ({tx}, {ty}) is a ledge in two directions")
+        for t, beh in jumps.items():
+            cells[t] = b.with_behavior(cells[t] & 0x3FF, beh) | (cells[t] & 0xFC00)
+        ledges += len(jumps)
         map_overrides.patch_layout(name, cells, 2 * w)
         d = REPO / "data/layouts" / name
         d.mkdir(parents=True, exist_ok=True)
@@ -1032,7 +1077,7 @@ def main():
     em_layouts["layouts"] = kept[:at] + new_layouts + kept[at:]
     layouts_path.write_text(json.dumps(em_layouts, indent=2) + "\n")
 
-    # Tilesets.
+    # Tilesets are written now that the layouts have asked for their ledge metatiles.
     made = []
     for b in builders.values():
         made += b.write()
@@ -1178,6 +1223,9 @@ def main():
     for b in builders.values():
         print(f"  {b.sym}: {len(b.metatiles)} metatiles, {len(b.variants)} variants")
     print(f"warps looped back (destination not imported): {dropped_warps}; connections dropped: {dropped_conns}")
+    print(f"ledges: {ledges} wall tiles given a jump behaviour")
+    for hop in unconverted_hops:
+        print(f"  hop tile left as plain floor (nothing to jump over): {hop}")
     if missing_music:
         print(f"no converted song for {sorted(missing_music)}; using placeholders")
     renamed = sorted(v for k, v in map_name.items() if v != cr.maps[k]["name"])
