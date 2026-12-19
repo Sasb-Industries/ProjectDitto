@@ -45,6 +45,11 @@
 #endif
 
 // Uncomment to fix some identified minor bugs
+// Project Ditto: hooks that let tools/ditto/test/ drive the game from a headless emulator
+// (start a game instantly, set flags, give items and Pokemon, warp). They do nothing
+// unless an emulator script writes a magic value into gDittoTest. Comment out for release.
+#define DITTO_TEST_HOOKS
+
 //#define BUGFIX
 
 // Various undefined behavior bugs may or may not prevent compilation with

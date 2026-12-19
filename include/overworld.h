@@ -155,4 +155,35 @@ bool32 Overworld_SendKeysToLinkIsRunning(void);
 bool32 IsSendingKeysOverCable(void);
 void ClearLinkPlayerObjectEvents(void);
 
+#ifdef DITTO_TEST_HOOKS
+// Project Ditto: see the test hooks in src/overworld.c.
+#define DITTO_TEST_MAGIC 0xD1770E57
+
+enum
+{
+    DITTO_TEST_NONE,
+    DITTO_TEST_SET_FLAG,
+    DITTO_TEST_CLEAR_FLAG,
+    DITTO_TEST_SET_VAR,
+    DITTO_TEST_GIVE_ITEM,
+    DITTO_TEST_GIVE_MON,
+    DITTO_TEST_WARP,
+    DITTO_TEST_CLEAR_PARTY,
+    DITTO_TEST_GET_FLAG,  // args[1] = FlagGet(args[0])
+    DITTO_TEST_GET_VAR,   // args[1] = VarGet(args[0])
+    DITTO_TEST_NEW_GAME = 0xFF, // handled at the copyright screen
+};
+
+struct DittoTestMailbox
+{
+    u32 magic;
+    u16 cmd;
+    u16 done; // counts commands run
+    u16 args[6];
+};
+
+extern struct DittoTestMailbox gDittoTest;
+void CB2_DittoTestNewGame(void);
+#endif
+
 #endif // GUARD_OVERWORLD_H

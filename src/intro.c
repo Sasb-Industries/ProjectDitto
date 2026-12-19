@@ -1,4 +1,5 @@
 #include "global.h"
+#include "overworld.h"
 #include "main.h"
 #include "palette.h"
 #include "scanline_effect.h"
@@ -1156,6 +1157,14 @@ void CB2_InitCopyrightScreenAfterBootup(void)
             Sav2_ClearSetDefault();
         SetPokemonCryStereo(gSaveBlock2Ptr->optionsSound);
         InitHeap(gHeap, HEAP_SIZE);
+#ifdef DITTO_TEST_HOOKS
+        // Project Ditto: a test script asked to skip the intro and start a game.
+        if (gDittoTest.magic == DITTO_TEST_MAGIC && gDittoTest.cmd == DITTO_TEST_NEW_GAME)
+        {
+            ResetTasks();
+            SetMainCallback2(CB2_DittoTestNewGame);
+        }
+#endif
     }
 }
 
