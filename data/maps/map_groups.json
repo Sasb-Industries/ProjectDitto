@@ -77,7 +77,8 @@
     "gMapGroup_JohtoCianwood",
     "gMapGroup_JohtoViridian",
     "gMapGroup_JohtoNewBark",
-    "gMapGroup_JohtoCherrygrove"
+    "gMapGroup_JohtoCherrygrove",
+    "gMapGroup_DittoSeaLink"
   ],
   "gMapGroup_TownsAndRoutes": [
     "PetalburgCity",
@@ -1239,6 +1240,9 @@
     "MrPokemonsHouse",
     "Route31VioletGate"
   ],
+  "gMapGroup_DittoSeaLink": [
+    "Route135"
+  ],
   "connections_include_order": [
     "LittlerootTown",
     "OldaleTown",
@@ -1375,6 +1379,7 @@
     "NewBarkTown",
     "Route30",
     "Route31",
-    "CherrygroveCity"
+    "CherrygroveCity",
+    "Route135"
   ]
 }

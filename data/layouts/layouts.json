@@ -7870,6 +7870,16 @@
       "secondary_tileset": "gTileset_JohtoTraditionalHouse_Indoor",
       "border_filepath": "data/layouts/WiseTriosRoom/border.bin",
       "blockdata_filepath": "data/layouts/WiseTriosRoom/map.bin"
+    },
+    {
+      "id": "LAYOUT_ROUTE135",
+      "name": "Route135_Layout",
+      "width": 48,
+      "height": 30,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Dewford",
+      "border_filepath": "data/layouts/Route135/border.bin",
+      "blockdata_filepath": "data/layouts/Route135/map.bin"
     }
   ]
 }
