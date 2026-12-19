@@ -32,6 +32,8 @@ How Game Boy Color data becomes GBA data:
 
 Safe to re-run: generated sections are replaced, not duplicated, and hand-added
 object_events, coord_events, bg_events and scripts.inc are kept.
+Hand-made changes to imported layouts and warps live in
+tools/ditto/map_overrides.py and are re-applied on every run.
 """
 import json
 import re
@@ -40,6 +42,8 @@ import sys
 from pathlib import Path
 
 from PIL import Image
+
+import map_overrides  # hand-made changes re-applied on every run (tools/ditto/map_overrides.py)
 
 REPO = Path(__file__).resolve().parents[2]
 PREFIX = "Johto"
@@ -986,6 +990,7 @@ def main():
                         cut_trees[lid].append((x, y))
                     coll, elev = CELL_KIND[b.quad_kind[src][q]]
                     cells[y * 2 * w + x] = b.quad[src][q] | (coll << 10) | (elev << 12)
+        map_overrides.patch_layout(name, cells, 2 * w)
         d = REPO / "data/layouts" / name
         d.mkdir(parents=True, exist_ok=True)
         (d / "map.bin").write_bytes(struct.pack(f"<{len(cells)}H", *cells))
@@ -1064,6 +1069,7 @@ def main():
             else:  # leads to a map we did not import: loop back so warp ids stay stable
                 warps.append({"x": x, "y": y, "elevation": 0, "dest_map": map_id[c], "dest_warp_id": str(i)})
                 dropped_warps += 1
+        map_overrides.patch_warps(map_name[c], warps)
         outdoor = m["env"] in ("TOWN", "ROUTE")
         out = {
             "id": map_id[c], "name": map_name[c], "layout": layout_of[c], "music": music,

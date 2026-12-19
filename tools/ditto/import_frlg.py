@@ -16,7 +16,9 @@ overflow (128 tiles, 128 metatiles, palette 6) followed by the FireRed
 secondary". Every tile, metatile and palette index then stays identical and
 map.bin files can be copied unchanged.
 
-Safe to re-run: generated sections are replaced, not duplicated.
+Safe to re-run: generated sections are replaced, not duplicated. Hand-made changes
+to imported layouts and warps live in tools/ditto/map_overrides.py and are
+re-applied on every run.
 """
 import json
 import re
@@ -26,6 +28,8 @@ import sys
 from pathlib import Path
 
 from PIL import Image
+
+import map_overrides  # hand-made changes re-applied on every run (tools/ditto/map_overrides.py)
 
 REPO = Path(__file__).resolve().parents[2]
 PREFIX = "Kanto"
@@ -367,6 +371,10 @@ def main():
         dst = REPO / "data/layouts" / layout_dir[lid]
         dst.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(frlg / l["blockdata_filepath"], dst / "map.bin")
+        if layout_dir[lid] in map_overrides.LAYOUT_PATCHES:
+            raw = (dst / "map.bin").read_bytes()
+            cells = map_overrides.patch_layout(layout_dir[lid], list(struct.unpack(f"<{len(raw) // 2}H", raw)), l["width"])
+            (dst / "map.bin").write_bytes(struct.pack(f"<{len(cells)}H", *cells))
         bw, bh = l.get("border_width", 2), l.get("border_height", 2)
         border = list(struct.unpack(f"<{bw * bh}H", (frlg / l["border_filepath"]).read_bytes()[: bw * bh * 2]))
         cells = [border[(y % bh) * bw + (x % bw)] for y in range(2) for x in range(2)]
@@ -404,6 +412,7 @@ def main():
                 w["dest_map"], w["dest_warp_id"] = map_id[mid], str(i)
                 dropped_warps += 1
             warps.append(w)
+        map_overrides.patch_warps(map_name[mid], warps)
         out = {
             "id": map_id[mid], "name": map_name[mid], "layout": layout_id[m["layout"]],
             "music": music, "region_map_section": m["region_map_section"],
