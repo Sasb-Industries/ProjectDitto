@@ -1244,7 +1244,8 @@
     "Route135",
     "TidalHollow_East",
     "TidalHollow_Hall",
-    "TidalHollow_West"
+    "TidalHollow_West",
+    "Route21_TidalIsle"
   ],
   "connections_include_order": [
     "LittlerootTown",
@@ -1383,6 +1384,7 @@
     "Route30",
     "Route31",
     "CherrygroveCity",
-    "Route135"
+    "Route135",
+    "Route21_TidalIsle"
   ]
 }

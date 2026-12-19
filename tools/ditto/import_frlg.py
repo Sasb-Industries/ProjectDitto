@@ -101,6 +101,28 @@ BEHAVIOR_OVERRIDES = {
 BATTLE_SCENES = {"MAP_BATTLE_SCENE_NORMAL", "MAP_BATTLE_SCENE_GYM"}
 WEATHER = {"WEATHER_FOG_HORIZONTAL": "WEATHER_FOG_HORIZONTAL"}
 
+# Hand-made changes to imported maps. The import overwrites map.bin files and
+# connections, so these are re-applied on every run instead of being lost.
+# Keys are this repo's layout and map ids (after any renaming).
+#
+# Hoenn-Kanto sea link (docs/ditto/route.md): a gap in Route 21's west rock
+# line at (1-2, 32-33) lets the player surf west onto Route21_TidalIsle, a
+# hand-made map outside the Kanto groups that holds the Tidal Hollow cave mouth.
+WATER_ROUTE21 = 0x12B | (1 << 12)  # Kanto sea water, no collision, elevation 1
+TILE_PATCHES = {  # layout id -> [((x, y), raw map.bin value)]
+    "LAYOUT_ROUTE21_NORTH": [((x, y), WATER_ROUTE21) for y in (32, 33) for x in (1, 2)],
+}
+EXTRA_CONNECTIONS = {  # map id -> connections appended to the imported ones
+    "MAP_ROUTE21_NORTH": [{"map": "MAP_ROUTE21_TIDAL_ISLE", "offset": 22, "direction": "left"}],
+}
+
+
+def apply_tile_patches(path, width, patches):
+    data = bytearray(path.read_bytes())
+    for (x, y), value in patches:
+        struct.pack_into("<H", data, (y * width + x) * 2, value)
+    path.write_bytes(bytes(data))
+
 
 def snake(name):
     return re.sub(r"(?<=[a-z0-9])(?=[A-Z])", "_", name).lower()
@@ -367,6 +389,7 @@ def main():
         dst = REPO / "data/layouts" / layout_dir[lid]
         dst.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(frlg / l["blockdata_filepath"], dst / "map.bin")
+        apply_tile_patches(dst / "map.bin", l["width"], TILE_PATCHES.get(layout_id[lid], []))
         bw, bh = l.get("border_width", 2), l.get("border_height", 2)
         border = list(struct.unpack(f"<{bw * bh}H", (frlg / l["border_filepath"]).read_bytes()[: bw * bh * 2]))
         cells = [border[(y % bh) * bw + (x % bw)] for y in range(2) for x in range(2)]
@@ -395,6 +418,7 @@ def main():
                 conns.append({"map": map_id[c["map"]], "offset": c["offset"], "direction": c["direction"]})
             else:
                 dropped_conns += 1
+        conns += EXTRA_CONNECTIONS.get(map_id[mid], [])
         warps = []
         for i, w in enumerate(m["warp_events"]):
             w = dict(w)
@@ -441,7 +465,7 @@ def main():
         rebuilt[key] = [map_name[i] for i in ids]
         rebuilt["group_order"].append(key)
         all_names += rebuilt[key]
-        order += [map_name[i] for i in ids if fr_maps[i].get("connections")]
+        order += [map_name[i] for i in ids if fr_maps[i].get("connections") or map_id[i] in EXTRA_CONNECTIONS]
     rebuilt["connections_include_order"] = order
     em_groups_path.write_text(json.dumps(rebuilt, indent=2) + "\n")
 
