@@ -136,6 +136,9 @@ gStdScripts_End::
 	.include "data/maps/TidalHollow_Hall/scripts.inc"
 	.include "data/maps/TidalHollow_West/scripts.inc"
 	.include "data/maps/Route21_TidalIsle/scripts.inc"
+@ Project Ditto: railway stations for Saffron and Mauville (gMapGroup_DittoRailway)
+	.include "data/maps/SaffronCity_RailwayStation/scripts.inc"
+	.include "data/maps/MauvilleCity_RailwayStation/scripts.inc"
 	.include "data/maps/Route107/scripts.inc"
 	.include "data/maps/Route108/scripts.inc"
 	.include "data/maps/Route109/scripts.inc"
@@ -1060,6 +1063,7 @@ Common_EventScript_LegendaryFlewAway::
 	.include "data/scripts/move_tutors.inc"
 	.include "data/scripts/trainer_hill.inc"
 	.include "data/scripts/test_signpost.inc"
+	.include "data/scripts/ditto_railway.inc"
 	.include "data/text/frontier_brain.inc"
 	.include "data/text/save.inc"
 	.include "data/text/birch_speech.inc"

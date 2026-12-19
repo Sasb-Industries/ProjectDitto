@@ -231,6 +231,13 @@
       "elevation": 0,
       "dest_map": "MAP_MAUVILLE_CITY_HOUSE2",
       "dest_warp_id": "0"
+    },
+    {
+      "x": 37,
+      "y": 15,
+      "elevation": 0,
+      "dest_map": "MAP_MAUVILLE_CITY_RAILWAY_STATION",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],

@@ -78,7 +78,8 @@
     "gMapGroup_JohtoViridian",
     "gMapGroup_JohtoNewBark",
     "gMapGroup_JohtoCherrygrove",
-    "gMapGroup_DittoSeaLink"
+    "gMapGroup_DittoSeaLink",
+    "gMapGroup_DittoRailway"
   ],
   "gMapGroup_TownsAndRoutes": [
     "PetalburgCity",
@@ -1246,6 +1247,10 @@
     "TidalHollow_Hall",
     "TidalHollow_West",
     "Route21_TidalIsle"
+  ],
+  "gMapGroup_DittoRailway": [
+    "SaffronCity_RailwayStation",
+    "MauvilleCity_RailwayStation"
   ],
   "connections_include_order": [
     "LittlerootTown",

@@ -72,6 +72,24 @@ WARP_DESTINATIONS = {
 }
 
 
+# --------------------------------------------------------------- railway: Saffron station
+# The Goldenrod-Saffron-Mauville railway (docs/ditto/route.md). FireRed's Saffron
+# has no station; Crystal's stood in the north-west of the city. The doorless
+# house at the west end of the north-west row (x 17-20, y 10-14) gets the front
+# of its neighbour, Copycat's house (x 21-24), so it has a door at (18, 14).
+# That door is Saffron warp 15, into SaffronCity_RailwayStation (a hand-made map
+# in gMapGroup_DittoRailway, not touched by the importer).
+LAYOUT_PATCHES["SaffronCity"] = [
+    ("tiles", 17, 13, [
+        [0x06BE, 0x06BF, 0x06AF],
+        [0x06AE, 0x0684, 0x068C],
+    ]),
+]
+EXTRA_WARPS["SaffronCity"] = [
+    {"x": 18, "y": 14, "elevation": 0, "dest_map": "MAP_SAFFRON_CITY_RAILWAY_STATION", "dest_warp_id": "0"},  # warp 15
+]
+
+
 def patch_layout(name, cells, width):
     """Apply LAYOUT_PATCHES[name] to a layout's list of map.bin values, in place."""
     height = len(cells) // width
