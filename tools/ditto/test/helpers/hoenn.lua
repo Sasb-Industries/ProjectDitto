@@ -34,11 +34,8 @@ function facing()
 end
 
 -- True while the overworld is running (not a battle, menu or fade-out screen).
-local overworldCb2 = nil
 function overworld()
-    local cb2 = emu:read32(SYM.gMain + 4)
-    if overworldCb2 == nil then overworldCb2 = cb2 end
-    return cb2 == overworldCb2
+    return (emu:read32(SYM.gMain + 4) & ~1) == (sym("CB2_Overworld") & ~1)
 end
 
 -- Keeps wild Pokemon away: a Repel that lasts far longer than any test. The lead
@@ -84,7 +81,7 @@ function cross(dir, n)
 end
 
 -- Waits until the map changes (a warp) and the fade-in is over. Returns true if it did.
-function waitmap(m0, frames)
+function leftmap(m0, frames)
     for _ = 1, (frames or 600) do
         if map() ~= m0 then wait(90); return true end
         wait(1)

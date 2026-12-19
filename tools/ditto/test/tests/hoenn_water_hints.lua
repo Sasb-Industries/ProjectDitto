@@ -50,11 +50,11 @@ test(function()
     expect(inscript("EventScript_UseDive"), "with the badge, A offers Dive")
     local m = map()
     confirm(function() return map() ~= m end, 15)
-    expect(waitmap(m, 300) and at(C.MAP_UNDERWATER_ROUTE124), "and diving reaches Underwater Route 124 (" .. where() .. ")")
+    expect(leftmap(m, 300) and at(C.MAP_UNDERWATER_ROUTE124), "and diving reaches Underwater Route 124 (" .. where() .. ")")
     shot("hoenn_hint_05_underwater")
     m = map(); hold(KEY.B, 4); wait(60)
     confirm(function() return map() ~= m end, 15)
-    expect(waitmap(m, 300) and at(C.MAP_ROUTE124) and surfing(), "and B underwater surfaces again (" .. where() .. ")")
+    expect(leftmap(m, 300) and at(C.MAP_ROUTE124) and surfing(), "and B underwater surfaces again (" .. where() .. ")")
     dismiss()
 
     -- Waterfall: Route 119's falls north of (17,29).
