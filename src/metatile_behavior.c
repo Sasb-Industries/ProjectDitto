@@ -365,6 +365,14 @@ bool8 MetatileBehavior_IsTrickHouseSlipperyFloor(u8 metatileBehavior)
         return FALSE;
 }
 
+bool8 MetatileBehavior_IsRockClimbWall(u8 metatileBehavior)
+{
+    if (metatileBehavior == MB_ROCK_CLIMB_WALL)
+        return TRUE;
+    else
+        return FALSE;
+}
+
 bool8 MetatileBehavior_IsWhirlpool(u8 metatileBehavior)
 {
     if (metatileBehavior == MB_WHIRLPOOL)

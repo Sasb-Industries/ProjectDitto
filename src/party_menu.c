@@ -12,6 +12,7 @@
 #include "contest.h"
 #include "data.h"
 #include "decompress.h"
+#include "ditto_field_moves.h"
 #include "easy_chat.h"
 #include "event_data.h"
 #include "evolution_scene.h"
@@ -131,6 +132,7 @@ enum {
     FIELD_MOVE_MILK_DRINK,
     FIELD_MOVE_SOFT_BOILED,
     FIELD_MOVE_SWEET_SCENT,
+    FIELD_MOVE_ROCK_CLIMB,  // Project Ditto
     FIELD_MOVES_COUNT
 };
 
@@ -2614,7 +2616,7 @@ static void SetPartyMonFieldSelectionActions(struct Pokemon *mons, u8 slotId)
     // Add field moves to action list
     for (i = 0; i < MAX_MON_MOVES; i++)
     {
-        for (j = 0; sFieldMoves[j] != FIELD_MOVES_COUNT; j++)
+        for (j = 0; j < FIELD_MOVES_COUNT; j++) // Project Ditto: was a sentinel search, which broke once FIELD_MOVES_COUNT equalled MOVE_CUT
         {
             if (GetMonData(&mons[slotId], i + MON_DATA_MOVE1) == sFieldMoves[j])
             {

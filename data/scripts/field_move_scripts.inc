@@ -286,7 +286,7 @@ EventScript_FailSweetScent::
 Text_FailSweetScent:
 	.string "Looks like there's nothing here…$"
 
-@ Project Ditto: HM09 Whirlpool. Needs HM09 in the bag and a party Pokemon that can learn it.
+@ Project Ditto: HM09 Whirlpool. Needs HM09 in the bag, its badge, and a party Pokemon that knows or can learn it.
 EventScript_Whirlpool::
 	lockall
 	special DittoFindWhirlpoolUser
@@ -365,3 +365,47 @@ Text_MonDidHeadbutt:
 
 Text_HeadbuttNothing:
 	.string "Nope. Nothing...$"
+
+@ Project Ditto: HM10 Rock Climb. Runs when the player presses A facing a climbable wall
+@ (MB_ROCK_CLIMB_WALL, or an entry in src/data/ditto_rock_climb_spots.h).
+@ Needs HM10 in the bag, its badge, and a party Pokemon that knows or can learn it.
+EventScript_RockClimb::
+	lockall
+	special DittoFindRockClimbUser
+	goto_if_eq VAR_RESULT, PARTY_SIZE, EventScript_CantRockClimb
+	bufferpartymonnick STR_VAR_1, VAR_RESULT
+	setfieldeffectargument 0, VAR_RESULT
+	msgbox Text_WantToRockClimb, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, EventScript_EndRockClimb
+	msgbox Text_MonUsedRockClimb, MSGBOX_DEFAULT
+	closemessage
+	goto EventScript_DoRockClimb
+
+@ Rock Climb chosen from the party menu
+EventScript_UseRockClimb::
+	lockall
+
+EventScript_DoRockClimb::
+	special DittoStartFieldMoveShowMon
+	waitstate
+	special DittoStartRockClimb
+	waitstate
+	goto EventScript_EndRockClimb
+
+EventScript_CantRockClimb::
+	msgbox Text_CantRockClimb, MSGBOX_DEFAULT
+
+EventScript_EndRockClimb::
+	releaseall
+	end
+
+Text_CantRockClimb:
+	.string "The wall is very rocky…\n"
+	.string "A POKéMON may be able to climb it.$"
+
+Text_WantToRockClimb:
+	.string "The wall is very rocky…\n"
+	.string "Would you like to use ROCK CLIMB?$"
+
+Text_MonUsedRockClimb:
+	.string "{STR_VAR_1} used ROCK CLIMB!$"

@@ -192,6 +192,8 @@ gSpecials::
 	def_special DittoStartFieldMoveShowMon
 	def_special DittoClearWhirlpool
 	def_special DittoHeadbuttTree
+	def_special DittoFindRockClimbUser
+	def_special DittoStartRockClimb
 	def_special GabbyAndTyGetBattleNum
 	def_special GabbyAndTyAfterInterview
 	def_special GabbyAndTyBeforeInterview

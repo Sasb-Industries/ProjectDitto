@@ -2,6 +2,7 @@
 #include "battle_setup.h"
 #include "bike.h"
 #include "coord_event_weather.h"
+#include "ditto_field_moves.h"
 #include "daycare.h"
 #include "faraway_island.h"
 #include "event_data.h"
@@ -372,6 +373,8 @@ static const u8 *GetInteractedMetatileScript(struct MapPosition *position, u8 me
         return EventScript_TV;
     if (MetatileBehavior_IsHeadbuttTree(metatileBehavior) == TRUE)
         return EventScript_HeadbuttTree;
+    if (DittoIsRockClimbWallInFront(position->x, position->y, direction))
+        return EventScript_RockClimb;
     if (MetatileBehavior_IsPC(metatileBehavior) == TRUE)
         return EventScript_PC;
     if (MetatileBehavior_IsClosedSootopolisDoor(metatileBehavior) == TRUE)
