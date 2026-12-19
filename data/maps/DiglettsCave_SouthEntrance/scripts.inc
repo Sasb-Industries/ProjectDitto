@@ -8,10 +8,10 @@ DiglettsCave_SouthEntrance_EventScript_Digger::
 	lock
 	faceplayer
 	goto_if_unset FLAG_BADGE_JOHTO_8_GET, DiglettsCave_SouthEntrance_EventScript_DiggerNotYet
-	checkitem ITEM_HM11
-	goto_if_eq VAR_RESULT, TRUE, DiglettsCave_SouthEntrance_EventScript_DiggerAlreadyGave
+	goto_if_set FLAG_DITTO_RECEIVED_HM11, DiglettsCave_SouthEntrance_EventScript_DiggerAlreadyGave
 	msgbox DiglettsCave_SouthEntrance_Text_TakeDig, MSGBOX_DEFAULT
 	giveitem ITEM_HM11
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	setflag FLAG_DITTO_RECEIVED_HM11
 	msgbox DiglettsCave_SouthEntrance_Text_ExplainDig, MSGBOX_DEFAULT
 	release
