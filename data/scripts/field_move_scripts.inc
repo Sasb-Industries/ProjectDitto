@@ -409,3 +409,38 @@ Text_WantToRockClimb:
 
 Text_MonUsedRockClimb:
 	.string "{STR_VAR_1} used ROCK CLIMB!$"
+
+@ Project Ditto: HM11 Dig between soft-ground spots. Runs when the player presses A while
+@ standing on or facing a spot listed in src/data/ditto_dig_spots.h.
+@ Needs HM11 in the bag, its badge, and a party Pokemon that knows or can learn Dig.
+EventScript_DigSpot::
+	lockall
+	special DittoFindDigSpotUser
+	goto_if_eq VAR_RESULT, PARTY_SIZE, EventScript_CantDigSpot
+	bufferpartymonnick STR_VAR_1, VAR_RESULT
+	setfieldeffectargument 0, VAR_RESULT
+	msgbox Text_WantToDigSpot, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, EventScript_EndDigSpot
+	msgbox Text_MonUsedDig, MSGBOX_DEFAULT
+	closemessage
+	special DittoPrepareDigSpotWarp
+	dofieldeffect FLDEFF_USE_DIG
+	goto EventScript_EndDigSpot
+
+EventScript_CantDigSpot::
+	msgbox Text_CantDigSpot, MSGBOX_DEFAULT
+
+EventScript_EndDigSpot::
+	releaseall
+	end
+
+Text_CantDigSpot:
+	.string "The ground here is soft.\n"
+	.string "A POKéMON may be able to DIG through.$"
+
+Text_WantToDigSpot:
+	.string "The ground here is soft.\n"
+	.string "Would you like to use DIG?$"
+
+Text_MonUsedDig:
+	.string "{STR_VAR_1} used DIG!$"

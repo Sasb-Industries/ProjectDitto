@@ -3810,7 +3810,7 @@ const struct Item gItems[] =
         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
-    [ITEM_TM_DIG] =
+    [ITEM_TM_ROCK_SLIDE] =
     {
         .name = _("TM28"),
         .itemId = ITEM_TM28,
@@ -4177,6 +4177,18 @@ const struct Item gItems[] =
         .itemId = ITEM_HM10,
         .price = 0,
         .description = sHM10Desc,
+        .importance = 1,
+        .pocket = POCKET_TM_HM,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_TMHM,
+    },
+
+    [ITEM_HM_DIG] =
+    {
+        .name = _("HM11"),
+        .itemId = ITEM_HM11,
+        .price = 0,
+        .description = sHM11Desc,
         .importance = 1,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,

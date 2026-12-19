@@ -256,6 +256,10 @@ static const u8 *GetInteractionScript(struct MapPosition *position, u8 metatileB
     if (script != NULL)
         return script;
 
+    // Project Ditto: with nothing to interact with in front, A on a soft-ground spot offers Dig.
+    if (DittoIsPlayerOnDigSpot())
+        return EventScript_DigSpot;
+
     return NULL;
 }
 
@@ -375,6 +379,8 @@ static const u8 *GetInteractedMetatileScript(struct MapPosition *position, u8 me
         return EventScript_HeadbuttTree;
     if (DittoIsRockClimbWallInFront(position->x, position->y, direction))
         return EventScript_RockClimb;
+    if (DittoIsDigSpotAt(position->x, position->y))
+        return EventScript_DigSpot;
     if (MetatileBehavior_IsPC(metatileBehavior) == TRUE)
         return EventScript_PC;
     if (MetatileBehavior_IsClosedSootopolisDoor(metatileBehavior) == TRUE)

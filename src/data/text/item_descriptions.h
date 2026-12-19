@@ -1253,9 +1253,9 @@ static const u8 sTM27Desc[] = _(
     "powerful this move.");
 
 static const u8 sTM28Desc[] = _(
-    "Digs underground\n"
-    "the 1st turn, then\n"
-    "strikes next turn.");
+    "Hurls boulders at\n"
+    "the foe. May cause\n"
+    "flinching.");
 
 static const u8 sTM29Desc[] = _(
     "A powerful psychic\n"
@@ -1412,6 +1412,11 @@ static const u8 sHM10Desc[] = _(
     "A charging attack.\n"
     "Can scale rocky\n"
     "walls.");
+
+static const u8 sHM11Desc[] = _(
+    "Digs underground,\n"
+    "then strikes. Can\n"
+    "tunnel soft ground.");
 
 static const u8 sHM08Desc[] = _(
     "Dives underwater\n"

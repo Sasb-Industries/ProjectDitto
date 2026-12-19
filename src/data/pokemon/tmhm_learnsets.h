@@ -116,6 +116,7 @@ const union {
         .STRENGTH = TRUE,
         .ROCK_SMASH = TRUE,
         .ROCK_CLIMB = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_CHARMELEON] = { .learnset = {
@@ -143,6 +144,7 @@ const union {
         .STRENGTH = TRUE,
         .ROCK_SMASH = TRUE,
         .ROCK_CLIMB = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_CHARIZARD] = { .learnset = {
@@ -175,6 +177,7 @@ const union {
         .STRENGTH = TRUE,
         .ROCK_SMASH = TRUE,
         .ROCK_CLIMB = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_SQUIRTLE] = { .learnset = {
@@ -503,6 +506,7 @@ const union {
         .THIEF = TRUE,
         .SNATCH = TRUE,
         .STRENGTH = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_ARBOK] = { .learnset = {
@@ -528,6 +532,7 @@ const union {
         .THIEF = TRUE,
         .SNATCH = TRUE,
         .STRENGTH = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_PIKACHU] = { .learnset = {
@@ -607,6 +612,7 @@ const union {
         .STRENGTH = TRUE,
         .ROCK_SMASH = TRUE,
         .ROCK_CLIMB = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_SANDSLASH] = { .learnset = {
@@ -635,6 +641,7 @@ const union {
         .STRENGTH = TRUE,
         .ROCK_SMASH = TRUE,
         .ROCK_CLIMB = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_NIDORAN_F] = { .learnset = {
@@ -736,6 +743,7 @@ const union {
         .STRENGTH = TRUE,
         .ROCK_SMASH = TRUE,
         .ROCK_CLIMB = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_NIDORAN_M] = { .learnset = {
@@ -834,6 +842,7 @@ const union {
         .STRENGTH = TRUE,
         .ROCK_SMASH = TRUE,
         .ROCK_CLIMB = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_CLEFAIRY] = { .learnset = {
@@ -1248,6 +1257,7 @@ const union {
         .THIEF = TRUE,
         .CUT = TRUE,
         .ROCK_SMASH = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_DUGTRIO] = { .learnset = {
@@ -1271,6 +1281,7 @@ const union {
         .THIEF = TRUE,
         .CUT = TRUE,
         .ROCK_SMASH = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_MEOWTH] = { .learnset = {
@@ -1425,6 +1436,7 @@ const union {
         .STRENGTH = TRUE,
         .ROCK_SMASH = TRUE,
         .ROCK_CLIMB = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_PRIMEAPE] = { .learnset = {
@@ -1457,6 +1469,7 @@ const union {
         .STRENGTH = TRUE,
         .ROCK_SMASH = TRUE,
         .ROCK_CLIMB = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_GROWLITHE] = { .learnset = {
@@ -1712,6 +1725,7 @@ const union {
         .STRENGTH = TRUE,
         .ROCK_SMASH = TRUE,
         .ROCK_CLIMB = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_MACHOKE] = { .learnset = {
@@ -1739,6 +1753,7 @@ const union {
         .STRENGTH = TRUE,
         .ROCK_SMASH = TRUE,
         .ROCK_CLIMB = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_MACHAMP] = { .learnset = {
@@ -1767,6 +1782,7 @@ const union {
         .STRENGTH = TRUE,
         .ROCK_SMASH = TRUE,
         .ROCK_CLIMB = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_BELLSPROUT] = { .learnset = {
@@ -1909,6 +1925,7 @@ const union {
         .STRENGTH = TRUE,
         .ROCK_SMASH = TRUE,
         .ROCK_CLIMB = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_GRAVELER] = { .learnset = {
@@ -1934,6 +1951,7 @@ const union {
         .STRENGTH = TRUE,
         .ROCK_SMASH = TRUE,
         .ROCK_CLIMB = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_GOLEM] = { .learnset = {
@@ -1961,6 +1979,7 @@ const union {
         .STRENGTH = TRUE,
         .ROCK_SMASH = TRUE,
         .ROCK_CLIMB = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_PONYTA] = { .learnset = {
@@ -2428,6 +2447,7 @@ const union {
         .STRENGTH = TRUE,
         .ROCK_SMASH = TRUE,
         .ROCK_CLIMB = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_DROWZEE] = { .learnset = {
@@ -2665,6 +2685,7 @@ const union {
         .THIEF = TRUE,
         .STRENGTH = TRUE,
         .ROCK_SMASH = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_MAROWAK] = { .learnset = {
@@ -2695,6 +2716,7 @@ const union {
         .THIEF = TRUE,
         .STRENGTH = TRUE,
         .ROCK_SMASH = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_HITMONLEE] = { .learnset = {
@@ -2718,6 +2740,7 @@ const union {
         .THIEF = TRUE,
         .STRENGTH = TRUE,
         .ROCK_SMASH = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_HITMONCHAN] = { .learnset = {
@@ -2741,6 +2764,7 @@ const union {
         .THIEF = TRUE,
         .STRENGTH = TRUE,
         .ROCK_SMASH = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_LICKITUNG] = { .learnset = {
@@ -2780,6 +2804,7 @@ const union {
         .STRENGTH = TRUE,
         .ROCK_SMASH = TRUE,
         .ROCK_CLIMB = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_KOFFING] = { .learnset = {
@@ -2865,6 +2890,7 @@ const union {
         .STRENGTH = TRUE,
         .ROCK_SMASH = TRUE,
         .ROCK_CLIMB = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_RHYDON] = { .learnset = {
@@ -2902,6 +2928,7 @@ const union {
         .STRENGTH = TRUE,
         .ROCK_SMASH = TRUE,
         .ROCK_CLIMB = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_CHANSEY] = { .learnset = {
@@ -3009,6 +3036,7 @@ const union {
         .STRENGTH = TRUE,
         .ROCK_SMASH = TRUE,
         .ROCK_CLIMB = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_HORSEA] = { .learnset = {
@@ -3318,6 +3346,7 @@ const union {
         .CUT = TRUE,
         .STRENGTH = TRUE,
         .ROCK_SMASH = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_TAUROS] = { .learnset = {
@@ -3569,6 +3598,7 @@ const union {
         .WATERFALL = TRUE,
         .DIVE = TRUE,
         .WHIRLPOOL = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_OMASTAR] = { .learnset = {
@@ -3596,6 +3626,7 @@ const union {
         .WATERFALL = TRUE,
         .DIVE = TRUE,
         .WHIRLPOOL = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_KABUTO] = { .learnset = {
@@ -3623,6 +3654,7 @@ const union {
         .SURF = TRUE,
         .ROCK_SMASH = TRUE,
         .WATERFALL = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_KABUTOPS] = { .learnset = {
@@ -3655,6 +3687,7 @@ const union {
         .WATERFALL = TRUE,
         .DIVE = TRUE,
         .WHIRLPOOL = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_AERODACTYL] = { .learnset = {
@@ -3687,6 +3720,7 @@ const union {
         .FLY = TRUE,
         .STRENGTH = TRUE,
         .ROCK_SMASH = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_SNORLAX] = { .learnset = {
@@ -3722,6 +3756,7 @@ const union {
         .SURF = TRUE,
         .STRENGTH = TRUE,
         .ROCK_CLIMB = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_ARTICUNO] = { .learnset = {
@@ -4011,6 +4046,7 @@ const union {
         .DIVE = TRUE,
         .WHIRLPOOL = TRUE,
         .ROCK_CLIMB = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_CHIKORITA] = { .learnset = {
@@ -4162,6 +4198,7 @@ const union {
         .STRENGTH = TRUE,
         .ROCK_SMASH = TRUE,
         .ROCK_CLIMB = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_TOTODILE] = { .learnset = {
@@ -4191,6 +4228,7 @@ const union {
         .DIVE = TRUE,
         .WHIRLPOOL = TRUE,
         .ROCK_CLIMB = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_CROCONAW] = { .learnset = {
@@ -4223,6 +4261,7 @@ const union {
         .DIVE = TRUE,
         .WHIRLPOOL = TRUE,
         .ROCK_CLIMB = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_FERALIGATR] = { .learnset = {
@@ -4258,6 +4297,7 @@ const union {
         .DIVE = TRUE,
         .WHIRLPOOL = TRUE,
         .ROCK_CLIMB = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_SENTRET] = { .learnset = {
@@ -4907,6 +4947,7 @@ const union {
         .THIEF = TRUE,
         .STRENGTH = TRUE,
         .ROCK_SMASH = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_POLITOED] = { .learnset = {
@@ -5359,6 +5400,7 @@ const union {
         .ATTRACT = TRUE,
         .STRENGTH = TRUE,
         .ROCK_SMASH = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_FORRETRESS] = { .learnset = {
@@ -5383,6 +5425,7 @@ const union {
         .ATTRACT = TRUE,
         .STRENGTH = TRUE,
         .ROCK_SMASH = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_DUNSPARCE] = { .learnset = {
@@ -5417,6 +5460,7 @@ const union {
         .STRENGTH = TRUE,
         .ROCK_SMASH = TRUE,
         .ROCK_CLIMB = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_GLIGAR] = { .learnset = {
@@ -5445,6 +5489,7 @@ const union {
         .STRENGTH = TRUE,
         .ROCK_SMASH = TRUE,
         .ROCK_CLIMB = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_STEELIX] = { .learnset = {
@@ -5472,6 +5517,7 @@ const union {
         .STRENGTH = TRUE,
         .ROCK_SMASH = TRUE,
         .ROCK_CLIMB = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_SNUBBULL] = { .learnset = {
@@ -5548,6 +5594,7 @@ const union {
         .STRENGTH = TRUE,
         .ROCK_SMASH = TRUE,
         .ROCK_CLIMB = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_QWILFISH] = { .learnset = {
@@ -5619,6 +5666,7 @@ const union {
         .STRENGTH = TRUE,
         .FLASH = TRUE,
         .ROCK_SMASH = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_HERACROSS] = { .learnset = {
@@ -5646,6 +5694,7 @@ const union {
         .STRENGTH = TRUE,
         .ROCK_SMASH = TRUE,
         .ROCK_CLIMB = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_SNEASEL] = { .learnset = {
@@ -5739,6 +5788,7 @@ const union {
         .STRENGTH = TRUE,
         .ROCK_SMASH = TRUE,
         .ROCK_CLIMB = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_SLUGMA] = { .learnset = {
@@ -5759,6 +5809,7 @@ const union {
         .ATTRACT = TRUE,
         .OVERHEAT = TRUE,
         .ROCK_SMASH = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_MAGCARGO] = { .learnset = {
@@ -5784,6 +5835,7 @@ const union {
         .OVERHEAT = TRUE,
         .STRENGTH = TRUE,
         .ROCK_SMASH = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_SWINUB] = { .learnset = {
@@ -5810,6 +5862,7 @@ const union {
         .ATTRACT = TRUE,
         .STRENGTH = TRUE,
         .ROCK_SMASH = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_PILOSWINE] = { .learnset = {
@@ -5837,6 +5890,7 @@ const union {
         .ATTRACT = TRUE,
         .STRENGTH = TRUE,
         .ROCK_SMASH = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_CORSOLA] = { .learnset = {
@@ -5870,6 +5924,7 @@ const union {
         .STRENGTH = TRUE,
         .ROCK_SMASH = TRUE,
         .WHIRLPOOL = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_REMORAID] = { .learnset = {
@@ -5996,6 +6051,7 @@ const union {
         .CUT = TRUE,
         .FLY = TRUE,
         .ROCK_SMASH = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_HOUNDOUR] = { .learnset = {
@@ -6118,6 +6174,7 @@ const union {
         .ATTRACT = TRUE,
         .STRENGTH = TRUE,
         .ROCK_SMASH = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_PORYGON2] = { .learnset = {
@@ -6199,6 +6256,7 @@ const union {
         .THIEF = TRUE,
         .STRENGTH = TRUE,
         .ROCK_SMASH = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_HITMONTOP] = { .learnset = {
@@ -6222,6 +6280,7 @@ const union {
         .THIEF = TRUE,
         .STRENGTH = TRUE,
         .ROCK_SMASH = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_SMOOCHUM] = { .learnset = {
@@ -6328,6 +6387,7 @@ const union {
         .STRENGTH = TRUE,
         .ROCK_SMASH = TRUE,
         .ROCK_CLIMB = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_BLISSEY] = { .learnset = {
@@ -6483,6 +6543,7 @@ const union {
         .REST = TRUE,
         .ATTRACT = TRUE,
         .ROCK_SMASH = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_PUPITAR] = { .learnset = {
@@ -6506,6 +6567,7 @@ const union {
         .REST = TRUE,
         .ATTRACT = TRUE,
         .ROCK_SMASH = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_TYRANITAR] = { .learnset = {
@@ -6547,6 +6609,7 @@ const union {
         .STRENGTH = TRUE,
         .ROCK_SMASH = TRUE,
         .ROCK_CLIMB = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_LUGIA] = { .learnset = {
@@ -6847,6 +6910,7 @@ const union {
         .CUT = TRUE,
         .STRENGTH = TRUE,
         .ROCK_SMASH = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_COMBUSKEN] = { .learnset = {
@@ -6874,6 +6938,7 @@ const union {
         .STRENGTH = TRUE,
         .ROCK_SMASH = TRUE,
         .ROCK_CLIMB = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_BLAZIKEN] = { .learnset = {
@@ -6904,6 +6969,7 @@ const union {
         .STRENGTH = TRUE,
         .ROCK_SMASH = TRUE,
         .ROCK_CLIMB = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_MUDKIP] = { .learnset = {
@@ -6960,6 +7026,7 @@ const union {
         .DIVE = TRUE,
         .WHIRLPOOL = TRUE,
         .ROCK_CLIMB = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_SWAMPERT] = { .learnset = {
@@ -6993,6 +7060,7 @@ const union {
         .DIVE = TRUE,
         .WHIRLPOOL = TRUE,
         .ROCK_CLIMB = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_POOCHYENA] = { .learnset = {
@@ -7516,6 +7584,7 @@ const union {
         .FLASH = TRUE,
         .ROCK_SMASH = TRUE,
         .ROCK_CLIMB = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_WINGULL] = { .learnset = {
@@ -7765,6 +7834,7 @@ const union {
         .FLASH = TRUE,
         .ROCK_SMASH = TRUE,
         .ROCK_CLIMB = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_BALTOY] = { .learnset = {
@@ -7791,6 +7861,7 @@ const union {
         .REST = TRUE,
         .SKILL_SWAP = TRUE,
         .FLASH = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_CLAYDOL] = { .learnset = {
@@ -7820,6 +7891,7 @@ const union {
         .STRENGTH = TRUE,
         .FLASH = TRUE,
         .ROCK_SMASH = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_NOSEPASS] = { .learnset = {
@@ -7845,6 +7917,7 @@ const union {
         .STRENGTH = TRUE,
         .ROCK_SMASH = TRUE,
         .ROCK_CLIMB = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_TORKOAL] = { .learnset = {
@@ -7867,6 +7940,7 @@ const union {
         .STRENGTH = TRUE,
         .ROCK_SMASH = TRUE,
         .ROCK_CLIMB = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_SABLEYE] = { .learnset = {
@@ -7952,6 +8026,7 @@ const union {
         .WATERFALL = TRUE,
         .DIVE = TRUE,
         .WHIRLPOOL = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_LUVDISC] = { .learnset = {
@@ -8162,6 +8237,7 @@ const union {
         .ATTRACT = TRUE,
         .STRENGTH = TRUE,
         .ROCK_SMASH = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_VIBRAVA] = { .learnset = {
@@ -8187,6 +8263,7 @@ const union {
         .FLY = TRUE,
         .STRENGTH = TRUE,
         .ROCK_SMASH = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_FLYGON] = { .learnset = {
@@ -8216,6 +8293,7 @@ const union {
         .FLY = TRUE,
         .STRENGTH = TRUE,
         .ROCK_SMASH = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_MAKUHITA] = { .learnset = {
@@ -8240,6 +8318,7 @@ const union {
         .SURF = TRUE,
         .STRENGTH = TRUE,
         .ROCK_SMASH = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_HARIYAMA] = { .learnset = {
@@ -8266,6 +8345,7 @@ const union {
         .STRENGTH = TRUE,
         .ROCK_SMASH = TRUE,
         .ROCK_CLIMB = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_ELECTRIKE] = { .learnset = {
@@ -8334,6 +8414,7 @@ const union {
         .OVERHEAT = TRUE,
         .STRENGTH = TRUE,
         .ROCK_SMASH = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_CAMERUPT] = { .learnset = {
@@ -8360,6 +8441,7 @@ const union {
         .STRENGTH = TRUE,
         .ROCK_SMASH = TRUE,
         .ROCK_CLIMB = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_SPHEAL] = { .learnset = {
@@ -8387,6 +8469,7 @@ const union {
         .WATERFALL = TRUE,
         .DIVE = TRUE,
         .WHIRLPOOL = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_SEALEO] = { .learnset = {
@@ -8415,6 +8498,7 @@ const union {
         .WATERFALL = TRUE,
         .DIVE = TRUE,
         .WHIRLPOOL = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_WALREIN] = { .learnset = {
@@ -8444,6 +8528,7 @@ const union {
         .WATERFALL = TRUE,
         .DIVE = TRUE,
         .WHIRLPOOL = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_CACNEA] = { .learnset = {
@@ -8562,6 +8647,7 @@ const union {
         .REST = TRUE,
         .SKILL_SWAP = TRUE,
         .FLASH = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_SOLROCK] = { .learnset = {
@@ -8591,6 +8677,7 @@ const union {
         .SKILL_SWAP = TRUE,
         .OVERHEAT = TRUE,
         .FLASH = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_AZURILL] = { .learnset = {
@@ -8739,6 +8826,7 @@ const union {
         .ATTRACT = TRUE,
         .STRENGTH = TRUE,
         .ROCK_SMASH = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_MEDITITE] = { .learnset = {
@@ -8794,6 +8882,7 @@ const union {
         .STRENGTH = TRUE,
         .FLASH = TRUE,
         .ROCK_SMASH = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_SWABLU] = { .learnset = {
@@ -8907,6 +8996,7 @@ const union {
         .STRENGTH = TRUE,
         .FLASH = TRUE,
         .ROCK_SMASH = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_ROSELIA] = { .learnset = {
@@ -8960,6 +9050,7 @@ const union {
         .CUT = TRUE,
         .STRENGTH = TRUE,
         .ROCK_SMASH = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_VIGOROTH] = { .learnset = {
@@ -8996,6 +9087,7 @@ const union {
         .STRENGTH = TRUE,
         .ROCK_SMASH = TRUE,
         .ROCK_CLIMB = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_SLAKING] = { .learnset = {
@@ -9033,6 +9125,7 @@ const union {
         .STRENGTH = TRUE,
         .ROCK_SMASH = TRUE,
         .ROCK_CLIMB = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_GULPIN] = { .learnset = {
@@ -9169,6 +9262,7 @@ const union {
         .OVERHEAT = TRUE,
         .STRENGTH = TRUE,
         .ROCK_SMASH = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_EXPLOUD] = { .learnset = {
@@ -9202,6 +9296,7 @@ const union {
         .STRENGTH = TRUE,
         .ROCK_SMASH = TRUE,
         .ROCK_CLIMB = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_CLAMPERL] = { .learnset = {
@@ -9314,6 +9409,7 @@ const union {
         .FLASH = TRUE,
         .ROCK_SMASH = TRUE,
         .ROCK_CLIMB = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_SHUPPET] = { .learnset = {
@@ -9432,6 +9528,7 @@ const union {
         .STRENGTH = TRUE,
         .ROCK_SMASH = TRUE,
         .ROCK_CLIMB = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_RELICANTH] = { .learnset = {
@@ -9461,6 +9558,7 @@ const union {
         .WATERFALL = TRUE,
         .DIVE = TRUE,
         .WHIRLPOOL = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_ARON] = { .learnset = {
@@ -9488,6 +9586,7 @@ const union {
         .CUT = TRUE,
         .STRENGTH = TRUE,
         .ROCK_SMASH = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_LAIRON] = { .learnset = {
@@ -9516,6 +9615,7 @@ const union {
         .STRENGTH = TRUE,
         .ROCK_SMASH = TRUE,
         .ROCK_CLIMB = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_AGGRON] = { .learnset = {
@@ -9557,6 +9657,7 @@ const union {
         .STRENGTH = TRUE,
         .ROCK_SMASH = TRUE,
         .ROCK_CLIMB = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_CASTFORM] = { .learnset = {
@@ -9661,6 +9762,7 @@ const union {
         .SECRET_POWER = TRUE,
         .REST = TRUE,
         .ATTRACT = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_CRADILY] = { .learnset = {
@@ -9685,6 +9787,7 @@ const union {
         .ATTRACT = TRUE,
         .STRENGTH = TRUE,
         .ROCK_SMASH = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_ANORITH] = { .learnset = {
@@ -9707,6 +9810,7 @@ const union {
         .ATTRACT = TRUE,
         .CUT = TRUE,
         .ROCK_SMASH = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_ARMALDO] = { .learnset = {
@@ -9734,6 +9838,7 @@ const union {
         .STRENGTH = TRUE,
         .ROCK_SMASH = TRUE,
         .ROCK_CLIMB = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_RALTS] = { .learnset = {
@@ -9847,6 +9952,7 @@ const union {
         .CUT = TRUE,
         .STRENGTH = TRUE,
         .ROCK_SMASH = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_SHELGON] = { .learnset = {
@@ -9872,6 +9978,7 @@ const union {
         .CUT = TRUE,
         .STRENGTH = TRUE,
         .ROCK_SMASH = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_SALAMENCE] = { .learnset = {
@@ -9903,6 +10010,7 @@ const union {
         .STRENGTH = TRUE,
         .ROCK_SMASH = TRUE,
         .ROCK_CLIMB = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_BELDUM] = { .learnset = {
@@ -9935,6 +10043,7 @@ const union {
         .STRENGTH = TRUE,
         .FLASH = TRUE,
         .ROCK_SMASH = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_METAGROSS] = { .learnset = {
@@ -9965,6 +10074,7 @@ const union {
         .FLASH = TRUE,
         .ROCK_SMASH = TRUE,
         .ROCK_CLIMB = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_REGIROCK] = { .learnset = {
@@ -9992,6 +10102,7 @@ const union {
         .STRENGTH = TRUE,
         .ROCK_SMASH = TRUE,
         .ROCK_CLIMB = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_REGICE] = { .learnset = {
@@ -10019,6 +10130,7 @@ const union {
         .STRENGTH = TRUE,
         .ROCK_SMASH = TRUE,
         .ROCK_CLIMB = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_REGISTEEL] = { .learnset = {
@@ -10047,6 +10159,7 @@ const union {
         .STRENGTH = TRUE,
         .ROCK_SMASH = TRUE,
         .ROCK_CLIMB = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_KYOGRE] = { .learnset = {
@@ -10080,6 +10193,7 @@ const union {
         .WATERFALL = TRUE,
         .DIVE = TRUE,
         .WHIRLPOOL = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_GROUDON] = { .learnset = {
@@ -10116,6 +10230,7 @@ const union {
         .STRENGTH = TRUE,
         .ROCK_SMASH = TRUE,
         .ROCK_CLIMB = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_RAYQUAZA] = { .learnset = {
@@ -10156,6 +10271,7 @@ const union {
         .WATERFALL = TRUE,
         .DIVE = TRUE,
         .WHIRLPOOL = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_LATIAS] = { .learnset = {
@@ -10306,6 +10422,7 @@ const union {
         .STRENGTH = TRUE,
         .FLASH = TRUE,
         .ROCK_SMASH = TRUE,
+        .ROCK_SLIDE = TRUE,
     } },
 
     [SPECIES_CHIMECHO] = { .learnset = {
