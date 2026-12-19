@@ -147,3 +147,30 @@ function beaten(...)
         setflag(0x500 + trainerIds[name])
     end
 end
+
+-- Is the running script (or one it was called from, e.g. through msgbox) inside the
+-- script labelled `label`? The label's extent runs to the next symbol in the ROM, so
+-- this matches only the label's own commands, not scripts it jumps to.
+local sortedSyms = nil
+function inscript(label)
+    local start = sym(label)
+    if not sortedSyms then
+        sortedSyms = {}
+        for _, a in pairs(symCache) do sortedSyms[#sortedSyms + 1] = a end
+        table.sort(sortedSyms)
+    end
+    local stop = start + 0x1000
+    for _, a in ipairs(sortedSyms) do if a > start then stop = a; break end end
+    local ctx = sym("sGlobalScriptContext")
+    local p = emu:read32(ctx + 8)
+    if p >= start and p < stop then return true end
+    -- A return address may point just past the label's last command (a call at its end).
+    for i = 0, emu:read8(ctx) - 1 do
+        p = emu:read32(ctx + 12 + 4 * i)
+        if p > start and p <= stop then return true end
+    end
+    return false
+end
+
+-- Empties the party.
+function clearparty() cmd(7) end
