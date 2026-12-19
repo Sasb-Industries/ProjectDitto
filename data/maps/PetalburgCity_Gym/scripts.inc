@@ -320,7 +320,15 @@ PetalburgCity_Gym_EventScript_NormanPostBattle::
 	goto_if_eq VAR_RESULT, TRUE, PetalburgCity_Gym_EventScript_GiveEnigmaBerry
 	goto_if_unset FLAG_RECEIVED_TM_FACADE, PetalburgCity_Gym_EventScript_GiveFacade2
 	goto_if_set FLAG_SYS_GAME_CLEAR, PetalburgCity_Gym_EventScript_NoAmountOfTrainingIsEnough
+	goto_if_unset FLAG_DITTO_SEA_LINK_VISITED, PetalburgCity_Gym_EventScript_NormanRemindKanto
 	msgbox PetalburgCity_Gym_Text_DadGoingToKeepTraining, MSGBOX_DEFAULT
+	release
+	end
+
+@ Project Ditto: until the player has come out on the Kanto side of the sea
+@ link, Norman repeats where to go. Placeholder story text.
+PetalburgCity_Gym_EventScript_NormanRemindKanto::
+	msgbox PetalburgCity_Gym_Text_DadRemindKanto, MSGBOX_DEFAULT
 	release
 	end
 
@@ -379,6 +387,9 @@ PetalburgCity_Gym_EventScript_NormanBattle::
 	call PetalburgCity_Gym_EventScript_GiveFacade
 	delay 30
 	msgbox PetalburgCity_Gym_Text_DadHappyAndSad, MSGBOX_DEFAULT
+	@ Project Ditto: Norman sends the player to Kanto (docs/ditto/route.md,
+	@ "Leaving Hoenn"). Placeholder story text.
+	msgbox PetalburgCity_Gym_Text_DadSendToKanto, MSGBOX_DEFAULT
 	closemessage
 	delay 40
 	playse SE_DOOR
@@ -1279,6 +1290,34 @@ PetalburgCity_Gym_Text_DadHappyAndSad:
 	.string "express how upset I am…\p"
 	.string "But as a father, it makes me both\n"
 	.string "happy and a little sad. It's odd…$"
+
+PetalburgCity_Gym_Text_DadSendToKanto:
+	.string "DAD: {PLAYER}, there's something\n"
+	.string "I must tell you.\p"
+	.string "These storms have been getting worse.\n"
+	.string "A landslide has buried the road from\l"
+	.string "ROUTE 118 to ROUTE 119.\p"
+	.string "The WEATHER INSTITUTE has closed it.\n"
+	.string "Eastern HOENN is cut off for now.\p"
+	.string "And there's more. Not all of the\n"
+	.string "research stolen from DEVON was\l"
+	.string "ever recovered.\p"
+	.string "MR. STONE's people have traced it to\n"
+	.string "a buyer far away, in KANTO.\p"
+	.string "I want you to go there. Cross the sea\n"
+	.string "west of DEWFORD, and find PROFESSOR\l"
+	.string "OAK in PALLET TOWN.\p"
+	.string "He's an old friend of PROF. BIRCH.\n"
+	.string "He'll know what to do.\p"
+	.string "You'll need a POKéMON that can SURF\n"
+	.string "to make the crossing, though…$"
+
+PetalburgCity_Gym_Text_DadRemindKanto:
+	.string "DAD: {PLAYER}, remember. Cross the\n"
+	.string "sea west of DEWFORD, and find\l"
+	.string "PROFESSOR OAK in PALLET TOWN.\p"
+	.string "And go see your mother before you\n"
+	.string "leave. She worries, you know.$"
 
 PetalburgCity_Gym_Text_PleaseComeWithMe:
 	.string "Ah, there you are, {PLAYER}{KUN}!\p"
