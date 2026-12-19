@@ -177,10 +177,15 @@ def behavior_for(name):
                "WARP_CARPET_LEFT": "MB_WEST_ARROW_WARP", "WARP_CARPET_RIGHT": "MB_EAST_ARROW_WARP"}
     if name in carpets:
         return carpets[name]
-    if name.startswith("LADDER"):
-        return "MB_LADDER"
-    if name.startswith(("DOOR", "STAIRCASE", "CAVE", "WARP", "PIT")):
+    # Crystal walks the player one step south on arriving only at a door, staircase or cave
+    # mouth (DoPlayerMovement .warps in engine/overworld/player_movement.asm), as Emerald
+    # does at MB_NON_ANIMATED_DOOR. Its other warp tiles (pits, warp panels, ladders) leave
+    # the player standing where they land, often with a wall to the south; MB_LADDER warps
+    # on stepping and does the same.
+    if name in ("DOOR", "DOOR_79", "STAIRCASE", "CAVE"):
         return "MB_NON_ANIMATED_DOOR"
+    if name.startswith(("LADDER", "DOOR", "STAIRCASE", "CAVE", "WARP", "PIT")):
+        return "MB_LADDER"
     return {"COUNTER": "MB_COUNTER", "COUNTER_98": "MB_COUNTER", "BOOKSHELF": "MB_BOOKSHELF",
             "MART_SHELF": "MB_SHOP_SHELF"}.get(name, "MB_NORMAL")
 
