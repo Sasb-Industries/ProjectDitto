@@ -776,6 +776,32 @@ static const struct MenuAction MultichoiceList_Exit[] =
     {gText_Exit},
 };
 
+// Project Ditto: railway destinations (data/scripts/ditto_railway.inc)
+static const u8 sText_DittoRailway_Goldenrod[] = _("GOLDENROD");
+static const u8 sText_DittoRailway_Saffron[] = _("SAFFRON");
+static const u8 sText_DittoRailway_Mauville[] = _("MAUVILLE");
+
+static const struct MenuAction MultichoiceList_DittoRailwayFromGoldenrod[] =
+{
+    {sText_DittoRailway_Saffron},
+    {sText_DittoRailway_Mauville},
+    {gText_Cancel},
+};
+
+static const struct MenuAction MultichoiceList_DittoRailwayFromSaffron[] =
+{
+    {sText_DittoRailway_Goldenrod},
+    {sText_DittoRailway_Mauville},
+    {gText_Cancel},
+};
+
+static const struct MenuAction MultichoiceList_DittoRailwayFromMauville[] =
+{
+    {sText_DittoRailway_Goldenrod},
+    {sText_DittoRailway_Saffron},
+    {gText_Cancel},
+};
+
 struct MultichoiceListStruct
 {
     const struct MenuAction *list;
@@ -898,6 +924,9 @@ static const struct MultichoiceListStruct sMultichoiceLists[] =
     [MULTI_SLATEPORT_TENT_RULES]       = MULTICHOICE(MultichoiceList_SlateportTentRules),
     [MULTI_FALLARBOR_TENT_RULES]       = MULTICHOICE(MultichoiceList_FallarborTentRules),
     [MULTI_TAG_MATCH_TYPE]             = MULTICHOICE(MultichoiceList_TagMatchType),
+    [MULTI_DITTO_RAILWAY_FROM_GOLDENROD] = MULTICHOICE(MultichoiceList_DittoRailwayFromGoldenrod),
+    [MULTI_DITTO_RAILWAY_FROM_SAFFRON]   = MULTICHOICE(MultichoiceList_DittoRailwayFromSaffron),
+    [MULTI_DITTO_RAILWAY_FROM_MAUVILLE]  = MULTICHOICE(MultichoiceList_DittoRailwayFromMauville),
 };
 
 const u8 *const gStdStrings[] =
