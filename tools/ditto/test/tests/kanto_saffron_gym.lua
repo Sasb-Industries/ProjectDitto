@@ -18,7 +18,7 @@ test(function()
         step(dir)
         for _ = 1, 150 do if at(C.MAP_SAFFRON_CITY_GYM, tx, ty) then break end wait(1) end
         wait(60)
-        expect(at(C.MAP_SAFFRON_CITY_GYM, tx, ty) and incontrol(), "pad " .. i .. ": teleported to (" .. tx .. "," .. ty .. ") (" .. where() .. ")")
+        expect(at(C.MAP_SAFFRON_CITY_GYM, tx, ty) and hascontrol(), "pad " .. i .. ": teleported to (" .. tx .. "," .. ty .. ") (" .. where() .. ")")
         if i == 1 then shot("kanto_saffron_gym_after_pad1") end
     end
     expect(go(14, 12), "walked to below SABRINA (" .. where() .. ")")
@@ -27,5 +27,5 @@ test(function()
     shot("kanto_saffron_gym_sabrina")
     expect(dismiss() > 0 and flag(C.FLAG_BADGE_KANTO_6_GET), "SABRINA gives the MARSHBADGE")
     interact()
-    expect(dismiss() > 0 and incontrol(), "SABRINA speaks again")
+    expect(dismiss() > 0 and hascontrol(), "SABRINA speaks again")
 end)

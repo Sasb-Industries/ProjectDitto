@@ -11,7 +11,7 @@ local function useclimb(name)
     for i = 1, 30 do
         hold(KEY.B, 4); wait(16) -- "<MON> used ROCK CLIMB!"
         if i == 3 and name then shot(name .. "_mid") end
-        if incontrol() then break end
+        if hascontrol() then break end
     end
     wait(20)
 end
@@ -29,7 +29,7 @@ test(function()
     expect(dismiss() > 0, "and pressing A shows the climbable-wall hint")
     -- Running into it does nothing odd.
     hold(KEY.UP | KEY.B, 40); wait(20)
-    expect(at(C.MAP_ROUTE23, 13, 65) and incontrol(), "running into it changes nothing (" .. where() .. ")")
+    expect(at(C.MAP_ROUTE23, 13, 65) and hascontrol(), "running into it changes nothing (" .. where() .. ")")
 
     -- The columns that are not part of the climb are plain walls, even with the HM.
     giveitem(C.ITEM_HM10)
@@ -48,21 +48,21 @@ test(function()
     walk(KEY.UP, 1)
     useclimb("kanto_rock_climb_up")
     shot("kanto_rock_climb_landed")
-    expect(at(C.MAP_ROUTE23, 13, 61) and incontrol(), "climbed up to (13,61) (" .. where() .. ")")
+    expect(at(C.MAP_ROUTE23, 13, 61) and hascontrol(), "climbed up to (13,61) (" .. where() .. ")")
     -- After landing the player walks, talks and uses doors normally.
     expect(walk(KEY.UP, 2) == 2, "and walks on north (" .. where() .. ")")
     expect(go(5, 29), "walked to the Victory Road door (" .. where() .. ")")
     shot("kanto_rock_climb_victory_road_door")
-    expect(pushwarp(KEY.UP) and at(C.MAP_KANTO_VICTORY_ROAD_1F) and incontrol(), "and went into Victory Road (" .. where() .. ")")
+    expect(pushwarp(KEY.UP) and at(C.MAP_KANTO_VICTORY_ROAD_1F) and hascontrol(), "and went into Victory Road (" .. where() .. ")")
     shot("kanto_rock_climb_victory_road")
     pushwarp(KEY.DOWN)
-    expect(at(C.MAP_ROUTE23) and incontrol(), "and back out (" .. where() .. ")")
+    expect(at(C.MAP_ROUTE23) and hascontrol(), "and back out (" .. where() .. ")")
 
     -- Climbing down.
     expect(go(14, 61), "walked back to the top of the climb (" .. where() .. ")")
     face(KEY.DOWN)
     useclimb("kanto_rock_climb_down")
-    expect(at(C.MAP_ROUTE23, 14, 65) and incontrol(), "climbed down to (14,65) (" .. where() .. ")")
+    expect(at(C.MAP_ROUTE23, 14, 65) and hascontrol(), "climbed down to (14,65) (" .. where() .. ")")
     expect(walk(KEY.DOWN, 1) == 1, "and walks on south (" .. where() .. ")")
     shot("kanto_rock_climb_down_landed")
 
@@ -77,8 +77,8 @@ test(function()
     press(KEY.A, 1, 30); press(KEY.DOWN, 1, 20)
     shot("kanto_rock_climb_party_menu")
     press(KEY.A, 1, 60)
-    for _ = 1, 20 do if at(C.MAP_ROUTE23, 13, 61) and incontrol() then break end wait(30) end
-    expect(at(C.MAP_ROUTE23, 13, 61) and incontrol(), "Rock Climb from the party menu climbs the wall (" .. where() .. ")")
+    for _ = 1, 20 do if at(C.MAP_ROUTE23, 13, 61) and hascontrol() then break end wait(30) end
+    expect(at(C.MAP_ROUTE23, 13, 61) and hascontrol(), "Rock Climb from the party menu climbs the wall (" .. where() .. ")")
 
     -- On the Mach Bike: riding into the wall stops; Rock Climb carries player and bike over.
     giveitem(C.ITEM_MACH_BIKE)
@@ -87,8 +87,8 @@ test(function()
     press(KEY.SELECT, 1, 60)
     expect(emu:read8(SYM.gPlayerAvatar) & 2 ~= 0, "the player is on the Mach Bike")
     hold(KEY.UP, 60); wait(20)
-    expect(at(C.MAP_ROUTE23, 13, 65) and incontrol(), "riding into the rock face stops at it (" .. where() .. ")")
+    expect(at(C.MAP_ROUTE23, 13, 65) and hascontrol(), "riding into the rock face stops at it (" .. where() .. ")")
     useclimb()
     shot("kanto_rock_climb_bike")
-    expect(at(C.MAP_ROUTE23, 13, 61) and incontrol(), "and Rock Climb works on the bike (" .. where() .. ")")
+    expect(at(C.MAP_ROUTE23, 13, 61) and hascontrol(), "and Rock Climb works on the bike (" .. where() .. ")")
 end)

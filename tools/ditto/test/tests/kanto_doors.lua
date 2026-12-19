@@ -27,7 +27,7 @@ test(function()
         shot("kanto_door_" .. name .. "_in")
         if inside then
             local out = leavesouth()
-            expect(out and at(city, x, y + 1) and incontrol(),
+            expect(out and at(city, x, y + 1) and hascontrol(),
                 name .. ": the exit mat leads back out, one step below the door (" .. where() .. ")")
             wait(30)
             shot("kanto_door_" .. name .. "_out")

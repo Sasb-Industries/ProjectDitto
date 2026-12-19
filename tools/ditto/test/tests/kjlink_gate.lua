@@ -7,7 +7,7 @@ test(function()
     warp(C.MAP_ROUTE22, 9, 17)
     shot("kjlink_route22_gatehouse")
     expect(go(7, 17), "walked onto the gatehouse doorway (" .. where() .. ")")
-    expect(pushwarp(KEY.LEFT) and at(C.MAP_VICTORY_ROAD_GATE) and incontrol(), "pressing LEFT on it leads into the League gate (" .. where() .. ")")
+    expect(pushwarp(KEY.LEFT) and at(C.MAP_VICTORY_ROAD_GATE) and hascontrol(), "pressing LEFT on it leads into the League gate (" .. where() .. ")")
     shot("kjlink_gate_arrived")
 
     -- The Johto guard refuses without all seven badges and blocks the corridor.
@@ -46,11 +46,11 @@ test(function()
     expect(go(10, 16), "and the corridor south is open (" .. where() .. ")")
 
     -- The south door leads to Route 26 and back.
-    expect(pushwarp(KEY.DOWN) and at(C.MAP_ROUTE_26) and incontrol(), "the south door leads to Route 26 (" .. where() .. ")")
+    expect(pushwarp(KEY.DOWN) and at(C.MAP_ROUTE_26) and hascontrol(), "the south door leads to Route 26 (" .. where() .. ")")
     shot("kjlink_route26_arrived")
     local x26, y26 = pos()
     expect(x26 == 7 and (y26 == 5 or y26 == 6), "at Route 26 (7,5) or the step below it (" .. where() .. ")")
-    expect(go(7, 5) and pushwarp(KEY.UP) and at(C.MAP_VICTORY_ROAD_GATE) and incontrol(), "and Route 26's door leads back into the gate (" .. where() .. ")")
+    expect(go(7, 5) and pushwarp(KEY.UP) and at(C.MAP_VICTORY_ROAD_GATE) and hascontrol(), "and Route 26's door leads back into the gate (" .. where() .. ")")
     shot("kjlink_gate_from_route26")
 
     -- The guard stays gone after leaving and coming back.
@@ -59,7 +59,7 @@ test(function()
     -- The east room's exit mat (17,7)/(18,7) lies against its south wall, as in Crystal,
     -- and returns to Route 22 at the gatehouse doorway.
     expect(go(17, 7), "walked to the east exit (" .. where() .. ")")
-    expect(pushwarp(KEY.DOWN) and at(C.MAP_ROUTE22) and incontrol(), "the east exit leads back to Route 22 (" .. where() .. ")")
+    expect(pushwarp(KEY.DOWN) and at(C.MAP_ROUTE22) and hascontrol(), "the east exit leads back to Route 22 (" .. where() .. ")")
     local rx, ry = pos()
     expect(ry == 17 and (rx == 7 or rx == 8), "beside the gatehouse doorway (" .. where() .. ")")
     shot("kjlink_route22_back")

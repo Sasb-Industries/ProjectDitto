@@ -24,11 +24,11 @@ test(function()
     partymove(1, 1)
     shot("kanto_flash_menu")
     press(KEY.A, 1, 60)
-    for _ = 1, 20 do if incontrol() then break end hold(KEY.B, 4); wait(30) end
+    for _ = 1, 20 do if hascontrol() then break end hold(KEY.B, 4); wait(30) end
     wait(60)
     shot("kanto_rock_tunnel_lit")
     -- Emerald's Flash widens the light to level 1, not 0
-    expect(flashlevel() <= 1 and flag(C.FLAG_SYS_USE_FLASH) and at(C.MAP_ROCK_TUNNEL_1F) and incontrol(), "Flash lights it (flash level " .. flashlevel() .. ", " .. where() .. ")")
+    expect(flashlevel() <= 1 and flag(C.FLAG_SYS_USE_FLASH) and at(C.MAP_ROCK_TUNNEL_1F) and hascontrol(), "Flash lights it (flash level " .. flashlevel() .. ", " .. where() .. ")")
 
     -- Fly from Kanto opens the fly map; cancelling returns to the field.
     warp(C.MAP_PALLET_TOWN, 10, 10)
@@ -40,7 +40,7 @@ test(function()
     press(KEY.B, 1, 60)
     press(KEY.B, 1, 60)
     wait(60)
-    expect(at(C.MAP_PALLET_TOWN, 10, 10) and incontrol(), "the fly map opens and closes from Kanto (" .. where() .. ")")
+    expect(at(C.MAP_PALLET_TOWN, 10, 10) and hascontrol(), "the fly map opens and closes from Kanto (" .. where() .. ")")
     shot("kanto_fly_cancelled")
     -- The cursor starts on PALLET TOWN, drawn over the Hoenn map (known: there is no Kanto
     -- fly map yet). A there does nothing; B still leaves.
@@ -50,5 +50,5 @@ test(function()
     shot("kanto_fly_chosen")
     press(KEY.B, 1, 120); press(KEY.B, 1, 60); press(KEY.B, 1, 60)
     wait(60)
-    expect(at(C.MAP_PALLET_TOWN, 10, 10) and incontrol(), "pressing A on Pallet Town on the fly map does nothing and B leaves (" .. where() .. ")")
+    expect(at(C.MAP_PALLET_TOWN, 10, 10) and hascontrol(), "pressing A on Pallet Town on the fly map does nothing and B leaves (" .. where() .. ")")
 end)

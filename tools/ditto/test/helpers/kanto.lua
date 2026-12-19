@@ -1,4 +1,5 @@
--- Helpers for the Kanto and Kanto-Johto link tests.
+-- Helpers for the Kanto and Kanto-Johto link tests. Every helper file is loaded into
+-- every test, so names here must not clash with helpers/johto.lua.
 
 -- Waits up to n frames for the map to change from m0. Returns true if it did.
 function waitmapchange(m0, n)
@@ -11,7 +12,7 @@ end
 
 -- True if the player has control: the game takes a mailbox command (it only does so
 -- when the player could move) within 20 frames. Presses nothing.
-function incontrol()
+function hascontrol()
     for i = 1, 6 do emu:write16(SYM.gDittoTest + 8 + (i - 1) * 2, 0) end
     emu:write32(SYM.gDittoTest, 0xD1770E57)
     emu:write16(SYM.gDittoTest + 4, 8) -- GET_FLAG 0
@@ -41,7 +42,7 @@ end
 function enterdoor(city, x, y, interior)
     warp(city, x, y + 1)
     local ok = pushwarp(KEY.UP)
-    return ok and at(interior) and incontrol()
+    return ok and at(interior) and hascontrol()
 end
 
 -- Leaves an interior by its south exit mat: walks to (x, y) and presses down.
@@ -49,9 +50,6 @@ function leavesouth(x, y)
     if x then go(x, y) end
     return pushwarp(KEY.DOWN)
 end
-
--- Answers YES at a yes/no box (A) and then dismisses the rest with B.
-function yes() press(KEY.A, 1, 40) end
 
 -- Gives every Kanto badge from 1 to n.
 KANTO_BADGES = {C.FLAG_BADGE_KANTO_1_GET, C.FLAG_BADGE_KANTO_2_GET, C.FLAG_BADGE_KANTO_3_GET, C.FLAG_BADGE_KANTO_4_GET,
@@ -87,12 +85,12 @@ end
 
 -- Starts surfing on the water in direction `dir` (the player must stand beside it on
 -- land): turns, presses A, answers YES. Returns true if the player is surfing.
-function startsurf(dir)
+function surfon(dir)
     face(dir)
     interact()
     wait(170) -- the prompt prints slowly; A before the YES/NO box appears does nothing
     press(KEY.A, 1, 10)
-    for _ = 1, 300 do if surfing() and incontrol() then break end wait(1) end
+    for _ = 1, 300 do if surfing() and hascontrol() then break end wait(1) end
     if not surfing() then dismiss() end
     return surfing()
 end
@@ -107,7 +105,7 @@ function climbwaterfall()
     -- "<MON> used WATERFALL!" waits for a button; then the climb runs
     for _ = 1, 20 do
         local x, y = pos()
-        if y < y0 and incontrol() then break end
+        if y < y0 and hascontrol() then break end
         hold(KEY.B, 4); wait(30)
     end
     local x, y = pos()
@@ -159,7 +157,7 @@ function goany(tx, ty, opts)
             local nx, ny = x + d[1], y + d[2]
             local ok
             if not surfing() and cell(nx, ny) == "water" then
-                ok = startsurf(d[3])
+                ok = surfon(d[3])
                 if ok then local px, py = pos(); ok = (px == nx and py == ny) end
             else
                 ok = step(d[3])

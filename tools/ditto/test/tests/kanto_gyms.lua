@@ -27,7 +27,7 @@ test(function()
             expect(n > 0 and flag(badge), name .. ": the leader gives the badge")
             interact()
             shot("kanto_gym_" .. name .. "_second_talk")
-            expect(dismiss() > 0 and incontrol(), name .. ": the leader speaks again (already have it)")
+            expect(dismiss() > 0 and hascontrol(), name .. ": the leader speaks again (already have it)")
         end
     end
 end)
