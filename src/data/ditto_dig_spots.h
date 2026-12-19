@@ -42,4 +42,10 @@ static const struct DigSpotPair sDigSpotPairs[] =
     // {{MAP_GROUP(MAP_ROUTE118), MAP_NUM(MAP_ROUTE118), 40, 8},
     //  {MAP_GROUP(MAP_ROUTE119), MAP_NUM(MAP_ROUTE119), 20, 130},
     //  FLAG_DITTO_EAST_HOENN_OPEN},
+
+    // The buried road from Route 118 to Route 119 (docs/ditto/route.md). The spot is two
+    // tiles south of the storm debris; digging through opens eastern Hoenn for good.
+    {{MAP_GROUP(MAP_ROUTE118), MAP_NUM(MAP_ROUTE118), 58, 3},
+     {MAP_GROUP(MAP_ROUTE119), MAP_NUM(MAP_ROUTE119), 18, 136},
+     FLAG_DITTO_EAST_HOENN_OPEN},
 };
