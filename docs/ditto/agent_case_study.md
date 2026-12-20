@@ -36,12 +36,17 @@ One row per task. "First pass" means merged without the lead changing the worker
 | Task | Model | Level | What | Calls | Cost | First pass | Lead fix-up | Outcome |
 |---|---|---|---|---|---|---|---|---|
 | A1 | Opus | S4 | Area 1: Oak's lab, parcel, Route 22, Pewter, Brock, sea blockade | | | | | running |
-| A2 | Sonnet | S2–S3 | Area 2: Routes 3–4, Mt. Moon, Cerulean, Bill, Misty | | | | | running |
-| A3 | Sonnet | S3 | Area 3: Vermilion, S.S. Anne, Surge's trash cans | | | | | running |
-| A4 | Opus | S4 | Area 4: Rock Tunnel, Lavender, Tower, Celadon, Hideout, Erika | | | | | running |
+| A2 | Sonnet | S2–S3 | Area 2: Routes 3–4, Mt. Moon, Cerulean, Bill, Misty | 141 | $5.32 | yes | merge conflicts with A3 in shared files (not the worker's fault) | merged; 7 tests; did a tile-BFS reachability proof unasked in that form |
+| A3 | Sonnet | S3 | Area 3: Vermilion, S.S. Anne, Surge's trash cans | 165 | $5.72 | yes | none | merged; 5 tests; wrote two small C files (departure cutscene, can picker) |
+| A4 | Opus | S4 | Area 4: Rock Tunnel, Lavender, Tower, Celadon, Hideout, Erika | 260 | $18.91 | yes | merge conflicts with A2/A3 | merged; 10 tests; left three unfaithful pieces as clear questions (ghosts, Marowak, spinners) |
 | M1 | Sonnet | S1 | FireRed battle, encounter and wild music for Kanto | 66 | $1.55 | yes | none | merged 2026-12-19; 47/47 tests. Took a mid-task scope change (wild battles) by message without trouble. Said plainly what it did not test (encounter music, champion) |
+| A6 | Sonnet | S4 | Area 6: Saffron, Silph Co., Dojo, Sabrina (first S4 for Sonnet) | | | | | running |
+| G1 | Sonnet | S3 | Tower: unidentified ghosts, uncatchable Marowak, fog (engine battle change) | | | | | running |
+| P1 | Sonnet | S4 | FireRed spinner tiles: new behaviours, importer mapping, softlock check | | | | | running |
 | A5 | Sonnet | S3 | Area 5: Snorlax, Fuchsia, Koga, Cycling Road; Safari stand-in left as a question | | | | | running |
 
 ## Findings
 
 - **M1 (S1):** a contained engine change with a test it designed itself (reading the playing song from `gMPlayInfo_BGM` against `gSongTable`). It followed FireRed's mapping exactly and explained the two songs it left out on that ground instead of guessing. It also fixed an existing test (`kanto_wild`) that had been passing by luck of the random numbers, and said it had not found the underlying cause: a correct hypothesis-not-fact report.
+- **A2, A3 vs A4 (S2–S3 Sonnet vs S4 Opus):** all three accepted first pass with no fixes to the worker's own code. The Sonnet areas cost $5.3–5.7 each, the Opus area $18.9 for roughly twice the content, so Sonnet ran at about 55–60% of Opus's cost per unit of content here (below the NHL project's 20–30%, because these tasks are long: cache reads dominate after ~150 calls). Every worker's design questions were real questions, not things the brief had settled, except one (A2 asked whether the rival's evolved team was intended; Sasha had already accepted the teams).
+- **Parallel areas and shared files:** every area added its own mechanism to the same importer function (four merge rules) and its own block to `script_menu.h`. Each merge needed a hand resolution by the lead. A brief line naming the shared files and the existing mechanism to extend would have avoided most of it; the area 6 brief now does.
