@@ -1,11 +1,12 @@
 -- The Kanto HM givers: each is reached through its building's real door, gives its HM
 -- once, and only talks on a second visit. Dig's digger waits for Johto's eighth badge.
+-- The givers are FireRed's NPCs and some wander, so each is found by its sprite.
 local GIVERS = {
-    -- name, outside map, door x, door y, building, giver x, giver y, HM
-    {"flash", C.MAP_ROUTE2, 18, 46, C.MAP_ROUTE2_EAST_BUILDING, 4, 6, C.ITEM_HM05},
-    {"fly", C.MAP_ROUTE16, 10, 5, C.MAP_ROUTE16_HOUSE, 4, 2, C.ITEM_HM02},
-    {"strength", C.MAP_FUCHSIA_CITY, 33, 31, C.MAP_FUCHSIA_CITY_WARDENS_HOUSE, 3, 5, C.ITEM_HM04},
-    {"waterfall", C.MAP_CINNABAR_ISLAND, 8, 9, C.MAP_CINNABAR_ISLAND_POKEMON_LAB_ENTRANCE, 2, 4, C.ITEM_HM07},
+    -- name, outside map, door x, door y, building, giver's sprite, HM
+    {"flash", C.MAP_ROUTE2, 18, 46, C.MAP_ROUTE2_EAST_BUILDING, "KANTO_SCIENTIST", C.ITEM_HM05},
+    {"fly", C.MAP_ROUTE16, 10, 5, C.MAP_ROUTE16_HOUSE, "KANTO_WOMAN_1", C.ITEM_HM02},
+    {"strength", C.MAP_FUCHSIA_CITY, 33, 31, C.MAP_FUCHSIA_CITY_WARDENS_HOUSE, "KANTO_OLD_MAN_2", C.ITEM_HM04},
+    {"waterfall", C.MAP_CINNABAR_ISLAND, 8, 9, C.MAP_CINNABAR_ISLAND_POKEMON_LAB_ENTRANCE, "KANTO_SCIENTIST", C.ITEM_HM07},
 }
 
 test(function()
@@ -13,9 +14,9 @@ test(function()
     giveitem(C.ITEM_HM01)
     expect(hmcount(C.ITEM_HM01) == 1, "the bag reader sees HM01 once (" .. hmcount(C.ITEM_HM01) .. ")")
     for _, g in ipairs(GIVERS) do
-        local name, outside, dx, dy, inside, gx, gy, hm = table.unpack(g)
+        local name, outside, dx, dy, inside, sprite, hm = table.unpack(g)
         expect(enterdoor(outside, dx, dy, inside), name .. ": entered through the door (" .. where() .. ")")
-        expect(talkto(gx, gy), name .. ": reached the giver (" .. where() .. ")")
+        expect(keTalkToGfx(keGfx(sprite)), name .. ": reached the giver (" .. where() .. ")")
         local first = dismiss()
         shot("kanto_hm_" .. name)
         expect(hmcount(hm) == 1, name .. ": the HM is given (" .. hmcount(hm) .. ")")
