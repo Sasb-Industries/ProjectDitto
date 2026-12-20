@@ -37,19 +37,19 @@ TeamRocketBaseB2F_RocketElectrode3::
 	msgbox TeamRocketBaseB2F_RocketBaseLanceElectrodeDoneText_Placeholder, MSGBOX_NPC
 	end
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerGruntM17)
 TeamRocketBaseB2F_TrainerGruntM17::
-	msgbox TeamRocketBaseB2F_GruntM17SeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_GRUNTM_17, TeamRocketBaseB2F_GruntM17SeenText, TeamRocketBaseB2F_GruntM17BeatenText
+	msgbox TeamRocketBaseB2F_GruntM17AfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerGruntM18)
 TeamRocketBaseB2F_TrainerGruntM18::
-	msgbox TeamRocketBaseB2F_GruntM18SeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_GRUNTM_18, TeamRocketBaseB2F_GruntM18SeenText, TeamRocketBaseB2F_GruntM18BeatenText
+	msgbox TeamRocketBaseB2F_GruntM18AfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerGruntM19)
 TeamRocketBaseB2F_TrainerGruntM19::
-	msgbox TeamRocketBaseB2F_GruntM19SeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_GRUNTM_19, TeamRocketBaseB2F_GruntM19SeenText, TeamRocketBaseB2F_GruntM19BeatenText
+	msgbox TeamRocketBaseB2F_GruntM19AfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
 @ Project Ditto placeholder: needs hand script (conditional sign (BGEVENT_IFNOTSET); Crystal TeamRocketBaseB2FLockedDoor)
@@ -66,15 +66,44 @@ TeamRocketBaseB2F_RocketBaseLanceElectrodeDoneText_Placeholder:
 	.string "LANCE: That odd signal has finally\n"
 	.string "stopped.$"
 
-TeamRocketBaseB2F_GruntM17SeenText_Placeholder:
-	.string "The door won't open?$"
+TeamRocketBaseB2F_GruntM17SeenText:
+	.string "The door won't open?\p"
+	.string "Well, duh. It has to have a password\n"
+	.string "that only TEAM ROCKET knows.$"
 
-TeamRocketBaseB2F_GruntM18SeenText_Placeholder:
+TeamRocketBaseB2F_GruntM17BeatenText:
+	.string "What? I lost?$"
+
+TeamRocketBaseB2F_GruntM17AfterBattleText:
+	.string "Heh, I'm just a GRUNT.\p"
+	.string "I don't know the password. Too bad for\n"
+	.string "you.$"
+
+TeamRocketBaseB2F_GruntM18SeenText:
 	.string "Oh, a kid? I don't really like this, but\n"
 	.string "eliminate you I must.$"
 
-TeamRocketBaseB2F_GruntM19SeenText_Placeholder:
+TeamRocketBaseB2F_GruntM18BeatenText:
+	.string "I knew I'd lose…$"
+
+TeamRocketBaseB2F_GruntM18AfterBattleText:
+	.string "I got wiped out on the last mission by a\n"
+	.string "kid too.\p"
+	.string "When we were abducting POKéMON, this\n"
+	.string "kid with long red hair and mean- looking\l"
+	.string "eyes just creamed me…$"
+
+TeamRocketBaseB2F_GruntM19SeenText:
 	.string "You rotten little pest!$"
+
+TeamRocketBaseB2F_GruntM19BeatenText:
+	.string "Grrrr…$"
+
+TeamRocketBaseB2F_GruntM19AfterBattleText:
+	.string "Heh, only the boss knows the password\n"
+	.string "for that door.\p"
+	.string "Where's the boss? Who knows? Go look\n"
+	.string "for yourself.$"
 
 TeamRocketBaseB2F_RocketBaseDoorNoPasswordText_Placeholder:
 	.string "The door's closed…$"

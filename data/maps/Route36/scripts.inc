@@ -9,14 +9,14 @@
 Route36_MapScripts::
 	.byte 0
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerPsychicMark)
 Route36_TrainerPsychicMark::
-	msgbox Route36_PsychicMarkSeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_PSYCHIC_T_MARK, Route36_PsychicMarkSeenText, Route36_PsychicMarkBeatenText
+	msgbox Route36_PsychicMarkAfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerSchoolboyAlan1)
 Route36_TrainerSchoolboyAlan1::
-	msgbox Route36_SchoolboyAlan1SeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_SCHOOLBOY_ALAN1, Route36_SchoolboyAlan1SeenText, Route36_SchoolboyAlan1BeatenText
+	msgbox Route36_SchoolboyAlanBooksText, MSGBOX_AUTOCLOSE
 	end
 
 @ Project Ditto placeholder: needs hand script (static encounter: loadwildmon; Crystal SudowoodoScript)
@@ -68,12 +68,27 @@ Route36_TrainerTips1::
 	msgbox Route36_TrainerTips1Text, MSGBOX_SIGN
 	end
 
-Route36_PsychicMarkSeenText_Placeholder:
+Route36_PsychicMarkSeenText:
 	.string "I'm going to read your thoughts!$"
 
-Route36_SchoolboyAlan1SeenText_Placeholder:
+Route36_PsychicMarkBeatenText:
+	.string "I misread you!$"
+
+Route36_PsychicMarkAfterBattleText:
+	.string "I'd be strong if only I could tell what\n"
+	.string "my opponent was thinking.$"
+
+Route36_SchoolboyAlan1SeenText:
 	.string "Thanks to my studies, I'm ready for any\n"
 	.string "POKéMON!$"
+
+Route36_SchoolboyAlan1BeatenText:
+	.string "Oops! Computation error?$"
+
+Route36_SchoolboyAlanBooksText:
+	.string "Darn. I study five hours a day too.\p"
+	.string "There's more to learning than just\n"
+	.string "reading books.$"
 
 Route36_UseSquirtbottleText_Placeholder:
 	.string "It's a weird tree. Use SQUIRTBOTTLE?$"

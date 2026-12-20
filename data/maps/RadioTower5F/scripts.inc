@@ -18,9 +18,9 @@ RadioTower5F_Director::
 RadioTower5F_ObjectEvent::
 	end
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerExecutivef1)
 RadioTower5F_TrainerExecutivef1::
-	msgbox RadioTower5F_Executivef1SeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_EXECUTIVEF_1, RadioTower5F_Executivef1SeenText, RadioTower5F_Executivef1BeatenText
+	msgbox RadioTower5F_Executivef1AfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
 RadioTower5F_Ben::
@@ -46,9 +46,21 @@ RadioTower5F_FakeDirectorTextAfter_Placeholder:
 	.string "We stashed the real DIRECTOR in the\n"
 	.string "UNDERGROUND WAREHOUSE.$"
 
-RadioTower5F_Executivef1SeenText_Placeholder:
+RadioTower5F_Executivef1SeenText:
 	.string "Remember me from the HIDEOUT in\n"
-	.string "MAHOGANY TOWN?$"
+	.string "MAHOGANY TOWN?\p"
+	.string "I lost then, but I won't this time.$"
+
+RadioTower5F_Executivef1BeatenText:
+	.string "This can't be happening!\p"
+	.string "I fought hard, but I still lost…$"
+
+RadioTower5F_Executivef1AfterBattleText:
+	.string "{PLAYER}, isn't it?\p"
+	.string "A brat like you won't appreciate the\n"
+	.string "magnificence of TEAM ROCKET.\p"
+	.string "That's too bad. I really admire your\n"
+	.string "power.$"
 
 RadioTower5F_BenText:
 	.string "BEN: Do you listen to our music?$"

@@ -8,34 +8,34 @@
 Route27_MapScripts::
 	.byte 0
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerCooltrainermBlake)
 Route27_TrainerCooltrainermBlake::
-	msgbox Route27_CooltrainermBlakeSeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_COOLTRAINERM_BLAKE, Route27_CooltrainermBlakeSeenText, Route27_CooltrainermBlakeBeatenText
+	msgbox Route27_CooltrainermBlakeAfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerCooltrainermBrian)
 Route27_TrainerCooltrainermBrian::
-	msgbox Route27_CooltrainermBrianSeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_COOLTRAINERM_BRIAN, Route27_CooltrainermBrianSeenText, Route27_CooltrainermBrianBeatenText
+	msgbox Route27_CooltrainermBrianAfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerCooltrainerfReena)
 Route27_TrainerCooltrainerfReena::
-	msgbox Route27_CooltrainerfReenaSeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_COOLTRAINERF_REENA1, Route27_CooltrainerfReenaSeenText, Route27_CooltrainerfReenaBeatenText
+	msgbox Route27_CooltrainerfReenaAfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerCooltrainerfMegan)
 Route27_TrainerCooltrainerfMegan::
-	msgbox Route27_CooltrainerfMeganSeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_COOLTRAINERF_MEGAN, Route27_CooltrainerfMeganSeenText, Route27_CooltrainerfMeganBeatenText
+	msgbox Route27_CooltrainerfMeganAfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerPsychicGilbert)
 Route27_TrainerPsychicGilbert::
-	msgbox Route27_PsychicGilbertSeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_PSYCHIC_T_GILBERT, Route27_PsychicGilbertSeenText, Route27_PsychicGilbertBeatenText
+	msgbox Route27_PsychicGilbertAfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerBirdKeeperJose2)
 Route27_TrainerBirdKeeperJose2::
-	msgbox Route27_BirdKeeperJose2SeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_BIRD_KEEPER_JOSE2, Route27_BirdKeeperJose2SeenText, Route27_BirdKeeperJose2BeatenText
+	msgbox Route27_BirdKeeperJose2AfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
 Route27_RareCandy::
@@ -50,25 +50,79 @@ Route27_TohjoFallsSign::
 	msgbox Route27_TohjoFallsSignText, MSGBOX_SIGN
 	end
 
-Route27_CooltrainermBlakeSeenText_Placeholder:
+Route27_CooltrainermBlakeSeenText:
 	.string "You look pretty strong. Let me battle\n"
 	.string "you!$"
 
-Route27_CooltrainermBrianSeenText_Placeholder:
+Route27_CooltrainermBlakeBeatenText:
+	.string "Yow!$"
+
+Route27_CooltrainermBlakeAfterBattleText:
+	.string "If you prevail on this harsh trek, the\n"
+	.string "truth will be revealed!\p"
+	.string "Heh, sorry, I just wanted to say\n"
+	.string "something cool.$"
+
+Route27_CooltrainermBrianSeenText:
 	.string "Hm? You're good, aren't you?$"
 
-Route27_CooltrainerfReenaSeenText_Placeholder:
+Route27_CooltrainermBrianBeatenText:
+	.string "Just as I thought!$"
+
+Route27_CooltrainermBrianAfterBattleText:
+	.string "A good trainer can recognize other good\n"
+	.string "trainers.$"
+
+Route27_CooltrainerfReenaSeenText:
 	.string "You shouldn't underestimate the wild\n"
 	.string "POKéMON in these parts.$"
 
-Route27_CooltrainerfMeganSeenText_Placeholder:
-	.string "It's rare to see anyone come here.$"
+Route27_CooltrainerfReenaBeatenText:
+	.string "Oh! You're much too strong!$"
 
-Route27_PsychicGilbertSeenText_Placeholder:
-	.string "Don't say a thing!$"
+Route27_CooltrainerfReenaAfterBattleText:
+	.string "You're just a kid, but you're not to be\n"
+	.string "underestimated either.$"
 
-Route27_BirdKeeperJose2SeenText_Placeholder:
+Route27_CooltrainerfMeganSeenText:
+	.string "It's rare to see anyone come here.\p"
+	.string "Are you training on your own?$"
+
+Route27_CooltrainerfMeganBeatenText:
+	.string "Oh! You're really strong!$"
+
+Route27_CooltrainerfMeganAfterBattleText:
+	.string "I'm checking out pre- and\n"
+	.string "postevolution POKéMON.\p"
+	.string "Evolution really does make POKéMON\n"
+	.string "stronger.\p"
+	.string "But evolved forms also learn moves\n"
+	.string "later on.$"
+
+Route27_PsychicGilbertSeenText:
+	.string "Don't say a thing!\p"
+	.string "Let me guess what you're thinking.\p"
+	.string "Mmmmmmm…\p"
+	.string "I got it! You're on the POKéMON LEAGUE\n"
+	.string "challenge!$"
+
+Route27_PsychicGilbertBeatenText:
+	.string "You're too much!$"
+
+Route27_PsychicGilbertAfterBattleText:
+	.string "With your skills, you'll do well at the\n"
+	.string "LEAGUE.\p"
+	.string "That's what my premonition says.$"
+
+Route27_BirdKeeperJose2SeenText:
 	.string "Tweet! Tweet! Tetweet!$"
+
+Route27_BirdKeeperJose2BeatenText:
+	.string "Tweet!$"
+
+Route27_BirdKeeperJose2AfterBattleText:
+	.string "BIRD KEEPERS like me mimic bird whistles\n"
+	.string "to command POKéMON.$"
 
 Route27_FisherText:
 	.string "Do you know what you just did?\p"

@@ -26,24 +26,24 @@ TeamRocketBaseB3F_RocketBaseMurkrow::
 	msgbox TeamRocketBaseB3F_RocketBaseMurkrowText_Placeholder, MSGBOX_NPC
 	end
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal SlowpokeTailGrunt)
 TeamRocketBaseB3F_SlowpokeTailGrunt::
-	msgbox TeamRocketBaseB3F_GruntF5SeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_GRUNTF_5, TeamRocketBaseB3F_GruntF5SeenText, TeamRocketBaseB3F_GruntF5BeatenText
+	msgbox TeamRocketBaseB3F_GruntF5AfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal RaticateTailGrunt)
 TeamRocketBaseB3F_RaticateTailGrunt::
-	msgbox TeamRocketBaseB3F_GruntM28SeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_GRUNTM_28, TeamRocketBaseB3F_GruntM28SeenText, TeamRocketBaseB3F_GruntM28BeatenText
+	msgbox TeamRocketBaseB3F_GruntM28AfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerScientistRoss)
 TeamRocketBaseB3F_TrainerScientistRoss::
-	msgbox TeamRocketBaseB3F_ScientistRossSeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_SCIENTIST_ROSS, TeamRocketBaseB3F_ScientistRossSeenText, TeamRocketBaseB3F_ScientistRossBeatenText
+	msgbox TeamRocketBaseB3F_ScientistRossAfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerScientistMitch)
 TeamRocketBaseB3F_TrainerScientistMitch::
-	msgbox TeamRocketBaseB3F_ScientistMitchSeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_SCIENTIST_MITCH, TeamRocketBaseB3F_ScientistMitchSeenText, TeamRocketBaseB3F_ScientistMitchBeatenText
+	msgbox TeamRocketBaseB3F_ScientistMitchAfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
 TeamRocketBaseB3F_RocketScript::
@@ -85,19 +85,64 @@ TeamRocketBaseB3F_LanceGetPasswordText_Placeholder:
 TeamRocketBaseB3F_RocketBaseMurkrowText_Placeholder:
 	.string "MURKROW: The password is…$"
 
-TeamRocketBaseB3F_GruntF5SeenText_Placeholder:
-	.string "Do I know the password?$"
+TeamRocketBaseB3F_GruntF5SeenText:
+	.string "Do I know the password?\p"
+	.string "Maybe.\p"
+	.string "But no weakling's going to get it!$"
 
-TeamRocketBaseB3F_GruntM28SeenText_Placeholder:
-	.string "Hyuck-hyuck-hyuck!$"
+TeamRocketBaseB3F_GruntF5BeatenText:
+	.string "All right. Stop. I'll tell you.$"
 
-TeamRocketBaseB3F_ScientistRossSeenText_Placeholder:
+TeamRocketBaseB3F_GruntF5AfterBattleText:
+	.string "The password to the boss's room is\n"
+	.string "SLOWPOKETAIL.\p"
+	.string "But it's useless unless you have two\n"
+	.string "passwords.$"
+
+TeamRocketBaseB3F_GruntM28SeenText:
+	.string "Hyuck-hyuck-hyuck!\p"
+	.string "You're challenging me to a battle?\p"
+	.string "Hah! You're nuts, but you have guts!\p"
+	.string "I like that!\p"
+	.string "If you can beat me, I'll tell you a\n"
+	.string "password to the boss's room!$"
+
+TeamRocketBaseB3F_GruntM28BeatenText:
+	.string "Hyuck-hyuck-hyuck! You're good!$"
+
+TeamRocketBaseB3F_GruntM28AfterBattleText:
+	.string "Hyuck-hyuck-hyuck!\p"
+	.string "The password to the boss's room…\p"
+	.string "Uh…, I think it is RATICATE TAIL.$"
+
+TeamRocketBaseB3F_ScientistRossSeenText:
 	.string "I used to work for SILPH, but now I run\n"
-	.string "research for TEAM ROCKET.$"
+	.string "research for TEAM ROCKET.\p"
+	.string "A meddlesome child like you needs to be\n"
+	.string "punished.$"
 
-TeamRocketBaseB3F_ScientistMitchSeenText_Placeholder:
+TeamRocketBaseB3F_ScientistRossBeatenText:
+	.string "A mere tactical error cost me…$"
+
+TeamRocketBaseB3F_ScientistRossAfterBattleText:
+	.string "A radio signal that drives POKé MON\n"
+	.string "mad…\p"
+	.string "My experiment is a complete success.\p"
+	.string "My promotion is assured. This loss\n"
+	.string "means absolutely nothing.$"
+
+TeamRocketBaseB3F_ScientistMitchSeenText:
 	.string "I don't care that POKéMON are hurt by\n"
 	.string "our experiment.$"
+
+TeamRocketBaseB3F_ScientistMitchBeatenText:
+	.string "Thinking is my strong suit, not\n"
+	.string "battling.$"
+
+TeamRocketBaseB3F_ScientistMitchAfterBattleText:
+	.string "If we turn up the power of our radio\n"
+	.string "signal for broadcast nationwide…\p"
+	.string "The very thought excites me!$"
 
 TeamRocketBaseB3F_RocketText:
 	.string "Urrggh… The guy in the cape is\n"

@@ -4,19 +4,19 @@
 Route46_MapScripts::
 	.byte 0
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerHikerBailey)
 Route46_TrainerHikerBailey::
-	msgbox Route46_HikerBaileySeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_HIKER_BAILEY, Route46_HikerBaileySeenText, Route46_HikerBaileyBeatenText
+	msgbox Route46_HikerBaileyAfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerCamperTed)
 Route46_TrainerCamperTed::
-	msgbox Route46_CamperTedSeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_CAMPER_TED, Route46_CamperTedSeenText, Route46_CamperTedBeatenText
+	msgbox Route46_CamperTedAfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerPicnickerErin1)
 Route46_TrainerPicnickerErin1::
-	msgbox Route46_PicnickerErin1SeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_PICNICKER_ERIN1, Route46_PicnickerErin1SeenText, Route46_PicnickerErin1BeatenText
+	msgbox Route46_PicnickerErinAfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
 @ Project Ditto placeholder: needs hand script (fruit tree: fruittree FRUITTREE_ROUTE_46_1; Crystal Route46FruitTree1)
@@ -35,15 +35,39 @@ Route46_Sign::
 	msgbox Route46_SignText, MSGBOX_SIGN
 	end
 
-Route46_HikerBaileySeenText_Placeholder:
+Route46_HikerBaileySeenText:
 	.string "Awright! I'll show you the power of\n"
 	.string "mountain POKéMON!$"
 
-Route46_CamperTedSeenText_Placeholder:
-	.string "I'm raising POKé MON too!$"
+Route46_HikerBaileyBeatenText:
+	.string "Mercy! You showed me your power!$"
 
-Route46_PicnickerErin1SeenText_Placeholder:
-	.string "I raise POKéMON too!$"
+Route46_HikerBaileyAfterBattleText:
+	.string "It's over. I don't mind. We HIKERS are\n"
+	.string "like that.$"
+
+Route46_CamperTedSeenText:
+	.string "I'm raising POKé MON too!\p"
+	.string "Will you battle with me?$"
+
+Route46_CamperTedBeatenText:
+	.string "Wha…?$"
+
+Route46_CamperTedAfterBattleText:
+	.string "I did my best but came up short.\p"
+	.string "No excuses--I admit I lost.$"
+
+Route46_PicnickerErin1SeenText:
+	.string "I raise POKéMON too!\p"
+	.string "Will you battle with me?$"
+
+Route46_PicnickerErin1BeatenText:
+	.string "Oh, rats!$"
+
+Route46_PicnickerErinAfterBattleText:
+	.string "I've been to many GYMS, but the GYM in\n"
+	.string "GOLDENROD is my favorite.\p"
+	.string "It's filled with pretty flowers!$"
 
 Route46_SignText:
 	.string "ROUTE 46 MOUNTAIN RD. AHEAD$"

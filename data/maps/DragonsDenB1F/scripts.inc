@@ -22,24 +22,24 @@ DragonsDenB1F_RivalScript::
 	msgbox DragonsDenB1F_RivalText_Training1_Placeholder, MSGBOX_NPC
 	end
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerCooltrainermDarin)
 DragonsDenB1F_TrainerCooltrainermDarin::
-	msgbox DragonsDenB1F_CooltrainermDarinSeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_COOLTRAINERM_DARIN, DragonsDenB1F_CooltrainermDarinSeenText, DragonsDenB1F_CooltrainermDarinBeatenText
+	msgbox DragonsDenB1F_CooltrainermDarinAfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerCooltrainerfCara)
 DragonsDenB1F_TrainerCooltrainerfCara::
-	msgbox DragonsDenB1F_CooltrainerfCaraSeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_COOLTRAINERF_CARA, DragonsDenB1F_CooltrainerfCaraSeenText, DragonsDenB1F_CooltrainerfCaraBeatenText
+	msgbox DragonsDenB1F_CooltrainerfCaraAfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerTwinsLeaandpia1)
 DragonsDenB1F_TrainerTwinsLeaandpia1::
-	msgbox DragonsDenB1F_TwinsLeaandpia1SeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_TWINS_LEAANDPIA1, DragonsDenB1F_TwinsLeaandpia1SeenText, DragonsDenB1F_TwinsLeaandpia1BeatenText
+	msgbox DragonsDenB1F_TwinsLeaandpia1AfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerTwinsLeaandpia2)
 DragonsDenB1F_TrainerTwinsLeaandpia2::
-	msgbox DragonsDenB1F_TwinsLeaandpia2SeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_TWINS_LEAANDPIA1, DragonsDenB1F_TwinsLeaandpia2SeenText, DragonsDenB1F_TwinsLeaandpia2BeatenText
+	msgbox DragonsDenB1F_TwinsLeaandpia2AfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
 DragonsDenB1F_Calcium::
@@ -60,17 +60,48 @@ DragonsDenB1F_Text_FoundDragonFang_Placeholder:
 DragonsDenB1F_RivalText_Training1_Placeholder:
 	.string "… What? {PLAYER}?$"
 
-DragonsDenB1F_CooltrainermDarinSeenText_Placeholder:
+DragonsDenB1F_CooltrainermDarinSeenText:
 	.string "You! How dare you enter uninvited!$"
 
-DragonsDenB1F_CooltrainerfCaraSeenText_Placeholder:
+DragonsDenB1F_CooltrainermDarinBeatenText:
+	.string "S-strong!$"
+
+DragonsDenB1F_CooltrainermDarinAfterBattleText:
+	.string "The SHRINE ahead is home to the MASTER\n"
+	.string "of our dragon-user clan.\p"
+	.string "You're not allowed to just go in!$"
+
+DragonsDenB1F_CooltrainerfCaraSeenText:
 	.string "You shouldn't be in here!$"
 
-DragonsDenB1F_TwinsLeaandpia1SeenText_Placeholder:
+DragonsDenB1F_CooltrainerfCaraBeatenText:
+	.string "Oh yikes, I lost!$"
+
+DragonsDenB1F_CooltrainerfCaraAfterBattleText:
+	.string "Soon I'm going to get permission from\n"
+	.string "our MASTER to use dragons.\p"
+	.string "When I do, I'm going to become an\n"
+	.string "admirable dragon trainer and gain our\l"
+	.string "MASTER's approval.$"
+
+DragonsDenB1F_TwinsLeaandpia1SeenText:
 	.string "It's a stranger we don't know.$"
 
-DragonsDenB1F_TwinsLeaandpia2SeenText_Placeholder:
+DragonsDenB1F_TwinsLeaandpia1BeatenText:
+	.string "Ouchies.$"
+
+DragonsDenB1F_TwinsLeaandpia1AfterBattleText:
+	.string "It was like having to battle LANCE.$"
+
+DragonsDenB1F_TwinsLeaandpia2SeenText:
 	.string "Who are you?$"
+
+DragonsDenB1F_TwinsLeaandpia2BeatenText:
+	.string "Meanie.$"
+
+DragonsDenB1F_TwinsLeaandpia2AfterBattleText:
+	.string "We'll tell on you.\p"
+	.string "MASTER will be angry with you.$"
 
 DragonsDenB1F_DragonShrineSignpostText:
 	.string "DRAGON SHRINE A shrine honoring the\n"

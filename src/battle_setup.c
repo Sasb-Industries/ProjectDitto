@@ -1609,6 +1609,49 @@ void PlayTrainerEncounterMusic(void)
             PlayNewMapMusic(music);
             return;
         }
+        if (IsJohtoTrainerId(trainerId))
+        {
+            // Crystal's encounter songs; import_crystal_trainers.py stores each class's song as
+            // the nearest Emerald encounter id.
+            switch (GetTrainerEncounterMusicId(trainerId))
+            {
+            case TRAINER_ENCOUNTER_MUSIC_FEMALE:
+                music = MUS_GSC_BEAUTY_ENCOUNTER;
+                break;
+            case TRAINER_ENCOUNTER_MUSIC_GIRL:
+                music = MUS_GSC_LASS_ENCOUNTER;
+                break;
+            case TRAINER_ENCOUNTER_MUSIC_SUSPICIOUS:
+                music = MUS_GSC_POKEMANIAC_ENCOUNTER;
+                break;
+            case TRAINER_ENCOUNTER_MUSIC_INTENSE:
+                music = MUS_GSC_OFFICER_ENCOUNTER;
+                break;
+            case TRAINER_ENCOUNTER_MUSIC_COOL:
+                music = MUS_GSC_SAGE_ENCOUNTER;
+                break;
+            case TRAINER_ENCOUNTER_MUSIC_AQUA:
+                music = MUS_GSC_ROCKET_ENCOUNTER;
+                break;
+            case TRAINER_ENCOUNTER_MUSIC_TWINS:
+                music = MUS_GSC_KIMONO_ENCOUNTER;
+                break;
+            case TRAINER_ENCOUNTER_MUSIC_ELITE_FOUR:
+                music = MUS_GSC_MYSTICALMAN_ENCOUNTER;
+                break;
+            case TRAINER_ENCOUNTER_MUSIC_INTERVIEWER:
+                music = MUS_GSC_RIVAL_ENCOUNTER;
+                break;
+            case TRAINER_ENCOUNTER_MUSIC_HIKER:
+                music = MUS_GSC_HIKER_ENCOUNTER;
+                break;
+            default:
+                music = MUS_GSC_YOUNGSTER_ENCOUNTER;
+                break;
+            }
+            PlayNewMapMusic(music);
+            return;
+        }
         switch (GetTrainerEncounterMusicId(trainerId))
         {
         case TRAINER_ENCOUNTER_MUSIC_MALE:

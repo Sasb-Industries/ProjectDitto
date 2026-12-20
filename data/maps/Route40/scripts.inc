@@ -5,24 +5,24 @@
 Route40_MapScripts::
 	.byte 0
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerSwimmermSimon)
 Route40_TrainerSwimmermSimon::
-	msgbox Route40_SwimmermSimonSeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_SWIMMERM_SIMON, Route40_SwimmermSimonSeenText, Route40_SwimmermSimonBeatenText
+	msgbox Route40_SwimmermSimonAfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerSwimmermRandall)
 Route40_TrainerSwimmermRandall::
-	msgbox Route40_SwimmermRandallSeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_SWIMMERM_RANDALL, Route40_SwimmermRandallSeenText, Route40_SwimmermRandallBeatenText
+	msgbox Route40_SwimmermRandallAfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerSwimmerfElaine)
 Route40_TrainerSwimmerfElaine::
-	msgbox Route40_SwimmerfElaineSeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_SWIMMERF_ELAINE, Route40_SwimmerfElaineSeenText, Route40_SwimmerfElaineBeatenText
+	msgbox Route40_SwimmerfElaineAfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerSwimmerfPaula)
 Route40_TrainerSwimmerfPaula::
-	msgbox Route40_SwimmerfPaulaSeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_SWIMMERF_PAULA, Route40_SwimmerfPaulaSeenText, Route40_SwimmerfPaulaBeatenText
+	msgbox Route40_SwimmerfPaulaAfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
 Route40_Lass1Script::
@@ -51,18 +51,50 @@ Route40_Sign::
 	msgbox Route40_SignText, MSGBOX_SIGN
 	end
 
-Route40_SwimmermSimonSeenText_Placeholder:
+Route40_SwimmermSimonSeenText:
 	.string "You have to warm up before going into\n"
-	.string "the water.$"
+	.string "the water.\p"
+	.string "That's basic.$"
 
-Route40_SwimmermRandallSeenText_Placeholder:
-	.string "Hey, you're young and fit!$"
+Route40_SwimmermSimonBeatenText:
+	.string "OK! Uncle! I give!$"
 
-Route40_SwimmerfElaineSeenText_Placeholder:
-	.string "Are you going to CIANWOOD?$"
+Route40_SwimmermSimonAfterBattleText:
+	.string "CIANWOOD CITY is a good distance away\n"
+	.string "from here.$"
 
-Route40_SwimmerfPaulaSeenText_Placeholder:
-	.string "No inner tube for me.$"
+Route40_SwimmermRandallSeenText:
+	.string "Hey, you're young and fit!\p"
+	.string "Don't ride your POKéMON! Swim!$"
+
+Route40_SwimmermRandallBeatenText:
+	.string "Uh-oh. I lost…$"
+
+Route40_SwimmermRandallAfterBattleText:
+	.string "Swimming exercises your entire body.\n"
+	.string "It's healthy.$"
+
+Route40_SwimmerfElaineSeenText:
+	.string "Are you going to CIANWOOD?\p"
+	.string "How about a quick battle first?$"
+
+Route40_SwimmerfElaineBeatenText:
+	.string "I lost that one!$"
+
+Route40_SwimmerfElaineAfterBattleText:
+	.string "I'd say I'm a better swimmer than you.\n"
+	.string "Yeah!$"
+
+Route40_SwimmerfPaulaSeenText:
+	.string "No inner tube for me.\p"
+	.string "I'm hanging on to a sea POKéMON!$"
+
+Route40_SwimmerfPaulaBeatenText:
+	.string "Ooh, I'm feeling dizzy!$"
+
+Route40_SwimmerfPaulaAfterBattleText:
+	.string "While I float like this, the waves carry\n"
+	.string "me along.$"
 
 Route40_Lass1Text:
 	.string "Although you can't see it from here,\n"

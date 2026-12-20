@@ -40,24 +40,24 @@ EcruteakGym_Text_Morty_HaveBadge:
 EcruteakGym_MapScripts::
 	.byte 0
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerSageJeffrey)
 EcruteakGym_TrainerSageJeffrey::
-	msgbox EcruteakGym_SageJeffreySeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_SAGE_JEFFREY, EcruteakGym_SageJeffreySeenText, EcruteakGym_SageJeffreyBeatenText
+	msgbox EcruteakGym_SageJeffreyAfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerSagePing)
 EcruteakGym_TrainerSagePing::
-	msgbox EcruteakGym_SagePingSeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_SAGE_PING, EcruteakGym_SagePingSeenText, EcruteakGym_SagePingBeatenText
+	msgbox EcruteakGym_SagePingAfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerMediumMartha)
 EcruteakGym_TrainerMediumMartha::
-	msgbox EcruteakGym_MediumMarthaSeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_MEDIUM_MARTHA, EcruteakGym_MediumMarthaSeenText, EcruteakGym_MediumMarthaBeatenText
+	msgbox EcruteakGym_MediumMarthaAfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerMediumGrace)
 EcruteakGym_TrainerMediumGrace::
-	msgbox EcruteakGym_MediumGraceSeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_MEDIUM_GRACE, EcruteakGym_MediumGraceSeenText, EcruteakGym_MediumGraceBeatenText
+	msgbox EcruteakGym_MediumGraceAfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
 @ Project Ditto placeholder: needs hand script (depends on story state: checkevent; Crystal EcruteakGymGuideScript)
@@ -73,18 +73,49 @@ EcruteakGym_ObjectEvent::
 EcruteakGym_Statue::
 	end
 
-EcruteakGym_SageJeffreySeenText_Placeholder:
-	.string "I spent the spring with my POKéMON.$"
+EcruteakGym_SageJeffreySeenText:
+	.string "I spent the spring with my POKéMON.\p"
+	.string "Then summer, fall and winter…\p"
+	.string "Then spring came again. We have lived\n"
+	.string "together for a long time.$"
 
-EcruteakGym_SagePingSeenText_Placeholder:
+EcruteakGym_SageJeffreyBeatenText:
+	.string "Wins and losses, I experienced both.$"
+
+EcruteakGym_SageJeffreyAfterBattleText:
+	.string "Where did POKéMON come from?$"
+
+EcruteakGym_SagePingSeenText:
 	.string "Can you inflict any damage on our\n"
 	.string "POKéMON?$"
 
-EcruteakGym_MediumMarthaSeenText_Placeholder:
+EcruteakGym_SagePingBeatenText:
+	.string "Ah! Well done!$"
+
+EcruteakGym_SagePingAfterBattleText:
+	.string "We use only ghosttype POKéMON.\p"
+	.string "No normal-type attack can harm them!$"
+
+EcruteakGym_MediumMarthaSeenText:
 	.string "I shall win!$"
 
-EcruteakGym_MediumGraceSeenText_Placeholder:
-	.string "Stumped by our invisible floor?$"
+EcruteakGym_MediumMarthaBeatenText:
+	.string "I, I, I lost!$"
+
+EcruteakGym_MediumMarthaAfterBattleText:
+	.string "The one who wants to win most--will!$"
+
+EcruteakGym_MediumGraceSeenText:
+	.string "Stumped by our invisible floor?\p"
+	.string "Defeat me if you want a hint!$"
+
+EcruteakGym_MediumGraceBeatenText:
+	.string "Wha-what?$"
+
+EcruteakGym_MediumGraceAfterBattleText:
+	.string "Fine. I shall tell you the secret of the\n"
+	.string "invisible floor.\p"
+	.string "The path is right before our eyes!$"
 
 EcruteakGym_GuideText_Placeholder:
 	.string "The trainers here have secret motives.$"

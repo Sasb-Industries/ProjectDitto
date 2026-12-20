@@ -13,7 +13,7 @@ BurnedTower1F_EusineScript::
 	msgbox BurnedTower1F_EusineText, MSGBOX_NPC
 	end
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal ObjectEvent)
+@ Project Ditto placeholder: needs hand script (trainer battle with a scripted outcome; Crystal ObjectEvent)
 BurnedTower1F_ObjectEvent::
 	end
 

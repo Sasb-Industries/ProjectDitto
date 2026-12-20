@@ -40,14 +40,14 @@ TeamRocketBaseB1F_MapScripts::
 TeamRocketBaseB1F_ObjectEvent::
 	end
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerGruntM16)
 TeamRocketBaseB1F_TrainerGruntM16::
-	msgbox TeamRocketBaseB1F_GruntM16SeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_GRUNTM_16, TeamRocketBaseB1F_GruntM16SeenText, TeamRocketBaseB1F_GruntM16BeatenText
+	msgbox TeamRocketBaseB1F_GruntM16AfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerScientistJed)
 TeamRocketBaseB1F_TrainerScientistJed::
-	msgbox TeamRocketBaseB1F_ScientistJedSeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_SCIENTIST_JED, TeamRocketBaseB1F_ScientistJedSeenText, TeamRocketBaseB1F_ScientistJedBeatenText
+	msgbox TeamRocketBaseB1F_ScientistJedAfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
 TeamRocketBaseB1F_HyperPotion::
@@ -74,11 +74,35 @@ TeamRocketBaseB1F_SecurityCamera::
 TeamRocketBaseB1F_Bookshelf::
 	goto DittoJohto_EventScript_TeamRocketOath
 
-TeamRocketBaseB1F_GruntM16SeenText_Placeholder:
-	.string "Heheh. Feeling lucky, punk?$"
+TeamRocketBaseB1F_GruntM16SeenText:
+	.string "Heheh. Feeling lucky, punk?\p"
+	.string "Go ahead, take another step.\p"
+	.string "We've got traps set in the floor!$"
 
-TeamRocketBaseB1F_ScientistJedSeenText_Placeholder:
-	.string "This was once a ninja hideout.$"
+TeamRocketBaseB1F_GruntM16BeatenText:
+	.string "Kaboom!$"
+
+TeamRocketBaseB1F_GruntM16AfterBattleText:
+	.string "I don't even know where the traps are\n"
+	.string "planted.\p"
+	.string "You'll just have to collect your courage\n"
+	.string "and walk.$"
+
+TeamRocketBaseB1F_ScientistJedSeenText:
+	.string "This was once a ninja hideout.\p"
+	.string "There are traps to confound intruders\n"
+	.string "like you.$"
+
+TeamRocketBaseB1F_ScientistJedBeatenText:
+	.string "I get it…$"
+
+TeamRocketBaseB1F_ScientistJedAfterBattleText:
+	.string "All right. I'll divulge a secret about our\n"
+	.string "hideout.\p"
+	.string "That thing on the floor up ahead is a\n"
+	.string "warp panel.\p"
+	.string "If you step on it, you'll be warped back\n"
+	.string "to the entrance.$"
 
 TeamRocketBaseB1F_SecretSwitchText_Placeholder:
 	.string "A secret switch! Better press it.$"

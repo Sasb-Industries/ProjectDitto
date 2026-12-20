@@ -5,21 +5,36 @@
 BlackthornGym2F_MapScripts::
 	.byte 0
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerCooltrainermCody)
 BlackthornGym2F_TrainerCooltrainermCody::
-	msgbox BlackthornGym2F_CooltrainermCodySeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_COOLTRAINERM_CODY, BlackthornGym2F_CooltrainermCodySeenText, BlackthornGym2F_CooltrainermCodyBeatenText
+	msgbox BlackthornGym2F_CooltrainermCodyAfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerCooltrainerfFran)
 BlackthornGym2F_TrainerCooltrainerfFran::
-	msgbox BlackthornGym2F_CooltrainerfFranSeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_COOLTRAINERF_FRAN, BlackthornGym2F_CooltrainerfFranSeenText, BlackthornGym2F_CooltrainerfFranBeatenText
+	msgbox BlackthornGym2F_CooltrainerfFranAfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
-BlackthornGym2F_CooltrainermCodySeenText_Placeholder:
+BlackthornGym2F_CooltrainermCodySeenText:
 	.string "It's not as if we all use dragontype\n"
 	.string "POKéMON.$"
 
-BlackthornGym2F_CooltrainerfFranSeenText_Placeholder:
+BlackthornGym2F_CooltrainermCodyBeatenText:
+	.string "Rats! If only I had a dragon!$"
+
+BlackthornGym2F_CooltrainermCodyAfterBattleText:
+	.string "Members of our dragon-user clan can\n"
+	.string "use dragon POKéMON only after our\l"
+	.string "MASTER allows it.$"
+
+BlackthornGym2F_CooltrainerfFranSeenText:
 	.string "I can't allow a nameless trainer past\n"
-	.string "me!$"
+	.string "me!\p"
+	.string "CLAIR would be livid if I did!$"
+
+BlackthornGym2F_CooltrainerfFranBeatenText:
+	.string "Awww… I lost…$"
+
+BlackthornGym2F_CooltrainerfFranAfterBattleText:
+	.string "Uh-oh… CLAIR is going to be mad…$"
 @ END ditto:import_crystal_events

@@ -4,24 +4,24 @@
 SlowpokeWellB1F_MapScripts::
 	.byte 0
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerGruntM29)
 SlowpokeWellB1F_TrainerGruntM29::
-	msgbox SlowpokeWellB1F_GruntM29SeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_GRUNTM_29, SlowpokeWellB1F_GruntM29SeenText, SlowpokeWellB1F_GruntM29BeatenText
+	msgbox SlowpokeWellB1F_GruntM29AfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerGruntM1)
 SlowpokeWellB1F_TrainerGruntM1::
-	msgbox SlowpokeWellB1F_GruntM1SeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_GRUNTM_1, SlowpokeWellB1F_GruntM1SeenText, SlowpokeWellB1F_GruntM1BeatenText
+	msgbox SlowpokeWellB1F_TrainerGruntM1WhenTalkText, MSGBOX_AUTOCLOSE
 	end
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerGruntM2)
 SlowpokeWellB1F_TrainerGruntM2::
-	msgbox SlowpokeWellB1F_GruntM2SeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_GRUNTM_2, SlowpokeWellB1F_GruntM2SeenText, SlowpokeWellB1F_GruntM2BeatenText
+	msgbox SlowpokeWellB1F_GruntM2AfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerGruntF1)
 SlowpokeWellB1F_TrainerGruntF1::
-	msgbox SlowpokeWellB1F_GruntF1SeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_GRUNTF_1, SlowpokeWellB1F_GruntF1SeenText, SlowpokeWellB1F_GruntF1BeatenText
+	msgbox SlowpokeWellB1F_GruntF1AfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
 @ Project Ditto placeholder: needs hand script (depends on story state: iftrue; Crystal SlowpokeWellB1FSlowpokeWithMailScript)
@@ -46,18 +46,64 @@ SlowpokeWellB1F_SuperPotion::
 	finditem ITEM_SUPER_POTION
 	end
 
-SlowpokeWellB1F_GruntM29SeenText_Placeholder:
+SlowpokeWellB1F_GruntM29SeenText:
 	.string "Darn! I was standing guard up top when\n"
-	.string "some old coot yelled at me.$"
+	.string "some old coot yelled at me.\p"
+	.string "He startled me so much that I fell down\n"
+	.string "here.\p"
+	.string "I think I'll vent my anger by taking it\n"
+	.string "out on you!$"
 
-SlowpokeWellB1F_GruntM1SeenText_Placeholder:
-	.string "What do you want?$"
+SlowpokeWellB1F_GruntM29BeatenText:
+	.string "Arrgh! This is NOT my day!$"
 
-SlowpokeWellB1F_GruntM2SeenText_Placeholder:
-	.string "Quit taking SLOW-POKETAILS?$"
+SlowpokeWellB1F_GruntM29AfterBattleText:
+	.string "Sure, we've been hacking the tails off\n"
+	.string "SLOWPOKE and selling them.\p"
+	.string "Everything we do is for profit.\p"
+	.string "That's right! We're TEAM ROCKET, and\n"
+	.string "we'll do anything for money!$"
 
-SlowpokeWellB1F_GruntF1SeenText_Placeholder:
-	.string "Stop taking TAILS?$"
+SlowpokeWellB1F_GruntM1SeenText:
+	.string "What do you want?\p"
+	.string "If you interrupt our work, don't expect\n"
+	.string "any mercy!$"
+
+SlowpokeWellB1F_GruntM1BeatenText:
+	.string "You did OK today, but wait till next\n"
+	.string "time!$"
+
+SlowpokeWellB1F_TrainerGruntM1WhenTalkText:
+	.string "Yeah, TEAM ROCKET was broken up three\n"
+	.string "years ago.\p"
+	.string "But we continued our activities\n"
+	.string "underground.\p"
+	.string "Now you can have fun watching us stir\n"
+	.string "up trouble!$"
+
+SlowpokeWellB1F_GruntM2SeenText:
+	.string "Quit taking SLOW-POKETAILS?\p"
+	.string "If we obeyed you, TEAM ROCKET's rep\n"
+	.string "would be ruined!$"
+
+SlowpokeWellB1F_GruntM2BeatenText:
+	.string "Just… Too strong…$"
+
+SlowpokeWellB1F_GruntM2AfterBattleText:
+	.string "We need the money, but selling\n"
+	.string "SLOW-POKETAILS?\p"
+	.string "It's tough being a ROCKET GRUNT!$"
+
+SlowpokeWellB1F_GruntF1SeenText:
+	.string "Stop taking TAILS?\p"
+	.string "Yeah, just try to defeat all of us!$"
+
+SlowpokeWellB1F_GruntF1BeatenText:
+	.string "You rotten brat!$"
+
+SlowpokeWellB1F_GruntF1AfterBattleText:
+	.string "SLOWPOKETAILS grow back fast!\p"
+	.string "What's wrong with selling them?$"
 
 SlowpokeWellB1F_SlowpokeWithMailText_Placeholder:
 	.string "A SLOWPOKE with its TAIL cut off…$"

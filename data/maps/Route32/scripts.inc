@@ -10,39 +10,39 @@
 Route32_MapScripts::
 	.byte 0
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerFisherJustin)
 Route32_TrainerFisherJustin::
-	msgbox Route32_FisherJustinSeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_FISHER_JUSTIN, Route32_FisherJustinSeenText, Route32_FisherJustinBeatenText
+	msgbox Route32_FisherJustinAfterText, MSGBOX_AUTOCLOSE
 	end
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerFisherRalph1)
 Route32_TrainerFisherRalph1::
-	msgbox Route32_FisherRalph1SeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_FISHER_RALPH1, Route32_FisherRalph1SeenText, Route32_FisherRalph1BeatenText
+	msgbox Route32_FisherRalphAfterText, MSGBOX_AUTOCLOSE
 	end
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerFisherHenry)
 Route32_TrainerFisherHenry::
-	msgbox Route32_FisherHenrySeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_FISHER_HENRY, Route32_FisherHenrySeenText, Route32_FisherHenryBeatenText
+	msgbox Route32_FisherHenryAfterText, MSGBOX_AUTOCLOSE
 	end
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerYoungsterAlbert)
 Route32_TrainerYoungsterAlbert::
-	msgbox Route32_YoungsterAlbertSeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_YOUNGSTER_ALBERT, Route32_YoungsterAlbertSeenText, Route32_YoungsterAlbertBeatenText
+	msgbox Route32_YoungsterAlbertAfterText, MSGBOX_AUTOCLOSE
 	end
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerYoungsterGordon)
 Route32_TrainerYoungsterGordon::
-	msgbox Route32_YoungsterGordonSeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_YOUNGSTER_GORDON, Route32_YoungsterGordonSeenText, Route32_YoungsterGordonBeatenText
+	msgbox Route32_YoungsterGordonAfterText, MSGBOX_AUTOCLOSE
 	end
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerCamperRoland)
 Route32_TrainerCamperRoland::
-	msgbox Route32_CamperRolandSeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_CAMPER_ROLAND, Route32_CamperRolandSeenText, Route32_CamperRolandBeatenText
+	msgbox Route32_CamperRolandAfterText, MSGBOX_AUTOCLOSE
 	end
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerPicnickerLiz1)
 Route32_TrainerPicnickerLiz1::
-	msgbox Route32_PicnickerLiz1SeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_PICNICKER_LIZ1, Route32_PicnickerLiz1SeenText, Route32_PicnickerLiz1BeatenText
+	msgbox Route32_PicnickerLiz1AfterText, MSGBOX_AUTOCLOSE
 	end
 
 @ Project Ditto placeholder: needs hand script (gives or checks items: verbosegiveitem; Crystal Route32CooltrainerMScript)
@@ -50,9 +50,9 @@ Route32_CooltrainerMScript::
 	msgbox Route32_CooltrainerMText_AideIsWaiting_Placeholder, MSGBOX_NPC
 	end
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerBirdKeeperPeter)
 Route32_TrainerBirdKeeperPeter::
-	msgbox Route32_BirdKeeperPeterSeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_BIRD_KEEPER_PETER, Route32_BirdKeeperPeterSeenText, Route32_BirdKeeperPeterBeatenText
+	msgbox Route32_BirdKeeperPeterAfterText, MSGBOX_AUTOCLOSE
 	end
 
 @ Project Ditto placeholder: needs hand script (sets story state: setscene; Crystal SlowpokeTailSalesmanScript)
@@ -93,34 +93,97 @@ Route32_UnionCaveSign::
 Route32_PokecenterSign::
 	goto DittoJohto_EventScript_PokecenterSign
 
-Route32_FisherJustinSeenText_Placeholder:
-	.string "Whoa!$"
+Route32_FisherJustinSeenText:
+	.string "Whoa!\p"
+	.string "You made me lose that fish!$"
 
-Route32_FisherRalph1SeenText_Placeholder:
+Route32_FisherJustinBeatenText:
+	.string "Sploosh!$"
+
+Route32_FisherJustinAfterText:
+	.string "Calm, collected… The essence of fishing\n"
+	.string "and POKé MON is the same.$"
+
+Route32_FisherRalph1SeenText:
 	.string "I'm really good at both fishing and\n"
-	.string "POKéMON.$"
+	.string "POKéMON.\p"
+	.string "I'm not about to lose to any kid!$"
 
-Route32_FisherHenrySeenText_Placeholder:
+Route32_FisherRalph1BeatenText:
+	.string "Tch! I tried to rush things…$"
+
+Route32_FisherRalphAfterText:
+	.string "Fishing is a lifelong passion.\p"
+	.string "POKéMON are lifelong friends!$"
+
+Route32_FisherHenrySeenText:
 	.string "My POKéMON? Freshly caught!$"
 
-Route32_YoungsterAlbertSeenText_Placeholder:
-	.string "I haven't seen you around before.$"
+Route32_FisherHenryBeatenText:
+	.string "SPLASH?$"
 
-Route32_YoungsterGordonSeenText_Placeholder:
-	.string "I found some good POKéMON in the grass!$"
+Route32_FisherHenryAfterText:
+	.string "Freshly caught POKéMON are no match\n"
+	.string "for properly raised ones.$"
 
-Route32_CamperRolandSeenText_Placeholder:
+Route32_YoungsterAlbertSeenText:
+	.string "I haven't seen you around before.\p"
+	.string "So you think you are pretty tough?$"
+
+Route32_YoungsterAlbertBeatenText:
+	.string "You're strong!$"
+
+Route32_YoungsterAlbertAfterText:
+	.string "I'm going to try to be the best with my\n"
+	.string "favorites.\p"
+	.string "I'm not using the same tough POKéMON as\n"
+	.string "everyone else.$"
+
+Route32_YoungsterGordonSeenText:
+	.string "I found some good POKéMON in the grass!\p"
+	.string "I think they'll do it for me!$"
+
+Route32_YoungsterGordonBeatenText:
+	.string "Darn. I thought I could win.$"
+
+Route32_YoungsterGordonAfterText:
+	.string "The grass is full of clingy things.$"
+
+Route32_CamperRolandSeenText:
 	.string "That glance… It's intriguing.$"
 
-Route32_PicnickerLiz1SeenText_Placeholder:
-	.string "Uh-huh. Yeah, and you know…$"
+Route32_CamperRolandBeatenText:
+	.string "Hmmm. This is disappointing.$"
+
+Route32_CamperRolandAfterText:
+	.string "If you don't want to battle, just avoid\n"
+	.string "eye contact.$"
+
+Route32_PicnickerLiz1SeenText:
+	.string "Uh-huh. Yeah, and you know…\p"
+	.string "Pardon? Battle? I'm on the phone.\p"
+	.string "Oh, all right. But make it fast.$"
+
+Route32_PicnickerLiz1BeatenText:
+	.string "Oh! I've got to relieve my anger!$"
+
+Route32_PicnickerLiz1AfterText:
+	.string "I was having a nice chat too.$"
 
 Route32_CooltrainerMText_AideIsWaiting_Placeholder:
 	.string "{PLAYER}, right? Some guy wearing\n"
 	.string "glasses was looking for you.$"
 
-Route32_BirdKeeperPeterSeenText_Placeholder:
-	.string "That BADGE! It's from VIOLET CITY!$"
+Route32_BirdKeeperPeterSeenText:
+	.string "That BADGE! It's from VIOLET CITY!\p"
+	.string "You beat FALKNER?$"
+
+Route32_BirdKeeperPeterBeatenText:
+	.string "I know what my weaknesses are.$"
+
+Route32_BirdKeeperPeterAfterText:
+	.string "I should train again at the GYM in\n"
+	.string "VIOLET CITY.$"
 
 Route32_Text_MillionDollarSlowpokeTail_Placeholder:
 	.string "How would you like to have this tasty,\n"

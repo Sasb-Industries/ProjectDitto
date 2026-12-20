@@ -17,9 +17,9 @@ RadioTower1F_YoungsterScript::
 	msgbox RadioTower1F_YoungsterText, MSGBOX_NPC
 	end
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerGruntM3)
 RadioTower1F_TrainerGruntM3::
-	msgbox RadioTower1F_GruntM3SeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_GRUNTM_3, RadioTower1F_GruntM3SeenText, RadioTower1F_GruntM3BeatenText
+	msgbox RadioTower1F_GruntM3AfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
 @ Project Ditto placeholder: needs hand script (Crystal special: special CheckLuckyNumberShowFlag; Crystal RadioTower1FLuckyNumberManScript)
@@ -52,9 +52,20 @@ RadioTower1F_YoungsterText:
 	.string "I only know what she sounds like,\n"
 	.string "though.$"
 
-RadioTower1F_GruntM3SeenText_Placeholder:
+RadioTower1F_GruntM3SeenText:
 	.string "We've finally taken over the RADIO\n"
-	.string "TOWER!$"
+	.string "TOWER!\p"
+	.string "Now everyone will get to experience the\n"
+	.string "true terror of TEAM ROCKET!\p"
+	.string "We'll show you how scary we are!$"
+
+RadioTower1F_GruntM3BeatenText:
+	.string "Too strong! We must watch you…$"
+
+RadioTower1F_GruntM3AfterBattleText:
+	.string "You're too strong.\p"
+	.string "Our plan could be ruined. I must warn\n"
+	.string "the others…$"
 
 RadioTower1F_LuckyNumberManAskToPlayText_Placeholder:
 	.string "Hi, are you here for the LUCKY NUM-BER\n"

@@ -4,44 +4,44 @@
 Route35_MapScripts::
 	.byte 0
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerCamperIvan)
 Route35_TrainerCamperIvan::
-	msgbox Route35_CamperIvanSeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_CAMPER_IVAN, Route35_CamperIvanSeenText, Route35_CamperIvanBeatenText
+	msgbox Route35_CamperIvanAfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerCamperElliot)
 Route35_TrainerCamperElliot::
-	msgbox Route35_CamperElliotSeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_CAMPER_ELLIOT, Route35_CamperElliotSeenText, Route35_CamperElliotBeatenText
+	msgbox Route35_CamperElliotAfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerPicnickerBrooke)
 Route35_TrainerPicnickerBrooke::
-	msgbox Route35_PicnickerBrookeSeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_PICNICKER_BROOKE, Route35_PicnickerBrookeSeenText, Route35_PicnickerBrookeBeatenText
+	msgbox Route35_PicnickerBrookeAfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerPicnickerKim)
 Route35_TrainerPicnickerKim::
-	msgbox Route35_PicnickerKimSeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_PICNICKER_KIM, Route35_PicnickerKimSeenText, Route35_PicnickerKimBeatenText
+	msgbox Route35_PicnickerKimAfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerBirdKeeperBryan)
 Route35_TrainerBirdKeeperBryan::
-	msgbox Route35_BirdKeeperBryanSeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_BIRD_KEEPER_BRYAN, Route35_BirdKeeperBryanSeenText, Route35_BirdKeeperBryanBeatenText
+	msgbox Route35_BirdKeeperBryanAfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerFirebreatherWalt)
 Route35_TrainerFirebreatherWalt::
-	msgbox Route35_FirebreatherWaltSeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_FIREBREATHER_WALT, Route35_FirebreatherWaltSeenText, Route35_FirebreatherWaltBeatenText
+	msgbox Route35_FirebreatherWaltAfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerBugCatcherArnie)
 Route35_TrainerBugCatcherArnie::
-	msgbox Route35_BugCatcherArnieSeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_BUG_CATCHER_ARNIE1, Route35_BugCatcherArnieSeenText, Route35_BugCatcherArnieBeatenText
+	msgbox Route35_BugCatcherArnieAfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerJugglerIrwin)
 Route35_TrainerJugglerIrwin::
-	msgbox Route35_JugglerIrwin1SeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_JUGGLER_IRWIN1, Route35_JugglerIrwin1SeenText, Route35_JugglerIrwin1BeatenText
+	msgbox Route35_JugglerIrwinAfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
 @ Project Ditto placeholder: needs hand script (static encounter: startbattle; Crystal TrainerOfficerDirk)
@@ -57,33 +57,94 @@ Route35_Sign::
 	msgbox Route35_SignText, MSGBOX_SIGN
 	end
 
-Route35_CamperIvanSeenText_Placeholder:
+Route35_CamperIvanSeenText:
 	.string "I've been getting POKéMON data off my\n"
 	.string "radio. I think I'm good.$"
 
-Route35_CamperElliotSeenText_Placeholder:
+Route35_CamperIvanBeatenText:
+	.string "I give!$"
+
+Route35_CamperIvanAfterBattleText:
+	.string "Music on the radio changes the moods of\n"
+	.string "wild POKéMON.$"
+
+Route35_CamperElliotSeenText:
 	.string "I'm gonna show my girlfriend I'm hot\n"
 	.string "stuff!$"
 
-Route35_PicnickerBrookeSeenText_Placeholder:
+Route35_CamperElliotBeatenText:
+	.string "I wish you would have lost for me…$"
+
+Route35_CamperElliotAfterBattleText:
+	.string "I was humiliated in front of my\n"
+	.string "girlfriend…$"
+
+Route35_PicnickerBrookeSeenText:
 	.string "My boyfriend's weak, so I can't rely on\n"
 	.string "him.$"
 
-Route35_PicnickerKimSeenText_Placeholder:
+Route35_PicnickerBrookeBeatenText:
+	.string "Oh, my! You're so strong!$"
+
+Route35_PicnickerBrookeAfterBattleText:
+	.string "I can count on my POKéMON more than my\n"
+	.string "boyfriend.$"
+
+Route35_PicnickerKimSeenText:
 	.string "Are you going to the GYM? Me too!$"
 
-Route35_BirdKeeperBryanSeenText_Placeholder:
+Route35_PicnickerKimBeatenText:
+	.string "Oh. I couldn't win…$"
+
+Route35_PicnickerKimAfterBattleText:
+	.string "The GYM BADGES are pretty. I collect\n"
+	.string "them.$"
+
+Route35_BirdKeeperBryanSeenText:
 	.string "What kinds of BALLS do you use?$"
 
-Route35_FirebreatherWaltSeenText_Placeholder:
+Route35_BirdKeeperBryanBeatenText:
+	.string "Yikes! Not fast enough!$"
+
+Route35_BirdKeeperBryanAfterBattleText:
+	.string "Some POKéMON flee right away.\p"
+	.string "Try catching them with KURT's FAST\n"
+	.string "BALL.\p"
+	.string "Whenever I find a WHT APRICORN, I take\n"
+	.string "it to KURT.\p"
+	.string "He turns it into a custom BALL.$"
+
+Route35_FirebreatherWaltSeenText:
 	.string "I'm practicing my fire breathing.$"
 
-Route35_BugCatcherArnieSeenText_Placeholder:
+Route35_FirebreatherWaltBeatenText:
+	.string "Ow! I scorched the tip of my nose!$"
+
+Route35_FirebreatherWaltAfterBattleText:
+	.string "The POKéMON March on the radio lures\n"
+	.string "wild POKéMON.$"
+
+Route35_BugCatcherArnieSeenText:
 	.string "I'll go anywhere if bug POKéMON appear\n"
 	.string "there.$"
 
-Route35_JugglerIrwin1SeenText_Placeholder:
+Route35_BugCatcherArnieBeatenText:
+	.string "Huh? I shouldn't have lost that…$"
+
+Route35_BugCatcherArnieAfterBattleText:
+	.string "My VENONAT won me the Bug-Catching\n"
+	.string "Contest at the NATIONAL PARK.$"
+
+Route35_JugglerIrwin1SeenText:
 	.string "Behold my graceful BALL dexterity!$"
+
+Route35_JugglerIrwin1BeatenText:
+	.string "Whew! That was a jolt!$"
+
+Route35_JugglerIrwinAfterBattleText:
+	.string "I was going to dazzle you with my prize\n"
+	.string "POKéMON.\p"
+	.string "But your prowess electrified me!$"
 
 Route35_OfficerDirkSeenText_Placeholder:
 	.string "Danger lurks in the night!$"

@@ -7,19 +7,19 @@
 Route42_MapScripts::
 	.byte 0
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerFisherTully)
 Route42_TrainerFisherTully::
-	msgbox Route42_FisherTullySeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_FISHER_TULLY1, Route42_FisherTullySeenText, Route42_FisherTullyBeatenText
+	msgbox Route42_FisherTullyAfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerHikerBenjamin)
 Route42_TrainerHikerBenjamin::
-	msgbox Route42_HikerBenjaminSeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_HIKER_BENJAMIN, Route42_HikerBenjaminSeenText, Route42_HikerBenjaminBeatenText
+	msgbox Route42_HikerBenjaminAfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerPokemaniacShane)
 Route42_TrainerPokemaniacShane::
-	msgbox Route42_PokemaniacShaneSeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_POKEMANIAC_SHANE, Route42_PokemaniacShaneSeenText, Route42_PokemaniacShaneBeatenText
+	msgbox Route42_PokemaniacShaneAfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
 @ Project Ditto placeholder: needs hand script (fruit tree: fruittree FRUITTREE_ROUTE_42_1; Crystal Route42FruitTree1)
@@ -62,16 +62,42 @@ Route42_Sign2::
 	msgbox Route42_Sign2Text, MSGBOX_SIGN
 	end
 
-Route42_FisherTullySeenText_Placeholder:
+Route42_FisherTullySeenText:
 	.string "Let me demonstrate the power of the\n"
 	.string "POKéMON I caught!$"
 
-Route42_HikerBenjaminSeenText_Placeholder:
+Route42_FisherTullyBeatenText:
+	.string "What? That's not right.$"
+
+Route42_FisherTullyAfterBattleText:
+	.string "I want to become the trainer CHAMP\n"
+	.string "using the POKéMON I caught.\p"
+	.string "That's the best part of fishing!$"
+
+Route42_HikerBenjaminSeenText:
 	.string "Ah, it's good to be outside! I feel so\n"
 	.string "free!$"
 
-Route42_PokemaniacShaneSeenText_Placeholder:
-	.string "HEY!$"
+Route42_HikerBenjaminBeatenText:
+	.string "Gahahah!$"
+
+Route42_HikerBenjaminAfterBattleText:
+	.string "Losing feels insignificant if you look\n"
+	.string "up at the big sky!$"
+
+Route42_PokemaniacShaneSeenText:
+	.string "HEY!\p"
+	.string "This is my secret place! Get lost, you\n"
+	.string "outsider!$"
+
+Route42_PokemaniacShaneBeatenText:
+	.string "I should have used my MOON STONE…$"
+
+Route42_PokemaniacShaneAfterBattleText:
+	.string "You're working on a POKéDEX?\p"
+	.string "Wow, you must know some pretty rare\n"
+	.string "POKéMON!\p"
+	.string "May I please see it. Please?$"
 
 Route42_Sign1Text:
 	.string "ROUTE 42 ECRUTEAK CITY - MAHOGANY\n"

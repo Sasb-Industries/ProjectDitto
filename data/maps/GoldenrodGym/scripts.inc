@@ -41,24 +41,24 @@ GoldenrodGym_Text_Whitney_HaveBadge:
 GoldenrodGym_MapScripts::
 	.byte 0
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerLassCarrie)
 GoldenrodGym_TrainerLassCarrie::
-	msgbox GoldenrodGym_LassCarrieSeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_LASS_CARRIE, GoldenrodGym_LassCarrieSeenText, GoldenrodGym_LassCarrieBeatenText
+	msgbox GoldenrodGym_LassCarrieAfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerLassBridget)
 GoldenrodGym_TrainerLassBridget::
-	msgbox GoldenrodGym_LassBridgetSeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_LASS_BRIDGET, GoldenrodGym_LassBridgetSeenText, GoldenrodGym_LassBridgetBeatenText
+	msgbox GoldenrodGym_LassBridgetAfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerBeautyVictoria)
 GoldenrodGym_TrainerBeautyVictoria::
-	msgbox GoldenrodGym_BeautyVictoriaSeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_BEAUTY_VICTORIA, GoldenrodGym_BeautyVictoriaSeenText, GoldenrodGym_BeautyVictoriaBeatenText
+	msgbox GoldenrodGym_BeautyVictoriaAfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerBeautySamantha)
 GoldenrodGym_TrainerBeautySamantha::
-	msgbox GoldenrodGym_BeautySamanthaSeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_BEAUTY_SAMANTHA, GoldenrodGym_BeautySamanthaSeenText, GoldenrodGym_BeautySamanthaBeatenText
+	msgbox GoldenrodGym_BeautySamanthaAfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
 @ Project Ditto placeholder: needs hand script (depends on story state: checkevent; Crystal GoldenrodGymGuideScript)
@@ -70,20 +70,51 @@ GoldenrodGym_GuideScript::
 GoldenrodGym_Statue::
 	end
 
-GoldenrodGym_LassCarrieSeenText_Placeholder:
+GoldenrodGym_LassCarrieSeenText:
 	.string "Don't let my POKéMON's cute looks fool\n"
 	.string "you. They can whip you!$"
 
-GoldenrodGym_LassBridgetSeenText_Placeholder:
+GoldenrodGym_LassCarrieBeatenText:
+	.string "Darn… I thought you were weak…$"
+
+GoldenrodGym_LassCarrieAfterBattleText:
+	.string "Do my POKéMON think I'm cute?$"
+
+GoldenrodGym_LassBridgetSeenText:
 	.string "I like cute POKé MON better than strong\n"
-	.string "POKéMON.$"
+	.string "POKéMON.\p"
+	.string "But I have strong and cute POKéMON!$"
 
-GoldenrodGym_BeautyVictoriaSeenText_Placeholder:
-	.string "Oh, you are a cute little trainer!$"
+GoldenrodGym_LassBridgetBeatenText:
+	.string "Oh, no, no, no!$"
 
-GoldenrodGym_BeautySamanthaSeenText_Placeholder:
+GoldenrodGym_LassBridgetAfterBattleText:
+	.string "I'm trying to beat WHITNEY, but… It's\n"
+	.string "depressing.\p"
+	.string "I'm okay! If I lose, I'll just try harder\n"
+	.string "next time!$"
+
+GoldenrodGym_BeautyVictoriaSeenText:
+	.string "Oh, you are a cute little trainer!\p"
+	.string "I like you, but I won't hold back!$"
+
+GoldenrodGym_BeautyVictoriaBeatenText:
+	.string "Let's see… Oops, it's over?$"
+
+GoldenrodGym_BeautyVictoriaAfterBattleText:
+	.string "Wow, you must be good to beat me! Keep\n"
+	.string "it up!$"
+
+GoldenrodGym_BeautySamanthaSeenText:
 	.string "Give it your best shot, or I'll take you\n"
 	.string "down!$"
+
+GoldenrodGym_BeautySamanthaBeatenText:
+	.string "No! Oh, MEOWTH, I'm so sorry!$"
+
+GoldenrodGym_BeautySamanthaAfterBattleText:
+	.string "I taught MEOWTH moves for taking on\n"
+	.string "any type…$"
 
 GoldenrodGym_GuideText_Placeholder:
 	.string "Yo! CHAMP in making!$"

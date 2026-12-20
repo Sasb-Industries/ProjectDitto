@@ -24,14 +24,14 @@ MountMortar1FInside_Nugget::
 	finditem ITEM_NUGGET
 	end
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerPokemaniacMiller)
 MountMortar1FInside_TrainerPokemaniacMiller::
-	msgbox MountMortar1FInside_PokemaniacMillerSeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_POKEMANIAC_MILLER, MountMortar1FInside_PokemaniacMillerSeenText, MountMortar1FInside_PokemaniacMillerBeatenText
+	msgbox MountMortar1FInside_PokemaniacMillerAfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerSupernerdMarkus)
 MountMortar1FInside_TrainerSupernerdMarkus::
-	msgbox MountMortar1FInside_SupernerdMarkusSeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_SUPER_NERD_MARKUS, MountMortar1FInside_SupernerdMarkusSeenText, MountMortar1FInside_SupernerdMarkusBeatenText
+	msgbox MountMortar1FInside_SupernerdMarkusAfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
 MountMortar1FInside_Iron::
@@ -42,9 +42,28 @@ MountMortar1FInside_UltraBall::
 	finditem ITEM_ULTRA_BALL
 	end
 
-MountMortar1FInside_PokemaniacMillerSeenText_Placeholder:
+MountMortar1FInside_PokemaniacMillerSeenText:
 	.string "I'm not losing this time!$"
 
-MountMortar1FInside_SupernerdMarkusSeenText_Placeholder:
+MountMortar1FInside_PokemaniacMillerBeatenText:
+	.string "I lost to some kid…?$"
+
+MountMortar1FInside_PokemaniacMillerAfterBattleText:
+	.string "A while back, this karate dude wanted\n"
+	.string "to battle. He was ridiculously good.\p"
+	.string "He just thrashed us silly.\p"
+	.string "He went in deeper saying it was for his\n"
+	.string "training. I wonder how he is?$"
+
+MountMortar1FInside_SupernerdMarkusSeenText:
 	.string "Hey! HUGH!$"
+
+MountMortar1FInside_SupernerdMarkusBeatenText:
+	.string "I mistook you for someone else…$"
+
+MountMortar1FInside_SupernerdMarkusAfterBattleText:
+	.string "I came to explore MT.MORTAR, but I got\n"
+	.string "separated from my partner…\p"
+	.string "Did you run into a trainer who uses a\n"
+	.string "SEADRA that knows WATERFALL?$"
 @ END ditto:import_crystal_events
