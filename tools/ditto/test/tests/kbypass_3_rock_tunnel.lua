@@ -1,0 +1,20 @@
+-- BYPASS 3 (documents CURRENT behaviour; if Sasha closes this bypass, invert or remove it):
+-- from Cerulean City east, Route 9's cut tree (2,8) and Route 10's cut tree (10,20) are all
+-- that stand between the player and Rock Tunnel's entrance (no badge; Flash is a separate gate).
+test(function()
+    kbStart()
+    warp(C.MAP_CERULEAN_CITY, 40, 18)
+    expect(kbGo(47, 18), "Cerulean: walked to the east edge (" .. where() .. ")")
+    step(KEY.RIGHT); wait(40)
+    expect(at(C.MAP_ROUTE9), "east onto Route 9 (" .. where() .. ")")
+    expect(kbCut(2, 8), "Route 9: cut the tree at (2,8) (" .. where() .. ")")
+    shot("kbypass_3_route9_cut")
+    expect(kbGo(71, 10, {replans = 60}), "Route 9: walked east to the edge (" .. where() .. ")")
+    step(KEY.RIGHT); wait(40)
+    expect(at(C.MAP_ROUTE10), "east onto Route 10 (" .. where() .. ")")
+    expect(kbCut(10, 20), "Route 10: cut the tree at (10,20) (" .. where() .. ")")
+    shot("kbypass_3_route10_cut")
+    expect(kbGo(8, 20, {replans = 40}), "Route 10: walked to the tunnel mouth's south side (" .. where() .. ")")
+    expect(kbExit(8, 19, KEY.UP, C.MAP_ROCK_TUNNEL_1F), "and into Rock Tunnel 1F (" .. where() .. ")")
+    shot("kbypass_3_rock_tunnel")
+end)
