@@ -682,3 +682,31 @@ function ke2eDebugRegions(name)
         log(table.concat(row))
     end
 end
+
+-- Plays a spinner-floor route (keys and TRACE from tools/ditto/check_kanto_spinners.py --route)
+-- while trainers spot the player on the way: a scene or battle after a key is played out, and the
+-- key is repeated if the player did not end up at the traced stop. True if every stop matched.
+function ke2eSpin(keys, trace)
+    local stops = {}
+    for _, x, y in trace:gmatch("(%a):(%-?%d+),(%-?%d+)") do stops[#stops + 1] = {tonumber(x), tonumber(y)} end
+    local m0 = map()
+    for i = 1, #keys do
+        local dir = ({U = KEY.UP, D = KEY.DOWN, L = KEY.LEFT, R = KEY.RIGHT})[keys:sub(i, i)]
+        local want = stops[i]
+        local ok = false
+        for attempt = 1, 4 do
+            if not ke2eControl() then ke2eAdvance(800) end
+            ke2eHeal()
+            local x, y = kspinPress(dir)
+            if x == nil then return map() ~= m0 and i == #keys end
+            if not ke2eControl() then
+                ke2eAdvance(800)
+                x, y = pos()
+            end
+            if want[1] == x and want[2] == y then ok = true; break end
+            log("spin key " .. i .. " " .. keys:sub(i, i) .. ": expected (" .. want[1] .. "," .. want[2] .. ") got (" .. x .. "," .. y .. "), attempt " .. attempt)
+        end
+        if not ok then return false end
+    end
+    return true
+end
