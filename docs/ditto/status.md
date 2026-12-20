@@ -26,25 +26,23 @@ Other files to read before working:
 - **Wild Pokémon.** All 66 Kanto mainland maps that had wild Pokémon in FireRed have them again, FireRed and LeafGreen merged. Tool: `tools/ditto/import_frlg_wild.py`.
 - **The Kanto level table.** `tools/ditto/kanto_levels.py` maps all 256 Kanto maps to a stage with wild, trainer and gym-ace levels. Every Kanto tool reads it. Tune levels there, not in generated data.
 - **FireRed's NPC sprites.** 132 ported as `OBJ_EVENT_GFX_KANTO_*`. Graphics ids are 16-bit now. Tool: `tools/ditto/port_frlg_sprites.py`; mapping in `tools/ditto/frlg_gfx_map.py`.
+- **Trainers as data.** 468 Kanto mainland trainers (ids 864–1332, including the Elite Four, champion and rematch variants) and 136 Sevii trainers (1333–1468); 803 ids left for Johto. 19 FireRed trainer classes and 61 trainer pictures ported. Parties are re-levelled from `kanto_levels.py`. Tool: `tools/ditto/import_frlg_trainers.py`; hand-built teams for the leaders, Giovanni, the rival, the admins and the league are in `tools/ditto/kanto_trainer_teams.py`; mapping in `tools/ditto/frlg_trainer_map.py`. Two battles were fought and won in the game with the right party, flag and prize money.
 - **Importer fix.** Re-running `import_frlg.py` no longer reorders the map or layout lists.
-- **Tests.** 39 of 39 pass, including a real save, reset and continue.
+- **Tests.** 40 of 40 pass, including a real save, reset and continue.
 
 ### In flight when this was written
 
-Two pieces of work were running as agents in git worktrees. An agent does not survive the session that started it, but its commits stay on its branch. In a new session, check each branch: if it has commits beyond `kanto-content`, review them, build, run the tests and merge; if it is empty or half-done, redo the piece from the description here.
+One piece of work was running as an agent in a git worktree. An agent does not survive the session that started it, but its commits stay on its branch. In a new session, check the branch: if it has commits beyond `kanto-content`, review them, build, run the tests and merge; if it is empty or half-done, redo the piece from the description here.
 
 | Piece | Branch | What it should deliver |
 |---|---|---|
-| Kanto trainers as data | `worktree-agent-abee169d6ee5987d8` | `tools/ditto/import_frlg_trainers.py`; ids `TRAINER_KANTO_*` from 864 up; FireRed's trainer classes and pictures; parties re-levelled from `kanto_levels.py`; hand-built teams for the seven leaders, Giovanni, the Rocket admins and the rival; `tools/ditto/frlg_trainer_map.py` |
 | Kanto NPCs, signs and items | `worktree-agent-a822bad8158ecd039` | `tools/ditto/import_frlg_events.py`; FireRed's object, sign, hidden-item and trigger events on all 256 maps; generated scripts for item balls, hidden items, signs, plain talkers, ordinary trainers, Pokémon Centers and Marts; marked placeholder stubs for everything else; flags allocated from the content block; a story-ordered list of what needs hand scripting |
 
-The events tool is written against the trainer naming rule (FireRed `TRAINER_FOO` becomes `TRAINER_KANTO_FOO`). Merge the trainer branch first, then the events branch, and remove any stand-in trainer defines the events branch added.
-
-When both are merged, show Sasha the hand-built teams as a table for review. That review has been promised.
+The events tool was started before the trainer data merged, so it may carry stand-in trainer defines. Remove them when merging.
 
 ## What to do next, in order
 
-1. **Merge the two in-flight pieces** (above), build, run all tests, look at the screenshots.
+1. **Merge the in-flight piece** (above), build, run all tests, look at the screenshots.
 2. **Hand-script Kanto's first visit**, area by area in story order, from the events tool's list of stubs (grep `@ Project Ditto placeholder:`). Each area gets in-game tests. Rough order:
    1. Arrival: Route 21, Pallet Town, Oak's lab (Norman sent the player to Oak), Route 1, Viridian. The Rocket blockade on Route 21 goes in here.
    2. Viridian Forest, Pewter, Brock.
@@ -64,7 +62,9 @@ When both are merged, show Sasha the hand-built teams as a table for review. Tha
 - **The railway can open before Indigo.** It opens on returning to Hoenn with the eighth Johto badge, which a player can do before clearing Indigo. It skips no gate. Gate it on `FLAG_DITTO_INDIGO_CLEARED` or leave it?
 - **Kanto to Johto works with Surf alone.** Crystal's one-way ledge on Route 27 skips Tohjo Falls in that direction. The gate guard still needs seven Kanto badges. Close the ledge or leave it?
 - **Moonlight.** In the game for now; Sasha is raising it with the group.
-- **The hand-built Kanto teams**, once the trainer work is merged.
+- **The hand-built Kanto teams** in `tools/ditto/kanto_trainer_teams.py`: shown to Sasha on 2026-12-19, awaiting comments. The Viridian Gym, Elite Four, champion and admin teams are first drafts.
+- **The rival's name.** Fixed as BLUE for now; FireRed lets the player name the rival.
+- **Kanto battle music.** Rocket and Giovanni use Emerald's Aqua/Magma music, the rival Emerald's rival music, leaders Emerald's gym music. FireRed's own songs are in the ROM (`MUS_RG_*`) and could be used for Kanto.
 
 ## Known gaps and things not yet built
 
@@ -88,6 +88,9 @@ Art and sound:
 - At most 8 NPC colour sets can be on screen at once.
 
 Small known bugs:
+- `beaten()` in `tools/ditto/test/helpers/hoenn.lua` sets the wrong flag for trainer ids from 864 up. Use `ktrFlag()` in `helpers/kanto_trainers.lua` for Kanto trainers.
+- Sevii trainer levels are provisional (Islands 1–3 at 48–55, 4–7 at 72–80) and rematch levels are a guess; `kanto_levels.py` has no Sevii stages yet.
+- Kanto trainers of classes shared with Emerald pay Emerald's prize money, not FireRed's.
 - Pokémon Mansion 3F: three hole-landing tiles push the player into a wall. One-line importer fix.
 - The Lilycove questionnaire still says it enables Mystery Gift.
 - The Fossil Maniac's brother still mentions Dig the old way.
