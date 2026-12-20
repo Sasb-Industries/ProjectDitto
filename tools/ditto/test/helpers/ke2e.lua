@@ -550,6 +550,13 @@ function ke2eToInner(target, x, y)
             if r3 then path = planRoute(here, r3, target, x, y) end
             if path then r = r3; log("routing through " .. here .. " as one room") end
         end
+        if not path then
+            -- still nothing: some map on the way has walls that open at run time; merge every map's regions
+            ke2eDissolve = setmetatable({}, {__index = function() return true end})
+            local _, r4 = ke2eRegion()
+            if r4 then path = planRoute(here, r4, target, x, y) end
+            if path then r = r4; log("routing with every map as one room") end
+        end
         if not path then error("no route from " .. here .. " to " .. target .. " (region " .. r .. ")") end
         local e = path[1].edge
         local m0 = map()
@@ -709,4 +716,19 @@ function ke2eSpin(keys, trace)
         if not ok then return false end
     end
     return true
+end
+
+-- Replaces helpers/kanto.lua's surfon (this file loads later): a trainer may spot the player at
+-- the shore, so a scene or battle is played out instead of pressing B through it.
+function surfon(dir)
+    if not ke2eControl() then ke2eAdvance(800) end
+    face(dir)
+    interact()
+    wait(170) -- the prompt prints slowly; A before the YES/NO box appears does nothing
+    press(KEY.A, 1, 10)
+    for _ = 1, 300 do if surfing() and hascontrol() then break end wait(1) end
+    if not surfing() then
+        if not ke2eControl() then ke2eAdvance(800) else dismiss() end
+    end
+    return surfing()
 end
