@@ -1450,6 +1450,33 @@ void PlayTrainerEncounterMusic(void)
     if (sTrainerBattleMode != TRAINER_BATTLE_CONTINUE_SCRIPT_NO_MUSIC
         && sTrainerBattleMode != TRAINER_BATTLE_CONTINUE_SCRIPT_DOUBLE_NO_MUSIC)
     {
+        if (IsKantoTrainerId(trainerId))
+        {
+            // FireRed's PlayTrainerEncounterMusic: the same ids, FireRed's songs.
+            switch (GetTrainerEncounterMusicId(trainerId))
+            {
+            case TRAINER_ENCOUNTER_MUSIC_FEMALE:
+            case TRAINER_ENCOUNTER_MUSIC_GIRL:
+            case TRAINER_ENCOUNTER_MUSIC_TWINS:
+                music = MUS_RG_ENCOUNTER_GIRL;
+                break;
+            case TRAINER_ENCOUNTER_MUSIC_MALE:
+            case TRAINER_ENCOUNTER_MUSIC_INTENSE:
+            case TRAINER_ENCOUNTER_MUSIC_COOL:
+            case TRAINER_ENCOUNTER_MUSIC_SWIMMER:
+            case TRAINER_ENCOUNTER_MUSIC_ELITE_FOUR:
+            case TRAINER_ENCOUNTER_MUSIC_HIKER:
+            case TRAINER_ENCOUNTER_MUSIC_INTERVIEWER:
+            case TRAINER_ENCOUNTER_MUSIC_RICH:
+                music = MUS_RG_ENCOUNTER_BOY;
+                break;
+            default:
+                music = MUS_RG_ENCOUNTER_ROCKET;
+                break;
+            }
+            PlayNewMapMusic(music);
+            return;
+        }
         switch (GetTrainerEncounterMusicId(trainerId))
         {
         case TRAINER_ENCOUNTER_MUSIC_MALE:
