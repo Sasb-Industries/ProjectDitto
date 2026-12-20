@@ -1,3 +1,46 @@
+SSAnne_Kitchen_EventScript_Chef4::
+	lock
+	faceplayer
+	msgbox SSAnne_Kitchen_Text_IAmLeChefMainCourseIs
+	random 3
+	copyvar VAR_0x8008, VAR_RESULT
+	call_if_eq VAR_0x8008, 0, SSAnne_Kitchen_EventScript_SalmonDuSalad
+	call_if_eq VAR_0x8008, 1, SSAnne_Kitchen_EventScript_EelsAuBarbecue
+	call_if_eq VAR_0x8008, 2, SSAnne_Kitchen_EventScript_PrimeBeefsteak
+	release
+	end
+
+SSAnne_Kitchen_EventScript_SalmonDuSalad::
+	msgbox SSAnne_Kitchen_Text_SalmonDuSalad
+	return
+
+SSAnne_Kitchen_EventScript_EelsAuBarbecue::
+	msgbox SSAnne_Kitchen_Text_EelsAuBarbecue
+	return
+
+SSAnne_Kitchen_EventScript_PrimeBeefsteak::
+	msgbox SSAnne_Kitchen_Text_PrimeBeefsteak
+	return
+
+SSAnne_Kitchen_Text_IAmLeChefMainCourseIs:
+	.string "Er-hem!\n"
+	.string "Indeed I am le CHEF!\p"
+	.string "Le main course is$"
+
+SSAnne_Kitchen_Text_SalmonDuSalad:
+	.string "Salmon du Salad!\p"
+	.string "Les guests may gripe it's fish\n"
+	.string "again, however!$"
+
+SSAnne_Kitchen_Text_EelsAuBarbecue:
+	.string "Eels au Barbecue!\p"
+	.string "Les guests will mutiny, I fear.$"
+
+SSAnne_Kitchen_Text_PrimeBeefsteak:
+	.string "Prime Beefsteak!\p"
+	.string "But, have I enough fillets du\n"
+	.string "beef?$"
+
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for SSAnne_Kitchen, translated by tools/ditto/import_frlg_events.py.
 
@@ -14,11 +57,6 @@ SSAnne_Kitchen_EventScript_Chef2::
 
 SSAnne_Kitchen_EventScript_Chef3::
 	msgbox SSAnne_Kitchen_Text_SoBusyImDizzy, MSGBOX_NPC
-	end
-
-@ Project Ditto placeholder: needs hand script (sets story state: copyvar; FireRed SSAnne_Kitchen_EventScript_Chef4)
-SSAnne_Kitchen_EventScript_Chef4::
-	msgbox SSAnne_Kitchen_Text_IAmLeChefMainCourseIs_Placeholder, MSGBOX_NPC
 	end
 
 SSAnne_Kitchen_EventScript_Chef5::
@@ -49,10 +87,6 @@ SSAnne_Kitchen_Text_SawOddBerryInTrash:
 SSAnne_Kitchen_Text_SoBusyImDizzy:
 	.string "I'm so busy I'm getting dizzy!\n"
 	.string "You have to give me room here!$"
-
-SSAnne_Kitchen_Text_IAmLeChefMainCourseIs_Placeholder:
-	.string "Er-hem!\n"
-	.string "Indeed I am le CHEF!$"
 
 SSAnne_Kitchen_Text_PeelSpudsEveryDay:
 	.string "Hum-de-hum-de-ho…\p"

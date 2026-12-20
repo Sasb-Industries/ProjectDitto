@@ -1,3 +1,173 @@
+@ Project Ditto: Vermilion City's story scripts (FireRed's VermilionCity scripts, minus the Seagallop
+@ ferry, which needs the Sevii Islands). State is in the VAR_KANTO_STORY_* vars
+@ (ditto_kanto_story.h): VERMILION_SCENE is FireRed's VAR_MAP_SCENE_VERMILION_CITY.
+VermilionCity_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, VermilionCity_OnTransition
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, VermilionCity_OnFrame
+	.byte 0
+
+VermilionCity_OnTransition:
+	goto_if_set FLAG_KANTO_STORY_VERMILION_AIDE_TALKED, VermilionCity_EventScript_HideOaksAide
+	end
+
+VermilionCity_EventScript_HideOaksAide::
+	setflag FLAG_KANTO_HIDE_VERMILION_CITY_OAKS_AIDE
+	end
+
+VermilionCity_OnFrame:
+	map_script_2 VAR_KANTO_STORY_VERMILION_SCENE, 2, VermilionCity_EventScript_ExitSSAnne
+	.2byte 0
+
+@ Back from the S.S. ANNE after it sailed: two steps up the pier.
+VermilionCity_EventScript_ExitSSAnne::
+	lockall
+	applymovement OBJ_EVENT_ID_PLAYER, VermilionCity_Movement_ExitSSAnne
+	waitmovement 0
+	setvar VAR_KANTO_STORY_VERMILION_SCENE, 3
+	releaseall
+	end
+
+VermilionCity_Movement_ExitSSAnne:
+	walk_up
+	walk_up
+	step_end
+
+VermilionCity_EventScript_OldMan1::
+	lock
+	faceplayer
+	goto_if_eq VAR_KANTO_STORY_VERMILION_SCENE, 3, VermilionCity_EventScript_OldMan1SSAnneLeft
+	msgbox VermilionCity_Text_DidYouSeeSSAnneInHarbor
+	release
+	end
+
+VermilionCity_EventScript_OldMan1SSAnneLeft::
+	msgbox VermilionCity_Text_SSAnneHasDepartedForYear
+	release
+	end
+
+@ Project Ditto placeholder: FireRed's Seagallop ferry to the Sevii Islands (needs the islands) is not
+@ ported; after the S.S. ANNE has sailed he only says that the ship has gone.
+VermilionCity_EventScript_FerrySailor::
+	lock
+	faceplayer
+	goto_if_eq VAR_KANTO_STORY_VERMILION_SCENE, 3, VermilionCity_EventScript_ShipSetSail
+	msgbox VermilionCity_Text_WelcomeToTheSSAnne
+	release
+	end
+
+VermilionCity_EventScript_ShipSetSail::
+	msgbox VermilionCity_Text_TheShipSetSail
+	release
+	end
+
+@ The pier: the sailor wants to see the S.S. TICKET (FLAG_KANTO_GOT_SS_TICKET / ITEM_SS_TICKET, from
+@ Bill) before the player walks down to the ship, and again each time they come back up.
+VermilionCity_EventScript_CheckTicketLeft::
+	lockall
+	goto VermilionCity_EventScript_CheckTicket
+	end
+
+VermilionCity_EventScript_CheckTicketRight::
+	lockall
+	goto VermilionCity_EventScript_CheckTicket
+	end
+
+VermilionCity_EventScript_ExitedTicketCheck::
+	lockall
+	setvar VAR_KANTO_STORY_VERMILION_TICKET, 0
+	releaseall
+	end
+
+VermilionCity_EventScript_CheckTicket::
+	applymovement LOCALID_VERMILION_FERRY_SAILOR, Common_Movement_WalkInPlaceFasterLeft
+	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkInPlaceFasterRight
+	waitmovement 0
+	goto_if_eq VAR_KANTO_STORY_VERMILION_SCENE, 3, VermilionCity_EventScript_CheckShipGone
+	msgbox VermilionCity_Text_DoYouHaveATicket
+	checkitem ITEM_SS_TICKET
+	goto_if_eq VAR_RESULT, TRUE, VermilionCity_EventScript_FlashTicket
+	goto_if_unset FLAG_KANTO_GOT_SS_TICKET, VermilionCity_EventScript_DontHaveSSTicket
+VermilionCity_EventScript_FlashTicket::
+	msgbox VermilionCity_Text_FlashedSSTicket
+	setvar VAR_KANTO_STORY_VERMILION_TICKET, 1
+	releaseall
+	end
+
+VermilionCity_EventScript_DontHaveSSTicket::
+	msgbox VermilionCity_Text_DontHaveNeededSSTicket
+	closemessage
+	goto VermilionCity_EventScript_WalkUpPier
+	end
+
+VermilionCity_EventScript_CheckShipGone::
+	msgbox VermilionCity_Text_TheShipSetSail
+	closemessage
+	goto VermilionCity_EventScript_WalkUpPier
+	end
+
+VermilionCity_EventScript_WalkUpPier::
+	closemessage
+	applymovement LOCALID_VERMILION_FERRY_SAILOR, Common_Movement_FaceOriginalDirection
+	applymovement OBJ_EVENT_ID_PLAYER, VermilionCity_Movement_WalkUp
+	waitmovement 0
+	releaseall
+	end
+
+VermilionCity_Movement_WalkUp:
+	walk_up
+	step_end
+
+@ FireRed's aide only tells the player to look for the other aide on ROUTE 2 and then leaves.
+VermilionCity_EventScript_OaksAide::
+	lock
+	faceplayer
+	setflag FLAG_KANTO_STORY_VERMILION_AIDE_TALKED
+	msgbox VermilionCity_Text_Route2AideHasPackageForYou
+	release
+	end
+
+VermilionCity_Text_DidYouSeeSSAnneInHarbor:
+	.string "Did you see the S.S. ANNE moored\n"
+	.string "in the harbor?$"
+
+VermilionCity_Text_SSAnneHasDepartedForYear:
+	.string "So, the S.S. ANNE has departed?\p"
+	.string "She'll be back in VERMILION about\n"
+	.string "this time next year.$"
+
+VermilionCity_Text_WelcomeToTheSSAnne:
+	.string "Welcome to the S.S. ANNE!$"
+
+VermilionCity_Text_TheShipSetSail:
+	.string "The ship set sail.$"
+
+VermilionCity_Text_DoYouHaveATicket:
+	.string "Welcome to the S.S. ANNE!\p"
+	.string "Excuse me, do you have a ticket?$"
+
+VermilionCity_Text_FlashedSSTicket:
+	.string "{PLAYER} flashed the S.S. TICKET!\p"
+	.string "Great!\n"
+	.string "Welcome to the S.S. ANNE!$"
+
+VermilionCity_Text_DontHaveNeededSSTicket:
+	.string "{PLAYER} doesn't have the needed\n"
+	.string "S.S. TICKET.\p"
+	.string "Sorry!\p"
+	.string "You need a ticket to get aboard.$"
+
+VermilionCity_Text_Route2AideHasPackageForYou:
+	.string "Oh, hello, {PLAYER}!\n"
+	.string "How are you doing?\p"
+	.string "It's me, one of PROF. OAK's AIDES.\p"
+	.string "Did you meet the other AIDE?\p"
+	.string "He had a package from PROF. OAK\n"
+	.string "for you, {PLAYER}.\p"
+	.string "He said he'd look for you around\n"
+	.string "ROUTE 2, {PLAYER}.\p"
+	.string "If you're in the ROUTE 2 area,\n"
+	.string "please look for him.$"
+
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for VermilionCity, translated by tools/ditto/import_frlg_events.py.
 @ FireRed map scripts not ported (story state): MAP_SCRIPT_ON_TRANSITION VermilionCity_OnTransition; MAP_SCRIPT_ON_FRAME_TABLE VermilionCity_OnFrame
@@ -6,16 +176,8 @@
 @ FireRed trigger not placed: (22, 32) VAR_TEMP_1 == 0 -> VermilionCity_EventScript_ExitedTicketCheck
 @ FireRed trigger not placed: (23, 32) VAR_TEMP_1 == 0 -> VermilionCity_EventScript_ExitedTicketCheck
 
-VermilionCity_MapScripts::
-	.byte 0
-
 VermilionCity_EventScript_Woman::
 	msgbox VermilionCity_Text_GrimerMultipliesInSludge, MSGBOX_NPC
-	end
-
-@ Project Ditto placeholder: needs hand script (depends on story state: goto_if_eq; FireRed VermilionCity_EventScript_OldMan1)
-VermilionCity_EventScript_OldMan1::
-	msgbox VermilionCity_Text_DidYouSeeSSAnneInHarbor_Placeholder, MSGBOX_NPC
 	end
 
 VermilionCity_EventScript_OldMan2::
@@ -35,16 +197,6 @@ VermilionCity_EventScript_Machop::
 
 VermilionCity_EventScript_Sailor::
 	msgbox VermilionCity_Text_SSAnneVisitsOnceAYear, MSGBOX_NPC
-	end
-
-@ Project Ditto placeholder: needs hand script (FireRed special: special DrawSeagallopDestinationMenu; FireRed VermilionCity_EventScript_FerrySailor)
-VermilionCity_EventScript_FerrySailor::
-	msgbox VermilionCity_Text_WelcomeToTheSSAnne_Placeholder, MSGBOX_NPC
-	end
-
-@ Project Ditto placeholder: needs hand script (sets story state: setflag; FireRed VermilionCity_EventScript_OaksAide)
-VermilionCity_EventScript_OaksAide::
-	msgbox VermilionCity_Text_Route2AideHasPackageForYou_Placeholder, MSGBOX_NPC
 	end
 
 VermilionCity_EventScript_CitySign::
@@ -74,10 +226,6 @@ VermilionCity_Text_GrimerMultipliesInSludge:
 	.string "We've heard GRIMER multiplies in\n"
 	.string "toxic sludge.$"
 
-VermilionCity_Text_DidYouSeeSSAnneInHarbor_Placeholder:
-	.string "Did you see the S.S. ANNE moored\n"
-	.string "in the harbor?$"
-
 VermilionCity_Text_BuildingOnThisLand:
 	.string "I'm putting up a building on this\n"
 	.string "plot of land. I own it all.\p"
@@ -94,13 +242,6 @@ VermilionCity_Text_SSAnneVisitsOnceAYear:
 	.string "The S.S. ANNE is a famous luxury\n"
 	.string "cruise ship.\p"
 	.string "It visits VERMILION once a year.$"
-
-VermilionCity_Text_WelcomeToTheSSAnne_Placeholder:
-	.string "Welcome to the S.S. ANNE!$"
-
-VermilionCity_Text_Route2AideHasPackageForYou_Placeholder:
-	.string "Oh, hello, {PLAYER}!\n"
-	.string "How are you doing?$"
 
 VermilionCity_Text_CitySign:
 	.string "VERMILION CITY\n"
