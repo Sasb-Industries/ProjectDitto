@@ -51,7 +51,7 @@ events in map.json, and keeps everything else:
     the hand script has a different name (a skeleton NPC standing in for a FireRed one), and
     "keep_flag": False to drop FireRed's hide flag (Giovanni is never hidden here), and
     "graphics_id": a sprite to use instead of FireRed's (a stand-in NPC, e.g. the player's
-    house in Pallet, where who stands in for Mom is undecided).
+    house in Pallet, where the player's aunt stands in Mom's place).
   * Generated objects come first, in FireRed's order, so FireRed's local ids still hold
     (FireRed's local_id names are kept; mapjson turns them into LOCALID_* constants).
     Hand-made objects follow them.
@@ -119,7 +119,7 @@ HAND_OVERRIDES = {
             "label": "CinnabarIsland_PokemonLab_Entrance_EventScript_WaterfallScientist"}},
     # Giovanni is always in his gym here: FireRed hides him until the gym is open.
     "ViridianCity_Gym": {"ViridianCity_Gym_EventScript_Giovanni": {"keep_flag": False}},
-    # Who stands in for Mom in the player's Kanto home is undecided (design.md): a neutral adult.
+    # The adult in the player's Kanto home is the player's aunt (design.md): keep the sprite, hand-written lines.
     "PalletTown_PlayersHouse_1F": {"PalletTown_PlayersHouse_1F_EventScript_Mom": {"graphics_id": "OBJ_EVENT_GFX_KANTO_WOMAN_1"}},
 }
 

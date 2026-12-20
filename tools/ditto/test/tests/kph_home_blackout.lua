@@ -1,6 +1,6 @@
 -- Arriving in Kanto by the sea link makes the Pallet Town house the respawn point; a
 -- blackout before any Kanto POKéMON CENTER is used wakes the player at home, in front of
--- the stand-in for Mom, who says FireRed's line and heals the party.
+-- the player's aunt, who says her own line and heals the party.
 test(function()
     krlStart()
     kphArrive()
@@ -11,10 +11,13 @@ test(function()
     shot("kph_home_1_wake")
     expect(map() == C.MAP_PALLET_TOWN_PLAYERS_HOUSE_1F, "woke in the Pallet house (" .. where() .. ")")
     local x, y = pos()
-    expect(x == 8 and y == 5, "at (8, 5) in front of Mom (" .. where() .. ")")
+    expect(x == 8 and y == 5, "at (8, 5) in front of the aunt (" .. where() .. ")")
     local mx, my = ka1Object(1)
     expect(mx == 8 and my == 4, "the stand-in is at (8, 4) (" .. tostring(mx) .. "," .. tostring(my) .. ")")
-    -- Mom's scene: her line, the heal, her goodbye
+    -- the aunt's scene: her line, the heal, her goodbye
+    wait(120)
+    local msg = keMessage()
+    expect(msg:find("AUNT") and not msg:find("MOM"), "the aunt speaks (not Mom): " .. msg)
     for i = 1, 40 do
         if hascontrol() then break end
         if i % 4 == 1 then shot("kph_home_2_mom_" .. i) end

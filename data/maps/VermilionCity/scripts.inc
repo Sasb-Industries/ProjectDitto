@@ -168,6 +168,19 @@ VermilionCity_Text_Route2AideHasPackageForYou:
 	.string "If you're in the ROUTE 2 area,\n"
 	.string "please look for him.$"
 
+@ Project Ditto: the gym waits for the S.S. ANNE. A guard stands in front of the door at (14,26), the
+@ only way in (the cut tree and the Surf inlet are bypassed by standing here), until the captain has been
+@ helped (FLAG_KANTO_GOT_HM01 hides him). FireRed's Cut arrives from the ship, so its gym waits the same way.
+VermilionCity_EventScript_GymGuard::
+	msgbox VermilionCity_Text_GymGuard, MSGBOX_NPC
+	end
+
+VermilionCity_Text_GymGuard:
+	.string "The GYM is closed. LT. SURGE is\n"
+	.string "aboard the S.S. ANNE right now.\p"
+	.string "Come back once the ship has\n"
+	.string "sailed.$"
+
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for VermilionCity, translated by tools/ditto/import_frlg_events.py.
 @ FireRed map scripts not ported (story state): MAP_SCRIPT_ON_TRANSITION VermilionCity_OnTransition; MAP_SCRIPT_ON_FRAME_TABLE VermilionCity_OnFrame

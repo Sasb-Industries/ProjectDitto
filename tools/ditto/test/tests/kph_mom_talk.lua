@@ -1,6 +1,6 @@
 -- (The player stands at (9, 4): (8, 5) is the blackout respawn tile.)
--- Talking to the stand-in for Mom: before the rival is beaten in Oak's lab she passes on
--- FireRed's "Oak was looking for you"; afterwards she heals the party.
+-- Talking to the player's aunt: before the rival is beaten in Oak's lab she welcomes the player
+-- and says Oak was looking for them; afterwards she offers a rest and heals the party.
 test(function()
     krlStart()
     warp(C.MAP_PALLET_TOWN_PLAYERS_HOUSE_1F, 9, 4)
@@ -9,6 +9,9 @@ test(function()
     keSetHp(1, 1)
     interact()
     wait(30)
+    wait(150)
+    local m1 = keMessage()
+    expect(m1:find("AUNT") and m1:find("HOENN") and not m1:find("MOM"), "aunt welcomes the player: " .. m1)
     shot("kph_mom_1_oak")
     ka1Advance(40)
     expect(keHp(1) == 1, "not healed before the rival is beaten")
@@ -16,6 +19,9 @@ test(function()
     face(KEY.LEFT)
     interact()
     wait(30)
+    wait(150)
+    local m2 = keMessage()
+    expect(m2:find("AUNT") and m2:find("rest"), "aunt offers a rest: " .. m2)
     shot("kph_mom_2_rest")
     ka1Advance(40)
     expect(keHp(1) > 1, "healed after the rival is beaten")
