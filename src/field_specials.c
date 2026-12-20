@@ -28,6 +28,7 @@
 #include "overworld.h"
 #include "party_menu.h"
 #include "pokeblock.h"
+#include "pokedex.h"
 #include "pokemon.h"
 #include "pokemon_storage_system.h"
 #include "random.h"
@@ -4271,4 +4272,10 @@ void NameKantoRival(void)
 {
     gStringVar2[0] = EOS;
     DoNamingScreen(NAMING_SCREEN_KANTO_RIVAL, gStringVar2, 0, 0, 0, CB2_SaveKantoRivalName);
+}
+
+// Project Ditto: marks the species in VAR_0x8004 as seen (Bill's Eevee list on Route 25).
+void DittoSetSeenMon(void)
+{
+    GetSetPokedexFlag(SpeciesToNationalPokedexNum(gSpecialVar_0x8004), FLAG_SET_SEEN);
 }

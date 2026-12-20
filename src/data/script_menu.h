@@ -802,6 +802,21 @@ static const struct MenuAction MultichoiceList_DittoRailwayFromMauville[] =
     {gText_Cancel},
 };
 
+// Project Ditto: Bill's PC list on Route 25
+static const u8 sText_DittoBills_Eevee[] = _("EEVEE");
+static const u8 sText_DittoBills_Flareon[] = _("FLAREON");
+static const u8 sText_DittoBills_Jolteon[] = _("JOLTEON");
+static const u8 sText_DittoBills_Vaporeon[] = _("VAPOREON");
+
+static const struct MenuAction MultichoiceList_DittoBillsEeveelutions[] =
+{
+    {sText_DittoBills_Eevee},
+    {sText_DittoBills_Flareon},
+    {sText_DittoBills_Jolteon},
+    {sText_DittoBills_Vaporeon},
+    {gText_Exit},
+};
+
 struct MultichoiceListStruct
 {
     const struct MenuAction *list;
@@ -927,6 +942,7 @@ static const struct MultichoiceListStruct sMultichoiceLists[] =
     [MULTI_DITTO_RAILWAY_FROM_GOLDENROD] = MULTICHOICE(MultichoiceList_DittoRailwayFromGoldenrod),
     [MULTI_DITTO_RAILWAY_FROM_SAFFRON]   = MULTICHOICE(MultichoiceList_DittoRailwayFromSaffron),
     [MULTI_DITTO_RAILWAY_FROM_MAUVILLE]  = MULTICHOICE(MultichoiceList_DittoRailwayFromMauville),
+    [MULTI_DITTO_BILLS_EEVEELUTIONS]     = MULTICHOICE(MultichoiceList_DittoBillsEeveelutions),
 };
 
 const u8 *const gStdStrings[] =

@@ -135,6 +135,8 @@ def _same(map_name, *labels):
 _same("Route4_PokemonCenter_1F", "Route4_PokemonCenter_1F_EventScript_MagikarpSalesman")
 _same("CeruleanCity", "CeruleanCity_EventScript_Policeman", "CeruleanCity_EventScript_Grunt",
       "CeruleanCity_EventScript_Slowbro", "CeruleanCity_EventScript_Lass", "CeruleanCity_EventScript_Woman")
+_same("CeruleanCity_BikeShop", "CeruleanCity_BikeShop_EventScript_Clerk")
+_same("Route25_SeaCottage", "Route25_SeaCottage_EventScript_Bill", "Route25_SeaCottage_EventScript_Computer")
 _same("MtMoon_B2F", "MtMoon_B2F_EventScript_Miguel", "MtMoon_B2F_EventScript_DomeFossil", "MtMoon_B2F_EventScript_HelixFossil")
 
 # Objects whose sprite FireRed sets from a var in a map script; the sprite they show here.
@@ -885,6 +887,9 @@ class Importer:
             if b["type"] != "sign":
                 self.problems[f"{name}: bg {b['type']} skipped"] += 1
                 continue
+            if name in MERGE_KEEPS_HIDE_FLAG and b["script"] in hand:
+                self.stats["bg: sign taken over by a hand script"] += 1
+                continue  # the hand-made sign in map.json is kept below
             ours, reason = self.translate(b["script"], name)
             if ours:
                 self.stats["bg: sign"] += 1
