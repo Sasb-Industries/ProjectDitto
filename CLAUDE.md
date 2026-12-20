@@ -44,7 +44,7 @@ open -a mGBA pokeemerald_modern.gba  # play it
 
 ## Save-file space
 
-The build prints memory usage. `SaveBlock1` is 87% used (13844 of 15872 bytes, 2028 free), `SaveBlock2` 98% and `PokemonStorage` 94%. Every new flag, variable or saved struct costs save space, so report the new usage figures from the build output with any change to them. ROM space is not a concern (44% of 32 MB used).
+The build prints memory usage. `SaveBlock1` is 87% used (13852 of 15872 bytes, 2020 free), `SaveBlock2` 98% and `PokemonStorage` 94%. Every new flag, variable or saved struct costs save space, so report the new usage figures from the build output with any change to them. ROM space is not a concern (44% of 32 MB used).
 
 - Mystery Gift, Wonder Cards/News, Mystery Events, ram scripts, the e-Reader (its Enigma Berry falls back to the default), external Colosseum/Box event data and the duplicate Pokédex seen flags were cut to make room, so saves from before the cut are invalid. Do not bring them back.
 - New regions' flags come from `DITTO_FLAGS_START` (0xEE0, 2048 flags, to 0x16DF) in `include/constants/flags.h`. They are unnamed there: allocate in order from the start, naming them in a generated or per-region header, and check what is already taken first.
