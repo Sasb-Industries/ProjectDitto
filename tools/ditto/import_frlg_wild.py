@@ -35,7 +35,7 @@ Rules (design calls already made; change them here, not by hand in the JSON):
   level: the lower-rate half of its slots (rounded down) keep the base form; with three
   or more slots the next one takes the middle form of a three-stage line; every
   higher-rate slot takes the most evolved form its minimum level allows. Species with
-  one slot are unchanged. (Magikarp counts too, so Old Rods hook Gyarados at 70%.)
+  one slot are unchanged. (Species in NEVER_EVOLVE are exempt: Magikarp stays Magikarp.)
   The evolved forms are the only species added beyond what FireRed and LeafGreen had on a
   map; no other Gen 2/3 placement happens here (that is a later design pass).
 * Only Gen 1-3 species constants that exist in this repo; anything else stops the import.
@@ -166,6 +166,11 @@ def merge_versions(fr, lg, rates, groups, turn, log):
     return merged
 
 
+# Species that stay in their base form in the wild whatever the level.
+# Magikarp: Old Rods should hook Magikarp, not Gyarados.
+NEVER_EVOLVE = {"SPECIES_MAGIKARP"}
+
+
 def evolve(mons, rates, groups, evos):
     """Apply the evolution rule (see the module docstring) to already-levelled slots."""
     out = [dict(m) for m in mons]
@@ -181,7 +186,7 @@ def evolve(mons, rates, groups, evos):
         for i in idx:
             by_species[mons[i]["species"]].append(i)
         for species, slots in by_species.items():
-            if len(slots) < 2 or species not in evos:
+            if len(slots) < 2 or species not in evos or species in NEVER_EVOLVE:
                 continue
             slots.sort(key=lambda i: (rates[i], -i))  # lowest rate first; later slot first on ties
             n_base = len(slots) // 2
