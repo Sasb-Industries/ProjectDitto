@@ -47,8 +47,18 @@ One row per task. "First pass" means merged without the lead changing the worker
 | A7 | Sonnet | S4 | Area 7: Route 19/20 blockade, Seafoam, Mansion, Blaine, fossils, Power Plant | 231 | $7.38 | yes | none | merged; 8 tests + 2 checkers; found and fixed an engine hole (Surf onto a boat tile); could not reproduce a known-bug claim from status.md and said so; did not re-run the full suite after its last commit (the lead did) |
 | R1 | Sonnet | S2 | Early rival battles losable without blackout (FireRed's early-rival mode) | 61 | $1.59 | yes | none | merged; 2 tests; **refuted the lead's premise** (FireRed blacks out on Route 22) and followed the source; found and fixed a NULL dereference that soft-reset the game |
 | K1 | Sonnet | S4 | Whole-Kanto gate reachability checker and gate report | 78 | $4.22 | yes | none | merged; 16-check self-test against existing in-game tests; found that Kanto's order mostly collapses with arrival HMs (173 vs 27 maps), a project-level finding; stated what it does not model |
-| K2 | Sonnet | S2 | Confirm K1's top five bypasses in the emulator (or correct the model) | | | | | running |
+| K2 | Sonnet | S2 | Confirm K1's top five bypasses in the emulator (or correct the model) | 55 | $1.39 | yes | none | merged; 5 tests; all five confirmed, K1 needed no correction; wrote a better path helper (ledges, per-direction blocking) |
 | T1 | Sonnet | S4 | Kanto tileset animations from FireRed, with a self-built check (no ready oracle) | 42 | $1.07 | yes | none | merged; 6 tests; built a VRAM-trace oracle (every frame matches one of FireRed's, order and timing exact) plus Hoenn/Johto regression; 15 minutes |
+
+## Running totals (2026-12-19, end of the first night's merges)
+
+| Who | Tasks | Cost (API-price proxy) | First pass |
+|---|---|---|---|
+| Opus workers | 2 (areas 1, 4) | $37.50 | 2 of 2 |
+| Sonnet workers | 13 (M1, A2, A3, A5, A6, A7, G1, R1, P1, K1, K2, T1, and the music scope change) | about $50 | 13 of 13; one lead fix (Snorlax level) |
+| Opus lead | 1 | not measurable with the tool (its transcript is compacted) | — |
+
+Sonnet did 5 of the 7 areas plus every engine follow-up. The two Opus areas cost about $18–19 each; the five Sonnet areas $5–7.4 each.
 
 ## Findings
 
