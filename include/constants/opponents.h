@@ -857,11 +857,16 @@
 #define TRAINER_BRENDAN_PLACEHOLDER         853
 #define TRAINER_MAY_PLACEHOLDER             854
 
-// NOTE: Because each Trainer uses a flag to determine when they are defeated, there is only space for 9 additional trainers before trainer flag space overflows
-//       More space can be made by shifting flags around in constants/flags.h or changing how trainer flags are handled
-//       MAX_TRAINERS_COUNT can be increased but will take up additional saveblock space
+// Each trainer has a flag that records whether they have been beaten.
+// Emerald's trainer flags (0x500-0x85F) have room for ids below
+// MAX_EMERALD_TRAINERS_COUNT. Project Ditto adds room for 1408 more trainers
+// (Kanto, the Sevii Islands, Johto and slack) in a second range of trainer flags
+// after the daily flags, so no existing flag moves; see TRAINER_FLAG() in
+// constants/flags.h. Special trainer ids (constants/trainers.h) must stay at or
+// above MAX_TRAINERS_COUNT.
 
 #define TRAINERS_COUNT                      855
-#define MAX_TRAINERS_COUNT                  864
+#define MAX_EMERALD_TRAINERS_COUNT          864
+#define MAX_TRAINERS_COUNT                  (MAX_EMERALD_TRAINERS_COUNT + 1408) // 2272
 
 #endif  // GUARD_CONSTANTS_OPPONENTS_H

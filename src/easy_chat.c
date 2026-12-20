@@ -15,7 +15,6 @@
 #include "graphics.h"
 #include "international_string_util.h"
 #include "main.h"
-#include "mystery_gift.h"
 #include "menu.h"
 #include "overworld.h"
 #include "palette.h"
@@ -1537,7 +1536,7 @@ void ShowEasyChatScreen(void)
         words = gSaveBlock2Ptr->apprentices[0].speechWon;
         break;
     case EASY_CHAT_TYPE_QUESTIONNAIRE:
-        words = GetQuestionnaireWordsPtr();
+        words = gSaveBlock1Ptr->questionnaireWords;
         break;
     default:
         return;
@@ -5857,7 +5856,7 @@ void InitializeEasyChatWordArray(u16 *words, u16 length)
 void InitQuestionnaireWords(void)
 {
     int i;
-    u16 *words = GetQuestionnaireWordsPtr();
+    u16 *words = gSaveBlock1Ptr->questionnaireWords;
     for (i = 0; i < NUM_QUESTIONNAIRE_WORDS; i++)
         words[i] = EC_EMPTY_WORD;
 }

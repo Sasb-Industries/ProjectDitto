@@ -7,6 +7,9 @@ end
 
 test(function()
     newgame()
+    -- Route 1 and Route 22 have wild Pokemon: a strong lead and a Repel keep them away
+    givemon(C.SPECIES_RHYDON, 100)
+    repel()
     warp(C.MAP_PALLET_TOWN, 12, 12)
     expect(go(12, 0, {replans = 60}), "Pallet Town: walked to the north edge (" .. where() .. ")")
     leave(KEY.UP, C.MAP_ROUTE1, "north onto Route 1")
