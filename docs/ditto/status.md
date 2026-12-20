@@ -36,7 +36,7 @@ Other files to read before working:
 
 ### In flight when this was written
 
-Nothing is running and no branch holds unmerged work. Four scripting agents (areas 1–4) were about to start when the session ended; none did.
+Branch `kanto-first-visit` (off `main`) collects the hand-scripting work. Areas 1–4 of kanto_scripting.md are being scripted by agents in their own worktrees, plus one agent switching Kanto's battle music to FireRed's songs. Each area is merged into `kanto-first-visit` as it finishes; areas 5–7 start as slots free up.
 
 ## What to do next, in order
 
@@ -67,12 +67,9 @@ Nothing is running and no branch holds unmerged work. Four scripting agents (are
 
 ## Decisions waiting on Sasha
 
-- **The railway can open before Indigo.** It opens on returning to Hoenn with the eighth Johto badge, which a player can do before clearing Indigo. It skips no gate. Gate it on `FLAG_DITTO_INDIGO_CLEARED` or leave it?
-- **Kanto to Johto works with Surf alone.** Crystal's one-way ledge on Route 27 skips Tohjo Falls in that direction. The gate guard still needs seven Kanto badges. Close the ledge or leave it?
 - **Moonlight.** In the game for now; Sasha is raising it with the group.
-- **The Kanto starter's level.** The brief gives it at level 30 in its base form, a provisional call.
-- **The hand-built Kanto teams** in `tools/ditto/kanto_trainer_teams.py`: shown to Sasha on 2026-12-19, awaiting comments. The Viridian Gym, Elite Four, champion and admin teams are first drafts.
-- **Kanto battle music.** Rocket and Giovanni use Emerald's Aqua/Magma music, the rival Emerald's rival music, leaders Emerald's gym music. FireRed's own songs are in the ROM (`MUS_RG_*`) and could be used for Kanto.
+
+Answered 2026-12-19 and recorded in design.md and route.md: the railway waits for Indigo (built: Route 135 now also needs `FLAG_DITTO_INDIGO_CLEARED`); Route 27's ledge stays; the Kanto starter is level 30 in its middle form; Kanto battles use FireRed's music; the hand-built Kanto teams are accepted for now.
 
 ## Known gaps and things not yet built
 

@@ -46,8 +46,15 @@ test(function()
     warp(C.MAP_ROUTE135, 5, 15)
     expect(not flag(C.FLAG_DITTO_RAILWAY_OPEN) and not flag(C.FLAG_DITTO_RETURNED_TO_HOENN), "Route 135 without Johto's eighth badge opens nothing")
 
-    -- With it, walking out of Tidal Hollow onto Route 135 opens the railway.
+    -- The eighth Johto badge alone is not enough: the railway waits for Indigo.
     setflag(C.FLAG_BADGE_JOHTO_8_GET)
+    warp(C.MAP_TIDAL_HOLLOW_EAST, 16, 20)
+    m = map(); hold(KEY.DOWN, 20)
+    expect(leftmap(m) and at(C.MAP_ROUTE135), "out onto Route 135 before Indigo (" .. where() .. ")")
+    expect(not flag(C.FLAG_DITTO_RAILWAY_OPEN) and not flag(C.FLAG_DITTO_RETURNED_TO_HOENN), "before Indigo, Route 135 opens nothing")
+
+    -- With Indigo beaten too, walking out of Tidal Hollow onto Route 135 opens the railway.
+    setflag(C.FLAG_DITTO_INDIGO_CLEARED)
     warp(C.MAP_TIDAL_HOLLOW_EAST, 16, 20)
     m = map(); hold(KEY.DOWN, 20)
     expect(leftmap(m) and at(C.MAP_ROUTE135), "out onto Route 135 (" .. where() .. ")")
