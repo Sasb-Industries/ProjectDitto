@@ -2,6 +2,18 @@
 
 A Game Boy Advance game built on the `pret/pokeemerald` decompilation. The goal is one game spanning Hoenn, Kanto (with the Sevii Islands) and Johto, with a single authored story route and all 386 Gen 1–3 Pokémon obtainable in one solo playthrough.
 
+## Start here
+
+Read [docs/ditto/status.md](docs/ditto/status.md) first in every new session. It says where the project stands, what was in flight, what to do next, and which decisions are waiting. Then read the files it lists.
+
+Keep the docs current as you work; nothing important may live only in a chat:
+
+- When work lands that changes what status.md says (something finished, a new gap found, the next step changed), update status.md in the same commit.
+- When Sasha decides something, record it in design.md or route.md in the same sitting. An idea Sasha likes but has not committed to goes in ideas.md.
+- When a tool, importer or engine rule changes, update the matching section of this file.
+
+## Design docs
+
 Decisions made so far, and the questions still open for the group, live in [docs/ditto/design.md](docs/ditto/design.md). The story route, region links, field-move schedule and legendaries are detailed in [docs/ditto/route.md](docs/ditto/route.md); ideas that are liked but not committed are in [docs/ditto/ideas.md](docs/ditto/ideas.md). Read them before proposing design changes; do not treat an open question or an idea as decided.
 
 ## Build and run
