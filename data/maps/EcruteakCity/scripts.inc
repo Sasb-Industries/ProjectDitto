@@ -1,9 +1,9 @@
-EcruteakCity_MapScripts::
-	.byte 0
-
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for EcruteakCity, translated by tools/ditto/import_crystal_events.py.
 @ Crystal map callback not ported: MAPCALLBACK_NEWMAP, EcruteakCityFlypointCallback
+
+EcruteakCity_MapScripts::
+	.byte 0
 
 EcruteakCity_Gramps1Script::
 	msgbox EcruteakCity_Gramps1Text, MSGBOX_NPC

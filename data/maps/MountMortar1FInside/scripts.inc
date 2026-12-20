@@ -1,8 +1,8 @@
-MountMortar1FInside_MapScripts::
-	.byte 0
-
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for MountMortar1FInside, translated by tools/ditto/import_crystal_events.py.
+
+MountMortar1FInside_MapScripts::
+	.byte 0
 
 MountMortar1FInside_EscapeRope::
 	finditem ITEM_ESCAPE_ROPE

@@ -1,8 +1,8 @@
-FastShipCabins_SW_SSW_NW_MapScripts::
-	.byte 0
-
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for FastShipCabins_SW_SSW_NW, translated by tools/ditto/import_crystal_events.py.
+
+FastShipCabins_SW_SSW_NW_MapScripts::
+	.byte 0
 
 @ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerFirebreatherLyle)
 FastShipCabins_SW_SSW_NW_TrainerFirebreatherLyle::

@@ -1,8 +1,8 @@
-EcruteakMart_MapScripts::
-	.byte 0
-
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for EcruteakMart, translated by tools/ditto/import_crystal_events.py.
+
+EcruteakMart_MapScripts::
+	.byte 0
 
 EcruteakMart_ClerkScript::
 	lock

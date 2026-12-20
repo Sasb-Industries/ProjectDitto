@@ -1,8 +1,8 @@
-BlackthornMart_MapScripts::
-	.byte 0
-
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for BlackthornMart, translated by tools/ditto/import_crystal_events.py.
+
+BlackthornMart_MapScripts::
+	.byte 0
 
 BlackthornMart_ClerkScript::
 	lock

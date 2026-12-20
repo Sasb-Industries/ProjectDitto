@@ -1,8 +1,8 @@
-GoldenrodDeptStore1F_MapScripts::
-	.byte 0
-
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for GoldenrodDeptStore1F, translated by tools/ditto/import_crystal_events.py.
+
+GoldenrodDeptStore1F_MapScripts::
+	.byte 0
 
 GoldenrodDeptStore1F_ReceptionistScript::
 	msgbox GoldenrodDeptStore1F_ReceptionistText, MSGBOX_NPC

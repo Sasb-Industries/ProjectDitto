@@ -1,5 +1,3 @@
-CianwoodGym_MapScripts::
-	.byte 0
 
 @ Project Ditto placeholder: CHUCK hands over the STORMBADGE with no battle.
 @ Replace with the real gym battle (trainerbattle_single + defeated script).
@@ -36,6 +34,9 @@ CianwoodGym_Text_Chuck_HaveBadge:
 
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for CianwoodGym, translated by tools/ditto/import_crystal_events.py.
+
+CianwoodGym_MapScripts::
+	.byte 0
 
 @ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerBlackbeltYoshi)
 CianwoodGym_TrainerBlackbeltYoshi::

@@ -1,6 +1,3 @@
-RadioTower5F_MapScripts::
-	.byte 0
-
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for RadioTower5F, translated by tools/ditto/import_crystal_events.py.
 @ Crystal scene script not ported (story state): RadioTower5FNoop1Scene, SCENE_RADIOTOWER5F_FAKE_DIRECTOR
@@ -8,6 +5,9 @@ RadioTower5F_MapScripts::
 @ Crystal scene script not ported (story state): RadioTower5FNoop3Scene, SCENE_RADIOTOWER5F_NOOP
 @ Crystal trigger not placed: (0, 3) SCENE_RADIOTOWER5F_FAKE_DIRECTOR -> FakeDirectorScript
 @ Crystal trigger not placed: (16, 5) SCENE_RADIOTOWER5F_ROCKET_BOSS -> RadioTower5FRocketBossScript
+
+RadioTower5F_MapScripts::
+	.byte 0
 
 @ Project Ditto placeholder: needs hand script (depends on story state: checkevent; Crystal Director)
 RadioTower5F_Director::

@@ -1,8 +1,8 @@
-SilverCaveRoom3_MapScripts::
-	.byte 0
-
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for SilverCaveRoom3, translated by tools/ditto/import_crystal_events.py.
+
+SilverCaveRoom3_MapScripts::
+	.byte 0
 
 @ Project Ditto placeholder: needs hand script (static encounter: startbattle; Crystal Red)
 SilverCaveRoom3_Red::

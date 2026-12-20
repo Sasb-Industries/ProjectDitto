@@ -1,12 +1,12 @@
-LakeOfRage_MapScripts::
-	.byte 0
-
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for LakeOfRage, translated by tools/ditto/import_crystal_events.py.
 @ Crystal scene script not ported (story state): LakeOfRageNoop1Scene
 @ Crystal scene script not ported (story state): LakeOfRageNoop2Scene
 @ Crystal map callback not ported: MAPCALLBACK_NEWMAP, LakeOfRageFlypointCallback
 @ Crystal map callback not ported: MAPCALLBACK_OBJECTS, LakeOfRageWesleyCallback
+
+LakeOfRage_MapScripts::
+	.byte 0
 
 @ Project Ditto placeholder: needs hand script (cutscene: applymovement; Crystal LakeOfRageLanceScript)
 LakeOfRage_LanceScript::

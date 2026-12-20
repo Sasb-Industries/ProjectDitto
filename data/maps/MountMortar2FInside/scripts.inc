@@ -1,8 +1,8 @@
-MountMortar2FInside_MapScripts::
-	.byte 0
-
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for MountMortar2FInside, translated by tools/ditto/import_crystal_events.py.
+
+MountMortar2FInside_MapScripts::
+	.byte 0
 
 MountMortar2FInside_MaxPotion::
 	finditem ITEM_MAX_POTION

@@ -1,10 +1,10 @@
-GoldenrodCity_MapScripts::
-	.byte 0
-
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for GoldenrodCity, translated by tools/ditto/import_crystal_events.py.
 @ Crystal map callback not ported: MAPCALLBACK_NEWMAP, GoldenrodCityFlypointAndFloriaCallback
 @ Crystal map callback not ported: MAPCALLBACK_OBJECTS, GoldenrodCityMoveTutorCallback
+
+GoldenrodCity_MapScripts::
+	.byte 0
 
 GoldenrodCity_PokefanMScript::
 	msgbox GoldenrodCity_PokefanMText, MSGBOX_NPC

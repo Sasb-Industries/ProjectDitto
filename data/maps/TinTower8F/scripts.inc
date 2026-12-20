@@ -1,8 +1,8 @@
-TinTower8F_MapScripts::
-	.byte 0
-
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for TinTower8F, translated by tools/ditto/import_crystal_events.py.
+
+TinTower8F_MapScripts::
+	.byte 0
 
 TinTower8F_Nugget::
 	finditem ITEM_NUGGET

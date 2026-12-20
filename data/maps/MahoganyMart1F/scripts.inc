@@ -1,11 +1,11 @@
-MahoganyMart1F_MapScripts::
-	.byte 0
-
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for MahoganyMart1F, translated by tools/ditto/import_crystal_events.py.
 @ Crystal scene script not ported (story state): MahoganyMart1FNoopScene, SCENE_MAHOGANYMART1F_NOOP
 @ Crystal scene script not ported (story state): MahoganyMart1FLanceUncoversStairsScene, SCENE_MAHOGANYMART1F_LANCE_UNCOVERS_STAIRS
 @ Crystal map callback not ported: MAPCALLBACK_TILES, MahoganyMart1FStaircaseCallback
+
+MahoganyMart1F_MapScripts::
+	.byte 0
 
 @ Project Ditto placeholder: needs hand script (shop: pokemart MARTTYPE_STANDARD; Crystal MahoganyMart1FPharmacistScript)
 MahoganyMart1F_PharmacistScript::

@@ -1,12 +1,12 @@
-TinTower1F_MapScripts::
-	.byte 0
-
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for TinTower1F, translated by tools/ditto/import_crystal_events.py.
 @ Crystal scene script not ported (story state): TinTower1FSuicuneBattleScene, SCENE_TINTOWER1F_SUICUNE_BATTLE
 @ Crystal scene script not ported (story state): TinTower1FNoopScene, SCENE_TINTOWER1F_NOOP
 @ Crystal map callback not ported: MAPCALLBACK_OBJECTS, TinTower1FNPCsCallback
 @ Crystal map callback not ported: MAPCALLBACK_TILES, TinTower1FStairsCallback
+
+TinTower1F_MapScripts::
+	.byte 0
 
 @ Project Ditto placeholder: needs hand script (script assigned at run time (Crystal's ObjectEvent); Crystal ObjectEvent)
 TinTower1F_ObjectEvent::

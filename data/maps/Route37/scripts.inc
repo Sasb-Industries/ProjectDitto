@@ -1,9 +1,9 @@
-Route37_MapScripts::
-	.byte 0
-
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for Route37, translated by tools/ditto/import_crystal_events.py.
 @ Crystal map callback not ported: MAPCALLBACK_OBJECTS, Route37SunnyCallback
+
+Route37_MapScripts::
+	.byte 0
 
 @ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerTwinsAnnandanne1)
 Route37_TrainerTwinsAnnandanne1::

@@ -1,6 +1,3 @@
-TeamRocketBaseB1F_MapScripts::
-	.byte 0
-
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for TeamRocketBaseB1F, translated by tools/ditto/import_crystal_events.py.
 @ Crystal scene script not ported (story state): TeamRocketBaseB1FNoopScene, SCENE_TEAMROCKETBASEB1F_TRAPS
@@ -35,6 +32,9 @@ TeamRocketBaseB1F_MapScripts::
 @ Crystal trigger not placed: (3, 13) SCENE_TEAMROCKETBASEB1F_TRAPS -> ExplodingTrap20
 @ Crystal trigger not placed: (4, 13) SCENE_TEAMROCKETBASEB1F_TRAPS -> ExplodingTrap21
 @ Crystal trigger not placed: (5, 13) SCENE_TEAMROCKETBASEB1F_TRAPS -> ExplodingTrap22
+
+TeamRocketBaseB1F_MapScripts::
+	.byte 0
 
 @ Project Ditto placeholder: needs hand script (script assigned at run time (Crystal's ObjectEvent); Crystal ObjectEvent)
 TeamRocketBaseB1F_ObjectEvent::

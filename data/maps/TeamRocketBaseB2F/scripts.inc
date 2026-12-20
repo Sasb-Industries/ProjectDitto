@@ -1,6 +1,3 @@
-TeamRocketBaseB2F_MapScripts::
-	.byte 0
-
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for TeamRocketBaseB2F, translated by tools/ditto/import_crystal_events.py.
 @ Crystal scene script not ported (story state): TeamRocketBaseB2FNoop1Scene, SCENE_TEAMROCKETBASEB2F_LANCE_HEALS
@@ -17,6 +14,9 @@ TeamRocketBaseB2F_MapScripts::
 @ Crystal trigger not placed: (12, 3) SCENE_TEAMROCKETBASEB2F_ELECTRODES -> RocketBaseLancesSideScript
 @ Crystal trigger not placed: (12, 10) SCENE_TEAMROCKETBASEB2F_ELECTRODES -> RocketBaseLancesSideScript
 @ Crystal trigger not placed: (12, 11) SCENE_TEAMROCKETBASEB2F_ELECTRODES -> RocketBaseLancesSideScript
+
+TeamRocketBaseB2F_MapScripts::
+	.byte 0
 
 @ Project Ditto placeholder: needs hand script (script assigned at run time (Crystal's ObjectEvent); Crystal ObjectEvent)
 TeamRocketBaseB2F_ObjectEvent::

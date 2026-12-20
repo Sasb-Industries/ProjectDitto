@@ -1,9 +1,9 @@
-RadioTower3F_MapScripts::
-	.byte 0
-
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for RadioTower3F, translated by tools/ditto/import_crystal_events.py.
 @ Crystal map callback not ported: MAPCALLBACK_TILES, RadioTower3FCardKeyShutterCallback
+
+RadioTower3F_MapScripts::
+	.byte 0
 
 RadioTower3F_SuperNerdScript::
 	msgbox RadioTower3F_SuperNerdText, MSGBOX_NPC

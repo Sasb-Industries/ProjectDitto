@@ -1,8 +1,8 @@
-NationalPark_MapScripts::
-	.byte 0
-
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for NationalPark, translated by tools/ditto/import_crystal_events.py.
+
+NationalPark_MapScripts::
+	.byte 0
 
 NationalPark_LassScript::
 	msgbox NationalPark_LassText, MSGBOX_NPC

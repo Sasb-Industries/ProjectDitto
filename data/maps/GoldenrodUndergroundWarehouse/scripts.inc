@@ -1,9 +1,9 @@
-GoldenrodUndergroundWarehouse_MapScripts::
-	.byte 0
-
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for GoldenrodUndergroundWarehouse, translated by tools/ditto/import_crystal_events.py.
 @ Crystal map callback not ported: MAPCALLBACK_NEWMAP, GoldenrodUndergroundWarehouseResetSwitchesCallback
+
+GoldenrodUndergroundWarehouse_MapScripts::
+	.byte 0
 
 @ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerGruntM24)
 GoldenrodUndergroundWarehouse_TrainerGruntM24::

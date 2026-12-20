@@ -1,8 +1,8 @@
-SilverCaveRoom1_MapScripts::
-	.byte 0
-
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for SilverCaveRoom1, translated by tools/ditto/import_crystal_events.py.
+
+SilverCaveRoom1_MapScripts::
+	.byte 0
 
 SilverCaveRoom1_MaxElixer::
 	finditem ITEM_MAX_ELIXIR

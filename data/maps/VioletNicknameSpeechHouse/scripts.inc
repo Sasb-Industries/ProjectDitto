@@ -1,8 +1,8 @@
-VioletNicknameSpeechHouse_MapScripts::
-	.byte 0
-
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for VioletNicknameSpeechHouse, translated by tools/ditto/import_crystal_events.py.
+
+VioletNicknameSpeechHouse_MapScripts::
+	.byte 0
 
 VioletNicknameSpeechHouse_TeacherScript::
 	msgbox VioletNicknameSpeechHouse_TeacherText, MSGBOX_NPC

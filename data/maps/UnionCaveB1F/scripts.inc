@@ -1,8 +1,8 @@
-UnionCaveB1F_MapScripts::
-	.byte 0
-
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for UnionCaveB1F, translated by tools/ditto/import_crystal_events.py.
+
+UnionCaveB1F_MapScripts::
+	.byte 0
 
 @ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerHikerPhillip)
 UnionCaveB1F_TrainerHikerPhillip::

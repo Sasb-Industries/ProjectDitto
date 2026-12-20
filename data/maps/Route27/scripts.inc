@@ -1,12 +1,12 @@
-Route27_MapScripts::
-	.byte 0
-
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for Route27, translated by tools/ditto/import_crystal_events.py.
 @ Crystal scene script not ported (story state): Route27Noop1Scene, SCENE_ROUTE27_FIRST_STEP_INTO_KANTO
 @ Crystal scene script not ported (story state): Route27Noop2Scene, SCENE_ROUTE27_NOOP
 @ Crystal trigger not placed: (18, 10) SCENE_ROUTE27_FIRST_STEP_INTO_KANTO -> FirstStepIntoKantoLeftScene
 @ Crystal trigger not placed: (19, 10) SCENE_ROUTE27_FIRST_STEP_INTO_KANTO -> FirstStepIntoKantoRightScene
+
+Route27_MapScripts::
+	.byte 0
 
 @ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerCooltrainermBlake)
 Route27_TrainerCooltrainermBlake::

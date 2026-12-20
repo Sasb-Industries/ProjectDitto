@@ -1,6 +1,3 @@
-RuinsOfAlphOutside_MapScripts::
-	.byte 0
-
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for RuinsOfAlphOutside, translated by tools/ditto/import_crystal_events.py.
 @ Crystal scene script not ported (story state): RuinsOfAlphOutsideNoop1Scene, SCENE_RUINSOFALPHOUTSIDE_NOOP
@@ -8,6 +5,9 @@ RuinsOfAlphOutside_MapScripts::
 @ Crystal map callback not ported: MAPCALLBACK_OBJECTS, RuinsOfAlphOutsideScientistCallback
 @ Crystal trigger not placed: (11, 14) SCENE_RUINSOFALPHOUTSIDE_GET_UNOWN_DEX -> RuinsOfAlphOutsideScientistScene1
 @ Crystal trigger not placed: (10, 15) SCENE_RUINSOFALPHOUTSIDE_GET_UNOWN_DEX -> RuinsOfAlphOutsideScientistScene2
+
+RuinsOfAlphOutside_MapScripts::
+	.byte 0
 
 @ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerPsychicNathan)
 RuinsOfAlphOutside_TrainerPsychicNathan::

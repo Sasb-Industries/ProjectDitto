@@ -1,6 +1,3 @@
-FastShip1F_MapScripts::
-	.byte 0
-
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for FastShip1F, translated by tools/ditto/import_crystal_events.py.
 @ Crystal scene script not ported (story state): FastShip1FNoop1Scene, SCENE_FASTSHIP1F_NOOP
@@ -8,6 +5,9 @@ FastShip1F_MapScripts::
 @ Crystal scene script not ported (story state): FastShip1FNoop2Scene, SCENE_FASTSHIP1F_MEET_GRANDPA
 @ Crystal trigger not placed: (24, 6) SCENE_FASTSHIP1F_MEET_GRANDPA -> WorriedGrandpaSceneLeft
 @ Crystal trigger not placed: (25, 6) SCENE_FASTSHIP1F_MEET_GRANDPA -> WorriedGrandpaSceneRight
+
+FastShip1F_MapScripts::
+	.byte 0
 
 @ Project Ditto placeholder: needs hand script (Crystal special: special FadeOutToWhite; Crystal FastShip1FSailor1Script)
 FastShip1F_Sailor1Script::

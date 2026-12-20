@@ -1,8 +1,13 @@
-MahoganyPokecenter1F_MapScripts::
-	.byte 0
-
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for MahoganyPokecenter1F, translated by tools/ditto/import_crystal_events.py.
+
+MahoganyPokecenter1F_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, MahoganyPokecenter1F_OnTransition_Respawn
+	.byte 0
+
+MahoganyPokecenter1F_OnTransition_Respawn:
+	setrespawn HEAL_LOCATION_JOHTO_MAHOGANY_TOWN
+	end
 
 MahoganyPokecenter1F_NurseScript::
 	setvar VAR_0x800B, LOCALID_MAHOGANY_POKECENTER_1F_NURSE

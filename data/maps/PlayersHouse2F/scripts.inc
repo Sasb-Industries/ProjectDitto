@@ -1,10 +1,10 @@
-PlayersHouse2F_MapScripts::
-	.byte 0
-
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for PlayersHouse2F, translated by tools/ditto/import_crystal_events.py.
 @ Crystal map callback not ported: MAPCALLBACK_NEWMAP, PlayersHouse2FInitializeRoomCallback
 @ Crystal map callback not ported: MAPCALLBACK_TILES, PlayersHouse2FSetUpTileDecorationsCallback
+
+PlayersHouse2F_MapScripts::
+	.byte 0
 
 @ Project Ditto placeholder: needs hand script (cutscene: playmusic; Crystal PlayersHouseGameConsoleScript)
 PlayersHouse2F_PlayersHouseGameConsoleScript::

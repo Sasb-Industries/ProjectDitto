@@ -1,8 +1,8 @@
-MahoganyRedGyaradosSpeechHouse_MapScripts::
-	.byte 0
-
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for MahoganyRedGyaradosSpeechHouse, translated by tools/ditto/import_crystal_events.py.
+
+MahoganyRedGyaradosSpeechHouse_MapScripts::
+	.byte 0
 
 MahoganyRedGyaradosSpeechHouse_BlackBeltScript::
 	msgbox MahoganyRedGyaradosSpeechHouse_BlackBeltText, MSGBOX_NPC

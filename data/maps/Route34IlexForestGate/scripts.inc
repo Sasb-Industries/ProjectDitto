@@ -1,10 +1,10 @@
-Route34IlexForestGate_MapScripts::
-	.byte 0
-
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for Route34IlexForestGate, translated by tools/ditto/import_crystal_events.py.
 @ Crystal map callback not ported: MAPCALLBACK_OBJECTS, Route34IsForestRestlessCallback
 @ Crystal trigger not placed: (4, 7) SCENE_ROUTE34ILEXFORESTGATE_TEACHER_BLOCKS_IF_FOREST_IS_RESTLESS -> Route34IlexForestGateCelebiEvent
+
+Route34IlexForestGate_MapScripts::
+	.byte 0
 
 @ Project Ditto placeholder: needs hand script (gives or checks items: verbosegiveitem; Crystal Route34IlexForestGateTeacherScript)
 Route34IlexForestGate_TeacherScript::

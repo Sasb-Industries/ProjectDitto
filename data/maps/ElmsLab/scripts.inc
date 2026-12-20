@@ -1,6 +1,3 @@
-ElmsLab_MapScripts::
-	.byte 0
-
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for ElmsLab, translated by tools/ditto/import_crystal_events.py.
 @ Crystal scene script not ported (story state): ElmsLabMeetElmScene, SCENE_ELMSLAB_MEET_ELM
@@ -18,6 +15,9 @@ ElmsLab_MapScripts::
 @ Crystal trigger not placed: (5, 8) SCENE_ELMSLAB_AIDE_GIVES_POTION -> AideScript_WalkPotion2
 @ Crystal trigger not placed: (4, 8) SCENE_ELMSLAB_AIDE_GIVES_POKE_BALLS -> AideScript_WalkBalls1
 @ Crystal trigger not placed: (5, 8) SCENE_ELMSLAB_AIDE_GIVES_POKE_BALLS -> AideScript_WalkBalls2
+
+ElmsLab_MapScripts::
+	.byte 0
 
 @ Project Ditto placeholder: needs hand script (Crystal special: special FindPartyMonThatSpeciesYourTrainerID; Crystal ProfElmScript)
 ElmsLab_ProfElmScript::

@@ -1,8 +1,8 @@
-EcruteakLugiaSpeechHouse_MapScripts::
-	.byte 0
-
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for EcruteakLugiaSpeechHouse, translated by tools/ditto/import_crystal_events.py.
+
+EcruteakLugiaSpeechHouse_MapScripts::
+	.byte 0
 
 EcruteakLugiaSpeechHouse_GrampsScript::
 	msgbox EcruteakLugiaSpeechHouse_GrampsText, MSGBOX_NPC

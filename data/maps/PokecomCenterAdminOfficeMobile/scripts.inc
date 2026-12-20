@@ -1,8 +1,8 @@
-PokecomCenterAdminOfficeMobile_MapScripts::
-	.byte 0
-
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for PokecomCenterAdminOfficeMobile, translated by tools/ditto/import_crystal_events.py.
+
+PokecomCenterAdminOfficeMobile_MapScripts::
+	.byte 0
 
 PokecomCenterAdminOfficeMobile_Scientist1Script::
 	msgbox PokecomCenterAdminOfficeMobile_Scientist1Text, MSGBOX_NPC

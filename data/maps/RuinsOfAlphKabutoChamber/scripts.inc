@@ -1,11 +1,11 @@
-RuinsOfAlphKabutoChamber_MapScripts::
-	.byte 0
-
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for RuinsOfAlphKabutoChamber, translated by tools/ditto/import_crystal_events.py.
 @ Crystal scene script not ported (story state): RuinsOfAlphKabutoChamberCheckWallScene, SCENE_RUINSOFALPHKABUTOCHAMBER_CHECK_WALL
 @ Crystal scene script not ported (story state): RuinsOfAlphKabutoChamberNoopScene, SCENE_RUINSOFALPHKABUTOCHAMBER_NOOP
 @ Crystal map callback not ported: MAPCALLBACK_TILES, RuinsOfAlphKabutoChamberHiddenDoorsCallback
+
+RuinsOfAlphKabutoChamber_MapScripts::
+	.byte 0
 
 RuinsOfAlphKabutoChamber_ReceptionistScript::
 	msgbox RuinsOfAlphKabutoChamber_ReceptionistText, MSGBOX_NPC

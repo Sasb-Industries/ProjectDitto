@@ -1,5 +1,3 @@
-VioletGym_MapScripts::
-	.byte 0
 
 @ Project Ditto placeholder: FALKNER hands over the ZEPHYRBADGE with no battle.
 @ Replace with the real gym battle (trainerbattle_single + defeated script).
@@ -36,6 +34,9 @@ VioletGym_Text_Falkner_HaveBadge:
 
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for VioletGym, translated by tools/ditto/import_crystal_events.py.
+
+VioletGym_MapScripts::
+	.byte 0
 
 @ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerBirdKeeperRod)
 VioletGym_TrainerBirdKeeperRod::

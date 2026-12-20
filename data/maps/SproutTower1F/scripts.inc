@@ -1,8 +1,8 @@
-SproutTower1F_MapScripts::
-	.byte 0
-
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for SproutTower1F, translated by tools/ditto/import_crystal_events.py.
+
+SproutTower1F_MapScripts::
+	.byte 0
 
 SproutTower1F_Sage1Script::
 	msgbox SproutTower1F_Sage1Text, MSGBOX_NPC

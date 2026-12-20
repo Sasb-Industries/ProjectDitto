@@ -1,5 +1,3 @@
-MahoganyTown_MapScripts::
-	.byte 0
 
 @ Project Ditto placeholder: gives HM09 WHIRLPOOL once.
 @ STAND-IN. In Crystal, LANCE hands over Whirlpool after the Team Rocket base under
@@ -44,6 +42,9 @@ MahoganyTown_Text_WhirlpoolGiver_Explain:
 @ Crystal map callback not ported: MAPCALLBACK_NEWMAP, MahoganyTownFlypointCallback
 @ Crystal trigger not placed: (19, 8) SCENE_MAHOGANYTOWN_TRY_RAGECANDYBAR -> MahoganyTownTryARageCandyBarScript
 @ Crystal trigger not placed: (19, 9) SCENE_MAHOGANYTOWN_TRY_RAGECANDYBAR -> MahoganyTownTryARageCandyBarScript
+
+MahoganyTown_MapScripts::
+	.byte 0
 
 @ Project Ditto placeholder: needs hand script (Crystal special: special PlaceMoneyTopRight; Crystal MahoganyTownPokefanMScript)
 MahoganyTown_PokefanMScript::

@@ -1,6 +1,3 @@
-CherrygroveCity_MapScripts::
-	.byte 0
-
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for CherrygroveCity, translated by tools/ditto/import_crystal_events.py.
 @ Crystal scene script not ported (story state): CherrygroveCityNoop1Scene, SCENE_CHERRYGROVECITY_NOOP
@@ -8,6 +5,9 @@ CherrygroveCity_MapScripts::
 @ Crystal map callback not ported: MAPCALLBACK_NEWMAP, CherrygroveCityFlypointCallback
 @ Crystal trigger not placed: (33, 6) SCENE_CHERRYGROVECITY_MEET_RIVAL -> CherrygroveRivalSceneNorth
 @ Crystal trigger not placed: (33, 7) SCENE_CHERRYGROVECITY_MEET_RIVAL -> CherrygroveRivalSceneSouth
+
+CherrygroveCity_MapScripts::
+	.byte 0
 
 @ Project Ditto placeholder: needs hand script (Crystal special: special RestartMapMusic; Crystal CherrygroveCityGuideGent)
 CherrygroveCity_GuideGent::

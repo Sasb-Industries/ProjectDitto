@@ -1,8 +1,8 @@
-GoldenrodDeptStore2F_MapScripts::
-	.byte 0
-
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for GoldenrodDeptStore2F, translated by tools/ditto/import_crystal_events.py.
+
+GoldenrodDeptStore2F_MapScripts::
+	.byte 0
 
 GoldenrodDeptStore2F_Clerk1Script::
 	lock

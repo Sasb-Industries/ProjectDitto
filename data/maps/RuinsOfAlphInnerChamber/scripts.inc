@@ -1,10 +1,10 @@
-RuinsOfAlphInnerChamber_MapScripts::
-	.byte 0
-
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for RuinsOfAlphInnerChamber, translated by tools/ditto/import_crystal_events.py.
 @ Crystal scene script not ported (story state): RuinsOfAlphInnerChamberNoopScene, SCENE_RUINSOFALPHINNERCHAMBER_NOOP
 @ Crystal scene script not ported (story state): RuinsOfAlphInnerChamberStrangePresenceScene, SCENE_RUINSOFALPHINNERCHAMBER_STRANGE_PRESENCE
+
+RuinsOfAlphInnerChamber_MapScripts::
+	.byte 0
 
 RuinsOfAlphInnerChamber_FisherScript::
 	msgbox RuinsOfAlphInnerChamber_FisherText, MSGBOX_NPC

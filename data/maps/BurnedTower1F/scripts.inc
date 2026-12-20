@@ -1,6 +1,3 @@
-BurnedTower1F_MapScripts::
-	.byte 0
-
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for BurnedTower1F, translated by tools/ditto/import_crystal_events.py.
 @ Crystal scene script not ported (story state): BurnedTower1FMeetEusineScene, SCENE_BURNEDTOWER1F_MEET_EUSINE
@@ -8,6 +5,9 @@ BurnedTower1F_MapScripts::
 @ Crystal scene script not ported (story state): BurnedTower1FNoop2Scene, SCENE_BURNEDTOWER1F_NOOP
 @ Crystal map callback not ported: MAPCALLBACK_TILES, BurnedTower1FHoleAndLadderCallback
 @ Crystal trigger not placed: (11, 9) SCENE_BURNEDTOWER1F_RIVAL_BATTLE -> BurnedTowerRivalBattleScript
+
+BurnedTower1F_MapScripts::
+	.byte 0
 
 BurnedTower1F_EusineScript::
 	msgbox BurnedTower1F_EusineText, MSGBOX_NPC

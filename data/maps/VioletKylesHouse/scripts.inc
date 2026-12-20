@@ -1,8 +1,8 @@
-VioletKylesHouse_MapScripts::
-	.byte 0
-
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for VioletKylesHouse, translated by tools/ditto/import_crystal_events.py.
+
+VioletKylesHouse_MapScripts::
+	.byte 0
 
 VioletKylesHouse_PokefanMScript::
 	msgbox VioletKylesHouse_PokefanMText, MSGBOX_NPC

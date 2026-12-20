@@ -1,8 +1,8 @@
-PlayersNeighborsHouse_MapScripts::
-	.byte 0
-
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for PlayersNeighborsHouse, translated by tools/ditto/import_crystal_events.py.
+
+PlayersNeighborsHouse_MapScripts::
+	.byte 0
 
 PlayersNeighborsHouse_PlayersNeighborsDaughterScript::
 	msgbox PlayersNeighborsHouse_PlayersNeighborsDaughterText, MSGBOX_NPC

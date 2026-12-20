@@ -1,11 +1,11 @@
-OlivinePort_MapScripts::
-	.byte 0
-
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for OlivinePort, translated by tools/ditto/import_crystal_events.py.
 @ Crystal scene script not ported (story state): OlivinePortNoopScene, SCENE_OLIVINEPORT_ASK_ENTER_SHIP
 @ Crystal scene script not ported (story state): OlivinePortLeaveShipScene, SCENE_OLIVINEPORT_LEAVE_SHIP
 @ Crystal trigger not placed: (7, 15) SCENE_OLIVINEPORT_ASK_ENTER_SHIP -> OlivinePortWalkUpToShipScript
+
+OlivinePort_MapScripts::
+	.byte 0
 
 @ Project Ditto placeholder: needs hand script (Crystal special: special FadeOutToWhite; Crystal OlivinePortSailorAtGangwayScript)
 OlivinePort_SailorAtGangwayScript::

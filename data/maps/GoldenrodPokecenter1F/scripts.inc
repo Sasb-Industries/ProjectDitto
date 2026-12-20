@@ -1,10 +1,15 @@
-GoldenrodPokecenter1F_MapScripts::
-	.byte 0
-
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for GoldenrodPokecenter1F, translated by tools/ditto/import_crystal_events.py.
 @ Crystal trigger not placed: (3, 7) SCENE_GOLDENRODPOKECENTER1F_GS_BALL -> GoldenrodPokecenter1F_GSBallSceneLeft
 @ Crystal trigger not placed: (4, 7) SCENE_GOLDENRODPOKECENTER1F_GS_BALL -> GoldenrodPokecenter1F_GSBallSceneRight
+
+GoldenrodPokecenter1F_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, GoldenrodPokecenter1F_OnTransition_Respawn
+	.byte 0
+
+GoldenrodPokecenter1F_OnTransition_Respawn:
+	setrespawn HEAL_LOCATION_JOHTO_GOLDENROD_CITY
+	end
 
 GoldenrodPokecenter1F_NurseScript::
 	setvar VAR_0x800B, LOCALID_GOLDENROD_POKECENTER_1F_NURSE

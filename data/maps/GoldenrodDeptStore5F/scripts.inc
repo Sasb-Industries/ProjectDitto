@@ -1,9 +1,9 @@
-GoldenrodDeptStore5F_MapScripts::
-	.byte 0
-
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for GoldenrodDeptStore5F, translated by tools/ditto/import_crystal_events.py.
 @ Crystal map callback not ported: MAPCALLBACK_OBJECTS, GoldenrodDeptStore5FCheckIfSundayCallback
+
+GoldenrodDeptStore5F_MapScripts::
+	.byte 0
 
 @ Project Ditto placeholder: needs hand script (shop: pokemart MARTTYPE_STANDARD; Crystal GoldenrodDeptStore5FClerkScript)
 GoldenrodDeptStore5F_ClerkScript::

@@ -1,10 +1,10 @@
-GoldenrodDeptStoreB1F_MapScripts::
-	.byte 0
-
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for GoldenrodDeptStoreB1F, translated by tools/ditto/import_crystal_events.py.
 @ Crystal map callback not ported: MAPCALLBACK_TILES, GoldenRodDeptStoreB1FClearBoxesCallback
 @ Crystal map callback not ported: MAPCALLBACK_NEWMAP, GoldenRodDeptStoreUnblockCallback
+
+GoldenrodDeptStoreB1F_MapScripts::
+	.byte 0
 
 GoldenrodDeptStoreB1F_Ether::
 	finditem ITEM_ETHER

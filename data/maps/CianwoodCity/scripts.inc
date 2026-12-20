@@ -1,12 +1,12 @@
-CianwoodCity_MapScripts::
-	.byte 0
-
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for CianwoodCity, translated by tools/ditto/import_crystal_events.py.
 @ Crystal scene script not ported (story state): CianwoodCityNoop1Scene, SCENE_CIANWOODCITY_NOOP
 @ Crystal scene script not ported (story state): CianwoodCityNoop2Scene, SCENE_CIANWOODCITY_SUICUNE_AND_EUSINE
 @ Crystal map callback not ported: MAPCALLBACK_NEWMAP, CianwoodCityFlypointAndSuicuneCallback
 @ Crystal trigger not placed: (11, 16) SCENE_CIANWOODCITY_SUICUNE_AND_EUSINE -> CianwoodCitySuicuneAndEusine
+
+CianwoodCity_MapScripts::
+	.byte 0
 
 CianwoodCity_Youngster::
 	msgbox CianwoodCity_YoungsterText, MSGBOX_NPC

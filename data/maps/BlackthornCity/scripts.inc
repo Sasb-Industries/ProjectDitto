@@ -1,10 +1,10 @@
-BlackthornCity_MapScripts::
-	.byte 0
-
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for BlackthornCity, translated by tools/ditto/import_crystal_events.py.
 @ Crystal map callback not ported: MAPCALLBACK_NEWMAP, BlackthornCityFlypointCallback
 @ Crystal map callback not ported: MAPCALLBACK_OBJECTS, BlackthornCitySantosCallback
+
+BlackthornCity_MapScripts::
+	.byte 0
 
 @ Project Ditto placeholder: needs hand script (depends on story state: checkevent; Crystal BlackthornSuperNerdScript)
 BlackthornCity_BlackthornSuperNerdScript::

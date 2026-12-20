@@ -1,8 +1,8 @@
-LakeOfRageHiddenPowerHouse_MapScripts::
-	.byte 0
-
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for LakeOfRageHiddenPowerHouse, translated by tools/ditto/import_crystal_events.py.
+
+LakeOfRageHiddenPowerHouse_MapScripts::
+	.byte 0
 
 @ Project Ditto placeholder: needs hand script (gives or checks items: verbosegiveitem; Crystal HiddenPowerGuy)
 LakeOfRageHiddenPowerHouse_HiddenPowerGuy::

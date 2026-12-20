@@ -1,9 +1,9 @@
-VioletCity_MapScripts::
-	.byte 0
-
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for VioletCity, translated by tools/ditto/import_crystal_events.py.
 @ Crystal map callback not ported: MAPCALLBACK_NEWMAP, VioletCityFlypointCallback
+
+VioletCity_MapScripts::
+	.byte 0
 
 @ Project Ditto placeholder: needs hand script (Crystal special: special RestartMapMusic; Crystal VioletCityEarlScript)
 VioletCity_EarlScript::

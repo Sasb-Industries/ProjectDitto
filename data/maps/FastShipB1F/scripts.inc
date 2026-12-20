@@ -1,12 +1,12 @@
-FastShipB1F_MapScripts::
-	.byte 0
-
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for FastShipB1F, translated by tools/ditto/import_crystal_events.py.
 @ Crystal scene script not ported (story state): FastShipB1FNoop1Scene, SCENE_FASTSHIPB1F_SAILOR_BLOCKS
 @ Crystal scene script not ported (story state): FastShipB1FNoop2Scene, SCENE_FASTSHIPB1F_NOOP
 @ Crystal trigger not placed: (30, 7) SCENE_FASTSHIPB1F_SAILOR_BLOCKS -> FastShipB1FSailorBlocksLeft
 @ Crystal trigger not placed: (31, 7) SCENE_FASTSHIPB1F_SAILOR_BLOCKS -> FastShipB1FSailorBlocksRight
+
+FastShipB1F_MapScripts::
+	.byte 0
 
 @ Project Ditto placeholder: needs hand script (sets story state: setevent; Crystal FastShipB1FSailorScript)
 FastShipB1F_SailorScript::

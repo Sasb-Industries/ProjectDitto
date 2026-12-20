@@ -1,10 +1,15 @@
-EcruteakPokecenter1F_MapScripts::
-	.byte 0
-
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for EcruteakPokecenter1F, translated by tools/ditto/import_crystal_events.py.
 @ Crystal scene script not ported (story state): EcruteakPokecenter1FMeetBillScene, SCENE_ECRUTEAKPOKECENTER1F_MEET_BILL
 @ Crystal scene script not ported (story state): EcruteakPokecenter1FNoopScene, SCENE_ECRUTEAKPOKECENTER1F_NOOP
+
+EcruteakPokecenter1F_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, EcruteakPokecenter1F_OnTransition_Respawn
+	.byte 0
+
+EcruteakPokecenter1F_OnTransition_Respawn:
+	setrespawn HEAL_LOCATION_JOHTO_ECRUTEAK_CITY
+	end
 
 EcruteakPokecenter1F_NurseScript::
 	setvar VAR_0x800B, LOCALID_ECRUTEAK_POKECENTER_1F_NURSE

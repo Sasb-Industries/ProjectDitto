@@ -1,6 +1,3 @@
-EcruteakTinTowerEntrance_MapScripts::
-	.byte 0
-
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for EcruteakTinTowerEntrance, translated by tools/ditto/import_crystal_events.py.
 @ Crystal scene script not ported (story state): EcruteakTinTowerEntranceNoop1Scene, SCENE_ECRUTEAKTINTOWERENTRANCE_SAGE_BLOCKS
@@ -8,6 +5,9 @@ EcruteakTinTowerEntrance_MapScripts::
 @ Crystal map callback not ported: MAPCALLBACK_OBJECTS, EcruteakTinTowerEntranceInitializeSagesCallback
 @ Crystal trigger not placed: (4, 7) SCENE_ECRUTEAKTINTOWERENTRANCE_SAGE_BLOCKS -> EcruteakTinTowerEntranceSageBlocksLeft
 @ Crystal trigger not placed: (5, 7) SCENE_ECRUTEAKTINTOWERENTRANCE_SAGE_BLOCKS -> EcruteakTinTowerEntranceSageBlocksRight
+
+EcruteakTinTowerEntrance_MapScripts::
+	.byte 0
 
 @ Project Ditto placeholder: needs hand script (gives or checks items: checkitem; Crystal EcruteakTinTowerEntranceSageScript)
 EcruteakTinTowerEntrance_SageScript::

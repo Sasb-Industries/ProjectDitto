@@ -1,8 +1,13 @@
-VioletPokecenter1F_MapScripts::
-	.byte 0
-
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for VioletPokecenter1F, translated by tools/ditto/import_crystal_events.py.
+
+VioletPokecenter1F_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, VioletPokecenter1F_OnTransition_Respawn
+	.byte 0
+
+VioletPokecenter1F_OnTransition_Respawn:
+	setrespawn HEAL_LOCATION_JOHTO_VIOLET_CITY
+	end
 
 VioletPokecenter1F_VioletPokecenterNurse::
 	setvar VAR_0x800B, LOCALID_VIOLET_POKECENTER_1F_NURSE

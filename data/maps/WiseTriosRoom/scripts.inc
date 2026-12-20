@@ -1,12 +1,12 @@
-WiseTriosRoom_MapScripts::
-	.byte 0
-
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for WiseTriosRoom, translated by tools/ditto/import_crystal_events.py.
 @ Crystal scene script not ported (story state): WiseTriosRoomNoop1Scene, SCENE_WISETRIOSROOM_SAGE_BLOCKS
 @ Crystal scene script not ported (story state): WiseTriosRoomNoop2Scene, SCENE_WISETRIOSROOM_NOOP
 @ Crystal map callback not ported: MAPCALLBACK_OBJECTS, WiseTriosRoomWiseTrioCallback
 @ Crystal trigger not placed: (7, 4) SCENE_WISETRIOSROOM_SAGE_BLOCKS -> WiseTriosRoom_CannotEnterTinTowerScript
+
+WiseTriosRoom_MapScripts::
+	.byte 0
 
 WiseTriosRoom_Sage1Script::
 	msgbox WiseTriosRoom_Sage1Text, MSGBOX_NPC

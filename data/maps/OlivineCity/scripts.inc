@@ -1,6 +1,3 @@
-OlivineCity_MapScripts::
-	.byte 0
-
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for OlivineCity, translated by tools/ditto/import_crystal_events.py.
 @ Crystal scene script not ported (story state): OlivineCityNoop1Scene, SCENE_OLIVINECITY_RIVAL_ENCOUNTER
@@ -8,6 +5,9 @@ OlivineCity_MapScripts::
 @ Crystal map callback not ported: MAPCALLBACK_NEWMAP, OlivineCityFlypointCallback
 @ Crystal trigger not placed: (13, 12) SCENE_OLIVINECITY_RIVAL_ENCOUNTER -> OlivineCityRivalSceneTop
 @ Crystal trigger not placed: (13, 13) SCENE_OLIVINECITY_RIVAL_ENCOUNTER -> OlivineCityRivalSceneBottom
+
+OlivineCity_MapScripts::
+	.byte 0
 
 OlivineCity_Sailor1Script::
 	msgbox OlivineCity_Sailor1Text, MSGBOX_NPC

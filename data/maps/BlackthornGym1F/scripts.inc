@@ -1,5 +1,3 @@
-BlackthornGym1F_MapScripts::
-	.byte 0
 
 @ Project Ditto placeholder: CLAIR hands over the RISINGBADGE with no battle.
 @ Replace with the real gym battle (trainerbattle_single + defeated script).
@@ -40,6 +38,9 @@ BlackthornGym1F_Text_Clair_HaveBadge:
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for BlackthornGym1F, translated by tools/ditto/import_crystal_events.py.
 @ Crystal map callback not ported: MAPCALLBACK_TILES, BlackthornGym1FBouldersCallback
+
+BlackthornGym1F_MapScripts::
+	.byte 0
 
 @ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerCooltrainermMike)
 BlackthornGym1F_TrainerCooltrainermMike::

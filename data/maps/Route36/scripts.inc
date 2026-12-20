@@ -1,6 +1,3 @@
-Route36_MapScripts::
-	.byte 0
-
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for Route36, translated by tools/ditto/import_crystal_events.py.
 @ Crystal scene script not ported (story state): Route36Noop1Scene, SCENE_ROUTE36_NOOP
@@ -8,6 +5,9 @@ Route36_MapScripts::
 @ Crystal map callback not ported: MAPCALLBACK_OBJECTS, Route36ArthurCallback
 @ Crystal trigger not placed: (20, 7) SCENE_ROUTE36_SUICUNE -> Route36SuicuneScript
 @ Crystal trigger not placed: (22, 7) SCENE_ROUTE36_SUICUNE -> Route36SuicuneScript
+
+Route36_MapScripts::
+	.byte 0
 
 @ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerPsychicMark)
 Route36_TrainerPsychicMark::

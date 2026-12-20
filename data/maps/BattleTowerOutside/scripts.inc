@@ -1,10 +1,10 @@
-BattleTowerOutside_MapScripts::
-	.byte 0
-
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for BattleTowerOutside, translated by tools/ditto/import_crystal_events.py.
 @ Crystal map callback not ported: MAPCALLBACK_TILES, BattleTowerOutsideNoopCallback
 @ Crystal map callback not ported: MAPCALLBACK_OBJECTS, BattleTowerOutsideShowCiviliansCallback
+
+BattleTowerOutside_MapScripts::
+	.byte 0
 
 BattleTowerOutside_YoungsterScript::
 	msgbox BattleTowerOutside_YoungsterText, MSGBOX_NPC

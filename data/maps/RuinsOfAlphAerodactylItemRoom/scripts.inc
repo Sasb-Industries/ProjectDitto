@@ -1,8 +1,8 @@
-RuinsOfAlphAerodactylItemRoom_MapScripts::
-	.byte 0
-
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for RuinsOfAlphAerodactylItemRoom, translated by tools/ditto/import_crystal_events.py.
+
+RuinsOfAlphAerodactylItemRoom_MapScripts::
+	.byte 0
 
 RuinsOfAlphAerodactylItemRoom_GoldBerry::
 	finditem ITEM_NONE

@@ -1,6 +1,3 @@
-TeamRocketBaseB3F_MapScripts::
-	.byte 0
-
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for TeamRocketBaseB3F, translated by tools/ditto/import_crystal_events.py.
 @ Crystal scene script not ported (story state): TeamRocketBaseB3FLanceGetsPasswordScene, SCENE_TEAMROCKETBASEB3F_LANCE_GETS_PASSWORD
@@ -11,6 +8,9 @@ TeamRocketBaseB3F_MapScripts::
 @ Crystal trigger not placed: (10, 8) SCENE_TEAMROCKETBASEB3F_ROCKET_BOSS -> RocketBaseBossLeft
 @ Crystal trigger not placed: (11, 8) SCENE_TEAMROCKETBASEB3F_ROCKET_BOSS -> RocketBaseBossRight
 @ Crystal trigger not placed: (8, 10) SCENE_TEAMROCKETBASEB3F_RIVAL_ENCOUNTER -> RocketBaseRival
+
+TeamRocketBaseB3F_MapScripts::
+	.byte 0
 
 @ Project Ditto placeholder: needs hand script (cutscene: applymovement; Crystal LanceGetPasswordScript)
 TeamRocketBaseB3F_LanceGetPasswordScript::

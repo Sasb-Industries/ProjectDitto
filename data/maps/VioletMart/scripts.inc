@@ -1,8 +1,8 @@
-VioletMart_MapScripts::
-	.byte 0
-
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for VioletMart, translated by tools/ditto/import_crystal_events.py.
+
+VioletMart_MapScripts::
+	.byte 0
 
 @ Crystal's stock also had FLOWER_MAIL, which this game does not have.
 VioletMart_ClerkScript::

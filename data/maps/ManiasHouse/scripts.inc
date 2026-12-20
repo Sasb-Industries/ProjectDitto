@@ -1,8 +1,8 @@
-ManiasHouse_MapScripts::
-	.byte 0
-
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for ManiasHouse, translated by tools/ditto/import_crystal_events.py.
+
+ManiasHouse_MapScripts::
+	.byte 0
 
 @ Project Ditto placeholder: needs hand script (Crystal special: special GiveShuckle; Crystal ManiaScript)
 ManiasHouse_ManiaScript::

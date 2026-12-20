@@ -1,11 +1,11 @@
-SproutTower3F_MapScripts::
-	.byte 0
-
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for SproutTower3F, translated by tools/ditto/import_crystal_events.py.
 @ Crystal scene script not ported (story state): SproutTower3FNoop1Scene, SCENE_SPROUTTOWER3F_RIVAL_ENCOUNTER
 @ Crystal scene script not ported (story state): SproutTower3FNoop2Scene, SCENE_SPROUTTOWER3F_NOOP
 @ Crystal trigger not placed: (11, 9) SCENE_SPROUTTOWER3F_RIVAL_ENCOUNTER -> SproutTower3FRivalScene
+
+SproutTower3F_MapScripts::
+	.byte 0
 
 @ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerSageJin)
 SproutTower3F_TrainerSageJin::

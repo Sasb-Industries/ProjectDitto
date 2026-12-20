@@ -1,11 +1,11 @@
-Route42_MapScripts::
-	.byte 0
-
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for Route42, translated by tools/ditto/import_crystal_events.py.
 @ Crystal scene script not ported (story state): Route42Noop1Scene, SCENE_ROUTE42_NOOP
 @ Crystal scene script not ported (story state): Route42Noop2Scene, SCENE_ROUTE42_SUICUNE
 @ Crystal trigger not placed: (24, 14) SCENE_ROUTE42_SUICUNE -> Route42SuicuneScript
+
+Route42_MapScripts::
+	.byte 0
 
 @ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerFisherTully)
 Route42_TrainerFisherTully::

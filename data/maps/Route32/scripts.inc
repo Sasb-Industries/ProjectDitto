@@ -1,6 +1,3 @@
-Route32_MapScripts::
-	.byte 0
-
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for Route32, translated by tools/ditto/import_crystal_events.py.
 @ Crystal scene script not ported (story state): Route32Noop1Scene, SCENE_ROUTE32_COOLTRAINER_M_BLOCKS
@@ -9,6 +6,9 @@ Route32_MapScripts::
 @ Crystal map callback not ported: MAPCALLBACK_OBJECTS, Route32FriedaCallback
 @ Crystal trigger not placed: (18, 8) SCENE_ROUTE32_COOLTRAINER_M_BLOCKS -> Route32CooltrainerMStopsYouScene
 @ Crystal trigger not placed: (7, 71) SCENE_ROUTE32_OFFER_SLOWPOKETAIL -> Route32WannaBuyASlowpokeTailScript
+
+Route32_MapScripts::
+	.byte 0
 
 @ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerFisherJustin)
 Route32_TrainerFisherJustin::

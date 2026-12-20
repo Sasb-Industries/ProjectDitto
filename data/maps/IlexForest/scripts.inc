@@ -1,9 +1,9 @@
-IlexForest_MapScripts::
-	.byte 0
-
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for IlexForest, translated by tools/ditto/import_crystal_events.py.
 @ Crystal map callback not ported: MAPCALLBACK_OBJECTS, IlexForestFarfetchdCallback
+
+IlexForest_MapScripts::
+	.byte 0
 
 @ Project Ditto placeholder: needs hand script (time, day or game state: readvar; Crystal IlexForestFarfetchdScript)
 IlexForest_FarfetchdScript::

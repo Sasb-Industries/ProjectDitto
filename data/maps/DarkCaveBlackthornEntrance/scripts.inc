@@ -1,8 +1,8 @@
-DarkCaveBlackthornEntrance_MapScripts::
-	.byte 0
-
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for DarkCaveBlackthornEntrance, translated by tools/ditto/import_crystal_events.py.
+
+DarkCaveBlackthornEntrance_MapScripts::
+	.byte 0
 
 @ Project Ditto placeholder: needs hand script (gives or checks items: verbosegiveitem; Crystal DarkCaveBlackthornEntrancePharmacistScript)
 DarkCaveBlackthornEntrance_PharmacistScript::

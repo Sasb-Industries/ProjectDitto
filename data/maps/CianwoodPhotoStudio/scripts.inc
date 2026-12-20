@@ -1,8 +1,8 @@
-CianwoodPhotoStudio_MapScripts::
-	.byte 0
-
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for CianwoodPhotoStudio, translated by tools/ditto/import_crystal_events.py.
+
+CianwoodPhotoStudio_MapScripts::
+	.byte 0
 
 @ Project Ditto placeholder: needs hand script (Crystal special: special PhotoStudio; Crystal CianwoodPhotoStudioFishingGuruScript)
 CianwoodPhotoStudio_FishingGuruScript::

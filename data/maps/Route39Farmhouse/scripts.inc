@@ -1,8 +1,8 @@
-Route39Farmhouse_MapScripts::
-	.byte 0
-
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for Route39Farmhouse, translated by tools/ditto/import_crystal_events.py.
+
+Route39Farmhouse_MapScripts::
+	.byte 0
 
 @ Project Ditto placeholder: needs hand script (Crystal special: special PlaceMoneyTopRight; Crystal PokefanM_DairyFarmer)
 Route39Farmhouse_PokefanM_DairyFarmer::

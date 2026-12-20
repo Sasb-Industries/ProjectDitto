@@ -1,5 +1,3 @@
-GoldenrodGym_MapScripts::
-	.byte 0
 
 @ Project Ditto placeholder: WHITNEY hands over the PLAINBADGE with no battle.
 @ Replace with the real gym battle (trainerbattle_single + defeated script).
@@ -39,6 +37,9 @@ GoldenrodGym_Text_Whitney_HaveBadge:
 @ Crystal scene script not ported (story state): GoldenrodGymNoop1Scene, SCENE_GOLDENRODGYM_NOOP
 @ Crystal scene script not ported (story state): GoldenrodGymNoop2Scene, SCENE_GOLDENRODGYM_WHITNEY_STOPS_CRYING
 @ Crystal trigger not placed: (8, 5) SCENE_GOLDENRODGYM_WHITNEY_STOPS_CRYING -> WhitneyCriesScript
+
+GoldenrodGym_MapScripts::
+	.byte 0
 
 @ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerLassCarrie)
 GoldenrodGym_TrainerLassCarrie::

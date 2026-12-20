@@ -1,6 +1,3 @@
-Route29_MapScripts::
-	.byte 0
-
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for Route29, translated by tools/ditto/import_crystal_events.py.
 @ Crystal scene script not ported (story state): Route29Noop1Scene, SCENE_ROUTE29_NOOP
@@ -8,6 +5,9 @@ Route29_MapScripts::
 @ Crystal map callback not ported: MAPCALLBACK_OBJECTS, Route29TuscanyCallback
 @ Crystal trigger not placed: (53, 8) SCENE_ROUTE29_CATCH_TUTORIAL -> Route29Tutorial1
 @ Crystal trigger not placed: (53, 9) SCENE_ROUTE29_CATCH_TUTORIAL -> Route29Tutorial2
+
+Route29_MapScripts::
+	.byte 0
 
 @ Project Ditto placeholder: needs hand script (static encounter: loadwildmon; Crystal CatchingTutorialDudeScript)
 Route29_CatchingTutorialDudeScript::

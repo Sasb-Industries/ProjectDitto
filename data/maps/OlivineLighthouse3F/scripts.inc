@@ -1,8 +1,8 @@
-OlivineLighthouse3F_MapScripts::
-	.byte 0
-
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for OlivineLighthouse3F, translated by tools/ditto/import_crystal_events.py.
+
+OlivineLighthouse3F_MapScripts::
+	.byte 0
 
 @ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerSailorTerrell)
 OlivineLighthouse3F_TrainerSailorTerrell::

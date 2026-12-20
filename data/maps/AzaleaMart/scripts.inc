@@ -1,8 +1,8 @@
-AzaleaMart_MapScripts::
-	.byte 0
-
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for AzaleaMart, translated by tools/ditto/import_crystal_events.py.
+
+AzaleaMart_MapScripts::
+	.byte 0
 
 @ Crystal's stock also had FLOWER_MAIL, which this game does not have.
 AzaleaMart_ClerkScript::

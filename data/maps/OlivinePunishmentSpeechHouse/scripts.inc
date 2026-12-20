@@ -1,8 +1,8 @@
-OlivinePunishmentSpeechHouse_MapScripts::
-	.byte 0
-
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for OlivinePunishmentSpeechHouse, translated by tools/ditto/import_crystal_events.py.
+
+OlivinePunishmentSpeechHouse_MapScripts::
+	.byte 0
 
 OlivinePunishmentSpeechHouse_Dad::
 	msgbox OlivinePunishmentSpeechHouse_DadText, MSGBOX_NPC

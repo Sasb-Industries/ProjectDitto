@@ -1,8 +1,8 @@
-GuideGentsHouse_MapScripts::
-	.byte 0
-
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for GuideGentsHouse, translated by tools/ditto/import_crystal_events.py.
+
+GuideGentsHouse_MapScripts::
+	.byte 0
 
 GuideGentsHouse_GuideGent::
 	msgbox GuideGentsHouse_GuideGentText, MSGBOX_NPC

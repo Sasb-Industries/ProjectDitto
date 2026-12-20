@@ -1,6 +1,3 @@
-GoldenrodUndergroundSwitchRoomEntrances_MapScripts::
-	.byte 0
-
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for GoldenrodUndergroundSwitchRoomEntrances, translated by tools/ditto/import_crystal_events.py.
 @ Crystal scene script not ported (story state): GoldenrodUndergroundSwitchRoomEntrancesNoop1Scene, SCENE_GOLDENRODUNDERGROUNDSWITCHROOMENTRANCES_RIVAL_BATTLE
@@ -8,6 +5,9 @@ GoldenrodUndergroundSwitchRoomEntrances_MapScripts::
 @ Crystal map callback not ported: MAPCALLBACK_TILES, GoldenrodUndergroundSwitchRoomEntrancesUpdateDoorPositionsCallback
 @ Crystal trigger not placed: (19, 4) SCENE_GOLDENRODUNDERGROUNDSWITCHROOMENTRANCES_RIVAL_BATTLE -> UndergroundRivalScene1
 @ Crystal trigger not placed: (19, 5) SCENE_GOLDENRODUNDERGROUNDSWITCHROOMENTRANCES_RIVAL_BATTLE -> UndergroundRivalScene2
+
+GoldenrodUndergroundSwitchRoomEntrances_MapScripts::
+	.byte 0
 
 @ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerBurglarDuncan)
 GoldenrodUndergroundSwitchRoomEntrances_TrainerBurglarDuncan::

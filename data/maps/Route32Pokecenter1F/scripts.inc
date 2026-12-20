@@ -1,8 +1,13 @@
-Route32Pokecenter1F_MapScripts::
-	.byte 0
-
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for Route32Pokecenter1F, translated by tools/ditto/import_crystal_events.py.
+
+Route32Pokecenter1F_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, Route32Pokecenter1F_OnTransition_Respawn
+	.byte 0
+
+Route32Pokecenter1F_OnTransition_Respawn:
+	setrespawn HEAL_LOCATION_JOHTO_ROUTE_32
+	end
 
 Route32Pokecenter1F_NurseScript::
 	setvar VAR_0x800B, LOCALID_ROUTE_32_POKECENTER_1F_NURSE

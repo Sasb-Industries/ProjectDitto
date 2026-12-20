@@ -1,8 +1,8 @@
-Route36RuinsOfAlphGate_MapScripts::
-	.byte 0
-
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for Route36RuinsOfAlphGate, translated by tools/ditto/import_crystal_events.py.
+
+Route36RuinsOfAlphGate_MapScripts::
+	.byte 0
 
 Route36RuinsOfAlphGate_OfficerScript::
 	msgbox Route36RuinsOfAlphGate_OfficerText, MSGBOX_NPC

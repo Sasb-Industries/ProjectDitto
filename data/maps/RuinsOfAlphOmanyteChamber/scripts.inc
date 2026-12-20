@@ -1,11 +1,11 @@
-RuinsOfAlphOmanyteChamber_MapScripts::
-	.byte 0
-
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for RuinsOfAlphOmanyteChamber, translated by tools/ditto/import_crystal_events.py.
 @ Crystal scene script not ported (story state): RuinsOfAlphOmanyteChamberCheckWallScene, SCENE_RUINSOFALPHOMANYTECHAMBER_CHECK_WALL
 @ Crystal scene script not ported (story state): RuinsOfAlphOmanyteChamberNoopScene, SCENE_RUINSOFALPHOMANYTECHAMBER_NOOP
 @ Crystal map callback not ported: MAPCALLBACK_TILES, RuinsOfAlphOmanyteChamberHiddenDoorsCallback
+
+RuinsOfAlphOmanyteChamber_MapScripts::
+	.byte 0
 
 RuinsOfAlphOmanyteChamber_AncientReplica::
 	msgbox RuinsOfAlphOmanyteChamber_AncientReplicaText, MSGBOX_SIGN

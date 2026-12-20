@@ -1,5 +1,3 @@
-AzaleaGym_MapScripts::
-	.byte 0
 
 @ Project Ditto placeholder: BUGSY hands over the HIVEBADGE with no battle.
 @ Replace with the real gym battle (trainerbattle_single + defeated script).
@@ -36,6 +34,9 @@ AzaleaGym_Text_Bugsy_HaveBadge:
 
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for AzaleaGym, translated by tools/ditto/import_crystal_events.py.
+
+AzaleaGym_MapScripts::
+	.byte 0
 
 @ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerBugCatcherBenny)
 AzaleaGym_TrainerBugCatcherBenny::

@@ -1,8 +1,8 @@
-OlivineMart_MapScripts::
-	.byte 0
-
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for OlivineMart, translated by tools/ditto/import_crystal_events.py.
+
+OlivineMart_MapScripts::
+	.byte 0
 
 @ Crystal's stock also had SURF_MAIL, which this game does not have.
 OlivineMart_ClerkScript::

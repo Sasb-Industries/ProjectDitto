@@ -1,8 +1,8 @@
-RuinsOfAlphKabutoItemRoom_MapScripts::
-	.byte 0
-
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for RuinsOfAlphKabutoItemRoom, translated by tools/ditto/import_crystal_events.py.
+
+RuinsOfAlphKabutoItemRoom_MapScripts::
+	.byte 0
 
 RuinsOfAlphKabutoItemRoom_Berry::
 	finditem ITEM_NONE

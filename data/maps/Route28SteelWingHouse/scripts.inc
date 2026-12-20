@@ -1,9 +1,9 @@
-Route28SteelWingHouse_MapScripts::
-	.byte 0
-
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for Route28SteelWingHouse, translated by tools/ditto/import_crystal_events.py.
 @ Crystal scene script not ported (story state): Route28SteelWingHouseNoopScene
+
+Route28SteelWingHouse_MapScripts::
+	.byte 0
 
 @ Project Ditto placeholder: needs hand script (gives or checks items: verbosegiveitem; Crystal Celebrity)
 Route28SteelWingHouse_Celebrity::

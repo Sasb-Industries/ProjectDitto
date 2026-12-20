@@ -1,12 +1,12 @@
-DragonsDenB1F_MapScripts::
-	.byte 0
-
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for DragonsDenB1F, translated by tools/ditto/import_crystal_events.py.
 @ Crystal scene script not ported (story state): DragonsDenB1FNoop1Scene, SCENE_DRAGONSDENB1F_NOOP
 @ Crystal scene script not ported (story state): DragonsDenB1FNoop2Scene, SCENE_DRAGONSDENB1F_CLAIR_GIVES_TM
 @ Crystal map callback not ported: MAPCALLBACK_NEWMAP, DragonsDenB1FCheckRivalCallback
 @ Crystal trigger not placed: (19, 30) SCENE_DRAGONSDENB1F_CLAIR_GIVES_TM -> DragonsDenB1F_ClairScene
+
+DragonsDenB1F_MapScripts::
+	.byte 0
 
 @ Project Ditto placeholder: needs hand script (gives or checks items: giveitem; Crystal DragonsDenB1FDragonFangScript)
 DragonsDenB1F_DragonFangScript::

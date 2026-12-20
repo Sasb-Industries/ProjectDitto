@@ -1,8 +1,8 @@
-ElmsHouse_MapScripts::
-	.byte 0
-
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for ElmsHouse, translated by tools/ditto/import_crystal_events.py.
+
+ElmsHouse_MapScripts::
+	.byte 0
 
 ElmsHouse_ElmsWife::
 	msgbox ElmsHouse_ElmsWifeText, MSGBOX_NPC

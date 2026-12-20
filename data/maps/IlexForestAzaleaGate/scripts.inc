@@ -1,8 +1,8 @@
-IlexForestAzaleaGate_MapScripts::
-	.byte 0
-
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for IlexForestAzaleaGate, translated by tools/ditto/import_crystal_events.py.
+
+IlexForestAzaleaGate_MapScripts::
+	.byte 0
 
 IlexForestAzaleaGate_OfficerScript::
 	msgbox IlexForestAzaleaGate_OfficerText, MSGBOX_NPC

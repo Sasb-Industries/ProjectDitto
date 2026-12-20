@@ -1,9 +1,9 @@
-UnionCaveB2F_MapScripts::
-	.byte 0
-
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for UnionCaveB2F, translated by tools/ditto/import_crystal_events.py.
 @ Crystal map callback not ported: MAPCALLBACK_OBJECTS, UnionCaveB2FLaprasCallback
+
+UnionCaveB2F_MapScripts::
+	.byte 0
 
 @ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerCooltrainermNick)
 UnionCaveB2F_TrainerCooltrainermNick::

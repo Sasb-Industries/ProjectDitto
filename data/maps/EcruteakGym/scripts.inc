@@ -1,5 +1,3 @@
-EcruteakGym_MapScripts::
-	.byte 0
 
 @ Project Ditto placeholder: MORTY hands over the FOGBADGE with no battle.
 @ Replace with the real gym battle (trainerbattle_single + defeated script).
@@ -38,6 +36,9 @@ EcruteakGym_Text_Morty_HaveBadge:
 @ Crystal's events for EcruteakGym, translated by tools/ditto/import_crystal_events.py.
 @ Crystal scene script not ported (story state): EcruteakGymForcedToLeaveScene, SCENE_ECRUTEAKGYM_FORCED_TO_LEAVE
 @ Crystal scene script not ported (story state): EcruteakGymNoopScene, SCENE_ECRUTEAKGYM_NOOP
+
+EcruteakGym_MapScripts::
+	.byte 0
 
 @ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerSageJeffrey)
 EcruteakGym_TrainerSageJeffrey::

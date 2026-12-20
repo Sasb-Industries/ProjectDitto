@@ -1,8 +1,8 @@
-MountMortarB1F_MapScripts::
-	.byte 0
-
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for MountMortarB1F, translated by tools/ditto/import_crystal_events.py.
+
+MountMortarB1F_MapScripts::
+	.byte 0
 
 MountMortarB1F_HyperPotion::
 	finditem ITEM_HYPER_POTION

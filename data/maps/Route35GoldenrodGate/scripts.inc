@@ -1,8 +1,8 @@
-Route35GoldenrodGate_MapScripts::
-	.byte 0
-
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for Route35GoldenrodGate, translated by tools/ditto/import_crystal_events.py.
+
+Route35GoldenrodGate_MapScripts::
+	.byte 0
 
 @ Project Ditto placeholder: needs hand script (gift Pokemon: givepoke; Crystal RandyScript)
 Route35GoldenrodGate_RandyScript::

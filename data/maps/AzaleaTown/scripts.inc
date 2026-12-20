@@ -1,6 +1,3 @@
-AzaleaTown_MapScripts::
-	.byte 0
-
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for AzaleaTown, translated by tools/ditto/import_crystal_events.py.
 @ Crystal scene script not ported (story state): AzaleaTownNoop1Scene, SCENE_AZALEATOWN_NOOP
@@ -10,6 +7,9 @@ AzaleaTown_MapScripts::
 @ Crystal trigger not placed: (5, 10) SCENE_AZALEATOWN_RIVAL_BATTLE -> AzaleaTownRivalBattleScene1
 @ Crystal trigger not placed: (5, 11) SCENE_AZALEATOWN_RIVAL_BATTLE -> AzaleaTownRivalBattleScene2
 @ Crystal trigger not placed: (9, 6) SCENE_AZALEATOWN_KURT_RETURNS_GS_BALL -> AzaleaTownCelebiScene
+
+AzaleaTown_MapScripts::
+	.byte 0
 
 AzaleaTown_Rocket1Script::
 	msgbox AzaleaTown_Rocket1Text, MSGBOX_NPC

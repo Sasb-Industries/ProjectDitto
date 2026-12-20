@@ -1,8 +1,8 @@
-GoldenrodBikeShop_MapScripts::
-	.byte 0
-
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for GoldenrodBikeShop, translated by tools/ditto/import_crystal_events.py.
+
+GoldenrodBikeShop_MapScripts::
+	.byte 0
 
 @ Project Ditto placeholder: needs hand script (gives or checks items: giveitem; Crystal GoldenrodBikeShopClerkScript)
 GoldenrodBikeShop_ClerkScript::

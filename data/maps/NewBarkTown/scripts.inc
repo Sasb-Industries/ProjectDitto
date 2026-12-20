@@ -1,6 +1,3 @@
-NewBarkTown_MapScripts::
-	.byte 0
-
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for NewBarkTown, translated by tools/ditto/import_crystal_events.py.
 @ Crystal scene script not ported (story state): NewBarkTownNoop1Scene, SCENE_NEWBARKTOWN_TEACHER_STOPS_YOU
@@ -8,6 +5,9 @@ NewBarkTown_MapScripts::
 @ Crystal map callback not ported: MAPCALLBACK_NEWMAP, NewBarkTownFlypointCallback
 @ Crystal trigger not placed: (1, 8) SCENE_NEWBARKTOWN_TEACHER_STOPS_YOU -> NewBarkTown_TeacherStopsYouScene1
 @ Crystal trigger not placed: (1, 9) SCENE_NEWBARKTOWN_TEACHER_STOPS_YOU -> NewBarkTown_TeacherStopsYouScene2
+
+NewBarkTown_MapScripts::
+	.byte 0
 
 @ Project Ditto placeholder: needs hand script (depends on story state: checkevent; Crystal NewBarkTownTeacherScript)
 NewBarkTown_TeacherScript::

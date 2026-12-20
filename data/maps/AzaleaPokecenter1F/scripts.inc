@@ -1,9 +1,14 @@
-AzaleaPokecenter1F_MapScripts::
-	.byte 0
-
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for AzaleaPokecenter1F, translated by tools/ditto/import_crystal_events.py.
 @ Crystal scene script not ported (story state): AzaleaPokecenter1FNoopScene
+
+AzaleaPokecenter1F_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, AzaleaPokecenter1F_OnTransition_Respawn
+	.byte 0
+
+AzaleaPokecenter1F_OnTransition_Respawn:
+	setrespawn HEAL_LOCATION_JOHTO_AZALEA_TOWN
+	end
 
 AzaleaPokecenter1F_NurseScript::
 	setvar VAR_0x800B, LOCALID_AZALEA_POKECENTER_1F_NURSE

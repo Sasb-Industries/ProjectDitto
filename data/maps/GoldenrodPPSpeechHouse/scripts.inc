@@ -1,8 +1,8 @@
-GoldenrodPPSpeechHouse_MapScripts::
-	.byte 0
-
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for GoldenrodPPSpeechHouse, translated by tools/ditto/import_crystal_events.py.
+
+GoldenrodPPSpeechHouse_MapScripts::
+	.byte 0
 
 GoldenrodPPSpeechHouse_FisherScript::
 	msgbox GoldenrodPPSpeechHouse_FisherText, MSGBOX_NPC

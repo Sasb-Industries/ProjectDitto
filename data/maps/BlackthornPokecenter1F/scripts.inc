@@ -1,8 +1,13 @@
-BlackthornPokecenter1F_MapScripts::
-	.byte 0
-
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for BlackthornPokecenter1F, translated by tools/ditto/import_crystal_events.py.
+
+BlackthornPokecenter1F_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, BlackthornPokecenter1F_OnTransition_Respawn
+	.byte 0
+
+BlackthornPokecenter1F_OnTransition_Respawn:
+	setrespawn HEAL_LOCATION_JOHTO_BLACKTHORN_CITY
+	end
 
 BlackthornPokecenter1F_NurseScript::
 	setvar VAR_0x800B, LOCALID_BLACKTHORN_POKECENTER_1F_NURSE

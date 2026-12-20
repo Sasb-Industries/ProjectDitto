@@ -1,5 +1,3 @@
-MahoganyGym_MapScripts::
-	.byte 0
 
 @ Project Ditto placeholder: PRYCE hands over the GLACIERBADGE with no battle.
 @ Replace with the real gym battle (trainerbattle_single + defeated script).
@@ -36,6 +34,9 @@ MahoganyGym_Text_Pryce_HaveBadge:
 
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for MahoganyGym, translated by tools/ditto/import_crystal_events.py.
+
+MahoganyGym_MapScripts::
+	.byte 0
 
 @ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerSkierRoxanne)
 MahoganyGym_TrainerSkierRoxanne::

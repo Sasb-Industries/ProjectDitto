@@ -1,8 +1,8 @@
-OlivinePortPassage_MapScripts::
-	.byte 0
-
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for OlivinePortPassage, translated by tools/ditto/import_crystal_events.py.
+
+OlivinePortPassage_MapScripts::
+	.byte 0
 
 OlivinePortPassage_PokefanMScript::
 	msgbox OlivinePortPassage_PokefanMText, MSGBOX_NPC

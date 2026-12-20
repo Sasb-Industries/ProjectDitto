@@ -1,8 +1,8 @@
-DayOfWeekSiblingsHouse_MapScripts::
-	.byte 0
-
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for DayOfWeekSiblingsHouse, translated by tools/ditto/import_crystal_events.py.
+
+DayOfWeekSiblingsHouse_MapScripts::
+	.byte 0
 
 @ Project Ditto placeholder: needs hand script (depends on story state: iffalse; Crystal DayOfWeekSiblingsHousePokedexScript)
 DayOfWeekSiblingsHouse_PokedexScript::

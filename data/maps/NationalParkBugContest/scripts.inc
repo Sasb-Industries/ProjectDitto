@@ -1,8 +1,8 @@
-NationalParkBugContest_MapScripts::
-	.byte 0
-
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for NationalParkBugContest, translated by tools/ditto/import_crystal_events.py.
+
+NationalParkBugContest_MapScripts::
+	.byte 0
 
 NationalParkBugContest_BugCatchingContestant1AScript::
 	lock

@@ -1,8 +1,8 @@
-RadioTower4F_MapScripts::
-	.byte 0
-
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for RadioTower4F, translated by tools/ditto/import_crystal_events.py.
+
+RadioTower4F_MapScripts::
+	.byte 0
 
 RadioTower4F_FisherScript::
 	msgbox RadioTower4F_FisherText, MSGBOX_NPC

@@ -1,11 +1,11 @@
-RuinsOfAlphResearchCenter_MapScripts::
-	.byte 0
-
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for RuinsOfAlphResearchCenter, translated by tools/ditto/import_crystal_events.py.
 @ Crystal scene script not ported (story state): RuinsOfAlphResearchCenterNoopScene, SCENE_RUINSOFALPHRESEARCHCENTER_NOOP
 @ Crystal scene script not ported (story state): RuinsOfAlphResearchCenterGetUnownDexScene, SCENE_RUINSOFALPHRESEARCHCENTER_GET_UNOWN_DEX
 @ Crystal map callback not ported: MAPCALLBACK_OBJECTS, RuinsOfAlphResearchCenterScientistCallback
+
+RuinsOfAlphResearchCenter_MapScripts::
+	.byte 0
 
 @ Project Ditto placeholder: needs hand script (time, day or game state: readvar; Crystal RuinsOfAlphResearchCenterScientist1Script)
 RuinsOfAlphResearchCenter_Scientist1Script::

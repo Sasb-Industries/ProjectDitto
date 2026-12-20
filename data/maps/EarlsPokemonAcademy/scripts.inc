@@ -1,8 +1,8 @@
-EarlsPokemonAcademy_MapScripts::
-	.byte 0
-
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for EarlsPokemonAcademy, translated by tools/ditto/import_crystal_events.py.
+
+EarlsPokemonAcademy_MapScripts::
+	.byte 0
 
 @ Project Ditto placeholder: needs hand script (cutscene: applymovement; Crystal AcademyEarl)
 EarlsPokemonAcademy_AcademyEarl::

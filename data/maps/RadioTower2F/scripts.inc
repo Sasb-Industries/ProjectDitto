@@ -1,8 +1,8 @@
-RadioTower2F_MapScripts::
-	.byte 0
-
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for RadioTower2F, translated by tools/ditto/import_crystal_events.py.
+
+RadioTower2F_MapScripts::
+	.byte 0
 
 RadioTower2F_SuperNerdScript::
 	msgbox RadioTower2F_SuperNerdText, MSGBOX_NPC

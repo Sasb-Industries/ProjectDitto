@@ -1,6 +1,3 @@
-Route36NationalParkGate_MapScripts::
-	.byte 0
-
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for Route36NationalParkGate, translated by tools/ditto/import_crystal_events.py.
 @ Crystal scene script not ported (story state): Route36NationalParkGateNoop1Scene, SCENE_ROUTE36NATIONALPARKGATE_NOOP
@@ -8,6 +5,9 @@ Route36NationalParkGate_MapScripts::
 @ Crystal scene script not ported (story state): Route36NationalParkGateLeaveContestEarlyScene, SCENE_ROUTE36NATIONALPARKGATE_LEAVE_CONTEST_EARLY
 @ Crystal map callback not ported: MAPCALLBACK_NEWMAP, Route36NationalParkGateCheckIfContestRunningCallback
 @ Crystal map callback not ported: MAPCALLBACK_OBJECTS, Route36NationalParkGateCheckIfContestAvailableCallback
+
+Route36NationalParkGate_MapScripts::
+	.byte 0
 
 @ Project Ditto placeholder: needs hand script (Crystal special: special ContestDropOffMons; Crystal Route36OfficerScriptContest)
 Route36NationalParkGate_Route36OfficerScriptContest::
