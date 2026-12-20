@@ -7,11 +7,11 @@ local function adjacent(a, b)
     local ax, ay = canXY(a); local bx, by = canXY(b)
     return math.abs(ax - bx) + math.abs(ay - by) == 2
 end
--- presses A on trash can n from the tile below it
+-- presses A on trash can n, from whichever side is free (below it, else beside it)
 local function pressCan(n)
     local x, y = canXY(n)
-    expect(ke2eGo(x, y + 1), "walked below can " .. n .. " (" .. where() .. ")")
-    face(KEY.UP); interact(); wait(30)
+    expect(ke2eTalk(x, y), "pressed trash can " .. n .. " (" .. where() .. ")")
+    wait(30)
 end
 
 test(function()

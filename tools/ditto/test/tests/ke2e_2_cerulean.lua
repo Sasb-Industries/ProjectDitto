@@ -96,8 +96,11 @@ test(function()
     ke2eShot("2_12_gym")
     -- (the gym's trainers spot the player first; each scene is played out, then Misty is talked to)
     for _ = 1, 3 do
-        if flag(ktrFlag(ktrId("TRAINER_KANTO_LEADER_MISTY"))) then break end
+        if ktrInBattle() then ktrWinBattle(800) end
+        if ke2eControl() and flag(ktrFlag(ktrId("TRAINER_KANTO_LEADER_MISTY"))) then break end
         ke2eTalk(8, 6)
+        ke2eAdvance(800)
+        if ktrInBattle() then ktrWinBattle(800) end
         ke2eAdvance(800)
     end
     ke2eShot("2_13_misty_done")

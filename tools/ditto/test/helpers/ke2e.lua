@@ -18,6 +18,7 @@ function ke2eSave(n)
 end
 
 function ke2eLoad(n)
+    ke2eActive = true -- only the playthrough uses its own surfon (other tests keep their timing)
     local path = OUT .. "/ke2e_" .. n .. ".ss"
     local f = io.open(path, "rb")
     if not f then error("no end state from part " .. n .. " (" .. path .. "); run the ke2e files in order") end
@@ -567,7 +568,7 @@ function ke2eToInner(target, x, y)
             if r2 then path = planRoute(here, r2, target, x, y) end
             if path then log("route to " .. target .. " needs Surf from " .. here) else ke2eSurf = false end
         end
-        if not path and not (ke2eDissolve and ke2eDissolve[here]) then
+        if not path and not ke2eSkipHereDissolve and not (ke2eDissolve and ke2eDissolve[here]) then
             -- walls that open at run time (a beam, a lock): route as if this map were one room
             ke2eDissolve = ke2eDissolve or {}
             ke2eDissolve[here] = true
@@ -749,7 +750,9 @@ end
 
 -- Replaces helpers/kanto.lua's surfon (this file loads later): a trainer may spot the player at
 -- the shore, so a scene or battle is played out instead of pressing B through it.
+local kantoSurfon = surfon
 function surfon(dir)
+    if not ke2eActive then return kantoSurfon(dir) end
     if not ke2eControl() then ke2eAdvance(800) end
     face(dir)
     interact()
@@ -814,4 +817,58 @@ function ke2ePad(x, y, dx, dy)
     end
     local px, py = pos()
     return px == dx and py == dy
+end
+
+-- Pokemon Mansion style switches: a statue (bg event with "Statue" in its script) that flips the
+-- barriers on every floor. Presses the nearest one on this map (YES), at most `ke2eStatueMax` times
+-- in all, so a walk blocked by a barrier can try the other state. Use as `ke2eOnStuck`.
+ke2eStatueUses = 0
+ke2eStatueMax = 8
+function ke2ePressStatue(name)
+    if ke2eStatueUses >= ke2eStatueMax then return false end
+    local d = ke2eMapData(name)
+    if not d or ke2eHere() ~= name then return false end
+    local px, py = pos()
+    local best
+    for _, b in ipairs(d.bg_events or {}) do
+        if (b.script or ""):find("Statue") then
+            local dist = math.abs(b.x - px) + math.abs(b.y - py)
+            if not best or dist < best.dist then best = {x = b.x, y = b.y, dist = dist} end
+        end
+    end
+    if not best then return false end
+    local talked = ke2eTalk(best.x, best.y)
+    log("statue at " .. best.x .. "," .. best.y .. " on " .. name .. ": reached=" .. tostring(talked) .. " " .. where())
+    if talked then
+        ke2eAdvance(400)
+        ke2eStatueUses = ke2eStatueUses + 1
+        log("statue pressed; switch state " .. tostring(flag(C.FLAG_KANTO_STORY_MANSION_SWITCH_STATE)))
+        return true
+    end
+    return false
+end
+
+-- Cinnabar Gym style quiz machines (bg events with "Quiz" in the script, two tiles each): presses the
+-- nearest machine not yet used, answering YES; a wrong answer's trainer is fought. Use as `ke2eOnStuck`.
+ke2eQuizUsed = {}
+function ke2ePressQuiz(name)
+    local d = ke2eMapData(name)
+    if not d or ke2eHere() ~= name then return false end
+    local px, py = pos()
+    local best
+    for _, b in ipairs(d.bg_events or {}) do
+        local sc = b.script or ""
+        local n = sc:match("Quiz(%d)")
+        if n and not ke2eQuizUsed[n] then
+            local dist = tonumber(n) * 1000 + math.abs(b.x - px) + math.abs(b.y - py)
+            if not best or dist < best.dist then best = {x = b.x, y = b.y, dist = dist, n = n} end
+        end
+    end
+    if not best then return false end
+    ke2eQuizUsed[best.n] = true
+    local talked = ke2eTalk(best.x, best.y)
+    log("quiz " .. best.n .. " at " .. best.x .. "," .. best.y .. ": reached=" .. tostring(talked) .. " " .. where())
+    if talked then ke2eAdvance(900); return true end
+    ke2eQuizUsed[best.n] = nil
+    return false
 end
