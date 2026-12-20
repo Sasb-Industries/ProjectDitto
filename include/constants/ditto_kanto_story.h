@@ -23,6 +23,14 @@
 // ---- Area 1: arrival, Pallet, Oak's lab, Route 1, Viridian, Route 22, Route 2, Viridian Forest, Pewter (16-55) ----
 
 // ---- Area 2: Route 3, Mt. Moon, Route 4, Cerulean, Routes 24-25, Bill (56-95) ----
+// Area 2's vars (8-11) are listed here with its flags:
+#define VAR_KANTO_SCENE_MT_MOON_B2F             (DITTO_VARS_START + 8)   // 0 Miguel not met, 1 beaten
+#define VAR_KANTO_SCENE_CERULEAN_RIVAL          (DITTO_VARS_START + 9)   // 0 rival waiting at the north exit, 1 beaten
+#define VAR_KANTO_SCENE_CERULEAN_ROCKET         (DITTO_VARS_START + 10)  // 0 grunt not met in the burgled house, 1 beaten
+#define VAR_KANTO_SCENE_ROUTE24                 (DITTO_VARS_START + 11)  // 0 Nugget Bridge Rocket not met, 1 beaten
+#define FLAG_KANTO_STORY_HELPED_BILL            KANTO_STORY_FLAG(56) // FireRed's FLAG_HELPED_BILL_IN_SEA_COTTAGE: lets the player through the burgled house
+#define FLAG_KANTO_STORY_DEFEATED_MISTY         KANTO_STORY_FLAG(57) // FireRed's FLAG_DEFEATED_MISTY
+#define FLAG_KANTO_STORY_GOT_TM03_FROM_MISTY    KANTO_STORY_FLAG(58) // FireRed's FLAG_GOT_TM03_FROM_MISTY
 
 // ---- Area 3: Routes 5-6, Vermilion, S.S. Anne, Route 11, Diglett's Cave (96-135) ----
 

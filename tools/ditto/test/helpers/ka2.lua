@@ -41,6 +41,7 @@ end
 function ka2Ready()
     newgame()
     setflag(C.FLAG_SYS_POKEMON_GET)
+    givemon(C.SPECIES_MEWTWO, 100, C.MOVE_PSYCHIC)
     givemon(C.SPECIES_BLISSEY, 100, C.MOVE_SURF, C.MOVE_CUT, C.MOVE_STRENGTH, C.MOVE_FLASH)
     setflag(C.FLAG_BADGE01_GET); setflag(C.FLAG_BADGE05_GET)
     setvar(C.VAR_KANTO_STARTER, 1)
@@ -52,4 +53,29 @@ end
 -- After talking to the Magikarp salesman: prints his two pages and stops at the YES/NO box.
 function ka2ToQuestion()
     wait(200); press(KEY.A, 1, 260); press(KEY.A, 1, 260)
+end
+
+-- How many of an item are in the Key Items pocket (SaveBlock1 + 0x5D8, 30 slots).
+function ka2KeyItemCount(item)
+    local sb1 = emu:read32(SYM.gSaveBlock1Ptr)
+    local key = emu:read32(emu:read32(SYM.gSaveBlock2Ptr) + 0xAC) & 0xFFFF
+    local n = 0
+    for i = 0, 29 do
+        local a = sb1 + 0x5D8 + i * 4
+        if emu:read16(a) == item then n = n + (emu:read16(a + 2) ~ key) end
+    end
+    return n
+end
+
+-- Everything in the bag pockets we know about.
+function ka2Count(item) return keBagCount(item) + ka2KeyItemCount(item) + hmcount(item) end
+
+-- Waits for a battle to start (up to n frames), wins it, and waits for control. True if won.
+function ka2Fight(n)
+    for _ = 1, (n or 900) do
+        if ktrInBattle() then break end
+        wait(1)
+    end
+    if not ktrInBattle() then return false end
+    return ktrWinBattle(300)
 end

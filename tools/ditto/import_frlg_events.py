@@ -124,11 +124,16 @@ HAND_MERGES = {
 }
 
 # Area 2 (Route 3 to Misty and Bill): hand scripts that replace FireRed NPCs, same name as FireRed's.
+MERGE_KEEPS_HIDE_FLAG = set()  # maps whose merged NPCs keep FireRed's hide flag (the older merges have none)
+
+
 def _same(map_name, *labels):
+    MERGE_KEEPS_HIDE_FLAG.add(map_name)
     HAND_MERGES.setdefault(map_name, {}).update({l: (l, None) for l in labels})
 
 
 _same("Route4_PokemonCenter_1F", "Route4_PokemonCenter_1F_EventScript_MagikarpSalesman")
+_same("MtMoon_B2F", "MtMoon_B2F_EventScript_Miguel", "MtMoon_B2F_EventScript_DomeFossil", "MtMoon_B2F_EventScript_HelixFossil")
 
 # Objects whose sprite FireRed sets from a var in a map script; the sprite they show here.
 VAR_GFX_DEFAULTS = {
@@ -810,6 +815,8 @@ class Importer:
                 if pos:
                     obj["x"], obj["y"] = pos
                 obj["trainer_type"], obj["trainer_sight_or_berry_tree_id"] = "TRAINER_TYPE_NONE", "0"
+                if name in MERGE_KEEPS_HIDE_FLAG:
+                    obj["flag"] = self.object_flag(flag, False)  # keeps FireRed's hide flag
                 self.stats["objects: merged with a hand-written placeholder"] += 1
                 objects.append(obj)
                 continue
