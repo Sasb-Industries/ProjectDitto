@@ -38,7 +38,7 @@ Other files to read before working:
 
 ### In flight when this was written
 
-Branch `kanto-first-visit` (off `main`) collects the hand-scripting work. **All seven areas are merged**, the end-to-end playthrough passes, and Johto has people, items, wild Pokémon and trainers. Nothing is running. 113 tests (108 plus 5 bypass proofs) pass on `kanto-first-visit`.
+Branch `kanto-first-visit` (off `main`) collects the hand-scripting work. **All seven areas are merged**, the end-to-end playthrough passes, and Johto has people, items, wild Pokémon and trainers. Nothing is running. As of 2026-12-20 morning, 144 of 144 tests pass on `kanto-first-visit` (pushed, not merged to `main`), and every next step waits on an answer below: Sasha's play-test and the Kanto leftovers before the PR to `main`; the Johto questions before Johto's story scripting. 113 tests (108 plus 5 bypass proofs) pass on `kanto-first-visit`.
 
 Merged into `kanto-first-visit` so far (each built, importer re-run a no-op, full suite passing, screenshots checked):
 - **Kanto battle music** (2026-12-19). Kanto trainers (ids 864–1469) and wild battles on Kanto maps play FireRed's songs, chosen as FireRed does; encounter music too. Test `kanto_music`. Not tested: encounter music when a trainer spots the player, the champion's song.
