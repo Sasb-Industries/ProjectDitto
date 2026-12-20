@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
 """Checks that every Kanto map with FireRed spinner tiles can be played without a softlock.
 
-Usage: python3 tools/ditto/check_kanto_spinners.py [--map NAME] [--show] [--route sx,sy tx,ty]
+Usage: python3 tools/ditto/check_kanto_spinners.py [--map NAME] [--show] [--route sx,sy tx,ty] [--ball-taken]
 (--route needs --map and prints the shortest key presses, U/D/L/R, between two tiles.)
+Item balls are objects: until the player has taken one it blocks its tile and stops a slide beside it (the Moon
+Stone ball at RocketHideout_B2F (2,5) stops the slide down from (2,4) until it is picked up). The default is "balls
+still there"; --ball-taken is the same map after every ball is taken. Every map is checked both ways.
 
 Models src/field_player_avatar.c: stepping onto an arrow tile (MB_SPIN_*) slides the player
 that way, one tile at a time, over plain floor and further arrows (an arrow turns the slide),
@@ -15,7 +18,7 @@ For each map it finds every position the player can be free at, starting from ea
   2. from every reachable free position some warp tile can still be reached (no softlock).
 It also reports reachable warps and, with --show, draws the map with arrows and reachability.
 
-Limits: objects (NPCs, trainers; not item balls) at their starting tiles block movement; tiles changed at
+Limits: objects (NPCs, trainers, and item balls until taken) at their starting tiles block movement; tiles changed at
 run time by scripts (setmetatile: hideout barriers, locked doors) are taken as in the map file,
 which is the open state; elevation is ignored; trainer line-of-sight is ignored.
 Exit status 1 if any map fails.
@@ -54,34 +57,39 @@ def load(map_name, dirs, layouts, cache):
     return ev, w, h, beh, col
 
 
-def analyse(map_name, dirs, layouts, cache, show=False, route=None):
-    ev, w, h, beh, col = load(map_name, dirs, layouts, cache)
-    if not any(b in MB for b in beh.values()):
-        return None
-    # Item balls vanish once picked up, and a slide that stops beside one lets the player pick
-    # it up, so they never lock anything: not counted. Everything else blocks.
-    objs = {(o["x"], o["y"]) for o in ev.get("object_events", [])
-            if o["graphics_id"] != "OBJ_EVENT_GFX_ITEM_BALL"}
-    warps = {(wp["x"], wp["y"]) for wp in ev.get("warp_events", [])}
+class SpinMap:
+    """One map's slide rules (src/field_player_avatar.c). `balls_taken`: item balls are gone (picked up)."""
 
-    def blocked(p):
-        return not (0 <= p[0] < w and 0 <= p[1] < h) or col[p] != 0 or p in objs
+    def __init__(self, map_name, dirs, layouts, cache, balls_taken=False):
+        self.ev, self.w, self.h, self.beh, self.col = load(map_name, dirs, layouts, cache)
+        objs = self.ev.get("object_events", [])
+        self.balls = {(o["x"], o["y"]) for o in objs if o["graphics_id"] == "OBJ_EVENT_GFX_ITEM_BALL"}
+        # a ball blocks its tile and stops a slide beside it until it is taken; everything else always blocks
+        self.objs = {(o["x"], o["y"]) for o in objs if o["graphics_id"] != "OBJ_EVENT_GFX_ITEM_BALL"}
+        if not balls_taken:
+            self.objs |= self.balls
+        self.warps = {(wp["x"], wp["y"]) for wp in self.ev.get("warp_events", [])}
 
-    problems = []
+    def has_spinners(self):
+        return any(b in MB for b in self.beh.values())
 
-    def move(start, d):
+    def blocked(self, p):
+        return not (0 <= p[0] < self.w and 0 <= p[1] < self.h) or self.col[p] != 0 or p in self.objs
+
+    def move(self, start, d):
+        """One key press from a free tile: (end tile, "free" | "warp" | "loop"), or None if the step is blocked."""
         nxt = (start[0] + DIRS[d][0], start[1] + DIRS[d][1])
-        if blocked(nxt):
+        if self.blocked(nxt):
             return None
         pos = nxt
-        if pos in warps:
+        if pos in self.warps:
             return pos, "warp"
-        b = MB.get(beh[pos])
+        b = MB.get(self.beh[pos])
         if b is None or b == "S":
             return pos, "free"
         seen = set()
         while True:                      # on an arrow: slide
-            b = MB.get(beh[pos])
+            b = MB.get(self.beh[pos])
             if b == "S":
                 return pos, "free"
             if b is not None:
@@ -90,11 +98,19 @@ def analyse(map_name, dirs, layouts, cache, show=False, route=None):
                 return pos, "loop"
             seen.add((pos, d))
             nxt = (pos[0] + DIRS[d][0], pos[1] + DIRS[d][1])
-            if blocked(nxt):
+            if self.blocked(nxt):
                 return pos, "free"       # stopped on a wall/object: free again
             pos = nxt
-            if pos in warps:
+            if pos in self.warps:
                 return pos, "warp"
+
+
+def analyse(map_name, dirs, layouts, cache, show=False, route=None, balls_taken=False):
+    sm = SpinMap(map_name, dirs, layouts, cache, balls_taken)
+    if not sm.has_spinners():
+        return None
+    w, h, beh, warps, blocked, move = sm.w, sm.h, sm.beh, sm.warps, sm.blocked, sm.move
+    problems = []
 
     edges, loops, reach = {}, [], set()
     entry = list(warps)
@@ -137,7 +153,7 @@ def analyse(map_name, dirs, layouts, cache, show=False, route=None):
                 q, d = prev[q][0], prev[q][1]
                 keys.append(d)
             keys.reverse()
-            print("ROUTE " + "".join(keys))
+            print("ROUTE " + "".join(keys) + ("  (balls taken)" if balls_taken else "  (balls in place)"))
             p, trace = (sx, sy), []
             for d in keys:
                 p = move(p, d)[0]
@@ -148,7 +164,10 @@ def analyse(map_name, dirs, layouts, cache, show=False, route=None):
     for p, qs in edges.items():
         for q in qs:
             rev.setdefault(q, set()).add(p)
-    can_exit, todo = set(warps & reach), list(warps & reach)
+    # a ball still in place can be taken from any tile beside it, which frees the slide: such a tile counts as a way out
+    takeable = {q for q in reach if any((q[0] + dx, q[1] + dy) in sm.balls and (q[0] + dx, q[1] + dy) in sm.objs
+                                        for dx, dy in DIRS.values())}
+    can_exit, todo = set((warps | takeable) & reach), list((warps | takeable) & reach)
     while todo:
         q = todo.pop()
         for p in rev.get(q, ()):
@@ -180,6 +199,7 @@ def analyse(map_name, dirs, layouts, cache, show=False, route=None):
 def main():
     args = sys.argv[1:]
     show = "--show" in args
+    only_taken = "--ball-taken" in args
     only = args[args.index("--map") + 1] if "--map" in args else None
     route = None
     if "--route" in args:  # --route sx,sy tx,ty : shortest key presses (U/D/L/R) between two free tiles
@@ -195,16 +215,21 @@ def main():
         if json.loads(mj.read_text()).get("layout", "") not in {l["id"] for l in layouts}:
             continue
         try:
-            r = analyse(name, dirs, layouts, cache, show and only, route)
+            r = analyse(name, dirs, layouts, cache, show and only, route, only_taken)
+            r2 = None if only_taken else analyse(name, dirs, layouts, cache, False, None, True)
         except FileNotFoundError:
             continue  # a layout whose tileset art is not in the tree: not a Kanto spinner map
         if r is None:
             continue
         checked += 1
         n, reach, nw, problems = r
-        print(f"{name}: {n} arrow/stop tiles, {reach} reachable positions, {nw} warps: "
+        label = "balls taken" if only_taken else "balls in place"
+        print(f"{name}: {n} arrow/stop tiles, {reach} reachable positions, {nw} warps ({label}): "
               + ("OK" if not problems else "FAIL " + "; ".join(problems)))
         bad += bool(problems)
+        if r2 is not None:
+            print(f"{name}: {r2[1]} reachable positions (balls taken): " + ("OK" if not r2[3] else "FAIL " + "; ".join(r2[3])))
+            bad += bool(r2[3])
     print(f"{checked} maps with spinner tiles checked, {bad} failing")
     return 1 if bad else 0
 
