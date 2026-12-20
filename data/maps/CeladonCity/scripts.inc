@@ -1,3 +1,35 @@
+@ Project Ditto: hand-scripted from FireRed (kanto_scripting.md, area 4).
+CeladonCity_EventScript_FatMan::
+	lock
+	faceplayer
+	msgbox CeladonCity_Text_MyTrustedPalPoliwrath, MSGBOX_DEFAULT
+	closemessage
+	applymovement VAR_LAST_TALKED, Common_Movement_FaceOriginalDirection
+	waitmovement 0
+	release
+	end
+
+CeladonCity_EventScript_Poliwrath::
+	lock
+	faceplayer
+	waitse
+	playmoncry SPECIES_POLIWRATH, CRY_MODE_NORMAL
+	msgbox CeladonCity_Text_Poliwrath, MSGBOX_DEFAULT
+	closemessage
+	waitmoncry
+	applymovement VAR_LAST_TALKED, Common_Movement_FaceOriginalDirection
+	waitmovement 0
+	release
+	end
+
+CeladonCity_Text_MyTrustedPalPoliwrath:
+	.string "This is my trusted pal, POLIWRATH.\p"
+	.string "It evolved from a POLIWHIRL when\n"
+	.string "I used a WATER STONE.$"
+
+CeladonCity_Text_Poliwrath:
+	.string "POLIWRATH: Ribi ribit!$"
+
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for CeladonCity, translated by tools/ditto/import_frlg_events.py.
 @ FireRed map scripts not ported (story state): MAP_SCRIPT_ON_TRANSITION CeladonCity_OnTransition
@@ -7,16 +39,6 @@ CeladonCity_MapScripts::
 
 CeladonCity_EventScript_RocketGrunt1::
 	msgbox CeladonCity_Text_KeepOutOfTeamRocketsWay, MSGBOX_NPC
-	end
-
-@ Project Ditto placeholder: needs hand script (cutscene: applymovement; FireRed CeladonCity_EventScript_FatMan)
-CeladonCity_EventScript_FatMan::
-	msgbox CeladonCity_Text_MyTrustedPalPoliwrath_Placeholder, MSGBOX_NPC
-	end
-
-@ Project Ditto placeholder: needs hand script (cutscene: applymovement; FireRed CeladonCity_EventScript_Poliwrath)
-CeladonCity_EventScript_Poliwrath::
-	msgbox CeladonCity_Text_Poliwrath_Placeholder, MSGBOX_NPC
 	end
 
 CeladonCity_EventScript_LittleGirl::
@@ -94,12 +116,6 @@ CeladonCity_EventScript_GymSign::
 
 CeladonCity_Text_KeepOutOfTeamRocketsWay:
 	.string "Keep out of TEAM ROCKET's way!$"
-
-CeladonCity_Text_MyTrustedPalPoliwrath_Placeholder:
-	.string "This is my trusted pal, POLIWRATH.$"
-
-CeladonCity_Text_Poliwrath_Placeholder:
-	.string "POLIWRATH: Ribi ribit!$"
 
 CeladonCity_Text_GotMyKoffingInCinnabar:
 	.string "I got my KOFFING in CINNABAR.\p"
