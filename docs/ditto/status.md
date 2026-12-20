@@ -11,6 +11,7 @@ Other files to read before working:
 | [CLAUDE.md](../../CLAUDE.md) | How to build, test and edit; hard rules; where things are; how each importer works |
 | [design.md](design.md) | Every decision made, and the questions still open for the group |
 | [route.md](route.md) | The story route, region links, gates, field moves, legendaries, level cap, build order |
+| [kanto_scripting.md](kanto_scripting.md) | The brief for hand-scripting Kanto's set pieces: shared rules and seven areas. The current work |
 | [ideas.md](ideas.md) | Ideas liked but not committed. Do not build from these |
 | [tools/ditto/test/README.md](../../tools/ditto/test/README.md) | The in-game test harness: setup, helpers, how to write a test |
 
@@ -18,9 +19,9 @@ Other files to read before working:
 
 **Phase 1, the route skeleton, is done and on `main`.** The whole story route can be walked with placeholders: three regions joined on foot, every gate, the new HMs, placeholder gym leaders and HM givers, a placeholder railway, and 36 in-game tests.
 
-**Phase 2, Kanto's first-visit content, is in progress on the branch `kanto-content`.** Nothing from it is on `main` yet.
+**Phase 2, Kanto's first-visit content, is in progress.** The data and placement half is done and on `main` (merged from `kanto-content` on 2026-12-19). The hand-scripting half has not started.
 
-### Done on `kanto-content`
+### Done in phase 2
 
 - **Save space freed.** Mystery Gift and e-Reader storage are cut. The main save block went from 99% to 87% full. There is room for 1,408 more trainers, a block of 2,048 content flags (`DITTO_FLAGS_START`) and 64 variables (`DITTO_VARS_START`).
 - **Wild Pokémon.** All 66 Kanto mainland maps that had wild Pokémon in FireRed have them again, FireRed and LeafGreen merged. Tool: `tools/ditto/import_frlg_wild.py`.
@@ -35,21 +36,13 @@ Other files to read before working:
 
 ### In flight when this was written
 
-Nothing. If hand-scripting agents were started after this was written, their branches are named `worktree-agent-*`; check each for commits beyond `kanto-content`.
+Nothing is running and no branch holds unmerged work. Four scripting agents (areas 1–4) were about to start when the session ended; none did.
 
 ## What to do next, in order
 
-1. **Hand-script Kanto's first visit**, area by area in story order, from the events tool's list of stubs (grep `@ Project Ditto placeholder:`). Each area gets in-game tests. Rough order:
-   1. Arrival: Route 21, Pallet Town, Oak's lab (Norman sent the player to Oak), Route 1, Viridian. The Rocket blockade on Route 21 goes in here.
-   2. Viridian Forest, Pewter, Brock.
-   3. Route 3, Mt. Moon, Cerulean, Misty, Routes 24–25, Bill.
-   4. Vermilion, S.S. Anne, Lt. Surge, Diglett's Cave.
-   5. Rock Tunnel, Lavender, Celadon, Erika, Rocket Hideout, Pokémon Tower.
-   6. Snorlax, Routes 12–18, Fuchsia, Koga, Safari Zone.
-   7. Saffron, Silph Co., Sabrina. Beating Giovanni lifts the blockade.
-   8. Routes 19–20, Seafoam, Cinnabar, Mansion, Blaine.
-2. **Replace the placeholder gym leaders with real battles** as each area is scripted. The seven first-visit leaders give their badge and FireRed's TM after a real fight.
-3. **Play-test the whole first visit** end to end, then open a pull request from `kanto-content` to `main`.
+1. **Hand-script Kanto's first visit** from [kanto_scripting.md](kanto_scripting.md). Work on a new branch off `main`. Start areas 1–4 in parallel (one agent per area, each in its own worktree, given that file and its area name), then areas 5–7. `include/constants/ditto_kanto_story.h` already holds each area's slice of story flags and vars. Merge each area as it finishes: build, run all tests, look at its screenshots.
+2. **Check the cross-area gates** once all seven are in: the Saffron guards' drink, the sea blockade from both sides, and every place the player's early Cut, Surf and bikes let them skip FireRed's order (each area reports these).
+3. **Play-test the whole first visit** end to end, then merge to `main` by pull request.
 4. **Sevii Islands 1–3** (not imported yet), which belong to this leg. Until then Waterfall is handed out on Cinnabar as a stand-in.
 5. **Johto content**, then the Kanto return (Viridian Gym, Victory Road, Indigo, Sevii 4–7), then the Hoenn return. See the build order in route.md.
 
@@ -77,6 +70,7 @@ Nothing. If hand-scripting agents were started after this was written, their bra
 - **The railway can open before Indigo.** It opens on returning to Hoenn with the eighth Johto badge, which a player can do before clearing Indigo. It skips no gate. Gate it on `FLAG_DITTO_INDIGO_CLEARED` or leave it?
 - **Kanto to Johto works with Surf alone.** Crystal's one-way ledge on Route 27 skips Tohjo Falls in that direction. The gate guard still needs seven Kanto badges. Close the ledge or leave it?
 - **Moonlight.** In the game for now; Sasha is raising it with the group.
+- **The Kanto starter's level.** The brief gives it at level 30 in its base form, a provisional call.
 - **The hand-built Kanto teams** in `tools/ditto/kanto_trainer_teams.py`: shown to Sasha on 2026-12-19, awaiting comments. The Viridian Gym, Elite Four, champion and admin teams are first drafts.
 - **Kanto battle music.** Rocket and Giovanni use Emerald's Aqua/Magma music, the rival Emerald's rival music, leaders Emerald's gym music. FireRed's own songs are in the ROM (`MUS_RG_*`) and could be used for Kanto.
 

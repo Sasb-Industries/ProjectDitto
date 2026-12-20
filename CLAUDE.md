@@ -6,6 +6,8 @@ A Game Boy Advance game built on the `pret/pokeemerald` decompilation. The goal 
 
 Read [docs/ditto/status.md](docs/ditto/status.md) first in every new session. It says where the project stands, what was in flight, what to do next, and which decisions are waiting. Then read the files it lists.
 
+The work in progress is hand-scripting Kanto; its brief is [docs/ditto/kanto_scripting.md](docs/ditto/kanto_scripting.md).
+
 Keep the docs current as you work; nothing important may live only in a chat:
 
 - When work lands that changes what status.md says (something finished, a new gap found, the next step changed), update status.md in the same commit.
