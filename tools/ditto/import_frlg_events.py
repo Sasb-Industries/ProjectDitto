@@ -49,7 +49,9 @@ events in map.json, and keeps everything else:
     hand-made: its label is defined outside the block and it is kept as it is.
   * HAND_OVERRIDES lists the exceptions to that rule, by FireRed's script label: "label" when
     the hand script has a different name (a skeleton NPC standing in for a FireRed one), and
-    "keep_flag": False to drop FireRed's hide flag (Giovanni is never hidden here).
+    "keep_flag": False to drop FireRed's hide flag (Giovanni is never hidden here), and
+    "graphics_id": a sprite to use instead of FireRed's (a stand-in NPC, e.g. the player's
+    house in Pallet, where who stands in for Mom is undecided).
   * Generated objects come first, in FireRed's order, so FireRed's local ids still hold
     (FireRed's local_id names are kept; mapjson turns them into LOCALID_* constants).
     Hand-made objects follow them.
@@ -107,7 +109,8 @@ TEXT_WIDTH = 208  # pixels of text on one line of the field message box
 
 # Exceptions to the general hand-script rule (see the module docstring), per FireRed script label:
 # map -> {FireRed label: {"label": hand-written label if it differs from FireRed's,
-#                         "keep_flag": False to drop FireRed's hide flag (default: kept)}}
+#                         "keep_flag": False to drop FireRed's hide flag (default: kept),
+#                         "graphics_id": sprite to use instead of FireRed's}}
 HAND_OVERRIDES = {
     "Route16_House": {"Route16_House_EventScript_Woman": {"label": "Route16_House_EventScript_FlyWoman"}},
     "Route2_EastBuilding": {"Route2_EastBuilding_EventScript_Aide": {"label": "Route2_EastBuilding_EventScript_FlashAide"}},
@@ -116,6 +119,8 @@ HAND_OVERRIDES = {
             "label": "CinnabarIsland_PokemonLab_Entrance_EventScript_WaterfallScientist"}},
     # Giovanni is always in his gym here: FireRed hides him until the gym is open.
     "ViridianCity_Gym": {"ViridianCity_Gym_EventScript_Giovanni": {"keep_flag": False}},
+    # Who stands in for Mom in the player's Kanto home is undecided (design.md): a neutral adult.
+    "PalletTown_PlayersHouse_1F": {"PalletTown_PlayersHouse_1F_EventScript_Mom": {"graphics_id": "OBJ_EVENT_GFX_KANTO_WOMAN_1"}},
 }
 
 # Objects whose sprite FireRed sets from a var in a map script; the sprite they show here.
@@ -802,6 +807,8 @@ class Importer:
                 # outside the block (or HAND_OVERRIDES names it). The object keeps FireRed's
                 # place, sprite, movement, trainer sight and hide flag, and runs the hand script.
                 obj["script"] = our_label
+                if spec.get("graphics_id"):
+                    obj["graphics_id"] = spec["graphics_id"]
                 obj["flag"] = self.object_flag(flag, False) if spec.get("keep_flag", True) else "0"
                 auto_merged.add(our_label)
                 self.stats["objects: hand-scripted in place"] += 1
