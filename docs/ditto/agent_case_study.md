@@ -51,6 +51,7 @@ One row per task. "First pass" means merged without the lead changing the worker
 | T1 | Sonnet | S4 | Kanto tileset animations from FireRed, with a self-built check (no ready oracle) | 42 | $1.07 | yes | none | merged; 6 tests; built a VRAM-trace oracle (every frame matches one of FireRed's, order and timing exact) plus Hoenn/Johto regression; 15 minutes |
 
 | I1 | Sonnet | S3 | Fold seven overlapping importer hand-merge mechanisms into one (exact no-op oracle) | 21 | $0.58 | yes | none | merged; −99/+33 lines; output byte-identical; flagged one table entry that encodes a design choice (Viridian Giovanni always present) instead of silently keeping or removing it |
+| H1 | Sonnet | S2 | Pallet home: stand-in for Mom, early-blackout respawn at the house | 52 | $1.42 | yes | none | merged; 4 tests; no C change and no save space (reused an existing arrival flag); raised the story-fit question on Mom's lines |
 
 ## Running totals (2026-12-19, end of the first night's merges)
 
