@@ -244,17 +244,23 @@ function ke2eUseWarp(x, y)
     ke2eLog[#ke2eLog + 1] = "usewarp after go: " .. where() .. " control " .. tostring(hascontrol())
     if map() ~= m0 then settle(); return true end
     for _ = 1, 90 do wait(1); if map() ~= m0 then wait(60); settle(); return true end end -- a door fades out by itself
-    for _, d in ipairs({KEY.DOWN, KEY.UP, KEY.LEFT, KEY.RIGHT}) do
+    -- not a walk-on warp: push the way the player was already facing first, then the others
+    local order = {KEY.UP, KEY.DOWN, KEY.LEFT, KEY.RIGHT}
+    local f = facing()
+    if f then table.insert(order, 1, f) end
+    for _, d in ipairs(order) do
+        if map() ~= m0 then break end
         local px, py = pos()
-        if map() ~= m0 then settle(); return true end
-        if px == x and py == y then
-            emu:setKeys(d)
-            for _ = 1, 150 do wait(1); if map() ~= m0 then break end end
-            emu:setKeys(0)
-            ke2eLog[#ke2eLog + 1] = "pushed " .. d .. ": " .. where() .. " control " .. tostring(hascontrol())
-            if map() ~= m0 then wait(60); settle(); return true end
-            wait(6)
+        if px ~= x or py ~= y then
+            ke2eGo(x, y)
+            if map() ~= m0 then break end
         end
+        emu:setKeys(d)
+        for _ = 1, 40 do wait(1); if map() ~= m0 then break end end
+        emu:setKeys(0)
+        ke2eLog[#ke2eLog + 1] = "pushed " .. d .. ": " .. where()
+        if map() ~= m0 then wait(60); settle(); return true end
+        wait(6)
     end
     if map() ~= m0 then settle(); return true end
     return false
@@ -276,9 +282,11 @@ local gridCache = {}
 
 -- When true the static router lets regions join across water (elevation 1: Surf).
 ke2eSurf = false
+-- Maps whose regions are merged for routing ({MapName = true}); see ke2eTo's fallback.
+ke2eDissolve = nil
 
 local function gridOf(name)
-    local ckey = name .. (ke2eSurf and "S" or "L")
+    local ckey = name .. (ke2eSurf and "S" or "L") .. ((ke2eDissolve and ke2eDissolve[name]) and "D" or "")
     if gridCache[ckey] then return gridCache[ckey] end
     if not layoutsById then
         local f = io.open(root .. "/data/layouts/layouts.json"); local d = jparse(f:read("*a")); f:close()
@@ -342,6 +350,11 @@ local function gridOf(name)
             end
         end
     end
+    if ke2eDissolve and ke2eDissolve[name] then
+        -- a map whose walls open at run time (beams, locks): treat all its floor as one region
+        for k, v in pairs(g.region) do if v then g.region[k] = 1 end end
+        g.n = 1
+    end
     -- one-way ledges: from the tile before the ledge tile, over it, to the tile after
     local JUMP = {[56] = {1, 0, "right"}, [57] = {-1, 0, "left"}, [58] = {0, -1, "up"}, [59] = {0, 1, "down"}}
     for y = 0, h - 1 do
@@ -396,7 +409,7 @@ end
 -- {kind = "conn", dir, dest = name, destRegion = r, tiles = {{x, y}, ...}}.
 local exitCache = {}
 local function exitsOf(name)
-    local ckey = name .. (ke2eSurf and "S" or "L")
+    local ckey = name .. (ke2eSurf and "S" or "L") .. ((ke2eDissolve and ke2eDissolve[name]) and "D" or "")
     if exitCache[ckey] then return exitCache[ckey] end
     loadWorld()
     local data = ke2eMapData(name)
@@ -510,6 +523,7 @@ end
 function ke2eTo(target, x, y)
     local wasSurf = ke2eSurf
     local ok = ke2eToInner(target, x, y)
+    ke2eDissolve = nil
     ke2eSurf = wasSurf
     return ok
 end
@@ -527,6 +541,14 @@ function ke2eToInner(target, x, y)
             local _, r2 = ke2eRegion()
             if r2 then path = planRoute(here, r2, target, x, y) end
             if path then log("route to " .. target .. " needs Surf from " .. here) else ke2eSurf = false end
+        end
+        if not path and not (ke2eDissolve and ke2eDissolve[here]) then
+            -- walls that open at run time (a beam, a lock): route as if this map were one room
+            ke2eDissolve = ke2eDissolve or {}
+            ke2eDissolve[here] = true
+            local _, r3 = ke2eRegion()
+            if r3 then path = planRoute(here, r3, target, x, y) end
+            if path then r = r3; log("routing through " .. here .. " as one room") end
         end
         if not path then error("no route from " .. here .. " to " .. target .. " (region " .. r .. ")") end
         local e = path[1].edge
