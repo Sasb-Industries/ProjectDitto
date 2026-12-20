@@ -55,7 +55,8 @@ Merged into `kanto-first-visit` so far (each built, importer re-run a no-op, ful
 - **Early rival battle** (2026-12-19). FireRed's `trainerbattle_earlyrival` ported: losing the lab battle carries on (rival's win line, party healed); losing the early Route 22 battle blacks out and the scene replays, as in FireRed. Also fixed a soft reset when a trainer's win line was shown. Tests `krl_*`.
 - 95 of 95 tests pass after these.
 
-**Gate problems found** (for step 2, the cross-area gate check):
+**Gate problems found** (for step 2, the cross-area gate check). `tools/ditto/check_kanto_gates.py` (merged 2026-12-19; report in [kanto_gates.md](kanto_gates.md)) models every Kanto map, blocker and scripted roadblock per story state, with this game's HMs and with FireRed's:
+- **Kanto's order mostly does not hold.** With Cut, Surf and Rock Smash usable on arrival, 173 Kanto maps are reachable right after Oak's parcel, against 27 under FireRed's HM schedule. The main ways: Diglett's Cave from Route 2 (below) to Vermilion; Route 6's pond to the Underground Path and Route 5, reaching Cerulean from the south; Route 9 and 10 cut trees to Rock Tunnel and Lavender; Route 8 cut trees to Celadon; surfing round the Route 12 Snorlax. Closing Diglett's Cave alone does not restore the order. The gates that do hold: the Viridian old man, Route 22 guard, Pewter guide, the S.S. Anne ticket, the Saffron guards, the Tower ghosts and the sea blockade. Being confirmed in the emulator now.
 - **Diglett's Cave skips Brock and Misty.** With Cut on arrival, Route 2's east strip (cut trees at (16,62) or (15,69), then (18,26)) leads to Diglett's Cave north entrance (17,11), which comes out on Route 11 by Vermilion. Not fixed: a decision for Sasha.
 - **The Route 12 Snorlax can be surfed round** from the pier at (14,70) (open water at x=15, y=68–72). Route 16's Snorlax still needs the flute from the Celadon side.
 
@@ -95,6 +96,7 @@ Merged into `kanto-first-visit` so far (each built, importer re-run a no-op, ful
 - **Badge texts** still name FireRed's field moves (Misty's says it allows CUT); area 4 dropped Erika's Strength line. Reword all Kanto badge texts to this game's field-move table? (Likely yes; not done yet.)
 - **Route 5 daycare** stays a stub unless Emerald's daycare is wanted there.
 - **S.S. Anne departure** has no wake or smoke (needs FireRed graphics). Later art pass?
+- **How much of Kanto's order to enforce** (the biggest open question). The player arrives able to Cut and Surf, which opens most of Kanto at once (above). Options: (A) accept it, with levels as the soft wall (design.md: late areas are hard if reached early) and the hard gates that already hold; (B) close the main bypass points with FireRed-style blockers (Diglett's Cave, Route 6's pond, the Route 9/10 and Route 8 cut trees, Route 12's water), which kanto_gates.md lists and the checker can test with `--close-map`/`--close-tile`; (C) something in between, e.g. enforce Brock → Misty → Surge and leave the rest open.
 - **Diglett's Cave bypass** (above): block it before Brock and Misty, or leave it?
 - **Route 12 Snorlax surf bypass** (above): close it with blockers, or leave it?
 - **Pallet house and Mom.** The player is from Littleroot: whose house is it in Pallet, and is anyone there?
