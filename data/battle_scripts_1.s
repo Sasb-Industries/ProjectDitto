@@ -2977,6 +2977,17 @@ BattleScript_LocalBattleLostDoTrainer2WinText::
 BattleScript_LocalBattleLostEnd_::
 	end2
 
+@ Project Ditto: FireRed's early rival battle lost: the rival's win text, then a whiteout unless the battle heals after.
+BattleScript_EarlyRivalBattleLost::
+	returnopponentmon1toball BS_ATTACKER
+	waitstate
+	trainerslidein BS_ATTACKER
+	waitstate
+	printstring STRINGID_TRAINER1WINTEXT
+	waitmessage B_WAIT_TIME_LONG
+	jumpifbyte CMP_EQUAL, cMULTISTRING_CHOOSER, 1, BattleScript_LocalBattleLostEnd_
+	goto BattleScript_LocalBattleLostPrintWhiteOut
+
 BattleScript_FrontierLinkBattleLost::
 	returnopponentmon1toball BS_ATTACKER
 	waitstate
