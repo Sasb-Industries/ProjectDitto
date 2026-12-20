@@ -3,11 +3,10 @@
 -- Cerulean's Misty (ka2_misty.lua) are real battles now. Saffron's leader is reached over the
 -- teleport pads (kanto_saffron_gym.lua); Viridian's is in kanto_viridian_gym.lua; Vermilion's
 -- is a real battle behind the switch puzzle (ka3_vermilion_gym.lua), and so is Celadon's
--- ERIKA (ka4_erika.lua).
+-- ERIKA (ka4_erika.lua); Fuchsia's Koga is a real battle too (ka5_koga.lua).
 -- FireRed's gym trainers are marked beaten so they do not stop the walk.
 local GYMS = {
     -- name, city, door x, door y, gym map, leader x, leader y, badge flag
-    {"fuchsia", C.MAP_FUCHSIA_CITY, 9, 32, C.MAP_FUCHSIA_CITY_GYM, 7, 13, C.FLAG_BADGE_KANTO_5_GET},
     {"cinnabar", C.MAP_CINNABAR_ISLAND, 20, 4, C.MAP_CINNABAR_ISLAND_GYM, 24, 10, C.FLAG_BADGE_KANTO_7_GET},
 }
 

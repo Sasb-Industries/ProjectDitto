@@ -61,6 +61,7 @@
 #define FLAG_KANTO_STORY_MAROWAK_CALMED         KANTO_STORY_FLAG(136) // FireRed VAR_MAP_SCENE_POKEMON_TOWER_6F: the Marowak ghost is laid to rest
 
 // ---- Area 5: Routes 12-18, Fuchsia, Safari Zone (176-215) ----
+#define FLAG_KANTO_STORY_GOT_TM06_FROM_KOGA     KANTO_STORY_FLAG(176)  // FireRed's FLAG_GOT_TM06_FROM_KOGA (not in the generated flags)
 
 // ---- Area 6: Saffron, Silph Co. (216-255) ----
 
