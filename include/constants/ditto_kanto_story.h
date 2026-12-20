@@ -25,11 +25,25 @@
 // ---- Area 2: Route 3, Mt. Moon, Route 4, Cerulean, Routes 24-25, Bill (56-95) ----
 
 // ---- Area 3: Routes 5-6, Vermilion, S.S. Anne, Route 11, Diglett's Cave (96-135) ----
-// FireRed's VAR_MAP_SCENE_ROUTE5_ROUTE6_ROUTE7_ROUTE8_GATES (the guards are thirsty) is the var
-// VAR_KANTO_STORY_SAFFRON_GATES below: 0 = the gates are shut, 1 = a guard has had the TEA.
-// The drink itself is FireRed's FLAG_KANTO_GOT_TEA (generated) and ITEM_TEA.
-// (Vars 12-15 are area 3's; the define sits here so the shared var line above stays untouched.)
-#define VAR_KANTO_STORY_SAFFRON_GATES           (DITTO_VARS_START + 12) // 0 shut, 1 a guard has had the TEA
+// FireRed kept these in vars; here they are (vars 12-15 are area 3's; the defines sit in this
+// slice so the shared var line near the end of the file stays untouched):
+//   VAR_KANTO_STORY_SAFFRON_GATES   FireRed's VAR_MAP_SCENE_ROUTE5_ROUTE6_ROUTE7_ROUTE8_GATES: the
+//                                   thirsty guards. 0 shut, 1 open (a guard has had the TEA,
+//                                   FLAG_KANTO_GOT_TEA / ITEM_TEA). Areas 4 and 6 read it.
+//   VAR_KANTO_STORY_VERMILION_SCENE FireRed's VAR_MAP_SCENE_VERMILION_CITY: 0 before the captain's
+//                                   gift, 1 gift given (the ship leaves when the player steps
+//                                   off it), 2 just back in Vermilion, 3 the ship has sailed.
+//   VAR_KANTO_STORY_VERMILION_TICKET FireRed's VAR_VERMILION_CITY_TICKET_CHECK_TRIGGER: 1 once
+//                                   the dock sailor has seen the ticket; reset on the way back.
+//   VAR_KANTO_STORY_SSANNE_RIVAL    FireRed's VAR_MAP_SCENE_S_S_ANNE_2F_CORRIDOR: 0 rival waiting, 1 beaten.
+#define VAR_KANTO_STORY_SAFFRON_GATES           (DITTO_VARS_START + 12)
+#define VAR_KANTO_STORY_VERMILION_SCENE         (DITTO_VARS_START + 13)
+#define VAR_KANTO_STORY_VERMILION_TICKET        (DITTO_VARS_START + 14)
+#define VAR_KANTO_STORY_SSANNE_RIVAL            (DITTO_VARS_START + 15)
+// FireRed flags that no generated script uses (so they are not in ditto_kanto_flags.h):
+#define FLAG_KANTO_STORY_VERMILION_GYM_SWITCHES KANTO_STORY_FLAG(96)  // both trash-can switches found
+#define FLAG_KANTO_STORY_GOT_TM34               KANTO_STORY_FLAG(97)  // Lt. Surge's TM34 given
+#define FLAG_KANTO_STORY_VERMILION_AIDE_TALKED  KANTO_STORY_FLAG(98)  // Oak's aide in Vermilion has spoken (he then leaves)
 
 // ---- Area 4: Routes 9-10, Rock Tunnel, Lavender, Routes 7-8, Celadon, Rocket Hideout, Pokemon Tower (136-175) ----
 
