@@ -144,10 +144,29 @@ HAND_BG = {"VermilionCity_Gym": {f"VermilionCity_Gym_EventScript_TrashCan{i}" fo
 # Merged NPCs that keep FireRed's hide flag (the aide who appears after Lt. Surge).
 MERGE_KEEP_FLAG = {("VermilionCity", "VermilionCity_EventScript_OaksAide")}
 
+# Area 2 (Route 3 to Misty and Bill): hand scripts that replace FireRed NPCs, same name as FireRed's.
+MERGE_KEEPS_HIDE_FLAG = set()  # maps whose merged NPCs keep FireRed's hide flag (the older merges have none)
+
+
+def _same(map_name, *labels):
+    MERGE_KEEPS_HIDE_FLAG.add(map_name)
+    HAND_MERGES.setdefault(map_name, {}).update({l: (l, None) for l in labels})
+
+
+_same("Route4_PokemonCenter_1F", "Route4_PokemonCenter_1F_EventScript_MagikarpSalesman")
+_same("CeruleanCity", "CeruleanCity_EventScript_Policeman", "CeruleanCity_EventScript_Grunt",
+      "CeruleanCity_EventScript_Slowbro", "CeruleanCity_EventScript_Lass", "CeruleanCity_EventScript_Woman")
+_same("CeruleanCity_BikeShop", "CeruleanCity_BikeShop_EventScript_Clerk")
+_same("Route25_SeaCottage", "Route25_SeaCottage_EventScript_Bill")
+_same("Route24", "Route24_EventScript_Rocket")
+_same("MtMoon_B2F", "MtMoon_B2F_EventScript_Miguel", "MtMoon_B2F_EventScript_DomeFossil", "MtMoon_B2F_EventScript_HelixFossil")
+
 # Objects whose sprite FireRed sets from a var in a map script; the sprite they show here.
 VAR_GFX_DEFAULTS = {
     # The fossil POKéMON statue in the pond: Kabuto until the Dome Fossil is taken, then Omanyte.
     ("FuchsiaCity", "OBJ_EVENT_GFX_VAR_0"): "OBJ_EVENT_GFX_KANTO_KABUTO",
+    # The old man north of town: lying across the road until Oak's Parcel is delivered, then
+    # standing (FireRed moves him too). Here he stands at FireRed's spot, out of the way.
     # The old man north of town: lying across the road until Oak's Parcel is delivered, then
     # standing (FireRed moves him too). The hand-written map script sets VAR_OBJ_GFX_ID_0
     # and his place, as FireRed's does, so he keeps the var sprite.
@@ -462,8 +481,9 @@ class Importer:
         mid = self.fr_names.get(fr_name)
         return self.map_name[mid] if mid else None
 
-    def rename(self, label, current_map):
-        """Our name for a FireRed label, and the map whose block should hold it."""
+    def rename(self, label, current_map, avoid_hand=True):
+        """Our name for a FireRed label, and the map whose block should hold it. With
+        avoid_hand, a name already defined by hand gets "_FR" so generated labels never clash."""
         for n in self.all_fr_names:
             if label.startswith(n + "_"):
                 ours = self.our_map_of_fr_name(n)
@@ -474,19 +494,9 @@ class Importer:
                 break
         else:
             new, owner = f"{current_map}_{label}", current_map
-        if new in self.hand_labels:
+        if avoid_hand and new in self.hand_labels:
             new += "_FR"
         return new, owner
-
-    def hand_name(self, fr_label, current_map, hand):
-        """Our label for a FireRed object or sign script if it is hand-written in this map's
-        scripts.inc (outside the block), else None."""
-        if fr_label in ("0x0", "0", "NULL"):
-            return None
-        new, _ = self.rename(fr_label, current_map)
-        if new.endswith("_FR") and new[:-3] in hand:
-            return new[:-3]
-        return None
 
     def emit(self, our_label, owner, kind, lines):
         if our_label not in self.emitted:
@@ -790,6 +800,7 @@ class Importer:
 
         # objects
         objects = []
+        auto_merged = set()
         for i, o in enumerate(fr["object_events"]):
             if o.get("type", "object") == "clone":
                 self.stats["clone objects skipped (the engine has no clones)"] += 1
@@ -829,12 +840,15 @@ class Importer:
                 obj["x"], obj["y"] = OBJECT_MOVES[name][script]
             local_id = obj.get("local_id", str(len(objects) + 1))
             item_ball = False
-            if script not in merges and self.hand_name(script, name, hand):
-                # Its label is hand-written in this map's scripts.inc: the object keeps
-                # FireRed's place, sprite, movement and flag and runs the hand script.
-                obj["script"] = self.hand_name(script, name, hand)
+            our_label = self.rename(script, name, avoid_hand=False)[0]
+            if script not in merges and our_label in hand and our_label not in merge_targets:
+                # Hand-scripted in place: the map's scripts.inc defines this object's label
+                # outside the block. The object keeps FireRed's place, sprite, movement,
+                # trainer sight and hide flag, and runs the hand-written script.
+                obj["script"] = our_label
                 obj["flag"] = self.object_flag(flag, False)
-                self.stats["objects: hand-written script"] += 1
+                auto_merged.add(our_label)
+                self.stats["objects: hand-scripted in place"] += 1
                 objects.append(obj)
                 continue
             if script in merges:
@@ -844,8 +858,8 @@ class Importer:
                     obj["x"], obj["y"] = pos
                 if not (keep_trainer and keep_trainer[0]):
                     obj["trainer_type"], obj["trainer_sight_or_berry_tree_id"] = "TRAINER_TYPE_NONE", "0"
-                if (name, script) in MERGE_KEEP_FLAG:
-                    obj["flag"] = self.object_flag(flag, False)  # an NPC that starts hidden
+                if (name, script) in MERGE_KEEP_FLAG or name in MERGE_KEEPS_HIDE_FLAG:
+                    obj["flag"] = self.object_flag(flag, False)  # keeps FireRed's hide flag
                 self.stats["objects: merged with a hand-written placeholder"] += 1
                 objects.append(obj)
                 continue
@@ -918,16 +932,23 @@ class Importer:
                                        player_facing_dir=b["player_facing_dir"], script=b["script"]))
                 self.stats["bg: hand-written"] += 1
                 continue
-            ours = self.hand_name(b["script"], name, hand)
+            if name in MERGE_KEEPS_HIDE_FLAG and b["script"] in hand:
+                self.stats["bg: sign taken over by a hand script"] += 1
+                continue  # the hand-made sign in map.json is kept below
+            our_label = self.rename(b["script"], name, avoid_hand=False)[0]
+            if our_label in hand:
+                # hand-scripted in place, as for objects above
+                auto_merged.add(our_label)
+                self.stats["bg: sign hand-scripted in place"] += 1
+                bgs.append(OrderedDict(type="sign", x=b["x"], y=b["y"], elevation=b["elevation"],
+                                       player_facing_dir=b["player_facing_dir"], script=our_label))
+                continue
+            ours, reason = self.translate(b["script"], name)
             if ours:
-                self.stats["bg: hand-written script"] += 1
+                self.stats["bg: sign"] += 1
             else:
-                ours, reason = self.translate(b["script"], name)
-                if ours:
-                    self.stats["bg: sign"] += 1
-                else:
-                    ours = self.stub(b["script"], name, "bg", reason)
-                    self.stats["bg: stub (needs hand script)"] += 1
+                ours = self.stub(b["script"], name, "bg", reason)
+                self.stats["bg: stub (needs hand script)"] += 1
             bgs.append(OrderedDict(type="sign", x=b["x"], y=b["y"], elevation=b["elevation"],
                                    player_facing_dir=b["player_facing_dir"], script=ours))
 
@@ -951,17 +972,15 @@ class Importer:
             self.stats["coord triggers not placed"] += 1
 
         # merge with hand-made events
-        taken = {o["script"] for o in objects} | merge_targets
         kept_objs = [o for o in mj.get("object_events") or []
-                     if o.get("script") in hand and o.get("script") not in taken]
+                     if o.get("script") in hand and o.get("script") not in merge_targets | auto_merged]
         missing_merge = merge_targets - {o["script"] for o in objects}
         if missing_merge:
             self.problems[f"{name}: merge target never placed {sorted(missing_merge)}"] += 1
-        taken_bgs = {(b["x"], b["y"], b.get("script")) for b in bgs}
         kept_bgs = [b for b in mj.get("bg_events") or []
                     if (b.get("type") == "hidden_item" and not str(b.get("flag", "")).startswith("FLAG_KANTO_HIDDEN_ITEM_"))
                     or (b.get("type") != "hidden_item" and b.get("script") in hand
-                        and (b["x"], b["y"], b.get("script")) not in taken_bgs
+                        and b.get("script") not in auto_merged
                         and b.get("script") not in HAND_BG.get(name, ()))]
         kept_coords = [c for c in mj.get("coord_events") or [] if c.get("script") in hand]
         self.stats["hand-made objects kept"] += len(kept_objs)

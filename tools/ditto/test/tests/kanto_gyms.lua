@@ -1,14 +1,12 @@
 -- The placeholder Kanto gym leaders: walk in from the door, talk, get the badge; a
--- second talk says the badge is already owned. Pewter's Brock is a real battle
--- (ka1_pewter.lua). Saffron's leader is reached over the
+-- second talk says the badge is already owned. Pewter's Brock (ka1_pewter.lua) and
+-- Cerulean's Misty (ka2_misty.lua) are real battles now. Saffron's leader is reached over the
 -- teleport pads (kanto_saffron_gym.lua); Viridian's is in kanto_viridian_gym.lua; Vermilion's
--- is a real battle behind the switch puzzle (ka3_vermilion_gym.lua).
--- FireRed's gym trainers are marked beaten so they do not stop the walk. Celadon's leader
--- is behind a cut tree, as in FireRed, so the party knows Cut.
+-- is a real battle behind the switch puzzle (ka3_vermilion_gym.lua), and so is Celadon's
+-- ERIKA (ka4_erika.lua).
+-- FireRed's gym trainers are marked beaten so they do not stop the walk.
 local GYMS = {
     -- name, city, door x, door y, gym map, leader x, leader y, badge flag
-    {"cerulean", C.MAP_CERULEAN_CITY, 31, 21, C.MAP_CERULEAN_CITY_GYM, 8, 6, C.FLAG_BADGE_KANTO_2_GET},
-    {"celadon", C.MAP_CELADON_CITY, 11, 30, C.MAP_CELADON_CITY_GYM, 6, 4, C.FLAG_BADGE_KANTO_4_GET},
     {"fuchsia", C.MAP_FUCHSIA_CITY, 9, 32, C.MAP_FUCHSIA_CITY_GYM, 7, 13, C.FLAG_BADGE_KANTO_5_GET},
     {"cinnabar", C.MAP_CINNABAR_ISLAND, 20, 4, C.MAP_CINNABAR_ISLAND_GYM, 24, 10, C.FLAG_BADGE_KANTO_7_GET},
 }
@@ -21,11 +19,6 @@ test(function()
     for i, g in ipairs(GYMS) do
         local name, city, dx, dy, gym, lx, ly, badge = table.unpack(g)
         expect(enterdoor(city, dx, dy, gym), name .. ": entered the gym (" .. where() .. ")")
-        if name == "celadon" then
-            expect(go(6, 9), "celadon: walked to the cut tree (" .. where() .. ")")
-            face(KEY.UP)
-            expect(keCut(), "celadon: cut the tree in front of the leader (" .. where() .. ")")
-        end
         local reached = go(lx, ly + 1)
         expect(reached, name .. ": walked from the door to below the leader (" .. where() .. ")")
         if reached then

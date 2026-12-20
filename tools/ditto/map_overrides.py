@@ -64,6 +64,11 @@ WARP_DESTINATIONS = {
     # the gate's Route 22 exit pointed at Crystal's Route 22, which is not imported
     ("VictoryRoadGate", 0): ("MAP_ROUTE22", "2"),
     ("VictoryRoadGate", 1): ("MAP_ROUTE22", "2"),
+    # FireRed's elevators leave by the dynamic warp, which the floor menu sets (area 4)
+    ("CeladonCity_DepartmentStore_Elevator", 0): ("MAP_DYNAMIC", "WARP_ID_DYNAMIC"),
+    ("CeladonCity_DepartmentStore_Elevator", 1): ("MAP_DYNAMIC", "WARP_ID_DYNAMIC"),
+    ("RocketHideout_Elevator", 0): ("MAP_DYNAMIC", "WARP_ID_DYNAMIC"),
+    ("RocketHideout_Elevator", 1): ("MAP_DYNAMIC", "WARP_ID_DYNAMIC"),
 }
 
 

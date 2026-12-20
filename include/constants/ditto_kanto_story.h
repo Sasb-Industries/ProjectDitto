@@ -27,6 +27,14 @@
 #define FLAG_KANTO_STORY_GOT_ROUTE1_POTION      KANTO_STORY_FLAG(19) // Route 1: the Poke Mart clerk's free Potion
 
 // ---- Area 2: Route 3, Mt. Moon, Route 4, Cerulean, Routes 24-25, Bill (56-95) ----
+// Area 2's vars (8-11) are listed here with its flags:
+#define VAR_KANTO_SCENE_MT_MOON_B2F             (DITTO_VARS_START + 8)   // 0 Miguel not met, 1 beaten
+#define VAR_KANTO_SCENE_CERULEAN_RIVAL          (DITTO_VARS_START + 9)   // 0 rival waiting at the north exit, 1 beaten
+#define VAR_KANTO_SCENE_CERULEAN_ROCKET         (DITTO_VARS_START + 10)  // 0 grunt not met in the burgled house, 1 beaten
+#define VAR_KANTO_SCENE_ROUTE24                 (DITTO_VARS_START + 11)  // 0 Nugget Bridge Rocket not met, 1 beaten
+#define FLAG_KANTO_STORY_HELPED_BILL            KANTO_STORY_FLAG(56) // FireRed's FLAG_HELPED_BILL_IN_SEA_COTTAGE: lets the player through the burgled house
+#define FLAG_KANTO_STORY_DEFEATED_MISTY         KANTO_STORY_FLAG(57) // FireRed's FLAG_DEFEATED_MISTY
+#define FLAG_KANTO_STORY_GOT_TM03_FROM_MISTY    KANTO_STORY_FLAG(58) // FireRed's FLAG_GOT_TM03_FROM_MISTY
 
 // ---- Area 3: Routes 5-6, Vermilion, S.S. Anne, Route 11, Diglett's Cave (96-135) ----
 // FireRed kept these in vars; here they are (vars 12-15 are area 3's; the defines sit in this
@@ -50,6 +58,7 @@
 #define FLAG_KANTO_STORY_VERMILION_AIDE_TALKED  KANTO_STORY_FLAG(98)  // Oak's aide in Vermilion has spoken (he then leaves)
 
 // ---- Area 4: Routes 9-10, Rock Tunnel, Lavender, Routes 7-8, Celadon, Rocket Hideout, Pokemon Tower (136-175) ----
+#define FLAG_KANTO_STORY_MAROWAK_CALMED         KANTO_STORY_FLAG(136) // FireRed VAR_MAP_SCENE_POKEMON_TOWER_6F: the Marowak ghost is laid to rest
 
 // ---- Area 5: Routes 12-18, Fuchsia, Safari Zone (176-215) ----
 
