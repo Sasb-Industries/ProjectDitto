@@ -38,16 +38,18 @@ Each map's scripts.inc gets one generated block between "@ BEGIN ditto:import_fr
 and "@ END ditto:import_frlg_events". Re-running replaces the block and the generated
 events in map.json, and keeps everything else:
 
-  * An object, sign or trigger whose script label is defined in the map's scripts.inc
-    OUTSIDE the block is hand-made and is kept as it is. Everything else in object_events
-    and bg_events (including objects that use common scripts such as EventScript_CutTree,
-    and hidden items with a FLAG_KANTO_HIDDEN_ITEM_* flag) is generated and is rewritten.
-    To hand-place a cut tree or a hidden item, give it a hand-written script label or a
-    flag of your own.
-  * HAND_MERGES below lists hand-written placeholders that stand in for a FireRed NPC
-    (gym leaders, HM givers). That NPC keeps FireRed's place in the object list, sprite
-    and movement, but runs the hand-written script (and, where listed, stands where the
-    placeholder must stand). Add an entry here when hand-scripting replaces a FireRed NPC.
+  * One rule hand-scripts an object or sign: define its script label in the map's scripts.inc
+    OUTSIDE the block. The label is FireRed's own, renamed as the generated scripts are
+    (usually the same name). The object or sign then keeps FireRed's place, sprite, movement,
+    trainer type and sight, and hide flag, and runs your script; the importer no longer
+    generates it. A FireRed object that has no such label, including ones that use common
+    scripts such as EventScript_CutTree and hidden items with a FLAG_KANTO_HIDDEN_ITEM_* flag,
+    is generated and rewritten; to hand-place one, give it a hand-written script label or a
+    flag of your own. An object, sign or trigger that FireRed has no counterpart for is
+    hand-made: its label is defined outside the block and it is kept as it is.
+  * HAND_OVERRIDES lists the exceptions to that rule, by FireRed's script label: "label" when
+    the hand script has a different name (a skeleton NPC standing in for a FireRed one), and
+    "keep_flag": False to drop FireRed's hide flag (Giovanni is never hidden here).
   * Generated objects come first, in FireRed's order, so FireRed's local ids still hold
     (FireRed's local_id names are kept; mapjson turns them into LOCALID_* constants).
     Hand-made objects follow them.
@@ -103,70 +105,23 @@ KANTO_RIVAL = "{KANTO_RIVAL}"
 RIVAL_FALLBACK = "BLUE"
 TEXT_WIDTH = 208  # pixels of text on one line of the field message box
 
-# Hand-written placeholders that stand in for a FireRed NPC:
-# map -> {FireRed script label: (hand-written script label, (x, y) to stand at or None for FireRed's spot)}
-HAND_MERGES = {
-    "PewterCity_Gym": {"PewterCity_Gym_EventScript_Brock": ("PewterCity_Gym_EventScript_Brock", None)},
-    "CeruleanCity_Gym": {"CeruleanCity_Gym_EventScript_Misty": ("CeruleanCity_Gym_EventScript_Misty", None)},
-    "VermilionCity_Gym": {"VermilionCity_Gym_EventScript_LtSurge": ("VermilionCity_Gym_EventScript_LtSurge", None)},
-    "CeladonCity_Gym": {"CeladonCity_Gym_EventScript_Erika": ("CeladonCity_Gym_EventScript_Erika", None)},
-    "FuchsiaCity_Gym": {"FuchsiaCity_Gym_EventScript_Koga": ("FuchsiaCity_Gym_EventScript_Koga", None)},
-    "SaffronCity_Gym": {"SaffronCity_Gym_EventScript_Sabrina": ("SaffronCity_Gym_EventScript_Sabrina", None)},
-    # (area 7: the quiz doors are scripted, so Blaine stands at FireRed's (5, 4) again)
-    "CinnabarIsland_Gym": {"CinnabarIsland_Gym_EventScript_Blaine": ("CinnabarIsland_Gym_EventScript_Blaine", None)},
-    "ViridianCity_Gym": {"ViridianCity_Gym_EventScript_Giovanni": ("ViridianCity_Gym_EventScript_Giovanni", None)},
-    "Route16_House": {"Route16_House_EventScript_Woman": ("Route16_House_EventScript_FlyWoman", None)},
-    "Route2_EastBuilding": {"Route2_EastBuilding_EventScript_Aide": ("Route2_EastBuilding_EventScript_FlashAide", None)},
-    "FuchsiaCity_WardensHouse": {"FuchsiaCity_WardensHouse_EventScript_Warden": ("FuchsiaCity_WardensHouse_EventScript_Warden", None)},
+# Exceptions to the general hand-script rule (see the module docstring), per FireRed script label:
+# map -> {FireRed label: {"label": hand-written label if it differs from FireRed's,
+#                         "keep_flag": False to drop FireRed's hide flag (default: kept)}}
+HAND_OVERRIDES = {
+    "Route16_House": {"Route16_House_EventScript_Woman": {"label": "Route16_House_EventScript_FlyWoman"}},
+    "Route2_EastBuilding": {"Route2_EastBuilding_EventScript_Aide": {"label": "Route2_EastBuilding_EventScript_FlashAide"}},
     "CinnabarIsland_PokemonLab_Entrance": {
-        "CinnabarIsland_PokemonLab_Entrance_EventScript_Scientist": ("CinnabarIsland_PokemonLab_Entrance_EventScript_WaterfallScientist", None)},
+        "CinnabarIsland_PokemonLab_Entrance_EventScript_Scientist": {
+            "label": "CinnabarIsland_PokemonLab_Entrance_EventScript_WaterfallScientist"}},
+    # Giovanni is always in his gym here: FireRed hides him until the gym is open.
+    "ViridianCity_Gym": {"ViridianCity_Gym_EventScript_Giovanni": {"keep_flag": False}},
 }
-
-# Area 3 (Vermilion, S.S. Anne, Route 11): the NPCs whose FireRed script is replaced by a hand-written
-# one (same label). A third element True keeps FireRed's trainer type and sight range.
-HAND_MERGES.setdefault("VermilionCity_Gym", {})["VermilionCity_Gym_EventScript_Tucker"] = (
-    "VermilionCity_Gym_EventScript_Tucker", None, True)
-for _map, _labels in {
-    "VermilionCity": ["OldMan1", "FerrySailor", "OaksAide"],
-    "VermilionCity_PokemonFanClub": ["Chairman", "Woman", "FatMan"],
-    "VermilionCity_House1": ["FishingGuru"],
-    "Route11_EastEntrance_2F": ["Aide"],
-    "SSAnne_CaptainsOffice": ["Captain"],
-    "SSAnne_Kitchen": ["Chef4"],
-    "SSAnne_1F_Room6": ["Woman"],
-}.items():
-    for _l in _labels:
-        HAND_MERGES.setdefault(_map, {})[f"{_map}_EventScript_{_l}"] = (f"{_map}_EventScript_{_l}", None)
-
-# Signs (bg events) whose script is hand-written under FireRed's own label: the Vermilion Gym trash cans.
-HAND_BG = {"VermilionCity_Gym": {f"VermilionCity_Gym_EventScript_TrashCan{i}" for i in range(1, 16)}}
-
-# Merged NPCs that keep FireRed's hide flag (the aide who appears after Lt. Surge).
-MERGE_KEEP_FLAG = {("VermilionCity", "VermilionCity_EventScript_OaksAide")}
-
-# Area 2 (Route 3 to Misty and Bill): hand scripts that replace FireRed NPCs, same name as FireRed's.
-MERGE_KEEPS_HIDE_FLAG = set()  # maps whose merged NPCs keep FireRed's hide flag (the older merges have none)
-
-
-def _same(map_name, *labels):
-    MERGE_KEEPS_HIDE_FLAG.add(map_name)
-    HAND_MERGES.setdefault(map_name, {}).update({l: (l, None) for l in labels})
-
-
-_same("Route4_PokemonCenter_1F", "Route4_PokemonCenter_1F_EventScript_MagikarpSalesman")
-_same("CeruleanCity", "CeruleanCity_EventScript_Policeman", "CeruleanCity_EventScript_Grunt",
-      "CeruleanCity_EventScript_Slowbro", "CeruleanCity_EventScript_Lass", "CeruleanCity_EventScript_Woman")
-_same("CeruleanCity_BikeShop", "CeruleanCity_BikeShop_EventScript_Clerk")
-_same("Route25_SeaCottage", "Route25_SeaCottage_EventScript_Bill")
-_same("Route24", "Route24_EventScript_Rocket")
-_same("MtMoon_B2F", "MtMoon_B2F_EventScript_Miguel", "MtMoon_B2F_EventScript_DomeFossil", "MtMoon_B2F_EventScript_HelixFossil")
 
 # Objects whose sprite FireRed sets from a var in a map script; the sprite they show here.
 VAR_GFX_DEFAULTS = {
     # The fossil POKéMON statue in the pond: Kabuto until the Dome Fossil is taken, then Omanyte.
     ("FuchsiaCity", "OBJ_EVENT_GFX_VAR_0"): "OBJ_EVENT_GFX_KANTO_KABUTO",
-    # The old man north of town: lying across the road until Oak's Parcel is delivered, then
-    # standing (FireRed moves him too). Here he stands at FireRed's spot, out of the way.
     # The old man north of town: lying across the road until Oak's Parcel is delivered, then
     # standing (FireRed moves him too). The hand-written map script sets VAR_OBJ_GFX_ID_0
     # and his place, as FireRed's does, so he keeps the var sprite.
@@ -794,8 +749,8 @@ class Importer:
         scripts_text = scripts_path.read_text()
         outside = strip_block(scripts_text)
         hand = defined_labels(outside)
-        merges = HAND_MERGES.get(name, {})
-        merge_targets = {v[0] for v in merges.values()}
+        overrides = HAND_OVERRIDES.get(name, {})
+        override_labels = {v.get("label", k) for k, v in overrides.items()}
         header = [f"@ FireRed's events for {fr['name']}, translated by tools/ditto/import_frlg_events.py."]
 
         # objects
@@ -840,27 +795,16 @@ class Importer:
                 obj["x"], obj["y"] = OBJECT_MOVES[name][script]
             local_id = obj.get("local_id", str(len(objects) + 1))
             item_ball = False
-            our_label = self.rename(script, name, avoid_hand=False)[0]
-            if script not in merges and our_label in hand and our_label not in merge_targets:
+            spec = overrides.get(script, {})
+            our_label = spec.get("label") or self.rename(script, name, avoid_hand=False)[0]
+            if our_label in hand:
                 # Hand-scripted in place: the map's scripts.inc defines this object's label
-                # outside the block. The object keeps FireRed's place, sprite, movement,
-                # trainer sight and hide flag, and runs the hand-written script.
+                # outside the block (or HAND_OVERRIDES names it). The object keeps FireRed's
+                # place, sprite, movement, trainer sight and hide flag, and runs the hand script.
                 obj["script"] = our_label
-                obj["flag"] = self.object_flag(flag, False)
+                obj["flag"] = self.object_flag(flag, False) if spec.get("keep_flag", True) else "0"
                 auto_merged.add(our_label)
                 self.stats["objects: hand-scripted in place"] += 1
-                objects.append(obj)
-                continue
-            if script in merges:
-                hand_label, pos, *keep_trainer = merges[script]
-                obj["script"] = hand_label
-                if pos:
-                    obj["x"], obj["y"] = pos
-                if not (keep_trainer and keep_trainer[0]):
-                    obj["trainer_type"], obj["trainer_sight_or_berry_tree_id"] = "TRAINER_TYPE_NONE", "0"
-                if (name, script) in MERGE_KEEP_FLAG or name in MERGE_KEEPS_HIDE_FLAG:
-                    obj["flag"] = self.object_flag(flag, False)  # keeps FireRed's hide flag
-                self.stats["objects: merged with a hand-written placeholder"] += 1
                 objects.append(obj)
                 continue
             if script in COMMON_OBJECT_SCRIPTS:
@@ -926,15 +870,6 @@ class Importer:
             if b["type"] != "sign":
                 self.problems[f"{name}: bg {b['type']} skipped"] += 1
                 continue
-            if b["script"] in HAND_BG.get(name, ()):
-                # hand-written in the map's scripts.inc under FireRed's own label
-                bgs.append(OrderedDict(type="sign", x=b["x"], y=b["y"], elevation=b["elevation"],
-                                       player_facing_dir=b["player_facing_dir"], script=b["script"]))
-                self.stats["bg: hand-written"] += 1
-                continue
-            if name in MERGE_KEEPS_HIDE_FLAG and b["script"] in hand:
-                self.stats["bg: sign taken over by a hand script"] += 1
-                continue  # the hand-made sign in map.json is kept below
             our_label = self.rename(b["script"], name, avoid_hand=False)[0]
             if our_label in hand:
                 # hand-scripted in place, as for objects above
@@ -973,15 +908,14 @@ class Importer:
 
         # merge with hand-made events
         kept_objs = [o for o in mj.get("object_events") or []
-                     if o.get("script") in hand and o.get("script") not in merge_targets | auto_merged]
-        missing_merge = merge_targets - {o["script"] for o in objects}
+                     if o.get("script") in hand and o.get("script") not in override_labels | auto_merged]
+        missing_merge = override_labels - {o["script"] for o in objects}
         if missing_merge:
             self.problems[f"{name}: merge target never placed {sorted(missing_merge)}"] += 1
         kept_bgs = [b for b in mj.get("bg_events") or []
                     if (b.get("type") == "hidden_item" and not str(b.get("flag", "")).startswith("FLAG_KANTO_HIDDEN_ITEM_"))
                     or (b.get("type") != "hidden_item" and b.get("script") in hand
-                        and b.get("script") not in auto_merged
-                        and b.get("script") not in HAND_BG.get(name, ()))]
+                        and b.get("script") not in auto_merged)]
         kept_coords = [c for c in mj.get("coord_events") or [] if c.get("script") in hand]
         self.stats["hand-made objects kept"] += len(kept_objs)
         mj["object_events"] = objects + kept_objs
