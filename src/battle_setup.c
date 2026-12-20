@@ -1,5 +1,6 @@
 #include "global.h"
 #include "battle.h"
+#include "ditto_ghost.h"
 #include "battle_setup.h"
 #include "battle_transition.h"
 #include "main.h"
@@ -7,6 +8,7 @@
 #include "safari_zone.h"
 #include "script.h"
 #include "event_data.h"
+#include "item.h"
 #include "metatile_behavior.h"
 #include "field_player_avatar.h"
 #include "fieldmap.h"
@@ -75,6 +77,8 @@ struct TrainerBattleParameter
 static void DoBattlePikeWildBattle(void);
 static void DoSafariBattle(void);
 static void DoStandardWildBattle(void);
+static void DoGhostBattle(void);
+static void CB2_EndMarowakBattle(void);
 static void CB2_EndWildBattle(void);
 static void CB2_EndScriptedWildBattle(void);
 static u8 GetWildBattleTransition(void);
@@ -381,17 +385,57 @@ static void CreateBattleStartTask(u8 transition, u16 song)
 
     gTasks[taskId].tTransition = transition;
     PlayMapChosenOrBattleBGM(song);
+    // Project Ditto: only a ghost battle sets these again, right after this call.
+    gDittoGhostBattle = DITTO_GHOST_NONE;
+    gDittoGhostRevealed = FALSE;
 }
 
 #undef tState
 #undef tTransition
 
+// Project Ditto: FireRed's Pokémon Tower. Without the SILPH SCOPE every wild
+// Pokémon there is an unidentified GHOST.
+static bool8 CheckSilphScopeInPokemonTower(u16 mapGroup, u16 mapNum)
+{
+    if (mapGroup == MAP_GROUP(MAP_POKEMON_TOWER_1F)
+     && (mapNum == MAP_NUM(MAP_POKEMON_TOWER_1F)
+      || mapNum == MAP_NUM(MAP_POKEMON_TOWER_2F)
+      || mapNum == MAP_NUM(MAP_POKEMON_TOWER_3F)
+      || mapNum == MAP_NUM(MAP_POKEMON_TOWER_4F)
+      || mapNum == MAP_NUM(MAP_POKEMON_TOWER_5F)
+      || mapNum == MAP_NUM(MAP_POKEMON_TOWER_6F)
+      || mapNum == MAP_NUM(MAP_POKEMON_TOWER_7F))
+     && !CheckBagHasItem(ITEM_SILPH_SCOPE, 1))
+        return TRUE;
+    else
+        return FALSE;
+}
+
 void BattleSetup_StartWildBattle(void)
 {
     if (GetSafariZoneFlag())
         DoSafariBattle();
+    else if (CheckSilphScopeInPokemonTower(gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum))
+        DoGhostBattle();
     else
         DoStandardWildBattle();
+}
+
+// Project Ditto: the wild battle of FireRed's tower without the SILPH SCOPE.
+static void DoGhostBattle(void)
+{
+    LockPlayerFieldControls();
+    FreezeObjectEvents();
+    StopPlayerAvatar();
+    gMain.savedCallback = CB2_EndWildBattle;
+    gBattleTypeFlags = 0;
+    CreateBattleStartTask(GetWildBattleTransition(), 0);
+    gDittoGhostBattle = DITTO_GHOST_HIDDEN;
+    SetMonData(&gEnemyParty[0], MON_DATA_NICKNAME, gDittoText_Ghost);
+    IncrementGameStat(GAME_STAT_TOTAL_BATTLES);
+    IncrementGameStat(GAME_STAT_WILD_BATTLES);
+    IncrementDailyWildBattles();
+    TryUpdateGymLeaderRematchFromWild();
 }
 
 void BattleSetup_StartBattlePikeWildBattle(void)
@@ -612,6 +656,47 @@ static void CB2_EndWildBattle(void)
     {
         SetMainCallback2(CB2_ReturnToField);
         gFieldCallback = FieldCB_ReturnToFieldNoScriptCheckMusic;
+    }
+}
+
+// Project Ditto: FireRed's Marowak ghost on the 6th floor of Pokémon Tower. The enemy is
+// set up by the script (setwildbattle). Without the SILPH SCOPE it is an unidentified
+// GHOST that cannot be fought; with it, it is unmasked at the start. Either way it cannot be
+// caught. The script then reads VAR_RESULT: FALSE if the spirit was calmed (the player won).
+void StartMarowakBattle(void)
+{
+    LockPlayerFieldControls();
+    gMain.savedCallback = CB2_EndMarowakBattle;
+    gBattleTypeFlags = 0;
+    CreateBattleStartTask(GetWildBattleTransition(), 0);
+    if (CheckBagHasItem(ITEM_SILPH_SCOPE, 1))
+        gDittoGhostBattle = DITTO_GHOST_UNVEILED;
+    else
+        gDittoGhostBattle = DITTO_GHOST_HIDDEN;
+    SetMonData(&gEnemyParty[0], MON_DATA_NICKNAME, gDittoText_Ghost);
+    IncrementGameStat(GAME_STAT_TOTAL_BATTLES);
+    IncrementGameStat(GAME_STAT_WILD_BATTLES);
+    IncrementDailyWildBattles();
+    TryUpdateGymLeaderRematchFromWild();
+}
+
+static void CB2_EndMarowakBattle(void)
+{
+    CpuFill16(0, (void *)(BG_PLTT), BG_PLTT_SIZE);
+    ResetOamRange(0, 128);
+
+    if (IsPlayerDefeated(gBattleOutcome) == TRUE)
+    {
+        SetMainCallback2(CB2_WhiteOut);
+    }
+    else
+    {
+        // VAR_RESULT is TRUE if the player did not defeat Marowak: the script forces them back from the stairs.
+        if (gBattleOutcome == B_OUTCOME_WON)
+            gSpecialVar_Result = FALSE;
+        else
+            gSpecialVar_Result = TRUE;
+        SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
     }
 }
 

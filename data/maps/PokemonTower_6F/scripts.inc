@@ -1,8 +1,8 @@
 @ Project Ditto: hand-scripted from FireRed (kanto_scripting.md, area 4).
-@ The Marowak ghost blocks the stairs to 7F. FireRed fights it as a GHOST battle that
-@ cannot be won without the SILPH SCOPE; this engine has no GHOST battles, so without
-@ the scope the ghost is told in the field and the player is pushed back, and with it
-@ the player fights MAROWAK in an ordinary wild battle. The triggers fire while
+@ The Marowak ghost blocks the stairs to 7F, as in FireRed. StartMarowakBattle (battle_setup.c)
+@ fights it as a GHOST battle: without the SILPH SCOPE it cannot be identified or hurt and the
+@ player can only run; with it the ghost is unmasked as MAROWAK Lv 41. It cannot be caught.
+@ VAR_RESULT is FALSE once the spirit was calmed (the player won). The triggers fire while
 @ VAR_TEMP_2 is 0; the map script sets it once the spirit is calmed.
 PokemonTower_6F_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, PokemonTower_6F_OnTransition
@@ -19,25 +19,10 @@ PokemonTower_6F_EventScript_DisableGhostTriggers::
 PokemonTower_6F_EventScript_MarowakGhost::
 	lockall
 	msgbox PokemonTower_6F_Text_BeGoneIntruders, MSGBOX_DEFAULT
-	checkitem ITEM_SILPH_SCOPE
-	goto_if_eq VAR_RESULT, FALSE, PokemonTower_6F_EventScript_GhostCantBeIdentified
-	msgbox PokemonTower_6F_Text_SilphScopeUnveiledGhost, MSGBOX_DEFAULT
 	closemessage
 	setwildbattle SPECIES_MAROWAK, 41
-	dowildbattle
-	specialvar VAR_RESULT, GetBattleOutcome
-	goto_if_eq VAR_RESULT, B_OUTCOME_WON, PokemonTower_6F_EventScript_DefeatedMarowakGhost
-	goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, PokemonTower_6F_EventScript_DefeatedMarowakGhost
-	goto PokemonTower_6F_EventScript_ForcePlayerUp
-	end
-
-PokemonTower_6F_EventScript_GhostCantBeIdentified::
-	msgbox PokemonTower_6F_Text_GhostCantBeIdentified, MSGBOX_DEFAULT
-	closemessage
-	goto PokemonTower_6F_EventScript_ForcePlayerUp
-	end
-
-PokemonTower_6F_EventScript_ForcePlayerUp::
+	special StartMarowakBattle
+	goto_if_eq VAR_RESULT, FALSE, PokemonTower_6F_EventScript_DefeatedMarowakGhost
 	applymovement LOCALID_PLAYER, PokemonTower_6F_Movement_ForcePlayerUp
 	waitmovement 0
 	releaseall
@@ -63,16 +48,6 @@ PokemonTower_6F_Movement_ForcePlayerUp:
 PokemonTower_6F_Text_BeGoneIntruders:
 	.string "Be gone…\n"
 	.string "Intruders…$"
-
-@ FireRed's battle messages for the GHOST, shown in the field.
-PokemonTower_6F_Text_GhostCantBeIdentified:
-	.string "The GHOST appeared!\p"
-	.string "Darn!\n"
-	.string "The GHOST can't be ID'd!$"
-
-PokemonTower_6F_Text_SilphScopeUnveiledGhost:
-	.string "SILPH SCOPE unveiled the GHOST's\n"
-	.string "identity!$"
 
 PokemonTower_6F_Text_GhostWasCubonesMother:
 	.string "The ghost was the restless spirit\n"
