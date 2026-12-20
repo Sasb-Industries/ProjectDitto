@@ -1,4 +1,6 @@
 #include "global.h"
+#include "data.h"
+#include "constants/trainers.h"
 #include "string_util.h"
 #include "text.h"
 #include "strings.h"
@@ -461,6 +463,12 @@ static const u8 *ExpandPlaceholder_RivalName(void)
         return gText_ExpandedPlaceholder_Brendan;
 }
 
+// Project Ditto: the Kanto rival is named by the player.
+static const u8 *ExpandPlaceholder_KantoRivalName(void)
+{
+    return GetKantoRivalName();
+}
+
 static const u8 *ExpandPlaceholder_Version(void)
 {
     return gText_ExpandedPlaceholder_Emerald;
@@ -516,6 +524,7 @@ const u8 *GetExpandedPlaceholder(u32 id)
         [PLACEHOLDER_ID_MAXIE]        = ExpandPlaceholder_Maxie,
         [PLACEHOLDER_ID_KYOGRE]       = ExpandPlaceholder_Kyogre,
         [PLACEHOLDER_ID_GROUDON]      = ExpandPlaceholder_Groudon,
+        [PLACEHOLDER_ID_KANTO_RIVAL]  = ExpandPlaceholder_KantoRivalName,
     };
 
     if (id >= ARRAY_COUNT(funcs))
@@ -778,4 +787,28 @@ void StripExtCtrlCodes(u8 *str)
         }
     }
     str[destIndex] = EOS;
+}
+
+// Project Ditto: the Kanto rival's name.
+static const u8 sText_DefaultKantoRivalName[] = _("BLUE");
+
+void SetDefaultKantoRivalName(void)
+{
+    StringCopy(gSaveBlock1Ptr->kantoRivalName, sText_DefaultKantoRivalName);
+}
+
+const u8 *GetKantoRivalName(void)
+{
+    if (gSaveBlock1Ptr->kantoRivalName[0] == EOS || gSaveBlock1Ptr->kantoRivalName[0] == 0)
+        return sText_DefaultKantoRivalName;
+    return gSaveBlock1Ptr->kantoRivalName;
+}
+
+const u8 *GetTrainerDisplayName(u16 trainerId)
+{
+    u8 pic = gTrainers[trainerId].trainerPic;
+
+    if (pic == TRAINER_PIC_KANTO_RIVAL_EARLY || pic == TRAINER_PIC_KANTO_RIVAL_LATE || pic == TRAINER_PIC_KANTO_CHAMPION_RIVAL)
+        return GetKantoRivalName();
+    return gTrainers[trainerId].trainerName;
 }

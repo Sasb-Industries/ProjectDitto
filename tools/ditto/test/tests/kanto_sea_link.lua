@@ -3,6 +3,7 @@
 test(function()
     newgame()
     givemon(C.SPECIES_LAPRAS, 40, C.MOVE_SURF)
+    repel() -- Route 21's wild Pokemon are levels 28-31
     setflag(C.FLAG_BADGE05_GET)
     warp(C.MAP_PALLET_TOWN, 8, 15)
     expect(goany(8, 19), "Pallet Town: surfed onto the water at the south edge (" .. where() .. ")")

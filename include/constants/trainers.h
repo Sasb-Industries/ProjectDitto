@@ -9,12 +9,21 @@
 #define TRAINER_RECORD_MIXING_FRIEND        FRONTIER_TRAINERS_COUNT
 #define TRAINER_RECORD_MIXING_APPRENTICE    400
 #define TRAINER_EREADER                     500
-#define TRAINER_FRONTIER_BRAIN              1022
-#define TRAINER_PLAYER                      1023
-#define TRAINER_SECRET_BASE                 1024
-#define TRAINER_LINK_OPPONENT               2048
-#define TRAINER_UNION_ROOM                  3072
-#define TRAINER_STEVEN_PARTNER              3075
+//      0-499 and the two above are only used inside Battle Frontier facilities,
+//      which have their own trainer ids, so they may overlap normal trainer ids.
+#define TRAINER_FRONTIER_BRAIN              1022 // Frontier only; stored in a 10-bit field
+#define TRAINER_PLAYER                      1023 // Frontier only; stored in a 10-bit field
+// These four are compared against normal trainer ids (gTrainerBattleOpponent_A,
+// gPartnerTrainerId), so Project Ditto moved them above MAX_TRAINERS_COUNT to make
+// room for more trainers. Emerald had 1024, 2048, 3072 and 3075.
+#define TRAINER_SECRET_BASE                 0xF000
+#define TRAINER_LINK_OPPONENT               0xF001
+#define TRAINER_UNION_ROOM                  0xF002
+#define TRAINER_STEVEN_PARTNER              0xF003
+
+#if TRAINER_SECRET_BASE < MAX_TRAINERS_COUNT
+#error "Special trainer ids must sit above MAX_TRAINERS_COUNT"
+#endif
 
 #define TRAINER_PIC_HIKER                  0
 #define TRAINER_PIC_AQUA_GRUNT_M           1
@@ -375,4 +384,88 @@
 #define F_TRAINER_PARTY_CUSTOM_MOVESET (1 << 0)
 #define F_TRAINER_PARTY_HELD_ITEM      (1 << 1)
 
+// BEGIN ditto:import_frlg_trainers:constants (generated, do not edit by hand)
+// FireRed's trainer pictures and classes, for Kanto and the Sevii Islands.
+#define TRAINER_PIC_KANTO_YOUNGSTER              93
+#define TRAINER_PIC_KANTO_BUG_CATCHER            94
+#define TRAINER_PIC_KANTO_LASS                   95
+#define TRAINER_PIC_KANTO_SAILOR                 96
+#define TRAINER_PIC_KANTO_CAMPER                 97
+#define TRAINER_PIC_KANTO_PICNICKER              98
+#define TRAINER_PIC_KANTO_POKEMANIAC             99
+#define TRAINER_PIC_KANTO_SUPER_NERD             100
+#define TRAINER_PIC_KANTO_HIKER                  101
+#define TRAINER_PIC_KANTO_BIKER                  102
+#define TRAINER_PIC_KANTO_BURGLAR                103
+#define TRAINER_PIC_KANTO_ENGINEER               104
+#define TRAINER_PIC_KANTO_FISHERMAN              105
+#define TRAINER_PIC_KANTO_SWIMMER_M              106
+#define TRAINER_PIC_KANTO_CUE_BALL               107
+#define TRAINER_PIC_KANTO_GAMER                  108
+#define TRAINER_PIC_KANTO_BEAUTY                 109
+#define TRAINER_PIC_KANTO_SWIMMER_F              110
+#define TRAINER_PIC_KANTO_PSYCHIC_M              111
+#define TRAINER_PIC_KANTO_ROCKER                 112
+#define TRAINER_PIC_KANTO_JUGGLER                113
+#define TRAINER_PIC_KANTO_TAMER                  114
+#define TRAINER_PIC_KANTO_BIRD_KEEPER            115
+#define TRAINER_PIC_KANTO_BLACK_BELT             116
+#define TRAINER_PIC_KANTO_RIVAL_EARLY            117
+#define TRAINER_PIC_KANTO_SCIENTIST              118
+#define TRAINER_PIC_KANTO_LEADER_GIOVANNI        119
+#define TRAINER_PIC_KANTO_ROCKET_GRUNT_M         120
+#define TRAINER_PIC_KANTO_COOLTRAINER_M          121
+#define TRAINER_PIC_KANTO_COOLTRAINER_F          122
+#define TRAINER_PIC_KANTO_ELITE_FOUR_LORELEI     123
+#define TRAINER_PIC_KANTO_ELITE_FOUR_BRUNO       124
+#define TRAINER_PIC_KANTO_ELITE_FOUR_AGATHA      125
+#define TRAINER_PIC_KANTO_ELITE_FOUR_LANCE       126
+#define TRAINER_PIC_KANTO_LEADER_BROCK           127
+#define TRAINER_PIC_KANTO_LEADER_MISTY           128
+#define TRAINER_PIC_KANTO_LEADER_LT_SURGE        129
+#define TRAINER_PIC_KANTO_LEADER_ERIKA           130
+#define TRAINER_PIC_KANTO_LEADER_KOGA            131
+#define TRAINER_PIC_KANTO_LEADER_BLAINE          132
+#define TRAINER_PIC_KANTO_LEADER_SABRINA         133
+#define TRAINER_PIC_KANTO_GENTLEMAN              134
+#define TRAINER_PIC_KANTO_RIVAL_LATE             135
+#define TRAINER_PIC_KANTO_CHAMPION_RIVAL         136
+#define TRAINER_PIC_KANTO_CHANNELER              137
+#define TRAINER_PIC_KANTO_TWINS                  138
+#define TRAINER_PIC_KANTO_COOL_COUPLE            139
+#define TRAINER_PIC_KANTO_YOUNG_COUPLE           140
+#define TRAINER_PIC_KANTO_CRUSH_KIN              141
+#define TRAINER_PIC_KANTO_SIS_AND_BRO            142
+#define TRAINER_PIC_KANTO_ROCKET_GRUNT_F         143
+#define TRAINER_PIC_KANTO_PSYCHIC_F              144
+#define TRAINER_PIC_KANTO_CRUSH_GIRL             145
+#define TRAINER_PIC_KANTO_TUBER_F                146
+#define TRAINER_PIC_KANTO_POKEMON_BREEDER        147
+#define TRAINER_PIC_KANTO_POKEMON_RANGER_M       148
+#define TRAINER_PIC_KANTO_POKEMON_RANGER_F       149
+#define TRAINER_PIC_KANTO_AROMA_LADY             150
+#define TRAINER_PIC_KANTO_RUIN_MANIAC            151
+#define TRAINER_PIC_KANTO_LADY                   152
+#define TRAINER_PIC_KANTO_PAINTER                153
+
+#define TRAINER_CLASS_KANTO_SUPER_NERD           0x42
+#define TRAINER_CLASS_KANTO_BIKER                0x43
+#define TRAINER_CLASS_KANTO_BURGLAR              0x44
+#define TRAINER_CLASS_KANTO_ENGINEER             0x45
+#define TRAINER_CLASS_KANTO_CUE_BALL             0x46
+#define TRAINER_CLASS_KANTO_GAMER                0x47
+#define TRAINER_CLASS_KANTO_ROCKER               0x48
+#define TRAINER_CLASS_KANTO_JUGGLER              0x49
+#define TRAINER_CLASS_KANTO_TAMER                0x4a
+#define TRAINER_CLASS_KANTO_RIVAL_EARLY          0x4b
+#define TRAINER_CLASS_KANTO_SCIENTIST            0x4c
+#define TRAINER_CLASS_KANTO_BOSS                 0x4d
+#define TRAINER_CLASS_KANTO_TEAM_ROCKET          0x4e
+#define TRAINER_CLASS_KANTO_RIVAL_LATE           0x4f
+#define TRAINER_CLASS_KANTO_CHANNELER            0x50
+#define TRAINER_CLASS_KANTO_COOL_COUPLE          0x51
+#define TRAINER_CLASS_KANTO_CRUSH_KIN            0x52
+#define TRAINER_CLASS_KANTO_CRUSH_GIRL           0x53
+#define TRAINER_CLASS_KANTO_PAINTER              0x54
+// END ditto:import_frlg_trainers:constants
 #endif  // GUARD_TRAINERS_H

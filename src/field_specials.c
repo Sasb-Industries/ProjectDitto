@@ -1,4 +1,5 @@
 #include "global.h"
+#include "naming_screen.h"
 #include "malloc.h"
 #include "battle.h"
 #include "battle_tower.h"
@@ -22,7 +23,6 @@
 #include "link.h"
 #include "list_menu.h"
 #include "main.h"
-#include "mystery_gift.h"
 #include "match_call.h"
 #include "menu.h"
 #include "overworld.h"
@@ -99,7 +99,7 @@ void SetPlayerGotFirstFans(void);
 u16 GetNumFansOfPlayerInTrainerFanClub(void);
 
 static void RecordCyclingRoadResults(u32, u8);
-static void LoadLinkPartnerObjectEventSpritePalette(u8, u8, u8);
+static void LoadLinkPartnerObjectEventSpritePalette(u16, u8, u8);
 static void Task_PetalburgGymSlideOpenRoomDoors(u8);
 static void PetalburgGymSetDoorMetatiles(u8, u16);
 static void Task_PCTurnOnEffect(u8);
@@ -572,7 +572,7 @@ void SpawnLinkPartnerObjectEvent(void)
     }
 }
 
-static void LoadLinkPartnerObjectEventSpritePalette(u8 graphicsId, u8 localEventId, u8 paletteNum)
+static void LoadLinkPartnerObjectEventSpritePalette(u16 graphicsId, u8 localEventId, u8 paletteNum)
 {
     u8 adjustedPaletteNum;
     // Note: This temp var is necessary; paletteNum += 6 doesn't match.
@@ -588,6 +588,7 @@ static void LoadLinkPartnerObjectEventSpritePalette(u8 graphicsId, u8 localEvent
             u8 spriteId = gObjectEvents[obj].spriteId;
             struct Sprite *sprite = &gSprites[spriteId];
             sprite->oam.paletteNum = adjustedPaletteNum;
+            MarkNpcPaletteSlotForeign(adjustedPaletteNum);
 
             switch (graphicsId)
             {
@@ -1616,23 +1617,10 @@ void BufferLottoTicketNumber(void)
     }
 }
 
+// Project Ditto: Wonder Cards were cut; the special stays in data/specials.inc.
 u16 GetMysteryGiftCardStat(void)
 {
-    switch (gSpecialVar_Result)
-    {
-    case GET_NUM_STAMPS:
-        return MysteryGift_GetCardStat(CARD_STAT_NUM_STAMPS);
-    case GET_MAX_STAMPS:
-        return MysteryGift_GetCardStat(CARD_STAT_MAX_STAMPS);
-    case GET_CARD_BATTLES_WON:
-        return MysteryGift_GetCardStat(CARD_STAT_BATTLES_WON);
-    case GET_CARD_BATTLES_LOST: // Never occurs
-        return MysteryGift_GetCardStat(CARD_STAT_BATTLES_LOST);
-    case GET_CARD_NUM_TRADES: // Never occurs
-        return MysteryGift_GetCardStat(CARD_STAT_NUM_TRADES);
-    default:
-        return 0;
-    }
+    return 0;
 }
 
 bool8 BufferTMHMMoveName(void)
@@ -4267,4 +4255,20 @@ void SetPlayerGotFirstFans(void)
 u8 Script_TryGainNewFanFromCounter(void)
 {
     return TryGainNewFanFromCounter(gSpecialVar_0x8004);
+}
+
+// Project Ditto: opens the naming screen for the Kanto rival. An empty entry keeps the
+// current name. Use from a script as `special NameKantoRival` then `waitstate`.
+static void CB2_SaveKantoRivalName(void)
+{
+    if (gStringVar2[0] != EOS)
+        StringCopyN(gSaveBlock1Ptr->kantoRivalName, gStringVar2, PLAYER_NAME_LENGTH + 1);
+    gSaveBlock1Ptr->kantoRivalName[PLAYER_NAME_LENGTH] = EOS;
+    CB2_ReturnToFieldContinueScriptPlayMapMusic();
+}
+
+void NameKantoRival(void)
+{
+    gStringVar2[0] = EOS;
+    DoNamingScreen(NAMING_SCREEN_KANTO_RIVAL, gStringVar2, 0, 0, 0, CB2_SaveKantoRivalName);
 }

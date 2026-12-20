@@ -1,4 +1,5 @@
 #include "global.h"
+#include "string_util.h"
 #include "new_game.h"
 #include "random.h"
 #include "pokemon.h"
@@ -42,7 +43,6 @@
 #include "player_pc.h"
 #include "field_specials.h"
 #include "berry_powder.h"
-#include "mystery_gift.h"
 #include "union_room_chat.h"
 #include "constants/items.h"
 
@@ -190,6 +190,7 @@ void NewGameInitData(void)
     InitEasyChatPhrases();
     SetMauvilleOldMan();
     InitDewfordTrend();
+    SetDefaultKantoRivalName();
     ResetFanClub();
     ResetLotteryCorner();
     WarpToTruck();
@@ -200,7 +201,7 @@ void NewGameInitData(void)
     ResetAllApprenticeData();
     ClearRankingHallRecords();
     InitMatchCallCounters();
-    ClearMysteryGift();
+    InitQuestionnaireWords();
     WipeTrainerNameRecords();
     ResetTrainerHillResults();
     ResetContestLinkResults();

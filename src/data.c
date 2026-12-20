@@ -323,6 +323,9 @@ const union AnimCmd *const gAnims_MonPic[MAX_MON_PIC_FRAMES] =
 
 #include "data/trainer_parties.h"
 #include "data/text/trainer_class_names.h"
+// BEGIN ditto:import_frlg_trainers:parties (generated, do not edit by hand)
+#include "data/trainer_parties_kanto.h"
+// END ditto:import_frlg_trainers:parties
 #include "data/trainers.h"
 #include "data/text/species_names.h"
 #include "data/text/move_names.h"

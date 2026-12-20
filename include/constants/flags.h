@@ -1339,9 +1339,11 @@
 // Trainer Flags
 // Trainer flags occupy 0x500 - 0x85F, the last 9 of which are unused
 // See constants/opponents.h. The values there + FLAG_TRAINER_FLAG_START are the flag IDs
+// for trainer ids below MAX_EMERALD_TRAINERS_COUNT. Higher trainer ids use the second
+// range, TRAINER_FLAGS_2_START, after the daily flags. Use TRAINER_FLAG(id).
 
 #define TRAINER_FLAGS_START                                         0x500
-#define TRAINER_FLAGS_END                                           (TRAINER_FLAGS_START + MAX_TRAINERS_COUNT - 1) // 0x85F
+#define TRAINER_FLAGS_END                                           (TRAINER_FLAGS_START + MAX_EMERALD_TRAINERS_COUNT - 1) // 0x85F
 
 // System Flags
 
@@ -1638,7 +1640,33 @@
 #define DAILY_FLAGS_END                             (FLAG_UNUSED_0x95F + (7 - FLAG_UNUSED_0x95F % 8))
 #define NUM_DAILY_FLAGS                             (DAILY_FLAGS_END - DAILY_FLAGS_START + 1)
 
-#define FLAGS_COUNT (DAILY_FLAGS_END + 1)
+// Project Ditto: saved flags added after Emerald's, so no existing flag number moves.
+
+// Trainer flags for trainer ids MAX_EMERALD_TRAINERS_COUNT (864) to MAX_TRAINERS_COUNT - 1 (2271).
+#define TRAINER_FLAGS_2_START                       (DAILY_FLAGS_END + 1) // 0x960
+#define TRAINER_FLAGS_2_END                         (TRAINER_FLAGS_2_START + MAX_TRAINERS_COUNT - MAX_EMERALD_TRAINERS_COUNT - 1) // 0xEDF
+
+// The flag recording whether trainer `id` has been beaten. Ids at or above
+// MAX_TRAINERS_COUNT (the special ids in constants/trainers.h) get flag 0, which
+// FlagSet and FlagClear ignore and FlagGet reads as FALSE.
+#define TRAINER_FLAG(id) ((id) < MAX_EMERALD_TRAINERS_COUNT ? TRAINER_FLAGS_START + (id)                               \
+                        : (id) < MAX_TRAINERS_COUNT         ? TRAINER_FLAGS_2_START + (id) - MAX_EMERALD_TRAINERS_COUNT \
+                                                            : 0)
+
+// General-purpose flags for Kanto, the Sevii Islands and Johto: story events, hidden
+// NPCs, item balls, hidden items. They are deliberately unnamed here. Content
+// importers allocate them in order from DITTO_FLAGS_START through generated headers
+// (one per region, giving each flag a name); check what is already taken before
+// allocating more.
+#define DITTO_FLAGS_START                           (TRAINER_FLAGS_2_END + 1) // 0xEE0
+#define DITTO_FLAGS_COUNT                           2048
+#define DITTO_FLAGS_END                             (DITTO_FLAGS_START + DITTO_FLAGS_COUNT - 1) // 0x16DF
+
+#define FLAGS_COUNT (DITTO_FLAGS_END + 1) // 0x16E0, all saved in SaveBlock1.flags
+
+// Kanto's flags, allocated from the start of the block above (tools/ditto/import_frlg_events.py).
+#include "constants/ditto_kanto_flags.h"
+#include "constants/ditto_kanto_story.h"
 
 // Special Flags (Stored in EWRAM (sSpecialFlags), not in the SaveBlock)
 #define SPECIAL_FLAGS_START                     0x4000
@@ -1650,6 +1678,10 @@
 // FLAG_SPECIAL_FLAG_0x4005 - 0x407F also exist and are unused
 #define SPECIAL_FLAGS_END                       (SPECIAL_FLAGS_START + 0x7F)
 #define NUM_SPECIAL_FLAGS                       (SPECIAL_FLAGS_END - SPECIAL_FLAGS_START + 1)
+
+#if FLAGS_COUNT > SPECIAL_FLAGS_START
+#error "Saved flags overlap the special flags"
+#endif
 
 // Temp flag aliases
 #define FLAG_TEMP_SKIP_GABBY_INTERVIEW          FLAG_TEMP_1

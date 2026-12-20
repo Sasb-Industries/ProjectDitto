@@ -1,4 +1,5 @@
 #include "global.h"
+#include "berry.h"
 #include "malloc.h"
 #include "apprentice.h"
 #include "battle.h"
@@ -4778,7 +4779,7 @@ bool8 PokemonUseItemEffects(struct Pokemon *mon, u16 item, u8 partyIndex, u8 mov
         if (gMain.inBattle)
             holdEffect = gEnigmaBerries[gBattlerInMenuId].holdEffect;
         else
-            holdEffect = gSaveBlock1Ptr->enigmaBerry.holdEffect;
+            holdEffect = HOLD_EFFECT_NONE;
     }
     else
     {
@@ -4819,7 +4820,7 @@ bool8 PokemonUseItemEffects(struct Pokemon *mon, u16 item, u8 partyIndex, u8 mov
         if (gMain.inBattle)
             itemEffect = gEnigmaBerries[gActiveBattler].itemEffect;
         else
-            itemEffect = gSaveBlock1Ptr->enigmaBerry.itemEffect;
+            itemEffect = gEnigmaBerryItemEffect;
     }
     else
     {
@@ -5453,7 +5454,7 @@ u8 *UseStatIncreaseItem(u16 itemId)
         if (gMain.inBattle)
             itemEffect = gEnigmaBerries[gBattlerInMenuId].itemEffect;
         else
-            itemEffect = gSaveBlock1Ptr->enigmaBerry.itemEffect;
+            itemEffect = gEnigmaBerryItemEffect;
     }
     else
     {
@@ -5514,7 +5515,7 @@ u16 GetEvolutionTargetSpecies(struct Pokemon *mon, u8 mode, u16 evolutionItem)
     u8 holdEffect;
 
     if (heldItem == ITEM_ENIGMA_BERRY)
-        holdEffect = gSaveBlock1Ptr->enigmaBerry.holdEffect;
+        holdEffect = HOLD_EFFECT_NONE;
     else
         holdEffect = GetItemHoldEffect(heldItem);
 
@@ -5928,7 +5929,7 @@ void AdjustFriendship(struct Pokemon *mon, u8 event)
         if (gMain.inBattle)
             holdEffect = gEnigmaBerries[0].holdEffect;
         else
-            holdEffect = gSaveBlock1Ptr->enigmaBerry.holdEffect;
+            holdEffect = HOLD_EFFECT_NONE;
     }
     else
     {
@@ -6038,7 +6039,7 @@ void MonGainEVs(struct Pokemon *mon, u16 defeatedSpecies)
             if (gMain.inBattle)
                 holdEffect = gEnigmaBerries[0].holdEffect;
             else
-                holdEffect = gSaveBlock1Ptr->enigmaBerry.holdEffect;
+                holdEffect = HOLD_EFFECT_NONE;
         }
         else
         {
@@ -6458,6 +6459,13 @@ u16 GetBattleBGM(void)
         case TRAINER_CLASS_AQUA_ADMIN:
         case TRAINER_CLASS_MAGMA_ADMIN:
             return MUS_VS_AQUA_MAGMA;
+        case TRAINER_CLASS_KANTO_BOSS: // Giovanni
+            return MUS_VS_AQUA_MAGMA_LEADER;
+        case TRAINER_CLASS_KANTO_TEAM_ROCKET:
+            return MUS_VS_AQUA_MAGMA;
+        case TRAINER_CLASS_KANTO_RIVAL_EARLY:
+        case TRAINER_CLASS_KANTO_RIVAL_LATE:
+            return MUS_VS_RIVAL;
         case TRAINER_CLASS_LEADER:
             return MUS_VS_GYM_LEADER;
         case TRAINER_CLASS_CHAMPION:

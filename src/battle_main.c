@@ -528,6 +528,27 @@ const struct TrainerMoney gTrainerMoneyTable[] =
     {TRAINER_CLASS_HIKER, 10},
     {TRAINER_CLASS_YOUNG_COUPLE, 8},
     {TRAINER_CLASS_WINSTRATE, 10},
+    // BEGIN ditto:import_frlg_trainers:money (generated, do not edit by hand)
+    {TRAINER_CLASS_KANTO_SUPER_NERD, 6},
+    {TRAINER_CLASS_KANTO_BIKER, 5},
+    {TRAINER_CLASS_KANTO_BURGLAR, 22},
+    {TRAINER_CLASS_KANTO_ENGINEER, 12},
+    {TRAINER_CLASS_KANTO_CUE_BALL, 6},
+    {TRAINER_CLASS_KANTO_GAMER, 18},
+    {TRAINER_CLASS_KANTO_ROCKER, 6},
+    {TRAINER_CLASS_KANTO_JUGGLER, 10},
+    {TRAINER_CLASS_KANTO_TAMER, 10},
+    {TRAINER_CLASS_KANTO_RIVAL_EARLY, 4},
+    {TRAINER_CLASS_KANTO_SCIENTIST, 12},
+    {TRAINER_CLASS_KANTO_BOSS, 25},
+    {TRAINER_CLASS_KANTO_TEAM_ROCKET, 8},
+    {TRAINER_CLASS_KANTO_RIVAL_LATE, 9},
+    {TRAINER_CLASS_KANTO_CHANNELER, 8},
+    {TRAINER_CLASS_KANTO_COOL_COUPLE, 6},
+    {TRAINER_CLASS_KANTO_CRUSH_KIN, 6},
+    {TRAINER_CLASS_KANTO_CRUSH_GIRL, 6},
+    {TRAINER_CLASS_KANTO_PAINTER, 4},
+    // END ditto:import_frlg_trainers:money
     {0xFF, 5}, // Any trainer class not listed above uses this
 };
 
@@ -756,32 +777,18 @@ static void SetPlayerBerryDataInBattleStruct(void)
     struct BattleStruct *battleStruct = gBattleStruct;
     struct BattleEnigmaBerry *battleBerry = &battleStruct->multiBuffer.linkBattlerHeader.battleEnigmaBerry;
 
-    if (IsEnigmaBerryValid() == TRUE)
-    {
-        for (i = 0; i < BERRY_NAME_LENGTH; i++)
-            battleBerry->name[i] = gSaveBlock1Ptr->enigmaBerry.berry.name[i];
-        battleBerry->name[i] = EOS;
+    // Project Ditto: no e-Reader Enigma Berry; it always has its default data.
+    const struct Berry *berryData = GetBerryInfo(ItemIdToBerryType(ITEM_ENIGMA_BERRY));
 
-        for (i = 0; i < BERRY_ITEM_EFFECT_COUNT; i++)
-            battleBerry->itemEffect[i] = gSaveBlock1Ptr->enigmaBerry.itemEffect[i];
+    for (i = 0; i < BERRY_NAME_LENGTH; i++)
+        battleBerry->name[i] = berryData->name[i];
+    battleBerry->name[i] = EOS;
 
-        battleBerry->holdEffect = gSaveBlock1Ptr->enigmaBerry.holdEffect;
-        battleBerry->holdEffectParam = gSaveBlock1Ptr->enigmaBerry.holdEffectParam;
-    }
-    else
-    {
-        const struct Berry *berryData = GetBerryInfo(ItemIdToBerryType(ITEM_ENIGMA_BERRY));
+    for (i = 0; i < BERRY_ITEM_EFFECT_COUNT; i++)
+        battleBerry->itemEffect[i] = 0;
 
-        for (i = 0; i < BERRY_NAME_LENGTH; i++)
-            battleBerry->name[i] = berryData->name[i];
-        battleBerry->name[i] = EOS;
-
-        for (i = 0; i < BERRY_ITEM_EFFECT_COUNT; i++)
-            battleBerry->itemEffect[i] = 0;
-
-        battleBerry->holdEffect = HOLD_EFFECT_NONE;
-        battleBerry->holdEffectParam = 0;
-    }
+    battleBerry->holdEffect = HOLD_EFFECT_NONE;
+    battleBerry->holdEffectParam = 0;
 }
 
 static void SetAllPlayersBerryData(void)
@@ -790,50 +797,26 @@ static void SetAllPlayersBerryData(void)
 
     if (!(gBattleTypeFlags & BATTLE_TYPE_LINK))
     {
-        if (IsEnigmaBerryValid() == TRUE)
+        const struct Berry *berryData = GetBerryInfo(ItemIdToBerryType(ITEM_ENIGMA_BERRY));
+
+        for (i = 0; i < BERRY_NAME_LENGTH; i++)
         {
-            for (i = 0; i < BERRY_NAME_LENGTH; i++)
-            {
-                gEnigmaBerries[0].name[i] = gSaveBlock1Ptr->enigmaBerry.berry.name[i];
-                gEnigmaBerries[2].name[i] = gSaveBlock1Ptr->enigmaBerry.berry.name[i];
-            }
-            gEnigmaBerries[0].name[i] = EOS;
-            gEnigmaBerries[2].name[i] = EOS;
-
-            for (i = 0; i < BERRY_ITEM_EFFECT_COUNT; i++)
-            {
-                gEnigmaBerries[0].itemEffect[i] = gSaveBlock1Ptr->enigmaBerry.itemEffect[i];
-                gEnigmaBerries[2].itemEffect[i] = gSaveBlock1Ptr->enigmaBerry.itemEffect[i];
-            }
-
-            gEnigmaBerries[0].holdEffect = gSaveBlock1Ptr->enigmaBerry.holdEffect;
-            gEnigmaBerries[2].holdEffect = gSaveBlock1Ptr->enigmaBerry.holdEffect;
-            gEnigmaBerries[0].holdEffectParam = gSaveBlock1Ptr->enigmaBerry.holdEffectParam;
-            gEnigmaBerries[2].holdEffectParam = gSaveBlock1Ptr->enigmaBerry.holdEffectParam;
+            gEnigmaBerries[0].name[i] = berryData->name[i];
+            gEnigmaBerries[2].name[i] = berryData->name[i];
         }
-        else
+        gEnigmaBerries[0].name[i] = EOS;
+        gEnigmaBerries[2].name[i] = EOS;
+
+        for (i = 0; i < BERRY_ITEM_EFFECT_COUNT; i++)
         {
-            const struct Berry *berryData = GetBerryInfo(ItemIdToBerryType(ITEM_ENIGMA_BERRY));
-
-            for (i = 0; i < BERRY_NAME_LENGTH; i++)
-            {
-                gEnigmaBerries[0].name[i] = berryData->name[i];
-                gEnigmaBerries[2].name[i] = berryData->name[i];
-            }
-            gEnigmaBerries[0].name[i] = EOS;
-            gEnigmaBerries[2].name[i] = EOS;
-
-            for (i = 0; i < BERRY_ITEM_EFFECT_COUNT; i++)
-            {
-                gEnigmaBerries[0].itemEffect[i] = 0;
-                gEnigmaBerries[2].itemEffect[i] = 0;
-            }
-
-            gEnigmaBerries[0].holdEffect = HOLD_EFFECT_NONE;
-            gEnigmaBerries[2].holdEffect = HOLD_EFFECT_NONE;
-            gEnigmaBerries[0].holdEffectParam = 0;
-            gEnigmaBerries[2].holdEffectParam = 0;
+            gEnigmaBerries[0].itemEffect[i] = 0;
+            gEnigmaBerries[2].itemEffect[i] = 0;
         }
+
+        gEnigmaBerries[0].holdEffect = HOLD_EFFECT_NONE;
+        gEnigmaBerries[2].holdEffect = HOLD_EFFECT_NONE;
+        gEnigmaBerries[0].holdEffectParam = 0;
+        gEnigmaBerries[2].holdEffectParam = 0;
     }
     else
     {

@@ -1,5 +1,3 @@
-ViridianCity_Gym_MapScripts::
-	.byte 0
 
 @ Project Ditto placeholder: GIOVANNI hands over the badge with no battle.
 @ Replace with the real gym battle (trainerbattle_single + defeated script).
@@ -33,3 +31,192 @@ ViridianCity_Gym_Text_Giovanni_ReceivedBadge:
 ViridianCity_Gym_Text_Giovanni_HaveBadge:
 	.string "GIOVANNI: You already have the\n"
 	.string "EARTHBADGE.$"
+
+@ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
+@ FireRed's events for ViridianCity_Gym, translated by tools/ditto/import_frlg_events.py.
+
+ViridianCity_Gym_MapScripts::
+	.byte 0
+
+ViridianCity_Gym_EventScript_Takashi::
+	trainerbattle_single TRAINER_KANTO_BLACK_BELT_TAKASHI, ViridianCity_Gym_Text_TakashiIntro, ViridianCity_Gym_Text_TakashiDefeat
+	msgbox ViridianCity_Gym_Text_TakashiPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+ViridianCity_Gym_EventScript_Yuji::
+	trainerbattle_single TRAINER_KANTO_COOLTRAINER_YUJI, ViridianCity_Gym_Text_YujiIntro, ViridianCity_Gym_Text_YujiDefeat
+	msgbox ViridianCity_Gym_Text_YujiPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+ViridianCity_Gym_EventScript_Atsushi::
+	trainerbattle_single TRAINER_KANTO_BLACK_BELT_ATSUSHI, ViridianCity_Gym_Text_AtsushiIntro, ViridianCity_Gym_Text_AtsushiDefeat
+	msgbox ViridianCity_Gym_Text_AtsushiPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+ViridianCity_Gym_EventScript_Jason::
+	trainerbattle_single TRAINER_KANTO_TAMER_JASON, ViridianCity_Gym_Text_JasonIntro, ViridianCity_Gym_Text_JasonDefeat
+	msgbox ViridianCity_Gym_Text_JasonPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+ViridianCity_Gym_EventScript_Cole::
+	trainerbattle_single TRAINER_KANTO_TAMER_COLE, ViridianCity_Gym_Text_ColeIntro, ViridianCity_Gym_Text_ColeDefeat
+	msgbox ViridianCity_Gym_Text_ColePostBattle, MSGBOX_AUTOCLOSE
+	end
+
+ViridianCity_Gym_EventScript_Kiyo::
+	trainerbattle_single TRAINER_KANTO_BLACK_BELT_KIYO, ViridianCity_Gym_Text_KiyoIntro, ViridianCity_Gym_Text_KiyoDefeat
+	msgbox ViridianCity_Gym_Text_KiyoPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+ViridianCity_Gym_EventScript_Samuel::
+	trainerbattle_single TRAINER_KANTO_COOLTRAINER_SAMUEL, ViridianCity_Gym_Text_SamuelIntro, ViridianCity_Gym_Text_SamuelDefeat
+	msgbox ViridianCity_Gym_Text_SamuelPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+ViridianCity_Gym_EventScript_Warren::
+	trainerbattle_single TRAINER_KANTO_COOLTRAINER_WARREN, ViridianCity_Gym_Text_WarrenIntro, ViridianCity_Gym_Text_WarrenDefeat
+	msgbox ViridianCity_Gym_Text_WarrenPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+ViridianCity_Gym_EventScript_GymGuy::
+	lock
+	faceplayer
+	goto_if_set FLAG_BADGE_KANTO_8_GET, ViridianCity_Gym_EventScript_GymGuyPostVictory
+	msgbox ViridianCity_Gym_Text_GymGuyAdvice
+	release
+	end
+
+ViridianCity_Gym_EventScript_GymGuyPostVictory::
+	msgbox ViridianCity_Gym_Text_GymGuyPostVictory
+	release
+	end
+
+ViridianCity_Gym_EventScript_GymStatue::
+	lockall
+	goto_if_set FLAG_BADGE_KANTO_8_GET, ViridianCity_Gym_EventScript_GymStatuePostVictory
+	msgbox ViridianCity_Gym_Text_GymStatue
+	releaseall
+	end
+
+ViridianCity_Gym_EventScript_GymStatuePostVictory::
+	msgbox ViridianCity_Gym_Text_GymStatuePlayerWon
+	releaseall
+	end
+
+ViridianCity_Gym_Text_TakashiIntro:
+	.string "I'm the KARATE KING!\n"
+	.string "Your fate rests with me!$"
+
+ViridianCity_Gym_Text_TakashiDefeat:
+	.string "Ayah!$"
+
+ViridianCity_Gym_Text_TakashiPostBattle:
+	.string "The POKéMON LEAGUE?\n"
+	.string "You? Don't get cocky!$"
+
+ViridianCity_Gym_Text_YujiIntro:
+	.string "Heh!\n"
+	.string "You must be running out of steam\l"
+	.string "by now!$"
+
+ViridianCity_Gym_Text_YujiDefeat:
+	.string "I ran out of gas!$"
+
+ViridianCity_Gym_Text_YujiPostBattle:
+	.string "You'll need power to keep up with\n"
+	.string "our GYM LEADER.$"
+
+ViridianCity_Gym_Text_AtsushiIntro:
+	.string "Rrrroar!\n"
+	.string "I'm working myself into a rage!$"
+
+ViridianCity_Gym_Text_AtsushiDefeat:
+	.string "Wargh!$"
+
+ViridianCity_Gym_Text_AtsushiPostBattle:
+	.string "I'm still not worthy!$"
+
+ViridianCity_Gym_Text_JasonIntro:
+	.string "POKéMON and I, we make wonderful\n"
+	.string "music together!$"
+
+ViridianCity_Gym_Text_JasonDefeat:
+	.string "You are in perfect harmony!$"
+
+ViridianCity_Gym_Text_JasonPostBattle:
+	.string "Do you know the identity of our\n"
+	.string "GYM LEADER?$"
+
+ViridianCity_Gym_Text_ColeIntro:
+	.string "Your POKéMON will cower at the\n"
+	.string "crack of my whip!$"
+
+ViridianCity_Gym_Text_ColeDefeat:
+	.string "Yowch!\n"
+	.string "Whiplash!$"
+
+ViridianCity_Gym_Text_ColePostBattle:
+	.string "Wait!\n"
+	.string "I was just careless!$"
+
+ViridianCity_Gym_Text_KiyoIntro:
+	.string "Karate is the ultimate form of\n"
+	.string "martial arts!$"
+
+ViridianCity_Gym_Text_KiyoDefeat:
+	.string "Aiyah!$"
+
+ViridianCity_Gym_Text_KiyoPostBattle:
+	.string "If my POKéMON were as good at\n"
+	.string "karate as I…$"
+
+ViridianCity_Gym_Text_SamuelIntro:
+	.string "VIRIDIAN GYM was closed for a\n"
+	.string "long time.\p"
+	.string "But now, our LEADER is back!$"
+
+ViridianCity_Gym_Text_SamuelDefeat:
+	.string "I was beaten?$"
+
+ViridianCity_Gym_Text_SamuelPostBattle:
+	.string "You can go on to the POKéMON\n"
+	.string "LEAGUE only by defeating our GYM\l"
+	.string "LEADER!$"
+
+ViridianCity_Gym_Text_WarrenIntro:
+	.string "The truly talented win with style.$"
+
+ViridianCity_Gym_Text_WarrenDefeat:
+	.string "I lost my grip!$"
+
+ViridianCity_Gym_Text_WarrenPostBattle:
+	.string "The LEADER will scold me for\n"
+	.string "losing this way…$"
+
+ViridianCity_Gym_Text_GymGuyAdvice:
+	.string "Yo!\n"
+	.string "Champ in the making!\p"
+	.string "Even I don't know the VIRIDIAN\n"
+	.string "LEADER's identity.\p"
+	.string "But one thing's certain.\n"
+	.string "This will be the toughest of all\l"
+	.string "the GYM LEADERS.\p"
+	.string "Also, I heard that the TRAINERS\n"
+	.string "here like GROUND-type POKéMON.$"
+
+ViridianCity_Gym_Text_GymGuyPostVictory:
+	.string "Blow me away! GIOVANNI was the\n"
+	.string "GYM LEADER of VIRIDIAN?$"
+
+ViridianCity_Gym_Text_GymStatue:
+	.string "VIRIDIAN POKéMON GYM\n"
+	.string "LEADER: ?\p"
+	.string "WINNING TRAINERS:\n"
+	.string "{KANTO_RIVAL}$"
+
+ViridianCity_Gym_Text_GymStatuePlayerWon:
+	.string "VIRIDIAN POKéMON GYM\n"
+	.string "LEADER: GIOVANNI\p"
+	.string "WINNING TRAINERS:\n"
+	.string "{KANTO_RIVAL}, {PLAYER}$"
+@ END ditto:import_frlg_events

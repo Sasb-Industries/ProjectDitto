@@ -839,19 +839,19 @@
 	.byte SCR_OP_GOTOBEATENSCRIPT
 	.endm
 
-	@ Checks if the trainer has been defeated by the player (by comparing the flag 'trainer + TRAINER_FLAGS_START' to TRUE).
+	@ Checks if the trainer has been defeated by the player (by checking its flag, TRAINER_FLAG(trainer) in constants/flags.h).
 	.macro checktrainerflag trainer:req
 	.byte SCR_OP_CHECKTRAINERFLAG
 	.2byte \trainer
 	.endm
 
-	@ Sets the trainer flag (trainer + TRAINER_FLAGS_START) to TRUE (defeated).
+	@ Sets the trainer flag (TRAINER_FLAG(trainer)) to TRUE (defeated).
 	.macro settrainerflag trainer:req
 	.byte SCR_OP_SETTRAINERFLAG
 	.2byte \trainer
 	.endm
 
-	@ Sets the trainer flag (trainer + TRAINER_FLAGS_START) to FALSE (not defeated).
+	@ Sets the trainer flag (TRAINER_FLAG(trainer)) to FALSE (not defeated).
 	.macro cleartrainerflag trainer:req
 	.byte SCR_OP_CLEARTRAINERFLAG
 	.2byte \trainer
@@ -1400,7 +1400,7 @@
 	@ The specified id can be used to refer to the sprite again later with turnvobject.
 	.macro createvobject graphicsId:req, id:req, x:req, y:req, elevation=3, direction=DIR_SOUTH
 	.byte SCR_OP_CREATEVOBJECT
-	.byte \graphicsId
+	.2byte \graphicsId
 	.byte \id
 	.2byte \x
 	.2byte \y

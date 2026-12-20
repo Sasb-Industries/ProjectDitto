@@ -3,6 +3,7 @@
 #include "battle_anim.h"
 #include "battle_controllers.h"
 #include "battle_main.h"
+#include "berry.h"
 #include "data.h"
 #include "pokemon.h"
 #include "random.h"
@@ -846,7 +847,7 @@ static bool8 ShouldUseItem(void)
             continue;
 
         if (item == ITEM_ENIGMA_BERRY)
-            itemEffects = gSaveBlock1Ptr->enigmaBerry.itemEffect;
+            itemEffects = gEnigmaBerryItemEffect;
         else
             itemEffects = gItemEffectTable[item - ITEM_POTION];
 

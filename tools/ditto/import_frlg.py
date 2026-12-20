@@ -248,10 +248,24 @@ def save_tiles(rows, palette, path):
     out.save(path, bits=4)
 
 
+FR_ENCOUNTER_NONE, FR_ENCOUNTER_LAND = 0, 1
+
+
 def convert_attrs(data, bmap):
+    """FireRed marks wild-encounter tiles with a separate 'encounter type' attribute
+    (bits 24-26); Emerald decides from the behaviour alone. FireRed cave, tower and
+    mansion floors are plain MB_NORMAL tiles with encounter type LAND, so they become
+    Emerald's MB_CAVE (encounters, and the battle background still follows the map
+    type: cave underground, building indoors). The few MB_CAVE tiles FireRed marks as
+    encounter-free become MB_NORMAL."""
     out = bytearray()
     for (v,) in struct.iter_unpack("<I", data[: len(data) // 4 * 4]):
         behavior = bmap.convert(v & 0x1FF)
+        fr_name, encounter = bmap.fr.get(v & 0x1FF), (v >> 24) & 0x7
+        if fr_name == "MB_NORMAL" and encounter == FR_ENCOUNTER_LAND:
+            behavior = bmap.em["MB_CAVE"]
+        elif fr_name == "MB_CAVE" and encounter == FR_ENCOUNTER_NONE:
+            behavior = bmap.em["MB_NORMAL"]
         layer = (v >> 29) & 0x3
         out += struct.pack("<H", behavior | (layer << 12))
     return bytes(out)
@@ -334,16 +348,16 @@ def import_tilesets(frlg, pairs, bmap):
 
 # ---------------------------------------------------------------------- maps
 
-def main():
-    if len(sys.argv) != 2:
-        raise SystemExit(__doc__)
-    frlg = Path(sys.argv[1]).resolve()
-    bmap = BehaviorMap(frlg)
+def choose_maps(frlg, fr_groups=None):
+    """The FireRed maps imported as Kanto mainland, and their names here.
 
-    fr_groups = json.loads((frlg / "data/maps/map_groups.json").read_text())
-    fr_layouts = {l["id"]: l for l in json.loads((frlg / "data/layouts/layouts.json").read_text())["layouts"] if l}
-
-    # 1. choose maps
+    Returns (chosen, fr_maps, map_name, map_id): chosen is {FireRed group: [map folder
+    names]}, fr_maps {FireRed map id: FireRed map.json}, and map_name / map_id give each
+    FireRed map id's folder name and map id in this repo (a map whose name Emerald
+    already uses gets the "Kanto_" prefix). Other Kanto tools use this so that every
+    tool names maps the same way."""
+    if fr_groups is None:
+        fr_groups = json.loads((frlg / "data/maps/map_groups.json").read_text())
     chosen = {}  # group -> [map dir names]
     fr_maps = {}
     for group in MIXED_GROUPS + INDOOR_GROUPS:
@@ -354,19 +368,10 @@ def main():
             chosen.setdefault(group, []).append(name)
             fr_maps[m["id"]] = m
 
-    # 2. names, avoiding collisions with what Emerald already has
-    em_groups_path = REPO / "data/maps/map_groups.json"
-    em_groups = json.loads(em_groups_path.read_text())
-    em_layouts_path = REPO / "data/layouts/layouts.json"
-    em_layouts = json.loads(em_layouts_path.read_text())
+    # names, avoiding collisions with what Emerald already has
+    em_groups = json.loads((REPO / "data/maps/map_groups.json").read_text())
     ours_groups = {g for g in em_groups["group_order"] if g.startswith("gMapGroup_" + PREFIX)}
-    ours_maps = {n for g in ours_groups for n in em_groups[g]}
-    ours_layout_ids = set(json.loads(MANIFEST.read_text())["layouts"]) if MANIFEST.exists() else set()
     em_map_names = {n for g in em_groups["group_order"] if g not in ours_groups for n in em_groups[g]}
-    em_layout_ids = {l["id"] for l in em_layouts["layouts"] if l["id"] not in ours_layout_ids}
-    em_layout_dirs = {Path(l["blockdata_filepath"]).parent.name for l in em_layouts["layouts"]
-                      if l["id"] not in ours_layout_ids}
-
     map_name, map_id = {}, {}
     for mid, m in fr_maps.items():
         if m["name"] in em_map_names:
@@ -374,6 +379,29 @@ def main():
             map_id[mid] = "MAP_" + PREFIX.upper() + "_" + mid[len("MAP_"):]
         else:
             map_name[mid], map_id[mid] = m["name"], mid
+    return chosen, fr_maps, map_name, map_id
+
+
+def main():
+    if len(sys.argv) != 2:
+        raise SystemExit(__doc__)
+    frlg = Path(sys.argv[1]).resolve()
+    bmap = BehaviorMap(frlg)
+
+    fr_groups = json.loads((frlg / "data/maps/map_groups.json").read_text())
+    fr_layouts = {l["id"]: l for l in json.loads((frlg / "data/layouts/layouts.json").read_text())["layouts"] if l}
+
+    chosen, fr_maps, map_name, map_id = choose_maps(frlg, fr_groups)
+    em_groups_path = REPO / "data/maps/map_groups.json"
+    em_groups = json.loads(em_groups_path.read_text())
+    em_layouts_path = REPO / "data/layouts/layouts.json"
+    em_layouts = json.loads(em_layouts_path.read_text())
+    ours_groups = {g for g in em_groups["group_order"] if g.startswith("gMapGroup_" + PREFIX)}
+    ours_maps = {n for g in ours_groups for n in em_groups[g]}
+    ours_layout_ids = set(json.loads(MANIFEST.read_text())["layouts"]) if MANIFEST.exists() else set()
+    em_layout_ids = {l["id"] for l in em_layouts["layouts"] if l["id"] not in ours_layout_ids}
+    em_layout_dirs = {Path(l["blockdata_filepath"]).parent.name for l in em_layouts["layouts"]
+                      if l["id"] not in ours_layout_ids}
 
     used_layouts = {m["layout"] for m in fr_maps.values()}
     layout_id, layout_dir = {}, {}
@@ -412,7 +440,12 @@ def main():
             "border_filepath": f"data/layouts/{layout_dir[lid]}/border.bin",
             "blockdata_filepath": f"data/layouts/{layout_dir[lid]}/map.bin",
         })
-    em_layouts["layouts"] = [l for l in em_layouts["layouts"] if l["id"] not in ours_layout_ids] + new_layouts
+    # Put our layouts back where they were, so a re-run does not reorder the file.
+    old = em_layouts["layouts"]
+    kept = [l for l in old if l["id"] not in ours_layout_ids]
+    at = next((i for i, l in enumerate(old) if l["id"] in ours_layout_ids), len(old))
+    at = sum(1 for l in old[:at] if l["id"] not in ours_layout_ids)
+    em_layouts["layouts"] = kept[:at] + new_layouts + kept[at:]
     em_layouts_path.write_text(json.dumps(em_layouts, indent=2) + "\n")
 
     # 5. maps
@@ -463,21 +496,28 @@ def main():
         if not scripts.exists():
             scripts.write_text(f"{map_name[mid]}_MapScripts::\n\t.byte 0\n")
 
-    # 6. map groups and script includes
-    for g in ours_groups:
-        del em_groups[g]
-    em_groups["group_order"] = [g for g in em_groups["group_order"] if g not in ours_groups]
-    order = [n for n in em_groups["connections_include_order"] if n not in ours_maps]
-    rebuilt = {k: v for k, v in em_groups.items() if k != "connections_include_order"}
-    all_names = []
+    # 6. map groups and script includes. Our entries go back where they were, so that a
+    # re-run never renumbers map groups or reorders the file.
+    def splice(old, mine, new):
+        """`old` with its `mine` entries replaced, at the first one's place, by `new`."""
+        kept = [e for e in old if e not in mine]
+        at = next((i for i, e in enumerate(old) if e in mine), len(old))
+        at = sum(1 for e in old[:at] if e not in mine)
+        return kept[:at] + new + kept[at:]
+
+    new_groups, all_names, conn_names = {}, [], []
     for group, names in chosen.items():
         key = f"gMapGroup_{PREFIX}{group}"
         ids = [next(i for i, m in fr_maps.items() if m["name"] == n) for n in names]
-        rebuilt[key] = [map_name[i] for i in ids]
-        rebuilt["group_order"].append(key)
-        all_names += rebuilt[key]
-        order += [map_name[i] for i in ids if fr_maps[i].get("connections") or map_id[i] in EXTRA_CONNECTIONS]
-    rebuilt["connections_include_order"] = order
+        new_groups[key] = [map_name[i] for i in ids]
+        all_names += new_groups[key]
+        conn_names += [map_name[i] for i in ids if fr_maps[i].get("connections") or map_id[i] in EXTRA_CONNECTIONS]
+    rebuilt = {}
+    for k in splice([k for k in em_groups if k not in ("group_order", "connections_include_order")],
+                    ours_groups, list(new_groups)):
+        rebuilt[k] = new_groups[k] if k in new_groups else em_groups[k]
+    rebuilt = {"group_order": splice(em_groups["group_order"], ours_groups, list(new_groups)), **rebuilt,
+               "connections_include_order": splice(em_groups["connections_include_order"], ours_maps, conn_names)}
     em_groups_path.write_text(json.dumps(rebuilt, indent=2) + "\n")
 
     includes = "\n".join(f'\t.include "data/maps/{n}/scripts.inc"' for n in all_names)
