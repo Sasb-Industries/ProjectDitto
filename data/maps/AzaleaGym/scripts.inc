@@ -38,29 +38,29 @@ AzaleaGym_Text_Bugsy_HaveBadge:
 AzaleaGym_MapScripts::
 	.byte 0
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerBugCatcherBenny)
 AzaleaGym_TrainerBugCatcherBenny::
-	msgbox AzaleaGym_BugCatcherBennySeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_BUG_CATCHER_BENNY, AzaleaGym_BugCatcherBennySeenText, AzaleaGym_BugCatcherBennyBeatenText
+	msgbox AzaleaGym_BugCatcherBennyAfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerBugCatcherAl)
 AzaleaGym_TrainerBugCatcherAl::
-	msgbox AzaleaGym_BugCatcherAlSeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_BUG_CATCHER_AL, AzaleaGym_BugCatcherAlSeenText, AzaleaGym_BugCatcherAlBeatenText
+	msgbox AzaleaGym_BugCatcherAlAfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerBugCatcherJosh)
 AzaleaGym_TrainerBugCatcherJosh::
-	msgbox AzaleaGym_BugCatcherJoshSeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_BUG_CATCHER_JOSH, AzaleaGym_BugCatcherJoshSeenText, AzaleaGym_BugCatcherJoshBeatenText
+	msgbox AzaleaGym_BugCatcherJoshAfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerTwinsAmyandmay1)
 AzaleaGym_TrainerTwinsAmyandmay1::
-	msgbox AzaleaGym_TwinsAmyandmay1SeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_TWINS_AMYANDMAY1, AzaleaGym_TwinsAmyandmay1SeenText, AzaleaGym_TwinsAmyandmay1BeatenText
+	msgbox AzaleaGym_TwinsAmyandmay1AfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerTwinsAmyandmay2)
 AzaleaGym_TrainerTwinsAmyandmay2::
-	msgbox AzaleaGym_TwinsAmyandmay2SeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_TWINS_AMYANDMAY2, AzaleaGym_TwinsAmyandmay2SeenText, AzaleaGym_TwinsAmyandmay2BeatenText
+	msgbox AzaleaGym_TwinsAmyandmay2AfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
 @ Project Ditto placeholder: needs hand script (depends on story state: checkevent; Crystal AzaleaGymGuideScript)
@@ -72,24 +72,62 @@ AzaleaGym_GuideScript::
 AzaleaGym_Statue::
 	end
 
-AzaleaGym_BugCatcherBennySeenText_Placeholder:
+AzaleaGym_BugCatcherBennySeenText:
 	.string "Bug POKéMON evolve young. So they get\n"
 	.string "stronger that much faster.$"
 
-AzaleaGym_BugCatcherAlSeenText_Placeholder:
-	.string "Bug POKéMON are cool and tough!$"
+AzaleaGym_BugCatcherBennyBeatenText:
+	.string "Just evolving isn't enough!$"
 
-AzaleaGym_BugCatcherJoshSeenText_Placeholder:
+AzaleaGym_BugCatcherBennyAfterBattleText:
+	.string "POKéMON become stronger if they\n"
+	.string "evolve. Really!$"
+
+AzaleaGym_BugCatcherAlSeenText:
+	.string "Bug POKéMON are cool and tough!\p"
+	.string "I'll prove it to you!$"
+
+AzaleaGym_BugCatcherAlBeatenText:
+	.string "You proved how tough you are…$"
+
+AzaleaGym_BugCatcherAlAfterBattleText:
+	.string "They're so cool, but most girls don't\n"
+	.string "like bug POKéMON.\p"
+	.string "I don't know why…$"
+
+AzaleaGym_BugCatcherJoshSeenText:
 	.string "You saved all the SLOWPOKE? Whew,\n"
-	.string "you're mighty!$"
+	.string "you're mighty!\p"
+	.string "But my grown-up POKéMON are pretty\n"
+	.string "tough too!$"
 
-AzaleaGym_TwinsAmyandmay1SeenText_Placeholder:
+AzaleaGym_BugCatcherJoshBeatenText:
+	.string "Urrgggh!$"
+
+AzaleaGym_BugCatcherJoshAfterBattleText:
+	.string "I guess I should teach them better\n"
+	.string "moves…$"
+
+AzaleaGym_TwinsAmyandmay1SeenText:
 	.string "AMY: Hi! Are you challenging the LEADER?\n"
 	.string "No way!$"
 
-AzaleaGym_TwinsAmyandmay2SeenText_Placeholder:
+AzaleaGym_TwinsAmyandmay1BeatenText:
+	.string "AMY & MAY: Oh, double goodness!$"
+
+AzaleaGym_TwinsAmyandmay1AfterBattleText:
+	.string "AMY: You're really strong!$"
+
+AzaleaGym_TwinsAmyandmay2SeenText:
 	.string "MAY: You want to see the LEADER? We\n"
 	.string "come first!$"
+
+AzaleaGym_TwinsAmyandmay2BeatenText:
+	.string "AMY & MAY: Oh, double goodness!$"
+
+AzaleaGym_TwinsAmyandmay2AfterBattleText:
+	.string "MAY: Our bug POKé MON lost! Oh, what a\n"
+	.string "shame.$"
 
 AzaleaGym_GuideText_Placeholder:
 	.string "Yo, challenger!$"

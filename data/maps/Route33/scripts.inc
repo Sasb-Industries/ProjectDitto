@@ -4,9 +4,9 @@
 Route33_MapScripts::
 	.byte 0
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerHikerAnthony)
 Route33_TrainerHikerAnthony::
-	msgbox Route33_HikerAnthony2SeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_HIKER_ANTHONY2, Route33_HikerAnthony2SeenText, Route33_HikerAnthony2BeatenText
+	msgbox Route33_HikerAnthony2AfterText, MSGBOX_AUTOCLOSE
 	end
 
 Route33_LassScript::
@@ -21,9 +21,16 @@ Route33_Sign::
 	msgbox Route33_SignText, MSGBOX_SIGN
 	end
 
-Route33_HikerAnthony2SeenText_Placeholder:
+Route33_HikerAnthony2SeenText:
 	.string "I came through the tunnel, but I still\n"
 	.string "have plenty of energy left.$"
+
+Route33_HikerAnthony2BeatenText:
+	.string "Whoa! You've got more zip than me!$"
+
+Route33_HikerAnthony2AfterText:
+	.string "We HIKERS are at our best in the\n"
+	.string "mountains.$"
 
 Route33_LassText:
 	.string "Pant, pant…\p"

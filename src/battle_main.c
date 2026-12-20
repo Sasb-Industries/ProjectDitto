@@ -551,6 +551,18 @@ const struct TrainerMoney gTrainerMoneyTable[] =
     {TRAINER_CLASS_KANTO_CRUSH_GIRL, 6},
     {TRAINER_CLASS_KANTO_PAINTER, 4},
     // END ditto:import_frlg_trainers:money
+    // BEGIN ditto:import_crystal_trainers:money (generated, do not edit by hand)
+    {TRAINER_CLASS_JOHTO_SKIER, 18},
+    {TRAINER_CLASS_JOHTO_TEACHER, 18},
+    {TRAINER_CLASS_JOHTO_EXECUTIVE, 18},
+    {TRAINER_CLASS_JOHTO_SAGE, 8},
+    {TRAINER_CLASS_JOHTO_MEDIUM, 10},
+    {TRAINER_CLASS_JOHTO_BOARDER, 18},
+    {TRAINER_CLASS_JOHTO_KIMONO_GIRL, 18},
+    {TRAINER_CLASS_JOHTO_RED, 25},
+    {TRAINER_CLASS_JOHTO_OFFICER, 10},
+    {TRAINER_CLASS_JOHTO_MYSTICALMAN, 25},
+    // END ditto:import_crystal_trainers:money
     {0xFF, 5}, // Any trainer class not listed above uses this
 };
 

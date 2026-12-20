@@ -4,19 +4,19 @@
 Route39_MapScripts::
 	.byte 0
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerSailorEugene)
 Route39_TrainerSailorEugene::
-	msgbox Route39_SailorEugeneSeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_SAILOR_EUGENE, Route39_SailorEugeneSeenText, Route39_SailorEugeneBeatenText
+	msgbox Route39_SailorEugeneAfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerPokefanmDerek)
 Route39_TrainerPokefanmDerek::
-	msgbox Route39_PokefanmDerekSeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_POKEFANM_DEREK1, Route39_PokefanmDerekSeenText, Route39_PokefanmDerekBeatenText
+	msgbox Route39_PokefanMDerekText_NotBragging, MSGBOX_AUTOCLOSE
 	end
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerPokefanfRuth)
 Route39_TrainerPokefanfRuth::
-	msgbox Route39_PokefanfRuthSeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_POKEFANF_RUTH, Route39_PokefanfRuthSeenText, Route39_PokefanfRuthBeatenText
+	msgbox Route39_PokefanfRuthAfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
 Route39_Miltank::
@@ -27,9 +27,9 @@ Route39_Miltank::
 	release
 	end
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerPsychicNorman)
 Route39_TrainerPsychicNorman::
-	msgbox Route39_PsychicNormanSeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_PSYCHIC_T_NORMAN, Route39_PsychicNormanSeenText, Route39_PsychicNormanBeatenText
+	msgbox Route39_PsychicNormanAfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
 @ Project Ditto placeholder: needs hand script (fruit tree: fruittree FRUITTREE_ROUTE_39; Crystal Route39FruitTree)
@@ -53,22 +53,58 @@ Route39_Sign::
 	msgbox Route39_SignText, MSGBOX_SIGN
 	end
 
-Route39_SailorEugeneSeenText_Placeholder:
-	.string "I just got back to OLIVINE.$"
+Route39_SailorEugeneSeenText:
+	.string "I just got back to OLIVINE.\p"
+	.string "So how about a POKéMON battle?$"
 
-Route39_PokefanmDerekSeenText_Placeholder:
+Route39_SailorEugeneBeatenText:
+	.string "Awaaargh!$"
+
+Route39_SailorEugeneAfterBattleText:
+	.string "My POKéMON were caught and raised\n"
+	.string "overseas.\p"
+	.string "They're my companions on those long\n"
+	.string "voyages.$"
+
+Route39_PokefanmDerekSeenText:
 	.string "This is a good time to brag about my\n"
 	.string "PIKACHU!$"
 
-Route39_PokefanfRuthSeenText_Placeholder:
-	.string "Such darling POKéMON.$"
+Route39_PokefanmDerekBeatenText:
+	.string "I had no time to show off PIKACHU…$"
+
+Route39_PokefanMDerekText_NotBragging:
+	.string "I'm not listening to your bragging!\p"
+	.string "We POKé FANS have a policy of not\n"
+	.string "listening to other people brag!$"
+
+Route39_PokefanfRuthSeenText:
+	.string "Such darling POKéMON.\p"
+	.string "Let's show our POKéMON together at the\n"
+	.string "same time.$"
+
+Route39_PokefanfRuthBeatenText:
+	.string "I don't mind losing.$"
+
+Route39_PokefanfRuthAfterBattleText:
+	.string "Do you know about baby POKéMON?\p"
+	.string "I bet they're just adorable!$"
 
 Route39_MiltankText:
 	.string "MILTANK: Mooo!$"
 
-Route39_PsychicNormanSeenText_Placeholder:
+Route39_PsychicNormanSeenText:
 	.string "Let me see what your POKéMON are\n"
 	.string "capable of.$"
+
+Route39_PsychicNormanBeatenText:
+	.string "Ooh, your POKéMON have potential.$"
+
+Route39_PsychicNormanAfterBattleText:
+	.string "You know how POKé MON have different\n"
+	.string "abilities?\p"
+	.string "People are like that too. Everyone has\n"
+	.string "different potential.$"
 
 Route39_PokefanfJaimeSeenText_Placeholder:
 	.string "You came at just the right time.$"

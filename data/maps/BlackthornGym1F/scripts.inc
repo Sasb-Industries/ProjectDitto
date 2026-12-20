@@ -42,19 +42,19 @@ BlackthornGym1F_Text_Clair_HaveBadge:
 BlackthornGym1F_MapScripts::
 	.byte 0
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerCooltrainermMike)
 BlackthornGym1F_TrainerCooltrainermMike::
-	msgbox BlackthornGym1F_CooltrainermMikeSeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_COOLTRAINERM_MIKE, BlackthornGym1F_CooltrainermMikeSeenText, BlackthornGym1F_CooltrainermMikeBeatenText
+	msgbox BlackthornGym1F_CooltrainermMikeAfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerCooltrainermPaul)
 BlackthornGym1F_TrainerCooltrainermPaul::
-	msgbox BlackthornGym1F_CooltrainermPaulSeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_COOLTRAINERM_PAUL, BlackthornGym1F_CooltrainermPaulSeenText, BlackthornGym1F_CooltrainermPaulBeatenText
+	msgbox BlackthornGym1F_CooltrainermPaulAfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerCooltrainerfLola)
 BlackthornGym1F_TrainerCooltrainerfLola::
-	msgbox BlackthornGym1F_CooltrainerfLolaSeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_COOLTRAINERF_LOLA, BlackthornGym1F_CooltrainerfLolaSeenText, BlackthornGym1F_CooltrainerfLolaBeatenText
+	msgbox BlackthornGym1F_CooltrainerfLolaAfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
 @ Project Ditto placeholder: needs hand script (depends on story state: checkevent; Crystal BlackthornGymGuideScript)
@@ -66,15 +66,40 @@ BlackthornGym1F_BlackthornGymGuideScript::
 BlackthornGym1F_BlackthornGymStatue::
 	end
 
-BlackthornGym1F_CooltrainermMikeSeenText_Placeholder:
+BlackthornGym1F_CooltrainermMikeSeenText:
 	.string "My chance of losing? Not even one\n"
 	.string "percent!$"
 
-BlackthornGym1F_CooltrainermPaulSeenText_Placeholder:
-	.string "Your first battle against dragons?$"
+BlackthornGym1F_CooltrainermMikeBeatenText:
+	.string "That's odd.$"
 
-BlackthornGym1F_CooltrainerfLolaSeenText_Placeholder:
-	.string "Dragons are sacred POKéMON.$"
+BlackthornGym1F_CooltrainermMikeAfterBattleText:
+	.string "I know my shortcomings now.\p"
+	.string "Thanks for showing me!$"
+
+BlackthornGym1F_CooltrainermPaulSeenText:
+	.string "Your first battle against dragons?\p"
+	.string "I'll show you how tough they are!$"
+
+BlackthornGym1F_CooltrainermPaulBeatenText:
+	.string "My dragon POKéMON lost?$"
+
+BlackthornGym1F_CooltrainermPaulAfterBattleText:
+	.string "LANCE told you that he'd like to see you\n"
+	.string "again? Not a chance!$"
+
+BlackthornGym1F_CooltrainerfLolaSeenText:
+	.string "Dragons are sacred POKéMON.\p"
+	.string "They are full of life energy.\p"
+	.string "If you're not serious, you won't be able\n"
+	.string "to beat them.$"
+
+BlackthornGym1F_CooltrainerfLolaBeatenText:
+	.string "Way to go!$"
+
+BlackthornGym1F_CooltrainerfLolaAfterBattleText:
+	.string "Dragons are weak against dragontype\n"
+	.string "moves.$"
 
 BlackthornGym1F_BlackthornGymGuideText_Placeholder:
 	.string "Yo! CHAMP in making!$"

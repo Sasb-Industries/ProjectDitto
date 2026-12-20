@@ -7,14 +7,14 @@
 SproutTower3F_MapScripts::
 	.byte 0
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerSageJin)
 SproutTower3F_TrainerSageJin::
-	msgbox SproutTower3F_SageJinSeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_SAGE_JIN, SproutTower3F_SageJinSeenText, SproutTower3F_SageJinBeatenText
+	msgbox SproutTower3F_SageJinAfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerSageTroy)
 SproutTower3F_TrainerSageTroy::
-	msgbox SproutTower3F_SageTroySeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_SAGE_TROY, SproutTower3F_SageTroySeenText, SproutTower3F_SageTroyBeatenText
+	msgbox SproutTower3F_SageTroyAfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
 @ Project Ditto placeholder: needs hand script (static encounter: startbattle; Crystal SageLiScript)
@@ -22,9 +22,9 @@ SproutTower3F_SageLiScript::
 	msgbox SproutTower3F_SageLiSeenText_Placeholder, MSGBOX_NPC
 	end
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerSageNeal)
 SproutTower3F_TrainerSageNeal::
-	msgbox SproutTower3F_SageNealSeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_SAGE_NEAL, SproutTower3F_SageNealSeenText, SproutTower3F_SageNealBeatenText
+	msgbox SproutTower3F_SageNealAfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
 SproutTower3F_Potion::
@@ -47,20 +47,41 @@ SproutTower3F_Painting::
 	msgbox SproutTower3F_PaintingText, MSGBOX_SIGN
 	end
 
-SproutTower3F_SageJinSeenText_Placeholder:
+SproutTower3F_SageJinSeenText:
 	.string "I train to find enlightenment in\n"
 	.string "POKéMON!$"
 
-SproutTower3F_SageTroySeenText_Placeholder:
+SproutTower3F_SageJinBeatenText:
+	.string "My training is incomplete…$"
+
+SproutTower3F_SageJinAfterBattleText:
+	.string "As POKéMON grow stronger, so does the\n"
+	.string "trainer.\p"
+	.string "No, wait. As the trainer grows stronger,\n"
+	.string "so do the POKéMON.$"
+
+SproutTower3F_SageTroySeenText:
 	.string "Let me see how much you trust your\n"
 	.string "POKéMON.$"
+
+SproutTower3F_SageTroyBeatenText:
+	.string "Yes, your trust is real!$"
+
+SproutTower3F_SageTroyAfterBattleText:
+	.string "It is not far to the ELDER.$"
 
 SproutTower3F_SageLiSeenText_Placeholder:
 	.string "So good of you to come here!$"
 
-SproutTower3F_SageNealSeenText_Placeholder:
+SproutTower3F_SageNealSeenText:
 	.string "The ELDER's HM lights even pitchblack\n"
 	.string "darkness.$"
+
+SproutTower3F_SageNealBeatenText:
+	.string "It is my head that is bright!$"
+
+SproutTower3F_SageNealAfterBattleText:
+	.string "Let there be light on your journey.$"
 
 SproutTower3F_StatueText:
 	.string "A POKéMON statue…\p"

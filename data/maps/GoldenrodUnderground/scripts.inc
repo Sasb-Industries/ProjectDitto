@@ -7,24 +7,24 @@
 GoldenrodUnderground_MapScripts::
 	.byte 0
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerSupernerdEric)
 GoldenrodUnderground_TrainerSupernerdEric::
-	msgbox GoldenrodUnderground_SupernerdEricSeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_SUPER_NERD_ERIC, GoldenrodUnderground_SupernerdEricSeenText, GoldenrodUnderground_SupernerdEricBeatenText
+	msgbox GoldenrodUnderground_SupernerdEricAfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerSupernerdTeru)
 GoldenrodUnderground_TrainerSupernerdTeru::
-	msgbox GoldenrodUnderground_SupernerdTeruSeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_SUPER_NERD_TERU, GoldenrodUnderground_SupernerdTeruSeenText, GoldenrodUnderground_SupernerdTeruBeatenText
+	msgbox GoldenrodUnderground_SupernerdTeruAfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerPokemaniacIssac)
 GoldenrodUnderground_TrainerPokemaniacIssac::
-	msgbox GoldenrodUnderground_PokemaniacIssacSeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_POKEMANIAC_ISSAC, GoldenrodUnderground_PokemaniacIssacSeenText, GoldenrodUnderground_PokemaniacIssacBeatenText
+	msgbox GoldenrodUnderground_PokemaniacIssacAfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerPokemaniacDonald)
 GoldenrodUnderground_TrainerPokemaniacDonald::
-	msgbox GoldenrodUnderground_PokemaniacDonaldSeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_POKEMANIAC_DONALD, GoldenrodUnderground_PokemaniacDonaldSeenText, GoldenrodUnderground_PokemaniacDonaldBeatenText
+	msgbox GoldenrodUnderground_PokemaniacDonaldAfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
 GoldenrodUnderground_CoinCase::
@@ -60,19 +60,56 @@ GoldenrodUnderground_NoEntrySign::
 	msgbox GoldenrodUnderground_NoEntryText, MSGBOX_SIGN
 	end
 
-GoldenrodUnderground_SupernerdEricSeenText_Placeholder:
-	.string "I got booted out of the GAME COR-NER.$"
+GoldenrodUnderground_SupernerdEricSeenText:
+	.string "I got booted out of the GAME COR-NER.\p"
+	.string "I was trying to cheat using my POKéMON…$"
 
-GoldenrodUnderground_SupernerdTeruSeenText_Placeholder:
+GoldenrodUnderground_SupernerdEricBeatenText:
+	.string "…Grumble…$"
+
+GoldenrodUnderground_SupernerdEricAfterBattleText:
+	.string "I guess I have to do things fair and\n"
+	.string "square…$"
+
+GoldenrodUnderground_SupernerdTeruSeenText:
 	.string "Do you consider type alignments in\n"
-	.string "battle?$"
+	.string "battle?\p"
+	.string "If you know your type advantages,\n"
+	.string "you'll do better in battle.$"
 
-GoldenrodUnderground_PokemaniacIssacSeenText_Placeholder:
-	.string "My POKéMON just got a haircut!$"
+GoldenrodUnderground_SupernerdTeruBeatenText:
+	.string "Ow, ow, ow!$"
 
-GoldenrodUnderground_PokemaniacDonaldSeenText_Placeholder:
+GoldenrodUnderground_SupernerdTeruAfterBattleText:
+	.string "I know my POKéMON type alignments.\p"
+	.string "But I only use one type of POKéMON.$"
+
+GoldenrodUnderground_PokemaniacIssacSeenText:
+	.string "My POKéMON just got a haircut!\p"
+	.string "I'll show you how strong it is!$"
+
+GoldenrodUnderground_PokemaniacIssacBeatenText:
+	.string "Aiyeeee!$"
+
+GoldenrodUnderground_PokemaniacIssacAfterBattleText:
+	.string "Your POKéMON will like you more if you\n"
+	.string "give them haircuts.$"
+
+GoldenrodUnderground_PokemaniacDonaldSeenText:
 	.string "I think you have some rare POKéMON with\n"
-	.string "you.$"
+	.string "you.\p"
+	.string "Let me see them!$"
+
+GoldenrodUnderground_PokemaniacDonaldBeatenText:
+	.string "Gaah! I lost! That makes me mad!$"
+
+GoldenrodUnderground_PokemaniacDonaldAfterBattleText:
+	.string "Are you making a POKéDEX? Here's a hot\n"
+	.string "tip.\p"
+	.string "The HIKER on ROUTE 33, ANTHONY, is a\n"
+	.string "good guy.\p"
+	.string "He'll phone you if he sees any rare\n"
+	.string "POKéMON.$"
 
 GoldenrodUnderground_WeAreNotOpenTodayText_Placeholder:
 	.string "We're not open today.$"

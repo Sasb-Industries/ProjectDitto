@@ -26,24 +26,24 @@ LakeOfRage_CooltrainerFScript::
 	msgbox LakeOfRage_CooltrainerFText, MSGBOX_NPC
 	end
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerFisherAndre)
 LakeOfRage_TrainerFisherAndre::
-	msgbox LakeOfRage_FisherAndreSeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_FISHER_ANDRE, LakeOfRage_FisherAndreSeenText, LakeOfRage_FisherAndreBeatenText
+	msgbox LakeOfRage_FisherAndreAfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerFisherRaymond)
 LakeOfRage_TrainerFisherRaymond::
-	msgbox LakeOfRage_FisherRaymondSeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_FISHER_RAYMOND, LakeOfRage_FisherRaymondSeenText, LakeOfRage_FisherRaymondBeatenText
+	msgbox LakeOfRage_FisherRaymondAfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerCooltrainermAaron)
 LakeOfRage_TrainerCooltrainermAaron::
-	msgbox LakeOfRage_CooltrainermAaronSeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_COOLTRAINERM_AARON, LakeOfRage_CooltrainermAaronSeenText, LakeOfRage_CooltrainermAaronBeatenText
+	msgbox LakeOfRage_CooltrainermAaronAfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerCooltrainerfLois)
 LakeOfRage_TrainerCooltrainerfLois::
-	msgbox LakeOfRage_CooltrainerfLoisSeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_COOLTRAINERF_LOIS, LakeOfRage_CooltrainerfLoisSeenText, LakeOfRage_CooltrainerfLoisBeatenText
+	msgbox LakeOfRage_CooltrainerfLoisAfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
 @ Project Ditto placeholder: needs hand script (static encounter: loadwildmon; Crystal RedGyarados)
@@ -88,20 +88,52 @@ LakeOfRage_CooltrainerFText:
 	.string "But I thought GYARADOS were usually\n"
 	.string "blue?$"
 
-LakeOfRage_FisherAndreSeenText_Placeholder:
+LakeOfRage_FisherAndreSeenText:
 	.string "Let me battle with the POKéMON I just\n"
 	.string "caught!$"
 
-LakeOfRage_FisherRaymondSeenText_Placeholder:
+LakeOfRage_FisherAndreBeatenText:
+	.string "I might be an expert angler, but I stink\n"
+	.string "as a POKé MON trainer…$"
+
+LakeOfRage_FisherAndreAfterBattleText:
+	.string "I won't lose as an angler! I catch\n"
+	.string "POKéMON all day.$"
+
+LakeOfRage_FisherRaymondSeenText:
 	.string "No matter what I do, all I catch are the\n"
 	.string "same POKé MON…$"
 
-LakeOfRage_CooltrainermAaronSeenText_Placeholder:
-	.string "If a trainer spots another trainer, he\n"
-	.string "has to make a challenge.$"
+LakeOfRage_FisherRaymondBeatenText:
+	.string "My line's all tangled up…$"
 
-LakeOfRage_CooltrainerfLoisSeenText_Placeholder:
-	.string "What happened to the red GYARADOS?$"
+LakeOfRage_FisherRaymondAfterBattleText:
+	.string "Why can't I catch any good POKéMON?$"
+
+LakeOfRage_CooltrainermAaronSeenText:
+	.string "If a trainer spots another trainer, he\n"
+	.string "has to make a challenge.\p"
+	.string "That is our destiny.$"
+
+LakeOfRage_CooltrainermAaronBeatenText:
+	.string "Whew… Good battle.$"
+
+LakeOfRage_CooltrainermAaronAfterBattleText:
+	.string "POKéMON and their trainer become\n"
+	.string "powerful through constant battling.$"
+
+LakeOfRage_CooltrainerfLoisSeenText:
+	.string "What happened to the red GYARADOS?\p"
+	.string "It's gone?\p"
+	.string "Oh, darn. I came here for nothing?\p"
+	.string "I know--let's battle!$"
+
+LakeOfRage_CooltrainerfLoisBeatenText:
+	.string "Good going!$"
+
+LakeOfRage_CooltrainerfLoisAfterBattleText:
+	.string "Come to think of it, I've seen a pink\n"
+	.string "BUTTERFREE.$"
 
 LakeOfRage_GyaradosCryText_Placeholder:
 	.string "GYARADOS: Gyashaa!$"

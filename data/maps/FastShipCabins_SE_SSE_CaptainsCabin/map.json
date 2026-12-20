@@ -74,8 +74,8 @@
       "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
       "movement_range_x": 0,
       "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "5",
       "script": "FastShipCabins_SE_SSE_CaptainsCabin_TrainerPokefanmColin",
       "flag": "FLAG_JOHTO_HIDE_FAST_SHIP_PASSENGERS_FIRST_TRIP"
     },
@@ -87,8 +87,8 @@
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
       "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
       "script": "FastShipCabins_SE_SSE_CaptainsCabin_TrainerTwinsMegandpeg1",
       "flag": "FLAG_JOHTO_HIDE_FAST_SHIP_PASSENGERS_FIRST_TRIP"
     },
@@ -100,8 +100,8 @@
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
       "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
       "script": "FastShipCabins_SE_SSE_CaptainsCabin_TrainerTwinsMegandpeg2",
       "flag": "FLAG_JOHTO_HIDE_FAST_SHIP_PASSENGERS_FIRST_TRIP"
     },
@@ -113,8 +113,8 @@
       "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
       "movement_range_x": 0,
       "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "5",
       "script": "FastShipCabins_SE_SSE_CaptainsCabin_TrainerPsychicRodney",
       "flag": "FLAG_JOHTO_HIDE_FAST_SHIP_PASSENGERS_EASTBOUND"
     },
@@ -126,8 +126,8 @@
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
       "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
       "script": "FastShipCabins_SE_SSE_CaptainsCabin_TrainerPokefanmJeremy",
       "flag": "FLAG_JOHTO_HIDE_FAST_SHIP_PASSENGERS_WESTBOUND"
     },
@@ -139,8 +139,8 @@
       "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
       "movement_range_x": 0,
       "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
       "script": "FastShipCabins_SE_SSE_CaptainsCabin_TrainerPokefanfGeorgia",
       "flag": "FLAG_JOHTO_HIDE_FAST_SHIP_PASSENGERS_WESTBOUND"
     },
@@ -152,8 +152,8 @@
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
       "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "2",
       "script": "FastShipCabins_SE_SSE_CaptainsCabin_TrainerSupernerdShawn",
       "flag": "FLAG_JOHTO_HIDE_FAST_SHIP_PASSENGERS_EASTBOUND"
     }

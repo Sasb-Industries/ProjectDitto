@@ -4,14 +4,14 @@
 OlivineLighthouse5F_MapScripts::
 	.byte 0
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerSailorErnest)
 OlivineLighthouse5F_TrainerSailorErnest::
-	msgbox OlivineLighthouse5F_SailorErnestSeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_SAILOR_ERNEST, OlivineLighthouse5F_SailorErnestSeenText, OlivineLighthouse5F_SailorErnestBeatenText
+	msgbox OlivineLighthouse5F_SailorErnestAfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerBirdKeeperDenis)
 OlivineLighthouse5F_TrainerBirdKeeperDenis::
-	msgbox OlivineLighthouse5F_BirdKeeperDenisSeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_BIRD_KEEPER_DENIS, OlivineLighthouse5F_BirdKeeperDenisSeenText, OlivineLighthouse5F_BirdKeeperDenisBeatenText
+	msgbox OlivineLighthouse5F_BirdKeeperDenisAfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
 OlivineLighthouse5F_RareCandy::
@@ -22,11 +22,28 @@ OlivineLighthouse5F_SuperRepel::
 	finditem ITEM_SUPER_REPEL
 	end
 
-OlivineLighthouse5F_SailorErnestSeenText_Placeholder:
+OlivineLighthouse5F_SailorErnestSeenText:
 	.string "I wanted to battle JASMINE, but she's\n"
 	.string "not up to it now. So, how about you?$"
 
-OlivineLighthouse5F_BirdKeeperDenisSeenText_Placeholder:
+OlivineLighthouse5F_SailorErnestBeatenText:
+	.string "Whoa, whoa. You're overwhelming!$"
+
+OlivineLighthouse5F_SailorErnestAfterBattleText:
+	.string "A GYM LEADER isn't just about being\n"
+	.string "strong. A LEADER also needs to be\l"
+	.string "compassionate.$"
+
+OlivineLighthouse5F_BirdKeeperDenisSeenText:
 	.string "We're pretty high up here. My bird\n"
 	.string "POKéMON are in prime form.$"
+
+OlivineLighthouse5F_BirdKeeperDenisBeatenText:
+	.string "Oops…They crashed…$"
+
+OlivineLighthouse5F_BirdKeeperDenisAfterBattleText:
+	.string "My POKéMON learned how to use FLY in\n"
+	.string "CIANWOOD.\p"
+	.string "Well, since I'm a loser, I'll FLY across\n"
+	.string "the sea…$"
 @ END ditto:import_crystal_events

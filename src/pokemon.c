@@ -49,6 +49,7 @@
 #include "constants/trainers.h"
 #include "constants/opponents_kanto.h"
 #include "constants/maps.h"
+#include "day_night.h"
 #include "constants/union_room.h"
 
 #define DAY_EVO_HOUR_BEGIN       12
@@ -6427,11 +6428,46 @@ void ClearBattleMonForms(void)
 }
 
 // Project Ditto: Kanto (and Sevii) trainers and maps use FireRed's own music.
-// Kanto trainer ids run from TRAINERS_KANTO_START to TRAINERS_SEVII_END; Kanto map groups
+// Kanto trainer ids run from TRAINERS_KANTO_START up to (not including) TRAINERS_SEVII_END,
+// where Johto's begin; Kanto map groups
 // are gMapGroup_Kanto* (map_groups.json lists them together).
 bool8 IsKantoTrainerId(u16 trainerId)
 {
-    return trainerId >= TRAINERS_KANTO_START && trainerId <= TRAINERS_SEVII_END;
+    return trainerId >= TRAINERS_KANTO_START && trainerId < TRAINERS_SEVII_END;
+}
+
+// Project Ditto: Johto trainers and maps play Crystal's songs (the converted MUS_GSC_*).
+// Johto trainer ids follow Kanto's and Sevii's (constants/opponents_johto.h); Johto's map
+// groups, gMapGroup_JohtoOlivine to gMapGroup_JohtoCherrygrove, are contiguous.
+bool8 IsJohtoTrainerId(u16 trainerId)
+{
+    return trainerId >= TRAINERS_JOHTO_START && trainerId < TRAINERS_JOHTO_END;
+}
+
+static bool8 IsOnJohtoMap(void)
+{
+    u8 group = gSaveBlock1Ptr->location.mapGroup;
+
+    return group >= MAP_GROUP(MAP_OLIVINE_POKECENTER_1F) && group <= MAP_GROUP(MAP_ROUTE_30);
+}
+
+// Crystal's GetBattleBGM for a trainer battle: leaders, the rival, Team Rocket and Red.
+static u16 GetJohtoTrainerBattleBGM(u8 trainerClass)
+{
+    switch (trainerClass)
+    {
+    case TRAINER_CLASS_LEADER:
+        return MUS_GSC_JOHTO_GYM_LEADER_BATTLE;
+    case TRAINER_CLASS_RIVAL:
+        return MUS_GSC_RIVAL_BATTLE;
+    case TRAINER_CLASS_KANTO_TEAM_ROCKET:
+    case TRAINER_CLASS_JOHTO_EXECUTIVE:
+        return MUS_GSC_ROCKET_BATTLE;
+    case TRAINER_CLASS_JOHTO_RED:
+        return MUS_GSC_CHAMPION_BATTLE;
+    default:
+        return MUS_GSC_JOHTO_TRAINER_BATTLE;
+    }
 }
 
 static bool8 IsOnKantoMap(void)
@@ -6483,6 +6519,8 @@ u16 GetBattleBGM(void)
 
         if (IsKantoTrainerId(gTrainerBattleOpponent_A) && !(gBattleTypeFlags & (BATTLE_TYPE_FRONTIER | BATTLE_TYPE_TRAINER_HILL)))
             return GetKantoTrainerBattleBGM(trainerClass);
+        if (IsJohtoTrainerId(gTrainerBattleOpponent_A) && !(gBattleTypeFlags & (BATTLE_TYPE_FRONTIER | BATTLE_TYPE_TRAINER_HILL)))
+            return GetJohtoTrainerBattleBGM(trainerClass);
 
         switch (trainerClass)
         {
@@ -6527,6 +6565,8 @@ u16 GetBattleBGM(void)
     }
     else
     {
+        if (IsOnJohtoMap())
+            return GetTimeOfDay() == TIME_OF_DAY_NIGHT ? MUS_GSC_JOHTO_WILD_BATTLE_NIGHT : MUS_GSC_JOHTO_WILD_BATTLE;
         return IsOnKantoMap() ? MUS_RG_VS_WILD : MUS_VS_WILD;
     }
 }

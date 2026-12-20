@@ -14,9 +14,9 @@ Route31_YoungsterScript::
 	msgbox Route31_YoungsterText, MSGBOX_NPC
 	end
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerBugCatcherWade1)
 Route31_TrainerBugCatcherWade1::
-	msgbox Route31_BugCatcherWade1SeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_BUG_CATCHER_WADE1, Route31_BugCatcherWade1SeenText, Route31_BugCatcherWade1BeatenText
+	msgbox Route31_BugCatcherWade1AfterText, MSGBOX_AUTOCLOSE
 	end
 
 Route31_CooltrainerMScript::
@@ -52,9 +52,18 @@ Route31_YoungsterText:
 	.string "FALKNER.\p"
 	.string "He's the leader of VIOLET CITY's GYM.$"
 
-Route31_BugCatcherWade1SeenText_Placeholder:
+Route31_BugCatcherWade1SeenText:
 	.string "I caught a bunch of POKéMON. Let me\n"
 	.string "battle with you!$"
+
+Route31_BugCatcherWade1BeatenText:
+	.string "Awwwww…$"
+
+Route31_BugCatcherWade1AfterText:
+	.string "You can catch POKéMON even if you have\n"
+	.string "six with you.\p"
+	.string "If you catch one, it'll go to your BOX\n"
+	.string "automatically.$"
 
 Route31_CooltrainerMText:
 	.string "DARK CAVE…\p"

@@ -19,24 +19,24 @@ RadioTower3F_CooltrainerFScript::
 	msgbox RadioTower3F_CooltrainerFPleaseSaveDirectorText_Placeholder, MSGBOX_NPC
 	end
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerGruntM7)
 RadioTower3F_TrainerGruntM7::
-	msgbox RadioTower3F_GruntM7SeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_GRUNTM_7, RadioTower3F_GruntM7SeenText, RadioTower3F_GruntM7BeatenText
+	msgbox RadioTower3F_GruntM7AfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerGruntM8)
 RadioTower3F_TrainerGruntM8::
-	msgbox RadioTower3F_GruntM8SeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_GRUNTM_8, RadioTower3F_GruntM8SeenText, RadioTower3F_GruntM8BeatenText
+	msgbox RadioTower3F_GruntM8AfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerGruntM9)
 RadioTower3F_TrainerGruntM9::
-	msgbox RadioTower3F_GruntM9SeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_GRUNTM_9, RadioTower3F_GruntM9SeenText, RadioTower3F_GruntM9BeatenText
+	msgbox RadioTower3F_GruntM9AfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerScientistMarc)
 RadioTower3F_TrainerScientistMarc::
-	msgbox RadioTower3F_ScientistMarcSeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_SCIENTIST_MARC, RadioTower3F_ScientistMarcSeenText, RadioTower3F_ScientistMarcBeatenText
+	msgbox RadioTower3F_ScientistMarcAfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
 RadioTower3F_PersonnelSign::
@@ -65,19 +65,52 @@ RadioTower3F_CooltrainerFPleaseSaveDirectorText_Placeholder:
 	.string "The TEAM ROCKET boss has locked\n"
 	.string "himself in.$"
 
-RadioTower3F_GruntM7SeenText_Placeholder:
-	.string "I've been given strict orders.$"
+RadioTower3F_GruntM7SeenText:
+	.string "I've been given strict orders.\p"
+	.string "I'm to crush anyone who challenges TEAM\n"
+	.string "ROCKET!$"
 
-RadioTower3F_GruntM8SeenText_Placeholder:
+RadioTower3F_GruntM7BeatenText:
+	.string "What?!$"
+
+RadioTower3F_GruntM7AfterBattleText:
+	.string "I failed in my duties…\p"
+	.string "I'll be docked pay for this…$"
+
+RadioTower3F_GruntM8SeenText:
 	.string "It feels great ordering POKéMON to\n"
 	.string "commit crimes.$"
 
-RadioTower3F_GruntM9SeenText_Placeholder:
+RadioTower3F_GruntM8BeatenText:
+	.string "You're kidding!$"
+
+RadioTower3F_GruntM8AfterBattleText:
+	.string "I feel lousy over losing!\p"
+	.string "Darn it! I hate useless POKéMON!$"
+
+RadioTower3F_GruntM9SeenText:
 	.string "Why did the shutter open? Did you have\n"
 	.string "something to do with this?$"
 
-RadioTower3F_ScientistMarcSeenText_Placeholder:
-	.string "An unknown child wandering here?$"
+RadioTower3F_GruntM9BeatenText:
+	.string "I'm done for!$"
+
+RadioTower3F_GruntM9AfterBattleText:
+	.string "What?! You made it past our men in the\n"
+	.string "UNDERGROUND?\p"
+	.string "How could you?$"
+
+RadioTower3F_ScientistMarcSeenText:
+	.string "An unknown child wandering here?\p"
+	.string "Who are you?$"
+
+RadioTower3F_ScientistMarcBeatenText:
+	.string "Tch! I took you too lightly!$"
+
+RadioTower3F_ScientistMarcAfterBattleText:
+	.string "Bwahahaha…\p"
+	.string "I can transmit as strong a signal as I\n"
+	.string "need from here.$"
 
 RadioTower3F_PersonnelSignText:
 	.string "3F PERSONNEL$"

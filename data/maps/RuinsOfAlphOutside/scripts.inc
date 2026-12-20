@@ -9,9 +9,9 @@
 RuinsOfAlphOutside_MapScripts::
 	.byte 0
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerPsychicNathan)
 RuinsOfAlphOutside_TrainerPsychicNathan::
-	msgbox RuinsOfAlphOutside_PsychicNathanSeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_PSYCHIC_T_NATHAN, RuinsOfAlphOutside_PsychicNathanSeenText, RuinsOfAlphOutside_PsychicNathanBeatenText
+	msgbox RuinsOfAlphOutside_PsychicNathanAfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
 @ Project Ditto placeholder: needs hand script (cutscene: applymovement; Crystal RuinsOfAlphOutsideScientistScript)
@@ -48,8 +48,14 @@ RuinsOfAlphOutside_RuinsOfAlphResearchCenterSign::
 	msgbox RuinsOfAlphOutside_RuinsOfAlphResearchCenterSignText, MSGBOX_SIGN
 	end
 
-RuinsOfAlphOutside_PsychicNathanSeenText_Placeholder:
+RuinsOfAlphOutside_PsychicNathanSeenText:
 	.string "Hmmm… This is a strange place.$"
+
+RuinsOfAlphOutside_PsychicNathanBeatenText:
+	.string "…$"
+
+RuinsOfAlphOutside_PsychicNathanAfterBattleText:
+	.string "I like thinking here.$"
 
 RuinsOfAlphOutside_ScientistText_Placeholder:
 	.string "Hm? That's a POKé DEX, isn't it? May I\n"

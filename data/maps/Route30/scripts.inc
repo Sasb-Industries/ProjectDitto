@@ -9,19 +9,19 @@ Route30_YoungsterJoey_ImportantBattleScript::
 	msgbox Route30_Text_UseTackle_Placeholder, MSGBOX_NPC
 	end
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerYoungsterJoey)
 Route30_TrainerYoungsterJoey::
-	msgbox Route30_YoungsterJoey1SeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_YOUNGSTER_JOEY1, Route30_YoungsterJoey1SeenText, Route30_YoungsterJoey1BeatenText
+	msgbox Route30_YoungsterJoey1AfterText, MSGBOX_AUTOCLOSE
 	end
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerYoungsterMikey)
 Route30_TrainerYoungsterMikey::
-	msgbox Route30_YoungsterMikeySeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_YOUNGSTER_MIKEY, Route30_YoungsterMikeySeenText, Route30_YoungsterMikeyBeatenText
+	msgbox Route30_YoungsterMikeyAfterText, MSGBOX_AUTOCLOSE
 	end
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerBugCatcherDon)
 Route30_TrainerBugCatcherDon::
-	msgbox Route30_BugCatcherDonSeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_BUG_CATCHER_DON, Route30_BugCatcherDonSeenText, Route30_BugCatcherDonBeatenText
+	msgbox Route30_BugCatcherDonAfterText, MSGBOX_AUTOCLOSE
 	end
 
 @ Project Ditto placeholder: needs hand script (depends on story state: checkevent; Crystal Route30YoungsterScript)
@@ -68,16 +68,44 @@ Route30_TrainerTips::
 Route30_Text_UseTackle_Placeholder:
 	.string "Go, RATTATA!$"
 
-Route30_YoungsterJoey1SeenText_Placeholder:
+Route30_YoungsterJoey1SeenText:
 	.string "I just lost, so I'm trying to find more\n"
-	.string "POKéMON.$"
+	.string "POKéMON.\p"
+	.string "Wait! You look weak! Come on, let's\n"
+	.string "battle!$"
 
-Route30_YoungsterMikeySeenText_Placeholder:
-	.string "You're a POKéMON trainer, right?$"
+Route30_YoungsterJoey1BeatenText:
+	.string "Ack! I lost again! Doggone it!$"
 
-Route30_BugCatcherDonSeenText_Placeholder:
+Route30_YoungsterJoey1AfterText:
+	.string "Do I have to have more POKéMON in order\n"
+	.string "to battle better?\p"
+	.string "No! I'm sticking with this one no matter\n"
+	.string "what!$"
+
+Route30_YoungsterMikeySeenText:
+	.string "You're a POKéMON trainer, right?\p"
+	.string "Then you have to battle!$"
+
+Route30_YoungsterMikeyBeatenText:
+	.string "That's strange. I won before.$"
+
+Route30_YoungsterMikeyAfterText:
+	.string "Becoming a good trainer is really tough.\p"
+	.string "I'm going to battle other people to get\n"
+	.string "better.$"
+
+Route30_BugCatcherDonSeenText:
 	.string "Instead of a bug POKéMON, I found a\n"
 	.string "trainer!$"
+
+Route30_BugCatcherDonBeatenText:
+	.string "Argh! You're too strong!$"
+
+Route30_BugCatcherDonAfterText:
+	.string "I ran out of POKé BALLS while I was\n"
+	.string "catching POKéMON.\p"
+	.string "I should've bought some more…$"
 
 Route30_YoungsterText_DirectionsToMrPokemonsHouse_Placeholder:
 	.string "MR.POKéMON's house? It's a bit farther\n"

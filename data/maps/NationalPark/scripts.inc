@@ -38,24 +38,24 @@ NationalPark_Persian::
 	release
 	end
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerSchoolboyJack1)
 NationalPark_TrainerSchoolboyJack1::
-	msgbox NationalPark_SchoolboyJack1SeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_SCHOOLBOY_JACK1, NationalPark_SchoolboyJack1SeenText, NationalPark_SchoolboyJack1BeatenText
+	msgbox NationalPark_SchoolboyJackTradeMonText_Placeholder, MSGBOX_AUTOCLOSE
 	end
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerPokefanfBeverly1)
 NationalPark_TrainerPokefanfBeverly1::
-	msgbox NationalPark_PokefanfBeverly1SeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_POKEFANF_BEVERLY1, NationalPark_PokefanfBeverly1SeenText, NationalPark_PokefanfBeverly1BeatenText
+	msgbox NationalPark_PokefanBeverlyCuteMonText, MSGBOX_AUTOCLOSE
 	end
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerPokefanmWilliam)
 NationalPark_TrainerPokefanmWilliam::
-	msgbox NationalPark_PokefanmWilliamSeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_POKEFANM_WILLIAM, NationalPark_PokefanmWilliamSeenText, NationalPark_PokefanmWilliamBeatenText
+	msgbox NationalPark_PokefanmWilliamAfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerLassKrise)
 NationalPark_TrainerLassKrise::
-	msgbox NationalPark_LassKriseSeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_LASS_KRISE, NationalPark_LassKriseSeenText, NationalPark_LassKriseBeatenText
+	msgbox NationalPark_LassKriseAfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
 NationalPark_ParlyzHeal::
@@ -107,18 +107,52 @@ NationalPark_Teacher2Text:
 NationalPark_PersianText:
 	.string "PERSIAN: Fufushaa!$"
 
-NationalPark_SchoolboyJack1SeenText_Placeholder:
-	.string "The world of POKéMON is deep.$"
+NationalPark_SchoolboyJack1SeenText:
+	.string "The world of POKéMON is deep.\p"
+	.string "There are still lots of things we don't\n"
+	.string "know.\p"
+	.string "But I know more than you do!$"
 
-NationalPark_PokefanfBeverly1SeenText_Placeholder:
-	.string "My POKéMON are simply darling.$"
+NationalPark_SchoolboyJack1BeatenText:
+	.string "Wha-wha-what?$"
 
-NationalPark_PokefanmWilliamSeenText_Placeholder:
+NationalPark_SchoolboyJackTradeMonText_Placeholder:
+	.string "There is a lot to learn.$"
+
+NationalPark_PokefanfBeverly1SeenText:
+	.string "My POKéMON are simply darling.\p"
+	.string "Let me tell you how proud my darlings\n"
+	.string "make me.$"
+
+NationalPark_PokefanfBeverly1BeatenText:
+	.string "I can beat you in pride, but…$"
+
+NationalPark_PokefanBeverlyCuteMonText:
+	.string "I must say, your POKéMON are quite\n"
+	.string "cute, too.$"
+
+NationalPark_PokefanmWilliamSeenText:
 	.string "We adore our POKé MON, even if they\n"
-	.string "dislike us.$"
+	.string "dislike us.\p"
+	.string "That's what being a FAN is about.$"
 
-NationalPark_LassKriseSeenText_Placeholder:
-	.string "Hello? Why are you staring at me?$"
+NationalPark_PokefanmWilliamBeatenText:
+	.string "M-my POKéMON!$"
+
+NationalPark_PokefanmWilliamAfterBattleText:
+	.string "I lost the battle, but my POKéMON win\n"
+	.string "the prize for being most lovely.$"
+
+NationalPark_LassKriseSeenText:
+	.string "Hello? Why are you staring at me?\p"
+	.string "Oh, a battle?$"
+
+NationalPark_LassKriseBeatenText:
+	.string "…Hmmm…$"
+
+NationalPark_LassKriseAfterBattleText:
+	.string "I thought you were staring at me\n"
+	.string "because I'm cute!$"
 
 NationalPark_GameboyKidText_Placeholder:
 	.string "I'm printing out my POKéDEX.$"

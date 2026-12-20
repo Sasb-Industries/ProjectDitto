@@ -38,29 +38,29 @@ MahoganyGym_Text_Pryce_HaveBadge:
 MahoganyGym_MapScripts::
 	.byte 0
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerSkierRoxanne)
 MahoganyGym_TrainerSkierRoxanne::
-	msgbox MahoganyGym_SkierRoxanneSeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_SKIER_ROXANNE, MahoganyGym_SkierRoxanneSeenText, MahoganyGym_SkierRoxanneBeatenText
+	msgbox MahoganyGym_SkierRoxanneAfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerBoarderRonald)
 MahoganyGym_TrainerBoarderRonald::
-	msgbox MahoganyGym_BoarderRonaldSeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_BOARDER_RONALD, MahoganyGym_BoarderRonaldSeenText, MahoganyGym_BoarderRonaldBeatenText
+	msgbox MahoganyGym_BoarderRonaldAfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerSkierClarissa)
 MahoganyGym_TrainerSkierClarissa::
-	msgbox MahoganyGym_SkierClarissaSeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_SKIER_CLARISSA, MahoganyGym_SkierClarissaSeenText, MahoganyGym_SkierClarissaBeatenText
+	msgbox MahoganyGym_SkierClarissaAfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerBoarderBrad)
 MahoganyGym_TrainerBoarderBrad::
-	msgbox MahoganyGym_BoarderBradSeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_BOARDER_BRAD, MahoganyGym_BoarderBradSeenText, MahoganyGym_BoarderBradBeatenText
+	msgbox MahoganyGym_BoarderBradAfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerBoarderDouglas)
 MahoganyGym_TrainerBoarderDouglas::
-	msgbox MahoganyGym_BoarderDouglasSeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_BOARDER_DOUGLAS, MahoganyGym_BoarderDouglasSeenText, MahoganyGym_BoarderDouglasBeatenText
+	msgbox MahoganyGym_BoarderDouglasAfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
 @ Project Ditto placeholder: needs hand script (depends on story state: checkevent; Crystal MahoganyGymGuideScript)
@@ -72,22 +72,60 @@ MahoganyGym_GuideScript::
 MahoganyGym_Statue::
 	end
 
-MahoganyGym_SkierRoxanneSeenText_Placeholder:
+MahoganyGym_SkierRoxanneSeenText:
 	.string "To get to PRYCE, our GYM LEADER, you\n"
 	.string "need to think before you skate.$"
 
-MahoganyGym_BoarderRonaldSeenText_Placeholder:
+MahoganyGym_SkierRoxanneBeatenText:
+	.string "I wouldn't lose to you in skiing!$"
+
+MahoganyGym_SkierRoxanneAfterBattleText:
+	.string "If you don't skate with precision, you\n"
+	.string "won't get far in this GYM.$"
+
+MahoganyGym_BoarderRonaldSeenText:
 	.string "I'll freeze your POKéMON, so you can't\n"
 	.string "do a thing!$"
 
-MahoganyGym_SkierClarissaSeenText_Placeholder:
+MahoganyGym_BoarderRonaldBeatenText:
+	.string "Darn. I couldn't do a thing.$"
+
+MahoganyGym_BoarderRonaldAfterBattleText:
+	.string "I think there's a move a POKéMON can\n"
+	.string "use while it's frozen.$"
+
+MahoganyGym_SkierClarissaSeenText:
 	.string "Check out my parallel turn!$"
 
-MahoganyGym_BoarderBradSeenText_Placeholder:
-	.string "This GYM has a slippery floor.$"
+MahoganyGym_SkierClarissaBeatenText:
+	.string "No! You made me wipe out!$"
 
-MahoganyGym_BoarderDouglasSeenText_Placeholder:
+MahoganyGym_SkierClarissaAfterBattleText:
+	.string "I shouldn't have been bragging about my\n"
+	.string "skiing…$"
+
+MahoganyGym_BoarderBradSeenText:
+	.string "This GYM has a slippery floor.\p"
+	.string "It's fun, isn't it?\p"
+	.string "But hey--we're not playing games here!$"
+
+MahoganyGym_BoarderBradBeatenText:
+	.string "Do you see how serious we are?$"
+
+MahoganyGym_BoarderBradAfterBattleText:
+	.string "This GYM is great. I love boarding with\n"
+	.string "my POKéMON!$"
+
+MahoganyGym_BoarderDouglasSeenText:
 	.string "I know PRYCE's secret.$"
+
+MahoganyGym_BoarderDouglasBeatenText:
+	.string "OK. I'll tell you PRYCE's secret.$"
+
+MahoganyGym_BoarderDouglasAfterBattleText:
+	.string "The secret behind PRYCE's power…\p"
+	.string "He meditates under a waterfall daily to\n"
+	.string "strengthen his mind and body.$"
 
 MahoganyGym_GuideText_Placeholder:
 	.string "PRYCE is a veteran who has trained\n"

@@ -5,34 +5,34 @@
 Route43_MapScripts::
 	.byte 0
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerPokemaniacBen)
 Route43_TrainerPokemaniacBen::
-	msgbox Route43_PokemaniacBenSeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_POKEMANIAC_BEN, Route43_PokemaniacBenSeenText, Route43_PokemaniacBenBeatenText
+	msgbox Route43_PokemaniacBenAfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerPokemaniacBrent)
 Route43_TrainerPokemaniacBrent::
-	msgbox Route43_PokemaniacBrentSeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_POKEMANIAC_BRENT1, Route43_PokemaniacBrentSeenText, Route43_PokemaniacBrentBeatenText
+	msgbox Route43_PokemaniacBrentAfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerPokemaniacRon)
 Route43_TrainerPokemaniacRon::
-	msgbox Route43_PokemaniacRonSeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_POKEMANIAC_RON, Route43_PokemaniacRonSeenText, Route43_PokemaniacRonBeatenText
+	msgbox Route43_PokemaniacRonAfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerFisherMarvin)
 Route43_TrainerFisherMarvin::
-	msgbox Route43_FisherMarvinSeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_FISHER_MARVIN, Route43_FisherMarvinSeenText, Route43_FisherMarvinBeatenText
+	msgbox Route43_FisherMarvinAfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerPicnickerTiffany)
 Route43_TrainerPicnickerTiffany::
-	msgbox Route43_PicnickerTiffanySeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_PICNICKER_TIFFANY3, Route43_PicnickerTiffanySeenText, Route43_PicnickerTiffanyBeatenText
+	msgbox Route43_PicnickerTiffanyWantsPicnicText, MSGBOX_AUTOCLOSE
 	end
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerCamperSpencer)
 Route43_TrainerCamperSpencer::
-	msgbox Route43_CamperSpencerSeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_CAMPER_SPENCER, Route43_CamperSpencerSeenText, Route43_CamperSpencerBeatenText
+	msgbox Route43_CamperSpencerAfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
 @ Project Ditto placeholder: needs hand script (fruit tree: fruittree FRUITTREE_ROUTE_43; Crystal Route43FruitTree)
@@ -55,24 +55,77 @@ Route43_TrainerTips::
 	msgbox Route43_TrainerTipsText, MSGBOX_SIGN
 	end
 
-Route43_PokemaniacBenSeenText_Placeholder:
-	.string "I love POKéMON!$"
+Route43_PokemaniacBenSeenText:
+	.string "I love POKéMON!\p"
+	.string "That's why I started--and why I'll keep\n"
+	.string "on collecting POKéMON!$"
 
-Route43_PokemaniacBrentSeenText_Placeholder:
+Route43_PokemaniacBenBeatenText:
+	.string "How could you do this to me?$"
+
+Route43_PokemaniacBenAfterBattleText:
+	.string "What else do I like besides POKéMON?\p"
+	.string "MARY on the radio. I bet she's cute!$"
+
+Route43_PokemaniacBrentSeenText:
 	.string "Hey! Do you have any rare POKéMON?$"
 
-Route43_PokemaniacRonSeenText_Placeholder:
-	.string "Would you get this?$"
+Route43_PokemaniacBrentBeatenText:
+	.string "Oh, my poor POKé MON! Darlings!$"
 
-Route43_FisherMarvinSeenText_Placeholder:
-	.string "I'm in a slump.$"
+Route43_PokemaniacBrentAfterBattleText:
+	.string "I'd be happy just to own a single rare\n"
+	.string "POKéMON.$"
 
-Route43_PicnickerTiffanySeenText_Placeholder:
-	.string "Are you going to LAKE OF RAGE too?$"
+Route43_PokemaniacRonSeenText:
+	.string "Would you get this?\p"
+	.string "Some ??? guy made fun of my POKéMON!\p"
+	.string "Darn it! My POKé MON's great!$"
 
-Route43_CamperSpencerSeenText_Placeholder:
+Route43_PokemaniacRonBeatenText:
+	.string "My NIDOKING did pretty right on!$"
+
+Route43_PokemaniacRonAfterBattleText:
+	.string "It's okay for people to like different\n"
+	.string "types of POKéMON.\p"
+	.string "POKéMON isn't just about having the\n"
+	.string "most powerful one.$"
+
+Route43_FisherMarvinSeenText:
+	.string "I'm in a slump.\p"
+	.string "Maybe it's the gear I'm using.\p"
+	.string "Let's battle for a change of pace!$"
+
+Route43_FisherMarvinBeatenText:
+	.string "I lost, but I feel better anyway.$"
+
+Route43_FisherMarvinAfterBattleText:
+	.string "KURT's LURE BALL is the best for\n"
+	.string "catching hooked POKéMON.\p"
+	.string "It's much more effective than a ULTRA\n"
+	.string "BALL.$"
+
+Route43_PicnickerTiffanySeenText:
+	.string "Are you going to LAKE OF RAGE too?\p"
+	.string "Let's play for a little while!$"
+
+Route43_PicnickerTiffanyBeatenText:
+	.string "I played too much!$"
+
+Route43_PicnickerTiffanyWantsPicnicText:
+	.string "I'm having a picnic with POKéMON.\p"
+	.string "Won't you join us?$"
+
+Route43_CamperSpencerSeenText:
 	.string "I can do so much with my POKéMON-- it's\n"
 	.string "super-fun!$"
+
+Route43_CamperSpencerBeatenText:
+	.string "Losing isn't fun at all…$"
+
+Route43_CamperSpencerAfterBattleText:
+	.string "What is going on at LAKE OF RAGE?\p"
+	.string "We were planning to camp there.$"
 
 Route43_Sign1Text:
 	.string "ROUTE 43 LAKE OF RAGE - MAHOGANY TOWN$"

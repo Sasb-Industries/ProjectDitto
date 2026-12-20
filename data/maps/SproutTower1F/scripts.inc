@@ -20,9 +20,9 @@ SproutTower1F_TeacherScript::
 	msgbox SproutTower1F_TeacherText, MSGBOX_NPC
 	end
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerSageChow)
 SproutTower1F_TrainerSageChow::
-	msgbox SproutTower1F_SageChowSeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_SAGE_CHOW, SproutTower1F_SageChowSeenText, SproutTower1F_SageChowBeatenText
+	msgbox SproutTower1F_SageChowAfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
 SproutTower1F_ParlyzHeal::
@@ -50,8 +50,18 @@ SproutTower1F_TeacherText:
 	.string "See the pillar shaking?\p"
 	.string "People are training upstairs.$"
 
-SproutTower1F_SageChowSeenText_Placeholder:
-	.string "We stand guard in this tower.$"
+SproutTower1F_SageChowSeenText:
+	.string "We stand guard in this tower.\p"
+	.string "Here, we express our gratitude to honor\n"
+	.string "all POKéMON.$"
+
+SproutTower1F_SageChowBeatenText:
+	.string "Th-Thank you!$"
+
+SproutTower1F_SageChowAfterBattleText:
+	.string "All living beings coexist through\n"
+	.string "cooperation.\p"
+	.string "We must always be thankful for this.$"
 
 SproutTower1F_StatueText:
 	.string "A POKéMON statue…\p"

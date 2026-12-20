@@ -37,9 +37,9 @@ IlexForest_LassScript::
 	msgbox IlexForest_Text_IlexForestLass, MSGBOX_NPC
 	end
 
-@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerBugCatcherWayne)
 IlexForest_TrainerBugCatcherWayne::
-	msgbox IlexForest_BugCatcherWayneSeenText_Placeholder, MSGBOX_NPC
+	trainerbattle_single TRAINER_JOHTO_BUG_CATCHER_WAYNE, IlexForest_BugCatcherWayneSeenText, IlexForest_BugCatcherWayneBeatenText
+	msgbox IlexForest_BugCatcherWayneAfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
 IlexForest_XAttack::
@@ -80,8 +80,18 @@ IlexForest_Text_IlexForestLass:
 	.string "Did something happen to the forest's\n"
 	.string "guardian?$"
 
-IlexForest_BugCatcherWayneSeenText_Placeholder:
-	.string "Don't sneak up on me like that!$"
+IlexForest_BugCatcherWayneSeenText:
+	.string "Don't sneak up on me like that!\p"
+	.string "You frightened a POKéMON away!$"
+
+IlexForest_BugCatcherWayneBeatenText:
+	.string "I hadn't seen that POKéMON before…$"
+
+IlexForest_BugCatcherWayneAfterBattleText:
+	.string "A POKéMON I've never seen before fell\n"
+	.string "out of the tree when I used HEADBUTT.\p"
+	.string "I ought to use HEADBUTT in other places\n"
+	.string "too.$"
 
 IlexForest_SignpostText:
 	.string "ILEX FOREST is so overgrown with trees\n"
