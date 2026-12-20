@@ -1,5 +1,3 @@
-Route2_EastBuilding_MapScripts::
-	.byte 0
 
 @ Project Ditto placeholder: gives HM FLASH once.
 @ FireRed's aide spot. FireRed also asked for 10 caught POKéMON first; that check is not here.
@@ -31,3 +29,18 @@ Route2_EastBuilding_Text_FlashAide_Intro:
 Route2_EastBuilding_Text_FlashAide_Explain:
 	.string "HM05 is FLASH. It lights up dark\n"
 	.string "caves like ROCK TUNNEL.$"
+
+@ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
+@ FireRed's events for Route2_EastBuilding, translated by tools/ditto/import_frlg_events.py.
+
+Route2_EastBuilding_MapScripts::
+	.byte 0
+
+Route2_EastBuilding_EventScript_Rocker::
+	msgbox Route2_EastBuilding_Text_CanGetThroughRockTunnel, MSGBOX_NPC
+	end
+
+Route2_EastBuilding_Text_CanGetThroughRockTunnel:
+	.string "Once a POKéMON learns FLASH, you\n"
+	.string "can get through ROCK TUNNEL.$"
+@ END ditto:import_frlg_events

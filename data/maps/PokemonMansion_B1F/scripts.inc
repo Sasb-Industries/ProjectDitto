@@ -1,2 +1,73 @@
+@ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
+@ FireRed's events for PokemonMansion_B1F, translated by tools/ditto/import_frlg_events.py.
+@ FireRed map scripts not ported (story state): MAP_SCRIPT_ON_LOAD PokemonMansion_B1F_OnLoad
+
 PokemonMansion_B1F_MapScripts::
 	.byte 0
+
+PokemonMansion_B1F_EventScript_ItemTM22::
+	finditem ITEM_TM22
+	end
+
+PokemonMansion_B1F_EventScript_Lewis::
+	trainerbattle_single TRAINER_KANTO_BURGLAR_LEWIS, PokemonMansion_B1F_Text_LewisIntro, PokemonMansion_B1F_Text_LewisDefeat
+	msgbox PokemonMansion_B1F_Text_LewisPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+PokemonMansion_B1F_EventScript_Ivan::
+	trainerbattle_single TRAINER_KANTO_SCIENTIST_IVAN, PokemonMansion_B1F_Text_IvanIntro, PokemonMansion_B1F_Text_IvanDefeat
+	msgbox PokemonMansion_B1F_Text_IvanPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+PokemonMansion_B1F_EventScript_ItemTM14::
+	finditem ITEM_TM14
+	end
+
+PokemonMansion_B1F_EventScript_ItemFullRestore::
+	finditem ITEM_FULL_RESTORE
+	end
+
+PokemonMansion_B1F_EventScript_ItemSecretKey::
+	finditem ITEM_SECRET_KEY
+	end
+
+PokemonMansion_B1F_EventScript_DiarySep1st::
+	msgbox PokemonMansion_B1F_Text_MewtwoIsFarTooPowerful, MSGBOX_SIGN
+	end
+
+@ Project Ditto placeholder: needs hand script (changes the map: special DrawWholeMapView; FireRed PokemonMansion_B1F_EventScript_Statue)
+PokemonMansion_B1F_EventScript_Statue::
+	msgbox PokemonMansion_B1F_PokemonMansion_Text_PressSecretSwitch_Placeholder, MSGBOX_SIGN
+	end
+
+PokemonMansion_B1F_Text_LewisIntro:
+	.string "Uh-oh…\n"
+	.string "Where am I now?$"
+
+PokemonMansion_B1F_Text_LewisDefeat:
+	.string "Awooh!$"
+
+PokemonMansion_B1F_Text_LewisPostBattle:
+	.string "You can find stuff lying around.\n"
+	.string "The residents must've left them.$"
+
+PokemonMansion_B1F_Text_IvanIntro:
+	.string "This place is ideal for a lab.\n"
+	.string "Look at all this space.$"
+
+PokemonMansion_B1F_Text_IvanDefeat:
+	.string "What was that for?$"
+
+PokemonMansion_B1F_Text_IvanPostBattle:
+	.string "I like it here.\n"
+	.string "It's conducive to my studies.$"
+
+PokemonMansion_B1F_Text_MewtwoIsFarTooPowerful:
+	.string "Diary: Sept. 1\n"
+	.string "MEWTWO is far too powerful.\p"
+	.string "We have failed to curb its vicious\n"
+	.string "tendencies…$"
+
+PokemonMansion_B1F_PokemonMansion_Text_PressSecretSwitch_Placeholder:
+	.string "A secret switch!$"
+@ END ditto:import_frlg_events
