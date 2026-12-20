@@ -52,6 +52,8 @@ One row per task. "First pass" means merged without the lead changing the worker
 
 | I1 | Sonnet | S3 | Fold seven overlapping importer hand-merge mechanisms into one (exact no-op oracle) | 21 | $0.58 | yes | none | merged; −99/+33 lines; output byte-identical; flagged one table entry that encodes a design choice (Viridian Giovanni always present) instead of silently keeping or removing it |
 | H1 | Sonnet | S2 | Pallet home: stand-in for Mom, early-blackout respawn at the house | 52 | $1.42 | yes | none | merged; 4 tests; no C change and no save space (reused an existing arrival flag); raised the story-fit question on Mom's lines |
+| B1 | Sonnet | S4 | Close Kanto's order gaps: choose and place blockers so each story state matches FireRed's reach (checker as oracle) | 79 | $2.90 | yes | none | merged; 173→35 maps at oak_parcel with 6 blockers; showed 4 of the listed bypasses needed no blocker; found and fixed a checker bug (boats did not block Surf); no new flags |
+| S1 | Sonnet | S4 | Seafoam boulder-and-current puzzle (new engine path, alternate layouts via the importer) | 110 | $3.83 | yes | CLAUDE.md conflict only | merged; 4 tests; flagged that Strength may not be available when Seafoam opens |
 
 ## Running totals (2026-12-19, end of the first night's merges)
 
