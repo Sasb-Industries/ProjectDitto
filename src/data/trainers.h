@@ -1,4 +1,4 @@
-const struct Trainer gTrainers[] = {
+const struct Trainer gTrainers[TRAINERS_COUNT] = {
     [TRAINER_NONE] =
     {
         .partyFlags = 0,
@@ -10260,4 +10260,7 @@ const struct Trainer gTrainers[] = {
         .aiFlags = 0,
         .party = NO_ITEM_DEFAULT_MOVES(sParty_MayLinkPlaceholder),
     },
+// BEGIN ditto:import_frlg_trainers:trainers (generated, do not edit by hand)
+#include "trainers_kanto.h"
+// END ditto:import_frlg_trainers:trainers
 };
