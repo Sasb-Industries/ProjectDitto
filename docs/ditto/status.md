@@ -12,6 +12,7 @@ Other files to read before working:
 | [design.md](design.md) | Every decision made, and the questions still open for the group |
 | [route.md](route.md) | The story route, region links, gates, field moves, legendaries, level cap, build order |
 | [kanto_scripting.md](kanto_scripting.md) | The brief for hand-scripting Kanto's set pieces: shared rules and seven areas. The current work |
+| [johto_scripting.md](johto_scripting.md) | DRAFT brief for hand-scripting Johto's story: nine areas, the gates that do not hold on arrival, and 24 questions for Sasha. Nothing starts until those are answered |
 | [agent_case_study.md](agent_case_study.md) | How Sonnet and Opus workers do on this project: ledger, levels, stop rules, findings |
 | [ideas.md](ideas.md) | Ideas liked but not committed. Do not build from these |
 | [tools/ditto/test/README.md](../../tools/ditto/test/README.md) | The in-game test harness: setup, helpers, how to write a test |
@@ -99,6 +100,7 @@ Merged into `kanto-first-visit` so far (each built, importer re-run a no-op, ful
 
 **Decided 2026-12-20, being built overnight:** close Kanto's main order gaps; a player home in Pallet (blackout respawn there; who stands in for Mom still open); Seafoam's boulder puzzle on the first visit; next big piece is Johto's people and items (Crystal's NPCs, signs, items, trainers, wild Pokémon). See design.md.
 
+- **Johto's story plan** (2026-12-20): [johto_scripting.md](johto_scripting.md) is a draft with 24 questions, each with options and a recommendation. The first four (how Johto begins, the starter, the rival, the old house in New Bark) block the first area. The biggest: the player arrives with six field moves, so 188 of 230 Johto maps are reachable from New Bark against 55 in Crystal's order; Dark Cave from Route 31 is the main back door (Rock Smash alone reaches Ecruteak, Olivine, Mahogany and Blackthorn), and the Ilex Forest Cut quest and Sudowoodo no longer gate anything. Not yet confirmed in the emulator.
 - **Johto, from the phase 1 import** (2026-12-20):
   - **Levels.** `tools/ditto/johto_levels.py` is a draft: wild 51–54 on arrival rising to 66–69 at Clair, gym aces 58 to 72, postgame (Mt. Silver) 78–82. Accept, or change?
   - **Morning, day and night wild Pokémon.** Crystal's tables differ by time on 58 maps; only day tables are in. Add time-of-day encounters to the engine, or keep one table per map?

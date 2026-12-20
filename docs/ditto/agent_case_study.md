@@ -57,6 +57,7 @@ One row per task. "First pass" means merged without the lead changing the worker
 | J1 | Sonnet | S4+ | Johto events importer phase 1: new importer from Crystal's asm, flags manifest, wild tables, level draft, tests (largest task so far) | 181 | $6.86 | yes | none | merged; all 5 phases in one run, 230 maps; fixed 3 existing tests its content broke and found a build-dependency trap (`event_scripts.s` vs `LOCALID_*`); listed 7 questions instead of deciding |
 | E1 | Sonnet | S4+ | End-to-end playthrough of the whole first visit in one game (8 chained tests, no flag setting) | 412 | $13.81 | yes | none | merged; 3 h 47 min, the longest and costliest Sonnet task; built its own cross-map router; survived a merge onto a much-changed ROM (136/136) |
 | J2 | Sonnet | S4 | Johto trainers phase 2: trainer data importer, real placed trainers, Crystal battle music | 137 | $5.65 | no | one send-back | merged; its work made the Kanto trainer importer renumber classes on re-run (run-order dependence); fixed in 16 calls after one message; the lead fixed the same class of fault in the wild importers |
+| D1 | Sonnet | S3 | Draft the Johto scripting brief: inventory, area split, gates on arrival, questions (documents and two small tools) | 68 | $3.65 | yes | none | merged; reused the gate checker's search on Johto unprompted and found the Dark Cave back door (188 vs 55 maps); 24 questions with options, none decided |
 
 ## Running totals (2026-12-19, end of the first night's merges)
 
