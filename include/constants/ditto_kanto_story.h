@@ -25,6 +25,11 @@
 // ---- Area 2: Route 3, Mt. Moon, Route 4, Cerulean, Routes 24-25, Bill (56-95) ----
 
 // ---- Area 3: Routes 5-6, Vermilion, S.S. Anne, Route 11, Diglett's Cave (96-135) ----
+// FireRed's VAR_MAP_SCENE_ROUTE5_ROUTE6_ROUTE7_ROUTE8_GATES (the guards are thirsty) is the var
+// VAR_KANTO_STORY_SAFFRON_GATES below: 0 = the gates are shut, 1 = a guard has had the TEA.
+// The drink itself is FireRed's FLAG_KANTO_GOT_TEA (generated) and ITEM_TEA.
+// (Vars 12-15 are area 3's; the define sits here so the shared var line above stays untouched.)
+#define VAR_KANTO_STORY_SAFFRON_GATES           (DITTO_VARS_START + 12) // 0 shut, 1 a guard has had the TEA
 
 // ---- Area 4: Routes 9-10, Rock Tunnel, Lavender, Routes 7-8, Celadon, Rocket Hideout, Pokemon Tower (136-175) ----
 
