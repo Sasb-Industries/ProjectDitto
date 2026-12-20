@@ -69,7 +69,7 @@ Branch `kanto-first-visit` (off `main`) collects the hand-scripting work. Areas 
 
 - **Moonlight.** In the game for now; Sasha is raising it with the group.
 
-Answered 2026-12-19 and recorded in design.md and route.md: the railway waits for Indigo (built: Route 135 now also needs `FLAG_DITTO_INDIGO_CLEARED`); Route 27's ledge stays; the Kanto starter is level 30 in its middle form; Kanto battles use FireRed's music; the hand-built Kanto teams are accepted for now.
+Answered 2026-12-19 and recorded in design.md and route.md: the railway waits for Indigo (built: Route 135 now also needs `FLAG_DITTO_INDIGO_CLEARED`); Route 27's ledge stays; the Kanto starter is level 30 in its middle form; Kanto battles, wild ones included, use FireRed's music; the hand-built Kanto teams are accepted for now.
 
 ## Known gaps and things not yet built
 
