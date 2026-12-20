@@ -8,6 +8,7 @@ Usage:
   python3 tools/ditto/check_kanto_gates.py --markdown      # tables in the form docs/ditto/kanto_gates.md uses
   python3 tools/ditto/check_kanto_gates.py --self-check    # reproduce results the in-game tests prove
   python3 tools/ditto/check_kanto_gates.py --reach MAP [--state S]   # path to a map in a state
+  python3 tools/ditto/check_kanto_gates.py --trapped [--state S] [--strict]   # tiles the player can reach but never leave
   python3 tools/ditto/check_kanto_gates.py --list          # story states and the roadblock rules
 
 The model (the engine rules are those of src/field_player_avatar.c, src/event_object_movement.c and
@@ -1432,6 +1433,7 @@ def self_check(world):
     check("closed bypass: the Power Plant is not reached by Surf before the Soul Badge, but is at koga",
           pp not in g3.maps_reached() and pp in run_state(world, "koga").maps_reached())
     ok &= self_check_scripted(world, check)
+    ok &= self_check_trapped(world, check)
     print("self-check", "passed" if ok else "FAILED")
     return 0 if ok else 1
 
@@ -1615,6 +1617,161 @@ SPIN_ROUTES = [
 ]
 
 
+# --------------------------------------------------------------------------------------------
+# Trapped tiles: reachable, but with no way back to a safe tile
+# --------------------------------------------------------------------------------------------
+def find_trapped(world, s, safe_tiles, safe_maps=()):
+    """Enter-but-never-leave sets in a finished search `s`.
+
+    A state (map, x, y, elevation) is SAFE when the player can get from it to a safe tile (any state on a tile in
+    `safe_tiles`, a set of (map id, x, y), or any tile of a map in `safe_maps`, a set of map ids: the Pokemon Centers) or off the edge of the model (an EXIT: another region, taken as safe because
+    the way out is the way back). It is the reverse reachability of those over every move the search knows, using the
+    doors and tile changes the search ended with (a door once open stays open). Taken out of the move graph:
+    the Seafoam dam flip, which is made by pushing boulders somewhere else and so is not available from inside a pocket
+    (the search offers it from any tile of the floor, an over-approximation that would hide every Seafoam trap).
+    Run-time variants of a floor (the Mansion's statue switch, the dam's stopped layout) are separate states.
+    Not modelled as ways out (they free the player in game): Fly, Teleport, Dig, Escape Rope, whiting out.
+    Returns [{states, tiles: {map name: set((x,y))}, entries: [(from state, to state, note)]}] sorted by size.
+    """
+    fwd, rev, safe = {}, {}, set()
+    for st in s.parent:
+        m = world.maps[st[0]]
+        fwd[st] = []
+        if (st[0], st[1], st[2]) in safe_tiles or (bid(st[0]), st[1], st[2]) in safe_tiles or bid(st[0]) in safe_maps:
+            safe.add(st)
+        for ns, note in s.moves_from(st):
+            if ns[0] == "EXIT":
+                safe.add(st)
+                continue
+            if note == "switch" and m.toggle and m.toggle[0] == "dam":
+                continue
+            fwd[st].append((ns, note))
+            rev.setdefault(ns, []).append(st)
+    seen, dq = set(safe), deque(safe)
+    while dq:
+        st = dq.popleft()
+        for p in rev.get(st, ()):
+            if p not in seen:
+                seen.add(p)
+                dq.append(p)
+    trapped = [st for st in s.parent if st not in seen]
+    tset = set(trapped)
+    comps, done = [], set()
+    for st in trapped:
+        if st in done:
+            continue
+        comp, dq = {st}, deque([st])
+        done.add(st)
+        while dq:
+            c = dq.popleft()
+            for n in [x for x, _ in fwd[c]] + rev.get(c, []):
+                if n in tset and n not in done:
+                    done.add(n)
+                    comp.add(n)
+                    dq.append(n)
+        tiles = {}
+        for c in comp:
+            tiles.setdefault(world.maps[c[0]].name + world.maps[c[0]].suffix, set()).add((c[1], c[2]))
+        entries = [(p, c, note) for c in comp for p in rev.get(c, ()) if p not in comp for (n2, note) in fwd[p] if n2 == c]
+        comps.append({"states": comp, "tiles": tiles, "entries": entries})
+    comps.sort(key=lambda c: -len(c["states"]))
+    return comps
+
+
+def fmt_tileset(tiles, n=40):
+    """Compact rows: 'y=18: x 25-26'."""
+    rows = {}
+    for x, y in tiles:
+        rows.setdefault(y, []).append(x)
+    out = []
+    for y in sorted(rows):
+        xs, runs = sorted(rows[y]), []
+        for x in xs:
+            if runs and x == runs[-1][1] + 1:
+                runs[-1][1] = x
+            else:
+                runs.append([x, x])
+        out.append(f"y={y}: " + ",".join(f"{a}" if a == b else f"{a}-{b}" for a, b in runs))
+    return "; ".join(out[:n]) + (f"; +{len(out) - n} rows" if len(out) > n else "")
+
+
+def report_trapped(world, s, comps, label, out):
+    if not comps:
+        out.append(f"  {label}: none")
+        return
+    for c in comps:
+        out.append(f"  {label}: {len(c['states'])} states")
+        for mn, ts in sorted(c["tiles"].items()):
+            out.append(f"    {mn}: {len(ts)} tiles  {fmt_tileset(ts)}")
+        seen_e = set()
+        for p, q, note in sorted(c["entries"], key=lambda e: (e[1][0], e[1][1], e[1][2])):
+            key = (p[0], q[0], note)
+            if key in seen_e:
+                continue
+            seen_e.add(key)
+            out.append(f"    way in: {world.maps[p[0]].name}{world.maps[p[0]].suffix} ({p[1]},{p[2]}) -> "
+                       f"{world.maps[q[0]].name}{world.maps[q[0]].suffix} ({q[1]},{q[2]}) [{note or 'step'}]")
+            if len(seen_e) >= 4:
+                break
+        p, q, note = min(c["entries"], key=lambda e: len(s.path(e[1])), default=(None, None, None)) if c["entries"] else (None,) * 3
+        if q is not None:
+            out.append("    path: " + " | ".join(describe_path(world, s, q)))
+
+
+def cmd_trapped(world, args):
+    """For each story state and both HM modes, every reachable tile with no way back to a safe tile (see find_trapped).
+    Safe, by default: the Pallet shore tile or the sea link's landing tile (where the player arrives), any tile of a
+    Pokemon Center's 1F (whiting out sends the player to one, and it is somewhere to heal and plan), or leaving Kanto.
+    --strict drops the Centers: then only a way back to where the player arrived counts."""
+    names = [args.state] if args.state else STATE_NAMES
+    safe = {(world.by_name[START[0]].id, START[1], START[2]), (world.by_name[START_SEA[0]].id, START_SEA[1], START_SEA[2])}
+    centers = set() if args.strict else {m.id for m in world.maps.values() if m.name.endswith("PokemonCenter_1F")}
+    out, summary = [], {}
+    for name in names:
+        for fr in (False, True):
+            s = run_state(world, name, fr)
+            comps = find_trapped(world, s, safe, centers)
+            mode = "FireRed HMs" if fr else "this game's HMs"
+            out.append(f"{name} ({mode}): {len(s.parent)} states reached, {len(comps)} trapped set(s)")
+            report_trapped(world, s, comps, "set", out)
+            for c in comps:
+                for mn, ts in c["tiles"].items():
+                    summary.setdefault(mn, {}).setdefault(name, set()).add(fr)
+    out.append("")
+    out.append("Summary (first state each trapped map appears in, and which HM modes):")
+    for mn, d in sorted(summary.items()):
+        first = min(d, key=idx)
+        modes = {fr for v in d.values() for fr in v}
+        out.append(f"  {mn}: from {first} ({'both modes' if len(modes) == 2 else 'FireRed HMs only' if modes == {True} else 'this-game HMs only'})")
+    print("\n".join(out))
+    return 0
+
+
+def self_check_trapped(world, check):
+    """--trapped: the Seafoam B3F pocket the in-game tests prove (kgate_seafoam_b3f_pocket, ktrap_seafoam_b3f_west), and nothing else
+    from the point the player has Cut, Surf and Rock Smash (the HMs this game hands over on arrival)."""
+    safe = {(world.by_name[START[0]].id, START[1], START[2]), (world.by_name[START_SEA[0]].id, START_SEA[1], START_SEA[2])}
+    centers = {m.id for m in world.maps.values() if m.name.endswith("PokemonCenter_1F")}
+    ok = True
+
+    def chk(name, cond, detail=""):
+        nonlocal ok
+        check(name, cond, detail)
+        ok &= bool(cond)
+    pocket = {("SeafoamIslands_B3F", 25, 18), ("SeafoamIslands_B3F", 26, 18), ("SeafoamIslands_B3F", 25, 22), ("SeafoamIslands_B3F", 26, 22)}
+    for fr in (False, True):
+        mode = "FireRed HMs" if fr else "this game's HMs"
+        got = {}
+        for name in ("brock", "surge", "koga", "card_key", "silph", "blaine"):
+            s = run_state(world, name, fr)
+            got[name] = {(mn, x, y) for c in find_trapped(world, s, safe, centers) for mn, ts in c["tiles"].items() for (x, y) in ts}
+        chk(f"trapped ({mode}): nothing trapped before silph", not any(got[n] for n in ("brock", "surge", "koga", "card_key")))
+        for n in ("silph", "blaine"):
+            chk(f"trapped ({mode}, {n}): Seafoam B3F (25..26,18) and (25..26,22) are enter-but-never-leave, on that floor alone",
+                  pocket <= got[n] and {g[0] for g in got[n]} == {"SeafoamIslands_B3F"}, f"{len(got[n])} tiles")
+    return ok
+
+
 def tile_arg(s):
     mn, xy = s.split(":")
     x, y = xy.split(",")
@@ -1629,6 +1786,8 @@ def main():
     ap.add_argument("--markdown", action="store_true", help="tables in the form docs/ditto/kanto_gates.md uses")
     ap.add_argument("--self-check", action="store_true", help="reproduce results the in-game tests prove")
     ap.add_argument("--reach", metavar="MAP", help="print a path to this map (with --state)")
+    ap.add_argument("--trapped", action="store_true", help="list enter-but-never-leave tile sets (with --state for one)")
+    ap.add_argument("--strict", action="store_true", help="with --trapped: safe is only the start tiles and leaving Kanto, not a Pokemon Center")
     ap.add_argument("--list", action="store_true", help="list the story states and roadblock rules")
     ap.add_argument("--load-bearing", action="store_true", help="check each rule is what holds its gate")
     ap.add_argument("--without", metavar="RULE", help="switch one roadblock rule off")
@@ -1642,6 +1801,8 @@ def main():
     world = World()
     if args.self_check:
         return self_check(world)
+    if args.trapped:
+        return cmd_trapped(world, args)
     if args.reach:
         return cmd_reach(world, args)
     out, an = cmd_report(world, args)
@@ -1651,3 +1812,4 @@ def main():
 
 if __name__ == "__main__":
     sys.exit(main())
+
