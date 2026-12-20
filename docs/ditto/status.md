@@ -37,7 +37,7 @@ Other files to read before working:
 
 ### In flight when this was written
 
-Branch `kanto-first-visit` (off `main`) collects the hand-scripting work. Running: areas 1, 5 and 6 of kanto_scripting.md, plus two follow-ups from area 4 (Pokémon Tower's unidentified ghosts, uncatchable Marowak and too-heavy fog; FireRed's spinner tiles for the Rocket Hideout and Viridian Gym). Each runs in its own worktree and is merged into `kanto-first-visit` when it finishes. Area 7 starts after area 1, whose sea-blockade tiles it needs.
+Branch `kanto-first-visit` (off `main`) collects the hand-scripting work. Running: areas 6 and 7 of kanto_scripting.md; Pokémon Tower's unidentified ghosts, uncatchable Marowak and too-heavy fog; and the early rival battles (Oak's lab, Route 22) made losable without a blackout, as in FireRed. Each runs in its own worktree and is merged into `kanto-first-visit` when it finishes.
 
 Merged into `kanto-first-visit` so far (each built, importer re-run a no-op, full suite passing, screenshots checked):
 - **Kanto battle music** (2026-12-19). Kanto trainers (ids 864–1469) and wild battles on Kanto maps play FireRed's songs, chosen as FireRed does; encounter music too. Test `kanto_music`. Not tested: encounter music when a trainer spots the player, the champion's song.
@@ -46,6 +46,14 @@ Merged into `kanto-first-visit` so far (each built, importer re-run a no-op, ful
 - **Area 4, Rock Tunnel to Erika** (2026-12-19). Tower rival, Mr. Fuji and the Poké Flute, tea and the Route 7/8 guards, Eevee, vending machines and thirsty girl, Game Corner (clerk sells coins; prize room works; slots are stubs), poster and Rocket Hideout (Lift Key, elevator, Giovanni, Silph Scope), Dept. Store elevator, Erika's real battle. Tests `ka4_*`.
 - Merging areas 2–4 conflicted only in shared files (`import_frlg_events.py`, `script_menu.h`, `kanto_gyms.lua`); both sides were kept. The importer now has several hand-merge rules (`HAND_MERGES`, `MERGE_KEEP_FLAG`, `MERGE_KEEPS_HIDE_FLAG`, `HAND_BG`, and "label defined outside the block = hand-scripted in place"); they should be folded into one when Kanto's scripting is done.
 - 69 of 69 tests pass after area 4.
+- **Area 1, arrival to Brock** (2026-12-19). Oak's lab (Norman's child, rival naming, Lv 30 middle-form starter, the rival takes the strong one, the third ball stays), parcel and National Pokédex (`EnableNationalPokedex`; Birch's postgame upgrade becomes redundant), the old man lying across Viridian's road plus a new gardener NPC closing the Cut bypass round him, Route 22 rival and Boulder Badge guard, Pewter guide, museum and Old Amber, Brock's real battle, and the sea blockade on Route21_South row y=45 (boats at x=5, 8–11, 14, 15; grunts at 12, 13). Tests `ka1_*`. Running Shoes become 2 Rare Candies. Stubs: Pallet house and Mom, Daisy's Town Map, Viridian school, flavour NPCs, tutors, trades.
+- **Area 5, Snorlax to Koga** (2026-12-19). Both Snorlax (Poké Flute; Lv 44, set by the lead to the stage's wild band), Route 12–16 aides and gifts, rod brothers, Move Deleter, Secret House (HM03 or 3 PP Ups), Koga's invisible walls and real battle (badge text names Strength, this game's move for badge 5). Safari Zone: walkable for free, the entrance explains the game is not ported. Cycling Road not forced. Tests `ka5_*`.
+- **Spinner tiles** (2026-12-19). FireRed's `MB_SPIN_*`/`MB_STOP_SPINNING` ported; the importer maps them; Rocket Hideout B2F/B3F and Viridian Gym now slide. `tools/ditto/check_kanto_spinners.py` proves no endless slide or trapped position on all three maps and prints key-press routes. Tests `kspin_*`. The player's spin animation is not ported.
+- 83 of 83 tests pass after these.
+
+**Gate problems found** (for step 2, the cross-area gate check):
+- **Diglett's Cave skips Brock and Misty.** With Cut on arrival, Route 2's east strip (cut trees at (16,62) or (15,69), then (18,26)) leads to Diglett's Cave north entrance (17,11), which comes out on Route 11 by Vermilion. Not fixed: a decision for Sasha.
+- **The Route 12 Snorlax can be surfed round** from the pier at (14,70) (open water at x=15, y=68–72). Route 16's Snorlax still needs the flute from the Celadon side.
 
 ## What to do next, in order
 
@@ -83,6 +91,15 @@ Merged into `kanto-first-visit` so far (each built, importer re-run a no-op, ful
 - **Badge texts** still name FireRed's field moves (Misty's says it allows CUT); area 4 dropped Erika's Strength line. Reword all Kanto badge texts to this game's field-move table? (Likely yes; not done yet.)
 - **Route 5 daycare** stays a stub unless Emerald's daycare is wanted there.
 - **S.S. Anne departure** has no wake or smoke (needs FireRed graphics). Later art pass?
+- **Diglett's Cave bypass** (above): block it before Brock and Misty, or leave it?
+- **Route 12 Snorlax surf bypass** (above): close it with blockers, or leave it?
+- **Pallet house and Mom.** The player is from Littleroot: whose house is it in Pallet, and is anyone there?
+- **Daisy's Town Map:** keep (there is no Kanto town map yet), or give something else?
+- **Running Shoes substitute:** 2 Rare Candies from Oak's aide. OK?
+- **Safari Zone stand-in:** (A) reuse Emerald's own Safari mode (30 balls, step limit, Safari battle menu) with a small Kanto time-up script, (B) free walk-in as now, (C) a ¥500 fee and nothing else.
+- **Strength and the Gold Teeth:** restore FireRed's fetch quest for the warden's HM04 (Kanto badge 5 still needed to use it), or keep the skeleton's direct gift?
+- **Cycling Road:** force the bike as FireRed does (needs an engine rule), or leave it walkable?
+- **Late Route 22 rival** (eight badges): belongs to the Kanto return; not scripted yet.
 
 Answered 2026-12-19 and recorded in design.md and route.md: the railway waits for Indigo (built: Route 135 now also needs `FLAG_DITTO_INDIGO_CLEARED`); Route 27's ledge stays; the Kanto starter is level 30 in its middle form; Kanto battles, wild ones included, use FireRed's music; the hand-built Kanto teams are accepted for now.
 
