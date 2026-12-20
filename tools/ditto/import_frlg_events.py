@@ -133,6 +133,8 @@ def _same(map_name, *labels):
 
 
 _same("Route4_PokemonCenter_1F", "Route4_PokemonCenter_1F_EventScript_MagikarpSalesman")
+_same("CeruleanCity", "CeruleanCity_EventScript_Policeman", "CeruleanCity_EventScript_Grunt",
+      "CeruleanCity_EventScript_Slowbro", "CeruleanCity_EventScript_Lass", "CeruleanCity_EventScript_Woman")
 _same("MtMoon_B2F", "MtMoon_B2F_EventScript_Miguel", "MtMoon_B2F_EventScript_DomeFossil", "MtMoon_B2F_EventScript_HelixFossil")
 
 # Objects whose sprite FireRed sets from a var in a map script; the sprite they show here.

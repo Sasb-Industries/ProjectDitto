@@ -41,7 +41,7 @@ end
 function ka2Ready()
     newgame()
     setflag(C.FLAG_SYS_POKEMON_GET)
-    givemon(C.SPECIES_MEWTWO, 100, C.MOVE_PSYCHIC)
+    givemon(C.SPECIES_MEWTWO, 100, C.MOVE_SWIFT, C.MOVE_PSYCHIC) -- Swift: 20 PP and never misses
     givemon(C.SPECIES_BLISSEY, 100, C.MOVE_SURF, C.MOVE_CUT, C.MOVE_STRENGTH, C.MOVE_FLASH)
     setflag(C.FLAG_BADGE01_GET); setflag(C.FLAG_BADGE05_GET)
     setvar(C.VAR_KANTO_STARTER, 1)
