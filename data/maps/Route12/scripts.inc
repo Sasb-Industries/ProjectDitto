@@ -1,9 +1,84 @@
+@ Project Ditto: Snorlax, hand-scripted from FireRed (Route12_EventScript_Snorlax; kanto_scripting.md, area 5).
+@ Needs the POKe FLUTE (area 4 gives it; the item is checked, so either source works). Like FireRed,
+@ it is gone for good once woken: beaten, caught or run from. FLAG_SYS_CTRL_OBJ_DELETE is set
+@ during the battle so OnResume removes the sprite when the field comes back.
+Route12_MapScripts::
+	map_script MAP_SCRIPT_ON_RESUME, Route12_OnResume
+	.byte 0
+
+Route12_OnResume::
+	call_if_set FLAG_SYS_CTRL_OBJ_DELETE, Route12_EventScript_RemoveSnorlax
+	end
+
+Route12_EventScript_RemoveSnorlax::
+	removeobject VAR_LAST_TALKED
+	return
+
+Route12_EventScript_Snorlax::
+	lock
+	faceplayer
+	checkitem ITEM_POKE_FLUTE
+	goto_if_eq VAR_RESULT, FALSE, Route12_EventScript_SnorlaxNoPokeFlute
+	msgbox Route12_Text_WantToUsePokeFlute, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Route12_EventScript_DontUsePokeFlute
+	message Route12_Text_PlayedPokeFlute
+	waitmessage
+	playfanfare MUS_RG_POKE_FLUTE
+	waitfanfare
+	msgbox Route12_Text_SnorlaxWokeUp
+	closemessage
+	setwildbattle SPECIES_SNORLAX, 30
+	waitse
+	playmoncry SPECIES_SNORLAX, CRY_MODE_ENCOUNTER
+	delay 40
+	waitmoncry
+	setflag FLAG_KANTO_HIDE_ROUTE_12_SNORLAX
+	setflag FLAG_SYS_CTRL_OBJ_DELETE
+	dowildbattle
+	clearflag FLAG_SYS_CTRL_OBJ_DELETE
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_WON, Route12_EventScript_FoughtSnorlax
+	goto_if_eq VAR_RESULT, B_OUTCOME_RAN, Route12_EventScript_FoughtSnorlax
+	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, Route12_EventScript_FoughtSnorlax
+	release
+	end
+
+Route12_EventScript_DontUsePokeFlute::
+	release
+	end
+
+Route12_EventScript_FoughtSnorlax::
+	msgbox Route12_Text_SnorlaxReturnedToMountains
+	release
+	end
+
+Route12_EventScript_SnorlaxNoPokeFlute::
+	msgbox Route12_Text_MonSprawledOutInSlumber
+	release
+	end
+
+Route12_Text_WantToUsePokeFlute:
+	.string "Want to use the POKé FLUTE?$"
+
+Route12_Text_PlayedPokeFlute:
+	.string "{PLAYER} played the POKé FLUTE.$"
+
+Route12_Text_SnorlaxWokeUp:
+	.string "SNORLAX woke up!\p"
+	.string "It attacked in a grumpy rage!$"
+
+Route12_Text_SnorlaxReturnedToMountains:
+	.string "SNORLAX calmed down.\n"
+	.string "It gave a huge yawn…\l"
+	.string "And returned to the mountains.$"
+
+Route12_Text_MonSprawledOutInSlumber:
+	.string "A POKéMON is sprawled out in\n"
+	.string "a deep and comfortable slumber.$"
+
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for Route12, translated by tools/ditto/import_frlg_events.py.
 @ FireRed map scripts not ported (story state): MAP_SCRIPT_ON_RESUME Route12_OnResume
-
-Route12_MapScripts::
-	.byte 0
 
 Route12_EventScript_Ned::
 	trainerbattle_single TRAINER_KANTO_FISHERMAN_NED, Route12_Text_NedIntro, Route12_Text_NedDefeat
@@ -23,11 +98,6 @@ Route12_EventScript_Hank::
 Route12_EventScript_Elliot::
 	trainerbattle_single TRAINER_KANTO_FISHERMAN_ELLIOT, Route12_Text_ElliotIntro, Route12_Text_ElliotDefeat
 	msgbox Route12_Text_ElliotPostBattle, MSGBOX_AUTOCLOSE
-	end
-
-@ Project Ditto placeholder: needs hand script (static encounter: setwildbattle; FireRed Route12_EventScript_Snorlax)
-Route12_EventScript_Snorlax::
-	msgbox Route12_Text_WantToUsePokeFlute_Placeholder, MSGBOX_NPC
 	end
 
 Route12_EventScript_Luca::
@@ -118,9 +188,6 @@ Route12_Text_ElliotDefeat:
 Route12_Text_ElliotPostBattle:
 	.string "It's all right.\n"
 	.string "Losing doesn't bug me anymore.$"
-
-Route12_Text_WantToUsePokeFlute_Placeholder:
-	.string "Want to use the POKé FLUTE?$"
 
 Route12_Text_LucaIntro:
 	.string "Electricity is my specialty.\p"
