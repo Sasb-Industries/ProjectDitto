@@ -823,6 +823,54 @@ struct MultichoiceListStruct
     u8 count;
 };
 
+// Project Ditto: Kanto area 4 (Celadon Dept. Store roof, Game Corner, Rocket Hideout),
+// FireRed's lists and strings.
+static const u8 sText_KantoFreshWater[] = _("FRESH WATER");
+static const u8 sText_KantoSodaPop[] = _("SODA POP");
+static const u8 sText_KantoLemonade[] = _("LEMONADE");
+static const u8 sText_Kanto50Coins[] = _("{FONT_SMALL} 50 COINS{CLEAR_TO 0x45}¥1,000");
+static const u8 sText_Kanto500Coins[] = _("{FONT_SMALL}500 COINS{CLEAR_TO 0x40}¥10,000");
+static const u8 sText_KantoAbra180[] = _("ABRA{CLEAR_TO 0x55}{FONT_SMALL} 180 COINS");
+static const u8 sText_KantoClefairy500[] = _("CLEFAIRY{CLEAR_TO 0x55}{FONT_SMALL} 500 COINS");
+static const u8 sText_KantoDratini2800[] = _("DRATINI{CLEAR_TO 0x4B}{FONT_SMALL} 2,800 COINS");
+static const u8 sText_KantoScyther5500[] = _("SCYTHER{CLEAR_TO 0x4B}{FONT_SMALL} 5,500 COINS");
+static const u8 sText_KantoPorygon9999[] = _("PORYGON{CLEAR_TO 0x4B}{FONT_SMALL} 9,999 COINS");
+static const u8 sText_KantoTm13[] = _("TM13{CLEAR_TO 0x48}{FONT_SMALL}4,000 COINS");
+static const u8 sText_KantoTm23[] = _("TM23{CLEAR_TO 0x48}{FONT_SMALL}3,500 COINS");
+static const u8 sText_KantoTm24[] = _("TM24{CLEAR_TO 0x48}{FONT_SMALL}4,000 COINS");
+static const u8 sText_KantoTm30[] = _("TM30{CLEAR_TO 0x48}{FONT_SMALL}4,500 COINS");
+static const u8 sText_KantoTm35[] = _("TM35{CLEAR_TO 0x48}{FONT_SMALL}4,000 COINS");
+static const u8 sText_KantoSmokeBall[] = _("SMOKE BALL{CLEAR_TO 0x5A}{FONT_SMALL}800 COINS");
+static const u8 sText_KantoMiracleSeed[] = _("MIRACLE SEED{CLEAR_TO 0x50}{FONT_SMALL}1,000 COINS");
+static const u8 sText_KantoCharcoal[] = _("CHARCOAL{CLEAR_TO 0x50}{FONT_SMALL}1,000 COINS");
+static const u8 sText_KantoMysticWater[] = _("MYSTIC WATER{CLEAR_TO 0x50}{FONT_SMALL}1,000 COINS");
+static const u8 sText_KantoYellowFlute[] = _("YELLOW FLUTE{CLEAR_TO 0x50}{FONT_SMALL}1,600 COINS");
+static const u8 sText_KantoNoThanks[] = _("NO THANKS");
+static const u8 sText_KantoB1F[] = _("B1F");
+static const u8 sText_KantoB2F[] = _("B2F");
+static const u8 sText_KantoB4F[] = _("B4F");
+
+static const struct MenuAction MultichoiceList_KantoThirstyGirlFreshWater[] = {{sText_KantoFreshWater}, {gText_Exit}};
+static const struct MenuAction MultichoiceList_KantoThirstyGirlSodaPop[] = {{sText_KantoSodaPop}, {gText_Exit}};
+static const struct MenuAction MultichoiceList_KantoThirstyGirlFreshWaterSodaPop[] = {{sText_KantoFreshWater}, {sText_KantoSodaPop}, {gText_Exit}};
+static const struct MenuAction MultichoiceList_KantoThirstyGirlLemonade[] = {{sText_KantoLemonade}, {gText_Exit}};
+static const struct MenuAction MultichoiceList_KantoThirstyGirlFreshWaterLemonade[] = {{sText_KantoFreshWater}, {sText_KantoLemonade}, {gText_Exit}};
+static const struct MenuAction MultichoiceList_KantoThirstyGirlSodaPopLemonade[] = {{sText_KantoSodaPop}, {sText_KantoLemonade}, {gText_Exit}};
+static const struct MenuAction MultichoiceList_KantoThirstyGirlAll[] = {{sText_KantoFreshWater}, {sText_KantoSodaPop}, {sText_KantoLemonade}, {gText_Exit}};
+static const struct MenuAction MultichoiceList_KantoGameCornerCoins[] = {{sText_Kanto50Coins}, {sText_Kanto500Coins}, {gText_Exit}};
+static const struct MenuAction MultichoiceList_KantoGameCornerPokemonPrizes[] = {
+    {sText_KantoAbra180}, {sText_KantoClefairy500}, {sText_KantoDratini2800},
+    {sText_KantoScyther5500}, {sText_KantoPorygon9999}, {sText_KantoNoThanks},
+};
+static const struct MenuAction MultichoiceList_KantoGameCornerTmPrizes[] = {
+    {sText_KantoTm13}, {sText_KantoTm23}, {sText_KantoTm24}, {sText_KantoTm30}, {sText_KantoTm35}, {sText_KantoNoThanks},
+};
+static const struct MenuAction MultichoiceList_KantoGameCornerItemPrizes[] = {
+    {sText_KantoSmokeBall}, {sText_KantoMiracleSeed}, {sText_KantoCharcoal},
+    {sText_KantoMysticWater}, {sText_KantoYellowFlute}, {sText_KantoNoThanks},
+};
+static const struct MenuAction MultichoiceList_KantoRocketHideoutElevator[] = {{sText_KantoB1F}, {sText_KantoB2F}, {sText_KantoB4F}, {gText_Exit}};
+
 static const struct MultichoiceListStruct sMultichoiceLists[] =
 {
     [MULTI_BRINEY_ON_DEWFORD]          = MULTICHOICE(MultichoiceList_BrineyOnDewford),
@@ -943,6 +991,18 @@ static const struct MultichoiceListStruct sMultichoiceLists[] =
     [MULTI_DITTO_RAILWAY_FROM_SAFFRON]   = MULTICHOICE(MultichoiceList_DittoRailwayFromSaffron),
     [MULTI_DITTO_RAILWAY_FROM_MAUVILLE]  = MULTICHOICE(MultichoiceList_DittoRailwayFromMauville),
     [MULTI_DITTO_BILLS_EEVEELUTIONS]     = MULTICHOICE(MultichoiceList_DittoBillsEeveelutions),
+    [MULTI_KANTO_THIRSTY_GIRL_FRESH_WATER]                   = MULTICHOICE(MultichoiceList_KantoThirstyGirlFreshWater),
+    [MULTI_KANTO_THIRSTY_GIRL_SODA_POP]                      = MULTICHOICE(MultichoiceList_KantoThirstyGirlSodaPop),
+    [MULTI_KANTO_THIRSTY_GIRL_FRESH_WATER_SODA_POP]          = MULTICHOICE(MultichoiceList_KantoThirstyGirlFreshWaterSodaPop),
+    [MULTI_KANTO_THIRSTY_GIRL_LEMONADE]                      = MULTICHOICE(MultichoiceList_KantoThirstyGirlLemonade),
+    [MULTI_KANTO_THIRSTY_GIRL_FRESH_WATER_LEMONADE]          = MULTICHOICE(MultichoiceList_KantoThirstyGirlFreshWaterLemonade),
+    [MULTI_KANTO_THIRSTY_GIRL_SODA_POP_LEMONADE]             = MULTICHOICE(MultichoiceList_KantoThirstyGirlSodaPopLemonade),
+    [MULTI_KANTO_THIRSTY_GIRL_FRESH_WATER_SODA_POP_LEMONADE] = MULTICHOICE(MultichoiceList_KantoThirstyGirlAll),
+    [MULTI_KANTO_GAME_CORNER_COINS]                          = MULTICHOICE(MultichoiceList_KantoGameCornerCoins),
+    [MULTI_KANTO_GAME_CORNER_POKEMON_PRIZES]                 = MULTICHOICE(MultichoiceList_KantoGameCornerPokemonPrizes),
+    [MULTI_KANTO_GAME_CORNER_TM_PRIZES]                      = MULTICHOICE(MultichoiceList_KantoGameCornerTmPrizes),
+    [MULTI_KANTO_GAME_CORNER_ITEM_PRIZES]                    = MULTICHOICE(MultichoiceList_KantoGameCornerItemPrizes),
+    [MULTI_KANTO_ROCKET_HIDEOUT_ELEVATOR]                    = MULTICHOICE(MultichoiceList_KantoRocketHideoutElevator),
 };
 
 const u8 *const gStdStrings[] =

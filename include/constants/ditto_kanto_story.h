@@ -54,6 +54,7 @@
 #define FLAG_KANTO_STORY_VERMILION_AIDE_TALKED  KANTO_STORY_FLAG(98)  // Oak's aide in Vermilion has spoken (he then leaves)
 
 // ---- Area 4: Routes 9-10, Rock Tunnel, Lavender, Routes 7-8, Celadon, Rocket Hideout, Pokemon Tower (136-175) ----
+#define FLAG_KANTO_STORY_MAROWAK_CALMED         KANTO_STORY_FLAG(136) // FireRed VAR_MAP_SCENE_POKEMON_TOWER_6F: the Marowak ghost is laid to rest
 
 // ---- Area 5: Routes 12-18, Fuchsia, Safari Zone (176-215) ----
 

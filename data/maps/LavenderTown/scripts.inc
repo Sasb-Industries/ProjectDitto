@@ -1,14 +1,36 @@
+@ Project Ditto: hand-scripted from FireRed (kanto_scripting.md, area 4).
+LavenderTown_EventScript_LittleGirl::
+	lock
+	faceplayer
+	msgbox LavenderTown_Text_DoYouBelieveInGhosts, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, LavenderTown_EventScript_LittleGirlBelieve
+	msgbox LavenderTown_Text_JustImaginingWhiteHand, MSGBOX_DEFAULT
+	release
+	end
+
+LavenderTown_EventScript_LittleGirlBelieve::
+	msgbox LavenderTown_Text_SoThereAreBelievers, MSGBOX_DEFAULT
+	release
+	end
+
+LavenderTown_Text_DoYouBelieveInGhosts:
+	.string "Do you believe in ghosts?$"
+
+LavenderTown_Text_JustImaginingWhiteHand:
+	.string "Hahaha, I guess not.\p"
+	.string "That white hand on your shoulder…\n"
+	.string "I'm just imagining it.$"
+
+LavenderTown_Text_SoThereAreBelievers:
+	.string "Really?\n"
+	.string "So there are believers…$"
+
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for LavenderTown, translated by tools/ditto/import_frlg_events.py.
 @ FireRed map scripts not ported (story state): MAP_SCRIPT_ON_TRANSITION LavenderTown_OnTransition
 
 LavenderTown_MapScripts::
 	.byte 0
-
-@ Project Ditto placeholder: needs hand script (depends on story state: goto_if_eq; FireRed LavenderTown_EventScript_LittleGirl)
-LavenderTown_EventScript_LittleGirl::
-	msgbox LavenderTown_Text_DoYouBelieveInGhosts_Placeholder, MSGBOX_NPC
-	end
 
 LavenderTown_EventScript_WorkerM::
 	msgbox LavenderTown_Text_TownKnownAsMonGraveSite, MSGBOX_NPC
@@ -33,9 +55,6 @@ LavenderTown_EventScript_PokemonTowerSign::
 LavenderTown_EventScript_VolunteerHouseSign::
 	msgbox LavenderTown_Text_VolunteerPokemonHouse, MSGBOX_SIGN
 	end
-
-LavenderTown_Text_DoYouBelieveInGhosts_Placeholder:
-	.string "Do you believe in ghosts?$"
 
 LavenderTown_Text_TownKnownAsMonGraveSite:
 	.string "This town is known as the grave\n"

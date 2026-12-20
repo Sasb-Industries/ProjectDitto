@@ -129,6 +129,20 @@
 
 // Project Ditto: Bill's PC list on Route 25 (EEVEE, FLAREON, JOLTEON, VAPOREON, EXIT)
 #define MULTI_DITTO_BILLS_EEVEELUTIONS     130
+// Project Ditto: Kanto area 4 (Celadon, Rocket Hideout), FireRed's lists. Ids from 140 so
+// other areas' additions do not collide.
+#define MULTI_KANTO_THIRSTY_GIRL_FRESH_WATER                   140
+#define MULTI_KANTO_THIRSTY_GIRL_SODA_POP                      141
+#define MULTI_KANTO_THIRSTY_GIRL_FRESH_WATER_SODA_POP          142
+#define MULTI_KANTO_THIRSTY_GIRL_LEMONADE                      143
+#define MULTI_KANTO_THIRSTY_GIRL_FRESH_WATER_LEMONADE          144
+#define MULTI_KANTO_THIRSTY_GIRL_SODA_POP_LEMONADE             145
+#define MULTI_KANTO_THIRSTY_GIRL_FRESH_WATER_SODA_POP_LEMONADE 146
+#define MULTI_KANTO_GAME_CORNER_COINS                          147
+#define MULTI_KANTO_GAME_CORNER_POKEMON_PRIZES                 148
+#define MULTI_KANTO_GAME_CORNER_TM_PRIZES                      149
+#define MULTI_KANTO_GAME_CORNER_ITEM_PRIZES                    150
+#define MULTI_KANTO_ROCKET_HIDEOUT_ELEVATOR                    151
 
 // Lilycove SS Tidal Multichoice Selections
 #define SSTIDAL_SELECTION_SLATEPORT        0

@@ -1,3 +1,27 @@
+@ Project Ditto: hand-scripted from FireRed (kanto_scripting.md, area 4).
+@ The purified zone in the middle of 5F heals the party on the way in.
+PokemonTower_5F_EventScript_PurifiedZone::
+	lockall
+	fadescreen FADE_TO_WHITE
+	special HealPlayerParty
+	fadescreen FADE_FROM_WHITE
+	msgbox PokemonTower_5F_Text_PurifiedZoneMonsFullyHealed, MSGBOX_DEFAULT
+	setvar VAR_TEMP_1, 1
+	releaseall
+	end
+
+PokemonTower_5F_EventScript_ExitPurifiedZone::
+	lockall
+	setvar VAR_TEMP_1, 0
+	releaseall
+	end
+
+PokemonTower_5F_Text_PurifiedZoneMonsFullyHealed:
+	.string "Entered the purified and protected\n"
+	.string "zone.\p"
+	.string "{PLAYER}'s POKéMON were fully\n"
+	.string "healed.$"
+
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for PokemonTower_5F, translated by tools/ditto/import_frlg_events.py.
 @ FireRed trigger not placed: (10, 8) VAR_TEMP_1 == 0 -> PokemonTower_5F_EventScript_PurifiedZone
