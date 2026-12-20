@@ -98,19 +98,15 @@ Merged into `kanto-first-visit` so far (each built, importer re-run a no-op, ful
 - **Badge texts** still name FireRed's field moves (Misty's says it allows CUT); area 4 dropped Erika's Strength line. Reword all Kanto badge texts to this game's field-move table? (Likely yes; not done yet.)
 - **Route 5 daycare** stays a stub unless Emerald's daycare is wanted there.
 - **S.S. Anne departure** has no wake or smoke (needs FireRed graphics). Later art pass?
-- **How much of Kanto's order to enforce** (the biggest open question). The player arrives able to Cut and Surf, which opens most of Kanto at once (above). Options: (A) accept it, with levels as the soft wall (design.md: late areas are hard if reached early) and the hard gates that already hold; (B) close the main bypass points with FireRed-style blockers (Diglett's Cave, Route 6's pond, the Route 9/10 and Route 8 cut trees, Route 12's water), which kanto_gates.md lists and the checker can test with `--close-map`/`--close-tile`; (C) something in between, e.g. enforce Brock → Misty → Surge and leave the rest open.
 - **Diglett's Cave bypass** (above): block it before Brock and Misty, or leave it?
 - **Route 12 Snorlax surf bypass** (above): close it with blockers, or leave it?
-- **Pallet house and Mom.** The player is from Littleroot: whose house is it in Pallet, and is anyone there?
 - **Daisy's Town Map:** keep (there is no Kanto town map yet), or give something else?
 - **Running Shoes substitute:** 2 Rare Candies from Oak's aide. OK?
 - **Safari Zone stand-in:** (A) reuse Emerald's own Safari mode (30 balls, step limit, Safari battle menu) with a small Kanto time-up script, (B) free walk-in as now, (C) a ¥500 fee and nothing else.
 - **Strength and the Gold Teeth:** restore FireRed's fetch quest for the warden's HM04 (Kanto badge 5 still needed to use it), or keep the skeleton's direct gift?
 - **Cycling Road:** force the bike as FireRed does (needs an engine rule), or leave it walkable?
 - **Late Route 22 rival** (eight badges): belongs to the Kanto return; not scripted yet.
-- **Seafoam's boulder-and-current puzzle** is a stub; the crossing works and route.md puts Articuno on the Rock Climb return. Build the puzzle with the return visit?
 - **The second Hitmon.** The Dojo keeps FireRed's either/or; like the second fossil, the other needs a later source.
-- **Blacking out before any Kanto Pokémon Center** returns the player to their last Hoenn center (Kanto centers set the respawn point on entry). FireRed's respawn is the player's house in Pallet, which waits on the Pallet house question.
 
 Answered 2026-12-19 and recorded in design.md and route.md: the railway waits for Indigo (built: Route 135 now also needs `FLAG_DITTO_INDIGO_CLEARED`); Route 27's ledge stays; the Kanto starter is level 30 in its middle form; Kanto battles, wild ones included, use FireRed's music; the hand-built Kanto teams are accepted for now.
 
