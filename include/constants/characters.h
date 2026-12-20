@@ -262,6 +262,7 @@
 #define PLACEHOLDER_ID_MAXIE         0xB
 #define PLACEHOLDER_ID_KYOGRE        0xC
 #define PLACEHOLDER_ID_GROUDON       0xD
+#define PLACEHOLDER_ID_KANTO_RIVAL   0xE // Project Ditto: the Kanto rival's saved name
 
 // battle placeholders are located in battle_message.h
 

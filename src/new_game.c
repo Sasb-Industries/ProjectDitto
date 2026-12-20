@@ -1,4 +1,5 @@
 #include "global.h"
+#include "string_util.h"
 #include "new_game.h"
 #include "random.h"
 #include "pokemon.h"
@@ -189,6 +190,7 @@ void NewGameInitData(void)
     InitEasyChatPhrases();
     SetMauvilleOldMan();
     InitDewfordTrend();
+    SetDefaultKantoRivalName();
     ResetFanClub();
     ResetLotteryCorner();
     WarpToTruck();

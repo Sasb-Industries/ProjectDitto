@@ -952,6 +952,7 @@ struct SaveBlock1
     /*0x3D64*/ struct TrainerHillSave trainerHill;
     /*0x3D70*/ struct WaldaPhrase waldaPhrase;
     u16 questionnaireWords[NUM_QUESTIONNAIRE_WORDS]; // Lilycove questionnaire; was in mysteryGift
+    u8 kantoRivalName[PLAYER_NAME_LENGTH + 1]; // Project Ditto: the Kanto rival's name, chosen by the player ({KANTO_RIVAL})
 };
 
 extern struct SaveBlock1 *gSaveBlock1Ptr;
