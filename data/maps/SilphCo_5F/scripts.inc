@@ -1,9 +1,71 @@
+@ Project Ditto: hand-scripted from FireRed (kanto_scripting.md, area 6). Card-key doors: the doors
+@ not yet unlocked are closed when the floor loads (shared code in data/scripts/ditto_silph.inc).
+SilphCo_5F_MapScripts::
+	map_script MAP_SCRIPT_ON_LOAD, SilphCo_5F_OnLoad
+	.byte 0
+
+SilphCo_5F_OnLoad::
+	call_if_unset FLAG_KANTO_STORY_SILPH_5F_DOOR_1, SilphCo_EventScript_Close5F1
+	call_if_unset FLAG_KANTO_STORY_SILPH_5F_DOOR_2, SilphCo_EventScript_Close5F2
+	call_if_unset FLAG_KANTO_STORY_SILPH_5F_DOOR_3, SilphCo_EventScript_Close5F3
+	end
+
+SilphCo_5F_EventScript_Door1::
+	lockall
+	goto_if_set FLAG_KANTO_STORY_SILPH_5F_DOOR_1, SilphCo_EventScript_DoorAlreadyOpen
+	goto_if_unset FLAG_KANTO_ITEM_SILPH_CO_5F_CARD_KEY, SilphCo_EventScript_NeedCardKey
+	call SilphCo_EventScript_CardKeyOpensDoor
+	call SilphCo_EventScript_Open5F1
+	setflag FLAG_KANTO_STORY_SILPH_5F_DOOR_1
+	goto SilphCo_EventScript_DoorOpened
+	end
+
+SilphCo_5F_EventScript_Door2::
+	lockall
+	goto_if_set FLAG_KANTO_STORY_SILPH_5F_DOOR_2, SilphCo_EventScript_DoorAlreadyOpen
+	goto_if_unset FLAG_KANTO_ITEM_SILPH_CO_5F_CARD_KEY, SilphCo_EventScript_NeedCardKey
+	call SilphCo_EventScript_CardKeyOpensDoor
+	call SilphCo_EventScript_Open5F2
+	setflag FLAG_KANTO_STORY_SILPH_5F_DOOR_2
+	goto SilphCo_EventScript_DoorOpened
+	end
+
+SilphCo_5F_EventScript_Door3::
+	lockall
+	goto_if_set FLAG_KANTO_STORY_SILPH_5F_DOOR_3, SilphCo_EventScript_DoorAlreadyOpen
+	goto_if_unset FLAG_KANTO_ITEM_SILPH_CO_5F_CARD_KEY, SilphCo_EventScript_NeedCardKey
+	call SilphCo_EventScript_CardKeyOpensDoor
+	call SilphCo_EventScript_Open5F3
+	setflag FLAG_KANTO_STORY_SILPH_5F_DOOR_3
+	goto SilphCo_EventScript_DoorOpened
+	end
+
+@ Workers who talk differently once SILPH is cleared (FireRed's VAR_MAP_SCENE_SILPH_CO_11F >= 1).
+SilphCo_5F_EventScript_WorkerM::
+	lock
+	faceplayer
+	goto_if_set FLAG_KANTO_STORY_SILPH_CLEARED, SilphCo_5F_EventScript_WorkerMRocketsGone
+	msgbox SilphCo_5F_Text_RocketsInUproarAboutIntruder
+	release
+	end
+
+SilphCo_5F_EventScript_WorkerMRocketsGone::
+	msgbox SilphCo_5F_Text_YoureOurHeroThankYou
+	release
+	end
+
+SilphCo_5F_Text_RocketsInUproarAboutIntruder:
+	.string "TEAM ROCKET is in an uproar over\n"
+	.string "some intruder.\p"
+	.string "That's you, right?$"
+
+SilphCo_5F_Text_YoureOurHeroThankYou:
+	.string "TEAM ROCKET took off!\n"
+	.string "You're our hero! Thank you!$"
+
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for SilphCo_5F, translated by tools/ditto/import_frlg_events.py.
 @ FireRed map scripts not ported (story state): MAP_SCRIPT_ON_LOAD SilphCo_5F_OnLoad
-
-SilphCo_5F_MapScripts::
-	.byte 0
 
 SilphCo_5F_EventScript_Grunt2::
 	trainerbattle_single TRAINER_KANTO_TEAM_ROCKET_GRUNT_29, SilphCo_5F_Text_Grunt2Intro, SilphCo_5F_Text_Grunt2Defeat
@@ -13,11 +75,6 @@ SilphCo_5F_EventScript_Grunt2::
 SilphCo_5F_EventScript_Dalton::
 	trainerbattle_single TRAINER_KANTO_JUGGLER_DALTON, SilphCo_5F_Text_DaltonIntro, SilphCo_5F_Text_DaltonDefeat
 	msgbox SilphCo_5F_Text_DaltonPostBattle, MSGBOX_AUTOCLOSE
-	end
-
-@ Project Ditto placeholder: needs hand script (depends on story state: goto_if_ge; FireRed SilphCo_5F_EventScript_WorkerM)
-SilphCo_5F_EventScript_WorkerM::
-	msgbox SilphCo_5F_Text_RocketsInUproarAboutIntruder_Placeholder, MSGBOX_NPC
 	end
 
 SilphCo_5F_EventScript_Beau::
@@ -47,21 +104,6 @@ SilphCo_5F_EventScript_Scientist::
 	faceplayer
 	msgbox SilphCo_5F_Text_RocketBossLookingForStrongMons
 	release
-	end
-
-@ Project Ditto placeholder: needs hand script (changes the map: special DrawWholeMapView; FireRed SilphCo_5F_EventScript_Door1)
-SilphCo_5F_EventScript_Door1::
-	msgbox SilphCo_5F_Text_TheDoorIsOpen_Placeholder, MSGBOX_SIGN
-	end
-
-@ Project Ditto placeholder: needs hand script (changes the map: special DrawWholeMapView; FireRed SilphCo_5F_EventScript_Door2)
-SilphCo_5F_EventScript_Door2::
-	msgbox SilphCo_5F_Text_TheDoorIsOpen_Placeholder, MSGBOX_SIGN
-	end
-
-@ Project Ditto placeholder: needs hand script (changes the map: special DrawWholeMapView; FireRed SilphCo_5F_EventScript_Door3)
-SilphCo_5F_EventScript_Door3::
-	msgbox SilphCo_5F_Text_TheDoorIsOpen_Placeholder, MSGBOX_SIGN
 	end
 
 SilphCo_5F_EventScript_PokemonReport3::
@@ -103,10 +145,6 @@ SilphCo_5F_Text_DaltonPostBattle:
 	.string "You're only on 5F.\n"
 	.string "It's a long way to my BOSS!$"
 
-SilphCo_5F_Text_RocketsInUproarAboutIntruder_Placeholder:
-	.string "TEAM ROCKET is in an uproar over\n"
-	.string "some intruder.$"
-
 SilphCo_5F_Text_BeauIntro:
 	.string "We study POKé BALL technology on\n"
 	.string "this floor.$"
@@ -137,9 +175,6 @@ SilphCo_5F_Text_RocketBossLookingForStrongMons:
 	.string "strong POKéMON.\p"
 	.string "I hope our PRESIDENT managed to\n"
 	.string "avoid trouble…$"
-
-SilphCo_5F_Text_TheDoorIsOpen_Placeholder:
-	.string "The door is open…$"
 
 SilphCo_5F_Text_SomeMonsEvolveWhenTraded:
 	.string "It's a POKéMON REPORT!\p"

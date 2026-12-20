@@ -1,0 +1,37 @@
+-- Saffron Gym: SABRINA is a real battle. Beating her gives the MARSHBADGE and TM04 (CALM
+-- MIND) once, marks the gym's trainers beaten, and a second talk gives nothing more.
+test(function()
+    newgame()
+    keBeatKantoTrainers()
+    clearflag(ka4Flag("TRAINER_KANTO_LEADER_SABRINA"))
+    clearflag(ka4Flag("TRAINER_KANTO_PSYCHIC_JOHAN"))
+    clearflag(C.FLAG_BADGE_KANTO_6_GET)
+    clearflag(C.FLAG_KANTO_STORY_GOT_TM04_FROM_SABRINA)
+    clearparty()
+    ka4Lead(C.SPECIES_MEWTWO, C.MOVE_THUNDERBOLT) -- her Psychic team resists Psychic, and Ghost misses Girafarig
+    warp(C.MAP_SAFFRON_CITY_GYM, 14, 14)
+    expect(go(14, 12), "walked to below SABRINA (" .. where() .. ")")
+    face(KEY.UP)
+    interact()
+    shot("ka6_sabrina_intro")
+    local fought = ka4Fight()
+    shot("ka6_sabrina_fight_end")
+    expect(fought, "SABRINA's battle started and was won (" .. where() .. ")")
+    for _ = 1, 40 do
+        if hascontrol() then break end
+        hold(KEY.B, 4); wait(14)
+    end
+    wait(60)
+    shot("ka6_sabrina_after")
+    expect(flag(C.FLAG_BADGE_KANTO_6_GET), "the MARSHBADGE is set")
+    expect(flag(C.FLAG_KANTO_STORY_DEFEATED_SABRINA), "FLAG_KANTO_STORY_DEFEATED_SABRINA is set")
+    expect(ka4Count(C.ITEM_TM04) == 1, "TM04 received (" .. ka4Count(C.ITEM_TM04) .. ")")
+    expect(flag(C.FLAG_KANTO_STORY_GOT_TM04_FROM_SABRINA), "the TM04 flag is set")
+    expect(flag(ka4Flag("TRAINER_KANTO_LEADER_SABRINA")), "SABRINA counts as beaten")
+    expect(flag(ka4Flag("TRAINER_KANTO_PSYCHIC_JOHAN")), "her gym trainers count as beaten")
+    interact()
+    shot("ka6_sabrina_second_talk")
+    expect(not ktrInBattle(), "no second battle")
+    expect(dismiss() > 0 and hascontrol(), "SABRINA speaks again")
+    expect(ka4Count(C.ITEM_TM04) == 1, "no second TM04")
+end)

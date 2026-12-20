@@ -5,6 +5,10 @@ const u32 gBattleTextboxTiles[] = INCGFX_U32("graphics/battle_interface/textbox.
 const u32 gBattleTextboxPalette[] = INCGFX_U32("graphics/battle_interface/textbox.gbapal", ".lz");
 const u32 gBattleTextboxTilemap[] = INCGFX_U32("graphics/battle_interface/textbox_map.bin", ".lz");
 
+// Project Ditto: the unidentified GHOST of FireRed's Pokémon Tower.
+const u32 gGhostFrontPic[] = INCGFX_U32("graphics/pokemon/ghost/front.png", ".4bpp.lz");
+const u32 gGhostPalette[] = INCGFX_U32("graphics/pokemon/ghost/front.png", ".gbapal.lz");
+
 const u32 gMonStillFrontPic_CircledQuestionMark[] = INCGFX_U32("graphics/pokemon/question_mark/circled/front.png", ".4bpp.lz");
 const u32 gMonBackPic_CircledQuestionMark[] = INCGFX_U32("graphics/pokemon/question_mark/circled/back.png", ".4bpp.lz");
 const u32 gMonPalette_CircledQuestionMark[] = INCGFX_U32("graphics/pokemon/question_mark/circled/normal.pal", ".gbapal.lz");

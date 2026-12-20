@@ -386,3 +386,8 @@ enum BattlerId
 #define HP_EMPTY_SLOT 0xFFFF
 
 #endif // GUARD_CONSTANTS_BATTLE_H
+
+// Project Ditto: flags of a TRAINER_BATTLE_EARLY_RIVAL battle (FireRed). Without HEAL_AFTER, losing whites out.
+// FireRed's RIVAL_BATTLE_TUTORIAL (3) also sets its first-battle tutorial; that is not ported, so only bit 0 matters.
+#define RIVAL_BATTLE_HEAL_AFTER  1
+#define RIVAL_BATTLE_TUTORIAL    3

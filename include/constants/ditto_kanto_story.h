@@ -64,6 +64,38 @@
 #define FLAG_KANTO_STORY_GOT_TM06_FROM_KOGA     KANTO_STORY_FLAG(176)  // FireRed's FLAG_GOT_TM06_FROM_KOGA (not in the generated flags)
 
 // ---- Area 6: Saffron, Silph Co. (216-255) ----
+// FireRed's Silph Co. card-key door flags (FLAG_SILPH_*_DOOR*), set when a door has been opened.
+// FireRed's VAR_MAP_SCENE_SILPH_CO_11F (Giovanni beaten, Rockets gone) is FLAG_KANTO_STORY_SILPH_CLEARED.
+#define FLAG_KANTO_STORY_SILPH_2F_DOOR_1             KANTO_STORY_FLAG(216)
+#define FLAG_KANTO_STORY_SILPH_2F_DOOR_2             KANTO_STORY_FLAG(217)
+#define FLAG_KANTO_STORY_SILPH_3F_DOOR_1             KANTO_STORY_FLAG(218)
+#define FLAG_KANTO_STORY_SILPH_3F_DOOR_2             KANTO_STORY_FLAG(219)
+#define FLAG_KANTO_STORY_SILPH_4F_DOOR_1             KANTO_STORY_FLAG(220)
+#define FLAG_KANTO_STORY_SILPH_4F_DOOR_2             KANTO_STORY_FLAG(221)
+#define FLAG_KANTO_STORY_SILPH_5F_DOOR_1             KANTO_STORY_FLAG(222)
+#define FLAG_KANTO_STORY_SILPH_5F_DOOR_2             KANTO_STORY_FLAG(223)
+#define FLAG_KANTO_STORY_SILPH_5F_DOOR_3             KANTO_STORY_FLAG(224)
+#define FLAG_KANTO_STORY_SILPH_6F_DOOR               KANTO_STORY_FLAG(225)
+#define FLAG_KANTO_STORY_SILPH_7F_DOOR_1             KANTO_STORY_FLAG(226)
+#define FLAG_KANTO_STORY_SILPH_7F_DOOR_2             KANTO_STORY_FLAG(227)
+#define FLAG_KANTO_STORY_SILPH_7F_DOOR_3             KANTO_STORY_FLAG(228)
+#define FLAG_KANTO_STORY_SILPH_8F_DOOR               KANTO_STORY_FLAG(229)
+#define FLAG_KANTO_STORY_SILPH_9F_DOOR_1             KANTO_STORY_FLAG(230)
+#define FLAG_KANTO_STORY_SILPH_9F_DOOR_2             KANTO_STORY_FLAG(231)
+#define FLAG_KANTO_STORY_SILPH_9F_DOOR_3             KANTO_STORY_FLAG(232)
+#define FLAG_KANTO_STORY_SILPH_9F_DOOR_4             KANTO_STORY_FLAG(233)
+#define FLAG_KANTO_STORY_SILPH_10F_DOOR              KANTO_STORY_FLAG(234)
+#define FLAG_KANTO_STORY_SILPH_11F_DOOR              KANTO_STORY_FLAG(235)
+#define FLAG_KANTO_STORY_DEFEATED_SABRINA            KANTO_STORY_FLAG(236) // FireRed's FLAG_DEFEATED_SABRINA
+#define FLAG_KANTO_STORY_GOT_TM04_FROM_SABRINA       KANTO_STORY_FLAG(237) // FireRed's FLAG_GOT_TM04_FROM_SABRINA
+// Vars 24-27 are area 6's:
+//   VAR_KANTO_STORY_SILPH_7F_RIVAL  FireRed's VAR_MAP_SCENE_SILPH_CO_7F: 0 rival waiting, 1 beaten.
+//   VAR_KANTO_STORY_DOJO_SCENE      FireRed's VAR_MAP_SCENE_SAFFRON_CITY_DOJO: 1 once the master has turned to the player.
+#define VAR_KANTO_STORY_SILPH_7F_RIVAL          (DITTO_VARS_START + 24)
+#define VAR_KANTO_STORY_DOJO_SCENE              (DITTO_VARS_START + 25)
+//   VAR_KANTO_STORY_SILPH_11F       FireRed's VAR_MAP_SCENE_SILPH_CO_11F, trigger half only: 0 Giovanni waiting, 1 beaten
+//                                   (the Rockets-gone dialogue reads FLAG_KANTO_STORY_SILPH_CLEARED).
+#define VAR_KANTO_STORY_SILPH_11F               (DITTO_VARS_START + 26)
 
 // ---- Area 7: Routes 19-20, Seafoam, Cinnabar, Mansion, Power Plant (256-295) ----
 #define FLAG_KANTO_STORY_CINNABAR_QUIZ_1        KANTO_STORY_FLAG(257)  // FireRed's FLAG_CINNABAR_GYM_QUIZ_1: quiz door 1 is open

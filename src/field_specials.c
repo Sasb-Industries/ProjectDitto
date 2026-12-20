@@ -2369,12 +2369,34 @@ void ShowScrollableMultichoice(void)
         task->tKeepOpenAfterSelect = FALSE;
         task->tTaskId = taskId;
         break;
+    case SCROLL_MULTI_KANTO_SILPH_FLOORS:
+        task->tMaxItemsOnScreen = MAX_SCROLL_MULTI_ON_SCREEN;
+        task->tNumItems = 12;
+        task->tLeft = 1;
+        task->tTop = 1;
+        task->tWidth = 5;
+        task->tHeight = 12;
+        task->tKeepOpenAfterSelect = FALSE;
+        task->tTaskId = taskId;
+        break;
     default:
         gSpecialVar_Result = MULTI_B_PRESSED;
         DestroyTask(taskId);
         break;
     }
 }
+
+static const u8 sText_SilphFloor11[] = _("11F");
+static const u8 sText_SilphFloor10[] = _("10F");
+static const u8 sText_SilphFloor9[] = _("9F");
+static const u8 sText_SilphFloor8[] = _("8F");
+static const u8 sText_SilphFloor7[] = _("7F");
+static const u8 sText_SilphFloor6[] = _("6F");
+static const u8 sText_SilphFloor5[] = _("5F");
+static const u8 sText_SilphFloor4[] = _("4F");
+static const u8 sText_SilphFloor3[] = _("3F");
+static const u8 sText_SilphFloor2[] = _("2F");
+static const u8 sText_SilphFloor1[] = _("1F");
 
 static const u8 *const sScrollableMultichoiceOptions[][MAX_SCROLL_MULTI_LENGTH] =
 {
@@ -2529,6 +2551,12 @@ static const u8 *const sScrollableMultichoiceOptions[][MAX_SCROLL_MULTI_LENGTH] 
         gText_Underpowered,
         gText_WhenInDanger,
         gText_Exit
+    },
+    [SCROLL_MULTI_KANTO_SILPH_FLOORS] =
+    {
+        sText_SilphFloor11, sText_SilphFloor10, sText_SilphFloor9, sText_SilphFloor8,
+        sText_SilphFloor7, sText_SilphFloor6, sText_SilphFloor5, sText_SilphFloor4,
+        sText_SilphFloor3, sText_SilphFloor2, sText_SilphFloor1, gText_Exit
     }
 };
 

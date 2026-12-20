@@ -77,6 +77,8 @@ WARP_DESTINATIONS = {
     ("PokemonMansion_1F", 7): ("MAP_POKEMON_MANSION_3F", "2"),
     ("PokemonMansion_1F", 8): ("MAP_POKEMON_MANSION_3F", "2"),
     ("PokemonMansion_2F", 4): ("MAP_POKEMON_MANSION_3F", "2"),
+    # the Silph Co. elevator (area 6)
+    ("SilphCo_Elevator", 0): ("MAP_DYNAMIC", "WARP_ID_DYNAMIC"),
 }
 
 
