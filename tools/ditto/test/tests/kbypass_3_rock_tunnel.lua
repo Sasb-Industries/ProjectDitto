@@ -1,19 +1,36 @@
--- BYPASS 3 (documents CURRENT behaviour; if Sasha closes this bypass, invert or remove it):
--- from Cerulean City east, Route 9's cut tree (2,8) and Route 10's cut tree (10,20) are all
--- that stand between the player and Rock Tunnel's entrance (no badge; Flash is a separate gate).
+-- BYPASS 3, CLOSED 2026-12-20: from Cerulean City east, Route 9's cut tree (2,8) is the only
+-- way to Route 10 and Rock Tunnel. A camper stands behind it at (3,8) until the Thunder Badge
+-- (FireRed's Cut arrives by then). Route 10's own cut tree (10,20) is the next step after.
+-- The test cuts the tree, proves the camper stops the player, reads his line, then sets the
+-- badge and walks on to Rock Tunnel's mouth.
 test(function()
     kbStart()
     warp(C.MAP_CERULEAN_CITY, 40, 18)
     expect(kbGo(47, 18), "Cerulean: walked to the east edge (" .. where() .. ")")
     step(KEY.RIGHT); wait(40)
     expect(at(C.MAP_ROUTE9), "east onto Route 9 (" .. where() .. ")")
+    local cp = keObjectAt(3, 8)
+    expect(cp ~= nil and cp.gid == keGfx("KANTO_CAMPER"), "a camper stands at (3,8)")
     expect(kbCut(2, 8), "Route 9: cut the tree at (2,8) (" .. where() .. ")")
-    shot("kbypass_3_route9_cut")
+    expect(kbGo(2, 8), "stood in the gap (" .. where() .. ")")
+    walk(KEY.RIGHT, 3)
+    local x, y = pos()
+    expect(x == 2 and y == 8, "the camper stops the player at (2,8) (" .. x .. "," .. y .. ")")
+    face(KEY.RIGHT); interact()
+    local msg = keMessage()
+    expect(msg:find("ROCK TUNNEL") and msg:find("SURGE"), "his line mentions Rock Tunnel and Lt. Surge: " .. msg)
+    wait(200); shot("kbypass_3_camper")
+    press(KEY.A, 1, 10); wait(200); shot("kbypass_3_camper_2")
+    dismiss()
+    -- the Thunder Badge: he is gone
+    setflag(C.FLAG_BADGE_KANTO_3_GET)
+    warp(C.MAP_ROUTE9, 1, 8)
+    expect(keObjectAt(3, 8) == nil, "the camper is gone")
+    expect(kbCut(2, 8), "Route 9: cut the tree at (2,8) (" .. where() .. ")")
     expect(kbGo(71, 10, {replans = 60}), "Route 9: walked east to the edge (" .. where() .. ")")
     step(KEY.RIGHT); wait(40)
     expect(at(C.MAP_ROUTE10), "east onto Route 10 (" .. where() .. ")")
     expect(kbCut(10, 20), "Route 10: cut the tree at (10,20) (" .. where() .. ")")
-    shot("kbypass_3_route10_cut")
     expect(kbGo(8, 20, {replans = 40}), "Route 10: walked to the tunnel mouth's south side (" .. where() .. ")")
     expect(kbExit(8, 19, KEY.UP, C.MAP_ROCK_TUNNEL_1F), "and into Rock Tunnel 1F (" .. where() .. ")")
     shot("kbypass_3_rock_tunnel")

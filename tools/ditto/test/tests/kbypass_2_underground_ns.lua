@@ -1,7 +1,10 @@
--- BYPASS 2 (documents CURRENT behaviour; if Sasha closes this bypass, invert or remove it):
--- from Vermilion, Surf across Route 6's pond (surf at (12,26), land at (12,22)) reaches the
--- Underground Path's south door; the path comes out on Route 5 and Cerulean City is
--- reached with no badge, before Bill, Mt. Moon or the S.S. Ticket.
+-- BYPASS 2 (still possible, now harmless; kept as proof of the mechanics): from Vermilion,
+-- Surf across Route 6's pond (surf at (12,26), land at (12,22)) reaches the Underground
+-- Path's south door; the path comes out on Route 5 and Cerulean City. Since 2026-12-20
+-- nothing reaches Vermilion before the S.S. Ticket (Route 2's Diglett's Cave pocket is
+-- guarded, see kbypass_1), and by then Route 5's south road is open anyway, so the pond
+-- skips nothing (check_kanto_gates.py: cerulean_south_road holds). The test starts in
+-- Vermilion by warp.
 test(function()
     kbStart()
     warp(C.MAP_VERMILION_CITY, 24, 3)

@@ -435,6 +435,26 @@ ROADBLOCKS = [
       "Route 16: Snorlax sleeps at (31,13) until the Poke Flute wakes it.",
       "Route16 scripts (Snorlax)",
       lambda s: not s.flag("FLAG_KANTO_HIDE_ROUTE_16_SNORLAX"), targets=["Route17"]),
+    R("route2_cave_guards",
+      "Route 2's pocket round Diglett's Cave north door: a hiker stands behind each of the two cut trees that lead in, at (18,25) "
+      "and (11,14), until the Thunder Badge (added 2026-12-20; hide flag FLAG_BADGE_KANTO_3_GET).",
+      "Route2 map.json objects, scripts Route2_EventScript_CaveGuardEast / _West",
+      lambda s: not s.flag("FLAG_BADGE_KANTO_3_GET"), targets=[]),
+    R("route9_tunnel_guard",
+      "Route 9's cut tree at (2,8), the only way east from Cerulean: a camper stands behind it at (3,8) until the Thunder Badge "
+      "(added 2026-12-20; hide flag FLAG_BADGE_KANTO_3_GET).",
+      "Route9 map.json object, script Route9_EventScript_TunnelGuard",
+      lambda s: not s.flag("FLAG_BADGE_KANTO_3_GET"), targets=["Route10", "RockTunnel_1F", "LavenderTown"]),
+    R("route12_pier_nets",
+      "Route 12, row y = 88 (four open tiles): fishermen on the pier at (8,88), (9,88) and boats with nets on the water at "
+      "(20,88), (21,88), until the Snorlax is gone (added 2026-12-20; hide flag FLAG_KANTO_HIDE_ROUTE_12_SNORLAX).",
+      "Route12 map.json objects, scripts Route12_EventScript_PierGuard / _NetBoat",
+      lambda s: not s.flag("FLAG_KANTO_HIDE_ROUTE_12_SNORLAX"), targets=["Route13", "FuchsiaCity"]),
+    R("route10_channel_boats",
+      "Route 10's water channel (x = 19-21) to the Power Plant: three boats at (19..21,30) until the Soul Badge (added 2026-12-20; "
+      "hide flag FLAG_BADGE_KANTO_5_GET).",
+      "Route10 map.json objects, script Route10_EventScript_ChannelBoat",
+      lambda s: not s.flag("FLAG_BADGE_KANTO_5_GET"), targets=["PowerPlant"]),
     R("sea_blockade",
       "Route 21 South, row y=45: boats and Rocket grunts close the channel until Giovanni is beaten at Silph Co.",
       "Route21_South map.json objects, hide flag FLAG_KANTO_STORY_HIDE_SEA_BLOCKADE",
@@ -545,7 +565,8 @@ class Search:
                 note = "surf"
             else:
                 return None
-        kind = self.obj_blocks(m2, x2, y2, e)
+        # starting Surf puts the player on the water tile, so an object there (a boat) is judged at water level
+        kind = self.obj_blocks(m2, x2, y2, ELEV_SURF if note == "surf" else e)
         if kind in ("npc",):
             return None
         if kind == "cut":
@@ -1066,26 +1087,30 @@ def self_check(world):
             got.append(f"{k}:{st[1]},{st[2]}")
         check(f"kspin_hideout {label}: the recorded key presses end on the recorded tiles", good and got == trace.split(),
               "" if good and got == trace.split() else f"got {' '.join(got)}")
-    # 5. the known early bypasses must be found
-    g = run_state(world, "oak_parcel")
-    nocut = run_state(world, "oak_parcel", drop=["CUT"])
-    check("known bypass: Diglett's Cave reachable from Route 2 at oak_parcel, via cut trees",
-          world.by_name["DiglettsCave_NorthEntrance"].id in g.maps_reached()
-          and world.by_name["DiglettsCave_NorthEntrance"].id not in nocut.maps_reached())
-    r2 = {(st[1], st[2]) for st in g.parent if st[0] == world.by_name["Route2"].id}
-    check("known bypass: the cut trees on Route 2's east strip at (15,69)/(16,62) and (18,26) are the way",
-          (16, 61) in r2 or (15, 62) in r2 or (18, 27) in r2)
+    # 5. the early bypasses closed on 2026-12-20 (kbypass_* tests): the guards hold, and open at their story state
+    dig = world.by_name["DiglettsCave_NorthEntrance"].id
+    check("closed bypass: Diglett's Cave is not reached from Viridian at oak_parcel (Route 2 cut trees are guarded)",
+          dig not in run_state(world, "oak_parcel").maps_reached())
+    check("closed bypass: Diglett's Cave north entrance is reached at surge (the Thunder Badge lifts the Route 2 guards)",
+          dig in run_state(world, "surge").maps_reached())
+    check("closed bypass: Cerulean is not reached at oak_parcel or brock (no Underground Path from Vermilion)",
+          all(world.by_name["CeruleanCity"].id not in run_state(world, n).maps_reached() for n in ("oak_parcel", "brock")))
+    rt = world.by_name["RockTunnel_1F"].id
+    check("closed bypass: Rock Tunnel is not reached before surge, but is at surge",
+          rt not in run_state(world, "misty_bill").maps_reached() and rt in run_state(world, "surge").maps_reached())
     g2 = run_state(world, "tower_flute")
-    nosurf = run_state(world, "tower_flute", drop=["SURF"])
+    check("closed bypass: Route 13 is not reached by Surf round the Route 12 Snorlax before it is woken",
+          world.by_name["Route13"].id not in g2.maps_reached())
     r12 = world.by_name["Route12"].id
-    t_g = {(st[1], st[2]) for st in g2.parent if st[0] == r12}
-    t_n = {(st[1], st[2]) for st in nosurf.parent if st[0] == r12}
-    south = [pt for pt in t_g if 71 <= pt[1] <= 76 and 12 <= pt[0] <= 16]
-    south_n = [pt for pt in t_n if 71 <= pt[1] <= 76 and 12 <= pt[0] <= 16]
-    check("known bypass: Route 12 south of the sleeping Snorlax (14,70) is reached by Surf from the pier",
-          bool(south) and not south_n and r12 in g2.maps_reached(), f"{len(south)} tiles with Surf, {len(south_n)} without")
-    check("known bypass: Route 16's Snorlax at (31,13) leaves Celadon's side shut but Route 17 is reached from Fuchsia's side",
-          world.by_name["Route17"].id in g2.maps_reached())
+    south = [st for st in g2.parent if st[0] == r12 and st[2] >= 89]
+    check("closed bypass: no tile of Route 12 south of the net line (y = 88) is reached before the Snorlax is gone",
+          not south, f"{len(south)} tiles")
+    g3 = run_state(world, "snorlax")
+    check("Route 12 pier: with the Snorlax gone, Route 13 and Route 17 open",
+          world.by_name["Route13"].id in g3.maps_reached() and world.by_name["Route17"].id in g3.maps_reached())
+    pp = world.by_name["PowerPlant"].id
+    check("closed bypass: the Power Plant is not reached by Surf before the Soul Badge, but is at koga",
+          pp not in g3.maps_reached() and pp in run_state(world, "koga").maps_reached())
     print("self-check", "passed" if ok else "FAILED")
     return 0 if ok else 1
 
