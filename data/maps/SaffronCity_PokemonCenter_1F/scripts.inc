@@ -1,3 +1,28 @@
+@ Rockets gone once SILPH is cleared (FireRed's VAR_MAP_SCENE_SILPH_CO_11F == 1).
+SaffronCity_PokemonCenter_1F_EventScript_Youngster::
+	lock
+	faceplayer
+	goto_if_set FLAG_KANTO_STORY_SILPH_CLEARED, SaffronCity_PokemonCenter_1F_EventScript_YoungsterRocketsGone
+	msgbox SaffronCity_PokemonCenter_1F_Text_GreatIfEliteFourCameBeatRockets, MSGBOX_DEFAULT
+	release
+	end
+
+SaffronCity_PokemonCenter_1F_EventScript_YoungsterRocketsGone::
+	msgbox SaffronCity_PokemonCenter_1F_Text_TeamRocketTookOff, MSGBOX_DEFAULT
+	release
+	end
+
+SaffronCity_PokemonCenter_1F_Text_GreatIfEliteFourCameBeatRockets:
+	.string "Sigh…\n"
+	.string "Wouldn't this be great?\p"
+	.string "If the ELITE FOUR came and\n"
+	.string "stomped TEAM ROCKET?$"
+
+SaffronCity_PokemonCenter_1F_Text_TeamRocketTookOff:
+	.string "TEAM ROCKET took off!\n"
+	.string "We can go out safely again!\l"
+	.string "That's great!$"
+
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for SaffronCity_PokemonCenter_1F, translated by tools/ditto/import_frlg_events.py.
 
@@ -25,11 +50,6 @@ SaffronCity_PokemonCenter_1F_EventScript_Woman::
 	msgbox SaffronCity_PokemonCenter_1F_Text_GrowthRatesDifferBySpecies, MSGBOX_NPC
 	end
 
-@ Project Ditto placeholder: needs hand script (depends on story state: goto_if_eq; FireRed SaffronCity_PokemonCenter_1F_EventScript_Youngster)
-SaffronCity_PokemonCenter_1F_EventScript_Youngster::
-	msgbox SaffronCity_PokemonCenter_1F_Text_GreatIfEliteFourCameBeatRockets_Placeholder, MSGBOX_NPC
-	end
-
 SaffronCity_PokemonCenter_1F_EventScript_PokemonJournalSabrina::
 	lock
 	faceplayer
@@ -45,10 +65,6 @@ SaffronCity_PokemonCenter_1F_Text_SilphCoVictimOfFame:
 SaffronCity_PokemonCenter_1F_Text_GrowthRatesDifferBySpecies:
 	.string "POKéMON growth rates differ from\n"
 	.string "species to species.$"
-
-SaffronCity_PokemonCenter_1F_Text_GreatIfEliteFourCameBeatRockets_Placeholder:
-	.string "Sigh…\n"
-	.string "Wouldn't this be great?$"
 
 SaffronCity_PokemonCenter_1F_PokemonJournal_Text_SpecialFeatureSabrina:
 	.string "POKéMON JOURNAL\p"

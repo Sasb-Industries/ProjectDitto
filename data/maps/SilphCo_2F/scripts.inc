@@ -1,9 +1,37 @@
+@ Project Ditto: hand-scripted from FireRed (kanto_scripting.md, area 6). Card-key doors: the doors
+@ not yet unlocked are closed when the floor loads (shared code in data/scripts/ditto_silph.inc).
+SilphCo_2F_MapScripts::
+	map_script MAP_SCRIPT_ON_LOAD, SilphCo_2F_OnLoad
+	.byte 0
+
+SilphCo_2F_OnLoad::
+	call_if_unset FLAG_KANTO_STORY_SILPH_2F_DOOR_1, SilphCo_EventScript_Close2F1
+	call_if_unset FLAG_KANTO_STORY_SILPH_2F_DOOR_2, SilphCo_EventScript_Close2F2
+	end
+
+SilphCo_2F_EventScript_Door1::
+	lockall
+	goto_if_set FLAG_KANTO_STORY_SILPH_2F_DOOR_1, SilphCo_EventScript_DoorAlreadyOpen
+	goto_if_unset FLAG_KANTO_ITEM_SILPH_CO_5F_CARD_KEY, SilphCo_EventScript_NeedCardKey
+	call SilphCo_EventScript_CardKeyOpensDoor
+	call SilphCo_EventScript_Open2F1
+	setflag FLAG_KANTO_STORY_SILPH_2F_DOOR_1
+	goto SilphCo_EventScript_DoorOpened
+	end
+
+SilphCo_2F_EventScript_Door2::
+	lockall
+	goto_if_set FLAG_KANTO_STORY_SILPH_2F_DOOR_2, SilphCo_EventScript_DoorAlreadyOpen
+	goto_if_unset FLAG_KANTO_ITEM_SILPH_CO_5F_CARD_KEY, SilphCo_EventScript_NeedCardKey
+	call SilphCo_EventScript_CardKeyOpensDoor
+	call SilphCo_EventScript_Open2F2
+	setflag FLAG_KANTO_STORY_SILPH_2F_DOOR_2
+	goto SilphCo_EventScript_DoorOpened
+	end
+
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for SilphCo_2F, translated by tools/ditto/import_frlg_events.py.
 @ FireRed map scripts not ported (story state): MAP_SCRIPT_ON_LOAD SilphCo_2F_OnLoad
-
-SilphCo_2F_MapScripts::
-	.byte 0
 
 SilphCo_2F_EventScript_Grunt2::
 	trainerbattle_single TRAINER_KANTO_TEAM_ROCKET_GRUNT_24, SilphCo_2F_Text_Grunt2Intro, SilphCo_2F_Text_Grunt2Defeat
@@ -28,16 +56,6 @@ SilphCo_2F_EventScript_Connor::
 @ Project Ditto placeholder: needs hand script (move tutor: special ChooseMonForMoveTutor; FireRed SilphCo_2F_EventScript_ThunderWaveTutor)
 SilphCo_2F_EventScript_ThunderWaveTutor::
 	msgbox SilphCo_2F_Text_ThunderWaveTeach_Placeholder, MSGBOX_NPC
-	end
-
-@ Project Ditto placeholder: needs hand script (changes the map: special DrawWholeMapView; FireRed SilphCo_2F_EventScript_Door1)
-SilphCo_2F_EventScript_Door1::
-	msgbox SilphCo_2F_Text_TheDoorIsOpen_Placeholder, MSGBOX_SIGN
-	end
-
-@ Project Ditto placeholder: needs hand script (changes the map: special DrawWholeMapView; FireRed SilphCo_2F_EventScript_Door2)
-SilphCo_2F_EventScript_Door2::
-	msgbox SilphCo_2F_Text_TheDoorIsOpen_Placeholder, MSGBOX_SIGN
 	end
 
 SilphCo_2F_EventScript_FloorSign::
@@ -93,9 +111,6 @@ SilphCo_2F_Text_ConnorPostBattle:
 SilphCo_2F_Text_ThunderWaveTeach_Placeholder:
 	.string "Eeek!\n"
 	.string "No! Stop! Help!$"
-
-SilphCo_2F_Text_TheDoorIsOpen_Placeholder:
-	.string "The door is open…$"
 
 SilphCo_2F_Text_FloorSign:
 	.string "SILPH CO. HEAD OFFICE\n"

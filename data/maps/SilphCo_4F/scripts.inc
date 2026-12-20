@@ -1,9 +1,59 @@
+@ Project Ditto: hand-scripted from FireRed (kanto_scripting.md, area 6). Card-key doors: the doors
+@ not yet unlocked are closed when the floor loads (shared code in data/scripts/ditto_silph.inc).
+SilphCo_4F_MapScripts::
+	map_script MAP_SCRIPT_ON_LOAD, SilphCo_4F_OnLoad
+	.byte 0
+
+SilphCo_4F_OnLoad::
+	call_if_unset FLAG_KANTO_STORY_SILPH_4F_DOOR_1, SilphCo_EventScript_Close4F1
+	call_if_unset FLAG_KANTO_STORY_SILPH_4F_DOOR_2, SilphCo_EventScript_Close4F2
+	end
+
+SilphCo_4F_EventScript_Door1::
+	lockall
+	goto_if_set FLAG_KANTO_STORY_SILPH_4F_DOOR_1, SilphCo_EventScript_DoorAlreadyOpen
+	goto_if_unset FLAG_KANTO_ITEM_SILPH_CO_5F_CARD_KEY, SilphCo_EventScript_NeedCardKey
+	call SilphCo_EventScript_CardKeyOpensDoor
+	call SilphCo_EventScript_Open4F1
+	setflag FLAG_KANTO_STORY_SILPH_4F_DOOR_1
+	goto SilphCo_EventScript_DoorOpened
+	end
+
+SilphCo_4F_EventScript_Door2::
+	lockall
+	goto_if_set FLAG_KANTO_STORY_SILPH_4F_DOOR_2, SilphCo_EventScript_DoorAlreadyOpen
+	goto_if_unset FLAG_KANTO_ITEM_SILPH_CO_5F_CARD_KEY, SilphCo_EventScript_NeedCardKey
+	call SilphCo_EventScript_CardKeyOpensDoor
+	call SilphCo_EventScript_Open4F2
+	setflag FLAG_KANTO_STORY_SILPH_4F_DOOR_2
+	goto SilphCo_EventScript_DoorOpened
+	end
+
+@ Workers who talk differently once SILPH is cleared (FireRed's VAR_MAP_SCENE_SILPH_CO_11F >= 1).
+SilphCo_4F_EventScript_WorkerM::
+	lock
+	faceplayer
+	goto_if_set FLAG_KANTO_STORY_SILPH_CLEARED, SilphCo_4F_EventScript_WorkerMRocketsGone
+	msgbox SilphCo_4F_Text_CantYouSeeImHiding
+	release
+	end
+
+SilphCo_4F_EventScript_WorkerMRocketsGone::
+	msgbox SilphCo_4F_Text_TeamRocketIsGone
+	release
+	end
+
+SilphCo_4F_Text_CantYouSeeImHiding:
+	.string "Sssh!\n"
+	.string "Can't you see I'm hiding?$"
+
+SilphCo_4F_Text_TeamRocketIsGone:
+	.string "Huh?\n"
+	.string "TEAM ROCKET is gone?$"
+
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for SilphCo_4F, translated by tools/ditto/import_frlg_events.py.
 @ FireRed map scripts not ported (story state): MAP_SCRIPT_ON_LOAD SilphCo_4F_OnLoad
-
-SilphCo_4F_MapScripts::
-	.byte 0
 
 SilphCo_4F_EventScript_Grunt2::
 	trainerbattle_single TRAINER_KANTO_TEAM_ROCKET_GRUNT_27, SilphCo_4F_Text_Grunt2Intro, SilphCo_4F_Text_Grunt2Defeat
@@ -20,11 +70,6 @@ SilphCo_4F_EventScript_Rodney::
 	msgbox SilphCo_4F_Text_RodneyPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-@ Project Ditto placeholder: needs hand script (depends on story state: goto_if_ge; FireRed SilphCo_4F_EventScript_WorkerM)
-SilphCo_4F_EventScript_WorkerM::
-	msgbox SilphCo_4F_Text_CantYouSeeImHiding_Placeholder, MSGBOX_NPC
-	end
-
 SilphCo_4F_EventScript_ItemMaxRevive::
 	finditem ITEM_MAX_REVIVE
 	end
@@ -39,16 +84,6 @@ SilphCo_4F_EventScript_ItemFullHeal::
 
 SilphCo_4F_EventScript_ItemTM41::
 	finditem ITEM_TM41
-	end
-
-@ Project Ditto placeholder: needs hand script (changes the map: special DrawWholeMapView; FireRed SilphCo_4F_EventScript_Door1)
-SilphCo_4F_EventScript_Door1::
-	msgbox SilphCo_4F_Text_TheDoorIsOpen_Placeholder, MSGBOX_SIGN
-	end
-
-@ Project Ditto placeholder: needs hand script (changes the map: special DrawWholeMapView; FireRed SilphCo_4F_EventScript_Door2)
-SilphCo_4F_EventScript_Door2::
-	msgbox SilphCo_4F_Text_TheDoorIsOpen_Placeholder, MSGBOX_SIGN
 	end
 
 SilphCo_4F_EventScript_FloorSign::
@@ -87,13 +122,6 @@ SilphCo_4F_Text_RodneyPostBattle:
 	.string "locked.\p"
 	.string "It takes a CARD KEY to open the\n"
 	.string "doors here.$"
-
-SilphCo_4F_Text_CantYouSeeImHiding_Placeholder:
-	.string "Sssh!\n"
-	.string "Can't you see I'm hiding?$"
-
-SilphCo_4F_Text_TheDoorIsOpen_Placeholder:
-	.string "The door is open…$"
 
 SilphCo_4F_Text_FloorSign:
 	.string "SILPH CO. HEAD OFFICE\n"
