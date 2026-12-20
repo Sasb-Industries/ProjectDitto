@@ -1,3 +1,130 @@
+@ Hand-written. The Nugget Bridge reward: the mystery TRAINER at the north end of the bridge gives
+@ a NUGGET (as FireRed does) and then tries to recruit the player into TEAM ROCKET.
+Route24_EventScript_Rocket::
+	lock
+	faceplayer
+	goto_if_eq VAR_KANTO_SCENE_ROUTE24, 1, Route24_EventScript_RocketPostBattle
+	msgbox Route24_Text_JustEarnedFabulousPrize, MSGBOX_DEFAULT
+	checkitemspace ITEM_NUGGET
+	goto_if_eq VAR_RESULT, FALSE, Route24_EventScript_NoRoomForNugget
+	call Route24_EventScript_BattleRocket
+	release
+	end
+
+Route24_EventScript_NoRoomForNugget::
+	msgbox Route24_Text_YouDontHaveAnyRoom, MSGBOX_DEFAULT
+	release
+	end
+
+Route24_EventScript_RocketPostBattle::
+	msgbox Route24_Text_YoudBecomeTopRocketLeader, MSGBOX_DEFAULT
+	release
+	end
+
+Route24_EventScript_RocketTriggerLeft::
+	lockall
+	setvar VAR_TEMP_1, 0
+	goto Route24_EventScript_RocketTrigger
+	end
+
+Route24_EventScript_RocketTriggerRight::
+	lockall
+	setvar VAR_TEMP_1, 1
+	goto Route24_EventScript_RocketTrigger
+	end
+
+Route24_EventScript_RocketTrigger::
+	call_if_eq VAR_TEMP_1, 0, Route24_EventScript_RocketApproachPlayer
+	call_if_eq VAR_TEMP_1, 1, Route24_EventScript_RocketMotionToPlayer
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
+	waitmovement 0
+	msgbox Route24_Text_JustEarnedFabulousPrize, MSGBOX_DEFAULT
+	checkitemspace ITEM_NUGGET
+	goto_if_eq VAR_RESULT, FALSE, Route24_EventScript_NoRoomForNuggetTrigger
+	call Route24_EventScript_BattleRocket
+	releaseall
+	end
+
+Route24_EventScript_BattleRocket::
+	giveitem ITEM_NUGGET
+	message Route24_Text_JoinTeamRocket
+	waitmessage
+	playbgm MUS_RG_ENCOUNTER_ROCKET, FALSE
+	waitbuttonpress
+	setvar VAR_LAST_TALKED, LOCALID_ROUTE24_ROCKET
+	trainerbattle_no_intro TRAINER_KANTO_TEAM_ROCKET_GRUNT_6, Route24_Text_RocketDefeat
+	msgbox Route24_Text_YoudBecomeTopRocketLeader, MSGBOX_DEFAULT
+	setvar VAR_KANTO_SCENE_ROUTE24, 1
+	return
+
+Route24_EventScript_RocketApproachPlayer::
+	applymovement LOCALID_ROUTE24_ROCKET, Route24_Movement_RocketApproachPlayer
+	waitmovement 0
+	return
+
+Route24_EventScript_RocketMotionToPlayer::
+	applymovement LOCALID_ROUTE24_ROCKET, Common_Movement_WalkInPlaceFasterLeft
+	waitmovement 0
+	return
+
+Route24_EventScript_NoRoomForNuggetTrigger::
+	msgbox Route24_Text_YouDontHaveAnyRoom, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_PLAYER, Route24_Movement_WalkDown
+	waitmovement 0
+	call_if_eq VAR_TEMP_1, 0, Route24_EventScript_RocketWalkBackToPos
+	release
+	end
+
+Route24_EventScript_RocketWalkBackToPos::
+	applymovement LOCALID_ROUTE24_ROCKET, Route24_Movement_RocketWalkBackToPos
+	waitmovement 0
+	return
+
+Route24_Movement_RocketApproachPlayer:
+	walk_left
+	step_end
+
+Route24_Movement_RocketWalkBackToPos:
+	walk_right
+	walk_in_place_faster_left
+	step_end
+
+Route24_Movement_WalkDown:
+	walk_down
+	step_end
+
+Route24_Text_JoinTeamRocket:
+	.string "By the way, how would you like to\n"
+	.string "join TEAM ROCKET?\p"
+	.string "We're a group of professional\n"
+	.string "criminals specializing in POKéMON!\p"
+	.string "Want to join?\p"
+	.string "Are you sure?\p"
+	.string "Come on, join us!\p"
+	.string "I'm telling you to join!\p"
+	.string "…Okay, you need convincing!\p"
+	.string "I'll make you an offer you can't\n"
+	.string "refuse!$"
+
+Route24_Text_JustEarnedFabulousPrize:
+	.string "Congratulations! You beat our\n"
+	.string "five contest TRAINERS!\p"
+	.string "You just earned a fabulous prize!$"
+
+Route24_Text_RocketDefeat:
+	.string "Arrgh!\n"
+	.string "You are good!$"
+
+Route24_Text_YouDontHaveAnyRoom:
+	.string "You don't have any room!$"
+
+Route24_Text_YoudBecomeTopRocketLeader:
+	.string "With your ability, you'd become\n"
+	.string "a top leader in TEAM ROCKET.\p"
+	.string "Come on, think of the opportunity!\n"
+	.string "Don't let this chance go to waste.$"
+
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for Route24, translated by tools/ditto/import_frlg_events.py.
 @ FireRed trigger not placed: (10, 15) VAR_MAP_SCENE_ROUTE24 == 0 -> Route24_EventScript_RocketTriggerLeft
@@ -5,11 +132,6 @@
 
 Route24_MapScripts::
 	.byte 0
-
-@ Project Ditto placeholder: needs hand script (trainer battle with a scripted outcome: trainerbattle_no_intro; FireRed Route24_EventScript_Rocket)
-Route24_EventScript_Rocket::
-	msgbox Route24_Text_JustEarnedFabulousPrize_Placeholder, MSGBOX_NPC
-	end
 
 Route24_EventScript_Ethan::
 	trainerbattle_single TRAINER_KANTO_CAMPER_ETHAN, Route24_Text_EthanIntro, Route24_Text_EthanDefeat
@@ -44,10 +166,6 @@ Route24_EventScript_Shane::
 Route24_EventScript_ItemTM45::
 	finditem ITEM_TM45
 	end
-
-Route24_Text_JustEarnedFabulousPrize_Placeholder:
-	.string "Congratulations! You beat our\n"
-	.string "five contest TRAINERS!$"
 
 Route24_Text_EthanIntro:
 	.string "Okay! I'm No. 5!\n"

@@ -1,36 +1,78 @@
-
-@ Project Ditto placeholder: MISTY hands over the badge with no battle.
-@ Replace with the real gym battle (trainerbattle_single + defeated script).
+@ Hand-written. MISTY's battle, as FireRed: the CASCADEBADGE (Kanto badge 2) and TM03 WATER PULSE.
+@ FireRed's badge text also promises CUT; in this game CUT needs a Hoenn badge, so that text is
+@ FireRed's and needs a design decision (see the report).
 CeruleanCity_Gym_EventScript_Misty::
-	lock
-	faceplayer
-	goto_if_set FLAG_BADGE_KANTO_2_GET, CeruleanCity_Gym_EventScript_Misty_HaveBadge
-	msgbox CeruleanCity_Gym_Text_Misty_Placeholder, MSGBOX_DEFAULT
+	trainerbattle_single TRAINER_KANTO_LEADER_MISTY, CeruleanCity_Gym_Text_MistyIntro, CeruleanCity_Gym_Text_MistyDefeat, CeruleanCity_Gym_EventScript_MistyDefeated, NO_MUSIC
+	goto_if_unset FLAG_KANTO_STORY_GOT_TM03_FROM_MISTY, CeruleanCity_Gym_EventScript_GiveTM03
+	msgbox CeruleanCity_Gym_Text_ExplainTM03, MSGBOX_DEFAULT
+	release
+	end
+
+CeruleanCity_Gym_EventScript_MistyDefeated::
 	message CeruleanCity_Gym_Text_Misty_ReceivedBadge
 	waitmessage
 	call Common_EventScript_PlayGymBadgeFanfare
+	setflag FLAG_KANTO_STORY_DEFEATED_MISTY
 	setflag FLAG_BADGE_KANTO_2_GET
+	setrespawn HEAL_LOCATION_KANTO_CERULEAN_CITY
+	settrainerflag TRAINER_KANTO_SWIMMER_MALE_LUIS
+	settrainerflag TRAINER_KANTO_PICNICKER_DIANA
 	waitbuttonpress
+	goto CeruleanCity_Gym_EventScript_GiveTM03
+	end
+
+CeruleanCity_Gym_EventScript_GiveTM03::
+	msgbox CeruleanCity_Gym_Text_ExplainCascadeBadge, MSGBOX_DEFAULT
+	checkitemspace ITEM_TM03
+	goto_if_eq VAR_RESULT, FALSE, CeruleanCity_Gym_EventScript_NoRoomForTM03
+	giveitem ITEM_TM03
+	setflag FLAG_KANTO_STORY_GOT_TM03_FROM_MISTY
+	msgbox CeruleanCity_Gym_Text_ExplainTM03, MSGBOX_DEFAULT
 	release
 	end
 
-CeruleanCity_Gym_EventScript_Misty_HaveBadge::
-	msgbox CeruleanCity_Gym_Text_Misty_HaveBadge, MSGBOX_DEFAULT
+CeruleanCity_Gym_EventScript_NoRoomForTM03::
+	msgbox CeruleanCity_Gym_Text_BetterMakeRoomForThis, MSGBOX_DEFAULT
 	release
 	end
-
-CeruleanCity_Gym_Text_Misty_Placeholder:
-	.string "MISTY: There's no battle here\n"
-	.string "yet. This GYM is a placeholder.\p"
-	.string "Here, take the CASCADEBADGE.$"
 
 CeruleanCity_Gym_Text_Misty_ReceivedBadge:
 	.string "{PLAYER} received the CASCADEBADGE\n"
 	.string "from MISTY.$"
 
-CeruleanCity_Gym_Text_Misty_HaveBadge:
-	.string "MISTY: You already have the\n"
-	.string "CASCADEBADGE.$"
+CeruleanCity_Gym_Text_BetterMakeRoomForThis:
+	.string "You better make room for this!$"
+
+CeruleanCity_Gym_Text_ExplainCascadeBadge:
+	.string "The CASCADEBADGE makes all\n"
+	.string "POKéMON up to Lv. 30 obey.\p"
+	.string "That includes even outsiders you\n"
+	.string "got in trades.\p"
+	.string "There's more. You can now use CUT\n"
+	.string "anytime, even out of battle.\p"
+	.string "You can CUT down small trees to\n"
+	.string "open new pathways.\p"
+	.string "You can also have my favorite TM.$"
+
+CeruleanCity_Gym_Text_ExplainTM03:
+	.string "TM03 teaches WATER PULSE.\p"
+	.string "Use it on an aquatic POKéMON!$"
+
+CeruleanCity_Gym_Text_MistyDefeat:
+	.string "Wow!\n"
+	.string "You're too much!\p"
+	.string "All right!\p"
+	.string "You can have the CASCADEBADGE to\n"
+	.string "show you beat me.$"
+
+CeruleanCity_Gym_Text_MistyIntro:
+	.string "Hi, you're a new face!\p"
+	.string "Only those TRAINERS who have a\n"
+	.string "policy about POKéMON can turn pro.\p"
+	.string "What is your approach when you\n"
+	.string "catch and train POKéMON?\p"
+	.string "My policy is an all-out offensive\n"
+	.string "with WATER-type POKéMON!$"
 
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for CeruleanCity_Gym, translated by tools/ditto/import_frlg_events.py.

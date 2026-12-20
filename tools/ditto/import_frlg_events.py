@@ -144,6 +144,23 @@ HAND_BG = {"VermilionCity_Gym": {f"VermilionCity_Gym_EventScript_TrashCan{i}" fo
 # Merged NPCs that keep FireRed's hide flag (the aide who appears after Lt. Surge).
 MERGE_KEEP_FLAG = {("VermilionCity", "VermilionCity_EventScript_OaksAide")}
 
+# Area 2 (Route 3 to Misty and Bill): hand scripts that replace FireRed NPCs, same name as FireRed's.
+MERGE_KEEPS_HIDE_FLAG = set()  # maps whose merged NPCs keep FireRed's hide flag (the older merges have none)
+
+
+def _same(map_name, *labels):
+    MERGE_KEEPS_HIDE_FLAG.add(map_name)
+    HAND_MERGES.setdefault(map_name, {}).update({l: (l, None) for l in labels})
+
+
+_same("Route4_PokemonCenter_1F", "Route4_PokemonCenter_1F_EventScript_MagikarpSalesman")
+_same("CeruleanCity", "CeruleanCity_EventScript_Policeman", "CeruleanCity_EventScript_Grunt",
+      "CeruleanCity_EventScript_Slowbro", "CeruleanCity_EventScript_Lass", "CeruleanCity_EventScript_Woman")
+_same("CeruleanCity_BikeShop", "CeruleanCity_BikeShop_EventScript_Clerk")
+_same("Route25_SeaCottage", "Route25_SeaCottage_EventScript_Bill")
+_same("Route24", "Route24_EventScript_Rocket")
+_same("MtMoon_B2F", "MtMoon_B2F_EventScript_Miguel", "MtMoon_B2F_EventScript_DomeFossil", "MtMoon_B2F_EventScript_HelixFossil")
+
 # Objects whose sprite FireRed sets from a var in a map script; the sprite they show here.
 VAR_GFX_DEFAULTS = {
     # The fossil POKéMON statue in the pond: Kabuto until the Dome Fossil is taken, then Omanyte.
@@ -825,8 +842,8 @@ class Importer:
                     obj["x"], obj["y"] = pos
                 if not (keep_trainer and keep_trainer[0]):
                     obj["trainer_type"], obj["trainer_sight_or_berry_tree_id"] = "TRAINER_TYPE_NONE", "0"
-                if (name, script) in MERGE_KEEP_FLAG:
-                    obj["flag"] = self.object_flag(flag, False)  # an NPC that starts hidden
+                if (name, script) in MERGE_KEEP_FLAG or name in MERGE_KEEPS_HIDE_FLAG:
+                    obj["flag"] = self.object_flag(flag, False)  # keeps FireRed's hide flag
                 self.stats["objects: merged with a hand-written placeholder"] += 1
                 objects.append(obj)
                 continue
@@ -899,6 +916,9 @@ class Importer:
                                        player_facing_dir=b["player_facing_dir"], script=b["script"]))
                 self.stats["bg: hand-written"] += 1
                 continue
+            if name in MERGE_KEEPS_HIDE_FLAG and b["script"] in hand:
+                self.stats["bg: sign taken over by a hand script"] += 1
+                continue  # the hand-made sign in map.json is kept below
             ours, reason = self.translate(b["script"], name)
             if ours:
                 self.stats["bg: sign"] += 1
