@@ -1,2 +1,48 @@
 OlivineMart_MapScripts::
 	.byte 0
+
+@ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
+@ Crystal's events for OlivineMart, translated by tools/ditto/import_crystal_events.py.
+
+@ Crystal's stock also had SURF_MAIL, which this game does not have.
+OlivineMart_ClerkScript::
+	lock
+	faceplayer
+	message gText_HowMayIServeYou
+	waitmessage
+	pokemart OlivineMart_Items_Olivine
+	msgbox gText_PleaseComeAgain, MSGBOX_DEFAULT
+	release
+	end
+
+OlivineMart_CooltrainerFScript::
+	msgbox OlivineMart_CooltrainerFText, MSGBOX_NPC
+	end
+
+OlivineMart_LassScript::
+	msgbox OlivineMart_LassText, MSGBOX_NPC
+	end
+
+OlivineMart_Items_Olivine:
+	.align 2
+	.2byte ITEM_GREAT_BALL
+	.2byte ITEM_SUPER_POTION
+	.2byte ITEM_HYPER_POTION
+	.2byte ITEM_ANTIDOTE
+	.2byte ITEM_PARALYZE_HEAL
+	.2byte ITEM_AWAKENING
+	.2byte ITEM_ICE_HEAL
+	.2byte ITEM_SUPER_REPEL
+	pokemartlistend
+
+OlivineMart_CooltrainerFText:
+	.string "Do your POKéMON already know the\p"
+	.string "move for carrying people on water?$"
+
+OlivineMart_LassText:
+	.string "My BUTTERFREE came from my boyfriend\n"
+	.string "overseas.\p"
+	.string "It carried some MAIL from him.\p"
+	.string "Want to know what it says?\p"
+	.string "Let's see… Nope! It's a secret!$"
+@ END ditto:import_crystal_events

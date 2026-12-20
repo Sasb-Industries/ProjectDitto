@@ -33,3 +33,60 @@ MahoganyGym_Text_Pryce_ReceivedBadge:
 MahoganyGym_Text_Pryce_HaveBadge:
 	.string "PRYCE: You already have the\n"
 	.string "GLACIERBADGE.$"
+
+@ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
+@ Crystal's events for MahoganyGym, translated by tools/ditto/import_crystal_events.py.
+
+@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerSkierRoxanne)
+MahoganyGym_TrainerSkierRoxanne::
+	msgbox MahoganyGym_SkierRoxanneSeenText_Placeholder, MSGBOX_NPC
+	end
+
+@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerBoarderRonald)
+MahoganyGym_TrainerBoarderRonald::
+	msgbox MahoganyGym_BoarderRonaldSeenText_Placeholder, MSGBOX_NPC
+	end
+
+@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerSkierClarissa)
+MahoganyGym_TrainerSkierClarissa::
+	msgbox MahoganyGym_SkierClarissaSeenText_Placeholder, MSGBOX_NPC
+	end
+
+@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerBoarderBrad)
+MahoganyGym_TrainerBoarderBrad::
+	msgbox MahoganyGym_BoarderBradSeenText_Placeholder, MSGBOX_NPC
+	end
+
+@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerBoarderDouglas)
+MahoganyGym_TrainerBoarderDouglas::
+	msgbox MahoganyGym_BoarderDouglasSeenText_Placeholder, MSGBOX_NPC
+	end
+
+@ Project Ditto placeholder: needs hand script (depends on story state: checkevent; Crystal MahoganyGymGuideScript)
+MahoganyGym_GuideScript::
+	msgbox MahoganyGym_GuideText_Placeholder, MSGBOX_NPC
+	end
+
+@ Project Ditto placeholder: needs hand script (depends on story state: checkflag; Crystal MahoganyGymStatue)
+MahoganyGym_Statue::
+	end
+
+MahoganyGym_SkierRoxanneSeenText_Placeholder:
+	.string "To get to PRYCE, our GYM LEADER,$"
+
+MahoganyGym_BoarderRonaldSeenText_Placeholder:
+	.string "I'll freeze your POKéMON, so you can't\n"
+	.string "do a thing!$"
+
+MahoganyGym_SkierClarissaSeenText_Placeholder:
+	.string "Check out my parallel turn!$"
+
+MahoganyGym_BoarderBradSeenText_Placeholder:
+	.string "This GYM has a slippery floor.$"
+
+MahoganyGym_BoarderDouglasSeenText_Placeholder:
+	.string "I know PRYCE's secret.$"
+
+MahoganyGym_GuideText_Placeholder:
+	.string "PRYCE is a veteran who has trained$"
+@ END ditto:import_crystal_events

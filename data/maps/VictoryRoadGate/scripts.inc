@@ -67,3 +67,37 @@ VictoryRoadGate_Text_MtSilverClosed:
 VictoryRoadGate_Text_SealedPassage:
 	.string "The old passage beyond has\n"
 	.string "been sealed off.$"
+
+@ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
+@ Crystal's events for VictoryRoadGate, translated by tools/ditto/import_crystal_events.py.
+@ Crystal scene script not ported (story state): VictoryRoadGateNoop1Scene, SCENE_VICTORYROADGATE_BADGE_CHECK
+@ Crystal scene script not ported (story state): VictoryRoadGateNoop2Scene, SCENE_VICTORYROADGATE_NOOP
+@ Crystal trigger not placed: (10, 11) SCENE_VICTORYROADGATE_BADGE_CHECK -> VictoryRoadGateBadgeCheckScript
+
+@ Project Ditto placeholder: needs hand script (time, day or game state: readvar; Crystal VictoryRoadGateOfficerScript)
+VictoryRoadGate_OfficerScript::
+	msgbox VictoryRoadGate_OfficerText_Placeholder, MSGBOX_NPC
+	end
+
+VictoryRoadGate_LeftBlackBeltScript::
+	msgbox VictoryRoadGate_LeftBlackBeltText, MSGBOX_NPC
+	end
+
+VictoryRoadGate_RightBlackBeltScript::
+	msgbox VictoryRoadGate_RightBlackBeltText, MSGBOX_NPC
+	end
+
+VictoryRoadGate_OfficerText_Placeholder:
+	.string "Only trainers who have proven\n"
+	.string "them-selves may pass.$"
+
+VictoryRoadGate_LeftBlackBeltText:
+	.string "This way leads to MT.SILVER.\p"
+	.string "You'll see scary-strong POKéMON out\n"
+	.string "there.$"
+
+VictoryRoadGate_RightBlackBeltText:
+	.string "Off to the POKéMON LEAGUE, are you?\p"
+	.string "The ELITE FOUR are so strong it's\p"
+	.string "scary, and they're ready for you!$"
+@ END ditto:import_crystal_events

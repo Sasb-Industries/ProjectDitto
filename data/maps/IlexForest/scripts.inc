@@ -1,2 +1,94 @@
 IlexForest_MapScripts::
 	.byte 0
+
+@ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
+@ Crystal's events for IlexForest, translated by tools/ditto/import_crystal_events.py.
+@ Crystal map callback not ported: MAPCALLBACK_OBJECTS, IlexForestFarfetchdCallback
+
+@ Project Ditto placeholder: needs hand script (time, day or game state: readvar; Crystal IlexForestFarfetchdScript)
+IlexForest_FarfetchdScript::
+	msgbox IlexForest_Text_ItsTheMissingPokemon_Placeholder, MSGBOX_NPC
+	end
+
+@ Project Ditto placeholder: needs hand script (depends on story state: checkevent; Crystal IlexForestCharcoalApprenticeScript)
+IlexForest_CharcoalApprenticeScript::
+	msgbox IlexForest_ApprenticeIntroText_Placeholder, MSGBOX_NPC
+	end
+
+@ Project Ditto placeholder: needs hand script (gives or checks items: verbosegiveitem; Crystal IlexForestCharcoalMasterScript)
+IlexForest_CharcoalMasterScript::
+	msgbox IlexForest_Text_CharcoalMasterIntro_Placeholder, MSGBOX_NPC
+	end
+
+@ Project Ditto placeholder: needs hand script (gives or checks items: verbosegiveitem; Crystal IlexForestHeadbuttGuyScript)
+IlexForest_HeadbuttGuyScript::
+	msgbox IlexForest_Text_HeadbuttIntro_Placeholder, MSGBOX_NPC
+	end
+
+IlexForest_Revive::
+	finditem ITEM_REVIVE
+	end
+
+@ Project Ditto placeholder: needs hand script (script assigned at run time (Crystal's ObjectEvent); Crystal ObjectEvent)
+IlexForest_ObjectEvent::
+	end
+
+IlexForest_LassScript::
+	msgbox IlexForest_Text_IlexForestLass, MSGBOX_NPC
+	end
+
+@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerBugCatcherWayne)
+IlexForest_TrainerBugCatcherWayne::
+	msgbox IlexForest_BugCatcherWayneSeenText_Placeholder, MSGBOX_NPC
+	end
+
+IlexForest_XAttack::
+	finditem ITEM_X_ATTACK
+	end
+
+IlexForest_Antidote::
+	finditem ITEM_ANTIDOTE
+	end
+
+IlexForest_Ether::
+	finditem ITEM_ETHER
+	end
+
+IlexForest_Signpost::
+	msgbox IlexForest_SignpostText, MSGBOX_SIGN
+	end
+
+@ Project Ditto placeholder: needs hand script (static encounter: loadwildmon; Crystal IlexForestShrineScript)
+IlexForest_ShrineScript::
+	msgbox IlexForest_Text_IlexForestShrine_Placeholder, MSGBOX_SIGN
+	end
+
+IlexForest_Text_ItsTheMissingPokemon_Placeholder:
+	.string "It's the missing POKéMON!$"
+
+IlexForest_ApprenticeIntroText_Placeholder:
+	.string "Oh, man… My boss is going to be\n"
+	.string "steaming…$"
+
+IlexForest_Text_CharcoalMasterIntro_Placeholder:
+	.string "Ah! My FARFETCH'D!$"
+
+IlexForest_Text_HeadbuttIntro_Placeholder:
+	.string "What am I doing?$"
+
+IlexForest_Text_IlexForestLass:
+	.string "Did something happen to the forest's\n"
+	.string "guardian?$"
+
+IlexForest_BugCatcherWayneSeenText_Placeholder:
+	.string "Don't sneak up on me like that!$"
+
+IlexForest_SignpostText:
+	.string "ILEX FOREST is so overgrown with\p"
+	.string "trees that you can't see the sky.\p"
+	.string "Please watch out for items that may\n"
+	.string "have been dropped.$"
+
+IlexForest_Text_IlexForestShrine_Placeholder:
+	.string "ILEX FOREST SHRINE…$"
+@ END ditto:import_crystal_events

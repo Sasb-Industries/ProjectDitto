@@ -1,2 +1,49 @@
 EcruteakMart_MapScripts::
 	.byte 0
+
+@ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
+@ Crystal's events for EcruteakMart, translated by tools/ditto/import_crystal_events.py.
+
+EcruteakMart_ClerkScript::
+	lock
+	faceplayer
+	message gText_HowMayIServeYou
+	waitmessage
+	pokemart EcruteakMart_Items_Ecruteak
+	msgbox gText_PleaseComeAgain, MSGBOX_DEFAULT
+	release
+	end
+
+EcruteakMart_SuperNerdScript::
+	msgbox EcruteakMart_SuperNerdText, MSGBOX_NPC
+	end
+
+EcruteakMart_GrannyScript::
+	msgbox EcruteakMart_GrannyText, MSGBOX_NPC
+	end
+
+EcruteakMart_Items_Ecruteak:
+	.align 2
+	.2byte ITEM_POKE_BALL
+	.2byte ITEM_GREAT_BALL
+	.2byte ITEM_POTION
+	.2byte ITEM_SUPER_POTION
+	.2byte ITEM_ANTIDOTE
+	.2byte ITEM_PARALYZE_HEAL
+	.2byte ITEM_AWAKENING
+	.2byte ITEM_BURN_HEAL
+	.2byte ITEM_ICE_HEAL
+	.2byte ITEM_REVIVE
+	pokemartlistend
+
+EcruteakMart_SuperNerdText:
+	.string "My EEVEE evolved into an ESPEON.\p"
+	.string "But my friend's EEVEE turned into an\n"
+	.string "UMBREON.\p"
+	.string "I wonder why? We both were raising\p"
+	.string "our EEVEE in the same way…$"
+
+EcruteakMart_GrannyText:
+	.string "If you use REVIVE, a POKéMON that's\p"
+	.string "fainted will wake right up.$"
+@ END ditto:import_crystal_events

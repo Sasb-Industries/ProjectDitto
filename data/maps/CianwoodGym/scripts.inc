@@ -33,3 +33,46 @@ CianwoodGym_Text_Chuck_ReceivedBadge:
 CianwoodGym_Text_Chuck_HaveBadge:
 	.string "CHUCK: You already have the\n"
 	.string "STORMBADGE.$"
+
+@ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
+@ Crystal's events for CianwoodGym, translated by tools/ditto/import_crystal_events.py.
+
+@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerBlackbeltYoshi)
+CianwoodGym_TrainerBlackbeltYoshi::
+	msgbox CianwoodGym_BlackbeltYoshiSeenText_Placeholder, MSGBOX_NPC
+	end
+
+@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerBlackbeltLao)
+CianwoodGym_TrainerBlackbeltLao::
+	msgbox CianwoodGym_BlackbeltLaoSeenText_Placeholder, MSGBOX_NPC
+	end
+
+@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerBlackbeltNob)
+CianwoodGym_TrainerBlackbeltNob::
+	msgbox CianwoodGym_BlackbeltNobSeenText_Placeholder, MSGBOX_NPC
+	end
+
+@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerBlackbeltLung)
+CianwoodGym_TrainerBlackbeltLung::
+	msgbox CianwoodGym_BlackbeltLungSeenText_Placeholder, MSGBOX_NPC
+	end
+
+@ Project Ditto placeholder: needs hand script (depends on story state: checkflag; Crystal CianwoodGymStatue)
+CianwoodGym_Statue::
+	end
+
+CianwoodGym_BlackbeltYoshiSeenText_Placeholder:
+	.string "My POKéMON and I are bound togeth-er\n"
+	.string "by friendship.$"
+
+CianwoodGym_BlackbeltLaoSeenText_Placeholder:
+	.string "We martial artists fear nothing!$"
+
+CianwoodGym_BlackbeltNobSeenText_Placeholder:
+	.string "Words are useless. Let your fists do\n"
+	.string "the talking!$"
+
+CianwoodGym_BlackbeltLungSeenText_Placeholder:
+	.string "My raging fists will shatter your\n"
+	.string "POKéMON!$"
+@ END ditto:import_crystal_events

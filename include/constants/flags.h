@@ -1667,6 +1667,8 @@
 // Kanto's flags, allocated from the start of the block above (tools/ditto/import_frlg_events.py).
 #include "constants/ditto_kanto_flags.h"
 #include "constants/ditto_kanto_story.h"
+// Johto's flags, after Kanto's 1024 (tools/ditto/import_crystal_events.py).
+#include "constants/ditto_johto_flags.h"
 
 // Special Flags (Stored in EWRAM (sSpecialFlags), not in the SaveBlock)
 #define SPECIAL_FLAGS_START                     0x4000
