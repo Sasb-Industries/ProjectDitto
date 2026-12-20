@@ -248,10 +248,24 @@ def save_tiles(rows, palette, path):
     out.save(path, bits=4)
 
 
+FR_ENCOUNTER_NONE, FR_ENCOUNTER_LAND = 0, 1
+
+
 def convert_attrs(data, bmap):
+    """FireRed marks wild-encounter tiles with a separate 'encounter type' attribute
+    (bits 24-26); Emerald decides from the behaviour alone. FireRed cave, tower and
+    mansion floors are plain MB_NORMAL tiles with encounter type LAND, so they become
+    Emerald's MB_CAVE (encounters, and the battle background still follows the map
+    type: cave underground, building indoors). The few MB_CAVE tiles FireRed marks as
+    encounter-free become MB_NORMAL."""
     out = bytearray()
     for (v,) in struct.iter_unpack("<I", data[: len(data) // 4 * 4]):
         behavior = bmap.convert(v & 0x1FF)
+        fr_name, encounter = bmap.fr.get(v & 0x1FF), (v >> 24) & 0x7
+        if fr_name == "MB_NORMAL" and encounter == FR_ENCOUNTER_LAND:
+            behavior = bmap.em["MB_CAVE"]
+        elif fr_name == "MB_CAVE" and encounter == FR_ENCOUNTER_NONE:
+            behavior = bmap.em["MB_NORMAL"]
         layer = (v >> 29) & 0x3
         out += struct.pack("<H", behavior | (layer << 12))
     return bytes(out)
