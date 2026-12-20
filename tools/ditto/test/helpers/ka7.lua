@@ -1,17 +1,21 @@
 -- Helpers for area 7 (tests/ka7_*.lua: the southern sea, Seafoam, Cinnabar, Power Plant).
 -- Every helper file is loaded into every test, so every name here starts with "ka7".
 
--- A new game: level 100 lead that wins every battle with its first move and knows Surf, Cut
+-- A new game: level 100 lead that wins every battle with its first move (Surf: Psychic would not touch
+-- Blaine's Houndoom) and knows Psychic, Cut
 -- and Strength, the Pokedex, five Hoenn badges, Kanto badges 1-`kbadges`.
 function ka7Start(kbadges)
     newgame()
-    givemon(C.SPECIES_MEWTWO, 100, C.MOVE_PSYCHIC, C.MOVE_SURF, C.MOVE_CUT, C.MOVE_STRENGTH)
+    givemon(C.SPECIES_MEWTWO, 100, C.MOVE_SURF, C.MOVE_PSYCHIC, C.MOVE_CUT, C.MOVE_STRENGTH)
     setflag(C.FLAG_SYS_POKEMON_GET)
     setflag(C.FLAG_SYS_POKEDEX_GET)
     for _, f in ipairs({C.FLAG_BADGE01_GET, C.FLAG_BADGE02_GET, C.FLAG_BADGE03_GET, C.FLAG_BADGE04_GET, C.FLAG_BADGE05_GET}) do
         setflag(f)
     end
-    for i = 1, (kbadges or 0) do setflag(C["FLAG_BADGE_KANTO_" .. i .. "_GET"]) end
+    -- (constants must be written out as literals: run.py resolves only those)
+    local kb = {C.FLAG_BADGE_KANTO_1_GET, C.FLAG_BADGE_KANTO_2_GET, C.FLAG_BADGE_KANTO_3_GET, C.FLAG_BADGE_KANTO_4_GET,
+        C.FLAG_BADGE_KANTO_5_GET, C.FLAG_BADGE_KANTO_6_GET, C.FLAG_BADGE_KANTO_7_GET, C.FLAG_BADGE_KANTO_8_GET}
+    for i = 1, (kbadges or 0) do setflag(kb[i]) end
     ktrSetBattleStyle()
     repel()
 end
