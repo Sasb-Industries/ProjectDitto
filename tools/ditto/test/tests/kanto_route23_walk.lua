@@ -2,7 +2,9 @@
 -- Waterfall: the approach to Victory Road on the Kanto return.
 test(function()
     newgame()
-    givemon(C.SPECIES_GYARADOS, 60, C.MOVE_SURF, C.MOVE_WATERFALL)
+    -- level 100 so the Repel keeps Route 23's wild Pokemon (levels 70-74) away
+    givemon(C.SPECIES_GYARADOS, 100, C.MOVE_SURF, C.MOVE_WATERFALL)
+    repel()
     setflag(C.FLAG_BADGE05_GET)
     kantobadges(8)
     expect(enterdoor(C.MAP_ROUTE22, 8, 5, C.MAP_ROUTE22_NORTH_ENTRANCE), "entered Route 22's north gate (" .. where() .. ")")
