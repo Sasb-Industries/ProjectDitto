@@ -42,6 +42,11 @@ A storm blocker goes on the path from Route 118 north into Route 119: tiles (57,
 
 On leg 5 the same spot is Dig's story gate: the storms left the path buried. The Team Aqua scene at the Weather Institute then plays as in Emerald.
 
+### Gates inside Kanto
+
+- **The southern sea.** The player arrives at Route 21 already able to Surf, and FireRed has nothing stopping a surfer going south to Cinnabar, Seafoam and Fuchsia. A Team Rocket blockade closes the channel on Route 21 south of Pallet Town until Giovanni is beaten at Silph Co., which is when FireRed expects the player to head for Cinnabar. Decided 2026-12-19. Route 19 below Fuchsia needs the same check from the other side.
+- Every other Kanto roadblock is FireRed's own (Snorlax, the Saffron guards, the Cerulean officer and so on), restored with the region's content.
+
 ## Field moves
 
 The HM rules in design.md apply to all of these.
