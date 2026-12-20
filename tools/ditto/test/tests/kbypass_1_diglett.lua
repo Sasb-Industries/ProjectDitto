@@ -1,0 +1,25 @@
+-- BYPASS 1 (documents CURRENT behaviour; if Sasha closes this bypass, invert or remove it):
+-- at "oak_parcel" (no Kanto badge) the two cut trees on Route 2's east strip lead through
+-- the Route 2 east building to Diglett's Cave, through the cave and out onto Route 11 and
+-- into Vermilion City, skipping Viridian Forest-side Pewter, Mt. Moon and Cerulean.
+test(function()
+    kbStart()
+    warp(C.MAP_ROUTE2, 10, 78)
+    expect(kbCut(15, 69), "Route 2: cut the tree at (15,69) (" .. where() .. ")")
+    expect(kbCut(16, 62), "Route 2: cut the tree at (16,62) (" .. where() .. ")")
+    shot("kbypass_1_route2_cut")
+    expect(kbGo(19, 47), "Route 2: reached the east strip's door (" .. where() .. ")")
+    expect(kbExit(18, 46, KEY.UP, C.MAP_ROUTE2_EAST_BUILDING) or at(C.MAP_ROUTE2_EAST_BUILDING), "into the Route 2 east building (" .. where() .. ")")
+    expect(kbExit(7, 2, KEY.UP, C.MAP_ROUTE2), "through the building out its north door (" .. where() .. ")")
+    expect(kbCut(18, 26), "Route 2: cut the tree at (18,26) (" .. where() .. ")")
+    shot("kbypass_1_route2_north")
+    expect(kbExit(17, 12, KEY.UP, C.MAP_DIGLETTS_CAVE_NORTH_ENTRANCE), "into Diglett's Cave north entrance (" .. where() .. ")")
+    expect(kbExit(6, 4, KEY.UP, C.MAP_DIGLETTS_CAVE_B1F), "into the cave proper (B1F) (" .. where() .. ")")
+    expect(kbExit(82, 71, KEY.DOWN, C.MAP_DIGLETTS_CAVE_SOUTH_ENTRANCE), "walked across the cave to its south end (" .. where() .. ")")
+    shot("kbypass_1_cave_south")
+    expect(kbExit(4, 6, KEY.DOWN, C.MAP_ROUTE11), "out onto Route 11 (" .. where() .. ")")
+    expect(kbGo(0, 9), "Route 11: walked west to the edge (" .. where() .. ")")
+    step(KEY.LEFT); wait(40)
+    expect(at(C.MAP_VERMILION_CITY) and hascontrol(), "and into Vermilion City (" .. where() .. ")")
+    shot("kbypass_1_vermilion")
+end)
