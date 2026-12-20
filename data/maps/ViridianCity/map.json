@@ -72,7 +72,7 @@
     },
     {
       "local_id": "LOCALID_TUTORIAL_MAN",
-      "graphics_id": "OBJ_EVENT_GFX_KANTO_OLD_MAN_1",
+      "graphics_id": "OBJ_EVENT_GFX_VAR_0",
       "x": 21,
       "y": 6,
       "elevation": 3,
