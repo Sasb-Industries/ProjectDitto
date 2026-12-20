@@ -73,6 +73,9 @@
 #define FLAG_KANTO_STORY_CINNABAR_QUIZ_5        KANTO_STORY_FLAG(261)  // FireRed's FLAG_CINNABAR_GYM_QUIZ_5: quiz door 5 is open
 #define FLAG_KANTO_STORY_CINNABAR_QUIZ_6        KANTO_STORY_FLAG(262)  // FireRed's FLAG_CINNABAR_GYM_QUIZ_6: quiz door 6 is open
 #define FLAG_KANTO_STORY_GOT_TM38               KANTO_STORY_FLAG(263) // FireRed's FLAG_GOT_TM38_FROM_BLAINE
+#define FLAG_KANTO_STORY_REVIVED_HELIX          KANTO_STORY_FLAG(264) // FireRed's FLAG_REVIVED_HELIX: the Helix Fossil has been revived (Omanyte given)
+#define FLAG_KANTO_STORY_REVIVED_DOME           KANTO_STORY_FLAG(265) // FireRed's FLAG_REVIVED_DOME: the Dome Fossil has been revived (Kabuto given)
+#define FLAG_KANTO_STORY_REVIVED_AMBER          KANTO_STORY_FLAG(266) // FireRed's FLAG_REVIVED_AMBER: the Old Amber has been revived (Aerodactyl given)
 #define FLAG_KANTO_STORY_MANSION_SWITCH_STATE   KANTO_STORY_FLAG(256) // FireRed's FLAG_POKEMON_MANSION_SWITCH_STATE: the statue switch is on
 
 // Saved vars, from the 64 at DITTO_VARS_START. Kanto's hand scripts own the first 32.
@@ -90,5 +93,9 @@
 // 7 rival beaten on Route 22 (first visit).
 // ---- Area 2 (8-11) ---- Area 3 (12-15) ---- Area 4 (16-19) ----
 // ---- Area 5 (20-23) ---- Area 6 (24-27) ---- Area 7 (28-31) ----
+
+// Area 7 vars (28-31)
+#define VAR_KANTO_STORY_FOSSIL_STATE            (DITTO_VARS_START + 28) // FireRed's REVIVE_STATE: 0 nothing at the machine, 1 reviving (visit the lab entrance to finish), 2 ready
+#define VAR_KANTO_STORY_FOSSIL_WHICH            (DITTO_VARS_START + 29) // FireRed's WHICH_FOSSIL: 1 Helix, 2 Dome, 3 Old Amber
 
 #endif // GUARD_CONSTANTS_DITTO_KANTO_STORY_H
