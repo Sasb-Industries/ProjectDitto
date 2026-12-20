@@ -37,7 +37,10 @@ Other files to read before working:
 
 ### In flight when this was written
 
-Branch `kanto-first-visit` (off `main`) collects the hand-scripting work. Areas 1–4 of kanto_scripting.md are being scripted by agents in their own worktrees, plus one agent switching Kanto's battle music to FireRed's songs. Each area is merged into `kanto-first-visit` as it finishes; areas 5–7 start as slots free up.
+Branch `kanto-first-visit` (off `main`) collects the hand-scripting work. Areas 1–5 of kanto_scripting.md are being scripted by agents in their own worktrees. Each area is merged into `kanto-first-visit` as it finishes; areas 6–7 start as slots free up.
+
+Merged into `kanto-first-visit` so far:
+- **Kanto battle music** (2026-12-19). Kanto trainers (ids 864–1469) and wild battles on Kanto maps play FireRed's songs, chosen as FireRed does; encounter music too. Hoenn and Johto unchanged. Test `kanto_music`. Not tested: encounter music when a trainer spots the player, the champion's song. 47 of 47 tests pass.
 
 ## What to do next, in order
 

@@ -39,8 +39,9 @@ One row per task. "First pass" means merged without the lead changing the worker
 | A2 | Sonnet | S2–S3 | Area 2: Routes 3–4, Mt. Moon, Cerulean, Bill, Misty | | | | | running |
 | A3 | Sonnet | S3 | Area 3: Vermilion, S.S. Anne, Surge's trash cans | | | | | running |
 | A4 | Opus | S4 | Area 4: Rock Tunnel, Lavender, Tower, Celadon, Hideout, Erika | | | | | running |
-| M1 | Sonnet | S1 | FireRed battle, encounter and wild music for Kanto | | | | | running |
+| M1 | Sonnet | S1 | FireRed battle, encounter and wild music for Kanto | 66 | $1.55 | yes | none | merged 2026-12-19; 47/47 tests. Took a mid-task scope change (wild battles) by message without trouble. Said plainly what it did not test (encounter music, champion) |
+| A5 | Sonnet | S3 | Area 5: Snorlax, Fuchsia, Koga, Cycling Road; Safari stand-in left as a question | | | | | running |
 
 ## Findings
 
-None yet.
+- **M1 (S1):** a contained engine change with a test it designed itself (reading the playing song from `gMPlayInfo_BGM` against `gSongTable`). It followed FireRed's mapping exactly and explained the two songs it left out on that ground instead of guessing. It also fixed an existing test (`kanto_wild`) that had been passing by luck of the random numbers, and said it had not found the underlying cause: a correct hypothesis-not-fact report.
