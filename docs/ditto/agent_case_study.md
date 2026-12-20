@@ -50,6 +50,8 @@ One row per task. "First pass" means merged without the lead changing the worker
 | K2 | Sonnet | S2 | Confirm K1's top five bypasses in the emulator (or correct the model) | 55 | $1.39 | yes | none | merged; 5 tests; all five confirmed, K1 needed no correction; wrote a better path helper (ledges, per-direction blocking) |
 | T1 | Sonnet | S4 | Kanto tileset animations from FireRed, with a self-built check (no ready oracle) | 42 | $1.07 | yes | none | merged; 6 tests; built a VRAM-trace oracle (every frame matches one of FireRed's, order and timing exact) plus Hoenn/Johto regression; 15 minutes |
 
+| I1 | Sonnet | S3 | Fold seven overlapping importer hand-merge mechanisms into one (exact no-op oracle) | 21 | $0.58 | yes | none | merged; −99/+33 lines; output byte-identical; flagged one table entry that encodes a design choice (Viridian Giovanni always present) instead of silently keeping or removing it |
+
 ## Running totals (2026-12-19, end of the first night's merges)
 
 | Who | Tasks | Cost (API-price proxy) | First pass |

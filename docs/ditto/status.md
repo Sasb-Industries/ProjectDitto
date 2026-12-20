@@ -37,7 +37,7 @@ Other files to read before working:
 
 ### In flight when this was written
 
-Branch `kanto-first-visit` (off `main`) collects the hand-scripting work. **All seven areas are merged.** Nothing is running. 113 tests (108 plus 5 bypass proofs) pass on `kanto-first-visit`.
+Branch `kanto-first-visit` (off `main`) collects the hand-scripting work. **All seven areas are merged.** The event importer's seven hand-merge mechanisms are folded into one rule (`HAND_OVERRIDES` plus "label defined outside the block"; output unchanged). Running: an end-to-end scripted playthrough of the whole first visit (step 3). 113 tests (108 plus 5 bypass proofs) pass on `kanto-first-visit`.
 
 Merged into `kanto-first-visit` so far (each built, importer re-run a no-op, full suite passing, screenshots checked):
 - **Kanto battle music** (2026-12-19). Kanto trainers (ids 864–1469) and wild battles on Kanto maps play FireRed's songs, chosen as FireRed does; encounter music too. Test `kanto_music`. Not tested: encounter music when a trainer spots the player, the champion's song.
