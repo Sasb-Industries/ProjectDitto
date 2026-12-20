@@ -24,3 +24,8 @@ function ka6SetDoorFlags(value)
         if value then setflag(f) else clearflag(f) end
     end
 end
+
+-- Walks next to the object at (nx, ny), faces it and presses A (like talkto, from below first).
+function ka6Talk(nx, ny)
+    return talkto(nx, ny)
+end
