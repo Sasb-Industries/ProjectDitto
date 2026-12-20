@@ -38,6 +38,7 @@ Reachability errs toward "reachable" (boulders, wanderers, unmodelled one-shot s
 gate holds" is the safer claim and "this is a bypass" is a candidate to confirm in game.
 """
 import argparse
+import copy
 import json
 import re
 import sys
@@ -89,7 +90,8 @@ FISHABLE = mbset("MB_POND_WATER", "MB_OCEAN_WATER", "MB_INTERIOR_DEEP_WATER", "M
                  "MB_EASTWARD_CURRENT", "MB_WESTWARD_CURRENT", "MB_NORTHWARD_CURRENT", "MB_SOUTHWARD_CURRENT")
 WATERFALL = MB["MB_WATERFALL"]
 CURRENT = {MB["MB_EASTWARD_CURRENT"]: E, MB["MB_WESTWARD_CURRENT"]: W, MB["MB_NORTHWARD_CURRENT"]: N,
-           MB["MB_SOUTHWARD_CURRENT"]: S}
+           MB["MB_SOUTHWARD_CURRENT"]: S,
+           MB["MB_WATERFALL"]: S}      # a waterfall tile is a forced move south, like a current (sForcedMovementFuncs)
 SPIN = {MB["MB_SPIN_RIGHT"]: E, MB["MB_SPIN_LEFT"]: W, MB["MB_SPIN_UP"]: N, MB["MB_SPIN_DOWN"]: S}
 SPIN_STOP = MB["MB_STOP_SPINNING"]
 ELEV_ANY, ELEV_SURF, ELEV_LAND, ELEV_MULTI = 0, 1, 3, 15
@@ -123,7 +125,28 @@ class Obj:
 
 
 class MapData:
-    pass
+    suffix = ""         # "" for the map as the file gives it; "#on" / "#stopped" for a run-time variant (see VARIANTS)
+    toggle = None       # (kind, other map id, statue tiles) for a map that has a variant
+    base = None
+    entry = None        # a keyed lift's copy: the floor it was entered from
+
+
+def bid(mid):
+    """The id of the real map behind a (possibly variant) map id."""
+    return mid.split("#")[0] if isinstance(mid, str) else mid
+
+
+# Run-time layout changes the player can flip, modelled as a second copy of the map joined to the first.
+#   mansion: the Pokemon Mansion's statue switch (one flag; every floor changes collision; each statue toggles it)
+#   dam:     Seafoam B3F/B4F's "current stopped" layouts, once the boulders have been pushed through the holes
+#            (needs Strength; one way, and taken as flippable from any tile of those two floors, which over-approximates)
+MANSION_FLOORS = ["PokemonMansion_1F", "PokemonMansion_2F", "PokemonMansion_3F", "PokemonMansion_B1F"]
+DAM_FLOORS = {"SeafoamIslands_B3F": "LAYOUT_SEAFOAM_ISLANDS_B3F_CURRENT_STOPPED",
+              "SeafoamIslands_B4F": "LAYOUT_SEAFOAM_ISLANDS_B4F_CURRENT_STOPPED"}
+# Seafoam B3F: falling in from B2F's holes at these tiles carries the player down the current to B4F (27,21)
+# unless the dam is in (SeafoamIslands_B3F scripts, EnterByFalling).
+FALL_TILES = {("SeafoamIslands_B3F", 23, 9), ("SeafoamIslands_B3F", 24, 9)}
+FALL_LANDING = ("SeafoamIslands_B4F", 27, 21)
 
 
 class World:
@@ -141,8 +164,47 @@ class World:
             self.maps[m.id] = m
             self.by_name[n] = m
         self.rock_climb = self.load_rock_climb()
-        for m in self.maps.values():
+        self.groups = {}    # suffix -> base ids that have that variant
+        self.make_variants()
+        for m in list(self.maps.values()):
             self.link(m)
+
+    def make_variants(self):
+        from check_kanto_mansion import press_changes
+        ch = press_changes()
+        self.groups["#on"], self.groups["#stopped"] = set(), set()
+        for name in MANSION_FLOORS:
+            b = self.by_name[name]
+            fl = name.split("_")[1]
+            v = copy.copy(b)
+            v.suffix, v.id = "#on", b.id + "#on"
+            v.col = list(b.col)
+            for (x, y, c) in ch["PressSwitch", fl]:
+                v.col[y * v.w + x] = c
+            statues = [(o["x"], o["y"]) for o in b.raw.get("bg_events", []) if "Statue" in (o.get("script") or "")]
+            b.toggle, v.toggle = ("statue", v.id, statues), ("statue", b.id, statues)
+            self.maps[v.id] = v
+            self.groups["#on"].add(b.id)
+        for name, lay in DAM_FLOORS.items():
+            b = self.by_name[name]
+            v = self.load(name, lay)
+            v.suffix, v.id = "#stopped", b.id + "#stopped"
+            b.toggle = ("dam", v.id, ())
+            self.maps[v.id] = v
+            self.groups["#stopped"].add(b.id)
+        # a lift that needs a key returns the player to the floor they came from without it, so it has one copy
+        # per floor it is entered from (their warps into it are linked to the right copy)
+        self.lift_entry = {}
+        for name, need in ELEVATORS.items():
+            if not need:
+                continue
+            b = self.by_name[name]
+            for fid, _, _ in ELEVATOR_FLOORS[name]:
+                v = copy.copy(b)
+                v.id, v.entry = f"{b.id}#from:{fid}", fid
+                v.toggle = None
+                self.maps[v.id] = v
+                self.lift_entry[(b.id, fid)] = v.id
 
     def attrs(self, lay):
         key = (lay["primary_tileset"], lay["secondary_tileset"])
@@ -150,14 +212,15 @@ class World:
             self.attr_cache[key] = tuple((self.dirs[t] / "metatile_attributes.bin").read_bytes() for t in key)
         return self.attr_cache[key]
 
-    def load(self, name):
+    def load(self, name, layout_id=None):
         ev = json.loads((REPO / "data/maps" / name / "map.json").read_text())
-        lay = self.layouts[ev["layout"]]
+        lay = self.layouts[layout_id or ev["layout"]]
         pa, sa = self.attrs(lay)
         w, h = lay["width"], lay["height"]
         data = (REPO / lay["blockdata_filepath"]).read_bytes()
         m = MapData()
         m.name, m.id, m.w, m.h, m.raw = name, ev["id"], w, h, ev
+        m.base = m.id
         m.beh, m.col, m.elev = [0] * (w * h), [0] * (w * h), [0] * (w * h)
         for i in range(w * h):
             v = int.from_bytes(data[i * 2:i * 2 + 2], "little")
@@ -210,9 +273,13 @@ class World:
             except ValueError:
                 wid = -1
             if d is not None and 0 <= wid < len(d.warps):
-                m.warp_dest.append((d.id, d.warps[wid]["x"], d.warps[wid]["y"]))
+                did = d.id
+                if m.suffix in self.groups and did in self.groups[m.suffix]:
+                    did += m.suffix            # a variant's warps lead to the same variant of the next floor
+                did = self.lift_entry.get((did, m.base), did)
+                m.warp_dest.append((did, d.warps[wid]["x"], d.warps[wid]["y"]))
             else:
-                m.warp_dest.append((wp["dest_map"], None, None))  # EXIT: outside the model
+                m.warp_dest.append((wp["dest_map"], None, None))  # EXIT: outside the model (or MAP_DYNAMIC: an elevator)
 
     def load_rock_climb(self):
         text = (REPO / "src/data/ditto_rock_climb_spots.h").read_text()
@@ -294,11 +361,13 @@ STATES = [
         add_vars={"VAR_KANTO_STORY_SSANNE_RIVAL": 1, "VAR_KANTO_STORY_VERMILION_SCENE": 2})),
     ("erika", "Rainbow Badge.", dict(add_flags=["FLAG_BADGE_KANTO_4_GET"])),
     ("hideout_tea", "Rocket Hideout cleared (Silph Scope, Lift Key); Tea from Celadon.", dict(
-        add_flags=["FLAG_KANTO_STORY_HIDEOUT_CLEARED", "FLAG_KANTO_GOT_TEA", "FLAG_KANTO_HIDE_CELADON_ROCKETS"],
-        add_items=["ITEM_SILPH_SCOPE", "ITEM_TEA"])),
+        add_flags=["FLAG_KANTO_STORY_HIDEOUT_CLEARED", "FLAG_KANTO_GOT_TEA", "FLAG_KANTO_HIDE_CELADON_ROCKETS",
+                   "FLAG_KANTO_CAN_USE_ROCKET_HIDEOUT_LIFT", "FLAG_KANTO_OPENED_ROCKET_HIDEOUT"],
+        add_items=["ITEM_SILPH_SCOPE", "ITEM_TEA", "ITEM_LIFT_KEY"])),
     ("tower_flute", "Pokemon Tower 6F ghost laid to rest, Mr. Fuji saved, Poke Flute in the bag; Fly HM.", dict(
         add_flags=["FLAG_KANTO_STORY_MAROWAK_CALMED", "FLAG_KANTO_GOT_POKE_FLUTE", "FLAG_KANTO_HIDE_TOWER_FUJI",
-                   "FLAG_KANTO_HIDE_TOWER_ROCKET_1", "FLAG_KANTO_HIDE_TOWER_ROCKET_2", "FLAG_KANTO_HIDE_TOWER_ROCKET_3"],
+                   "FLAG_KANTO_HIDE_TOWER_ROCKET_1", "FLAG_KANTO_HIDE_TOWER_ROCKET_2", "FLAG_KANTO_HIDE_TOWER_ROCKET_3",
+                   "FLAG_KANTO_RESCUED_MR_FUJI"],
         add_items=["ITEM_POKE_FLUTE"],
         add_hms=["FLY"])),
     ("saffron_open", "A guard has had the Tea: the four Saffron gatehouses are open.", dict(
@@ -307,10 +376,14 @@ STATES = [
         add_flags=["FLAG_KANTO_HIDE_ROUTE_12_SNORLAX", "FLAG_KANTO_HIDE_ROUTE_16_SNORLAX"])),
     ("koga", "Soul Badge (Strength's badge); Strength HM from the Fuchsia warden.", dict(
         add_flags=["FLAG_BADGE_KANTO_5_GET", "FLAG_KANTO_STORY_GOT_TM06_FROM_KOGA"], add_hms=["STRENGTH"])),
-    ("silph", "Giovanni beaten at Silph Co.: the Route 21 sea blockade lifts.", dict(
+    ("card_key", "The CARD KEY taken from 5F of Silph Co. (its card-key doors open).", dict(
+        add_flags=["FLAG_KANTO_ITEM_SILPH_CO_5F_CARD_KEY"], add_items=["ITEM_CARD_KEY"])),
+    ("silph", "Giovanni beaten at Silph Co.: the Route 21 and Route 19 sea blockades lift.", dict(
         add_flags=["FLAG_KANTO_STORY_SILPH_CLEARED", "FLAG_KANTO_STORY_HIDE_SEA_BLOCKADE", "FLAG_KANTO_HIDE_SAFFRON_ROCKETS"],
         del_flags=["FLAG_KANTO_HIDE_SAFFRON_CIVILIANS"])),
     ("sabrina", "Marsh Badge.", dict(add_flags=["FLAG_BADGE_KANTO_6_GET"])),
+    ("secret_key", "The SECRET KEY taken from the Pokemon Mansion's B1F (Cinnabar Gym's door opens).", dict(
+        add_flags=["FLAG_KANTO_ITEM_POKEMON_MANSION_B1F_SECRET_KEY"], add_items=["ITEM_SECRET_KEY"])),
     ("blaine", "Volcano Badge (Waterfall's badge); Waterfall HM (stand-in).", dict(
         add_flags=["FLAG_BADGE_KANTO_7_GET"], add_hms=["WATERFALL"])),
 ]
@@ -459,8 +532,155 @@ ROADBLOCKS = [
       "Route 21 South, row y=45: boats and Rocket grunts close the channel until Giovanni is beaten at Silph Co.",
       "Route21_South map.json objects, hide flag FLAG_KANTO_STORY_HIDE_SEA_BLOCKADE",
       lambda s: not s.flag("FLAG_KANTO_STORY_HIDE_SEA_BLOCKADE"), targets=["CinnabarIsland"]),
+    R("route19_blockade",
+      "Route 19, row y=12 (the beach south of the ledges): boats at x=7, 8, 16 and Rocket grunts at x=9-12, 14, 15 close the "
+      "way to Route 20 and Seafoam until Giovanni is beaten (the map also sets the hide flag on entry once Silph Co. is cleared).",
+      "Route19 map.json objects, hide flag FLAG_KANTO_STORY_HIDE_SEA_BLOCKADE; Route19_OnTransition",
+      lambda s: not s.flag("FLAG_KANTO_STORY_HIDE_SEA_BLOCKADE"), targets=["Route20", "SeafoamIslands_1F"]),
+    R("silph_door_guard",
+      "Saffron City: a Rocket guard stands at (33,31) in front of Silph Co.'s door until Mr. Fuji is rescued "
+      "(FLAG_KANTO_RESCUED_MR_FUJI); then he is at (34,31), asleep. He is also hidden once Silph Co. is cleared.",
+      "SaffronCity scripts (OnTransition: SetObjectXYPerm LOCALID_SAFFRON_DOOR_GUARD_GRUNT 33,31)",
+      lambda s: not s.flag("FLAG_KANTO_RESCUED_MR_FUJI"),
+      moves={("SaffronCity", "LOCALID_SAFFRON_DOOR_GUARD_GRUNT"): (33, 31)}, targets=["SilphCo_1F"]),
 ]
 RULE = {r.key: r for r in ROADBLOCKS}
+
+
+# --------------------------------------------------------------------------------------------
+# Doors: tiles a script changes at run time (setmetatile), and what opens them
+# --------------------------------------------------------------------------------------------
+class Door:
+    """A run-time collision change. `closed` is applied while the door is shut, `opened` once it opens; a door opens
+    from the start in a story state where `story_open` holds, or during the search once the player can stand on or
+    beside a tile of EVERY group in `trig` (a quiz machine, the item that is the key, the trainer to beat). The
+    tiles of the shut door are the map file's, unless `closed` overrides them. `grants` names a capability (the
+    elevator rules read it). `opens_at` is the story state FireRed (or the script) intends it to open."""
+
+    def __init__(self, key, desc, src, closed=None, opened=None, trig=(), story_open=None, targets=(), opens_at=None, touches=()):
+        self.key, self.desc, self.src = key, desc, src
+        self.touches = list(touches)       # maps whose moves change without a tile changing (a lift)
+        self.closed, self.opened = closed or {}, opened or {}
+        self.trig = [list(g) for g in trig]
+        self.story_open = story_open
+        self.targets, self.opens_at = list(targets), opens_at
+        self.block, self.moves, self.scripted = [], {}, True
+
+    def holds(self, story):
+        return not (self.story_open and self.story_open(story))
+
+
+def read(path):
+    return (REPO / path).read_text()
+
+
+def setmetatiles(block):
+    return [(int(a), int(b), int(c)) for a, b, c in re.findall(r"setmetatile\s+(\d+),\s*(\d+),\s*\w+,\s*(\d)", block)]
+
+
+def script_block(text, label):
+    m = re.search(rf"^{label}::\n(.*?)\n\treturn", text, re.S | re.M)
+    return m.group(1) if m else ""
+
+
+def object_xy(mapname, script_part):
+    ev = json.loads(read(f"data/maps/{mapname}/map.json"))
+    hits = [(o["x"], o["y"]) for o in ev["object_events"] if script_part in o["script"]]
+    assert len(hits) == 1, (mapname, script_part, hits)
+    return (mapname,) + hits[0]
+
+
+def build_doors():
+    out = []
+    # Silph Co.: every floor's card-key doors are closed when the floor loads (ditto_silph.inc Close*), open once
+    # the CARD KEY (the item ball on 5F) is in the bag and the player has pressed the door.
+    text = read("data/scripts/ditto_silph.inc")
+    closed = {}
+    for label in re.findall(r"^SilphCo_EventScript_Close(\w+)::", text, re.M):
+        floor = re.match(r"\d+F", label).group(0)
+        for (x, y, c) in setmetatiles(script_block(text, "SilphCo_EventScript_Close" + label)):
+            if c:
+                closed[(f"SilphCo_{floor}", x, y)] = 1
+    key = "FLAG_KANTO_ITEM_SILPH_CO_5F_CARD_KEY"
+    out.append(Door("silph_card_doors",
+                    f"Silph Co.: {len(closed)} barrier tiles in the card-key doors of floors 2F-11F are closed when each floor loads, until "
+                    "the CARD KEY (5F, (22,21)) is in the bag and the door has been pressed.",
+                    "data/scripts/ditto_silph.inc (Close*/Open*), SilphCo_*_EventScript_Door*",
+                    closed=closed, trig=[[object_xy("SilphCo_5F", "ItemCardKey")]],
+                    story_open=lambda s: s.flag(key), targets=["SilphCo_11F", "SilphCo_10F"], opens_at="saffron_open"))
+    # Rocket Hideout: B1F's barrier, B4F's barrier and the lift key / lift (all shut until the grunts beside them are beaten)
+    def barrier(mapname, tiles):
+        return {(mapname, x, y): c for (x, y, c) in tiles}
+    b1 = setmetatiles(script_block(read("data/maps/RocketHideout_B1F/scripts.inc"), "RocketHideout_B1F_EventScript_SetBarrier"))
+    b4 = setmetatiles(script_block(read("data/maps/RocketHideout_B4F/scripts.inc"), "RocketHideout_B4F_EventScript_SetBarrier"))
+    cleared = lambda s: s.flag("FLAG_KANTO_STORY_HIDEOUT_CLEARED")
+    out.append(Door("hideout_b1f_barrier",
+                    "Rocket Hideout B1F: a barrier at (20..21,19..20) cuts the lift side off from the stairs until the grunt at (21,27) is beaten.",
+                    "RocketHideout_B1F scripts (OnLoad SetBarrier, DefeatedGrunt5)",
+                    closed=barrier("RocketHideout_B1F", b1), trig=[[("RocketHideout_B1F", 21, 27)]], story_open=cleared,
+                    targets=[], opens_at="hideout_tea"))
+    out.append(Door("hideout_b4f_barrier",
+                    "Rocket Hideout B4F: a barrier at (17..18,12..13) shuts Giovanni's end until both door grunts, at (16,14) and (19,14), are beaten.",
+                    "RocketHideout_B4F scripts (OnLoad SetBarrier, DefeatedGrunt2/3)",
+                    closed=barrier("RocketHideout_B4F", b4), trig=[[("RocketHideout_B4F", 16, 14)], [("RocketHideout_B4F", 19, 14)]],
+                    story_open=cleared, targets=[], opens_at="hideout_tea"))
+    out.append(Door("hideout_lift",
+                    "The Rocket Hideout lift works only with the LIFT KEY: a grunt at (4,2) on B4F drops it at (3,2).",
+                    "RocketHideout_Elevator scripts (FLAG_KANTO_CAN_USE_ROCKET_HIDEOUT_LIFT)",
+                    trig=[[("RocketHideout_B4F", 4, 2)], [("RocketHideout_B4F", 3, 2)]],
+                    story_open=lambda s: s.flag("FLAG_KANTO_CAN_USE_ROCKET_HIDEOUT_LIFT"), targets=[], opens_at="hideout_tea",
+                    touches=["RocketHideout_Elevator"]))
+    # Celadon Game Corner: the stairs to the hideout are hidden until the poster's switch is pressed. The map file holds
+    # the stairs open ((15,2) an east arrow warp); closed, (15,2) is plain floor. Pressing the poster needs the
+    # Rocket who stands in front of it at (11,2) beaten (he is then hidden).
+    out.append(Door("celadon_poster",
+                    "Celadon Game Corner: the hideout's stairs ((15,2), an arrow warp east) are hidden until the poster's switch is pressed "
+                    "(FLAG_KANTO_OPENED_ROCKET_HIDEOUT); the Rocket at (11,2) stands in front of the poster until he is beaten.",
+                    "CeladonCity_GameCorner scripts (OnLoad HideRocketHideout, Poster)",
+                    closed={("CeladonCity_GameCorner", 15, 2): 1}, trig=[[("CeladonCity_GameCorner", 11, 2)]],
+                    story_open=lambda s: s.flag("FLAG_KANTO_OPENED_ROCKET_HIDEOUT"),
+                    targets=["RocketHideout_B1F"], opens_at="surge"))
+    # Cinnabar: the gym door is locked until the SECRET KEY; the gym's six doors open with the quiz machines (right answer)
+    out.append(Door("cinnabar_gym_lock",
+                    "Cinnabar Island: the gym door pushes the player back from (20,5) until the SECRET KEY (Mansion B1F, (5,7)) is taken.",
+                    "CinnabarIsland map.json trigger (20,5) VAR_TEMP_1 == 0; OnTransition",
+                    closed={("CinnabarIsland", 20, 5): 1}, trig=[[object_xy("PokemonMansion_B1F", "ItemSecretKey")]],
+                    story_open=lambda s: s.flag("FLAG_KANTO_ITEM_POKEMON_MANSION_B1F_SECRET_KEY"),
+                    targets=["CinnabarIsland_Gym"], opens_at="silph"))
+    gtext = read("data/maps/CinnabarIsland_Gym/scripts.inc")
+    gym = json.loads(read("data/maps/CinnabarIsland_Gym/map.json"))
+    for n in range(1, 7):
+        opened = {("CinnabarIsland_Gym", x, y): c for (x, y, c) in
+                  setmetatiles(script_block(gtext, f"CinnabarIsland_Gym_EventScript_OpenDoor{n}"))}
+        # the six open scripts end in "return" like the rest; the one before the label is the last statement
+        machines = [("CinnabarIsland_Gym", b["x"], b["y"]) for b in gym["bg_events"] if f"Quiz{n}" in b.get("script", "")]
+        out.append(Door(f"cinnabar_gym_quiz{n}",
+                        f"Cinnabar Gym: door {n} (the closed barrier in the map file) opens when quiz {n}'s machine at "
+                        f"{machines[0][1]}..{machines[1][1]},{machines[0][2]} is answered right (or its trainer beaten); every door opens with the Volcano Badge.",
+                        "CinnabarIsland_Gym scripts (OpenDoor%d, Quiz%dComplete)" % (n, n),
+                        opened=opened, trig=[machines], story_open=lambda s: s.flag("FLAG_BADGE_KANTO_7_GET"),
+                        targets=[], opens_at="silph"))
+    return out
+
+
+DOORS = build_doors()
+DOOR = {d.key: d for d in DOORS}
+GATES = ROADBLOCKS + DOORS
+
+# Elevators (MAP_DYNAMIC warps): the floors the panel offers, from each elevator's scripts.inc (setdynamicwarp);
+# the lift also needs a door key to be open (a capability).
+ELEVATORS = {"SilphCo_Elevator": None, "CeladonCity_DepartmentStore_Elevator": None, "RocketHideout_Elevator": "hideout_lift"}
+
+
+def elevator_floors():
+    out = {}
+    for name in ELEVATORS:
+        text = read(f"data/maps/{name}/scripts.inc")
+        out[name] = [(mid, int(x), int(y)) for mid, x, y in re.findall(r"setdynamicwarp (MAP_\w+), (\d+), (\d+)", text)]
+    return out
+
+
+ELEVATOR_FLOORS = elevator_floors()
 
 # Gates FireRed has that this tree does not script yet (placeholders or not placed at all), listed as
 # gates so that a bypass of them is reported as "unscripted" and not as a bug of the model.
@@ -469,7 +689,6 @@ UNSCRIPTED = [
     ("route23_badge_guards", "Route 23's seven badge guards (FireRed's coordinate triggers are not placed; the guard objects "
                              "stand at the side of the road).", ["Route23"], "blaine"),
     ("cerulean_cave_guard", "Cerulean Cave: the guard at (1,13) until the Elite Four are beaten.", ["CeruleanCave_1F"], None),
-    ("silph_card_keys", "Silph Co. floors and doors (area 6, not in this tree).", ["SilphCo_11F"], "silph"),
     ("indigo_league_guard", "Indigo Plateau: the League guard.", ["IndigoPlateau_PokemonCenter_1F"], None),
 ]
 
@@ -488,6 +707,16 @@ class Search:
                 self.blocked_tiles.add((world.by_name[mn].id, x, y))
             for (mn, lid), xy in r.moves.items():
                 self.moved[(world.by_name[mn].id, lid)] = xy
+        # doors: collision the map file does not have until a script has run
+        self.col_over = {}
+        self.shut = []
+        self.open_doors = set()
+        for d in DOORS:
+            if d.key in self.disabled or (d.story_open and d.story_open(story)):
+                self.open_door(d)
+            else:
+                self.shut.append(d)
+                self.set_cols(d.closed)
         self.objects = {}      # map id -> {(x,y): [Obj kind]} of present blocking objects
         for m in world.maps.values():
             occ = {}
@@ -496,7 +725,7 @@ class Search:
                     continue
                 if ob.kind in ("item", "wander", "none"):
                     continue
-                xy = self.moved.get((m.id, ob.local_id), (ob.x, ob.y))
+                xy = self.moved.get((m.base, ob.local_id), (ob.x, ob.y))
                 occ.setdefault(xy, []).append(ob)
             self.objects[m.id] = occ
         self.climb = {}
@@ -505,6 +734,58 @@ class Search:
         self.parent = {}
         self.exits = {}        # exit map id -> first state that reached it
         self.start = start
+        self.confine = None    # a map id: moves that leave it are dropped (the self-checks use this)
+        self.freeze = False    # no run-time variant switching (mansion statues, Seafoam dam)
+        self.changed = set()
+        self.pin = set()       # door keys held shut whatever the player reaches (the self-checks use this)
+
+    # -- run-time doors ----------------------------------------------------------------------
+    def set_cols(self, cols):
+        for (mn, x, y), c in cols.items():
+            for sfx in ("", "#on", "#stopped"):
+                mid = self.w.by_name[mn].id + sfx
+                if mid in self.w.maps:
+                    self.col_over[(mid, x, y)] = c
+
+    def open_door(self, d):
+        self.open_doors.add(d.key)
+        for (mn, x, y) in d.closed:
+            for sfx in ("", "#on", "#stopped"):
+                self.col_over.pop((self.w.by_name[mn].id + sfx, x, y), None)
+        self.set_cols(d.opened)
+
+    def open_ready(self):
+        """Open every shut door whose triggers the player can now reach; True if any opened."""
+        if not self.shut:
+            return False
+        near = {}
+        for st in self.parent:
+            near.setdefault(bid(st[0]), set()).add((st[1], st[2]))
+        opened = []
+        for d in self.shut:
+            ok = True
+            for group in d.trig:
+                hit = False
+                for (mn, x, y) in group:
+                    pos = near.get(self.w.by_name[mn].id, ())
+                    if any(q in pos for q in ((x, y), (x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1))):
+                        hit = True
+                        break
+                ok &= hit
+            if ok and d.trig:
+                opened.append(d)
+        opened = [d for d in opened if d.key not in self.pin]
+        self.changed = set()
+        for d in opened:
+            self.shut.remove(d)
+            self.open_door(d)
+            self.changed.update(self.w.by_name[mn].id for (mn, _, _) in list(d.closed) + list(d.opened))
+            self.changed.update(self.w.by_name[mn].id for mn in d.touches)
+        return bool(opened)
+
+    def col_at(self, m, x, y):
+        v = self.col_over.get((m.id, x, y))
+        return m.col[y * m.w + x] if v is None else v
 
     # -- tiles ------------------------------------------------------------------------------
     def locate(self, m, x, y):
@@ -554,7 +835,7 @@ class Search:
         if cb in BLOCKS[d] or db in BLOCKS[OPP[d]]:
             return None
         note = ""
-        if m2.col[j]:
+        if self.col_at(m2, x2, y2):
             return None
         te = m2.elev[j]
         mismatch = not (e == ELEV_ANY or te in (ELEV_ANY, ELEV_MULTI) or te == e)
@@ -582,7 +863,7 @@ class Search:
                 return None
             bx, by = x2 + DIRS[d][0], y2 + DIRS[d][1]
             loc = self.locate(m2, bx, by)
-            if loc is None or loc[1] is None or loc[0].col[loc[2] * loc[0].w + loc[1]] or self.obj_blocks(loc[0], loc[1], loc[2], e):
+            if loc is None or loc[1] is None or self.col_at(loc[0], loc[1], loc[2]) or self.obj_blocks(loc[0], loc[1], loc[2], e):
                 return None
             note = note or "boulder"
         # elevation update (ObjectEventUpdateElevation)
@@ -600,24 +881,55 @@ class Search:
         for d in (N, S, W, E):
             res = self.press(m, x, y, e, p, d)
             for r in res:
-                yield r
+                if self.confine is None or r[0][0] == self.confine or (r[0][0] != "EXIT" and bid(r[0][0]) == bid(self.confine)):
+                    yield r
+        # a run-time variant of this floor (Pokemon Mansion statue switch; Seafoam dam)
+        if m.toggle is not None and not self.freeze:
+            kind, other, statues = m.toggle
+            ok = False
+            if kind == "statue":
+                ok = any(abs(x - sx) + abs(y - sy) == 1 for sx, sy in statues)
+            elif kind == "dam":
+                ok = "STRENGTH" in self.abil
+            if ok:
+                om = self.w.maps[other]
+                if not self.col_at(om, x, y) and self.obj_blocks(om, x, y, e) is None:
+                    yield (other, x, y, e, p), "switch"
 
-    def warp_result(self, m, x, y, note):
-        wd = m.warp_at.get((x, y))
-        dm, wx, wy = m.warp_dest[wd]
-        if wx is None:
-            return ("EXIT", dm), (note + " warp").strip()
-        dmap = self.w.maps[dm]
+    def landing(self, dmap, wx, wy):
         te = dmap.elev[wy * dmap.w + wx]
         ne = te if te != ELEV_MULTI else ELEV_LAND
-        return (dm, wx, wy, ne, ne if ne != ELEV_ANY else ELEV_LAND), (note + " warp").strip()
+        return (dmap.id, wx, wy, ne, ne if ne != ELEV_ANY else ELEV_LAND)
+
+    def warp_result(self, m, x, y, note):
+        """The states a warp tile leads to (a list: an elevator leads to several floors, a Seafoam hole to two layouts)."""
+        wd = m.warp_at.get((x, y))
+        dm, wx, wy = m.warp_dest[wd]
+        if dm == "MAP_DYNAMIC":
+            need = ELEVATORS.get(m.name)
+            if need and need not in self.open_doors:
+                # without the key, leaving the lift returns the player to the floor they came from
+                return [(self.landing(self.w.maps[mid], fx, fy), (note + " elevator").strip())
+                        for mid, fx, fy in ELEVATOR_FLOORS[m.name] if mid == m.entry]
+            return [(self.landing(self.w.maps[mid], fx, fy), (note + " elevator").strip())
+                    for mid, fx, fy in ELEVATOR_FLOORS[m.name]]
+        if wx is None:
+            return [(("EXIT", dm), (note + " warp").strip())]
+        dmap = self.w.maps[dm]
+        if not dmap.suffix and (dmap.name, wx, wy) in FALL_TILES:
+            # B2F's holes drop onto B3F's current: carried down to B4F, unless the dam is in (taken as buildable with Strength)
+            res = [(self.landing(self.w.by_name[FALL_LANDING[0]], *FALL_LANDING[1:]), (note + " current ride").strip())]
+            if "STRENGTH" in self.abil and not self.freeze:
+                res.append((self.landing(self.w.maps[dmap.id + "#stopped"], wx, wy), (note + " warp").strip()))
+            return res
+        return [(self.landing(dmap, wx, wy), (note + " warp").strip())]
 
     def press(self, m, x, y, e, p, d):
         dx, dy = DIRS[d]
         out = []
         # arrow warp: standing on it and pressing its direction
         if (x, y) in m.warp_at and m.beh[y * m.w + x] in ARROW_WARP[d]:
-            out.append(self.warp_result(m, x, y, "arrow"))
+            out.extend(self.warp_result(m, x, y, "arrow"))
         loc = self.locate(m, x + dx, y + dy)
         if loc is None:
             return out
@@ -626,46 +938,41 @@ class Search:
             return out + [(("EXIT", m2), "edge")]
         # animated door: walking north into it warps, whatever its collision
         if d == N and m2.beh[y2 * m2.w + x2] == DOOR_WARP and (x2, y2) in m2.warp_at and (m2.id, x2, y2) not in self.blocked_tiles:
-            out.append(self.warp_result(m2, x2, y2, "door"))
+            out.extend(self.warp_result(m2, x2, y2, "door"))
         # ledge: the tile in front is a ledge in this direction: jump two tiles
         jb = m2.beh[y2 * m2.w + x2]
         if jb == LEDGE[d]:
             loc2 = self.locate(m2, x2 + dx, y2 + dy)
             if loc2 is not None and loc2[1] is not None:
                 m3, x3, y3 = loc2
-                if m3.col[y3 * m3.w + x3] == 0 and self.obj_blocks(m3, x3, y3, e) is None and (m3.id, x3, y3) not in self.blocked_tiles:
+                if self.col_at(m3, x3, y3) == 0 and self.obj_blocks(m3, x3, y3, e) is None and (m3.id, x3, y3) not in self.blocked_tiles:
                     ne = m3.elev[y3 * m3.w + x3]
-                    out.append(self.finish(m3, x3, y3, ne if ne not in (ELEV_MULTI,) else e, p, "ledge jump"))
-            return [r for r in out if r]
+                    out.extend(self.finish(m3, x3, y3, ne if ne not in (ELEV_MULTI,) else e, p, "ledge jump"))
+            return out
         # waterfall: surfing north into a waterfall tile
         if jb == WATERFALL and d == N and e == ELEV_SURF and "WATERFALL" in self.abil:
             yy = y2
             while yy >= 0 and m2.beh[yy * m2.w + x2] == WATERFALL:
                 yy -= 1
-            if yy >= 0 and m2.col[yy * m2.w + x2] == 0 and self.obj_blocks(m2, x2, yy, ELEV_SURF) is None:
-                r = self.finish(m2, x2, yy, ELEV_SURF, ELEV_SURF, "waterfall")
-                return [r] if r else []
+            if yy >= 0 and self.col_at(m2, x2, yy) == 0 and self.obj_blocks(m2, x2, yy, ELEV_SURF) is None:
+                return self.finish(m2, x2, yy, ELEV_SURF, ELEV_SURF, "waterfall")
             return []
         # rock climb
         k = (m.id, x, y, d)
         if k in self.climb and "ROCK_CLIMB" in self.abil:
             tx, ty = self.climb[k]
-            r = self.finish(m, tx, ty, m.elev[ty * m.w + tx] or ELEV_LAND, ELEV_LAND, "rock climb")
-            if r:
-                out.append(r)
+            out.extend(self.finish(m, tx, ty, m.elev[ty * m.w + tx] or ELEV_LAND, ELEV_LAND, "rock climb"))
         chk = self.enter_check(m, x, y, m2, x2, y2, d, e, p)
         if chk is None:
             return out
         ne, np_, note = chk
         if note == "surf":
             ne, np_ = ELEV_SURF, ELEV_SURF
-        r = self.finish(m2, x2, y2, ne, np_, note, came_from=(m, x, y), d=d)
-        if r:
-            out.append(r)
+        out.extend(self.finish(m2, x2, y2, ne, np_, note, came_from=(m, x, y), d=d))
         return out
 
     def finish(self, m, x, y, e, p, note, came_from=None, d=None):
-        """After arriving on (x,y): warps, then spinner arrows and currents. Returns (state, note) or None."""
+        """After arriving on (x,y): warps, then spinner arrows and currents. Returns a list of (state, note)."""
         seen = set()
         slide = None            # ("spin"|"current", direction)
         steps_note = note
@@ -698,11 +1005,12 @@ class Search:
             e, p, _ = chk
             m, x, y = m2, x2, y2
             steps_note = steps_note or "slide"
-        return (m.id, x, y, e, p), steps_note
+        return [((m.id, x, y, e, p), steps_note)]
 
     # -- the search -----------------------------------------------------------------------
-    def run(self, abilities, start):
+    def run(self, abilities, start, freeze=False, confine=None):
         self.abil = set(abilities)
+        self.freeze, self.confine = freeze, confine
         mid, x, y = start
         m = self.w.maps[mid]
         te = m.elev[y * m.w + x]
@@ -711,22 +1019,32 @@ class Search:
         s0 = (mid, x, y, e, p)
         self.parent = {s0: (None, "start")}
         dq = deque([s0])
-        while dq:
-            st = dq.popleft()
-            for ns, note in self.moves_from(st):
-                if ns[0] == "EXIT":
-                    self.exits.setdefault(ns[1], (st, note))
-                    continue
-                if ns not in self.parent:
-                    self.parent[ns] = (st, note)
-                    dq.append(ns)
+        while True:
+            while dq:
+                st = dq.popleft()
+                for ns, note in self.moves_from(st):
+                    if ns[0] == "EXIT":
+                        self.exits.setdefault(ns[1], (st, note))
+                        continue
+                    if ns not in self.parent:
+                        self.parent[ns] = (st, note)
+                        dq.append(ns)
+            if not self.open_ready():
+                break
+            # a door opened: positions on the maps it changed may have new moves
+            dq.extend(st for st in self.parent if bid(st[0]) in self.changed)
         return self
 
     def maps_reached(self):
         r = {}
         for st in self.parent:
-            r.setdefault(st[0], st)
+            r.setdefault(bid(st[0]), st)
         return r
+
+    def tiles(self, mapname):
+        """Tiles of a map reached, in any variant of its layout."""
+        base = self.w.by_name[mapname].id
+        return {(st[1], st[2]) for st in self.parent if bid(st[0]) == base}
 
     def path(self, st):
         out = []
@@ -769,6 +1087,8 @@ def idx(name):
 
 
 def gate_opening_state(rule):
+    if isinstance(rule, Door):
+        return rule.opens_at
     for name in STATE_NAMES:
         if not rule.holds(story_at(name)):
             return name
@@ -830,7 +1150,7 @@ def ablation(world, an, state, ability, **kw):
         stack, c, hit = [start], {start}, False
         while stack:
             u = stack.pop()
-            if u[0] in lost:
+            if bid(u[0]) in lost:
                 hit = True
             for ns, _ in g.moves_from(u):
                 if ns[0] == "EXIT" or ns in c or ns not in dstates:
@@ -908,7 +1228,7 @@ def cmd_report(world, args):
         p("| Gate | Opens at | First reached (FireRed HMs) | First reached (this game) | Verdict |")
         p("|---|---|---|---|---|")
     bypass_list = []
-    for r in ROADBLOCKS:
+    for r in GATES:
         opens = gate_opening_state(r)
         rows = []
         verdicts = set()
@@ -966,7 +1286,7 @@ def cmd_report(world, args):
     if args.load_bearing:
         p("")
         p("== Is each rule what holds its gate? (FireRed HMs, state before it opens; rule on / off) ==")
-        for r in ROADBLOCKS:
+        for r in GATES:
             lb = load_bearing(world, r)
             if lb is None:
                 continue
@@ -1016,8 +1336,8 @@ def cmd_list():
     print("Story states (cumulative):")
     for n, d, _ in STATES:
         print(f"  {n:13s} {d}")
-    print("\nRoadblock rules:")
-    for r in ROADBLOCKS:
+    print("\nRoadblock rules and doors:")
+    for r in GATES:
         print(f"  {r.key:24s} opens at {gate_opening_state(r) or 'never':12s} {r.desc}")
 
 
@@ -1111,8 +1431,179 @@ def self_check(world):
     pp = world.by_name["PowerPlant"].id
     check("closed bypass: the Power Plant is not reached by Surf before the Soul Badge, but is at koga",
           pp not in g3.maps_reached() and pp in run_state(world, "koga").maps_reached())
+    ok &= self_check_scripted(world, check)
     print("self-check", "passed" if ok else "FAILED")
     return 0 if ok else 1
+
+
+def search(world, story, pin=(), start=START, **kw):
+    """A full search from `start` in a given story (a Story, not a state name), with some doors held shut."""
+    s = Search(world, story)
+    s.pin = set(pin)
+    s.run(abilities_of(story), (world.by_name[start[0]].id,) + tuple(start[1:]), **kw)
+    return s
+
+
+def local(world, story, mapname, xy, suffix="", pin=()):
+    """Tiles reached without leaving one floor, from a tile of it, with the run-time variants frozen."""
+    m = world.by_name[mapname]
+    s = Search(world, story)
+    s.pin = set(pin)
+    s.run(abilities_of(story), (m.id + suffix,) + tuple(xy), freeze=True, confine=m.id)
+    return {(st[1], st[2]) for st in s.parent}
+
+
+def flood(m, start, extra_blocked=()):
+    """Plain 4-neighbour flood over a map's collision (no objects, no warps): what walking alone joins."""
+    seen, dq = {start}, deque([start])
+    while dq:
+        x, y = dq.popleft()
+        for dx, dy in DIRS.values():
+            q = (x + dx, y + dy)
+            if 0 <= q[0] < m.w and 0 <= q[1] < m.h and q not in seen and m.col[q[1] * m.w + q[0]] == 0 and q not in extra_blocked:
+                seen.add(q)
+                dq.append(q)
+    return seen
+
+
+def self_check_scripted(world, check):
+    """What the in-game tests of areas 4, 6 and 7 and the end-to-end playthrough prove about the scripted doors."""
+    ok = True
+    W = world
+    def chk(name, cond, detail=""):
+        nonlocal ok
+        check(name, cond, detail)
+        ok &= bool(cond)
+
+    # --- Silph Co. (ka6_saffron_city, ka6_silph_doors, ka6_silph_elevator, ke2e_7) ---------------------------------
+    fuji = story_at("saffron_open")
+    chk("ka6_saffron_city: with Mr. Fuji rescued the guard sleeps beside the door and Silph Co. is reached",
+        W.by_name["SilphCo_1F"].id in search(W, fuji).maps_reached())
+    no_fuji = story_at("saffron_open")
+    no_fuji.flags.discard("FLAG_KANTO_RESCUED_MR_FUJI")
+    r = search(W, no_fuji)
+    chk("ka6_saffron_city: ... and Silph Co. is not reached at all without the rescue", W.by_name["SilphCo_1F"].id not in r.maps_reached())
+    chk("ka6_saffron_city: the guard stands at (33,31) before the rescue and at (34,31) after",
+        (33, 31) in r.objects[W.by_name["SaffronCity"].id] and (33, 31) not in search(W, fuji).objects[W.by_name["SaffronCity"].id]
+        and (34, 31) in search(W, fuji).objects[W.by_name["SaffronCity"].id])
+    closed = search(W, fuji, pin=["silph_card_doors"])
+    opened = search(W, fuji)
+    t2 = closed.col_over
+    chk("ka6_silph_doors: 2F door 1 is the barrier at (5..6,8..9), 3F door 1 the vertical one at (9..10,11..13), solid while shut",
+        all(t2.get((W.by_name["SilphCo_2F"].id, x, y)) == 1 for x, y in ((5, 8), (6, 8), (5, 9), (6, 9)))
+        and all(t2.get((W.by_name["SilphCo_3F"].id, x, y)) == 1 for x in (9, 10) for y in (11, 12, 13)))
+    chk("ka6_silph_doors: open once the key is in the bag (no barrier tile left)",
+        not any(k[0] == W.by_name["SilphCo_2F"].id for k in opened.col_over) and "silph_card_doors" in opened.open_doors)
+    chk("ke2e_7: the CARD KEY on 5F (22,21) is reached with every card-key door still shut",
+        {(21, 21), (23, 21)} & closed.tiles("SilphCo_5F") != set())
+    chk("ke2e_7: with the doors shut the boardroom door on 11F (9,10) and the 7F west room (1,7) are not reached",
+        (9, 10) not in closed.tiles("SilphCo_11F") and (1, 7) not in closed.tiles("SilphCo_7F"))
+    chk("ke2e_7: with the key they are", (9, 10) in opened.tiles("SilphCo_11F") and (1, 7) in opened.tiles("SilphCo_7F"))
+    el = {(W.maps[st[0]].name, st[1], st[2]) for st, (_, note) in opened.parent.items() if "elevator" in note}
+    chk("ka6_silph_elevator: the panel offers 11 floors (11F..1F) and lands on 11F's doors at (13,3)",
+        len(ELEVATOR_FLOORS["SilphCo_Elevator"]) == 11 and ("SilphCo_11F", 13, 3) in el)
+    chk("ka4_celadon_elevator: the Celadon Dept. Store panel offers 5 floors", len(ELEVATOR_FLOORS["CeladonCity_DepartmentStore_Elevator"]) == 5)
+
+    # --- Saffron Gym (ka6_sabrina, ke2e_7): nine rooms joined by pads ------------------------------------------------
+    gym = W.by_name["SaffronCity_Gym"]
+    chk("ke2e_7: walking alone does not join the entrance room to Sabrina's room (the pads do)",
+        (14, 12) not in flood(gym, (14, 22)))
+    chk("ke2e_7: the pad at (18,20) sets the player down on (28,23), then (20,20)->(28,4), (20,7)->(0,4), (0,7)->(18,15)",
+        all(gym.warp_dest[gym.warp_at[(a, b)]][1:] == (c, d) for a, b, c, d in ((18, 20, 28, 23), (20, 20, 28, 4), (20, 7, 0, 4), (0, 7, 18, 15))))
+    chk("ka6_sabrina: the square below Sabrina, (14,12), is reached through the pads",
+        (14, 12) in search(W, story_at("silph")).tiles("SaffronCity_Gym"))
+
+    # --- Rocket Hideout (ka4_hideout, ka4_hideout_walk, ke2e_5) -------------------------------------------------
+    st = story_at("surge")                                  # the hideout is open (poster) but not cleared
+    full = search(W, st)
+    chk("ke2e_5: B1F's lift side (24,26) is cut off from the stairs side by the barrier until the grunt at (21,27) is beaten",
+        (24, 26) not in local(W, st, "RocketHideout_B1F", (12, 3)) and (24, 26) in local(W, story_at("hideout_tea"), "RocketHideout_B1F", (12, 3)))
+    chk("ke2e_5: B4F's Giovanni side (19,5) is not reached without the LIFT KEY (the lift only returns to the floor it was entered from)",
+        (19, 5) not in search(W, st, pin=["hideout_lift"]).tiles("RocketHideout_B4F") and (19, 5) in full.tiles("RocketHideout_B4F"))
+    chk("ke2e_5: ... and not past the door grunts' barrier (17..18,12..13) either",
+        (19, 5) not in search(W, st, pin=["hideout_b4f_barrier"]).tiles("RocketHideout_B4F"))
+    chk("ke2e_5: the grunt carrying the LIFT KEY (4,2) and the key (3,2) are on the stairs side of B4F",
+        {(4, 3), (3, 3)} & full.tiles("RocketHideout_B4F") != set() and {"hideout_lift"} <= full.open_doors)
+    chk("ka4_game_corner: the hideout is not reached before the poster is pressed, and is after",
+        W.by_name["RocketHideout_B1F"].id not in search(W, st, pin=["celadon_poster"]).maps_reached()
+        and W.by_name["RocketHideout_B1F"].id in full.maps_reached())
+
+    # --- Cinnabar Island and Gym (ka7_gym_lock, ka7_gym_quiz, ke2e_8) --------------------------------------------------
+    sk = story_at("secret_key")
+    g_all = search(W, sk)
+    chk("ka7_gym_lock: the gym door (20,5) is a wall until the SECRET KEY is taken",
+        W.by_name["CinnabarIsland_Gym"].id not in search(W, story_at("sabrina"), pin=["cinnabar_gym_lock"]).maps_reached()
+        and W.by_name["CinnabarIsland_Gym"].id in g_all.maps_reached())
+    chk("ka7_gym_quiz: door 1 is closed in the map file and opens to walkable floor (door 4's barrier stays solid)",
+        W.by_name["CinnabarIsland_Gym"].col[9 * 30 + 26] != 0 and DOOR["cinnabar_gym_quiz1"].opened[("CinnabarIsland_Gym", 27, 10)] == 0
+        and DOOR["cinnabar_gym_quiz4"].opened[("CinnabarIsland_Gym", 11, 21)] == 1)
+    chk("ka7_gym_quiz: Blaine's square (5,5) is reached once every door has opened ...", (5, 5) in g_all.tiles("CinnabarIsland_Gym"))
+    chk("ka7_gym_quiz: ... but not with door 6 shut, and with door 1 shut only the entrance room is reached",
+        (5, 5) not in search(W, sk, pin=["cinnabar_gym_quiz6"]).tiles("CinnabarIsland_Gym")
+        and len(search(W, sk, pin=["cinnabar_gym_quiz1"]).tiles("CinnabarIsland_Gym")) < 100)
+
+    # --- Pokemon Mansion (ka7_mansion, ke2e_8) -------------------------------------------------------------------
+    f1, f1on = W.by_name["PokemonMansion_1F"], W.maps[W.by_name["PokemonMansion_1F"].id + "#on"]
+    chk("ka7_mansion: 1F's barrier at (22,10) is shut and (31,18) open with the switch off; the other way round with it on",
+        f1.col[10 * f1.w + 22] != 0 and f1.col[18 * f1.w + 31] == 0 and f1on.col[10 * f1.w + 22] == 0 and f1on.col[18 * f1.w + 31] != 0)
+    b1 = W.by_name["PokemonMansion_B1F"]
+    off = local(W, sk, "PokemonMansion_B1F", (34, 28))
+    on = local(W, sk, "PokemonMansion_B1F", (34, 28), "#on")
+    key_nbrs = {(5, 8), (4, 7), (6, 7), (5, 6)}
+    chk("ke2e_8: from B1F's stairs with the switch off both statues, (24,28) and (27,6), are reached but not the key room",
+        {(24, 28), (24, 30)} & off != set() and {(27, 6), (26, 5)} & off != set() and not key_nbrs & off)
+    chk("ke2e_8: with it on the north statue's square is cut off (the east passage north is shut)",
+        not {(27, 6), (27, 4), (26, 5), (28, 5)} & on)
+    chk("ke2e_8: from the north statue with the switch on, the SECRET KEY (5,7) is reached",
+        key_nbrs & local(W, sk, "PokemonMansion_B1F", (27, 6), "#on") != set())
+    froz = search(W, story_at("silph"), freeze=True)
+    chk("ke2e_8: with the switch frozen off, the key room is never reached; with the statues working it is",
+        not key_nbrs & froz.tiles("PokemonMansion_B1F") and key_nbrs & search(W, story_at("silph")).tiles("PokemonMansion_B1F") != set())
+
+    # --- Seafoam Islands (ka7_seafoam, ka7_sea_blockade, ksea_*) -------------------------------------------------
+    sf = story_at("koga")                                     # Strength and its badge
+    b3 = lambda sfx, xy=(12, 10): local(W, sf, "SeafoamIslands_B3F", xy, sfx)
+    chk("ksea_crossing: B3F's south-east chamber (29,15) and its ladder (31,16) are cut off from the west side while the current runs ...",
+        (29, 15) not in b3("") and (30, 16) not in b3(""))
+    chk("ksea_crossing: ... and joined to it by still water once the boulders dam it (the stopped layout)", (29, 15) in b3("#stopped"))
+    b4 = lambda sfx: local(W, sf, "SeafoamIslands_B4F", (15, 10), sfx)
+    chk("ksea_crossing: B4F's landing pocket (8,17) is cut off from the stairs (15,9) while the current runs, joined once it is stopped",
+        (8, 17) not in b4("") and (8, 17) in b4("#stopped"))
+    b2 = W.by_name["SeafoamIslands_B2F"]
+    holes = [(wp["x"], wp["y"]) for wp, d in zip(b2.warps, b2.warp_dest) if d[0] == W.by_name["SeafoamIslands_B3F"].id and d[1:] in ((23, 9), (24, 9))]
+    sfs = Search(W, sf)
+    sfs.abil = abilities_of(sf)
+    res = sfs.warp_result(b2, holes[0][0], holes[0][1], "") if holes else []
+    chk("ksea_b3f: B2F's holes at (23,9)/(24,9) drop onto the current: carried to B4F (27,21), or with the dam in (Strength) left on B3F",
+        len(holes) == 2 and {(W.maps[r[0][0]].name, r[0][1], r[0][2]) for r in res} == {("SeafoamIslands_B4F", 27, 21), ("SeafoamIslands_B3F", 23, 9)},
+        f"{holes} {res}")
+    weak = Search(W, story_at("snorlax"))
+    weak.abil = abilities_of(weak.story)
+    chk("ksea_b3f: ... and without Strength only the ride",
+        [(W.maps[r[0][0]].name, r[0][1], r[0][2]) for r in weak.warp_result(b2, holes[0][0], holes[0][1], "")] == [("SeafoamIslands_B4F", 27, 21)])
+    chk("ka7_seafoam: Route 20's two doors lead into 1F and the cave joins them (east door (32,20) to west door (6,20))",
+        (6, 20) in search(W, story_at("silph"), start=("SeafoamIslands_1F", 32, 20)).tiles("SeafoamIslands_1F"))
+    chk("ka7_sea_blockade: Route 19's line y=12 is closed: nothing reaches Route 20, or Route 19 below the line, before Giovanni; both after",
+        W.by_name["Route20"].id not in search(W, story_at("koga")).maps_reached()
+        and not {t for t in search(W, story_at("koga")).tiles("Route19") if t[1] >= 13}
+        and W.by_name["Route20"].id in search(W, story_at("silph")).maps_reached())
+    occ = search(W, story_at("koga")).objects[W.by_name["Route19"].id]
+    chk("ka7_sea_blockade: objects at (7,12), (8,12), (9..12,12), (14,12), (15,12), (16,12)",
+        all((x, 12) in occ for x in (7, 8, 9, 10, 11, 12, 14, 15, 16)))
+
+    # --- spinner floors (kspin_hideout, ke2e_5): item balls stop slides until taken ------------------------------------
+    from check_kanto_spinners import SpinMap
+    sm = SpinMap("RocketHideout_B2F", W.dirs, list(W.layouts.values()), {})
+    smt = SpinMap("RocketHideout_B2F", W.dirs, list(W.layouts.values()), {}, balls_taken=True)
+    chk("ke2e_5: the Moon Stone ball at (2,5) blocks the step down from (2,4) until it is taken, then the slide runs on to (2,8)",
+        sm.move((2, 4), "D") is None and smt.move((2, 4), "D") == ((2, 5), "free") and smt.move((2, 7), "D") == ((2, 8), "free"))
+
+    # --- Rock Tunnel: Flash is not a gate ------------------------------------------------------------------------------
+    nof = story_at("surge")
+    nof.hms.discard("FLASH")
+    chk("Rock Tunnel needs no Flash (the cave flag only darkens the map: src/fldeff_flash.c): reached at surge without it",
+        W.by_name["RockTunnel_B1F"].id in search(W, nof).maps_reached())
+    return ok
 
 
 SPIN_ROUTES = [
