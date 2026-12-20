@@ -9,12 +9,21 @@
 #define TRAINER_RECORD_MIXING_FRIEND        FRONTIER_TRAINERS_COUNT
 #define TRAINER_RECORD_MIXING_APPRENTICE    400
 #define TRAINER_EREADER                     500
-#define TRAINER_FRONTIER_BRAIN              1022
-#define TRAINER_PLAYER                      1023
-#define TRAINER_SECRET_BASE                 1024
-#define TRAINER_LINK_OPPONENT               2048
-#define TRAINER_UNION_ROOM                  3072
-#define TRAINER_STEVEN_PARTNER              3075
+//      0-499 and the two above are only used inside Battle Frontier facilities,
+//      which have their own trainer ids, so they may overlap normal trainer ids.
+#define TRAINER_FRONTIER_BRAIN              1022 // Frontier only; stored in a 10-bit field
+#define TRAINER_PLAYER                      1023 // Frontier only; stored in a 10-bit field
+// These four are compared against normal trainer ids (gTrainerBattleOpponent_A,
+// gPartnerTrainerId), so Project Ditto moved them above MAX_TRAINERS_COUNT to make
+// room for more trainers. Emerald had 1024, 2048, 3072 and 3075.
+#define TRAINER_SECRET_BASE                 0xF000
+#define TRAINER_LINK_OPPONENT               0xF001
+#define TRAINER_UNION_ROOM                  0xF002
+#define TRAINER_STEVEN_PARTNER              0xF003
+
+#if TRAINER_SECRET_BASE < MAX_TRAINERS_COUNT
+#error "Special trainer ids must sit above MAX_TRAINERS_COUNT"
+#endif
 
 #define TRAINER_PIC_HIKER                  0
 #define TRAINER_PIC_AQUA_GRUNT_M           1
