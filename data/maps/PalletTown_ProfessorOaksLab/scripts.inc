@@ -458,7 +458,7 @@ PalletTown_ProfessorOaksLab_EventScript_RivalApproachForBattleSquirtleRight::
 	end
 
 PalletTown_ProfessorOaksLab_EventScript_RivalBattleSquirtle::
-	trainerbattle_no_intro TRAINER_KANTO_RIVAL_OAKS_LAB_SQUIRTLE, PalletTown_ProfessorOaksLab_Text_RivalDefeat
+	trainerbattle_earlyrival TRAINER_KANTO_RIVAL_OAKS_LAB_SQUIRTLE, RIVAL_BATTLE_TUTORIAL, PalletTown_ProfessorOaksLab_Text_RivalDefeat, PalletTown_ProfessorOaksLab_Text_RivalVictory
 	goto PalletTown_ProfessorOaksLab_EventScript_EndRivalBattle
 	end
 
@@ -511,7 +511,7 @@ PalletTown_ProfessorOaksLab_EventScript_RivalApproachForBattleCharmanderRight::
 	end
 
 PalletTown_ProfessorOaksLab_EventScript_RivalBattleCharmander::
-	trainerbattle_no_intro TRAINER_KANTO_RIVAL_OAKS_LAB_CHARMANDER, PalletTown_ProfessorOaksLab_Text_RivalDefeat
+	trainerbattle_earlyrival TRAINER_KANTO_RIVAL_OAKS_LAB_CHARMANDER, RIVAL_BATTLE_TUTORIAL, PalletTown_ProfessorOaksLab_Text_RivalDefeat, PalletTown_ProfessorOaksLab_Text_RivalVictory
 	goto PalletTown_ProfessorOaksLab_EventScript_EndRivalBattle
 	end
 
@@ -567,7 +567,7 @@ PalletTown_ProfessorOaksLab_EventScript_RivalApproachForBattleBulbasaurRight::
 	end
 
 PalletTown_ProfessorOaksLab_EventScript_RivalBattleBulbasaur::
-	trainerbattle_no_intro TRAINER_KANTO_RIVAL_OAKS_LAB_BULBASAUR, PalletTown_ProfessorOaksLab_Text_RivalDefeat
+	trainerbattle_earlyrival TRAINER_KANTO_RIVAL_OAKS_LAB_BULBASAUR, RIVAL_BATTLE_TUTORIAL, PalletTown_ProfessorOaksLab_Text_RivalDefeat, PalletTown_ProfessorOaksLab_Text_RivalVictory
 	goto PalletTown_ProfessorOaksLab_EventScript_EndRivalBattle
 	end
 
@@ -1273,3 +1273,8 @@ PalletTown_ProfessorOaksLab_Text_EmailMessage:
 PalletTown_ProfessorOaksLab_Text_PressStartToOpenMenu:
 	.string "Press START to open the MENU!$"
 @ END ditto:import_frlg_events
+
+@ Shown when the rival wins (FireRed's Text_RivalVictory, also used for the early Route 22 battle).
+PalletTown_ProfessorOaksLab_Text_RivalVictory::
+	.string "{KANTO_RIVAL}: Yeah!\n"
+	.string "Am I great or what?$"

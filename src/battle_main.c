@@ -10,6 +10,7 @@
 #include "battle_pyramid.h"
 #include "battle_scripts.h"
 #include "battle_setup.h"
+#include "constants/battle_setup.h"
 #include "battle_tower.h"
 #include "battle_util.h"
 #include "berry.h"
@@ -5025,6 +5026,13 @@ static void HandleEndTurn_BattleLost(void)
             gBattlescriptCurrInstr = BattleScript_LinkBattleWonOrLost;
             gBattleOutcome &= ~B_OUTCOME_LINK_BATTLE_RAN;
         }
+    }
+    else if (gBattleTypeFlags & BATTLE_TYPE_TRAINER && GetTrainerBattleMode() == TRAINER_BATTLE_EARLY_RIVAL)
+    {
+        // Project Ditto: FireRed's early rival battle: the rival says his win line first.
+        gBattlerAttacker = GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT);
+        gBattleCommunication[MULTISTRING_CHOOSER] = (GetRivalBattleFlags() & RIVAL_BATTLE_HEAL_AFTER) ? 1 : 2;
+        gBattlescriptCurrInstr = BattleScript_EarlyRivalBattleLost;
     }
     else
     {

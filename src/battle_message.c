@@ -2624,6 +2624,12 @@ u32 BattleStringExpandPlaceholders(const u8 *src, u8 *dst)
                     CopyTrainerHillTrainerText(TRAINER_HILL_TEXT_PLAYER_LOST, gTrainerBattleOpponent_A);
                     toCpy = gStringVar4;
                 }
+                else
+                {
+                    // Project Ditto: the early rival battle's win line (see TRAINER_BATTLE_EARLY_RIVAL)
+                    StringExpandPlaceholders(gStringVar4, GetTrainerWonSpeech());
+                    toCpy = gStringVar4;
+                }
                 break;
             case B_TXT_26: // ?
                 HANDLE_NICKNAME_STRING_CASE(gBattleScripting.battler, *(&gBattleStruct->scriptPartyIdx))

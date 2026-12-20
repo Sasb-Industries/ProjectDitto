@@ -59,17 +59,17 @@ Route22_EventScript_EarlyRivalApproachBottom::
 	waitmovement 0
 	return
 
-@ FireRed lets the player lose this battle and carry on; here a loss whites out as usual.
+@ As in FireRed (trainerbattle_earlyrival, flags 0): the rival says his win line, then a loss whites out.
 Route22_EventScript_EarlyRivalSquirtle::
-	trainerbattle_no_intro TRAINER_KANTO_RIVAL_ROUTE22_EARLY_SQUIRTLE, Route22_Text_EarlyRivalDefeat
+	trainerbattle_earlyrival TRAINER_KANTO_RIVAL_ROUTE22_EARLY_SQUIRTLE, 0, Route22_Text_EarlyRivalDefeat, PalletTown_ProfessorOaksLab_Text_RivalVictory
 	return
 
 Route22_EventScript_EarlyRivalBulbasaur::
-	trainerbattle_no_intro TRAINER_KANTO_RIVAL_ROUTE22_EARLY_BULBASAUR, Route22_Text_EarlyRivalDefeat
+	trainerbattle_earlyrival TRAINER_KANTO_RIVAL_ROUTE22_EARLY_BULBASAUR, 0, Route22_Text_EarlyRivalDefeat, PalletTown_ProfessorOaksLab_Text_RivalVictory
 	return
 
 Route22_EventScript_EarlyRivalCharmander::
-	trainerbattle_no_intro TRAINER_KANTO_RIVAL_ROUTE22_EARLY_CHARMANDER, Route22_Text_EarlyRivalDefeat
+	trainerbattle_earlyrival TRAINER_KANTO_RIVAL_ROUTE22_EARLY_CHARMANDER, 0, Route22_Text_EarlyRivalDefeat, PalletTown_ProfessorOaksLab_Text_RivalVictory
 	return
 
 Route22_EventScript_EarlyRivalExit::
