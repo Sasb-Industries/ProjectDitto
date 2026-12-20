@@ -440,8 +440,9 @@ class Importer:
         mid = self.fr_names.get(fr_name)
         return self.map_name[mid] if mid else None
 
-    def rename(self, label, current_map):
-        """Our name for a FireRed label, and the map whose block should hold it."""
+    def rename(self, label, current_map, avoid_hand=True):
+        """Our name for a FireRed label, and the map whose block should hold it. With
+        avoid_hand, a name already defined by hand gets "_FR" so generated labels never clash."""
         for n in self.all_fr_names:
             if label.startswith(n + "_"):
                 ours = self.our_map_of_fr_name(n)
@@ -452,7 +453,7 @@ class Importer:
                 break
         else:
             new, owner = f"{current_map}_{label}", current_map
-        if new in self.hand_labels:
+        if avoid_hand and new in self.hand_labels:
             new += "_FR"
         return new, owner
 
@@ -758,6 +759,7 @@ class Importer:
 
         # objects
         objects = []
+        auto_merged = set()
         for i, o in enumerate(fr["object_events"]):
             if o.get("type", "object") == "clone":
                 self.stats["clone objects skipped (the engine has no clones)"] += 1
@@ -797,6 +799,17 @@ class Importer:
                 obj["x"], obj["y"] = OBJECT_MOVES[name][script]
             local_id = obj.get("local_id", str(len(objects) + 1))
             item_ball = False
+            our_label = self.rename(script, name, avoid_hand=False)[0]
+            if script not in merges and our_label in hand and our_label not in merge_targets:
+                # Hand-scripted in place: the map's scripts.inc defines this object's label
+                # outside the block. The object keeps FireRed's place, sprite, movement,
+                # trainer sight and hide flag, and runs the hand-written script.
+                obj["script"] = our_label
+                obj["flag"] = self.object_flag(flag, False)
+                auto_merged.add(our_label)
+                self.stats["objects: hand-scripted in place"] += 1
+                objects.append(obj)
+                continue
             if script in merges:
                 hand_label, pos = merges[script]
                 obj["script"] = hand_label
@@ -869,6 +882,14 @@ class Importer:
             if b["type"] != "sign":
                 self.problems[f"{name}: bg {b['type']} skipped"] += 1
                 continue
+            our_label = self.rename(b["script"], name, avoid_hand=False)[0]
+            if our_label in hand:
+                # hand-scripted in place, as for objects above
+                auto_merged.add(our_label)
+                self.stats["bg: sign hand-scripted in place"] += 1
+                bgs.append(OrderedDict(type="sign", x=b["x"], y=b["y"], elevation=b["elevation"],
+                                       player_facing_dir=b["player_facing_dir"], script=our_label))
+                continue
             ours, reason = self.translate(b["script"], name)
             if ours:
                 self.stats["bg: sign"] += 1
@@ -899,13 +920,13 @@ class Importer:
 
         # merge with hand-made events
         kept_objs = [o for o in mj.get("object_events") or []
-                     if o.get("script") in hand and o.get("script") not in merge_targets]
+                     if o.get("script") in hand and o.get("script") not in merge_targets | auto_merged]
         missing_merge = merge_targets - {o["script"] for o in objects}
         if missing_merge:
             self.problems[f"{name}: merge target never placed {sorted(missing_merge)}"] += 1
         kept_bgs = [b for b in mj.get("bg_events") or []
                     if (b.get("type") == "hidden_item" and not str(b.get("flag", "")).startswith("FLAG_KANTO_HIDDEN_ITEM_"))
-                    or (b.get("type") != "hidden_item" and b.get("script") in hand)]
+                    or (b.get("type") != "hidden_item" and b.get("script") in hand and b.get("script") not in auto_merged)]
         kept_coords = [c for c in mj.get("coord_events") or [] if c.get("script") in hand]
         self.stats["hand-made objects kept"] += len(kept_objs)
         mj["object_events"] = objects + kept_objs
