@@ -358,7 +358,7 @@ STATES = [
                    "FLAG_KANTO_GOT_SS_TICKET", "FLAG_KANTO_HIDE_CERULEAN_ROCKET", "FLAG_KANTO_HIDE_NUGGET_BRIDGE_ROCKET"],
         add_vars={"VAR_KANTO_SCENE_CERULEAN_RIVAL": 1, "VAR_KANTO_SCENE_CERULEAN_ROCKET": 1, "VAR_KANTO_SCENE_ROUTE24": 1}, add_items=["ITEM_SS_TICKET"])),
     ("surge", "Thunder Badge (Fly's badge); S.S. Anne cleared (FireRed's Cut comes from the captain here).", dict(
-        add_flags=["FLAG_BADGE_KANTO_3_GET", "FLAG_KANTO_STORY_GOT_TM34"],
+        add_flags=["FLAG_BADGE_KANTO_3_GET", "FLAG_KANTO_STORY_GOT_TM34", "FLAG_KANTO_GOT_HM01"],
         add_vars={"VAR_KANTO_STORY_SSANNE_RIVAL": 1, "VAR_KANTO_STORY_VERMILION_SCENE": 2})),
     ("erika", "Rainbow Badge.", dict(add_flags=["FLAG_BADGE_KANTO_4_GET"])),
     ("hideout_tea", "Rocket Hideout cleared (Silph Scope, Lift Key); Tea from Celadon.", dict(
@@ -529,6 +529,11 @@ ROADBLOCKS = [
       "hide flag FLAG_BADGE_KANTO_5_GET).",
       "Route10 map.json objects, script Route10_EventScript_ChannelBoat",
       lambda s: not s.flag("FLAG_BADGE_KANTO_5_GET"), targets=["PowerPlant"]),
+    R("vermilion_gym_guard",
+      "Vermilion City: a guard stands at (14,26), the only tile in front of the gym door, until the S.S. Anne's captain has been "
+      "helped (added 2026-12-20; hide flag FLAG_KANTO_GOT_HM01). Closes the cut tree and the Surf inlet alike.",
+      "VermilionCity map.json object, script VermilionCity_EventScript_GymGuard",
+      lambda s: not s.flag("FLAG_KANTO_GOT_HM01"), targets=["VermilionCity_Gym"]),
     R("sea_blockade",
       "Route 21 South, row y=45: boats and Rocket grunts close the channel until Giovanni is beaten at Silph Co.",
       "Route21_South map.json objects, hide flag FLAG_KANTO_STORY_HIDE_SEA_BLOCKADE",
@@ -1419,6 +1424,9 @@ def self_check(world):
     rt = world.by_name["RockTunnel_1F"].id
     check("closed bypass: Rock Tunnel is not reached before surge, but is at surge",
           rt not in run_state(world, "misty_bill").maps_reached() and rt in run_state(world, "surge").maps_reached())
+    vg = world.by_name["VermilionCity_Gym"].id
+    check("closed bypass: Vermilion Gym is not reached at misty_bill (the guard at (14,26)), but is at surge (the captain helped)",
+          vg not in run_state(world, "misty_bill").maps_reached() and vg in run_state(world, "surge").maps_reached())
     g2 = run_state(world, "tower_flute")
     check("closed bypass: Route 13 is not reached by Surf round the Route 12 Snorlax before it is woken",
           world.by_name["Route13"].id not in g2.maps_reached())

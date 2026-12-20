@@ -1,8 +1,9 @@
-@ The player's Kanto home (design.md, "The player's home in Pallet"). FireRed's house, with
-@ someone standing in for Mom. Blacking out in Kanto before using any Kanto POKéMON CENTER
+@ The player's Kanto home (design.md, "The player's home in Pallet"). FireRed's house, with the
+@ player's AUNT in Mom's place (she lives in Pallet and looks after the house). Blacking out in Kanto before using any Kanto POKéMON CENTER
 @ wakes the player here: HEAL_LOCATION_PALLET_TOWN_PLAYERS_HOUSE (src/data/heal_locations.json)
 @ is set as the respawn on arrival in Kanto (Route21_TidalIsle_OnTransition), puts the player
-@ at (8, 5) just south of Mom, and the on-frame script below has her say FireRed's line.
+@ at (8, 5) just south of her, and the on-frame script below has her wake the player with a rest.
+@ Lines are new (not FireRed's); Sasha reviews them (design.md).
 
 PalletTown_PlayersHouse_1F_MapScripts::
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, PalletTown_PlayersHouse_1F_OnFrame
@@ -22,37 +23,38 @@ PalletTown_PlayersHouse_1F_EventScript_CheckWhiteout::
 	goto_if_ne VAR_0x8005, 5, PalletTown_PlayersHouse_1F_EventScript_NotWhiteout
 	turnobject LOCALID_PLAYER, DIR_NORTH
 	turnobject LOCALID_MOM, DIR_SOUTH
-	goto PalletTown_PlayersHouse_1F_EventScript_MomHeal
+	goto PalletTown_PlayersHouse_1F_EventScript_AuntWhiteout
 	end
 
 PalletTown_PlayersHouse_1F_EventScript_NotWhiteout::
 	releaseall
 	end
 
-@ Project Ditto placeholder: who stands in for Mom is undecided (design.md)
 PalletTown_PlayersHouse_1F_EventScript_Mom::
 	lock
 	faceplayer
 	goto_if_set FLAG_KANTO_BEAT_RIVAL_IN_OAKS_LAB, PalletTown_PlayersHouse_1F_EventScript_MomHeal
-	checkplayergender
-	call_if_eq VAR_RESULT, MALE, PalletTown_PlayersHouse_1F_EventScript_MomOakLookingForYouMale
-	call_if_eq VAR_RESULT, FEMALE, PalletTown_PlayersHouse_1F_EventScript_MomOakLookingForYouFemale
+	msgbox PalletTown_PlayersHouse_1F_Text_WelcomeOakLookingForYou
 	closemessage
 	applymovement LOCALID_MOM, Common_Movement_FaceOriginalDirection
 	waitmovement 0
 	release
 	end
 
-PalletTown_PlayersHouse_1F_EventScript_MomOakLookingForYouMale::
-	msgbox PalletTown_PlayersHouse_1F_Text_AllBoysLeaveOakLookingForYou
-	return
-
-PalletTown_PlayersHouse_1F_EventScript_MomOakLookingForYouFemale::
-	msgbox PalletTown_PlayersHouse_1F_Text_AllGirlsLeaveOakLookingForYou
-	return
-
 PalletTown_PlayersHouse_1F_EventScript_MomHeal::
 	msgbox PalletTown_PlayersHouse_1F_Text_YouShouldTakeQuickRest
+	closemessage
+	call Common_EventScript_OutOfCenterPartyHeal
+	msgbox PalletTown_PlayersHouse_1F_Text_LookingGreatTakeCare
+	closemessage
+	applymovement LOCALID_MOM, Common_Movement_FaceOriginalDirection
+	waitmovement 0
+	releaseall
+	end
+
+@ The blackout wake-up: the player is put to bed and healed.
+PalletTown_PlayersHouse_1F_EventScript_AuntWhiteout::
+	msgbox PalletTown_PlayersHouse_1F_Text_WornOutComeRest
 	closemessage
 	call Common_EventScript_OutOfCenterPartyHeal
 	msgbox PalletTown_PlayersHouse_1F_Text_LookingGreatTakeCare
@@ -85,28 +87,27 @@ PalletTown_PlayersHouse_1F_EventScript_TVScreenFemale::
 	msgbox PalletTown_PlayersHouse_1F_Text_MovieOnTVGirlOnBrickRoad
 	return
 
-PalletTown_PlayersHouse_1F_Text_AllBoysLeaveOakLookingForYou:
-	.string "MOM: …Right.\n"
-	.string "All boys leave home someday.\l"
-	.string "It said so on TV.\p"
-	.string "Oh, yes. PROF. OAK, next door, was\n"
-	.string "looking for you.$"
-
-PalletTown_PlayersHouse_1F_Text_AllGirlsLeaveOakLookingForYou:
-	.string "MOM: …Right.\n"
-	.string "All girls dream of traveling.\l"
-	.string "It said so on TV.\p"
-	.string "Oh, yes. PROF. OAK, next door, was\n"
+PalletTown_PlayersHouse_1F_Text_WelcomeOakLookingForYou:
+	.string "AUNT: {PLAYER}! You came all the\n"
+	.string "way from HOENN by sea!\p"
+	.string "Welcome to PALLET TOWN. I keep\n"
+	.string "this house ready for you.\p"
+	.string "Oh, PROF. OAK, next door, was\n"
 	.string "looking for you.$"
 
 PalletTown_PlayersHouse_1F_Text_YouShouldTakeQuickRest:
-	.string "MOM: {PLAYER}!\n"
-	.string "You should take a quick rest.$"
+	.string "AUNT: {PLAYER}, you look tired.\n"
+	.string "Come, have a little rest.$"
+
+PalletTown_PlayersHouse_1F_Text_WornOutComeRest:
+	.string "AUNT: Oh, {PLAYER}! You look\n"
+	.string "worn out.\p"
+	.string "Come in and have a good rest.$"
 
 PalletTown_PlayersHouse_1F_Text_LookingGreatTakeCare:
-	.string "MOM: Oh, good! You and your\n"
-	.string "POKéMON are looking great.\l"
-	.string "Take care now!$"
+	.string "AUNT: There. You and your\n"
+	.string "POKéMON look much better.\l"
+	.string "Take care out there!$"
 
 PalletTown_PlayersHouse_1F_Text_MovieOnTVFourBoysOnRailroad:
 	.string "There's a movie on TV.\n"

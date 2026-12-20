@@ -17,7 +17,7 @@ Each state is run twice: with this game's HMs (Cut, Surf, Rock Smash held on arr
 | oak_parcel | 35 | 27 | 8 |
 | brock | 43 | 35 | 8 |
 | mt_moon | 56 | 48 | 8 |
-| misty_bill | 109 | 100 | 9 |
+| misty_bill | 108 | 100 | 8 |
 | surge | 166 | 158 | 8 |
 | erika | 166 | 158 | 8 |
 | hideout_tea | 166 | 158 | 8 |
@@ -52,6 +52,7 @@ Each state is run twice: with this game's HMs (Cut, Surf, Rock Smash held on arr
 | route9_tunnel_guard | surge | Route10 surge<br>RockTunnel_1F surge<br>LavenderTown surge | Route10 surge<br>RockTunnel_1F surge<br>LavenderTown surge | holds |
 | route12_pier_nets | snorlax | Route13 snorlax<br>FuchsiaCity snorlax | Route13 snorlax<br>FuchsiaCity snorlax | holds |
 | route10_channel_boats | koga | PowerPlant koga | PowerPlant koga | holds |
+| vermilion_gym_guard | surge | VermilionCity_Gym surge | VermilionCity_Gym surge | holds |
 | sea_blockade | silph | CinnabarIsland silph | CinnabarIsland silph | holds |
 | route19_blockade | silph | Route20 silph<br>SeafoamIslands_1F silph | Route20 silph<br>SeafoamIslands_1F silph | holds |
 | silph_door_guard | tower_flute | SilphCo_1F saffron_open | SilphCo_1F saffron_open | holds |
@@ -151,6 +152,7 @@ Every blocker is an object in the map's `map.json` with a hide flag that already
 | 4 | Route 12 row y=88: (8,88) and (9,88) on the pier | Two fishermen, face up | The Snorlax is gone (`FLAG_KANTO_HIDE_ROUTE_12_SNORLAX`, state `snorlax`) | With Surf the water either side of the sleeping Snorlax at (14,70) can be crossed, which opens Route 13, Fuchsia, Routes 14-18 and Route 19 at `surge` instead of `snorlax`. Row 88 is the narrowest line south of the Snorlax: only four tiles are open (pier x=8, 9; water x=20, 21). |
 | 5 | Route 12 row y=88: (20,88) and (21,88) on the water | Two boats with fishing nets (sign text), face up | Same as 4 | The other two tiles of the line. Uses the boat sprite, as the sea blockade does. |
 | 6 | Route 10 channel, row y=30: (19,30), (20,30), (21,30) | Three boats (sign text), face up | Soul Badge (`FLAG_BADGE_KANTO_5_GET`, state `koga`) | The 3-wide channel is the only way from Route 10's north half to the Power Plant side, and it also bypasses Rock Tunnel. FireRed needs Surf for it, which comes with the Soul Badge. |
+| 7 | Vermilion City at (14,26), the one tile in front of the gym door | Gym guide, faces up | The S.S. Anne's captain helped (`FLAG_KANTO_GOT_HM01`, state `surge`) | The tree at (19,24) can be cut on arrival (and the inlet crossed by Surf), so the gym was open before the ship. Sasha decided it waits (design.md). Standing on the door's only approach closes tree and Surf alike. The flag already exists (set when the captain gives his reward). Text: the gym is closed while LT. SURGE is aboard the S.S. ANNE. |
 
 Texts (all two or three short pages, in the style of the Viridian gardener):
 
@@ -170,7 +172,6 @@ Texts (all two or three short pages, in the style of the Viridian gardener):
 |---|---|---|
 | Route 21 North/South, Route 21 Tidal Isle, Route 135, Tidal Hollow (7 maps) | the whole game | The designed sea link back to Hoenn (needs only Surf). |
 | `Route2_EastBuilding` (the Flash aide's house) | `oak_parcel` to `misty_bill` (FireRed: `surge`) | Its south door is behind the two cut trees on Route 2's east strip, which lead only to the aide and to the pocket the hikers close. It cannot be shut by one object, and nothing past it is reachable. Flash itself needs the Boulder Badge. |
-| `VermilionCity_Gym` | `misty_bill` (FireRed: `surge`) | The gym sits behind a cut tree on Vermilion City's map, which is not in this task's ownership. Reaching Lt. Surge earlier changes nothing downstream: the next gates depend on the badge. |
 | `Route12_FishingHouse` (the Super Rod house) | `surge` to `snorlax` | It is on an island north of the net line, which Surf from Lavender reaches. A third row of blockers would need 12+ objects. |
 
 Counts per state, this game's HMs against FireRed's, are in the first table (before the blockers: 21, 173, 178, 178, 204, 204, 204, 204, 205, 224, 224, 224, 240, 240, 240).
