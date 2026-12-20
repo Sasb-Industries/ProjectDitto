@@ -76,6 +76,29 @@ Route12_Text_MonSprawledOutInSlumber:
 	.string "A POKéMON is sprawled out in\n"
 	.string "a deep and comfortable slumber.$"
 
+
+@ Project Ditto: Route 12 pier blockers (docs/ditto/kanto_gates.md). The player arrives with Surf, so the
+@ water either side of the sleeping Snorlax (14,70) can be crossed. Row y = 88 has only four open tiles:
+@ the pier at x = 8, 9 (fishermen) and the water at x = 20, 21 (boats with nets). All four are hidden by
+@ FLAG_KANTO_HIDE_ROUTE_12_SNORLAX, which is set when the Snorlax is gone.
+Route12_EventScript_PierGuard::
+	msgbox Route12_Text_PierGuard, MSGBOX_NPC
+	end
+
+Route12_EventScript_NetBoat::
+	msgbox Route12_Text_NetBoat, MSGBOX_SIGN
+	end
+
+Route12_Text_PierGuard:
+	.string "The pier's closed. A huge POKéMON\n"
+	.string "is asleep up the road.\p"
+	.string "We've strung nets across the water\n"
+	.string "so nobody wakes it.$"
+
+Route12_Text_NetBoat:
+	.string "Fishing nets are strung across the\n"
+	.string "water here. No boat gets through.$"
+
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for Route12, translated by tools/ditto/import_frlg_events.py.
 @ FireRed map scripts not ported (story state): MAP_SCRIPT_ON_RESUME Route12_OnResume
