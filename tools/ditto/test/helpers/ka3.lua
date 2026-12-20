@@ -57,3 +57,44 @@ function ka3PartySize()
     end
     return n
 end
+
+-- True if the key-items pocket (SaveBlock1 0x5D8, 30 slots of item id + quantity) holds `item`.
+function ka3HasKeyItem(item)
+    local sb1 = emu:read32(SYM.gSaveBlock1Ptr)
+    for i = 0, 29 do
+        if emu:read16(sb1 + 0x5D8 + i * 4) == item then return true end
+    end
+    return false
+end
+
+-- Marks the first n National Pokedex species as caught and seen (SaveBlock2 pokedex.owned at 0x28, seen at 0x5C).
+function ka3SetCaught(n)
+    local sb2 = emu:read32(SYM.gSaveBlock2Ptr)
+    for i = 0, n - 1 do
+        for _, base in ipairs({0x28, 0x5C}) do -- owned, then seen (a caught species must be seen)
+            local a = sb2 + base + (i >> 3)
+            emu:write8(a, emu:read8(a) | (1 << (i & 7)))
+        end
+    end
+end
+
+-- Waits for a YES/NO box (the text prints slowly) and answers YES.
+function ka3Yes()
+    wait(170)
+    press(KEY.A, 1, 10)
+end
+
+-- Presses A through a whole conversation until the player has control again, so every
+-- YES/NO box is answered YES (the cursor starts there). Takes a screenshot named `name`
+-- (if given) after `shotAfter` presses. Returns the number of presses.
+function ka3Advance(name, shotAfter)
+    local n = 0
+    wait(20)
+    for _ = 1, 150 do
+        if hascontrol() then return n end
+        hold(KEY.A, 4); wait(26)
+        n = n + 1
+        if name and n == (shotAfter or 3) then shot(name) end
+    end
+    error("conversation never ended; " .. where())
+end
