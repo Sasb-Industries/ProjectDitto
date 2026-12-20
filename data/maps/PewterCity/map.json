@@ -171,7 +171,71 @@
       "dest_warp_id": "1"
     }
   ],
-  "coord_events": [],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 42,
+      "y": 21,
+      "elevation": 3,
+      "var": "VAR_KANTO_PEWTER_SCENE",
+      "var_value": "0",
+      "script": "PewterCity_EventScript_GymGuideTriggerTop"
+    },
+    {
+      "type": "trigger",
+      "x": 42,
+      "y": 22,
+      "elevation": 3,
+      "var": "VAR_KANTO_PEWTER_SCENE",
+      "var_value": "0",
+      "script": "PewterCity_EventScript_GymGuideTriggerMid"
+    },
+    {
+      "type": "trigger",
+      "x": 42,
+      "y": 23,
+      "elevation": 3,
+      "var": "VAR_KANTO_PEWTER_SCENE",
+      "var_value": "0",
+      "script": "PewterCity_EventScript_GymGuideTriggerBottom"
+    },
+    {
+      "type": "trigger",
+      "x": 43,
+      "y": 23,
+      "elevation": 3,
+      "var": "VAR_KANTO_PEWTER_SCENE",
+      "var_value": "0",
+      "script": "PewterCity_EventScript_GymGuideTriggerRight"
+    },
+    {
+      "type": "trigger",
+      "x": 46,
+      "y": 21,
+      "elevation": 3,
+      "var": "VAR_KANTO_PEWTER_SCENE",
+      "var_value": "1",
+      "script": "PewterCity_EventScript_RunningShoesAideTriggerTop"
+    },
+    {
+      "type": "trigger",
+      "x": 46,
+      "y": 22,
+      "elevation": 3,
+      "var": "VAR_KANTO_PEWTER_SCENE",
+      "var_value": "1",
+      "script": "PewterCity_EventScript_RunningShoesAideTriggerMid"
+    },
+    {
+      "type": "trigger",
+      "x": 46,
+      "y": 23,
+      "elevation": 3,
+      "var": "VAR_KANTO_PEWTER_SCENE",
+      "var_value": "1",
+      "script": "PewterCity_EventScript_RunningShoesAideTriggerBottom"
+    }
+  ],
   "bg_events": [
     {
       "type": "sign",

@@ -22,8 +22,8 @@
 
 // ---- Area 1: arrival, Pallet, Oak's lab, Route 1, Viridian, Route 22, Route 2, Viridian Forest, Pewter (16-55) ----
 #define FLAG_KANTO_STORY_BOULDER_GUARD_OK       KANTO_STORY_FLAG(16) // Route 22 north gate guard has seen the BOULDERBADGE
-#define FLAG_KANTO_STORY_GOT_SHOES_AIDE_GIFT    KANTO_STORY_FLAG(17) // Pewter: Oak's aide's gift (FireRed's Running Shoes)
 #define FLAG_KANTO_STORY_HIDE_VIRIDIAN_GARDENER KANTO_STORY_FLAG(18) // hide flag: the garden blocker in Viridian (set when the parcel is delivered)
+#define FLAG_KANTO_STORY_GOT_TM39_FROM_BROCK    KANTO_STORY_FLAG(17) // Pewter Gym: Brock's TM39 Rock Tomb
 
 // ---- Area 2: Route 3, Mt. Moon, Route 4, Cerulean, Routes 24-25, Bill (56-95) ----
 
@@ -43,6 +43,7 @@
 // ---- Area 1 (4-7) ----
 #define VAR_KANTO_OAKS_LAB_SCENE                (DITTO_VARS_START + 4)  // see below
 #define VAR_KANTO_PEWTER_SCENE                  (DITTO_VARS_START + 5)  // 0 gym guide stops you going east, 1 Brock beaten: aide waits, 2 done
+#define VAR_KANTO_PEWTER_MUSEUM_SCENE           (DITTO_VARS_START + 6)  // 1 paid the museum fee (reset on entering Pewter)
 #define KANTO_STARTER_BULBASAUR                 1  // values of VAR_KANTO_STARTER
 #define KANTO_STARTER_SQUIRTLE                  2
 #define KANTO_STARTER_CHARMANDER                3
