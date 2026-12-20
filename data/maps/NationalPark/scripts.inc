@@ -40,7 +40,7 @@ NationalPark_Persian::
 
 NationalPark_TrainerSchoolboyJack1::
 	trainerbattle_single TRAINER_JOHTO_SCHOOLBOY_JACK1, NationalPark_SchoolboyJack1SeenText, NationalPark_SchoolboyJack1BeatenText
-	msgbox NationalPark_SchoolboyJackTradeMonText, MSGBOX_AUTOCLOSE
+	msgbox NationalPark_SchoolboyJackTradeMonText_Placeholder, MSGBOX_AUTOCLOSE
 	end
 
 NationalPark_TrainerPokefanfBeverly1::
@@ -116,11 +116,8 @@ NationalPark_SchoolboyJack1SeenText:
 NationalPark_SchoolboyJack1BeatenText:
 	.string "Wha-wha-what?$"
 
-NationalPark_SchoolboyJackTradeMonText:
-	.string "There is a lot to learn.\p"
-	.string "For example…\p"
-	.string "There are {d:NUM_TMS} kinds of TMs.\p"
-	.string "Traded POKéMON level up faster.$"
+NationalPark_SchoolboyJackTradeMonText_Placeholder:
+	.string "There is a lot to learn.$"
 
 NationalPark_PokefanfBeverly1SeenText:
 	.string "My POKéMON are simply darling.\p"

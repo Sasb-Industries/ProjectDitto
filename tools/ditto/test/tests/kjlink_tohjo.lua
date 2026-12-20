@@ -9,6 +9,7 @@ end
 test(function()
     newgame()
     repel() -- Johto's wild Pokemon are imported: a repel only works against a stronger lead (level 100 below)
+    kjtBeatAll() -- Johto's trainers are real now: this walk is not about them
     givemon(C.SPECIES_GYARADOS, 100, C.MOVE_SURF, C.MOVE_WATERFALL)
     setflag(C.FLAG_BADGE05_GET)
     kantobadges(7)

@@ -4,6 +4,8 @@
 test(function()
     newgame()
     repel() -- Johto's wild Pokemon are imported: no random battles on the walk
+    kjtBeatAll() -- Johto's trainers are real now: this walk is not about them
+    givemon(C.SPECIES_LAPRAS, 100) -- a strong lead, so the repel holds against Johto's wild levels
     givemon(C.SPECIES_GYARADOS, 50, C.MOVE_SURF)
     setflag(C.FLAG_BADGE05_GET)
     setflag(C.FLAG_BADGE_JOHTO_7_GET)

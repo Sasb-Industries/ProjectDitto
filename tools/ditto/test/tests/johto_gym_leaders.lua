@@ -25,9 +25,10 @@ local function slide(dir)
     return pos()
 end
 
--- `blocked`: Crystal's own gym trainers and boulders (imported by import_crystal_events.py as
--- non-battling stubs) stand in the way until their phase 2 makes them beatable and pushable,
--- so the walk is skipped and the player is placed below the leader instead.
+-- `blocked`: Cianwood's Strength boulders stand in the way (the puzzle needs a Pokemon that
+-- knows Strength and is not part of this test), so the walk is skipped and the player is placed
+-- below the leader instead. The gyms' trainers are real now; every Johto trainer is marked
+-- beaten up front, so walking past one does not start a battle (kjt_gym_trainer fights them).
 local function simple(name, town, dx, dy, gym, lx, ly, badge, blocked)
     if not expect(enter(town, dx, dy, gym), name .. ": entered the gym (" .. where() .. ")") then return end
     if blocked then warp(gym, lx, ly + 1); wait(30) end
@@ -42,6 +43,7 @@ end
 
 test(function()
     newgame()
+    kjtBeatAll()
     simple("falkner", C.MAP_VIOLET_CITY, 18, 17, C.MAP_VIOLET_GYM, 5, 1, C.FLAG_BADGE_JOHTO_1_GET)
     simple("bugsy", C.MAP_AZALEA_TOWN, 10, 15, C.MAP_AZALEA_GYM, 5, 7, C.FLAG_BADGE_JOHTO_2_GET)
     simple("whitney", C.MAP_GOLDENROD_CITY, 24, 7, C.MAP_GOLDENROD_GYM, 8, 3, C.FLAG_BADGE_JOHTO_3_GET)
@@ -66,8 +68,8 @@ test(function()
     -- Mahogany: ice. From the mat: up, up, right, up (slide to (5,10)), up (slide to (5,4), stopped by PRYCE).
     enter(C.MAP_MAHOGANY_TOWN, 6, 13, C.MAP_MAHOGANY_GYM)
     expect(at(C.MAP_MAHOGANY_GYM, 4, 17), "mahogany: arrives on the mat at (4,17) (" .. where() .. ")")
-    -- BOARDER BRAD (Crystal's trainer, a non-battling stub for now) stands at (5,9) and stops the
-    -- slide up column 5 there, so the last two moves start from (5,10) as before.
+    -- BOARDER BRAD (beaten, but still standing) is at (5,9) and stops the slide up column 5 there,
+    -- so the last two moves start from (5,10) as before.
     local moves = {{KEY.UP, 4, 16}, {KEY.UP, 4, 15}, {KEY.UP, 4, 14}, {KEY.RIGHT, 5, 14}, {KEY.UP, 5, 10}}
     for i, mv in ipairs(moves) do
         local x, y = slide(mv[1])
@@ -75,7 +77,7 @@ test(function()
         if i == 5 then shot("johto_leader_pryce_ice") end
     end
     shot("johto_leader_pryce_ice")
-    warp(C.MAP_MAHOGANY_GYM, 5, 4); wait(30) -- past the trainers, until they can be beaten
+    warp(C.MAP_MAHOGANY_GYM, 5, 4); wait(30) -- BRAD (5,9) shuts column 5 for good; the rest of the ice maze is not solved here
     face(KEY.UP); badgetalk("pryce", C.FLAG_BADGE_JOHTO_7_GET)
 
     -- Blackthorn: 1F ladder (1,7) -> 2F -> ladder (7,9) -> 1F beside CLAIR.

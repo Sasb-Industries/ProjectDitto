@@ -354,11 +354,15 @@ class Text:
         cur = []
         for cmd, args in lab.cmds:
             if cmd in ("text", "line", "cont", "next", "page"):
+                if re.search(r"\{[a-z]:", args[0]):
+                    self.buffered = True      # a number buffer such as {d:NUM_TMS}: Emerald has no such string
                 cur.append(args[0])
             elif cmd == "para":
                 if cur:
                     self.paragraphs.append(cur)
                 cur = [args[0]]
+                if re.search(r"\{[a-z]:", args[0]):
+                    self.buffered = True
             elif cmd in ("text_ram", "text_decimal", "text_bcd", "text_asm", "text_far", "text_move", "text_box"):
                 self.buffered = True
                 cur.append("…")
