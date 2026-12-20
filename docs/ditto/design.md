@@ -17,7 +17,7 @@ One Game Boy Advance game on the Emerald engine covering Hoenn, Kanto, the Sevii
 | Later-gen moves | None, with one named exception: Rock Climb (Gen 4), added as HM10. Fairy moves are still open item 19. |
 | Battle mechanics | Gen 3, plus the modern physical/special split (each move has its own category, as from Gen 4 on), which we add ourselves. |
 | Story shape | One authored route starting in Littleroot. A choice of starting town is a post-1.0 idea (ideas.md). |
-| Region order | Nested: Hoenn badges 1–5 → Kanto badges 1–7 and Sevii 1–3 → all of Johto, ending at Blackthorn → back through Kanto for Viridian Gym, Indigo and Sevii 4–7 → back to Hoenn for badges 6–8 and the league. Details in route.md. |
+| Region order | Nested: Hoenn badges 1–5 → Kanto badges 1–7 and Sevii 1–3 → all of Johto, ending at Blackthorn → back through Kanto for Viridian Gym, Indigo and Sevii 4–7 → back to Hoenn for badges 6–8 and the league. Details in route.md. Reconfirmed 2026-12-19 over Hoenn → Johto → Kanto: Kanto must come before Johto for the Rocket through-line. |
 | Region links | Real, walkable routes, each different, each gated; no boat or cutscene travel between regions. Hoenn–Kanto: a new sea route west of Dewford into a sea-cave dungeon, out south of Pallet Town, gated by Surf. Kanto–Johto: Tohjo Falls unchanged, gated by Waterfall. Both stay open once passed. The regions need not sit in a line. |
 | Railway | A loop through Goldenrod, Saffron and Mauville. It opens when the player walks back into Hoenn, and must never shorten the story. |
 | Eastern Hoenn | Shut by storms at the Route 118 → Route 119 path until the Hoenn return, where Dig reopens it. |
