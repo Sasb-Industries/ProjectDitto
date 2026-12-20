@@ -201,7 +201,7 @@ function objat(x, y)
         local o = base + i * 0x24
         if emu:read8(o) & 1 == 1 then
             local ox, oy = emu:read16(o + 0x10) - 7, emu:read16(o + 0x12) - 7
-            if ox == x and oy == y then return emu:read8(o + 5) end
+            if ox == x and oy == y then return emu:read16(o + 4) end -- graphicsId (u16 at 0x04)
         end
     end
     return nil
