@@ -1,6 +1,7 @@
 #include "global.h"
 #include "berry.h"
 #include "battle.h"
+#include "ditto_ghost.h"
 #include "battle_message.h"
 #include "battle_anim.h"
 #include "battle_ai_script_commands.h"
@@ -4011,7 +4012,8 @@ static void Cmd_playanimation(void)
 
     if (gBattlescriptCurrInstr[2] == B_ANIM_STATS_CHANGE
      || gBattlescriptCurrInstr[2] == B_ANIM_SNATCH_MOVE
-     || gBattlescriptCurrInstr[2] == B_ANIM_SUBSTITUTE_FADE)
+     || gBattlescriptCurrInstr[2] == B_ANIM_SUBSTITUTE_FADE
+     || gBattlescriptCurrInstr[2] == B_ANIM_SILPH_SCOPED)
     {
         BtlController_EmitBattleAnimation(B_COMM_TO_CONTROLLER, gBattlescriptCurrInstr[2], *argumentPtr);
         MarkBattlerForControllerExec(gActiveBattler);
@@ -7602,6 +7604,13 @@ static void Cmd_setsandstorm(void)
 
 static void Cmd_weatherdamage(void)
 {
+    // Project Ditto: weather does not hurt an unidentified GHOST.
+    if (IS_DITTO_GHOST_WITHOUT_SCOPE() && GetBattlerSide(gBattlerAttacker) == B_SIDE_OPPONENT)
+    {
+        gBattleMoveDamage = 0;
+        gBattlescriptCurrInstr++;
+        return;
+    }
     if (WEATHER_HAS_EFFECT)
     {
         if (gBattleWeather & B_WEATHER_SANDSTORM)
@@ -9913,7 +9922,14 @@ static void Cmd_handleballthrow(void)
     gActiveBattler = gBattlerAttacker;
     gBattlerTarget = BATTLE_OPPOSITE(gBattlerAttacker);
 
-    if (gBattleTypeFlags & BATTLE_TYPE_TRAINER)
+    if (IS_DITTO_GHOST_BATTLE())
+    {
+        // Project Ditto: the GHOST (and the Marowak ghost, even unmasked) dodges the BALL.
+        BtlController_EmitBallThrowAnim(B_COMM_TO_CONTROLLER, BALL_GHOST_DODGE);
+        MarkBattlerForControllerExec(gActiveBattler);
+        gBattlescriptCurrInstr = BattleScript_GhostBallDodge;
+    }
+    else if (gBattleTypeFlags & BATTLE_TYPE_TRAINER)
     {
         BtlController_EmitBallThrowAnim(B_COMM_TO_CONTROLLER, BALL_TRAINER_BLOCK);
         MarkBattlerForControllerExec(gActiveBattler);

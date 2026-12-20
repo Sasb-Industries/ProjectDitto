@@ -1,6 +1,7 @@
--- Pokemon Tower 5F to 7F: the purified zone heals; the MAROWAK ghost turns the player
--- back without the SILPH SCOPE and is fought with it; the Rockets on 7F battle; MR. FUJI
--- takes the player home and gives the POKe FLUTE once.
+-- Pokemon Tower 5F to 7F: the purified zone heals; the MAROWAK ghost is an unidentified
+-- GHOST without the SILPH SCOPE (the player can only run, and is pushed back) and is
+-- fought with it (kt_ghost_marowak.lua checks the ghost battle in detail); the Rockets on
+-- 7F battle; MR. FUJI takes the player home and gives the POKe FLUTE once.
 test(function()
     newgame()
     ka4Lead(C.SPECIES_CHARIZARD, C.MOVE_FLAMETHROWER)
@@ -14,7 +15,7 @@ test(function()
     warp(C.MAP_POKEMON_TOWER_5F, 18, 11)
     keSetHp(1, 10)
     expect(go(12, 10), "5F: walked into the purified zone (" .. where() .. ")")
-    wait(30)
+    wait(300) -- the screen fades from white after the heal; look once it has settled
     shot("ka4_tower_purified_zone")
     dismiss()
     expect(keHp(1) > 10, "5F: the purified zone heals the party (hp " .. keHp(1) .. ")")
@@ -24,12 +25,19 @@ test(function()
     expect(go(12, 14), "6F: walked to near the stairs (" .. where() .. ")")
     step(KEY.DOWN)
     step(KEY.LEFT)
-    wait(60)
-    expect(not hascontrol(), "6F: the ghost stops the player")
+    wait(40)
+    for _ = 1, 30 do
+        if ktrInBattle() then break end
+        hold(KEY.A, 4); wait(30)
+    end
+    expect(ktrInBattle(), "6F: the ghost starts a battle (" .. where() .. ")")
+    expect(ktgToMenu(), "6F: the unidentified ghost's battle reaches the menu")
     shot("ka4_tower_ghost_no_scope")
+    expect(fleebattle(), "6F: ran from the ghost (" .. where() .. ")")
+    wait(60)
     dismiss()
     wait(30)
-    expect(not ktrInBattle() and at(C.MAP_POKEMON_TOWER_6F, 11, 14), "6F: pushed back without a battle (" .. where() .. ")")
+    expect(not ktrInBattle() and at(C.MAP_POKEMON_TOWER_6F, 11, 14), "6F: pushed back after running (" .. where() .. ")")
     expect(not flag(C.FLAG_KANTO_STORY_MAROWAK_CALMED), "6F: the ghost is still there")
 
     -- with the scope
