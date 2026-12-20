@@ -27,7 +27,6 @@
 #include "main.h"
 #include "menu.h"
 #include "money.h"
-#include "mystery_event_script.h"
 #include "palette.h"
 #include "party_menu.h"
 #include "pokemon_storage_system.h"
@@ -54,7 +53,6 @@
 typedef u16 (*SpecialFunc)(void);
 typedef void (*NativeFunc)(void);
 
-EWRAM_DATA const u8 *gRamScriptRetAddr = NULL;
 static EWRAM_DATA u32 sAddressOffset = 0; // For relative addressing in vgoto etc., used by saved scripts (e.g. Mystery Event)
 static EWRAM_DATA u16 sPauseCounter = 0;
 static EWRAM_DATA u16 sMovingNpcId = 0;
@@ -281,24 +279,24 @@ bool8 ScrCmd_callstd_if(struct ScriptContext *ctx)
     return FALSE;
 }
 
+// Project Ditto: ram scripts (Wonder Card scripts saved by Mystery Gift) and
+// Mystery Events were cut. These commands keep their slots in the command
+// table but no script reaches them; they just end or skip harmlessly.
 bool8 ScrCmd_returnram(struct ScriptContext *ctx)
 {
-    ScriptJump(ctx, gRamScriptRetAddr);
-    return FALSE;
+    StopScript(ctx);
+    return TRUE;
 }
 
 bool8 ScrCmd_endram(struct ScriptContext *ctx)
 {
-    ClearRamScript();
     StopScript(ctx);
     return TRUE;
 }
 
 bool8 ScrCmd_setmysteryeventstatus(struct ScriptContext *ctx)
 {
-    u8 status = ScriptReadByte(ctx);
-
-    SetMysteryEventScriptStatus(status);
+    ScriptReadByte(ctx);
     return FALSE;
 }
 
@@ -2225,15 +2223,10 @@ bool8 ScrCmd_checkmodernfatefulencounter(struct ScriptContext *ctx)
     return FALSE;
 }
 
+// Project Ditto: there is no saved Wonder Card script any more, so this falls
+// through to the next command.
 bool8 ScrCmd_trywondercardscript(struct ScriptContext *ctx)
 {
-    const u8 *script = GetSavedRamScriptIfValid();
-
-    if (script)
-    {
-        gRamScriptRetAddr = ctx->scriptPtr;
-        ScriptJump(ctx, script);
-    }
     return FALSE;
 }
 

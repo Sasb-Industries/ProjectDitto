@@ -1,4 +1,5 @@
 #include "global.h"
+#include "berry.h"
 #include "battle.h"
 #include "battle_message.h"
 #include "battle_anim.h"
@@ -3299,7 +3300,7 @@ static void Cmd_getexp(void)
                 item = GetMonData(&gPlayerParty[i], MON_DATA_HELD_ITEM);
 
                 if (item == ITEM_ENIGMA_BERRY)
-                    holdEffect = gSaveBlock1Ptr->enigmaBerry.holdEffect;
+                    holdEffect = HOLD_EFFECT_NONE;
                 else
                     holdEffect = GetItemHoldEffect(item);
 
@@ -3338,7 +3339,7 @@ static void Cmd_getexp(void)
             item = GetMonData(&gPlayerParty[gBattleStruct->expGetterMonId], MON_DATA_HELD_ITEM);
 
             if (item == ITEM_ENIGMA_BERRY)
-                holdEffect = gSaveBlock1Ptr->enigmaBerry.holdEffect;
+                holdEffect = HOLD_EFFECT_NONE;
             else
                 holdEffect = GetItemHoldEffect(item);
 
