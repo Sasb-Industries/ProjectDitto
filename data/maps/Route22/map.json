@@ -63,7 +63,35 @@
       "dest_warp_id": "0"
     }
   ],
-  "coord_events": [],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 33,
+      "y": 4,
+      "elevation": 3,
+      "var": "VAR_KANTO_OAKS_LAB_SCENE",
+      "var_value": "6",
+      "script": "Route22_EventScript_EarlyRivalTriggerTop"
+    },
+    {
+      "type": "trigger",
+      "x": 33,
+      "y": 5,
+      "elevation": 3,
+      "var": "VAR_KANTO_OAKS_LAB_SCENE",
+      "var_value": "6",
+      "script": "Route22_EventScript_EarlyRivalTriggerMid"
+    },
+    {
+      "type": "trigger",
+      "x": 33,
+      "y": 6,
+      "elevation": 3,
+      "var": "VAR_KANTO_OAKS_LAB_SCENE",
+      "var_value": "6",
+      "script": "Route22_EventScript_EarlyRivalTriggerBottom"
+    }
+  ],
   "bg_events": [
     {
       "type": "sign",

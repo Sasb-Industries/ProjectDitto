@@ -21,10 +21,9 @@
 #define FLAG_KANTO_STORY_HIDE_SEA_BLOCKADE      KANTO_STORY_FLAG(3)  // hide flag for the Rocket blockade objects (set with SILPH_CLEARED)
 
 // ---- Area 1: arrival, Pallet, Oak's lab, Route 1, Viridian, Route 22, Route 2, Viridian Forest, Pewter (16-55) ----
-#define FLAG_KANTO_STORY_ROUTE22_RIVAL_BEATEN   KANTO_STORY_FLAG(16) // beat the rival on Route 22 (first visit)
-#define FLAG_KANTO_STORY_BOULDER_GUARD_OK       KANTO_STORY_FLAG(17) // Route 22 gate guard has seen the BOULDERBADGE
-#define FLAG_KANTO_STORY_GOT_SHOES_AIDE_GIFT    KANTO_STORY_FLAG(18) // Pewter: Oak's aide's gift (FireRed's Running Shoes)
-#define FLAG_KANTO_STORY_HIDE_VIRIDIAN_GARDENER KANTO_STORY_FLAG(19) // hide flag: the garden blocker in Viridian (set when the parcel is delivered)
+#define FLAG_KANTO_STORY_BOULDER_GUARD_OK       KANTO_STORY_FLAG(16) // Route 22 north gate guard has seen the BOULDERBADGE
+#define FLAG_KANTO_STORY_GOT_SHOES_AIDE_GIFT    KANTO_STORY_FLAG(17) // Pewter: Oak's aide's gift (FireRed's Running Shoes)
+#define FLAG_KANTO_STORY_HIDE_VIRIDIAN_GARDENER KANTO_STORY_FLAG(18) // hide flag: the garden blocker in Viridian (set when the parcel is delivered)
 
 // ---- Area 2: Route 3, Mt. Moon, Route 4, Cerulean, Routes 24-25, Bill (56-95) ----
 
@@ -48,7 +47,8 @@
 #define KANTO_STARTER_SQUIRTLE                  2
 #define KANTO_STARTER_CHARMANDER                3
 // VAR_KANTO_OAKS_LAB_SCENE: 0 not met Oak, 2 choosing a starter, 3 starter chosen (rival battle
-// on the way out), 4 rival beaten, 5 has Oak's Parcel, 6 parcel delivered and Pokedex upgraded.
+// on the way out), 4 rival beaten, 5 has Oak's Parcel, 6 parcel delivered and Pokedex upgraded,
+// 7 rival beaten on Route 22 (first visit).
 // ---- Area 2 (8-11) ---- Area 3 (12-15) ---- Area 4 (16-19) ----
 // ---- Area 5 (20-23) ---- Area 6 (24-27) ---- Area 7 (28-31) ----
 
