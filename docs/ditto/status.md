@@ -37,7 +37,7 @@ Other files to read before working:
 
 ### In flight when this was written
 
-Branch `kanto-first-visit` (off `main`) collects the hand-scripting work. Running: areas 6 and 7 of kanto_scripting.md; Pokémon Tower's unidentified ghosts, uncatchable Marowak and too-heavy fog; and the early rival battles (Oak's lab, Route 22) made losable without a blackout, as in FireRed. Each runs in its own worktree and is merged into `kanto-first-visit` when it finishes.
+Branch `kanto-first-visit` (off `main`) collects the hand-scripting work. Running: area 7 of kanto_scripting.md, and `tools/ditto/check_kanto_gates.py` (a whole-Kanto reachability checker for step 2's gate audit). Each runs in its own worktree and is merged into `kanto-first-visit` when it finishes.
 
 Merged into `kanto-first-visit` so far (each built, importer re-run a no-op, full suite passing, screenshots checked):
 - **Kanto battle music** (2026-12-19). Kanto trainers (ids 864–1469) and wild battles on Kanto maps play FireRed's songs, chosen as FireRed does; encounter music too. Test `kanto_music`. Not tested: encounter music when a trainer spots the player, the champion's song.
@@ -50,6 +50,10 @@ Merged into `kanto-first-visit` so far (each built, importer re-run a no-op, ful
 - **Area 5, Snorlax to Koga** (2026-12-19). Both Snorlax (Poké Flute; Lv 44, set by the lead to the stage's wild band), Route 12–16 aides and gifts, rod brothers, Move Deleter, Secret House (HM03 or 3 PP Ups), Koga's invisible walls and real battle (badge text names Strength, this game's move for badge 5). Safari Zone: walkable for free, the entrance explains the game is not ported. Cycling Road not forced. Tests `ka5_*`.
 - **Spinner tiles** (2026-12-19). FireRed's `MB_SPIN_*`/`MB_STOP_SPINNING` ported; the importer maps them; Rocket Hideout B2F/B3F and Viridian Gym now slide. `tools/ditto/check_kanto_spinners.py` proves no endless slide or trapped position on all three maps and prints key-press routes. Tests `kspin_*`. The player's spin animation is not ported.
 - 83 of 83 tests pass after these.
+- **Area 6, Saffron and Silph Co.** (2026-12-19). Silph's door guard (moves once Mr. Fuji is rescued), Rocket/townsperson swap, card-key doors on 2F–11F, the elevator (scrolling floor menu), 7F rival and Lapras (Lv 47), Giovanni (sets `FLAG_KANTO_STORY_SILPH_CLEARED` and `FLAG_KANTO_STORY_HIDE_SEA_BLOCKADE`), the president's Master Ball, Mr. Psychic, the Fighting Dojo (one Hitmon, Lv 47), Sabrina's real battle. Tests `ka6_*`.
+- **Pokémon Tower ghosts** (2026-12-19). Without the Silph Scope a Tower wild battle is FireRed's unidentified GHOST (can't attack, balls dodged, run works); the 6F Marowak is the same fight and stays uncatchable when unmasked (`src/ditto_ghost.c`). The "heavy fog" was a screenshot taken mid-fade: the fog code and assets are FireRed's. Tests `kt_ghost_*`.
+- **Early rival battle** (2026-12-19). FireRed's `trainerbattle_earlyrival` ported: losing the lab battle carries on (rival's win line, party healed); losing the early Route 22 battle blacks out and the scene replays, as in FireRed. Also fixed a soft reset when a trainer's win line was shown. Tests `krl_*`.
+- 95 of 95 tests pass after these.
 
 **Gate problems found** (for step 2, the cross-area gate check):
 - **Diglett's Cave skips Brock and Misty.** With Cut on arrival, Route 2's east strip (cut trees at (16,62) or (15,69), then (18,26)) leads to Diglett's Cave north entrance (17,11), which comes out on Route 11 by Vermilion. Not fixed: a decision for Sasha.
@@ -100,6 +104,8 @@ Merged into `kanto-first-visit` so far (each built, importer re-run a no-op, ful
 - **Strength and the Gold Teeth:** restore FireRed's fetch quest for the warden's HM04 (Kanto badge 5 still needed to use it), or keep the skeleton's direct gift?
 - **Cycling Road:** force the bike as FireRed does (needs an engine rule), or leave it walkable?
 - **Late Route 22 rival** (eight badges): belongs to the Kanto return; not scripted yet.
+- **The second Hitmon.** The Dojo keeps FireRed's either/or; like the second fossil, the other needs a later source.
+- **Blacking out before any Kanto Pokémon Center** returns the player to their last Hoenn center (Kanto centers set the respawn point on entry). FireRed's respawn is the player's house in Pallet, which waits on the Pallet house question.
 
 Answered 2026-12-19 and recorded in design.md and route.md: the railway waits for Indigo (built: Route 135 now also needs `FLAG_DITTO_INDIGO_CLEARED`); Route 27's ledge stays; the Kanto starter is level 30 in its middle form; Kanto battles, wild ones included, use FireRed's music; the hand-built Kanto teams are accepted for now.
 
