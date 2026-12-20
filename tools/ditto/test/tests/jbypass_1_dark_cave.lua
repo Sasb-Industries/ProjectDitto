@@ -7,6 +7,8 @@
 --   * the cave's other exit (35,33) comes out on Route 46's south half, whose door tile (14,5)
 --     is a warp back into the cave (one more step north from it) and whose ledges (12..15,11) only drop south: the north
 --     strip, Route 45 and Blackthorn are out of reach; the way on is Route 29 (back west).
+-- (Corrected: the strip at (14,6) DOES run east onto a south-west pocket of Route 45, but only a
+-- pocket; see jbypass_6. Blackthorn and the rest of Route 45 are out of reach.)
 -- This test PASSES while the way is shut. If it starts failing, the route opened: tell Sasha.
 -- When question 5 in docs/ditto/johto_scripting.md is decided, invert or remove it.
 test(function()
