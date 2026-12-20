@@ -105,7 +105,7 @@ GoldenrodUndergroundSwitchRoomEntrances_TeacherText:
 
 GoldenrodUndergroundSwitchRoomEntrances_SuperNerdText:
 	.string "I was challenged to a battle\n"
-	.string "down-stairs.\p"
+	.string "downstairs.\p"
 	.string "It's rough down there. You'd better be\n"
 	.string "careful.$"
 

@@ -17,9 +17,9 @@ Route32RuinsOfAlphGate_YoungsterScript::
 	end
 
 Route32RuinsOfAlphGate_OfficerText:
-	.string "RUINS OF ALPH\p"
-	.string "A Look-and-Touch Tourist Site\p"
-	.string "Try the sliding stone panels!$"
+	.string "RUINS OF ALPH A Look-and-Touch\n"
+	.string "Tourist Site Try the sliding stone\l"
+	.string "panels!$"
 
 Route32RuinsOfAlphGate_PokefanMText:
 	.string "You're studying the RUINS?\p"

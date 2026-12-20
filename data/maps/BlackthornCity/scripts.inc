@@ -71,12 +71,12 @@ BlackthornCity_Text_ClairIsOut_Placeholder:
 	.string "I am sorry.$"
 
 BlackthornCity_BlackthornGrampsRefusesEntryText:
-	.string "No. Only chosen trainers may train\p"
-	.string "here. Please leave.$"
+	.string "No. Only chosen trainers may train here.\n"
+	.string "Please leave.$"
 
 BlackthornCity_BlackthornGrampsGrantsEntryText:
 	.string "If CLAIR allows it, her\n"
-	.string "grand-father--our MASTER --will also.\p"
+	.string "grandfather--our MASTER --will also.\p"
 	.string "You may enter.$"
 
 BlackthornCity_BlackBeltText_WeirdRadio_Placeholder:
@@ -99,13 +99,13 @@ BlackthornCity_BlackthornCooltrainerF2Text:
 	.string "You must be a real hotshot trainer!$"
 
 BlackthornCity_SignText:
-	.string "BLACKTHORN CITY\p"
-	.string "A Quiet Mountain Retreat$"
+	.string "BLACKTHORN CITY A Quiet Mountain\n"
+	.string "Retreat$"
 
 BlackthornCity_BlackthornGymSignText:
 	.string "BLACKTHORN CITY POKéMON GYM LEADER:\n"
-	.string "CLAIR\p"
-	.string "The Blessed User of Dragon POKéMON$"
+	.string "CLAIR The Blessed User of Dragon\l"
+	.string "POKéMON$"
 
 BlackthornCity_MoveDeletersHouseSignText:
 	.string "MOVE DELETER'S HOUSE$"
@@ -114,7 +114,7 @@ BlackthornCity_DragonDensSignText:
 	.string "DRAGON'S DEN AHEAD$"
 
 BlackthornCity_TrainerTipsText:
-	.string "TRAINER TIPS\p"
-	.string "A POKéMON holding a MIRACLEBERRY\p"
-	.string "will cure itself of any status problem.$"
+	.string "TRAINER TIPS A POKéMON holding a\n"
+	.string "MIRACLEBERRY will cure itself of any\l"
+	.string "status problem.$"
 @ END ditto:import_crystal_events

@@ -31,8 +31,8 @@ CherrygrovePokecenter1F_TeacherScript::
 	end
 
 CherrygrovePokecenter1F_FisherText:
-	.string "It's great. I can store any number\p"
-	.string "of POKéMON, and it's all free.$"
+	.string "It's great. I can store any number of\n"
+	.string "POKéMON, and it's all free.$"
 
 CherrygrovePokecenter1F_GentlemanText:
 	.string "That PC is free for any trainer to use.$"

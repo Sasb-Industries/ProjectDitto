@@ -65,29 +65,29 @@ Route40_SwimmerfPaulaSeenText_Placeholder:
 	.string "No inner tube for me.$"
 
 Route40_Lass1Text:
-	.string "Although you can't see it from here,\p"
+	.string "Although you can't see it from here,\n"
 	.string "CIANWOOD is across the sea.$"
 
 Route40_MeetMonicaText_Placeholder:
-	.string "MONICA: Glad to meet you. I'm$"
+	.string "MONICA: Glad to meet you. I'm MONICA of\n"
+	.string "Monday.$"
 
 Route40_PokefanMText_Placeholder:
 	.string "Hm! There's a big building up ahead!$"
 
 Route40_Lass2Text:
-	.string "I came to OLIVINE by ship to see the\p"
+	.string "I came to OLIVINE by ship to see the\n"
 	.string "sights and soak up the atmosphere.\p"
 	.string "Being a port, it feels so different from\n"
 	.string "a big city.$"
 
 Route40_StandingYoungsterText:
 	.string "Have you gone to the BATTLE TOWER?\p"
-	.string "I think a lot of tough trainers\p"
-	.string "have gathered there already.\p"
-	.string "But since you have so many BADGES,\p"
-	.string "you shouldn't do badly at all.$"
+	.string "I think a lot of tough trainers have\n"
+	.string "gathered there already.\p"
+	.string "But since you have so many BADGES, you\n"
+	.string "shouldn't do badly at all.$"
 
 Route40_SignText:
-	.string "ROUTE 40\p"
-	.string "CIANWOOD CITY -OLIVINE CITY$"
+	.string "ROUTE 40 CIANWOOD CITY - OLIVINE CITY$"
 @ END ditto:import_crystal_events

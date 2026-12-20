@@ -10,5 +10,6 @@ Route43MahoganyGate_Officer::
 	end
 
 Route43MahoganyGate_OfficerText_Placeholder:
-	.string "Only people headed up to LAKE OF RAGE$"
+	.string "Only people headed up to LAKE OF RAGE\n"
+	.string "have been through here lately.$"
 @ END ditto:import_crystal_events

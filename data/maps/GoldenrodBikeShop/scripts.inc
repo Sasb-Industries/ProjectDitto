@@ -14,7 +14,8 @@ GoldenrodBikeShop_Bicycle::
 	end
 
 GoldenrodBikeShop_ClerkIntroText_Placeholder:
-	.string "…sigh… I moved here, but I can't$"
+	.string "…sigh… I moved here, but I can't sell my\n"
+	.string "BICYCLES. Why is that?$"
 
 GoldenrodBikeShop_BicycleText:
 	.string "It's a shiny new BICYCLE!$"

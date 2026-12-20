@@ -75,7 +75,7 @@ RadioTower2F_PokemonRadioSign::
 	end
 
 RadioTower2F_SuperNerdText:
-	.string "You can listen to the radio any-where.\n"
+	.string "You can listen to the radio anywhere.\n"
 	.string "Tune in!$"
 
 RadioTower2F_TeacherText_Placeholder:
@@ -116,14 +116,15 @@ RadioTower2F_BuenaDoYouKnowPasswordText_Placeholder:
 	.string "show?$"
 
 RadioTower2F_BuenaReceptionistPointsForPrizesText_Placeholder:
-	.string "You can cash in your saved points$"
+	.string "You can cash in your saved points for a\n"
+	.string "lovely prize of your choice!$"
 
 RadioTower2F_SalesSignText:
 	.string "2F SALES$"
 
 RadioTower2F_OaksPKMNTalkSignText:
-	.string "PROF.OAK'S POKéMON TALK\p"
-	.string "The Hottest Show on the Air!$"
+	.string "PROF.OAK'S POKéMON TALK The Hottest\n"
+	.string "Show on the Air!$"
 
 RadioTower2F_PokemonRadioSignText:
 	.string "Anywhere, Anytime POKéMON Radio$"

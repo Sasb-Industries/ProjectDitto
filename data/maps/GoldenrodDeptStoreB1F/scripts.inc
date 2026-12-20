@@ -44,11 +44,11 @@ GoldenrodDeptStoreB1F_MachopScript::
 
 GoldenrodDeptStoreB1F_BlackBelt1Text:
 	.string "Hey, kid! You're holding us up!\p"
-	.string "Our policy is to work behind the\p"
-	.string "scenes where no one can see us!$"
+	.string "Our policy is to work behind the scenes\n"
+	.string "where no one can see us!$"
 
 GoldenrodDeptStoreB1F_BlackBelt2Text:
-	.string "I lose my passion for work if some-one's\n"
+	.string "I lose my passion for work if someone's\n"
 	.string "watching.\p"
 	.string "Come on, kid, scoot!$"
 

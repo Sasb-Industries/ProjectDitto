@@ -74,18 +74,16 @@ Route39_PokefanfJaimeSeenText_Placeholder:
 	.string "You came at just the right time.$"
 
 Route39_TrainerTipsText:
-	.string "TRAINER TIPS\p"
-	.string "Use HEADBUTT on trees to shake\n"
-	.string "POKéMON out.\p"
+	.string "TRAINER TIPS Use HEADBUTT on trees to\n"
+	.string "shake POKéMON out.\p"
 	.string "Different kinds of POKéMON drop out of\n"
 	.string "trees.\p"
 	.string "Use HEADBUTT on any tree you see!$"
 
 Route39_MoomooFarmSignText:
-	.string "MOOMOO FARM\p"
-	.string "Enjoy Our Fresh and Tasty Milk$"
+	.string "MOOMOO FARM Enjoy Our Fresh and Tasty\n"
+	.string "Milk$"
 
 Route39_SignText:
-	.string "ROUTE 39\p"
-	.string "OLIVINE CITY -ECRUTEAK CITY$"
+	.string "ROUTE 39 OLIVINE CITY - ECRUTEAK CITY$"
 @ END ditto:import_crystal_events

@@ -73,7 +73,8 @@ MahoganyGym_Statue::
 	end
 
 MahoganyGym_SkierRoxanneSeenText_Placeholder:
-	.string "To get to PRYCE, our GYM LEADER,$"
+	.string "To get to PRYCE, our GYM LEADER, you\n"
+	.string "need to think before you skate.$"
 
 MahoganyGym_BoarderRonaldSeenText_Placeholder:
 	.string "I'll freeze your POKéMON, so you can't\n"
@@ -89,5 +90,6 @@ MahoganyGym_BoarderDouglasSeenText_Placeholder:
 	.string "I know PRYCE's secret.$"
 
 MahoganyGym_GuideText_Placeholder:
-	.string "PRYCE is a veteran who has trained$"
+	.string "PRYCE is a veteran who has trained\n"
+	.string "POKéMON for some 50 years.$"
 @ END ditto:import_crystal_events

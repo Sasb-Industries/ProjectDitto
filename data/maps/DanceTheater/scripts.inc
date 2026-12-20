@@ -73,7 +73,9 @@ DanceTheater_KimonoGirlMikiSeenText_Placeholder:
 	.string "POKéMON too.$"
 
 DanceTheater_SurfGuyNeverLeftAScratchText_Placeholder:
-	.string "Not only are the KIMONO GIRLS great$"
+	.string "Not only are the KIMONO GIRLS great\n"
+	.string "dancers, they're also skilled at\l"
+	.string "POKéMON.$"
 
 DanceTheater_RhydonText:
 	.string "RHYDON: Gugooh gugogooh!$"
@@ -82,16 +84,16 @@ DanceTheater_CooltrainerMText:
 	.string "That man's always with his RHYDON.\p"
 	.string "Says he wants a POKéMON that can SURF\n"
 	.string "and dance.\p"
-	.string "Is he trying to make a synchro-nized\n"
+	.string "Is he trying to make a synchronized\n"
 	.string "swimming POKéMON?$"
 
 DanceTheater_GrannyText:
 	.string "The KIMONO GIRLS are so beautiful…\p"
-	.string "But they have to go through rigor-ous\n"
+	.string "But they have to go through rigorous\n"
 	.string "training.\p"
-	.string "And they have to learn to follow\p"
-	.string "customs before ap-pearing in public.\p"
-	.string "But if you love something, any-thing is\n"
+	.string "And they have to learn to follow\n"
+	.string "customs before appearing in public.\p"
+	.string "But if you love something, anything is\n"
 	.string "possible.$"
 
 DanceTheater_FancyPanelText:

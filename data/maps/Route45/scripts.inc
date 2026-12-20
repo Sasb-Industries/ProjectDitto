@@ -84,7 +84,7 @@ Route45_BlackbeltKenji3SeenText_Placeholder:
 	.string "I was training here alone.$"
 
 Route45_CooltrainermRyanSeenText_Placeholder:
-	.string "What are your thoughts on rais-ing\n"
+	.string "What are your thoughts on raising\n"
 	.string "POKéMON?$"
 
 Route45_CooltrainerfKellySeenText_Placeholder:

@@ -43,7 +43,8 @@ RadioTower5F_Bookshelf::
 	goto DittoJohto_EventScript_MagazineBookshelf
 
 RadioTower5F_FakeDirectorTextAfter_Placeholder:
-	.string "We stashed the real DIRECTOR in$"
+	.string "We stashed the real DIRECTOR in the\n"
+	.string "UNDERGROUND WAREHOUSE.$"
 
 RadioTower5F_Executivef1SeenText_Placeholder:
 	.string "Remember me from the HIDEOUT in\n"

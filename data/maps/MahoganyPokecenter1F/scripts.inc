@@ -38,11 +38,11 @@ MahoganyPokecenter1F_PokefanMText:
 MahoganyPokecenter1F_YoungsterText:
 	.string "I stop my POKéMON from evolving too\n"
 	.string "early.\p"
-	.string "I make them learn certain moves\n"
-	.string "be-fore I let them evolve.$"
+	.string "I make them learn certain moves before\n"
+	.string "I let them evolve.$"
 
 MahoganyPokecenter1F_CooltrainerFText:
-	.string "POKéMON do become stronger when they\p"
-	.string "evolve, but they also learn moves more\n"
+	.string "POKéMON do become stronger when they\n"
+	.string "evolve, but they also learn moves more\l"
 	.string "slowly.$"
 @ END ditto:import_crystal_events

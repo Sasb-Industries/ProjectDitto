@@ -90,15 +90,15 @@ VictoryRoadGate_RightBlackBeltScript::
 
 VictoryRoadGate_OfficerText_Placeholder:
 	.string "Only trainers who have proven\n"
-	.string "them-selves may pass.$"
+	.string "themselves may pass.$"
 
 VictoryRoadGate_LeftBlackBeltText:
 	.string "This way leads to MT.SILVER.\p"
-	.string "You'll see scary-strong POKéMON out\n"
+	.string "You'll see scarystrong POKéMON out\n"
 	.string "there.$"
 
 VictoryRoadGate_RightBlackBeltText:
 	.string "Off to the POKéMON LEAGUE, are you?\p"
-	.string "The ELITE FOUR are so strong it's\p"
-	.string "scary, and they're ready for you!$"
+	.string "The ELITE FOUR are so strong it's scary,\n"
+	.string "and they're ready for you!$"
 @ END ditto:import_crystal_events

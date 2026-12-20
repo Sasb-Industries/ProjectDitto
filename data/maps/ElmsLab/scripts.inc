@@ -130,8 +130,8 @@ ElmsLab_TravelTip3Text:
 ElmsLab_TravelTip4Text:
 	.string "{PLAYER} opened a book.\p"
 	.string "Travel Tip 4:\p"
-	.string "Check your POKéMON moves. Press the\p"
-	.string "A Button to switch moves.$"
+	.string "Check your POKéMON moves. Press the A\n"
+	.string "Button to switch moves.$"
 
 ElmsLab_TrashcanText:
 	.string "The wrapper from the snack PROF.ELM\n"
@@ -141,6 +141,6 @@ ElmsLab_WindowText1_Placeholder:
 	.string "The window's open.$"
 
 ElmsLab_PCText:
-	.string "OBSERVATIONS ON POKéMON EVOLUTION\p"
+	.string "OBSERVATIONS ON POKéMON EVOLUTION\n"
 	.string "…It says on the screen…$"
 @ END ditto:import_crystal_events

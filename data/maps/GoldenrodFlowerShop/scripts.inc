@@ -18,5 +18,6 @@ GoldenrodFlowerShop_TeacherHeresTheSquirtbottleText_Placeholder:
 	.string "Oh, you're better than WHITNEY…$"
 
 GoldenrodFlowerShop_FloriaWonderIfSisWillLendWaterBottleText_Placeholder:
-	.string "When I told my sis about the jiggly$"
+	.string "When I told my sis about the jiggly\n"
+	.string "tree, she told me it's dangerous.$"
 @ END ditto:import_crystal_events

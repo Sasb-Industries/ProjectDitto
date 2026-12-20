@@ -111,7 +111,7 @@ NationalParkBugContest_BugCatchingContestant5AText:
 	.string "I'll talk to you later.$"
 
 NationalParkBugContest_BugCatchingContestant6AText:
-	.string "BARRY: You should weaken bug POKéMON\p"
+	.string "BARRY: You should weaken bug POKéMON\n"
 	.string "first, then throw a BALL.$"
 
 NationalParkBugContest_BugCatchingContestant7AText:
@@ -119,13 +119,13 @@ NationalParkBugContest_BugCatchingContestant7AText:
 	.string "I guess you must like them too.$"
 
 NationalParkBugContest_BugCatchingContestant8AText:
-	.string "JOSH: I've been collecting bug\p"
-	.string "POKéMON since I was just a baby.\p"
+	.string "JOSH: I've been collecting bug POKéMON\n"
+	.string "since I was just a baby.\p"
 	.string "There's no way I'm going to lose!$"
 
 NationalParkBugContest_BugCatchingContestant9AText:
-	.string "SAMUEL: If you've got the time to\p"
-	.string "chat, go find some bug POKéMON.$"
+	.string "SAMUEL: If you've got the time to chat,\n"
+	.string "go find some bug POKéMON.$"
 
 NationalParkBugContest_BugCatchingContestant10AText:
 	.string "KIPP: I've studied about bug POKéMON a\n"
@@ -141,7 +141,6 @@ NationalParkBugContest_BattleNoticeText:
 	.string "NATIONAL PARK WARDEN'S OFFICE$"
 
 NationalParkBugContest_TrainerTipsText:
-	.string "TRAINER TIPS\p"
-	.string "Print out MAIL by opening it then\n"
-	.string "pressing START.$"
+	.string "TRAINER TIPS Print out MAIL by opening\n"
+	.string "it then pressing START.$"
 @ END ditto:import_crystal_events

@@ -33,8 +33,8 @@ RuinsOfAlphOmanyteChamber_AncientReplicaText:
 	.string "It's a replica of an ancient POKé MON.$"
 
 RuinsOfAlphOmanyteChamber_DescriptionText:
-	.string "This POKéMON drifted in the\p"
-	.string "sea by twisting its ten tentacles.$"
+	.string "This POKéMON drifted in the sea by\n"
+	.string "twisting its ten tentacles.$"
 
 RuinsOfAlphOmanyteChamber_WallPatternLeftText_Placeholder:
 	.string "Patterns appeared on the walls…$"

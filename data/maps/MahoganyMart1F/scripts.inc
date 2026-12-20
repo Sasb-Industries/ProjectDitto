@@ -44,9 +44,9 @@ MahoganyMart1F_Items_Mahogany2:
 	pokemartlistend
 
 MahoganyMart1F_PharmacistText_LanceEntered_Placeholder:
-	.string "Arrgh… You found the secret stair-way…$"
+	.string "Arrgh… You found the secret stairway…$"
 
 MahoganyMart1F_BlackBeltText_Placeholder:
-	.string "Heheh! The experi-ment worked like a\n"
+	.string "Heheh! The experiment worked like a\n"
 	.string "charm.$"
 @ END ditto:import_crystal_events

@@ -77,7 +77,7 @@ Route41_SwimmerfKayleeSeenText_Placeholder:
 	.string "I'm on my way to WHIRL ISLANDS.$"
 
 Route41_SwimmerfSusieSeenText_Placeholder:
-	.string "You look so ele-gant, riding your\n"
+	.string "You look so elegant, riding your\n"
 	.string "POKéMON.$"
 
 Route41_SwimmerfDeniseSeenText_Placeholder:

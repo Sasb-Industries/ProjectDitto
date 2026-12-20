@@ -97,7 +97,7 @@ AzaleaTown_TeacherText:
 AzaleaTown_YoungsterText:
 	.string "Cut through AZALEA and you'll be in\n"
 	.string "ILEX FOREST.\p"
-	.string "But these skinny trees make it\p"
+	.string "But these skinny trees make it\n"
 	.string "impossible to get through.\p"
 	.string "The CHARCOAL MAN's POKéMON can CUT\n"
 	.string "down trees.$"
@@ -115,28 +115,27 @@ AzaleaTown_KurtText3_Placeholder:
 	.string "restless?$"
 
 AzaleaTown_SignText:
-	.string "AZALEA TOWN Where People and\p"
-	.string "POKéMON Live in Happy Harmony$"
+	.string "AZALEA TOWN Where People and POKéMON\n"
+	.string "Live in Happy Harmony$"
 
 AzaleaTown_KurtsHouseSignText:
 	.string "KURT'S HOUSE$"
 
 AzaleaTown_AzaleaGymSignText:
-	.string "AZALEA TOWN POKéMON GYM LEADER: BUGSY\p"
+	.string "AZALEA TOWN POKéMON GYM LEADER: BUGSY\n"
 	.string "The Walking Bug POKéMON Encyclopedia$"
 
 AzaleaTown_SlowpokeWellSignText:
-	.string "SLOWPOKE WELL\p"
-	.string "Also known as the RAINMAKER WELL.\p"
+	.string "SLOWPOKE WELL Also known as the\n"
+	.string "RAINMAKER WELL.\p"
 	.string "Locals believe that a SLOWPOKE's yawn\n"
 	.string "summons rain.\p"
-	.string "Records show that a SLOWPOKE's yawn\p"
+	.string "Records show that a SLOWPOKE's yawn\n"
 	.string "ended a drought 400 years ago.$"
 
 AzaleaTown_CharcoalKilnSignText:
 	.string "CHARCOAL KILN$"
 
 AzaleaTown_IlexForestSignText:
-	.string "ILEX FOREST\p"
-	.string "Enter through the gate.$"
+	.string "ILEX FOREST Enter through the gate.$"
 @ END ditto:import_crystal_events

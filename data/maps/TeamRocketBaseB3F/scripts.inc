@@ -79,7 +79,8 @@ TeamRocketBaseB3F_OathScript::
 	goto DittoJohto_EventScript_TeamRocketOath
 
 TeamRocketBaseB3F_LanceGetPasswordText_Placeholder:
-	.string "LANCE: It takes two passwords to$"
+	.string "LANCE: It takes two passwords to get\n"
+	.string "into the boss's quarters.$"
 
 TeamRocketBaseB3F_RocketBaseMurkrowText_Placeholder:
 	.string "MURKROW: The password is…$"
@@ -91,7 +92,8 @@ TeamRocketBaseB3F_GruntM28SeenText_Placeholder:
 	.string "Hyuck-hyuck-hyuck!$"
 
 TeamRocketBaseB3F_ScientistRossSeenText_Placeholder:
-	.string "I used to work for SILPH, but now I$"
+	.string "I used to work for SILPH, but now I run\n"
+	.string "research for TEAM ROCKET.$"
 
 TeamRocketBaseB3F_ScientistMitchSeenText_Placeholder:
 	.string "I don't care that POKéMON are hurt by\n"

@@ -66,14 +66,14 @@ EcruteakCity_Gramps1Text:
 	.string "one each in the east and west.$"
 
 EcruteakCity_Gramps2Text:
-	.string "Ah, child. Have you learned\p"
-	.string "to dance like the KIMONO GIRLS?\p"
-	.string "If you go to their DANCE THEATER, an\p"
-	.string "odd old man will give you something nice,\n"
+	.string "Ah, child. Have you learned to dance like\n"
+	.string "the KIMONO GIRLS?\p"
+	.string "If you go to their DANCE THEATER, an\n"
+	.string "odd old man will give you something nice,\l"
 	.string "I hear.$"
 
 EcruteakCity_Lass1Text:
-	.string "I'm going to prac-tice at the DANCE\p"
+	.string "I'm going to practice at the DANCE\n"
 	.string "THEATER. Care to join me?$"
 
 EcruteakCity_Lass2Text_Placeholder:
@@ -84,39 +84,37 @@ EcruteakCity_FisherText_Placeholder:
 	.string "LIGHTHOUSE.$"
 
 EcruteakCity_YoungsterText:
-	.string "I hear POKéMON are rampaging at the\p"
+	.string "I hear POKéMON are rampaging at the\n"
 	.string "LAKE OF RAGE. I'd like to see that.$"
 
 EcruteakCity_Gramps3Text:
 	.string "In the distant past…\p"
-	.string "This tower burned in a fire. Three\p"
+	.string "This tower burned in a fire. Three\n"
 	.string "nameless POKéMON perished in it.\p"
-	.string "A rainbow-colored POKéMON descended\p"
+	.string "A rainbow-colored POKéMON descended\n"
 	.string "from the sky and resurrected them…\p"
-	.string "It's a legend that has been passed\p"
-	.string "down by ECRUTEAK GYM LEADERS.\p"
+	.string "It's a legend that has been passed down\n"
+	.string "by ECRUTEAK GYM LEADERS.\p"
 	.string "Me?\p"
 	.string "I was a trainer way back when. Hohoho!$"
 
 EcruteakCity_SignText:
-	.string "ECRUTEAK CITY A Historical City\p"
-	.string "Where the Past Meets the Present$"
+	.string "ECRUTEAK CITY A Historical City Where\n"
+	.string "the Past Meets the Present$"
 
 EcruteakCity_TinTowerSignText:
-	.string "TIN TOWER\p"
-	.string "A legendary POKé MON is said to roost\n"
-	.string "here.$"
+	.string "TIN TOWER A legendary POKé MON is said\n"
+	.string "to roost here.$"
 
 EcruteakCity_EcruteakGymSignText:
 	.string "ECRUTEAK CITY POKéMON GYM LEADER:\n"
-	.string "MORTY\p"
-	.string "The Mystic Seer of the Future$"
+	.string "MORTY The Mystic Seer of the Future$"
 
 EcruteakCity_EcruteakDanceTheaterSignText:
 	.string "ECRUTEAK DANCE THEATER$"
 
 EcruteakCity_BurnedTowerSignText:
-	.string "BURNED TOWER\p"
-	.string "It was destroyed by a mysterious fire.\p"
+	.string "BURNED TOWER It was destroyed by a\n"
+	.string "mysterious fire.\p"
 	.string "Please stay away, as it is unsafe.$"
 @ END ditto:import_crystal_events

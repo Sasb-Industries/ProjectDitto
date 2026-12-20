@@ -21,8 +21,8 @@ CherrygroveMart_CooltrainerMText_Placeholder:
 	.string "They're fresh out of POKé BALLS!$"
 
 CherrygroveMart_YoungsterText:
-	.string "When I was walking in the grass, a\p"
-	.string "bug POKéMON poi-soned my POKéMON!\p"
+	.string "When I was walking in the grass, a bug\n"
+	.string "POKéMON poisoned my POKéMON!\p"
 	.string "I just kept going, but then my POKéMON\n"
 	.string "fainted.\p"
 	.string "You should keep an ANTIDOTE with you.$"

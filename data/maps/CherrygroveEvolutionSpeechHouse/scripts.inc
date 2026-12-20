@@ -24,6 +24,6 @@ CherrygroveEvolutionSpeechHouse_LassText:
 	.string "I would be shocked if one did that!$"
 
 CherrygroveEvolutionSpeechHouse_YoungsterText:
-	.string "POKéMON gain expe-rience in battle\p"
-	.string "and change their form.$"
+	.string "POKéMON gain experience in battle and\n"
+	.string "change their form.$"
 @ END ditto:import_crystal_events

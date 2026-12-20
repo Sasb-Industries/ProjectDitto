@@ -33,7 +33,7 @@ RuinsOfAlphHoOhChamber_AncientReplicaText:
 	.string "It's a replica of an ancient POKé MON.$"
 
 RuinsOfAlphHoOhChamber_DescriptionText:
-	.string "A POKéMON that flew gracefully on\p"
+	.string "A POKéMON that flew gracefully on\n"
 	.string "rainbow-colored wings.$"
 
 RuinsOfAlphHoOhChamber_WallPatternLeftText_Placeholder:

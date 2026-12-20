@@ -19,8 +19,8 @@ OlivinePunishmentSpeechHouse_Bookshelf2::
 	goto DittoJohto_EventScript_PictureBookshelf
 
 OlivinePunishmentSpeechHouse_DadText:
-	.string "Along the way to CIANWOOD, there\p"
-	.string "are four deserted islands.\p"
+	.string "Along the way to CIANWOOD, there are\n"
+	.string "four deserted islands.\p"
 	.string "Bad kids are taken to the islands as\n"
 	.string "punishment!$"
 

@@ -20,8 +20,8 @@ GoldenrodMagnetTrainStation_OfficerTheTrainHasntComeInText_Placeholder:
 
 GoldenrodMagnetTrainStation_GentlemanText:
 	.string "I'm the PRESIDENT.\p"
-	.string "My dream was to build a train that\p"
-	.string "is faster than any POKéMON.\p"
+	.string "My dream was to build a train that is\n"
+	.string "faster than any POKéMON.\p"
 	.string "It really brings JOHTO much closer to\n"
 	.string "KANTO.$"
 @ END ditto:import_crystal_events

@@ -40,13 +40,13 @@ RuinsOfAlphKabutoChamber_WallPatternRight::
 
 RuinsOfAlphKabutoChamber_ReceptionistText:
 	.string "Welcome to this chamber.\p"
-	.string "There are sliding panels that depict\p"
-	.string "a POKéMON drawn by the ancients.\p"
+	.string "There are sliding panels that depict a\n"
+	.string "POKéMON drawn by the ancients.\p"
 	.string "Slide the panels around to form the\n"
 	.string "picture.\p"
 	.string "To the right is a description of the\n"
 	.string "POKéMON.\p"
-	.string "Scientists in the back are examining\p"
+	.string "Scientists in the back are examining\n"
 	.string "some newly found patterns.$"
 
 RuinsOfAlphKabutoChamber_ScientistTremorText_Placeholder:

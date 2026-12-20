@@ -70,7 +70,7 @@ GoldenrodDeptStore2F_Items_Goldenrod2F2:
 GoldenrodDeptStore2F_YoungsterText:
 	.string "POKéGEAR can store up to ten phone\n"
 	.string "numbers.\p"
-	.string "It's hard to de-cide which numbers to\n"
+	.string "It's hard to decide which numbers to\n"
 	.string "keep.$"
 
 GoldenrodDeptStore2F_CooltrainerFText:
@@ -78,12 +78,12 @@ GoldenrodDeptStore2F_CooltrainerFText:
 	.string "Now it's my best partner.$"
 
 GoldenrodDeptStore2F_GentlemanText:
-	.string "This DEPT.STORE makes me realize\p"
-	.string "that GOLDENROD is a big city.\p"
+	.string "This DEPT.STORE makes me realize that\n"
+	.string "GOLDENROD is a big city.\p"
 	.string "The selection here is unmatched\n"
-	.string "any-where else.$"
+	.string "anywhere else.$"
 
 GoldenrodDeptStore2F_DirectoryText:
-	.string "Your Travel Companion\p"
-	.string "2F TRAINER'S MARKET$"
+	.string "Your Travel Companion 2F TRAINER'S\n"
+	.string "MARKET$"
 @ END ditto:import_crystal_events

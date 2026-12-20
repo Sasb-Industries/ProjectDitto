@@ -33,8 +33,8 @@ RuinsOfAlphAerodactylChamber_AncientReplicaText:
 	.string "It's a replica of an ancient POKé MON.$"
 
 RuinsOfAlphAerodactylChamber_DescriptionText:
-	.string "This flying POKé MON attacked its\p"
-	.string "prey with saw-like fangs.$"
+	.string "This flying POKé MON attacked its prey\n"
+	.string "with saw-like fangs.$"
 
 RuinsOfAlphAerodactylChamber_WallPatternLeftText_Placeholder:
 	.string "Patterns appeared on the walls…$"

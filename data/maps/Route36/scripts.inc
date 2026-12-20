@@ -72,8 +72,8 @@ Route36_PsychicMarkSeenText_Placeholder:
 	.string "I'm going to read your thoughts!$"
 
 Route36_SchoolboyAlan1SeenText_Placeholder:
-	.string "Thanks to my stud-ies, I'm ready for\n"
-	.string "any POKéMON!$"
+	.string "Thanks to my studies, I'm ready for any\n"
+	.string "POKéMON!$"
 
 Route36_UseSquirtbottleText_Placeholder:
 	.string "It's a weird tree. Use SQUIRTBOTTLE?$"
@@ -92,11 +92,10 @@ Route36_FloriaText1_Placeholder:
 	.string "I'm the FLOWER SHOP's FLORIA!$"
 
 Route36_TrainerTips2Text:
-	.string "TRAINER TIPS\p"
-	.string "Use DIG to return to the entrance of\n"
-	.string "any place.\p"
-	.string "It is convenient for exploring\p"
-	.string "caves and other landmarks.$"
+	.string "TRAINER TIPS Use DIG to return to the\n"
+	.string "entrance of any place.\p"
+	.string "It is convenient for exploring caves\n"
+	.string "and other landmarks.$"
 
 Route36_RuinsOfAlphNorthSignText:
 	.string "RUINS OF ALPH NORTH ENTRANCE$"
@@ -105,10 +104,9 @@ Route36_SignText:
 	.string "ROUTE 36$"
 
 Route36_TrainerTips1Text:
-	.string "TRAINER TIPS\p"
-	.string "POKéMON stats vary--even within the\n"
-	.string "same species.\p"
+	.string "TRAINER TIPS POKéMON stats\n"
+	.string "vary--even within the same species.\p"
 	.string "Their stats may be similar at first.\p"
-	.string "However, differ-ences will become\p"
+	.string "However, differences will become\n"
 	.string "pronounced as the POKéMON grow.$"
 @ END ditto:import_crystal_events

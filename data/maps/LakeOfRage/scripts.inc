@@ -77,14 +77,14 @@ LakeOfRage_GrampsText_Placeholder:
 	.string "The GYARADOS are angry!$"
 
 LakeOfRage_SuperNerdText:
-	.string "I heard this lake was made by\n"
-	.string "ram-paging GYARADOS.\p"
-	.string "I wonder if there is any connection\p"
-	.string "to their mass out-break now?$"
+	.string "I heard this lake was made by rampaging\n"
+	.string "GYARADOS.\p"
+	.string "I wonder if there is any connection to\n"
+	.string "their mass outbreak now?$"
 
 LakeOfRage_CooltrainerFText:
-	.string "Did my eyes de-ceive me? I saw a\p"
-	.string "red GYARADOS in the LAKE…\p"
+	.string "Did my eyes deceive me? I saw a red\n"
+	.string "GYARADOS in the LAKE…\p"
 	.string "But I thought GYARADOS were usually\n"
 	.string "blue?$"
 
@@ -93,10 +93,12 @@ LakeOfRage_FisherAndreSeenText_Placeholder:
 	.string "caught!$"
 
 LakeOfRage_FisherRaymondSeenText_Placeholder:
-	.string "No matter what I do, all I catch$"
+	.string "No matter what I do, all I catch are the\n"
+	.string "same POKé MON…$"
 
 LakeOfRage_CooltrainermAaronSeenText_Placeholder:
-	.string "If a trainer spots another trainer,$"
+	.string "If a trainer spots another trainer, he\n"
+	.string "has to make a challenge.$"
 
 LakeOfRage_CooltrainerfLoisSeenText_Placeholder:
 	.string "What happened to the red GYARADOS?$"

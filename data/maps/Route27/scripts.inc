@@ -58,7 +58,8 @@ Route27_CooltrainermBrianSeenText_Placeholder:
 	.string "Hm? You're good, aren't you?$"
 
 Route27_CooltrainerfReenaSeenText_Placeholder:
-	.string "You shouldn't underestimate the$"
+	.string "You shouldn't underestimate the wild\n"
+	.string "POKéMON in these parts.$"
 
 Route27_CooltrainerfMeganSeenText_Placeholder:
 	.string "It's rare to see anyone come here.$"
@@ -76,6 +77,6 @@ Route27_FisherText:
 	.string "Check your POKé GEAR MAP and see.$"
 
 Route27_TohjoFallsSignText:
-	.string "TOHJO FALLS\p"
-	.string "THE LINK BETWEEN KANTO AND JOHTO$"
+	.string "TOHJO FALLS THE LINK BETWEEN KANTO\n"
+	.string "AND JOHTO$"
 @ END ditto:import_crystal_events

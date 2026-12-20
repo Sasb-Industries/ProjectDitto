@@ -13,5 +13,6 @@ LakeOfRageMagikarpHouse_MagikarpHouseBookshelf::
 	goto DittoJohto_EventScript_DifficultBookshelf
 
 LakeOfRageMagikarpHouse_MagikarpLengthRaterText_LakeOfRageHistory_Placeholder:
-	.string "LAKE OF RAGE is actually a crater$"
+	.string "LAKE OF RAGE is actually a crater made\n"
+	.string "by rampaging GYARADOS.$"
 @ END ditto:import_crystal_events

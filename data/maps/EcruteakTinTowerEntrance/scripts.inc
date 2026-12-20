@@ -24,13 +24,15 @@ EcruteakTinTowerEntrance_GrampsScript::
 	end
 
 EcruteakTinTowerEntrance_SageText_Placeholder:
-	.string "TIN TOWER is off limits to anyone$"
+	.string "TIN TOWER is off limits to anyone\n"
+	.string "without ECRUTEAK GYM's BADGE.$"
 
 EcruteakTinTowerEntrance_WanderingSageText_Placeholder:
-	.string "The TIN TOWER ahead is a nine-$"
+	.string "The TIN TOWER ahead is a nine- tier\n"
+	.string "tower of divine beauty.$"
 
 EcruteakTinTowerEntrance_GrampsText:
 	.string "Two towers… Two POKéMON…\p"
-	.string "But when one burned down, both\p"
-	.string "POKéMON flew away, never to return.$"
+	.string "But when one burned down, both POKéMON\n"
+	.string "flew away, never to return.$"
 @ END ditto:import_crystal_events

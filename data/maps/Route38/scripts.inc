@@ -47,7 +47,7 @@ Route38_TrainerTips::
 	end
 
 Route38_SchoolboyChad1SeenText_Placeholder:
-	.string "Let me try some-thing I learned today.$"
+	.string "Let me try something I learned today.$"
 
 Route38_LassDana1SeenText_Placeholder:
 	.string "You seem to be good at POKéMON.$"
@@ -60,21 +60,20 @@ Route38_BeautyValerieSeenText_Placeholder:
 	.string "Hi! Aren't you a cute trainer!$"
 
 Route38_SailorHarrySeenText_Placeholder:
-	.string "I've been over-seas, so I know$"
+	.string "I've been overseas, so I know about all\n"
+	.string "sorts of POKéMON!$"
 
 Route38_BeautyOliviaSeenText_Placeholder:
 	.string "Don't you think my POKéMON and I are\n"
 	.string "beautiful?$"
 
 Route38_SignText:
-	.string "ROUTE 38\p"
-	.string "OLIVINE CITY -ECRUTEAK CITY$"
+	.string "ROUTE 38 OLIVINE CITY - ECRUTEAK CITY$"
 
 Route38_TrainerTipsText:
-	.string "TRAINER TIPS\p"
-	.string "If a POKéMON is trying to evolve, you\n"
-	.string "can stop it.\p"
-	.string "Press the B But-ton during evolu-tion.\p"
+	.string "TRAINER TIPS If a POKéMON is trying to\n"
+	.string "evolve, you can stop it.\p"
+	.string "Press the B Button during evolution.\p"
 	.string "That startles the POKéMON and stops\n"
 	.string "its evolution.$"
 @ END ditto:import_crystal_events

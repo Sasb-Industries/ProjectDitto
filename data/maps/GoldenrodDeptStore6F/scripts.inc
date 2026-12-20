@@ -27,9 +27,9 @@ GoldenrodDeptStore6F_GoldenrodVendingMachine::
 
 GoldenrodDeptStore6F_LassText:
 	.string "Do you listen to LUCKY CHANNEL?\p"
-	.string "If you want to win, trade POKéMON\p"
-	.string "with as many peo-ple as possible to\p"
-	.string "get different ID numbers.$"
+	.string "If you want to win, trade POKéMON with\n"
+	.string "as many people as possible to get\l"
+	.string "different ID numbers.$"
 
 GoldenrodDeptStore6F_SuperNerdText:
 	.string "If you're tired, try the vending\n"

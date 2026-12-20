@@ -35,7 +35,7 @@ PlayersHouse1F_TVScript::
 	end
 
 PlayersHouse1F_HurryUpElmIsWaitingText_Placeholder:
-	.string "PROF.ELM is wait-ing for you.$"
+	.string "PROF.ELM is waiting for you.$"
 
 PlayersHouse1F_NeighborMornIntroText_Placeholder:
 	.string "Good morning, {PLAYER}!$"
@@ -45,15 +45,14 @@ PlayersHouse1F_StoveText:
 	.string "CINNABAR VOLCANO BURGER!$"
 
 PlayersHouse1F_SinkText:
-	.string "The sink is spot-less. Mom likes it\n"
-	.string "clean.$"
+	.string "The sink is spotless. Mom likes it clean.$"
 
 PlayersHouse1F_FridgeText:
 	.string "Let's see what's in the fridge…\p"
 	.string "FRESH WATER and tasty LEMONADE!$"
 
 PlayersHouse1F_TVText:
-	.string "There's a movie on TV: Stars dot the\p"
-	.string "sky as two boys ride on a train…\p"
+	.string "There's a movie on TV: Stars dot the sky\n"
+	.string "as two boys ride on a train…\p"
 	.string "I'd better get rolling too!$"
 @ END ditto:import_crystal_events

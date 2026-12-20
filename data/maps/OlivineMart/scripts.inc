@@ -36,8 +36,8 @@ OlivineMart_Items_Olivine:
 	pokemartlistend
 
 OlivineMart_CooltrainerFText:
-	.string "Do your POKéMON already know the\p"
-	.string "move for carrying people on water?$"
+	.string "Do your POKéMON already know the move\n"
+	.string "for carrying people on water?$"
 
 OlivineMart_LassText:
 	.string "My BUTTERFREE came from my boyfriend\n"

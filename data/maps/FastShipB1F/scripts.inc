@@ -88,7 +88,8 @@ FastShipB1F_FisherJonahSeenText_Placeholder:
 	.string "can't fish!$"
 
 FastShipB1F_BlackbeltWaiSeenText_Placeholder:
-	.string "I'm building up my legs by bracing$"
+	.string "I'm building up my legs by bracing\n"
+	.string "against the ship's rocking!$"
 
 FastShipB1F_SailorKennethSeenText_Placeholder:
 	.string "I'm a sailor man!$"

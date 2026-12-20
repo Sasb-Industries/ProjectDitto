@@ -84,8 +84,8 @@ EcruteakGym_MediumMarthaSeenText_Placeholder:
 	.string "I shall win!$"
 
 EcruteakGym_MediumGraceSeenText_Placeholder:
-	.string "Stumped by our in-visible floor?$"
+	.string "Stumped by our invisible floor?$"
 
 EcruteakGym_GuideText_Placeholder:
-	.string "The trainers here have secret mo-tives.$"
+	.string "The trainers here have secret motives.$"
 @ END ditto:import_crystal_events

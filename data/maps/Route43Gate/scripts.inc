@@ -22,6 +22,6 @@ Route43Gate_OfficerText_FoundTM_Placeholder:
 
 Route43Gate_RocketText_MakingABundle:
 	.string "He-he-he. We're making a bundle.\p"
-	.string "Everyone wants to see what's going\p"
-	.string "on up at LAKE OF RAGE.$"
+	.string "Everyone wants to see what's going on\n"
+	.string "up at LAKE OF RAGE.$"
 @ END ditto:import_crystal_events

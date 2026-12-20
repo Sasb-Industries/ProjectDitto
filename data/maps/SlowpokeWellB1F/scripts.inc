@@ -47,7 +47,8 @@ SlowpokeWellB1F_SuperPotion::
 	end
 
 SlowpokeWellB1F_GruntM29SeenText_Placeholder:
-	.string "Darn! I was stand-ing guard up top$"
+	.string "Darn! I was standing guard up top when\n"
+	.string "some old coot yelled at me.$"
 
 SlowpokeWellB1F_GruntM1SeenText_Placeholder:
 	.string "What do you want?$"
@@ -71,8 +72,8 @@ SlowpokeWellB1F_KurtText:
 	.string "But then I took a tumble down the WELL.\p"
 	.string "I slammed down hard on my back, so I\n"
 	.string "can't move.\p"
-	.string "Rats! If I were fit, my POKéMON\p"
-	.string "would've punished them…\p"
+	.string "Rats! If I were fit, my POKéMON would've\n"
+	.string "punished them…\p"
 	.string "Ah, it can't be helped.\p"
 	.string "{PLAYER}, show them how gutsy you are in\n"
 	.string "my place!$"

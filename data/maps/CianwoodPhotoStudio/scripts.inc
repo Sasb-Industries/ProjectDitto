@@ -10,6 +10,5 @@ CianwoodPhotoStudio_FishingGuruScript::
 	end
 
 CianwoodPhotoStudio_FishingGuruText_Question_Placeholder:
-	.string "You have magnifi-cent POKéMON with\n"
-	.string "you.$"
+	.string "You have magnificent POKéMON with you.$"
 @ END ditto:import_crystal_events

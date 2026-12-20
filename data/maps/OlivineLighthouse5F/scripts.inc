@@ -23,8 +23,10 @@ OlivineLighthouse5F_SuperRepel::
 	end
 
 OlivineLighthouse5F_SailorErnestSeenText_Placeholder:
-	.string "I wanted to battle JASMINE, but she's$"
+	.string "I wanted to battle JASMINE, but she's\n"
+	.string "not up to it now. So, how about you?$"
 
 OlivineLighthouse5F_BirdKeeperDenisSeenText_Placeholder:
-	.string "We're pretty high up here. My bird$"
+	.string "We're pretty high up here. My bird\n"
+	.string "POKéMON are in prime form.$"
 @ END ditto:import_crystal_events

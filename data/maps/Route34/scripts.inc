@@ -110,18 +110,16 @@ Route34_CooltrainerfKateSeenText_Placeholder:
 	.string "sisters!$"
 
 Route34_SignText:
-	.string "ROUTE 34\p"
-	.string "GOLDENROD CITY -AZALEA TOWN\p"
+	.string "ROUTE 34 GOLDENROD CITY - AZALEA TOWN\n"
 	.string "ILEX FOREST SOMEWHERE BETWEEN$"
 
 Route34_TrainerTipsText:
-	.string "TRAINER TIPS\p"
-	.string "BERRY trees grow new BERRIES every\n"
-	.string "day.\p"
+	.string "TRAINER TIPS BERRY trees grow new\n"
+	.string "BERRIES every day.\p"
 	.string "Make a note of which trees bear which\n"
 	.string "BERRIES.$"
 
 Route34_DayCareSignText:
-	.string "DAY-CARE\p"
-	.string "LET US RAISE YOUR POKéMON FOR YOU!$"
+	.string "DAY-CARE LET US RAISE YOUR POKéMON\n"
+	.string "FOR YOU!$"
 @ END ditto:import_crystal_events

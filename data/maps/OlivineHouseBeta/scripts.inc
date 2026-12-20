@@ -23,8 +23,8 @@ OlivineHouseBeta_Bookshelf2::
 	goto DittoJohto_EventScript_MagazineBookshelf
 
 OlivineHouseBeta_TeacherText:
-	.string "When my POKéMON got sick, the\p"
-	.string "PHARMACIST in ECRUTEAK made some\n"
+	.string "When my POKéMON got sick, the\n"
+	.string "PHARMACIST in ECRUTEAK made some\l"
 	.string "medicine for me.$"
 
 OlivineHouseBeta_RhydonText:

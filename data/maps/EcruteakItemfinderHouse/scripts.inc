@@ -23,5 +23,5 @@ EcruteakItemfinderHouse_EcruteakItemfinderAdventureText_Placeholder:
 	.string "POKéMON?$"
 
 EcruteakItemfinderHouse_EcruteakHistoryBookText_Placeholder:
-	.string "HISTORY OF ECRUTEAK$"
+	.string "HISTORY OF ECRUTEAK Want to read it?$"
 @ END ditto:import_crystal_events

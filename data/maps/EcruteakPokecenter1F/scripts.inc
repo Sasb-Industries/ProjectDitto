@@ -37,7 +37,9 @@ EcruteakPokecenter1F_ObjectEvent::
 	end
 
 EcruteakPokecenter1F_PokefanMText_Placeholder:
-	.string "The way the KIMONO GIRLS dance is$"
+	.string "The way the KIMONO GIRLS dance is\n"
+	.string "marvelous. Just like the way they use\l"
+	.string "their POKéMON.$"
 
 EcruteakPokecenter1F_CooltrainerFText:
 	.string "MORTY, the GYM LEADER, is soooo cool.\p"
@@ -46,5 +48,5 @@ EcruteakPokecenter1F_CooltrainerFText:
 EcruteakPokecenter1F_GymGuideText:
 	.string "LAKE OF RAGE…\p"
 	.string "The appearance of a GYARADOS swarm…\p"
-	.string "I smell a conspir-acy. I know it!$"
+	.string "I smell a conspiracy. I know it!$"
 @ END ditto:import_crystal_events

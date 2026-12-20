@@ -84,8 +84,8 @@ IlexForest_BugCatcherWayneSeenText_Placeholder:
 	.string "Don't sneak up on me like that!$"
 
 IlexForest_SignpostText:
-	.string "ILEX FOREST is so overgrown with\p"
-	.string "trees that you can't see the sky.\p"
+	.string "ILEX FOREST is so overgrown with trees\n"
+	.string "that you can't see the sky.\p"
 	.string "Please watch out for items that may\n"
 	.string "have been dropped.$"
 

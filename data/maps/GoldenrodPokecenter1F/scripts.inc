@@ -39,16 +39,16 @@ GoldenrodPokecenter1F_PokefanF::
 GoldenrodPokecenter1F_GameboyKidText:
 	.string "The COLOSSEUM upstairs is for link\n"
 	.string "battles.\p"
-	.string "Battle records are posted on the\p"
-	.string "wall, so I can't afford to lose.$"
+	.string "Battle records are posted on the wall,\n"
+	.string "so I can't afford to lose.$"
 
 GoldenrodPokecenter1F_LassText:
 	.string "A higher level POKéMON doesn't always\n"
 	.string "win.\p"
 	.string "After all, it may have a type\n"
-	.string "dis-advantage.\p"
-	.string "I don't think there is a single\p"
-	.string "POKéMON that is the toughest.$"
+	.string "disadvantage.\p"
+	.string "I don't think there is a single POKéMON\n"
+	.string "that is the toughest.$"
 
 GoldenrodPokecenter1F_PokefanFDoYouHaveEonMailText_Placeholder:
 	.string "Oh my, your pack looks so heavy!$"

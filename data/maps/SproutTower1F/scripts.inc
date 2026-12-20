@@ -38,8 +38,8 @@ SproutTower1F_Sage1Text:
 	.string "obtain an HM.$"
 
 SproutTower1F_Sage2Text:
-	.string "SPROUT TOWER was built long ago\p"
-	.string "as a place for POKéMON training.$"
+	.string "SPROUT TOWER was built long ago as a\n"
+	.string "place for POKéMON training.$"
 
 SproutTower1F_GrannyText:
 	.string "A BELLSPROUT over 100 feet tall…\p"
@@ -48,7 +48,7 @@ SproutTower1F_GrannyText:
 
 SproutTower1F_TeacherText:
 	.string "See the pillar shaking?\p"
-	.string "People are train-ing upstairs.$"
+	.string "People are training upstairs.$"
 
 SproutTower1F_SageChowSeenText_Placeholder:
 	.string "We stand guard in this tower.$"

@@ -73,7 +73,8 @@ AzaleaGym_Statue::
 	end
 
 AzaleaGym_BugCatcherBennySeenText_Placeholder:
-	.string "Bug POKéMON evolve young. So they get$"
+	.string "Bug POKéMON evolve young. So they get\n"
+	.string "stronger that much faster.$"
 
 AzaleaGym_BugCatcherAlSeenText_Placeholder:
 	.string "Bug POKéMON are cool and tough!$"

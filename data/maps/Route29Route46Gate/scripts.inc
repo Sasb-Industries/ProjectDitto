@@ -20,6 +20,6 @@ Route29Route46Gate_OfficerText:
 Route29Route46Gate_YoungsterText:
 	.string "Different kinds of POKéMON appear past\n"
 	.string "here.\p"
-	.string "If you want to catch them all,\p"
-	.string "you have to look everywhere.$"
+	.string "If you want to catch them all, you have\n"
+	.string "to look everywhere.$"
 @ END ditto:import_crystal_events

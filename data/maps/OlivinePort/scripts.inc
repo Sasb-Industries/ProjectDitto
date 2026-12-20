@@ -46,8 +46,8 @@ OlivinePort_SailorGetOnBoardText_Placeholder:
 	.string "board.$"
 
 OlivinePort_SailorBeforeHOFText:
-	.string "We don't want you to fall into the\p"
-	.string "sea, so you're not allowed in.$"
+	.string "We don't want you to fall into the sea,\n"
+	.string "so you're not allowed in.$"
 
 OlivinePort_CantBoardText_Placeholder:
 	.string "Sorry. You can't board now.$"

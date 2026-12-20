@@ -65,13 +65,12 @@ RadioTower1F_RadioCardWomanOfferQuizText_Placeholder:
 	.string "now.$"
 
 RadioTower1F_DirectoryText:
-	.string "1F RECEPTION 2F SALES\p"
-	.string "3F PERSONNEL 4F PRODUCTION\p"
-	.string "5F DIRECTOR'S OFFICE$"
+	.string "1F RECEPTION 2F SALES 3F PERSONNEL 4F\n"
+	.string "PRODUCTION 5F DIRECTOR'S OFFICE$"
 
 RadioTower1F_LuckyChannelSignText:
 	.string "LUCKY CHANNEL!\p"
 	.string "Win with POKéMON ID numbers!\p"
 	.string "Trade your POKéMON to collect\n"
-	.string "differ-ent ID numbers!$"
+	.string "different ID numbers!$"
 @ END ditto:import_crystal_events

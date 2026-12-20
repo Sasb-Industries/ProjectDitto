@@ -13,12 +13,12 @@ Route36RuinsOfAlphGate_GrampsScript::
 	end
 
 Route36RuinsOfAlphGate_OfficerText:
-	.string "Don't you wonder who'd make some-thing\n"
+	.string "Don't you wonder who'd make something\n"
 	.string "like this? And why?$"
 
 Route36RuinsOfAlphGate_GrampsText:
 	.string "Did you see that strange tree in the\n"
 	.string "road?\p"
-	.string "That may explain why fewer people\p"
-	.string "are visiting the RUINS OF ALPH.$"
+	.string "That may explain why fewer people are\n"
+	.string "visiting the RUINS OF ALPH.$"
 @ END ditto:import_crystal_events

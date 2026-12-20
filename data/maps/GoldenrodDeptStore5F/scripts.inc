@@ -47,8 +47,8 @@ GoldenrodDeptStore5F_LassText:
 GoldenrodDeptStore5F_PokefanMText:
 	.string "You can't rename a POKéMON you get in a\n"
 	.string "trade.\p"
-	.string "The name is a re-flection of the\p"
-	.string "original trainer's feelings for it.$"
+	.string "The name is a reflection of the original\n"
+	.string "trainer's feelings for it.$"
 
 GoldenrodDeptStore5F_CarrieMysteryGiftExplanationText_Placeholder:
 	.string "MYSTERY GIFT.$"
@@ -57,6 +57,5 @@ GoldenrodDeptStore5F_ReceptionistOhYourMonDotDotDotText_Placeholder:
 	.string "Hello. Oh, your POKéMON…$"
 
 GoldenrodDeptStore5F_DirectoryText:
-	.string "Customize Your POKéMON\p"
-	.string "5F TM CORNER$"
+	.string "Customize Your POKéMON 5F TM CORNER$"
 @ END ditto:import_crystal_events

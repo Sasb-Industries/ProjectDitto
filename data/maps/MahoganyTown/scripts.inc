@@ -84,21 +84,21 @@ MahoganyTown_RageCandyBarMerchantSoldOutText_Placeholder:
 
 MahoganyTown_GrampsText_Placeholder:
 	.string "Are you off to see the GYARADOS\n"
-	.string "ram-page at the LAKE?$"
+	.string "rampage at the LAKE?$"
 
 MahoganyTown_FisherText:
-	.string "Since you came this far, take the\p"
-	.string "time to do some sightseeing.\p"
-	.string "You should head north and check\p"
-	.string "out LAKE OF RAGE right now.$"
+	.string "Since you came this far, take the time\n"
+	.string "to do some sightseeing.\p"
+	.string "You should head north and check out\n"
+	.string "LAKE OF RAGE right now.$"
 
 MahoganyTown_LassText:
-	.string "Visit Grandma's shop. She sells\p"
-	.string "stuff that nobody else has.$"
+	.string "Visit Grandma's shop. She sells stuff\n"
+	.string "that nobody else has.$"
 
 MahoganyTown_SignText:
-	.string "MAHOGANY TOWN\p"
-	.string "Welcome to the Home of the Ninja$"
+	.string "MAHOGANY TOWN Welcome to the Home of\n"
+	.string "the Ninja$"
 
 MahoganyTown_RagecandybarSignText:
 	.string "While visiting MAHOGANY TOWN, try a\n"
@@ -106,6 +106,6 @@ MahoganyTown_RagecandybarSignText:
 
 MahoganyTown_MahoganyGymSignText:
 	.string "MAHOGANY TOWN POKéMON GYM LEADER:\n"
-	.string "PRYCE\p"
-	.string "The Teacher of Winter's Harshness$"
+	.string "PRYCE The Teacher of Winter's\l"
+	.string "Harshness$"
 @ END ditto:import_crystal_events

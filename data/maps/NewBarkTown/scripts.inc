@@ -51,9 +51,8 @@ NewBarkTown_RivalText1_Placeholder:
 	.string "……$"
 
 NewBarkTown_SignText:
-	.string "NEW BARK TOWN\p"
-	.string "The Town Where the Winds of a New\n"
-	.string "Beginning Blow$"
+	.string "NEW BARK TOWN The Town Where the Winds\n"
+	.string "of a New Beginning Blow$"
 
 NewBarkTown_PlayersHouseSignText:
 	.string "{PLAYER}'s House$"

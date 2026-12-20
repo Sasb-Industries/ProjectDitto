@@ -30,14 +30,14 @@ BlackthornPokecenter1F_CooltrainerMScript::
 	end
 
 BlackthornPokecenter1F_GentlemanText:
-	.string "Deep inside far-off INDIGO PLATEAU\p"
-	.string "is the POKéMON LEAGUE.\p"
-	.string "I hear the best trainers gather\p"
-	.string "there from around the country.$"
+	.string "Deep inside faroff INDIGO PLATEAU is\n"
+	.string "the POKéMON LEAGUE.\p"
+	.string "I hear the best trainers gather there\n"
+	.string "from around the country.$"
 
 BlackthornPokecenter1F_TwinText:
-	.string "There was this move I just had\p"
-	.string "to teach my POKé MON.\p"
+	.string "There was this move I just had to teach\n"
+	.string "my POKé MON.\p"
 	.string "So I got the MOVE DELETER to make it\n"
 	.string "forget an HM move.$"
 @ END ditto:import_crystal_events

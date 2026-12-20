@@ -58,8 +58,8 @@ GoldenrodDeptStoreRoof_PokeDollVendingMachine::
 
 GoldenrodDeptStoreRoof_PokefanFText:
 	.string "Whew, I'm tired.\p"
-	.string "I sometimes come up to the rooftop\p"
-	.string "to take a break from shopping.$"
+	.string "I sometimes come up to the rooftop to\n"
+	.string "take a break from shopping.$"
 
 GoldenrodDeptStoreRoof_FisherText_Placeholder:
 	.string "Pardon? Who says an adult can't get\n"
@@ -73,8 +73,8 @@ GoldenrodDeptStoreRoof_SuperNerdOhWowText_Placeholder:
 	.string "Oh, wow!$"
 
 GoldenrodDeptStoreRoof_PokefanMText:
-	.string "There's something I really want, but\p"
-	.string "I don't have the necessary cash…\p"
+	.string "There's something I really want, but I\n"
+	.string "don't have the necessary cash…\p"
 	.string "Maybe I'll sell off the BERRIES I've\n"
 	.string "collected…$"
 
@@ -83,14 +83,14 @@ GoldenrodDeptStoreRoof_TeacherText:
 	.string "I bought so much, my PACK's crammed!$"
 
 GoldenrodDeptStoreRoof_BugCatcherText:
-	.string "My POKéMON always get paralyzed or\p"
+	.string "My POKéMON always get paralyzed or\n"
 	.string "poisoned when the chips are down…\p"
 	.string "So I came to buy some FULL HEAL.\p"
 	.string "I wonder if there's any left?$"
 
 GoldenrodDeptStoreRoof_Binoculars1Text:
-	.string "These binoculars let me see far\p"
-	.string "away. Maybe I can see my own house.\p"
+	.string "These binoculars let me see far away.\n"
+	.string "Maybe I can see my own house.\p"
 	.string "Is it the one with the green roof?$"
 
 GoldenrodDeptStoreRoof_Binoculars2Text:

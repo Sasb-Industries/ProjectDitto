@@ -22,13 +22,14 @@ Route33_Sign::
 	end
 
 Route33_HikerAnthony2SeenText_Placeholder:
-	.string "I came through the tunnel, but I$"
+	.string "I came through the tunnel, but I still\n"
+	.string "have plenty of energy left.$"
 
 Route33_LassText:
 	.string "Pant, pant…\p"
 	.string "I finally got through that cave.\p"
 	.string "It was much bigger than I'd expected.\p"
-	.string "I got too tired to explore the whole\p"
+	.string "I got too tired to explore the whole\n"
 	.string "thing, so I came outside.$"
 
 Route33_SignText:

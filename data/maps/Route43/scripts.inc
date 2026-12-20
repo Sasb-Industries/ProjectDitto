@@ -71,23 +71,20 @@ Route43_PicnickerTiffanySeenText_Placeholder:
 	.string "Are you going to LAKE OF RAGE too?$"
 
 Route43_CamperSpencerSeenText_Placeholder:
-	.string "I can do so much with my POKéMON--it's\n"
+	.string "I can do so much with my POKéMON-- it's\n"
 	.string "super-fun!$"
 
 Route43_Sign1Text:
-	.string "ROUTE 43\p"
-	.string "LAKE OF RAGE -MAHOGANY TOWN$"
+	.string "ROUTE 43 LAKE OF RAGE - MAHOGANY TOWN$"
 
 Route43_Sign2Text:
-	.string "ROUTE 43\p"
-	.string "LAKE OF RAGE -MAHOGANY TOWN$"
+	.string "ROUTE 43 LAKE OF RAGE - MAHOGANY TOWN$"
 
 Route43_TrainerTipsText:
-	.string "TRAINER TIPS\p"
-	.string "All POKéMON have pros and cons\p"
-	.string "depending on their types.\p"
-	.string "If their types differ, a higher-\p"
-	.string "level POKéMON may lose in battle.\p"
-	.string "Learn which types are strong and\p"
-	.string "weak against your POKéMON's type.$"
+	.string "TRAINER TIPS All POKéMON have pros and\n"
+	.string "cons depending on their types.\p"
+	.string "If their types differ, a higher- level\n"
+	.string "POKéMON may lose in battle.\p"
+	.string "Learn which types are strong and weak\n"
+	.string "against your POKéMON's type.$"
 @ END ditto:import_crystal_events

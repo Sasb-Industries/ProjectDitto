@@ -32,8 +32,8 @@ AzaleaPokecenter1F_PokefanFScript::
 
 AzaleaPokecenter1F_GentlemanText:
 	.string "Do your POKéMON know HM moves?\p"
-	.string "Those moves can be used even if\p"
-	.string "your POKéMON has fainted.$"
+	.string "Those moves can be used even if your\n"
+	.string "POKéMON has fainted.$"
 
 AzaleaPokecenter1F_FishingGuruText:
 	.string "BILL's PC can store up to 20 POKéMON\n"
@@ -41,9 +41,9 @@ AzaleaPokecenter1F_FishingGuruText:
 
 AzaleaPokecenter1F_PokefanFText:
 	.string "Do you know about APRICORNS?\p"
-	.string "Crack one open, hollow it out and\p"
-	.string "fit it with a special device.\p"
+	.string "Crack one open, hollow it out and fit it\n"
+	.string "with a special device.\p"
 	.string "Then you can catch POKéMON with it.\p"
-	.string "Before POKé BALLS were invented,\p"
+	.string "Before POKé BALLS were invented,\n"
 	.string "everyone used APRICORNS.$"
 @ END ditto:import_crystal_events

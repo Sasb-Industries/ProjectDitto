@@ -47,12 +47,12 @@ GoldenrodDeptStore3F_SuperNerdText:
 	.string "POKéMON.$"
 
 GoldenrodDeptStore3F_RockerText:
-	.string "Hey! When you bat-tle, do you use X\n"
+	.string "Hey! When you battle, do you use X\n"
 	.string "SPECIAL?\p"
 	.string "It's awesome. It really jacks up\n"
 	.string "SPECIAL ATTACK!$"
 
 GoldenrodDeptStore3F_DirectoryText:
-	.string "For Victory Seekers\p"
-	.string "3F BATTLE COLLECTION$"
+	.string "For Victory Seekers 3F BATTLE\n"
+	.string "COLLECTION$"
 @ END ditto:import_crystal_events

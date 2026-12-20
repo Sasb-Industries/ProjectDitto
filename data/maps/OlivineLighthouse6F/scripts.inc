@@ -19,7 +19,8 @@ OlivineLighthouse6F_SuperPotion::
 	end
 
 OlivineLighthouse6F_JasmineCianwoodPharmacyText_Placeholder:
-	.string "JASMINE: … This POKéMON always$"
+	.string "JASMINE: … This POKéMON always kept\n"
+	.string "the sea lit at night.$"
 
 OlivineLighthouse6F_AmphyPalPalooText_Placeholder:
 	.string "AMPHY: … …Pa… paloo…$"

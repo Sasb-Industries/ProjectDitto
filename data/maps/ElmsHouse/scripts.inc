@@ -20,9 +20,9 @@ ElmsHouse_Bookshelf::
 	goto DittoJohto_EventScript_DifficultBookshelf
 
 ElmsHouse_ElmsWifeText:
-	.string "Hi, {PLAYER}! My husband's always\p"
-	.string "so busy--I hope he's OK.\p"
-	.string "When he's caught up in his POKéMON\p"
+	.string "Hi, {PLAYER}! My husband's always so\n"
+	.string "busy--I hope he's OK.\p"
+	.string "When he's caught up in his POKéMON\n"
 	.string "research, he even forgets to eat.$"
 
 ElmsHouse_ElmsSonText:
@@ -35,9 +35,9 @@ ElmsHouse_PCText:
 	.string "Where are they going?\p"
 	.string "Why has no one ever witnessed a\n"
 	.string "POKéMON's birth?\p"
-	.string "I want to know! I will dedicate my\p"
-	.string "life to the study of POKéMON!\p"
+	.string "I want to know! I will dedicate my life\n"
+	.string "to the study of POKéMON!\p"
 	.string "…\p"
-	.string "It's a part of PROF.ELM's re-search\n"
+	.string "It's a part of PROF.ELM's research\n"
 	.string "papers.$"
 @ END ditto:import_crystal_events

@@ -56,11 +56,12 @@ RuinsOfAlphOutside_ScientistText_Placeholder:
 	.string "see it?$"
 
 RuinsOfAlphOutside_FisherText1_Placeholder:
-	.string "While exploring the RUINS, we$"
+	.string "While exploring the RUINS, we suddenly\n"
+	.string "noticed an odd presence.$"
 
 RuinsOfAlphOutside_Youngster1Text:
-	.string "There are many kinds of UNOWN, so\p"
-	.string "we use them for our secret codes.$"
+	.string "There are many kinds of UNOWN, so we\n"
+	.string "use them for our secret codes.$"
 
 RuinsOfAlphOutside_Youngster2Text_Placeholder:
 	.string "A… H… E… A… D… Hmm…$"
@@ -72,6 +73,6 @@ RuinsOfAlphOutside_RuinsOfAlphSignText:
 	.string "RUINS OF ALPH VISITORS WELCOME$"
 
 RuinsOfAlphOutside_RuinsOfAlphResearchCenterSignText:
-	.string "RUINS OF ALPH RESEARCH CENTER\p"
-	.string "THE AUTHORITY ON THE RUINS OF ALPH$"
+	.string "RUINS OF ALPH RESEARCH CENTER THE\n"
+	.string "AUTHORITY ON THE RUINS OF ALPH$"
 @ END ditto:import_crystal_events

@@ -14,5 +14,5 @@ CianwoodPharmacy_Bookshelf::
 	goto DittoJohto_EventScript_DifficultBookshelf
 
 CianwoodPharmacy_PharmacistGiveSecretpotionText_Placeholder:
-	.string "Your POKéMON ap-pear to be fine.$"
+	.string "Your POKéMON appear to be fine.$"
 @ END ditto:import_crystal_events

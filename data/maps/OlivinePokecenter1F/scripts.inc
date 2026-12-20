@@ -30,7 +30,7 @@ OlivinePokecenter1F_TeacherScript::
 	end
 
 OlivinePokecenter1F_FisherText:
-	.string "The SAILOR in the OLIVINE CAFE next\p"
+	.string "The SAILOR in the OLIVINE CAFE next\n"
 	.string "door is really generous.\p"
 	.string "He taught my POKéMON STRENGTH.\p"
 	.string "Now it can move big boulders.$"
@@ -38,6 +38,6 @@ OlivinePokecenter1F_FisherText:
 OlivinePokecenter1F_TeacherText:
 	.string "There's a person in CIANWOOD CITY\n"
 	.string "across the sea.\p"
-	.string "I heard him brag-ging about his rare\n"
+	.string "I heard him bragging about his rare\n"
 	.string "POKéMON.$"
 @ END ditto:import_crystal_events

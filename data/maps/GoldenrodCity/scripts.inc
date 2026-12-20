@@ -118,15 +118,16 @@ GoldenrodCity_FlowerShopSign::
 	end
 
 GoldenrodCity_PokefanMText:
-	.string "They built the new RADIO TOWER to\p"
+	.string "They built the new RADIO TOWER to\n"
 	.string "replace the old, creaky one.$"
 
 GoldenrodCity_Youngster1Text:
-	.string "I know there's a new BIKE SHOP, but\p"
-	.string "I can't find it anywhere.$"
+	.string "I know there's a new BIKE SHOP, but I\n"
+	.string "can't find it anywhere.$"
 
 GoldenrodCity_CooltrainerF1Text_Placeholder:
-	.string "Is that man in black dressed up$"
+	.string "Is that man in black dressed up like a\n"
+	.string "TEAM ROCKET member? How silly!$"
 
 GoldenrodCity_CooltrainerF2Text_Placeholder:
 	.string "The RADIO TOWER in GOLDENROD CITY is a\n"
@@ -134,7 +135,7 @@ GoldenrodCity_CooltrainerF2Text_Placeholder:
 
 GoldenrodCity_Youngster2Text:
 	.string "E-he-he-he…\p"
-	.string "I got in trouble for playing in the\p"
+	.string "I got in trouble for playing in the\n"
 	.string "basement of the DEPT.STORE.$"
 
 GoldenrodCity_LassText:
@@ -143,8 +144,8 @@ GoldenrodCity_LassText:
 	.string "He can even rename your POKéMON.$"
 
 GoldenrodCity_GrampsText:
-	.string "Whew! This is one big town. I don't\p"
-	.string "know where any-thing is.$"
+	.string "Whew! This is one big town. I don't know\n"
+	.string "where anything is.$"
 
 GoldenrodCity_RocketScoutText1_Placeholder:
 	.string "So this is the RADIO TOWER…$"
@@ -157,7 +158,7 @@ GoldenrodCity_Rocket2Text:
 	.string "What? It's none of your business!$"
 
 GoldenrodCity_Rocket3Text:
-	.string "POKéMON? They're nothing more than\p"
+	.string "POKéMON? They're nothing more than\n"
 	.string "tools for making money!$"
 
 GoldenrodCity_Rocket4Text:
@@ -173,7 +174,8 @@ GoldenrodCity_Rocket6Text:
 	.string "ROCKET!$"
 
 GoldenrodCity_MoveTutorAskTeachAMoveText_Placeholder:
-	.string "I can teach your POKéMON amazing$"
+	.string "I can teach your POKéMON amazing moves\n"
+	.string "if you'd like.$"
 
 GoldenrodCity_StationSignText:
 	.string "GOLDENROD CITY STATION$"
@@ -187,12 +189,11 @@ GoldenrodCity_GoldenrodDeptStoreSignText:
 
 GoldenrodCity_GoldenrodGymSignText:
 	.string "GOLDENROD CITY POKéMON GYM LEADER:\n"
-	.string "WHITNEY\p"
-	.string "The Incredibly Pretty Girl!$"
+	.string "WHITNEY The Incredibly Pretty Girl!$"
 
 GoldenrodCity_SignText:
-	.string "GOLDENROD CITY\p"
-	.string "The Festive City of Opulent Charm$"
+	.string "GOLDENROD CITY The Festive City of\n"
+	.string "Opulent Charm$"
 
 GoldenrodCity_BikeShopSignText:
 	.string "The World is a Cycle Path! BIKE SHOP$"
@@ -202,8 +203,8 @@ GoldenrodCity_GameCornerSignText:
 	.string "GOLDENROD CITY GAME CORNER$"
 
 GoldenrodCity_NameRaterSignText:
-	.string "NAME RATER\p"
-	.string "Get Your POKéMON Nicknames Rated$"
+	.string "NAME RATER Get Your POKéMON Nicknames\n"
+	.string "Rated$"
 
 GoldenrodCity_UndergroundSignNorthText:
 	.string "UNDERGROUND ENTRANCE$"

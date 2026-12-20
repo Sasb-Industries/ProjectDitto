@@ -359,19 +359,38 @@ class Text:
                 self.problems[f"character {ch!r}"] += 1
         return s
 
+    def merged(self):
+        """Paragraphs as lists of converted words. Crystal's \"para\" is a page break of its two-line
+        box, often in mid-sentence; a break after a line that does not end a sentence is joined."""
+        paras = []
+        for lines in self.paragraphs:
+            words = []
+            for i, ln in enumerate(lines):
+                ws = self.convert(ln).split()
+                if words and words[-1].endswith("-") and ws and len(words[-1]) > 1:
+                    prev = words[-1][:-1]
+                    if prev[-1:].islower() and ws[0][:1].islower():
+                        words[-1] = prev + ws[0]       # "be-" "lieve": a word hyphenated at the line end
+                        ws = ws[1:]
+                    elif not ws[0][:1].islower():
+                        words[-1] += ws[0]
+                        ws = ws[1:]
+                words += ws
+            if not words:
+                continue
+            if paras and not re.search(r"[.!?…:)\"'\u201d]$", paras[-1][-1]) and not paras[-1][-1].endswith("$"):
+                paras[-1] += words
+            else:
+                paras.append(words)
+        return paras
+
     def flowed(self, first_only=False):
         """The .string lines: paragraphs re-flowed to TEXT_WIDTH, \\n \\l between lines, \\p between paragraphs."""
         out = []
-        paras = self.paragraphs[:1] if first_only else self.paragraphs
-        for pi, lines in enumerate(paras):
-            words = []
-            for i, ln in enumerate(lines):
-                ln = self.convert(ln)
-                ws = ln.split()
-                if words and ln[:1] not in (" ",) and words[-1].endswith("-") and i > 0 and ws:
-                    words[-1] += ws[0]       # a word split by a hyphen at the line end
-                    ws = ws[1:]
-                words += ws
+        paras = self.merged()
+        if first_only:
+            paras = paras[:1]
+        for pi, words in enumerate(paras):
             rows, cur = [], ""
             for w in words:
                 trial = (cur + " " + w) if cur else w

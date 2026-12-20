@@ -18,8 +18,8 @@ OlivineLighthouse1F_SailorText:
 	.string "the trainers.$"
 
 OlivineLighthouse1F_PokefanFText:
-	.string "In the past, POKé MON used to light\p"
-	.string "the sea around OLIVINE at night.\p"
+	.string "In the past, POKé MON used to light the\n"
+	.string "sea around OLIVINE at night.\p"
 	.string "The LIGHTHOUSE was made in honor of\n"
 	.string "those POKéMON.$"
 @ END ditto:import_crystal_events

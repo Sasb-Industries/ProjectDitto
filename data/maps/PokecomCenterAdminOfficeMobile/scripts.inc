@@ -31,25 +31,26 @@ PokecomCenterAdminOfficeMobile_Computer3::
 	end
 
 PokecomCenterAdminOfficeMobile_Scientist1Text:
-	.string "POKéCOM CENTER and MOBILE CENTER were\p"
-	.string "built to satisfy demands for trades\p"
-	.string "and battles with trainers far away\p"
-	.string "and with total strangers.$"
+	.string "POKéCOM CENTER and MOBILE CENTER were\n"
+	.string "built to satisfy demands for trades and\l"
+	.string "battles with trainers far away and with\l"
+	.string "total strangers.$"
 
 PokecomCenterAdminOfficeMobile_Scientist2Text:
-	.string "When you linked with someone by\p"
-	.string "mobile phone for the first time,\p"
-	.string "weren't you impressed?\p"
-	.string "When my first try worked, I was so\p"
+	.string "When you linked with someone by mobile\n"
+	.string "phone for the first time, weren't you\l"
+	.string "impressed?\p"
+	.string "When my first try worked, I was so\n"
 	.string "impressed that I got the shakes!$"
 
 PokecomCenterAdminOfficeMobile_Scientist3Text:
-	.string "They were able to build this huge\p"
-	.string "facility thanks to advances in\n"
-	.string "wire-less technology.$"
+	.string "They were able to build this huge\n"
+	.string "facility thanks to advances in wireless\l"
+	.string "technology.$"
 
 PokecomCenterAdminOfficeMobile_Computer1Text_Placeholder:
-	.string "It's a notice about where MOBILE$"
+	.string "It's a notice about where MOBILE\n"
+	.string "ADAPTERS are to be used…$"
 
 PokecomCenterAdminOfficeMobile_Computer2Text_Placeholder:
 	.string "It's a notice about using the phone…$"
@@ -59,10 +60,10 @@ PokecomCenterAdminOfficeMobile_Computer3Text:
 	.string "e-mail. It says…\p"
 	.string "…… …… ……\p"
 	.string "To the POKéCOM CENTER staff…\p"
-	.string "Wireless communi-cation has enabled\p"
-	.string "POKéMON trainers to interact across\p"
-	.string "the nation. Let's keep working for\p"
-	.string "the day when all the trainers in\p"
-	.string "the world can link without barriers!\p"
+	.string "Wireless communication has enabled\n"
+	.string "POKéMON trainers to interact across\l"
+	.string "the nation. Let's keep working for the\l"
+	.string "day when all the trainers in the world\l"
+	.string "can link without barriers!\p"
 	.string "…… …… ……$"
 @ END ditto:import_crystal_events

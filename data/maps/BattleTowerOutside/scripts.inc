@@ -33,7 +33,7 @@ BattleTowerOutside_YoungsterText:
 
 BattleTowerOutside_BeautyText:
 	.string "You can use only three POKéMON.\p"
-	.string "It's so hard to decide which three\p"
+	.string "It's so hard to decide which three\n"
 	.string "should go into battle…$"
 
 BattleTowerOutside_SailorText:
@@ -42,6 +42,6 @@ BattleTowerOutside_SailorText:
 	.string "I have to win it all. That I must!$"
 
 BattleTowerOutside_SignText:
-	.string "BATTLE TOWER\p"
-	.string "Take the Ultimate Trainer Challenge!$"
+	.string "BATTLE TOWER Take the Ultimate Trainer\n"
+	.string "Challenge!$"
 @ END ditto:import_crystal_events

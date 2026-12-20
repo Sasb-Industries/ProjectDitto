@@ -81,7 +81,7 @@ NationalPark_TrainerTipsSign::
 
 NationalPark_LassText:
 	.string "Look! Check out my bag!\p"
-	.string "I printed out my favorites from my\p"
+	.string "I printed out my favorites from my\n"
 	.string "POKéDEX and stuck them on my bag.$"
 
 NationalPark_PokefanFText:
@@ -100,8 +100,8 @@ NationalPark_Youngster2Text:
 	.string "if I win.$"
 
 NationalPark_Teacher2Text:
-	.string "I take walks in the PARK, but I\p"
-	.string "never go into the grass.\p"
+	.string "I take walks in the PARK, but I never go\n"
+	.string "into the grass.\p"
 	.string "Trainers always want to battle…$"
 
 NationalPark_PersianText:
@@ -132,7 +132,6 @@ NationalPark_BattleNoticeText:
 	.string "NATIONAL PARK WARDEN'S OFFICE$"
 
 NationalPark_TrainerTipsText:
-	.string "TRAINER TIPS\p"
-	.string "Print out MAIL by opening it then\n"
-	.string "pressing START.$"
+	.string "TRAINER TIPS Print out MAIL by opening\n"
+	.string "it then pressing START.$"
 @ END ditto:import_crystal_events

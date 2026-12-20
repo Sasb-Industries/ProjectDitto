@@ -58,7 +58,8 @@ Route35_Sign::
 	end
 
 Route35_CamperIvanSeenText_Placeholder:
-	.string "I've been getting POKéMON data off$"
+	.string "I've been getting POKéMON data off my\n"
+	.string "radio. I think I'm good.$"
 
 Route35_CamperElliotSeenText_Placeholder:
 	.string "I'm gonna show my girlfriend I'm hot\n"

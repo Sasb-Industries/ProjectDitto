@@ -53,7 +53,8 @@ KurtsHouse_KurtMakingBallsMustWaitText_Placeholder:
 	.string "Hm? Who are you?$"
 
 KurtsHouse_KurtsGranddaughterSlowpokeGoneText_Placeholder:
-	.string "The SLOWPOKE are gone… Were they$"
+	.string "The SLOWPOKE are gone… Were they taken\n"
+	.string "away by bad people?$"
 
 KurtsHouse_SlowpokeText:
 	.string "SLOWPOKE: … Yawn?$"
@@ -69,5 +70,5 @@ KurtsHouse_OakPhotoText:
 
 KurtsHouse_CelebiStatueText:
 	.string "It's a statue of the forest's\n"
-	.string "pro-tector.$"
+	.string "protector.$"
 @ END ditto:import_crystal_events

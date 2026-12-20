@@ -36,13 +36,13 @@ AzaleaMart_Items_Azalea:
 	pokemartlistend
 
 AzaleaMart_CooltrainerMText:
-	.string "There's no GREAT BALL here. POKé\p"
-	.string "BALLS will have to do.\p"
+	.string "There's no GREAT BALL here. POKé BALLS\n"
+	.string "will have to do.\p"
 	.string "I wish KURT would make me some of his\n"
 	.string "custom BALLS.$"
 
 AzaleaMart_BugCatcherText:
-	.string "A GREAT BALL is better for catch-ing\n"
+	.string "A GREAT BALL is better for catching\n"
 	.string "POKéMON than a POKé BALL.\p"
-	.string "But KURT's might be better some-times.$"
+	.string "But KURT's might be better sometimes.$"
 @ END ditto:import_crystal_events

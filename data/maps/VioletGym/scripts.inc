@@ -65,6 +65,6 @@ VioletGym_BirdKeeperAbeSeenText_Placeholder:
 	.string "face FALKNER!$"
 
 VioletGym_GuideText_Placeholder:
-	.string "Hey! I'm no train-er but I can give some\n"
+	.string "Hey! I'm no trainer but I can give some\n"
 	.string "advice!$"
 @ END ditto:import_crystal_events

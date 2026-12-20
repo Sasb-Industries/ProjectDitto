@@ -24,6 +24,6 @@ SilverCavePokecenter1F_GrannyScript::
 SilverCavePokecenter1F_GrannyText:
 	.string "Trainers who seek power climb MT.\p"
 	.string "SILVER despite its many dangers…\p"
-	.string "With their trusted POKéMON, they must\p"
+	.string "With their trusted POKéMON, they must\n"
 	.string "feel they can go anywhere…$"
 @ END ditto:import_crystal_events

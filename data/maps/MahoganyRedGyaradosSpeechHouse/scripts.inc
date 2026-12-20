@@ -16,7 +16,7 @@ MahoganyRedGyaradosSpeechHouse_TeacherScript::
 MahoganyRedGyaradosSpeechHouse_BlackBeltText:
 	.string "I heard that a red GYARADOS appeared\n"
 	.string "at the LAKE.\p"
-	.string "That's odd, since even ordinary\p"
+	.string "That's odd, since even ordinary\n"
 	.string "GYARADOS are rare in that lake…$"
 
 MahoganyRedGyaradosSpeechHouse_TeacherText_Placeholder:

@@ -123,15 +123,15 @@ DittoJohto_EventScript_MartSign::
 	end
 
 DittoJohto_Text_MartSignText:
-	.string "For All Your POKéMON Needs\p"
-	.string "POKéMON MART$"
+	.string "For All Your POKéMON Needs POKéMON\n"
+	.string "MART$"
 
 DittoJohto_EventScript_MagazineBookshelf::
 	msgbox DittoJohto_Text_MagazineBookshelfText, MSGBOX_SIGN
 	end
 
 DittoJohto_Text_MagazineBookshelfText:
-	.string "POKéMON magazines… POKéMON PAL,\p"
+	.string "POKéMON magazines… POKéMON PAL,\n"
 	.string "POKéMON HANDBOOK, POKéMON GRAPH…$"
 
 DittoJohto_EventScript_PictureBookshelf::
@@ -163,8 +163,8 @@ DittoJohto_EventScript_TeamRocketOath::
 	end
 
 DittoJohto_Text_TeamRocketOathText:
-	.string "TEAM ROCKET OATH\p"
-	.string "Steal POKéMON for profit!\p"
+	.string "TEAM ROCKET OATH Steal POKéMON for\n"
+	.string "profit!\p"
 	.string "Exploit POKéMON for profit!\p"
 	.string "All POKéMON exist for the glory of TEAM\n"
 	.string "ROCKET!$"

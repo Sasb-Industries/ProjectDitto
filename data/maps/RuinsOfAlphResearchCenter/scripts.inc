@@ -40,7 +40,8 @@ RuinsOfAlphResearchCenter_Scientist1Text_Placeholder:
 	.string "The RUINS are about 1500 years old.$"
 
 RuinsOfAlphResearchCenter_Scientist2Text_Placeholder:
-	.string "There are odd pat-terns drawn on the$"
+	.string "There are odd patterns drawn on the\n"
+	.string "walls of the RUINS.$"
 
 RuinsOfAlphResearchCenter_Scientist3Text_Placeholder:
 	.string "The UNOWN you catch will all be\n"
@@ -52,7 +53,7 @@ RuinsOfAlphResearchCenter_AcademicBooksText:
 	.string "Ancients…$"
 
 RuinsOfAlphResearchCenter_ComputerText_Placeholder:
-	.string "RUINS OF ALPH$"
+	.string "RUINS OF ALPH Exploration Year 10$"
 
 RuinsOfAlphResearchCenter_PrinterText_DoesntWork_Placeholder:
 	.string "This doesn't seem to work yet.$"

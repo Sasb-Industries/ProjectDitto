@@ -54,7 +54,7 @@ EarlsPokemonAcademy_GameboyKid1Text_Placeholder:
 	.string "beside me.$"
 
 EarlsPokemonAcademy_GameboyKid2Text_Placeholder:
-	.string "Huh? The POKéMON I just got is hold-ing\n"
+	.string "Huh? The POKéMON I just got is holding\n"
 	.string "something!$"
 
 EarlsPokemonAcademy_Youngster2Text:
@@ -68,5 +68,6 @@ EarlsPokemonAcademy_AcademyNotebookText_Placeholder:
 	.string "It's this kid's notebook…$"
 
 EarlsPokemonAcademy_AcademyBlackboardText_Placeholder:
-	.string "The blackboard describes POKéMON$"
+	.string "The blackboard describes POKéMON\n"
+	.string "status changes in battle.$"
 @ END ditto:import_crystal_events

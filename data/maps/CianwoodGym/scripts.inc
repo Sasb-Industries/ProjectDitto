@@ -63,8 +63,8 @@ CianwoodGym_Statue::
 	end
 
 CianwoodGym_BlackbeltYoshiSeenText_Placeholder:
-	.string "My POKéMON and I are bound togeth-er\n"
-	.string "by friendship.$"
+	.string "My POKéMON and I are bound together by\n"
+	.string "friendship.$"
 
 CianwoodGym_BlackbeltLaoSeenText_Placeholder:
 	.string "We martial artists fear nothing!$"

@@ -32,7 +32,7 @@ CianwoodPokecenter1F_SuperNerdScript::
 
 CianwoodPokecenter1F_LassText:
 	.string "Did you meet the POKéMANIAC?\p"
-	.string "He's always brag-ging about his rare\n"
+	.string "He's always bragging about his rare\n"
 	.string "POKéMON.$"
 
 CianwoodPokecenter1F_CianwoodGymGuideText_Placeholder:
@@ -40,8 +40,8 @@ CianwoodPokecenter1F_CianwoodGymGuideText_Placeholder:
 	.string "macho bullies.$"
 
 CianwoodPokecenter1F_SuperNerdText:
-	.string "I love showing off the POKéMON that\p"
+	.string "I love showing off the POKéMON that\n"
 	.string "I've raised. Don't you?\p"
-	.string "I'm going to get into a bunch of\p"
+	.string "I'm going to get into a bunch of\n"
 	.string "battles, and show off my POKéMON!$"
 @ END ditto:import_crystal_events

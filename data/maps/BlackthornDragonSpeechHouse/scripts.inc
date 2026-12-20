@@ -17,10 +17,10 @@ BlackthornDragonSpeechHouse_DratiniScript::
 	end
 
 BlackthornDragonSpeechHouse_GrannyText:
-	.string "A clan of trainers who can freely\p"
-	.string "command dragons live right here in\n"
+	.string "A clan of trainers who can freely\n"
+	.string "command dragons live right here in\l"
 	.string "BLACKTHORN.\p"
-	.string "As a result, there are many legends\p"
+	.string "As a result, there are many legends\n"
 	.string "about dragons in this town.$"
 
 BlackthornDragonSpeechHouse_DratiniText:

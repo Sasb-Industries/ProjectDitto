@@ -9,6 +9,6 @@ OlivinePortPassage_PokefanMScript::
 	end
 
 OlivinePortPassage_PokefanMText:
-	.string "FAST SHIP S.S.AQUA sails to KANTO on\p"
-	.string "Mondays and Fri-days.$"
+	.string "FAST SHIP S.S.AQUA sails to KANTO on\n"
+	.string "Mondays and Fridays.$"
 @ END ditto:import_crystal_events

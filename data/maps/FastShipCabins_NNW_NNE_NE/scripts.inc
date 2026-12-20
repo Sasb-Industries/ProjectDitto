@@ -56,7 +56,7 @@ FastShipCabins_NNW_NNE_NE_HikerNolandSeenText_Placeholder:
 	.string "Are you alone? Then let's battle!$"
 
 FastShipCabins_NNW_NNE_NE_SailorStanlySeenText_Placeholder:
-	.string "Yeah, I'm a sail-or, all right.$"
+	.string "Yeah, I'm a sailor, all right.$"
 
 FastShipCabins_NNW_NNE_NE_GentlemanEdwardSeenText_Placeholder:
 	.string "Oh, no. I've lost something that's very\n"

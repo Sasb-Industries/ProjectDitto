@@ -22,12 +22,12 @@ OlivineCafe_StrengthSailorText_Placeholder:
 	.string "lightweights!$"
 
 OlivineCafe_FishingGuruText:
-	.string "OLIVINE CAFE's menu is chock full\p"
-	.string "of hearty fare for beefy SAILORS!$"
+	.string "OLIVINE CAFE's menu is chock full of\n"
+	.string "hearty fare for beefy SAILORS!$"
 
 OlivineCafe_SailorText:
-	.string "Whenever I roll into this town, I\p"
-	.string "always visit the OLIVINE CAFE.\p"
-	.string "Everything on the menu makes me feel\p"
+	.string "Whenever I roll into this town, I always\n"
+	.string "visit the OLIVINE CAFE.\p"
+	.string "Everything on the menu makes me feel\n"
 	.string "stronger. I can't stop eating!$"
 @ END ditto:import_crystal_events

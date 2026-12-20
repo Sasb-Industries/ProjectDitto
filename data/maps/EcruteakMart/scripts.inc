@@ -40,10 +40,10 @@ EcruteakMart_SuperNerdText:
 	.string "My EEVEE evolved into an ESPEON.\p"
 	.string "But my friend's EEVEE turned into an\n"
 	.string "UMBREON.\p"
-	.string "I wonder why? We both were raising\p"
-	.string "our EEVEE in the same way…$"
+	.string "I wonder why? We both were raising our\n"
+	.string "EEVEE in the same way…$"
 
 EcruteakMart_GrannyText:
-	.string "If you use REVIVE, a POKéMON that's\p"
+	.string "If you use REVIVE, a POKéMON that's\n"
 	.string "fainted will wake right up.$"
 @ END ditto:import_crystal_events

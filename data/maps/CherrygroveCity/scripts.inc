@@ -63,8 +63,8 @@ CherrygroveCity_MysticWaterGuyTextBefore_Placeholder:
 	.string "A POKéMON I caught had an item.$"
 
 CherrygroveCity_SignText:
-	.string "CHERRYGROVE CITY\p"
-	.string "The City of Cute, Fragrant Flowers$"
+	.string "CHERRYGROVE CITY The City of Cute,\n"
+	.string "Fragrant Flowers$"
 
 CherrygroveCity_GuideGentsHouseSignText:
 	.string "GUIDE GENT'S HOUSE$"

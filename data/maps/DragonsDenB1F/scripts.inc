@@ -73,7 +73,7 @@ DragonsDenB1F_TwinsLeaandpia2SeenText_Placeholder:
 	.string "Who are you?$"
 
 DragonsDenB1F_DragonShrineSignpostText:
-	.string "DRAGON SHRINE\p"
-	.string "A shrine honoring the dragon POKéMON\p"
-	.string "said to have lived in DRAGON'S DEN.$"
+	.string "DRAGON SHRINE A shrine honoring the\n"
+	.string "dragon POKéMON said to have lived in\l"
+	.string "DRAGON'S DEN.$"
 @ END ditto:import_crystal_events

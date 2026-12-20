@@ -58,30 +58,32 @@ Route29_CatchingTutorialRepeatText_Placeholder:
 
 Route29_YoungsterText:
 	.string "Yo. How are your POKéMON?\p"
-	.string "If they're weak and not ready for\p"
+	.string "If they're weak and not ready for\n"
 	.string "battle, keep out of the grass.$"
 
 Route29_TeacherText:
 	.string "See those ledges? It's scary to jump\n"
 	.string "off them.\p"
-	.string "But you can go to NEW BARK without\p"
+	.string "But you can go to NEW BARK without\n"
 	.string "walking through the grass.$"
 
 Route29_FisherText:
-	.string "I wanted to take a break, so I saved\p"
-	.string "to record my progress.$"
+	.string "I wanted to take a break, so I saved to\n"
+	.string "record my progress.$"
 
 Route29_CooltrainerMText_WaitingForNight_Placeholder:
-	.string "I'm waiting for POKéMON that$"
+	.string "I'm waiting for POKéMON that appear\n"
+	.string "only at night.$"
 
 Route29_MeetTuscanyText_Placeholder:
-	.string "TUSCANY: I do be-lieve that this is$"
+	.string "TUSCANY: I do believe that this is the\n"
+	.string "first time we've met?$"
 
 Route29_Sign1Text:
-	.string "ROUTE 29\p"
-	.string "CHERRYGROVE CITY -NEW BARK TOWN$"
+	.string "ROUTE 29 CHERRYGROVE CITY - NEW BARK\n"
+	.string "TOWN$"
 
 Route29_Sign2Text:
-	.string "ROUTE 29\p"
-	.string "CHERRYGROVE CITY -NEW BARK TOWN$"
+	.string "ROUTE 29 CHERRYGROVE CITY - NEW BARK\n"
+	.string "TOWN$"
 @ END ditto:import_crystal_events

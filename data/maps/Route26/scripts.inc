@@ -47,7 +47,8 @@ Route26_Sign::
 	end
 
 Route26_CooltrainermJakeSeenText_Placeholder:
-	.string "I'm making my final preparations$"
+	.string "I'm making my final preparations for the\n"
+	.string "POKéMON LEAGUE.$"
 
 Route26_CooltrainermGaven3SeenText_Placeholder:
 	.string "By experiencing tough battles, you gain\n"
@@ -58,7 +59,7 @@ Route26_CooltrainerfJoyceSeenText_Placeholder:
 	.string "good.$"
 
 Route26_CooltrainerfBeth1SeenText_Placeholder:
-	.string "I lost to a train-er named ???.$"
+	.string "I lost to a trainer named ???.$"
 
 Route26_PsychicRichardSeenText_Placeholder:
 	.string "Wow, look at all those BADGES! I'm\n"
@@ -68,6 +69,6 @@ Route26_FisherScottSeenText_Placeholder:
 	.string "I'm feeling great today!$"
 
 Route26_SignText:
-	.string "ROUTE 26\p"
-	.string "POKéMON LEAGUE RECEPTION GATE$"
+	.string "ROUTE 26 POKéMON LEAGUE RECEPTION\n"
+	.string "GATE$"
 @ END ditto:import_crystal_events

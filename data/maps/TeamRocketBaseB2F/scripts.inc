@@ -70,7 +70,8 @@ TeamRocketBaseB2F_GruntM17SeenText_Placeholder:
 	.string "The door won't open?$"
 
 TeamRocketBaseB2F_GruntM18SeenText_Placeholder:
-	.string "Oh, a kid? I don't really like this,$"
+	.string "Oh, a kid? I don't really like this, but\n"
+	.string "eliminate you I must.$"
 
 TeamRocketBaseB2F_GruntM19SeenText_Placeholder:
 	.string "You rotten little pest!$"
@@ -79,5 +80,6 @@ TeamRocketBaseB2F_RocketBaseDoorNoPasswordText_Placeholder:
 	.string "The door's closed…$"
 
 TeamRocketBaseB2F_RocketBaseB2FTransmitterText_Placeholder:
-	.string "It's the radio transmitter that's$"
+	.string "It's the radio transmitter that's\n"
+	.string "sending the sinister signal.$"
 @ END ditto:import_crystal_events

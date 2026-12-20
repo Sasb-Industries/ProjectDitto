@@ -37,22 +37,23 @@ BattleTower1F_Text_BattleTowerWelcomesYou_Placeholder:
 	.string "BATTLE TOWER welcomes you!$"
 
 BattleTower1F_Text_BattleTowerYoungster_Placeholder:
-	.string "Destroyed by the first opponent in$"
+	.string "Destroyed by the first opponent in no\n"
+	.string "time at all… I'm no good…$"
 
 BattleTower1F_Text_BattleTowerCooltrainerF:
-	.string "There are lots of BATTLE ROOMS, but\p"
-	.string "I'm going to win them all!$"
+	.string "There are lots of BATTLE ROOMS, but I'm\n"
+	.string "going to win them all!$"
 
 BattleTower1F_Text_BattleTowerBugCatcher:
-	.string "I'm trying to see how far I can go\p"
-	.string "using just bug POKéMON.\p"
+	.string "I'm trying to see how far I can go using\n"
+	.string "just bug POKéMON.\p"
 	.string "Don't let there be any fire POKéMON…$"
 
 BattleTower1F_Text_BattleTowerGranny:
-	.string "It's a grueling task, not being\p"
-	.string "able to use items in battle.\p"
-	.string "Making your POKéMON hold items\p"
-	.string "is the key to winning battles.$"
+	.string "It's a grueling task, not being able to\n"
+	.string "use items in battle.\p"
+	.string "Making your POKéMON hold items is the\n"
+	.string "key to winning battles.$"
 
 BattleTower1F_Text_ReadBattleTowerRules_Placeholder:
 	.string "BATTLE TOWER rules are written here.$"

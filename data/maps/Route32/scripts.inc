@@ -116,23 +116,25 @@ Route32_PicnickerLiz1SeenText_Placeholder:
 	.string "Uh-huh. Yeah, and you know…$"
 
 Route32_CooltrainerMText_AideIsWaiting_Placeholder:
-	.string "{PLAYER}, right? Some guy wearing$"
+	.string "{PLAYER}, right? Some guy wearing\n"
+	.string "glasses was looking for you.$"
 
 Route32_BirdKeeperPeterSeenText_Placeholder:
 	.string "That BADGE! It's from VIOLET CITY!$"
 
 Route32_Text_MillionDollarSlowpokeTail_Placeholder:
-	.string "How would you like to have this$"
+	.string "How would you like to have this tasty,\n"
+	.string "nutritious SLOWPOKETAIL?$"
 
 Route32_Text_RoarIntro_Placeholder:
-	.string "WROOOOAR! PEOPLE RUN WHEN I$"
+	.string "WROOOOAR! PEOPLE RUN WHEN I ROAR! BUT\n"
+	.string "YOU CAME LOOKING!$"
 
 Route32_MeetFriedaText_Placeholder:
 	.string "FRIEDA: Yahoo! It's Friday!$"
 
 Route32_SignText:
-	.string "ROUTE 32\p"
-	.string "VIOLET CITY -AZALEA TOWN$"
+	.string "ROUTE 32 VIOLET CITY - AZALEA TOWN$"
 
 Route32_RuinsSignText:
 	.string "RUINS OF ALPH EAST ENTRANCE$"

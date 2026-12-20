@@ -53,8 +53,8 @@ RadioTower3F_CardKeySlotScript::
 	end
 
 RadioTower3F_SuperNerdText:
-	.string "We have recordings of the cries of\p"
-	.string "all POKéMON that have been found.\p"
+	.string "We have recordings of the cries of all\n"
+	.string "POKéMON that have been found.\p"
 	.string "We must have about 200 kinds.$"
 
 RadioTower3F_GymGuideText_Rockets_Placeholder:
@@ -73,7 +73,8 @@ RadioTower3F_GruntM8SeenText_Placeholder:
 	.string "commit crimes.$"
 
 RadioTower3F_GruntM9SeenText_Placeholder:
-	.string "Why did the shut-ter open? Did you$"
+	.string "Why did the shutter open? Did you have\n"
+	.string "something to do with this?$"
 
 RadioTower3F_ScientistMarcSeenText_Placeholder:
 	.string "An unknown child wandering here?$"

@@ -39,14 +39,13 @@ VioletMart_Items_Violet:
 VioletMart_GrannyText:
 	.string "When you first catch a POKéMON, it may\n"
 	.string "be weak.\p"
-	.string "But it will even-tually grow to be\n"
-	.string "strong.\p"
+	.string "But it will eventually grow to be strong.\p"
 	.string "It's important to treat POKéMON with\n"
 	.string "love.$"
 
 VioletMart_CooltrainerMText:
 	.string "POKéMON can hold items like POTION and\n"
 	.string "ANTIDOTE.\p"
-	.string "But they don't appear to know how\p"
-	.string "to use manmade items.$"
+	.string "But they don't appear to know how to\n"
+	.string "use manmade items.$"
 @ END ditto:import_crystal_events

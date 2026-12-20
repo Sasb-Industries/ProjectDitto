@@ -53,7 +53,8 @@ GoldenrodDeptStore4F_BugCatcherText:
 	.string "IRON adds to your POKéMON's DEFENSE.$"
 
 GoldenrodDeptStore4F_GameboyKidText_Placeholder:
-	.string "Some POKéMON evolve only by$"
+	.string "Some POKéMON evolve only by being\n"
+	.string "traded via a Game Link cable.$"
 
 GoldenrodDeptStore4F_DirectoryText:
 	.string "Let Us Pump Up Your POKéMON!\p"

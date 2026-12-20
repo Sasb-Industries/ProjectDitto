@@ -42,14 +42,14 @@ VioletPokecenter1F_GentlemanText:
 	.string "It was around three years ago.\p"
 	.string "TEAM ROCKET was up to no good with\n"
 	.string "POKéMON.\p"
-	.string "But justice pre-vailed--a young kid\n"
+	.string "But justice prevailed--a young kid\n"
 	.string "broke 'em up.$"
 
 VioletPokecenter1F_YoungsterText:
-	.string "POKéMON are smart. They won't obey a\p"
+	.string "POKéMON are smart. They won't obey a\n"
 	.string "trainer they don't respect.\p"
-	.string "Without the right GYM BADGES, they\p"
-	.string "will just do as they please.$"
+	.string "Without the right GYM BADGES, they will\n"
+	.string "just do as they please.$"
 
 VioletPokecenter1F_VioletPokecenterElmsAideFavorText_Placeholder:
 	.string "{PLAYER}, long time, no see.$"

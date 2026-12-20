@@ -34,7 +34,7 @@ FastShipCabins_SW_SSW_NW_FastShipCabinsNorthwestCabinTrashcan::
 
 FastShipCabins_SW_SSW_NW_FirebreatherLyleSeenText_Placeholder:
 	.string "I'm going to KANTO to put on\n"
-	.string "fire-breathing shows!$"
+	.string "firebreathing shows!$"
 
 FastShipCabins_SW_SSW_NW_BugCatcherKenSeenText_Placeholder:
 	.string "I'm visiting my grandma to catch me\n"
@@ -45,7 +45,8 @@ FastShipCabins_SW_SSW_NW_BeautyCassieSeenText_Placeholder:
 	.string "battle!$"
 
 FastShipCabins_SW_SSW_NW_GuitaristClydeSeenText_Placeholder:
-	.string "I'm going to audi-tion my songs at$"
+	.string "I'm going to audition my songs at\n"
+	.string "GOLDENROD's RADIO STATION.$"
 
 FastShipCabins_SW_SSW_NW_FastShipBedText1_Placeholder:
 	.string "A comfy bed! Time to sleep…$"

@@ -74,7 +74,8 @@ Route36NationalParkGate_BugCatchingContestExplanationSign::
 	end
 
 Route36NationalParkGate_Officer1AskToParticipateText_Placeholder:
-	.string "Today's … . That means the$"
+	.string "Today's … . That means the Bug-Catching\n"
+	.string "Contest is on today.$"
 
 Route36NationalParkGate_BugCatchingContestant1BText_Placeholder:
 	.string "DON: Wow, you beat me. You're pretty\n"

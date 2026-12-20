@@ -28,20 +28,22 @@ Route35NationalParkGate_BugCatchingContestExplanationSign::
 	end
 
 Route35NationalParkGate_Officer1AskToParticipateText_Placeholder:
-	.string "Today's … . That means the$"
+	.string "Today's … . That means the Bug-Catching\n"
+	.string "Contest is on today.$"
 
 Route35NationalParkGate_YoungsterText:
-	.string "When is the next Bug-Catching\n"
-	.string "Con-test going to be?$"
+	.string "When is the next Bug-Catching Contest\n"
+	.string "going to be?$"
 
 Route35NationalParkGate_Officer1WeHoldContestsText_Placeholder:
-	.string "We hold Contests regularly in the$"
+	.string "We hold Contests regularly in the PARK.\n"
+	.string "You should give it a shot.$"
 
 Route35NationalParkGate_BugCatchingContestExplanationText:
-	.string "The Bug-Catching Contest is held on\p"
+	.string "The Bug-Catching Contest is held on\n"
 	.string "Tuesday, Thursday and Saturday.\p"
-	.string "Not only do you earn a prize just\p"
-	.string "for participating, you also get to\p"
-	.string "keep the bug POKéMON you may\p"
-	.string "have at the end of the contest.$"
+	.string "Not only do you earn a prize just for\n"
+	.string "participating, you also get to keep the\l"
+	.string "bug POKéMON you may have at the end of\l"
+	.string "the contest.$"
 @ END ditto:import_crystal_events

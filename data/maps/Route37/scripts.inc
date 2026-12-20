@@ -42,10 +42,10 @@ Route37_Sign::
 	end
 
 Route37_TwinsAnnandanne1SeenText_Placeholder:
-	.string "ANN: ANNE and I are in this to-gether!$"
+	.string "ANN: ANNE and I are in this together!$"
 
 Route37_TwinsAnnandanne2SeenText_Placeholder:
-	.string "ANNE: ANN and I are in this to-gether!$"
+	.string "ANNE: ANN and I are in this together!$"
 
 Route37_PsychicGregSeenText_Placeholder:
 	.string "POKéMON can't do a thing if they are\n"

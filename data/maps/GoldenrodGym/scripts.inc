@@ -71,7 +71,8 @@ GoldenrodGym_Statue::
 	end
 
 GoldenrodGym_LassCarrieSeenText_Placeholder:
-	.string "Don't let my POKéMON's cute$"
+	.string "Don't let my POKéMON's cute looks fool\n"
+	.string "you. They can whip you!$"
 
 GoldenrodGym_LassBridgetSeenText_Placeholder:
 	.string "I like cute POKé MON better than strong\n"

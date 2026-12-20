@@ -26,8 +26,8 @@ Route35GoldenrodGate_PokefanFText_Placeholder:
 	.string "A strange tree is blocking the road.$"
 
 Route35GoldenrodGate_FisherText:
-	.string "I wonder how many kinds of POKéMON\p"
+	.string "I wonder how many kinds of POKéMON\n"
 	.string "there are in the world.\p"
-	.string "Three years ago, PROF.OAK said that\p"
+	.string "Three years ago, PROF.OAK said that\n"
 	.string "there were 150 different kinds.$"
 @ END ditto:import_crystal_events

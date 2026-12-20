@@ -45,43 +45,44 @@ TinTower1F_Sage6Script::
 
 TinTower1F_EusineHoOhText:
 	.string "I knew it.\p"
-	.string "I knew you'd get to see the POKéMON\p"
-	.string "of rainbow colors, {PLAYER}.\p"
+	.string "I knew you'd get to see the POKéMON of\n"
+	.string "rainbow colors, {PLAYER}.\p"
 	.string "It happened just as I envisioned.\p"
 	.string "My research isn't bad, I might say.\p"
-	.string "I'm going to keep studying POKéMON\p"
-	.string "to become a famous POKéMANIAC!$"
+	.string "I'm going to keep studying POKéMON to\n"
+	.string "become a famous POKéMANIAC!$"
 
 TinTower1F_Sage1Text:
 	.string "According to legend…\p"
-	.string "When the souls of POKéMON and humans\p"
-	.string "commune, from the heavens descends a\p"
+	.string "When the souls of POKéMON and humans\n"
+	.string "commune, from the heavens descends a\l"
 	.string "POKéMON of rainbow colors…\p"
-	.string "Could it mean the legendary POKéMON\p"
-	.string "are testing us humans?$"
+	.string "Could it mean the legendary POKéMON are\n"
+	.string "testing us humans?$"
 
 TinTower1F_Sage2Text:
-	.string "When the BRASS TOWER burned down,\p"
-	.string "three nameless POKéMON were said\p"
-	.string "to have perished. It was tragic.\p"
+	.string "When the BRASS TOWER burned down,\n"
+	.string "three nameless POKéMON were said to\l"
+	.string "have perished. It was tragic.\p"
 	.string "However…\p"
 	.string "A rainbow-colored POKéMON…\p"
 	.string "In other words…\p"
-	.string "HO-OH descended from the sky and\p"
-	.string "gave new life to the three POKéMON.\p"
+	.string "HO-OH descended from the sky and gave\n"
+	.string "new life to the three POKéMON.\p"
 	.string "They are…\p"
 	.string "SUICUNE, ENTEI and RAIKOU.\p"
 	.string "That is what they say.$"
 
 TinTower1F_Sage3Text:
-	.string "The two TOWERS are said to have been\p"
-	.string "built to foster friendship and\p"
-	.string "hope between POKé MON and people.\p"
-	.string "That was 700 years ago, but the ideal\p"
+	.string "The two TOWERS are said to have been\n"
+	.string "built to foster friendship and hope\l"
+	.string "between POKé MON and people.\p"
+	.string "That was 700 years ago, but the ideal\n"
 	.string "still remains important today.$"
 
 TinTower1F_Sage4Text1_Placeholder:
-	.string "HO-OH appears to have descended$"
+	.string "HO-OH appears to have descended upon\n"
+	.string "this, the TIN TOWER!$"
 
 TinTower1F_Sage5Text1_Placeholder:
 	.string "This will protect you. Take it.$"

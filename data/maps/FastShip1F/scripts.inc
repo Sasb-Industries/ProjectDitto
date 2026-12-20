@@ -36,6 +36,6 @@ FastShip1F_Sailor2Text_FirstTime_Placeholder:
 
 FastShip1F_Sailor3Text:
 	.string "The passengers are all trainers.\p"
-	.string "They're all itch-ing to battle in their\n"
+	.string "They're all itching to battle in their\n"
 	.string "cabins.$"
 @ END ditto:import_crystal_events

@@ -23,14 +23,14 @@ GoldenrodPPSpeechHouse_Radio::
 	end
 
 GoldenrodPPSpeechHouse_FisherText:
-	.string "Once while I was battling, my\p"
-	.string "POKéMON couldn't make any moves.\p"
-	.string "The POWER POINTS, or PP, of its\p"
-	.string "moves were all gone.$"
+	.string "Once while I was battling, my POKéMON\n"
+	.string "couldn't make any moves.\p"
+	.string "The POWER POINTS, or PP, of its moves\n"
+	.string "were all gone.$"
 
 GoldenrodPPSpeechHouse_LassText:
-	.string "Sometimes, a healthy POKéMON\p"
-	.string "may be unable to use its moves.\p"
+	.string "Sometimes, a healthy POKéMON may be\n"
+	.string "unable to use its moves.\p"
 	.string "If that happens, heal it at a POKé MON\n"
 	.string "CENTER or use an item.$"
 @ END ditto:import_crystal_events

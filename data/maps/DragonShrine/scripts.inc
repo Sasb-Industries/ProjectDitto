@@ -73,11 +73,12 @@ DragonShrine_ObjectEvent::
 	end
 
 DragonShrine_ClairsGrandfatherText_Placeholder:
-	.string "CLAIR appears to have learned an$"
+	.string "CLAIR appears to have learned an\n"
+	.string "invaluable lesson from you.$"
 
 DragonShrine_Elder2Text:
-	.string "It's been quite some time since a\p"
-	.string "trainer has gained our MASTER's rare\n"
+	.string "It's been quite some time since a\n"
+	.string "trainer has gained our MASTER's rare\l"
 	.string "approval.\p"
 	.string "In fact, not since Master LANCE.$"
 

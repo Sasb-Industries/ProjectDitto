@@ -32,5 +32,6 @@ OlivineLighthouse3F_GentlemanPrestonSeenText_Placeholder:
 	.string "I wish to battle with you.$"
 
 OlivineLighthouse3F_BirdKeeperTheoSeenText_Placeholder:
-	.string "Why are you here? Are you just going$"
+	.string "Why are you here? Are you just going to\n"
+	.string "gawk? I suggest that you leave!$"
 @ END ditto:import_crystal_events

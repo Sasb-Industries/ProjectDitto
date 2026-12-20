@@ -12,7 +12,7 @@ GuideGentsHouse_Bookshelf::
 	goto DittoJohto_EventScript_MagazineBookshelf
 
 GuideGentsHouse_GuideGentText:
-	.string "When I was a wee lad, I was a hot-shot\n"
+	.string "When I was a wee lad, I was a hotshot\n"
 	.string "trainer!\p"
 	.string "Here's a word of advice: Catch lots of\n"
 	.string "POKéMON!\p"

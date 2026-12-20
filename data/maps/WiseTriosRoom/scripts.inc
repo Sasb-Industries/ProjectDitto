@@ -42,17 +42,21 @@ WiseTriosRoom_Sage1Text:
 	.string "Is the legend coming true?$"
 
 WiseTriosRoom_Sage2Text:
-	.string "We train at the BURNED TOWER, but\p"
-	.string "we've never heard of a hole opening\p"
-	.string "up there before. It must have been\p"
-	.string "deliberately made by someone.$"
+	.string "We train at the BURNED TOWER, but we've\n"
+	.string "never heard of a hole opening up there\l"
+	.string "before. It must have been deliberately\l"
+	.string "made by someone.$"
 
 WiseTriosRoom_Sage3Text:
-	.string "We, the WISE TRIO, are the protectors\p"
+	.string "We, the WISE TRIO, are the protectors\n"
 	.string "of the legendary POKéMON.$"
 
 WiseTriosRoom_SageGakuSeenText_Placeholder:
-	.string "Legend has it that upon the emergence$"
+	.string "Legend has it that upon the emergence\n"
+	.string "of a trainer who has the ability to\l"
+	.string "touch the souls of POKéMON, a POKéMON\l"
+	.string "will come forth to put that trainer to\l"
+	.string "test at the TIN TOWER.$"
 
 WiseTriosRoom_SageMasaSeenText_Placeholder:
 	.string "Can you be trusted with the truth?$"

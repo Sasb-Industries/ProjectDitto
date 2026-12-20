@@ -22,15 +22,15 @@ PlayersNeighborsHouse_RadioScript::
 
 PlayersNeighborsHouse_PlayersNeighborsDaughterText:
 	.string "PIKACHU is an evolved POKéMON.\p"
-	.string "I was amazed by PROF.ELM's find-ings.\p"
+	.string "I was amazed by PROF.ELM's findings.\p"
 	.string "He's so famous for his research on\n"
 	.string "POKéMON evolution.\p"
 	.string "…sigh…\p"
 	.string "I wish I could be a researcher like him…$"
 
 PlayersNeighborsHouse_PlayersNeighborText:
-	.string "My daughter is adamant about\p"
-	.string "becoming PROF. ELM's assistant.\p"
+	.string "My daughter is adamant about becoming\n"
+	.string "PROF. ELM's assistant.\p"
 	.string "She really loves POKéMON!\p"
 	.string "But then, so do I!$"
 

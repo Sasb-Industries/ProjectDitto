@@ -35,7 +35,7 @@ MrPokemonsHouse_ForeignMagazinesText:
 	.string "Can't even read their titles…$"
 
 MrPokemonsHouse_BrokenComputerText:
-	.string "It's a big com-puter. Hmm. It's broken.$"
+	.string "It's a big computer. Hmm. It's broken.$"
 
 MrPokemonsHouse_StrangeCoinsText:
 	.string "A whole pile of strange coins!\p"

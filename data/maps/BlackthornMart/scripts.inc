@@ -36,10 +36,10 @@ BlackthornMart_Items_Blackthorn:
 	pokemartlistend
 
 BlackthornMart_CooltrainerMText:
-	.string "You can't buy MAX REVIVE, but it\p"
-	.string "fully restores a fainted POKéMON.\p"
-	.string "Beware--it won't restore PP, the\p"
-	.string "POWER POINTS needed for moves.$"
+	.string "You can't buy MAX REVIVE, but it fully\n"
+	.string "restores a fainted POKéMON.\p"
+	.string "Beware--it won't restore PP, the POWER\n"
+	.string "POINTS needed for moves.$"
 
 BlackthornMart_BlackBeltText:
 	.string "MAX REPEL keeps weak POKéMON away\n"

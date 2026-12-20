@@ -59,7 +59,7 @@ SproutTower3F_SageLiSeenText_Placeholder:
 	.string "So good of you to come here!$"
 
 SproutTower3F_SageNealSeenText_Placeholder:
-	.string "The ELDER's HM lights even pitch-black\n"
+	.string "The ELDER's HM lights even pitchblack\n"
 	.string "darkness.$"
 
 SproutTower3F_StatueText:

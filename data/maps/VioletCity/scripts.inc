@@ -66,19 +66,19 @@ VioletCity_Text_EarlAsksIfYouBeatFalkner_Placeholder:
 VioletCity_LassText:
 	.string "Ghosts are rumored to appear in SPROUT\n"
 	.string "TOWER.\p"
-	.string "They said normal-type POKéMON moves\p"
-	.string "had no effect on ghosts.$"
+	.string "They said normaltype POKéMON moves had\n"
+	.string "no effect on ghosts.$"
 
 VioletCity_SuperNerdText:
 	.string "Hey, you're a POKéMON trainer?\p"
-	.string "If you beat the GYM LEADER here,\p"
-	.string "you'll be ready for prime time!$"
+	.string "If you beat the GYM LEADER here, you'll\n"
+	.string "be ready for prime time!$"
 
 VioletCity_GrampsText:
-	.string "FALKNER, from the VIOLET POKéMON\p"
-	.string "GYM, is a fine trainer!\p"
-	.string "He inherited his father's gym and\p"
-	.string "has done a great job with it.$"
+	.string "FALKNER, from the VIOLET POKéMON GYM,\n"
+	.string "is a fine trainer!\p"
+	.string "He inherited his father's gym and has\n"
+	.string "done a great job with it.$"
 
 VioletCity_YoungsterText:
 	.string "I saw a wiggly tree up ahead!\p"
@@ -86,17 +86,17 @@ VioletCity_YoungsterText:
 	.string "Cool!$"
 
 VioletCity_SignText:
-	.string "VIOLET CITY\p"
-	.string "The City of Nostalgic Scents$"
+	.string "VIOLET CITY The City of Nostalgic\n"
+	.string "Scents$"
 
 VioletCity_VioletGymSignText:
 	.string "VIOLET CITY POKéMON GYM LEADER:\n"
-	.string "FALKNER\p"
-	.string "The Elegant Master of Flying POKéMON$"
+	.string "FALKNER The Elegant Master of Flying\l"
+	.string "POKéMON$"
 
 VioletCity_SproutTowerSignText:
-	.string "SPROUT TOWER\p"
-	.string "Experience the Way of POKéMON$"
+	.string "SPROUT TOWER Experience the Way of\n"
+	.string "POKéMON$"
 
 VioletCity_EarlsPokemonAcademySignText:
 	.string "EARL'S POKéMON ACADEMY$"

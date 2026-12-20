@@ -26,15 +26,14 @@ BurnedTower1F_HPUp::
 	end
 
 BurnedTower1F_EusineText:
-	.string "EUSINE: I heard that SUICUNE is in\p"
-	.string "this BURNED TOWER, so I came to look.\p"
+	.string "EUSINE: I heard that SUICUNE is in this\n"
+	.string "BURNED TOWER, so I came to look.\p"
 	.string "But where exactly could it be?$"
 
 BurnedTower1F_MortyText:
-	.string "MORTY: ECRUTEAK's GYM LEADER has to\p"
-	.string "study what are said to be the\p"
-	.string "legendary POKéMON --SUICUNE, ENTEI\n"
-	.string "and RAIKOU.\p"
-	.string "EUSINE is here, so I've decided to\p"
+	.string "MORTY: ECRUTEAK's GYM LEADER has to\n"
+	.string "study what are said to be the legendary\l"
+	.string "POKéMON --SUICUNE, ENTEI and RAIKOU.\p"
+	.string "EUSINE is here, so I've decided to\n"
 	.string "investigate the TOWER with him.$"
 @ END ditto:import_crystal_events

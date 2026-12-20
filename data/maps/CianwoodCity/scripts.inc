@@ -53,8 +53,8 @@ CianwoodCity_CianwoodPokeSeerSign::
 	end
 
 CianwoodCity_YoungsterText:
-	.string "If you use FLY, you can get back\p"
-	.string "to OLIVINE in-stantly.$"
+	.string "If you use FLY, you can get back to\n"
+	.string "OLIVINE instantly.$"
 
 CianwoodCity_PokefanMText:
 	.string "Boulders to the north of town can be\n"
@@ -64,29 +64,28 @@ CianwoodCity_PokefanMText:
 	.string "break them.$"
 
 CianwoodCity_LassText:
-	.string "CHUCK, the GYM LEADER, spars with\p"
-	.string "his fighting POKé MON.$"
+	.string "CHUCK, the GYM LEADER, spars with his\n"
+	.string "fighting POKé MON.$"
 
 CianwoodCity_ChucksWifeEasierToFlyText_Placeholder:
 	.string "You crossed the sea to get here?$"
 
 CianwoodCity_SignText:
-	.string "CIANWOOD CITY\p"
-	.string "A Port Surrounded by Rough Seas$"
+	.string "CIANWOOD CITY A Port Surrounded by\n"
+	.string "Rough Seas$"
 
 CianwoodCity_CianwoodGymSignText:
-	.string "CIANWOOD CITY POKéMON GYM\p"
-	.string "LEADER: CHUCK\p"
-	.string "His Roaring Fists Do the Talking$"
+	.string "CIANWOOD CITY POKéMON GYM LEADER:\n"
+	.string "CHUCK His Roaring Fists Do the Talking$"
 
 CianwoodCity_CianwoodPharmacySignText:
-	.string "500 Years of Tradition\p"
-	.string "CIANWOOD CITY PHARMACY\p"
-	.string "We Await Your Medicinal Queries$"
+	.string "500 Years of Tradition CIANWOOD CITY\n"
+	.string "PHARMACY We Await Your Medicinal\l"
+	.string "Queries$"
 
 CianwoodCity_CianwoodPhotoStudioSignText:
-	.string "CIANWOOD CITY PHOTO STUDIO\p"
-	.string "Take a Snapshot as a Keepsake!$"
+	.string "CIANWOOD CITY PHOTO STUDIO Take a\n"
+	.string "Snapshot as a Keepsake!$"
 
 CianwoodCity_CianwoodPokeSeerSignText:
 	.string "THE POKé SEER AHEAD$"

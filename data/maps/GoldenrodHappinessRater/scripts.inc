@@ -25,11 +25,12 @@ GoldenrodHappinessRater_HappinessRatersHouseRadio::
 	end
 
 GoldenrodHappinessRater_TeacherText_Placeholder:
-	.string "If you treat your POKéMON nicely,$"
+	.string "If you treat your POKéMON nicely, they\n"
+	.string "will love you in return.$"
 
 GoldenrodHappinessRater_PokefanMText:
-	.string "I keep losing in battles, and my\p"
-	.string "POKéMON end up fainting…\p"
+	.string "I keep losing in battles, and my POKéMON\n"
+	.string "end up fainting…\p"
 	.string "Maybe that's why my POKéMON don't like\n"
 	.string "me much…$"
 

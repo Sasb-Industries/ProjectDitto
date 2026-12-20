@@ -34,6 +34,6 @@ Route34IlexForestGate_LassText:
 	.string "protector?\p"
 	.string "It watches over the FOREST from across\n"
 	.string "time.\p"
-	.string "I think that it must be a grass-type\n"
+	.string "I think that it must be a grasstype\n"
 	.string "POKéMON.$"
 @ END ditto:import_crystal_events

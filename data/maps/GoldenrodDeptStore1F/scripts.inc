@@ -39,17 +39,13 @@ GoldenrodDeptStore1F_BugCatcherText:
 	.string "She always buys stuff at lower prices.$"
 
 GoldenrodDeptStore1F_GentlemanText:
-	.string "The DEPT.STORE has a decent\n"
-	.string "se-lection.\p"
-	.string "But some items are only available\p"
-	.string "as GAME CORNER prizes.$"
+	.string "The DEPT.STORE has a decent selection.\p"
+	.string "But some items are only available as\n"
+	.string "GAME CORNER prizes.$"
 
 GoldenrodDeptStore1F_DirectoryText:
-	.string "1F SERVICE COUNTER\p"
-	.string "2F TRAINER'S MARKET\p"
-	.string "3F BATTLE COLLECTION\p"
-	.string "4F MEDICINE BOX\p"
-	.string "5F TM CORNER\p"
-	.string "6F TRANQUIL SQUARE\p"
-	.string "ROOFTOP LOOKOUT$"
+	.string "1F SERVICE COUNTER 2F TRAINER'S\n"
+	.string "MARKET 3F BATTLE COLLECTION 4F\l"
+	.string "MEDICINE BOX 5F TM CORNER 6F TRANQUIL\l"
+	.string "SQUARE ROOFTOP LOOKOUT$"
 @ END ditto:import_crystal_events
