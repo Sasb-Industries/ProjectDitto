@@ -108,8 +108,7 @@ TEXT_WIDTH = 208  # pixels of text on one line of the field message box
 HAND_MERGES = {
     "PewterCity_Gym": {"PewterCity_Gym_EventScript_Brock": ("PewterCity_Gym_EventScript_Brock", None)},
     "CeruleanCity_Gym": {"CeruleanCity_Gym_EventScript_Misty": ("CeruleanCity_Gym_EventScript_Misty", None)},
-    # FireRed's (5, 2) is behind the electric barrier, whose trash-can puzzle is not scripted.
-    "VermilionCity_Gym": {"VermilionCity_Gym_EventScript_LtSurge": ("VermilionCity_Gym_EventScript_LtSurge", (5, 8))},
+    "VermilionCity_Gym": {"VermilionCity_Gym_EventScript_LtSurge": ("VermilionCity_Gym_EventScript_LtSurge", None)},
     "CeladonCity_Gym": {"CeladonCity_Gym_EventScript_Erika": ("CeladonCity_Gym_EventScript_Erika", None)},
     "FuchsiaCity_Gym": {"FuchsiaCity_Gym_EventScript_Koga": ("FuchsiaCity_Gym_EventScript_Koga", None)},
     "SaffronCity_Gym": {"SaffronCity_Gym_EventScript_Sabrina": ("SaffronCity_Gym_EventScript_Sabrina", None)},
@@ -122,6 +121,28 @@ HAND_MERGES = {
     "CinnabarIsland_PokemonLab_Entrance": {
         "CinnabarIsland_PokemonLab_Entrance_EventScript_Scientist": ("CinnabarIsland_PokemonLab_Entrance_EventScript_WaterfallScientist", None)},
 }
+
+# Area 3 (Vermilion, S.S. Anne, Route 11): the NPCs whose FireRed script is replaced by a hand-written
+# one (same label). A third element True keeps FireRed's trainer type and sight range.
+HAND_MERGES.setdefault("VermilionCity_Gym", {})["VermilionCity_Gym_EventScript_Tucker"] = (
+    "VermilionCity_Gym_EventScript_Tucker", None, True)
+for _map, _labels in {
+    "VermilionCity": ["OldMan1", "FerrySailor", "OaksAide"],
+    "VermilionCity_PokemonFanClub": ["Chairman", "Woman", "FatMan"],
+    "VermilionCity_House1": ["FishingGuru"],
+    "Route11_EastEntrance_2F": ["Aide"],
+    "SSAnne_CaptainsOffice": ["Captain"],
+    "SSAnne_Kitchen": ["Chef4"],
+    "SSAnne_1F_Room6": ["Woman"],
+}.items():
+    for _l in _labels:
+        HAND_MERGES.setdefault(_map, {})[f"{_map}_EventScript_{_l}"] = (f"{_map}_EventScript_{_l}", None)
+
+# Signs (bg events) whose script is hand-written under FireRed's own label: the Vermilion Gym trash cans.
+HAND_BG = {"VermilionCity_Gym": {f"VermilionCity_Gym_EventScript_TrashCan{i}" for i in range(1, 16)}}
+
+# Merged NPCs that keep FireRed's hide flag (the aide who appears after Lt. Surge).
+MERGE_KEEP_FLAG = {("VermilionCity", "VermilionCity_EventScript_OaksAide")}
 
 # Objects whose sprite FireRed sets from a var in a map script; the sprite they show here.
 VAR_GFX_DEFAULTS = {
@@ -754,7 +775,7 @@ class Importer:
         outside = strip_block(scripts_text)
         hand = defined_labels(outside)
         merges = HAND_MERGES.get(name, {})
-        merge_targets = {h for h, _ in merges.values()}
+        merge_targets = {v[0] for v in merges.values()}
         header = [f"@ FireRed's events for {fr['name']}, translated by tools/ditto/import_frlg_events.py."]
 
         # objects
@@ -811,11 +832,14 @@ class Importer:
                 objects.append(obj)
                 continue
             if script in merges:
-                hand_label, pos = merges[script]
+                hand_label, pos, *keep_trainer = merges[script]
                 obj["script"] = hand_label
                 if pos:
                     obj["x"], obj["y"] = pos
-                obj["trainer_type"], obj["trainer_sight_or_berry_tree_id"] = "TRAINER_TYPE_NONE", "0"
+                if not (keep_trainer and keep_trainer[0]):
+                    obj["trainer_type"], obj["trainer_sight_or_berry_tree_id"] = "TRAINER_TYPE_NONE", "0"
+                if (name, script) in MERGE_KEEP_FLAG:
+                    obj["flag"] = self.object_flag(flag, False)  # an NPC that starts hidden
                 self.stats["objects: merged with a hand-written placeholder"] += 1
                 objects.append(obj)
                 continue
@@ -882,6 +906,12 @@ class Importer:
             if b["type"] != "sign":
                 self.problems[f"{name}: bg {b['type']} skipped"] += 1
                 continue
+            if b["script"] in HAND_BG.get(name, ()):
+                # hand-written in the map's scripts.inc under FireRed's own label
+                bgs.append(OrderedDict(type="sign", x=b["x"], y=b["y"], elevation=b["elevation"],
+                                       player_facing_dir=b["player_facing_dir"], script=b["script"]))
+                self.stats["bg: hand-written"] += 1
+                continue
             our_label = self.rename(b["script"], name, avoid_hand=False)[0]
             if our_label in hand:
                 # hand-scripted in place, as for objects above
@@ -926,7 +956,9 @@ class Importer:
             self.problems[f"{name}: merge target never placed {sorted(missing_merge)}"] += 1
         kept_bgs = [b for b in mj.get("bg_events") or []
                     if (b.get("type") == "hidden_item" and not str(b.get("flag", "")).startswith("FLAG_KANTO_HIDDEN_ITEM_"))
-                    or (b.get("type") != "hidden_item" and b.get("script") in hand and b.get("script") not in auto_merged)]
+                    or (b.get("type") != "hidden_item" and b.get("script") in hand
+                        and b.get("script") not in auto_merged
+                        and b.get("script") not in HAND_BG.get(name, ()))]
         kept_coords = [c for c in mj.get("coord_events") or [] if c.get("script") in hand]
         self.stats["hand-made objects kept"] += len(kept_objs)
         mj["object_events"] = objects + kept_objs
