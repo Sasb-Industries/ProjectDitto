@@ -15,6 +15,9 @@ Usage:
   python3 tools/ditto/check_johto_reach.py --with ... --unreached           # maps NOT reached, with the object or hole in the way
   python3 tools/ditto/check_johto_reach.py --with ... --reach AzaleaTown    # a path to one map
   python3 tools/ditto/check_johto_reach.py --minimal EcruteakCity BlackthornCity   # smallest field-move sets that reach them
+  --trapped         enter-but-never-leave sets (see check_kanto_gates.find_trapped), for the start and field moves given;
+                    safe = the start tile, any Pokemon Center 1F, or leaving Johto (--strict: the start tile and leaving only).
+                    Terrain and objects only, so every finding needs a model-gap check (a script or trigger the model lacks)
   --start MAP,x,y   where the player starts (default NewBarkTown,12,10)
   --flag FLAG       an extra flag treated as set (repeatable); FLAG_JOHTO_HIDE_ROUTE_30_BATTLE is always
                     treated as set, because Elm's lab sets it when the player has a starter
@@ -50,12 +53,15 @@ class JohtoWorld(C.World):
             self.maps[m.id] = m
             self.by_name[n] = m
         self.rock_climb = self.load_rock_climb()
+        self.groups, self.lift_entry = {}, {}   # Kanto's run-time floor variants and keyed lifts: none in Johto
         for m in self.maps.values():
             self.link(m)
 
 
 def build():
-    C.ROADBLOCKS[:] = []   # Kanto's scripted roadblocks do not apply here
+    C.ROADBLOCKS[:] = []   # Kanto's scripted roadblocks, doors and lifts do not apply here
+    C.DOORS[:] = []
+    C.FALL_TILES.clear()
     return JohtoWorld()
 
 
@@ -105,6 +111,8 @@ def main():
     ap.add_argument("--reach")
     ap.add_argument("--unreached", action="store_true")
     ap.add_argument("--minimal", nargs="+")
+    ap.add_argument("--trapped", action="store_true")
+    ap.add_argument("--strict", action="store_true")
     a = ap.parse_args()
     w = build()
     sm, sx, sy = a.start.split(",")
@@ -122,6 +130,14 @@ def main():
             print(f"{t:28}", " | ".join("+".join(x) or "nothing" for x in subs) if subs else "not reached with any of them")
         return
     s = search(w, start, abil, a.flag)
+    if a.trapped:
+        safe = {(w.by_name[start[0]].id, start[1], start[2])}
+        centers = set() if a.strict else {m.id for m in w.maps.values() if "Pokecenter1F" in m.name}
+        comps = C.find_trapped(w, s, safe, centers)
+        out = [f"{len(s.parent)} states reached from {a.start} with [{', '.join(abil) or 'no field moves'}]: {len(comps)} trapped set(s)"]
+        C.report_trapped(w, s, comps, "set", out)
+        print("\n".join(out))
+        return
     names = reached_names(w, s)
     if a.reach:
         st = s.maps_reached().get(w.by_name[a.reach].id)

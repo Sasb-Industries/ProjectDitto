@@ -86,6 +86,10 @@ Findings (starting at New Bark Town, everything the player arrives with):
 
 The gates that do not hold, in short: **the Dark Cave back door**, **the Ilex Forest Cut quest**, **the Sudowoodo block**, and every "HM from an NPC" scene (Sprout Tower's Flash, Ilex's Cut, Dance Theater's Surf, Olivine Café's Strength, Chuck's wife's Fly, the Route 36 Rock Smash TM), which are now optional gifts.
 
+### Trapped tiles (search only)
+
+`python3 tools/ditto/check_johto_reach.py --trapped [--strict] [--start MAP,x,y] [--with ...]` lists tiles the player can reach but never leave (safe: the start tile, any Pokémon Center 1F, or leaving Johto; `--strict` drops the Centers). Run with no field moves, with `CUT,SURF,ROCK_SMASH`, with the six arrival moves, and with Flash added or dropped, from New Bark Town and from Route 26: **no trapped set in any of them, strict or not** (6,912 states with no field moves, 32,590 with the Kanto arrival three, 34,554 with all six). This is terrain and objects only. There are no triggers or scripts placed yet, so a script that locks the player in (a one-way warp, a door that shuts behind them, an NPC that never steps aside) cannot show here, and whirlpool islands are unreached, not checked. Re-run it as the Johto scripts land. It needed two fixes to run at all after the Kanto doors were added (`DOORS` and the Seafoam fall tiles are cleared for Johto, and the world has an empty `groups`/`lift_entry`).
+
 ## Systems Crystal leans on that this game lacks or has not decided
 
 Each of these is a question further down (numbers in brackets). Until Sasha answers, the matching stubs stay stubs.

@@ -201,6 +201,21 @@ Before and after, per state (this game's HMs / FireRed's HMs): identical up to `
 
 Four tiles of `SeafoamIslands_B3F`, (25,18), (26,18), (25,22), (26,22), can be entered but not left from `silph` on (Strength not needed). From the south-east chamber's water at (28,12) go to (28,13), (27,13), then west onto the current at (26,13): it runs south to (26,18); below it is a waterfall chute (25..26,19..22) that also pushes south, and row 23 is wall. The only way back up is against the current, which cannot be climbed. The stopped layout (the boulders dam) would free it. Teleport, Dig, Fly, Escape Rope or whiting out are the player's ways out (not modelled). `tools/ditto/test/tests/kgate_seafoam_b3f_pocket.lua` walks in with real inputs and shows the player stays at (26,18) after a long attempt to leave. Not fixed (a design call: a map edit, or dropping the player's way back).
 
+## Trapped tiles
+
+`python3 tools/ditto/check_kanto_gates.py --trapped [--state S] [--strict]` (about 16 s for every state, both HM modes) lists every tile the player can reach but never leave: the reverse of the reachability search. Same model and the same blind spots as the rest of this file.
+
+**Safe** means: the Pallet shore tile or the sea link's landing tile (where the player arrives), any tile of a Pokémon Center's 1F (whiting out ends there, and it is somewhere to heal and plan), or leaving Kanto (a map outside the model). A tile is trapped when none of those can be reached from it by any move the search knows, with every door the search opened left open. The Seafoam dam flip is left out of the move graph, because it is made at the boulders and is not available from inside a pocket (the search offers it from any tile of the floor, which would hide every Seafoam trap). `--strict` drops the Centers, so only a way back to where the player arrived counts. Fly, Teleport, Dig, Escape Rope and whiting out are not modelled; they free a player from any real trap here.
+
+Findings (this game's HMs and FireRed's, every state):
+
+| Where | From | Verdict |
+|---|---|---|
+| `SeafoamIslands_B3F` (25..26,18), (25..26,22) (the chute) and (19..22,13) (the west current row), 8 tiles | `silph` on, both modes, default and `--strict` | **Real trap**, FireRed's own layout. Two ways in: the south-east chamber's water at (28,12) → (26,13), and the land at (20,10): Surf south onto (20,11), step onto the current at (20,12), which carries the player to (20,13). All of it flows into the x = 26 current and the waterfall chute; north is against the current. Proved in game: `kgate_seafoam_b3f_pocket` (the chute) and `ktrap_seafoam_b3f_west` (the row). Not fixed. The self-check reproduces it. |
+| Route 4 east of the ledge at (75,9)→(75,11), Cerulean, Routes 24, 25, 5, 6, 9 (north end), 2 (cave pockets), Vermilion and S.S. Anne, Diglett's Cave, Route 11 and the west end of Route 12 | `mt_moon` and `misty_bill`, FireRed's HM schedule only, `--strict` only | One-way by design, with another exit. Mt. Moon's east door is on the upper tier of Route 4; the ledge drops the player to the lower tier and Cerulean, and without Surf nothing leads back up (checked: adding Surf to that state clears the set, adding Cut or Rock Smash does not). FireRed's player gets Surf late (Fuchsia), so FireRed has the same one-way stretch; the player has a Center (Cerulean, Vermilion) and the story ahead of them. This game's HMs include Surf from arrival, so it does not exist here (the default run, and this game's run at every state, find nothing). Gone from `surge` on in FireRed mode too (Cut arrives there; I did not trace which loop it opens). |
+
+Nothing else on any Kanto map, in any state, in either mode: 0 other sets (default), and the strict run adds only the Route 4 row above. Model gaps: none found. The Seafoam B3F result is the only one that depends on an engine rule (forced movement overrides the key), and the two tests prove that rule in game.
+
 ## Still open
 
 - Route 23's badge guards, Cerulean Cave's guard and the Indigo League guard are unscripted (see "Not modelled"). Rock Tunnel needs no Flash.
