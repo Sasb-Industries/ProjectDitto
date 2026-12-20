@@ -27,8 +27,9 @@ Other files to read before working:
 - **The Kanto level table.** `tools/ditto/kanto_levels.py` maps all 256 Kanto maps to a stage with wild, trainer and gym-ace levels. Every Kanto tool reads it. Tune levels there, not in generated data.
 - **FireRed's NPC sprites.** 132 ported as `OBJ_EVENT_GFX_KANTO_*`. Graphics ids are 16-bit now. Tool: `tools/ditto/port_frlg_sprites.py`; mapping in `tools/ditto/frlg_gfx_map.py`.
 - **Trainers as data.** 468 Kanto mainland trainers (ids 864–1332, including the Elite Four, champion and rematch variants) and 136 Sevii trainers (1333–1468); 803 ids left for Johto. 19 FireRed trainer classes and 61 trainer pictures ported. Parties are re-levelled from `kanto_levels.py`. Tool: `tools/ditto/import_frlg_trainers.py`; hand-built teams for the leaders, Giovanni, the rival, the admins and the league are in `tools/ditto/kanto_trainer_teams.py`; mapping in `tools/ditto/frlg_trainer_map.py`. Two battles were fought and won in the game with the right party, flag and prize money.
+- **The Kanto rival's name** is the player's choice: saved (8 bytes), default BLUE, text placeholder `{KANTO_RIVAL}`, shown in battle, set by `special NameKantoRival`. The Oak's lab scene that calls it is not written yet. Cosmetic: the naming screen shows an empty shadow where the player's icon would be.
 - **Importer fix.** Re-running `import_frlg.py` no longer reorders the map or layout lists.
-- **Tests.** 40 of 40 pass, including a real save, reset and continue.
+- **Tests.** 41 of 41 pass, including a real save, reset and continue.
 
 ### In flight when this was written
 
@@ -63,7 +64,6 @@ The events tool was started before the trainer data merged, so it may carry stan
 - **Kanto to Johto works with Surf alone.** Crystal's one-way ledge on Route 27 skips Tohjo Falls in that direction. The gate guard still needs seven Kanto badges. Close the ledge or leave it?
 - **Moonlight.** In the game for now; Sasha is raising it with the group.
 - **The hand-built Kanto teams** in `tools/ditto/kanto_trainer_teams.py`: shown to Sasha on 2026-12-19, awaiting comments. The Viridian Gym, Elite Four, champion and admin teams are first drafts.
-- **The rival's name.** Fixed as BLUE for now; FireRed lets the player name the rival.
 - **Kanto battle music.** Rocket and Giovanni use Emerald's Aqua/Magma music, the rival Emerald's rival music, leaders Emerald's gym music. FireRed's own songs are in the ROM (`MUS_RG_*`) and could be used for Kanto.
 
 ## Known gaps and things not yet built

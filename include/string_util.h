@@ -43,4 +43,10 @@ s32 StringCompareWithoutExtCtrlCodes(const u8 *str1, const u8 *str2);
 void ConvertInternationalString(u8 *s, u8 language);
 void StripExtCtrlCodes(u8 *str);
 
+// Project Ditto: the Kanto rival's name (saved; defaults to BLUE), and the name to
+// show for a trainer id, which is the rival's saved name for the rival's trainer entries.
+const u8 *GetKantoRivalName(void);
+const u8 *GetTrainerDisplayName(u16 trainerId);
+void SetDefaultKantoRivalName(void);
+
 #endif // GUARD_STRING_UTIL_H

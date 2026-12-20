@@ -1,4 +1,5 @@
 #include "global.h"
+#include "naming_screen.h"
 #include "malloc.h"
 #include "battle.h"
 #include "battle_tower.h"
@@ -4254,4 +4255,20 @@ void SetPlayerGotFirstFans(void)
 u8 Script_TryGainNewFanFromCounter(void)
 {
     return TryGainNewFanFromCounter(gSpecialVar_0x8004);
+}
+
+// Project Ditto: opens the naming screen for the Kanto rival. An empty entry keeps the
+// current name. Use from a script as `special NameKantoRival` then `waitstate`.
+static void CB2_SaveKantoRivalName(void)
+{
+    if (gStringVar2[0] != EOS)
+        StringCopyN(gSaveBlock1Ptr->kantoRivalName, gStringVar2, PLAYER_NAME_LENGTH + 1);
+    gSaveBlock1Ptr->kantoRivalName[PLAYER_NAME_LENGTH] = EOS;
+    CB2_ReturnToFieldContinueScriptPlayMapMusic();
+}
+
+void NameKantoRival(void)
+{
+    gStringVar2[0] = EOS;
+    DoNamingScreen(NAMING_SCREEN_KANTO_RIVAL, gStringVar2, 0, 0, 0, CB2_SaveKantoRivalName);
 }
