@@ -66,6 +66,7 @@
 // ---- Area 6: Saffron, Silph Co. (216-255) ----
 
 // ---- Area 7: Routes 19-20, Seafoam, Cinnabar, Mansion, Power Plant (256-295) ----
+#define FLAG_KANTO_STORY_MANSION_SWITCH_STATE   KANTO_STORY_FLAG(256) // FireRed's FLAG_POKEMON_MANSION_SWITCH_STATE: the statue switch is on
 
 // Saved vars, from the 64 at DITTO_VARS_START. Kanto's hand scripts own the first 32.
 // ---- Shared (0-3) ----

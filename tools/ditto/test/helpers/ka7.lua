@@ -30,3 +30,17 @@ function ka7Count(item)
     end
     return n
 end
+
+-- Answers a YES/NO box after its text has printed: `yes` presses A, else B.
+function ka7Answer(yes, frames)
+    wait(frames or 200)
+    if yes then press(KEY.A, 1, 10) else press(KEY.B, 1, 10) end
+end
+
+-- Presses A on the sign or statue in front, answers the box, and clears the messages.
+function ka7UseSwitch(yes)
+    interact()
+    ka7Answer(yes)
+    for _ = 1, 12 do hold(KEY.A, 4); wait(40); if hascontrol() then break end end
+    wait(60)
+end
