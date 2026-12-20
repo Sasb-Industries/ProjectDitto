@@ -24,6 +24,7 @@
 #define FLAG_KANTO_STORY_BOULDER_GUARD_OK       KANTO_STORY_FLAG(16) // Route 22 north gate guard has seen the BOULDERBADGE
 #define FLAG_KANTO_STORY_HIDE_VIRIDIAN_GARDENER KANTO_STORY_FLAG(18) // hide flag: the garden blocker in Viridian (set when the parcel is delivered)
 #define FLAG_KANTO_STORY_GOT_TM39_FROM_BROCK    KANTO_STORY_FLAG(17) // Pewter Gym: Brock's TM39 Rock Tomb
+#define FLAG_KANTO_STORY_GOT_ROUTE1_POTION      KANTO_STORY_FLAG(19) // Route 1: the Poke Mart clerk's free Potion
 
 // ---- Area 2: Route 3, Mt. Moon, Route 4, Cerulean, Routes 24-25, Bill (56-95) ----
 
