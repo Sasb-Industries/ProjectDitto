@@ -1,11 +1,12 @@
 -- Kanto signs and townspeople speak FireRed's text, converted to this game's charmap:
--- three signs (one with the player's name) and five people in five towns. Checks that the
+-- four signs (with the player's and the Kanto rival's names) and five people in five towns. Checks that the
 -- printed text is what FireRed says, has no stray characters and expands {PLAYER}.
 -- Look at the screenshots: line breaks must fit the box.
 local SIGNS = {
     -- name, map, stand x, stand y, words the message starts with
     {"pallet_town_sign", C.MAP_PALLET_TOWN, 9, 12, "PALLET TOWN\nShades of your journey await!"},
     {"pallet_players_house", C.MAP_PALLET_TOWN, 4, 8, "TEST's house"},
+    {"pallet_rivals_house", C.MAP_PALLET_TOWN, 13, 8, "BLUE's house"}, -- {KANTO_RIVAL}, default name
     {"pewter_city_sign", C.MAP_PEWTER_CITY, 31, 26, "PEWTER CITY\nA Stone Gray City"},
 }
 local PEOPLE = {
