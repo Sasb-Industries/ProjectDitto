@@ -1,6 +1,6 @@
 -- The placeholder Kanto gym leaders: walk in from the door, talk, get the badge; a
 -- second talk says the badge is already owned. Saffron's leader is reached over the
--- teleport pads (kanto_saffron_gym.lua); Viridian's is in kanto_viridian_gym.lua.
+-- teleport pads (kanto_saffron_gym.lua); Viridian's is in kanto_viridian_gym.lua. Fuchsia's Koga is a real battle now (ka5_koga.lua).
 -- FireRed's gym trainers are marked beaten so they do not stop the walk. Celadon's leader
 -- is behind a cut tree, as in FireRed, so the party knows Cut.
 local GYMS = {
@@ -9,7 +9,6 @@ local GYMS = {
     {"cerulean", C.MAP_CERULEAN_CITY, 31, 21, C.MAP_CERULEAN_CITY_GYM, 8, 6, C.FLAG_BADGE_KANTO_2_GET},
     {"vermilion", C.MAP_VERMILION_CITY, 14, 25, C.MAP_VERMILION_CITY_GYM, 5, 8, C.FLAG_BADGE_KANTO_3_GET},
     {"celadon", C.MAP_CELADON_CITY, 11, 30, C.MAP_CELADON_CITY_GYM, 6, 4, C.FLAG_BADGE_KANTO_4_GET},
-    {"fuchsia", C.MAP_FUCHSIA_CITY, 9, 32, C.MAP_FUCHSIA_CITY_GYM, 7, 13, C.FLAG_BADGE_KANTO_5_GET},
     {"cinnabar", C.MAP_CINNABAR_ISLAND, 20, 4, C.MAP_CINNABAR_ISLAND_GYM, 24, 10, C.FLAG_BADGE_KANTO_7_GET},
 }
 

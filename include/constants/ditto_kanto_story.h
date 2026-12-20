@@ -29,6 +29,7 @@
 // ---- Area 4: Routes 9-10, Rock Tunnel, Lavender, Routes 7-8, Celadon, Rocket Hideout, Pokemon Tower (136-175) ----
 
 // ---- Area 5: Routes 12-18, Fuchsia, Safari Zone (176-215) ----
+#define FLAG_KANTO_STORY_GOT_TM06_FROM_KOGA     KANTO_STORY_FLAG(176)  // FireRed's FLAG_GOT_TM06_FROM_KOGA (not in the generated flags)
 
 // ---- Area 6: Saffron, Silph Co. (216-255) ----
 
