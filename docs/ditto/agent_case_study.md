@@ -46,7 +46,7 @@ One row per task. "First pass" means merged without the lead changing the worker
 | A5 | Sonnet | S3 | Area 5: Snorlax, Fuchsia, Koga, Cycling Road; Safari stand-in left as a question | 150 | $5.30 | yes, one rule missed | Snorlax level (FireRed's 30 instead of the brief's wild-band 44) | merged; 6 tests; gave three costed Safari options as asked; found the Route 12 surf bypass |
 | A7 | Sonnet | S4 | Area 7: Route 19/20 blockade, Seafoam, Mansion, Blaine, fossils, Power Plant | | | | | running |
 | R1 | Sonnet | S2 | Early rival battles losable without blackout (FireRed's early-rival mode) | 61 | $1.59 | yes | none | merged; 2 tests; **refuted the lead's premise** (FireRed blacks out on Route 22) and followed the source; found and fixed a NULL dereference that soft-reset the game |
-| K1 | Sonnet | S4 | Whole-Kanto gate reachability checker and gate report | 78 | see ledger note | yes | none | merged; 16-check self-test against existing in-game tests; found that Kanto's order mostly collapses with arrival HMs (173 vs 27 maps), a project-level finding; stated what it does not model |
+| K1 | Sonnet | S4 | Whole-Kanto gate reachability checker and gate report | 78 | $4.22 | yes | none | merged; 16-check self-test against existing in-game tests; found that Kanto's order mostly collapses with arrival HMs (173 vs 27 maps), a project-level finding; stated what it does not model |
 | K2 | Sonnet | S2 | Confirm K1's top five bypasses in the emulator (or correct the model) | | | | | running |
 | T1 | Sonnet | S4 | Kanto tileset animations from FireRed, with a self-built check (no ready oracle) | | | | | running |
 
