@@ -1169,6 +1169,12 @@ PalletTown_ProfessorOaksLab_Text_OakLetMeSeeYourPokedex:
 	.string "It knows only HOENN's POKéMON.\n"
 	.string "Let me see it for a moment.$"
 
+
+@ Shown when the rival wins (FireRed's Text_RivalVictory, also used for the early Route 22 battle).
+PalletTown_ProfessorOaksLab_Text_RivalVictory::
+	.string "{KANTO_RIVAL}: Yeah!\n"
+	.string "Am I great or what?$"
+
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for PalletTown_ProfessorOaksLab, translated by tools/ditto/import_frlg_events.py.
 @ FireRed map scripts not ported (story state): MAP_SCRIPT_ON_TRANSITION PalletTown_ProfessorOaksLab_OnTransition; MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE PalletTown_ProfessorOaksLab_OnWarp; MAP_SCRIPT_ON_FRAME_TABLE PalletTown_ProfessorOaksLab_OnFrame
@@ -1273,8 +1279,3 @@ PalletTown_ProfessorOaksLab_Text_EmailMessage:
 PalletTown_ProfessorOaksLab_Text_PressStartToOpenMenu:
 	.string "Press START to open the MENU!$"
 @ END ditto:import_frlg_events
-
-@ Shown when the rival wins (FireRed's Text_RivalVictory, also used for the early Route 22 battle).
-PalletTown_ProfessorOaksLab_Text_RivalVictory::
-	.string "{KANTO_RIVAL}: Yeah!\n"
-	.string "Am I great or what?$"
