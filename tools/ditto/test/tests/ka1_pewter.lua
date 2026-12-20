@@ -45,8 +45,17 @@ test(function()
     shot("ka1_pewter_4_amber")
 
     -- Brock
-    warp(C.MAP_PEWTER_CITY_GYM, 6, 7)
-    go(6, 6); face(KEY.UP)
+    -- Brock: in through the gym door, past Camper Liam's gaze, to the leader
+    expect(enterdoor(C.MAP_PEWTER_CITY, 15, 16, C.MAP_PEWTER_CITY_GYM), "walked in the gym door " .. where())
+    local liam = ktrFlag(ktrId("TRAINER_KANTO_CAMPER_LIAM"))
+    go(6, 6)
+    if ktrInBattle() or not hascontrol() then
+        expect(ktrWinBattle(400), "beat Camper Liam on the way")
+        expect(flag(liam), "Liam beaten")
+    end
+    expect(go(6, 6), "walked up to Brock " .. where())
+    face(KEY.UP)
+    clearflag(liam) -- so the next check sees Brock's win mark the gym trainer beaten
     interact()
     local fought = false
     for _ = 1, 200 do

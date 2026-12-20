@@ -20,6 +20,8 @@ local DOORS = {
 
 test(function()
     newgame()
+    -- past Oak's arrival scene, which takes control on entering the lab (ka1_oaks_lab.lua)
+    setvar(C.VAR_KANTO_OAKS_LAB_SCENE, 7)
     for _, d in ipairs(DOORS) do
         local name, city, x, y, interior = d[1], d[2], d[3], d[4], d[5]
         local inside = enterdoor(city, x, y, interior)
