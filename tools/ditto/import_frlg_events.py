@@ -1073,7 +1073,7 @@ class Checker:
             self.repo_labels |= defined_labels(path.read_text(encoding="utf-8"))
         self.gfx = c_names("include/constants/event_objects.h")
         self.movement = c_names("include/constants/event_object_movement.h")
-        self.flags = c_names("include/constants/flags.h") | set(imp.flags.order)
+        self.flags = c_names("include/constants/flags.h") | c_names("include/constants/ditto_kanto_story.h") | set(imp.flags.order)
         self.items = imp.items
         self.trainers = c_names("include/constants/opponents.h") | set(imp.trainers_used)
         self.behaviors = self.load_behaviors()

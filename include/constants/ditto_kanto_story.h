@@ -21,6 +21,10 @@
 #define FLAG_KANTO_STORY_HIDE_SEA_BLOCKADE      KANTO_STORY_FLAG(3)  // hide flag for the Rocket blockade objects (set with SILPH_CLEARED)
 
 // ---- Area 1: arrival, Pallet, Oak's lab, Route 1, Viridian, Route 22, Route 2, Viridian Forest, Pewter (16-55) ----
+#define FLAG_KANTO_STORY_ROUTE22_RIVAL_BEATEN   KANTO_STORY_FLAG(16) // beat the rival on Route 22 (first visit)
+#define FLAG_KANTO_STORY_BOULDER_GUARD_OK       KANTO_STORY_FLAG(17) // Route 22 gate guard has seen the BOULDERBADGE
+#define FLAG_KANTO_STORY_GOT_SHOES_AIDE_GIFT    KANTO_STORY_FLAG(18) // Pewter: Oak's aide's gift (FireRed's Running Shoes)
+#define FLAG_KANTO_STORY_HIDE_VIRIDIAN_GARDENER KANTO_STORY_FLAG(19) // hide flag: the garden blocker in Viridian (set when the parcel is delivered)
 
 // ---- Area 2: Route 3, Mt. Moon, Route 4, Cerulean, Routes 24-25, Bill (56-95) ----
 
@@ -37,7 +41,15 @@
 // Saved vars, from the 64 at DITTO_VARS_START. Kanto's hand scripts own the first 32.
 // ---- Shared (0-3) ----
 #define VAR_KANTO_STARTER                       (DITTO_VARS_START + 0)  // 0 none, 1 Bulbasaur, 2 Squirtle, 3 Charmander
-// ---- Area 1 (4-7) ---- Area 2 (8-11) ---- Area 3 (12-15) ---- Area 4 (16-19) ----
+// ---- Area 1 (4-7) ----
+#define VAR_KANTO_OAKS_LAB_SCENE                (DITTO_VARS_START + 4)  // see below
+#define VAR_KANTO_PEWTER_SCENE                  (DITTO_VARS_START + 5)  // 0 gym guide stops you going east, 1 Brock beaten: aide waits, 2 done
+#define KANTO_STARTER_BULBASAUR                 1  // values of VAR_KANTO_STARTER
+#define KANTO_STARTER_SQUIRTLE                  2
+#define KANTO_STARTER_CHARMANDER                3
+// VAR_KANTO_OAKS_LAB_SCENE: 0 not met Oak, 2 choosing a starter, 3 starter chosen (rival battle
+// on the way out), 4 rival beaten, 5 has Oak's Parcel, 6 parcel delivered and Pokedex upgraded.
+// ---- Area 2 (8-11) ---- Area 3 (12-15) ---- Area 4 (16-19) ----
 // ---- Area 5 (20-23) ---- Area 6 (24-27) ---- Area 7 (28-31) ----
 
 #endif // GUARD_CONSTANTS_DITTO_KANTO_STORY_H

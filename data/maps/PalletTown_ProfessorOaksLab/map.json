@@ -175,7 +175,62 @@
       "dest_warp_id": "2"
     }
   ],
-  "coord_events": [],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 5,
+      "y": 8,
+      "elevation": 3,
+      "var": "VAR_KANTO_OAKS_LAB_SCENE",
+      "var_value": "2",
+      "script": "PalletTown_ProfessorOaksLab_EventScript_LeaveStarterSceneTrigger"
+    },
+    {
+      "type": "trigger",
+      "x": 6,
+      "y": 8,
+      "elevation": 3,
+      "var": "VAR_KANTO_OAKS_LAB_SCENE",
+      "var_value": "2",
+      "script": "PalletTown_ProfessorOaksLab_EventScript_LeaveStarterSceneTrigger"
+    },
+    {
+      "type": "trigger",
+      "x": 7,
+      "y": 8,
+      "elevation": 3,
+      "var": "VAR_KANTO_OAKS_LAB_SCENE",
+      "var_value": "2",
+      "script": "PalletTown_ProfessorOaksLab_EventScript_LeaveStarterSceneTrigger"
+    },
+    {
+      "type": "trigger",
+      "x": 5,
+      "y": 8,
+      "elevation": 3,
+      "var": "VAR_KANTO_OAKS_LAB_SCENE",
+      "var_value": "3",
+      "script": "PalletTown_ProfessorOaksLab_EventScript_RivalBattleTriggerLeft"
+    },
+    {
+      "type": "trigger",
+      "x": 6,
+      "y": 8,
+      "elevation": 3,
+      "var": "VAR_KANTO_OAKS_LAB_SCENE",
+      "var_value": "3",
+      "script": "PalletTown_ProfessorOaksLab_EventScript_RivalBattleTriggerMid"
+    },
+    {
+      "type": "trigger",
+      "x": 7,
+      "y": 8,
+      "elevation": 3,
+      "var": "VAR_KANTO_OAKS_LAB_SCENE",
+      "var_value": "3",
+      "script": "PalletTown_ProfessorOaksLab_EventScript_RivalBattleTriggerRight"
+    }
+  ],
   "bg_events": [
     {
       "type": "sign",
