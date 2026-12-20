@@ -66,7 +66,8 @@ One Game Boy Advance game on the Emerald engine covering Hoenn, Kanto, the Sevii
 | Kanto and Sevii maps | Ported 1:1 from `pret/pokefirered`. They use FireRed's tilesets until the conversion tool exists. The player character keeps the Emerald look. |
 | Johto maps | Converted 1:1 from `pret/pokecrystal` by `tools/ditto/import_crystal.py`. They use Crystal's own tiles until the conversion tool exists. |
 | Completeness | All 386 obtainable in one solo playthrough. Trade evolutions become item or level evolutions. All nine starters, both fossils of each pair and the event-only mythicals are obtainable in-game. |
-| Old Emerald features | Battle Frontier, contests and the rest stay for now. Nothing is cut yet. |
+| Old Emerald features | Battle Frontier, contests and the rest stay for now. The one cut (2026-12-19): Mystery Gift and e-Reader storage, removed to free save space for the new regions' flags. Every mythical has an in-game route instead. |
+| Kanto trainers and wild Pokémon | FireRed's, re-levelled to the route (first visit about 30–55). Route trainers keep FireRed's species, evolved to suit their level. Gym leaders and Rocket bosses keep their signature Pokémon but get fuller teams of their type from Gen 1–3, with real movesets. Wild tables merge FireRed and LeafGreen; extra Gen 2–3 placement is a later pass. |
 | Map tooling | Porymap for humans, plus our own Python toolkit in `tools/ditto/` that AI agents drive. No custom map editor. |
 | Repo | Public. Started from a snapshot of pokeemerald without its history; we do not merge upstream updates. No ROM files committed. |
 | Workflow | No enforced process. Hand coding, Claude Code and hand editing are all fine. |
