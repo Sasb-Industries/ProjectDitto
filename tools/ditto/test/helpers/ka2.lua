@@ -79,3 +79,15 @@ function ka2Fight(n)
     if not ktrInBattle() then return false end
     return ktrWinBattle(300)
 end
+
+-- Presses A through a scripted intro until the battle starts. Checks often, because A in
+-- the battle itself would start fighting. True if a battle began.
+function ka2ToBattle(limit)
+    for _ = 1, (limit or 120) do
+        if ktrInBattle() then return true end
+        hold(KEY.A, 2); wait(8)
+        if ktrInBattle() then return true end
+        wait(8)
+    end
+    return false
+end

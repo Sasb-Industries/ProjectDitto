@@ -136,7 +136,8 @@ _same("Route4_PokemonCenter_1F", "Route4_PokemonCenter_1F_EventScript_MagikarpSa
 _same("CeruleanCity", "CeruleanCity_EventScript_Policeman", "CeruleanCity_EventScript_Grunt",
       "CeruleanCity_EventScript_Slowbro", "CeruleanCity_EventScript_Lass", "CeruleanCity_EventScript_Woman")
 _same("CeruleanCity_BikeShop", "CeruleanCity_BikeShop_EventScript_Clerk")
-_same("Route25_SeaCottage", "Route25_SeaCottage_EventScript_Bill", "Route25_SeaCottage_EventScript_Computer")
+_same("Route25_SeaCottage", "Route25_SeaCottage_EventScript_Bill")
+_same("Route24", "Route24_EventScript_Rocket")
 _same("MtMoon_B2F", "MtMoon_B2F_EventScript_Miguel", "MtMoon_B2F_EventScript_DomeFossil", "MtMoon_B2F_EventScript_HelixFossil")
 
 # Objects whose sprite FireRed sets from a var in a map script; the sprite they show here.
