@@ -123,6 +123,13 @@ HAND_MERGES = {
         "CinnabarIsland_PokemonLab_Entrance_EventScript_Scientist": ("CinnabarIsland_PokemonLab_Entrance_EventScript_WaterfallScientist", None)},
 }
 
+# Area 2 (Route 3 to Misty and Bill): hand scripts that replace FireRed NPCs, same name as FireRed's.
+def _same(map_name, *labels):
+    HAND_MERGES.setdefault(map_name, {}).update({l: (l, None) for l in labels})
+
+
+_same("Route4_PokemonCenter_1F", "Route4_PokemonCenter_1F_EventScript_MagikarpSalesman")
+
 # Objects whose sprite FireRed sets from a var in a map script; the sprite they show here.
 VAR_GFX_DEFAULTS = {
     # The fossil POKéMON statue in the pond: Kabuto until the Dome Fossil is taken, then Omanyte.
