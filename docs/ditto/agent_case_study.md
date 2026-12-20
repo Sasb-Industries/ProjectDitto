@@ -63,6 +63,8 @@ One row per task. "First pass" means merged without the lead changing the worker
 | K4 | Sonnet | S3 | `--trapped` scan for both checkers, classify every finding, prove real traps | 51 | $1.45 | yes | none | merged; found a second way into the Seafoam trap and proved it; fixed a crash an earlier merge left in the Johto tool |
 | J3 | Sonnet | S3 | Walk Johto's five claimed back doors in the emulator | 148 | $5.14 | yes | none | merged; 5 tests; refuted D1's headline finding (Dark Cave) and two more claims, with the model error named; corrected the brief |
 | J4 | Sonnet | S3 | Correct the Johto reach search and tie it to the walks with self-checks | 79 | $3.16 | yes | none | merged; found the general cause (door arrival walks one tile south; 199 tiles) in engine code; 41 self-checks, 6 of which fail under the old rule; deleted its own wrong draft test and said so |
+| L1 | Sonnet | S2 | Vermilion Gym guard (waits for the S.S. Anne) and the aunt's lines in the Pallet home | 46 | $1.09 | yes | none | merged; moved the guard to the gym door after the checker showed Surf also reaches the yard |
+| L2 | Sonnet | S3 | Seafoam B3F current carries the player down to B4F (departure from FireRed) | 59 | $1.92 | yes | none | merged; worked out that step triggers do not fire on forced-movement tiles and placed them on the first ordinary tile; no new flag |
 
 ## Running totals (2026-12-19, end of the first night's merges)
 
