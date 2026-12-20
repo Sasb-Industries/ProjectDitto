@@ -12,6 +12,7 @@ Other files to read before working:
 | [design.md](design.md) | Every decision made, and the questions still open for the group |
 | [route.md](route.md) | The story route, region links, gates, field moves, legendaries, level cap, build order |
 | [kanto_scripting.md](kanto_scripting.md) | The brief for hand-scripting Kanto's set pieces: shared rules and seven areas. The current work |
+| [agent_case_study.md](agent_case_study.md) | How Sonnet and Opus workers do on this project: ledger, levels, stop rules, findings |
 | [ideas.md](ideas.md) | Ideas liked but not committed. Do not build from these |
 | [tools/ditto/test/README.md](../../tools/ditto/test/README.md) | The in-game test harness: setup, helpers, how to write a test |
 
@@ -36,7 +37,10 @@ Other files to read before working:
 
 ### In flight when this was written
 
-Branch `kanto-first-visit` (off `main`) collects the hand-scripting work. Areas 1–4 of kanto_scripting.md are being scripted by agents in their own worktrees, plus one agent switching Kanto's battle music to FireRed's songs. Each area is merged into `kanto-first-visit` as it finishes; areas 5–7 start as slots free up.
+Branch `kanto-first-visit` (off `main`) collects the hand-scripting work. Areas 1–5 of kanto_scripting.md are being scripted by agents in their own worktrees. Each area is merged into `kanto-first-visit` as it finishes; areas 6–7 start as slots free up.
+
+Merged into `kanto-first-visit` so far:
+- **Kanto battle music** (2026-12-19). Kanto trainers (ids 864–1469) and wild battles on Kanto maps play FireRed's songs, chosen as FireRed does; encounter music too. Hoenn and Johto unchanged. Test `kanto_music`. Not tested: encounter music when a trainer spots the player, the champion's song. 47 of 47 tests pass.
 
 ## What to do next, in order
 
@@ -69,7 +73,7 @@ Branch `kanto-first-visit` (off `main`) collects the hand-scripting work. Areas 
 
 - **Moonlight.** In the game for now; Sasha is raising it with the group.
 
-Answered 2026-12-19 and recorded in design.md and route.md: the railway waits for Indigo (built: Route 135 now also needs `FLAG_DITTO_INDIGO_CLEARED`); Route 27's ledge stays; the Kanto starter is level 30 in its middle form; Kanto battles use FireRed's music; the hand-built Kanto teams are accepted for now.
+Answered 2026-12-19 and recorded in design.md and route.md: the railway waits for Indigo (built: Route 135 now also needs `FLAG_DITTO_INDIGO_CLEARED`); Route 27's ledge stays; the Kanto starter is level 30 in its middle form; Kanto battles, wild ones included, use FireRed's music; the hand-built Kanto teams are accepted for now.
 
 ## Known gaps and things not yet built
 

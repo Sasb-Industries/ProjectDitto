@@ -47,6 +47,8 @@
 #include "constants/moves.h"
 #include "constants/songs.h"
 #include "constants/trainers.h"
+#include "constants/opponents_kanto.h"
+#include "constants/maps.h"
 #include "constants/union_room.h"
 
 #define DAY_EVO_HOUR_BEGIN       12
@@ -6424,6 +6426,36 @@ void ClearBattleMonForms(void)
         gBattleMonForms[i] = 0;
 }
 
+// Project Ditto: Kanto (and Sevii) trainers and maps use FireRed's own music.
+// Kanto trainer ids run from TRAINERS_KANTO_START to TRAINERS_SEVII_END; Kanto map groups
+// are gMapGroup_Kanto* (map_groups.json lists them together).
+bool8 IsKantoTrainerId(u16 trainerId)
+{
+    return trainerId >= TRAINERS_KANTO_START && trainerId <= TRAINERS_SEVII_END;
+}
+
+static bool8 IsOnKantoMap(void)
+{
+    u8 group = gSaveBlock1Ptr->location.mapGroup;
+
+    return group >= MAP_GROUP(MAP_PALLET_TOWN) && group <= MAP_GROUP(MAP_ROUTE25_SEA_COTTAGE);
+}
+
+// FireRed's GetBattleBGM for a trainer battle: only champion and leaders/Elite Four differ.
+static u16 GetKantoTrainerBattleBGM(u8 trainerClass)
+{
+    switch (trainerClass)
+    {
+    case TRAINER_CLASS_CHAMPION:
+        return MUS_RG_VS_CHAMPION;
+    case TRAINER_CLASS_LEADER:
+    case TRAINER_CLASS_ELITE_FOUR:
+        return MUS_RG_VS_GYM_LEADER;
+    default:
+        return MUS_RG_VS_TRAINER;
+    }
+}
+
 u16 GetBattleBGM(void)
 {
     if (gBattleTypeFlags & BATTLE_TYPE_KYOGRE_GROUDON)
@@ -6448,6 +6480,9 @@ u16 GetBattleBGM(void)
             trainerClass = TRAINER_CLASS_EXPERT;
         else
             trainerClass = gTrainers[gTrainerBattleOpponent_A].trainerClass;
+
+        if (IsKantoTrainerId(gTrainerBattleOpponent_A) && !(gBattleTypeFlags & (BATTLE_TYPE_FRONTIER | BATTLE_TYPE_TRAINER_HILL)))
+            return GetKantoTrainerBattleBGM(trainerClass);
 
         switch (trainerClass)
         {
@@ -6492,7 +6527,7 @@ u16 GetBattleBGM(void)
     }
     else
     {
-        return MUS_VS_WILD;
+        return IsOnKantoMap() ? MUS_RG_VS_WILD : MUS_VS_WILD;
     }
 }
 
