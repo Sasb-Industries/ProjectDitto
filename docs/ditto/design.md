@@ -48,6 +48,7 @@ One Game Boy Advance game on the Emerald engine covering Hoenn, Kanto, the Sevii
 | Bug fixes | Turn on pokeemerald's built-in `BUGFIX` switch (`include/config.h`). |
 | Trainer AI | Smarter: fix Gen 3's AI bugs (Protect and recovery spam and others) and improve switching, as Emerald Legacy does. |
 | Gym rematches | None in 1.0. |
+| Save space | Mystery Gift, Wonder Cards/News, Mystery Events and the e-Reader are cut, with their save data (decided 2026-12-19), to make room for the new regions' flags. Each mythical gets an in-game route instead. |
 | Fairy type | In. Which Fairy moves to add, and the rest of the Gen 6 type changes, are open items 19 and 20. |
 | Version exclusives | None. Every Pokémon from every version is available in this game. Kanto's encounter tables merge FireRed and LeafGreen. |
 | Rivals | Each region's rival stays in their own region. |
@@ -99,7 +100,6 @@ Items marked "Resolved" were decided on 2026-12-19 and keep their numbers so old
 ## To investigate (not decisions)
 
 - Johto tilesets and music. CrystalDust (Sierraffinity/CrystalDust, built on pokeemerald like us) has GBA-style tilesets and about 20 Johto tracks, but covers only New Bark to Goldenrod, has no licence and no commits since December 2022. Someone should ask its author whether we can use its tilesets and music.
-- Save-file space. The unmodified game uses 99% of its main save block, and three regions need many more story flags. We will need to free or expand it early; this is probably the first real engineering problem.
 - Other systems that assume one region: the town map, Fly destinations, the Pokédex area screen.
 - How the physical/special split is best added to vanilla pokeemerald.
 
@@ -111,3 +111,4 @@ Items marked "Resolved" were decided on 2026-12-19 and keep their numbers so old
 - 2026-12-19: route, links, field moves, leagues, starters and legendaries decided (route.md). Nothing built from it yet.
 - 2026-12-19: route skeleton under way on the `route-skeleton` branch: both region links walkable, Rock Climb (HM10) and Dig (HM11), a badge table for field moves, the Route 118 storm blocker and dig gate, the Route 23 cliff, placeholder gyms and HM givers in Kanto and Johto, and a route tester in Littleroot. Built but not yet played.
 - 2026-11-22: Johto gets tile animations, Crystal's morning/day/night palettes, map names on entry, cut trees, HM09 Whirlpool and Headbutt trees. Day/night runs everywhere (tinted in Hoenn and Kanto). Gold/Silver music converted in its original Game Boy sound.
+- 2026-12-19: Mystery Gift and the e-Reader cut to free save space (main save block 99% → 87% used, with room for 1,408 more trainers, 2,048 content flags and 64 vars). Saving and continuing tested in the emulator.

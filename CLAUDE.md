@@ -28,9 +28,14 @@ open -a mGBA pokeemerald_modern.gba  # play it
 - One person or agent edits a given map at a time. `map.json` and `map.bin` merge badly.
 - Kanto and Sevii content is ported from `pret/pokefirered`, keeping FireRed tilesets for now. Johto is converted from `pret/pokecrystal`, keeping Crystal's own tiles for now. Port layouts faithfully; redesign comes later. The Sevii Islands are not imported yet.
 
-## Save-file space is nearly full
+## Save-file space
 
-The build prints memory usage. On the unmodified game, `SaveBlock1` is 99% used, `SaveBlock2` 98% and `PokemonStorage` 94%. Every new flag, variable or saved struct costs save space we do not have. Before adding any, check `include/constants/flags.h` and `include/constants/vars.h` for unused entries to reuse, and report the new usage figures from the build output. ROM space is not a concern (43% of 32 MB used).
+The build prints memory usage. `SaveBlock1` is 87% used (13844 of 15872 bytes, 2028 free), `SaveBlock2` 98% and `PokemonStorage` 94%. Every new flag, variable or saved struct costs save space, so report the new usage figures from the build output with any change to them. ROM space is not a concern (44% of 32 MB used).
+
+- Mystery Gift, Wonder Cards/News, Mystery Events, ram scripts, the e-Reader (its Enigma Berry falls back to the default), external Colosseum/Box event data and the duplicate Pokédex seen flags were cut to make room, so saves from before the cut are invalid. Do not bring them back.
+- New regions' flags come from `DITTO_FLAGS_START` (0xEE0, 2048 flags, to 0x16DF) in `include/constants/flags.h`. They are unnamed there: allocate in order from the start, naming them in a generated or per-region header, and check what is already taken first.
+- Trainer ids may go up to `MAX_TRAINERS_COUNT - 1` (2271). Ids from 864 up get their flags from a second range after the daily flags; always use `TRAINER_FLAG(id)`, never `TRAINER_FLAGS_START + id`.
+- Story vars: `DITTO_VARS_START` (0x4100, 64 vars) in `include/constants/vars.h`, allocated the same way. Emerald's unused flags and vars can still be reused too.
 
 ## Where things are
 
