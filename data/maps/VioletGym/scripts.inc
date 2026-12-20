@@ -1,5 +1,3 @@
-VioletGym_MapScripts::
-	.byte 0
 
 @ Project Ditto placeholder: FALKNER hands over the ZEPHYRBADGE with no battle.
 @ Replace with the real gym battle (trainerbattle_single + defeated script).
@@ -33,3 +31,40 @@ VioletGym_Text_Falkner_ReceivedBadge:
 VioletGym_Text_Falkner_HaveBadge:
 	.string "FALKNER: You already have the\n"
 	.string "ZEPHYRBADGE.$"
+
+@ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
+@ Crystal's events for VioletGym, translated by tools/ditto/import_crystal_events.py.
+
+VioletGym_MapScripts::
+	.byte 0
+
+@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerBirdKeeperRod)
+VioletGym_TrainerBirdKeeperRod::
+	msgbox VioletGym_BirdKeeperRodSeenText_Placeholder, MSGBOX_NPC
+	end
+
+@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerBirdKeeperAbe)
+VioletGym_TrainerBirdKeeperAbe::
+	msgbox VioletGym_BirdKeeperAbeSeenText_Placeholder, MSGBOX_NPC
+	end
+
+@ Project Ditto placeholder: needs hand script (depends on story state: checkevent; Crystal VioletGymGuideScript)
+VioletGym_GuideScript::
+	msgbox VioletGym_GuideText_Placeholder, MSGBOX_NPC
+	end
+
+@ Project Ditto placeholder: needs hand script (depends on story state: checkflag; Crystal VioletGymStatue)
+VioletGym_Statue::
+	end
+
+VioletGym_BirdKeeperRodSeenText_Placeholder:
+	.string "The keyword is guts!$"
+
+VioletGym_BirdKeeperAbeSeenText_Placeholder:
+	.string "Let me see if you are good enough to\n"
+	.string "face FALKNER!$"
+
+VioletGym_GuideText_Placeholder:
+	.string "Hey! I'm no trainer but I can give some\n"
+	.string "advice!$"
+@ END ditto:import_crystal_events

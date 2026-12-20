@@ -8,7 +8,8 @@ end
 
 test(function()
     newgame()
-    givemon(C.SPECIES_GYARADOS, 50, C.MOVE_SURF, C.MOVE_WATERFALL)
+    repel() -- Johto's wild Pokemon are imported: a repel only works against a stronger lead (level 100 below)
+    givemon(C.SPECIES_GYARADOS, 100, C.MOVE_SURF, C.MOVE_WATERFALL)
     setflag(C.FLAG_BADGE05_GET)
     kantobadges(7)
     setflag(C.FLAG_DITTO_JOHTO_GATE_OPEN)

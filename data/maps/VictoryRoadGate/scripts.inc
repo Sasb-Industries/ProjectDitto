@@ -1,5 +1,3 @@
-VictoryRoadGate_MapScripts::
-	.byte 0
 
 @ Project Ditto placeholder: the guard between the gate's hall and the Route 26 door.
 @ He lets the player into Johto once all seven of Kanto's first badges are earned,
@@ -67,3 +65,13 @@ VictoryRoadGate_Text_MtSilverClosed:
 VictoryRoadGate_Text_SealedPassage:
 	.string "The old passage beyond has\n"
 	.string "been sealed off.$"
+
+@ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
+@ Crystal's events for VictoryRoadGate, translated by tools/ditto/import_crystal_events.py.
+@ Crystal scene script not ported (story state): VictoryRoadGateNoop1Scene, SCENE_VICTORYROADGATE_BADGE_CHECK
+@ Crystal scene script not ported (story state): VictoryRoadGateNoop2Scene, SCENE_VICTORYROADGATE_NOOP
+@ Crystal trigger not placed: (10, 11) SCENE_VICTORYROADGATE_BADGE_CHECK -> VictoryRoadGateBadgeCheckScript
+
+VictoryRoadGate_MapScripts::
+	.byte 0
+@ END ditto:import_crystal_events

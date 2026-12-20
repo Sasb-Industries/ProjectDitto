@@ -31,5 +31,14 @@
     }
   ],
   "coord_events": [],
-  "bg_events": []
+  "bg_events": [
+    {
+      "type": "hidden_item",
+      "x": 2,
+      "y": 10,
+      "elevation": 0,
+      "item": "ITEM_ICE_HEAL",
+      "flag": "FLAG_JOHTO_HIDDEN_ITEM_ICE_PATH_B2F_BLACKTHORN_SIDE_ICE_HEAL"
+    }
+  ]
 }

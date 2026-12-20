@@ -3,6 +3,7 @@
 -- HM09, surf round to the south shore of the shrine island and in at its door (19,29).
 test(function()
     newgame()
+    repel() -- Johto's wild Pokemon are imported: no random battles on the walk
     givemon(C.SPECIES_GYARADOS, 50, C.MOVE_SURF)
     setflag(C.FLAG_BADGE05_GET)
     setflag(C.FLAG_BADGE_JOHTO_7_GET)

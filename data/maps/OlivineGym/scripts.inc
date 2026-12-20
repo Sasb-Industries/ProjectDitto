@@ -1,5 +1,3 @@
-OlivineGym_MapScripts::
-	.byte 0
 
 @ Project Ditto placeholder: JASMINE hands over the MINERALBADGE with no battle.
 @ Replace with the real gym battle (trainerbattle_single + defeated script).
@@ -33,3 +31,23 @@ OlivineGym_Text_Jasmine_ReceivedBadge:
 OlivineGym_Text_Jasmine_HaveBadge:
 	.string "JASMINE: You already have the\n"
 	.string "MINERALBADGE.$"
+
+@ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
+@ Crystal's events for OlivineGym, translated by tools/ditto/import_crystal_events.py.
+
+OlivineGym_MapScripts::
+	.byte 0
+
+@ Project Ditto placeholder: needs hand script (depends on story state: checkevent; Crystal OlivineGymGuideScript)
+OlivineGym_GuideScript::
+	msgbox OlivineGym_GuideText_Placeholder, MSGBOX_NPC
+	end
+
+@ Project Ditto placeholder: needs hand script (depends on story state: checkflag; Crystal OlivineGymStatue)
+OlivineGym_Statue::
+	end
+
+OlivineGym_GuideText_Placeholder:
+	.string "JASMINE uses the newly discovered\n"
+	.string "steel-type.$"
+@ END ditto:import_crystal_events

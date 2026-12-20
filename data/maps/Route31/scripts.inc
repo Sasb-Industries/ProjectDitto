@@ -1,2 +1,70 @@
+@ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
+@ Crystal's events for Route31, translated by tools/ditto/import_crystal_events.py.
+@ Crystal map callback not ported: MAPCALLBACK_NEWMAP, Route31CheckMomCallCallback
+
 Route31_MapScripts::
 	.byte 0
+
+@ Project Ditto placeholder: needs hand script (gives or checks items: verbosegiveitem; Crystal Route31MailRecipientScript)
+Route31_MailRecipientScript::
+	msgbox Route31_Text_Route31SleepyMan_Placeholder, MSGBOX_NPC
+	end
+
+Route31_YoungsterScript::
+	msgbox Route31_YoungsterText, MSGBOX_NPC
+	end
+
+@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerBugCatcherWade1)
+Route31_TrainerBugCatcherWade1::
+	msgbox Route31_BugCatcherWade1SeenText_Placeholder, MSGBOX_NPC
+	end
+
+Route31_CooltrainerMScript::
+	msgbox Route31_CooltrainerMText, MSGBOX_NPC
+	end
+
+@ Project Ditto placeholder: needs hand script (fruit tree: fruittree FRUITTREE_ROUTE_31; Crystal Route31FruitTree)
+Route31_FruitTree::
+	end
+
+Route31_Potion::
+	finditem ITEM_POTION
+	end
+
+Route31_PokeBall::
+	finditem ITEM_POKE_BALL
+	end
+
+Route31_Sign::
+	msgbox Route31_SignText, MSGBOX_SIGN
+	end
+
+Route31_DarkCaveSign::
+	msgbox Route31_DarkCaveSignText, MSGBOX_SIGN
+	end
+
+Route31_Text_Route31SleepyMan_Placeholder:
+	.string "… Hnuurg… Huh?$"
+
+Route31_YoungsterText:
+	.string "I found a good POKéMON in DARK CAVE.\p"
+	.string "I'm going to raise it to take on\n"
+	.string "FALKNER.\p"
+	.string "He's the leader of VIOLET CITY's GYM.$"
+
+Route31_BugCatcherWade1SeenText_Placeholder:
+	.string "I caught a bunch of POKéMON. Let me\n"
+	.string "battle with you!$"
+
+Route31_CooltrainerMText:
+	.string "DARK CAVE…\p"
+	.string "If POKéMON could light it up, I'd explore\n"
+	.string "it.$"
+
+Route31_SignText:
+	.string "ROUTE 31 VIOLET CITY - CHERRYGROVE\n"
+	.string "CITY$"
+
+Route31_DarkCaveSignText:
+	.string "DARK CAVE$"
+@ END ditto:import_crystal_events

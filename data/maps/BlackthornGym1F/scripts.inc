@@ -1,5 +1,3 @@
-BlackthornGym1F_MapScripts::
-	.byte 0
 
 @ Project Ditto placeholder: CLAIR hands over the RISINGBADGE with no battle.
 @ Replace with the real gym battle (trainerbattle_single + defeated script).
@@ -36,3 +34,48 @@ BlackthornGym1F_Text_Clair_ReceivedBadge:
 BlackthornGym1F_Text_Clair_HaveBadge:
 	.string "CLAIR: You already have the\n"
 	.string "RISINGBADGE.$"
+
+@ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
+@ Crystal's events for BlackthornGym1F, translated by tools/ditto/import_crystal_events.py.
+@ Crystal map callback not ported: MAPCALLBACK_TILES, BlackthornGym1FBouldersCallback
+
+BlackthornGym1F_MapScripts::
+	.byte 0
+
+@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerCooltrainermMike)
+BlackthornGym1F_TrainerCooltrainermMike::
+	msgbox BlackthornGym1F_CooltrainermMikeSeenText_Placeholder, MSGBOX_NPC
+	end
+
+@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerCooltrainermPaul)
+BlackthornGym1F_TrainerCooltrainermPaul::
+	msgbox BlackthornGym1F_CooltrainermPaulSeenText_Placeholder, MSGBOX_NPC
+	end
+
+@ Project Ditto placeholder: needs hand script (trainer (phase 2); Crystal TrainerCooltrainerfLola)
+BlackthornGym1F_TrainerCooltrainerfLola::
+	msgbox BlackthornGym1F_CooltrainerfLolaSeenText_Placeholder, MSGBOX_NPC
+	end
+
+@ Project Ditto placeholder: needs hand script (depends on story state: checkevent; Crystal BlackthornGymGuideScript)
+BlackthornGym1F_BlackthornGymGuideScript::
+	msgbox BlackthornGym1F_BlackthornGymGuideText_Placeholder, MSGBOX_NPC
+	end
+
+@ Project Ditto placeholder: needs hand script (depends on story state: checkflag; Crystal BlackthornGymStatue)
+BlackthornGym1F_BlackthornGymStatue::
+	end
+
+BlackthornGym1F_CooltrainermMikeSeenText_Placeholder:
+	.string "My chance of losing? Not even one\n"
+	.string "percent!$"
+
+BlackthornGym1F_CooltrainermPaulSeenText_Placeholder:
+	.string "Your first battle against dragons?$"
+
+BlackthornGym1F_CooltrainerfLolaSeenText_Placeholder:
+	.string "Dragons are sacred POKéMON.$"
+
+BlackthornGym1F_BlackthornGymGuideText_Placeholder:
+	.string "Yo! CHAMP in making!$"
+@ END ditto:import_crystal_events
