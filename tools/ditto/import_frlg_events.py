@@ -96,8 +96,11 @@ STANDIN_HEADER = REPO / "include/constants/ditto_kanto_trainers_standin.h"
 HEAL_JSON = REPO / "src/data/heal_locations.json"
 KANTO_FLAG_BUDGET = 1024
 STANDIN_TRAINER = "TRAINER_GRUNT_UNUSED"
-# FireRed lets the player name the rival; here the Kanto rival is called this.
-RIVAL_NAME = "BLUE"
+# FireRed's {RIVAL} is the Kanto rival, whom the player names. This engine's {RIVAL} is the
+# Hoenn rival, so it becomes {KANTO_RIVAL} (the saved name); on a tree without that
+# placeholder in charmap.txt it falls back to the default name.
+KANTO_RIVAL = "{KANTO_RIVAL}"
+RIVAL_FALLBACK = "BLUE"
 TEXT_WIDTH = 208  # pixels of text on one line of the field message box
 
 # Hand-written placeholders that stand in for a FireRed NPC:
@@ -296,6 +299,7 @@ class Charmap:
 
     def width(self, line):
         line = line.replace("{PLAYER}", "WWWWWWW")  # 7 letters, the longest name
+        line = line.replace("{KANTO_RIVAL}", "WWWWWWW")
         line = re.sub(r"\{STR_VAR_\d\}", "WWWWWWWWWW", line)
         line = re.sub(r"\{[^}]*\}", "", line)
         return sum(self.widths.get(ch, 6) for ch in line)
@@ -307,7 +311,7 @@ STRIP_CODES = re.compile(r"\{(?:COLOR|SHADOW|COLOR_HIGHLIGHT_SHADOW) [A-Z_]+\}|\
 
 def convert_string(s, charmap, problems):
     s = STRIP_CODES.sub("", s)
-    s = s.replace("{RIVAL}", RIVAL_NAME).replace("{LEFT_PAREN}", "(").replace("{RIGHT_PAREN}", ")")
+    s = s.replace("{RIVAL}", KANTO_RIVAL if "KANTO_RIVAL" in charmap.names else RIVAL_FALLBACK).replace("{LEFT_PAREN}", "(").replace("{RIGHT_PAREN}", ")")
     s = s.replace("‥", "..")
 
     def code(m):
@@ -373,6 +377,8 @@ def load_trainer_map():
     if not (REPO / "tools/ditto/frlg_trainer_map.py").exists():
         return None
     mod = importlib.import_module("frlg_trainer_map")
+    if isinstance(getattr(mod, "FRLG_TRAINERS", None), dict):
+        return mod.FRLG_TRAINERS
     for value in vars(mod).values():
         if isinstance(value, dict) and value and all(isinstance(k, str) and k.startswith("TRAINER_") for k in value):
             vals = [v for v in value.values() if isinstance(v, str)]
