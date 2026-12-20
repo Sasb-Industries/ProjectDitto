@@ -115,6 +115,24 @@ SeafoamIslands_B3F_Movement_RideCurrentClose::
 	walk_fast_down
 	step_end
 
+@ Project Ditto departure from FireRed (decided 2026-12-20): FireRed's fast current ends in a pocket the
+@ player can never leave (still water at (25..26,18), then the waterfall chute below). Here, while the
+@ current runs, arriving on (25,18) or (26,18) (the first non-current tile of the stream, whichever way the
+@ player got onto it: from (28,12)/(27,13), or along row 13 from (20,10)) carries them on down to B4F,
+@ exactly as for a player who fell in at (23,9)/(24,9): VAR_KANTO_STORY_SEAFOAM_B4F_SCENE = 1 and
+@ warp to B4F (27,21), where the existing scene rides the current up onto land. Forced movement runs no
+@ step triggers, but the stream's last tile is not a current, so the step that lands on it does.
+@ With the dam in (FLAG_KANTO_STORY_STOPPED_SEAFOAM_B3F_CURRENT) nothing happens.
+SeafoamIslands_B3F_EventScript_CurrentCarriesDown::
+	goto_if_set FLAG_KANTO_STORY_STOPPED_SEAFOAM_B3F_CURRENT, SeafoamIslands_B3F_EventScript_CurrentCarriesDownEnd
+	lockall
+	setvar VAR_KANTO_STORY_SEAFOAM_B4F_SCENE, 1
+	warp MAP_SEAFOAM_ISLANDS_B4F, 27, 21
+	waitstate
+	releaseall
+SeafoamIslands_B3F_EventScript_CurrentCarriesDownEnd::
+	end
+
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for SeafoamIslands_B3F, translated by tools/ditto/import_frlg_events.py.
 @ FireRed map scripts not ported (story state): MAP_SCRIPT_ON_TRANSITION SeafoamIslands_B3F_OnTransition; MAP_SCRIPT_ON_FRAME_TABLE SeafoamIslands_B3F_OnFrame

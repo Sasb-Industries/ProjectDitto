@@ -1,0 +1,52 @@
+-- Seafoam Islands B3F, east way onto the fast current: a departure from FireRed (decided 2026-12-20).
+-- In FireRed the current from the south-east chamber's water at (27,13) west onto (26,13) runs south down
+-- x = 26 into a pocket (25..26,18..22) the player can never leave. Here, while the current runs, it carries
+-- the player on down to B4F, to the same place and the same way as a player who fell in at (23,9) (B4F (27,21),
+-- ridden up onto the east lake). The player then goes on from there: surfs ashore at (30,5).
+local function p() local x, y = pos(); return x .. "," .. y end
+
+test(function()
+    local ref = kseaFallInEnd()
+    log("fall-in reference: map " .. ref.map .. " at " .. ref.x .. "," .. ref.y .. " surfing " .. tostring(ref.surfing))
+    expect(ref.map == C.MAP_SEAFOAM_ISLANDS_B4F and ref.control, "the reference fall-in ends on B4F in control")
+
+    kseaStart()
+    warp(C.MAP_SEAFOAM_ISLANDS_B3F, 28, 11)
+    expect(surfon(KEY.DOWN), "started Surf from (28,11) " .. where())
+    log("on water at " .. p())
+    step(KEY.DOWN)
+    step(KEY.LEFT)
+    step(KEY.LEFT)
+    local m0 = map()
+    expect(leftmap(m0, 600) and map() == C.MAP_SEAFOAM_ISLANDS_B4F, "the current carried the player down to B4F " .. where())
+    shot("ksea_current_east_1_b4f")
+    wait(200)
+    local e = kseaCurrentEnd()
+    log("ended at " .. e.map .. " " .. e.x .. "," .. e.y .. " surfing " .. tostring(e.surfing) .. " control " .. tostring(e.control))
+    expect(e.control, "the player has control again " .. where())
+    expect(e.map == ref.map and e.x == ref.x and e.y == ref.y, "same place as after falling in (" .. e.x .. "," .. e.y .. " vs " .. ref.x .. "," .. ref.y .. ")")
+    expect(e.surfing == ref.surfing, "same surf state as after falling in")
+    expect(not flag(C.FLAG_KANTO_STORY_STOPPED_SEAFOAM_B3F_CURRENT), "B3F's current is not marked stopped")
+    expect(var(C.VAR_KANTO_STORY_SEAFOAM_B4F_SCENE) == 0, "B4F's scene var is back at 0")
+    -- and on from there: ride back up the current is not forced; surf to the north shore and go ashore at (30,5)
+    local ok = goany(30, 5)
+    log("went on to " .. p() .. " " .. tostring(ok))
+    shot("ksea_current_east_2_onward")
+    expect(map() == C.MAP_SEAFOAM_ISLANDS_B4F, "still on B4F, free to move " .. where())
+    local x2, y2 = pos()
+    expect(ok and x2 == 30 and y2 == 5 and not surfing(), "the player can go on from the landing: got ashore at (30,5), above the stairs (now at " .. p() .. ")")
+
+    -- with the dam in (both boulders in B3F's holes) there is no current: the same water is still and nothing happens (the stopped layout has no pocket below it either)
+    kseaStart()
+    clearflag(C.FLAG_KANTO_HIDE_SEAFOAM_B3F_BOULDER_1)
+    clearflag(C.FLAG_KANTO_HIDE_SEAFOAM_B3F_BOULDER_2)
+    warp(C.MAP_SEAFOAM_ISLANDS_B3F, 28, 11)
+    wait(60)
+    expect(flag(C.FLAG_KANTO_STORY_STOPPED_SEAFOAM_B3F_CURRENT), "the dam is in")
+    expect(surfon(KEY.DOWN), "started Surf from (28,11) " .. where())
+    local reached = go(26, 14)
+    wait(120)
+    log("dam in: went to (26,14) " .. tostring(reached) .. ", now " .. p())
+    shot("ksea_current_east_3_dam")
+    expect(reached and map() == C.MAP_SEAFOAM_ISLANDS_B3F, "with the dam in the player surfs down x = 26 and is not carried off B3F " .. where())
+end)

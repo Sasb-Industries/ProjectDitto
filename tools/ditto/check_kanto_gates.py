@@ -148,6 +148,10 @@ DAM_FLOORS = {"SeafoamIslands_B3F": "LAYOUT_SEAFOAM_ISLANDS_B3F_CURRENT_STOPPED"
 # unless the dam is in (SeafoamIslands_B3F scripts, EnterByFalling).
 FALL_TILES = {("SeafoamIslands_B3F", 23, 9), ("SeafoamIslands_B3F", 24, 9)}
 FALL_LANDING = ("SeafoamIslands_B4F", 27, 21)
+# Seafoam B3F (a departure from FireRed, decided 2026-12-20): FireRed's fast current ends in a pocket the player can
+# never leave. Here, with the current running, landing on its last tiles (25..26,18) carries the player on down to B4F,
+# to the same place as the fall-in above (SeafoamIslands_B3F's CurrentCarriesDown coord events; tests ksea_b3f_current_*).
+CURRENT_END_TILES = {("SeafoamIslands_B3F", 25, 18), ("SeafoamIslands_B3F", 26, 18)}
 
 
 class World:
@@ -1011,6 +1015,8 @@ class Search:
             e, p, _ = chk
             m, x, y = m2, x2, y2
             steps_note = steps_note or "slide"
+        if not m.suffix and (m.name, x, y) in CURRENT_END_TILES:
+            return [(self.landing(self.w.by_name[FALL_LANDING[0]], *FALL_LANDING[1:]), (steps_note + " current ride").strip())]
         return [((m.id, x, y, e, p), steps_note)]
 
     # -- the search -----------------------------------------------------------------------
@@ -1756,8 +1762,9 @@ def cmd_trapped(world, args):
 
 
 def self_check_trapped(world, check):
-    """--trapped: the Seafoam B3F pocket the in-game tests prove (kgate_seafoam_b3f_pocket, ktrap_seafoam_b3f_west), and nothing else
-    from the point the player has Cut, Surf and Rock Smash (the HMs this game hands over on arrival)."""
+    """--trapped: nothing is trapped anywhere in Kanto, from the point the player has Cut, Surf and Rock Smash (the HMs
+    this game hands over on arrival). FireRed's Seafoam B3F current pocket (25..26,18..22), proved by the in-game tests
+    that are now ksea_b3f_current_east/west, is gone: the current carries the player down to B4F (CURRENT_END_TILES)."""
     safe = {(world.by_name[START[0]].id, START[1], START[2]), (world.by_name[START_SEA[0]].id, START_SEA[1], START_SEA[2])}
     centers = {m.id for m in world.maps.values() if m.name.endswith("PokemonCenter_1F")}
     ok = True
@@ -1766,17 +1773,13 @@ def self_check_trapped(world, check):
         nonlocal ok
         check(name, cond, detail)
         ok &= bool(cond)
-    pocket = {("SeafoamIslands_B3F", 25, 18), ("SeafoamIslands_B3F", 26, 18), ("SeafoamIslands_B3F", 25, 22), ("SeafoamIslands_B3F", 26, 22)}
     for fr in (False, True):
         mode = "FireRed HMs" if fr else "this game's HMs"
-        got = {}
         for name in ("brock", "surge", "koga", "card_key", "silph", "blaine"):
             s = run_state(world, name, fr)
-            got[name] = {(mn, x, y) for c in find_trapped(world, s, safe, centers) for mn, ts in c["tiles"].items() for (x, y) in ts}
-        chk(f"trapped ({mode}): nothing trapped before silph", not any(got[n] for n in ("brock", "surge", "koga", "card_key")))
-        for n in ("silph", "blaine"):
-            chk(f"trapped ({mode}, {n}): Seafoam B3F (25..26,18) and (25..26,22) are enter-but-never-leave, on that floor alone",
-                  pocket <= got[n] and {g[0] for g in got[n]} == {"SeafoamIslands_B3F"}, f"{len(got[n])} tiles")
+            got = find_trapped(world, s, safe, centers)
+            chk(f"trapped ({mode}, {name}): no enter-but-never-leave tiles (Seafoam B3F's current leads on to B4F)", not got,
+                f"{sum(len(c['states']) for c in got)} states")
     return ok
 
 

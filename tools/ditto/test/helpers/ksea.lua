@@ -55,3 +55,20 @@ function kseaCurrentTiles()
     end
     return n
 end
+
+-- What a player who falls in from B2F's hole at (23,9) ends up with on B4F once the current has carried them
+-- and they have control again: {map, x, y, surfing}. kseaCurrentEnd() reads the same things for a player who
+-- got onto B3F's current by surfing, so a test can compare the two.
+function kseaCurrentEnd()
+    local x, y = pos()
+    return {map = map(), x = x, y = y, surfing = surfing(), control = hascontrol()}
+end
+
+function kseaFallInEnd()
+    kseaStart()
+    warp(C.MAP_SEAFOAM_ISLANDS_B3F, 23, 9)
+    local m0 = map()
+    leftmap(m0, 900)
+    wait(200)
+    return kseaCurrentEnd()
+end
