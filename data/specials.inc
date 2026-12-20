@@ -551,3 +551,5 @@ gSpecials::
 	def_special NameKantoRival, waitstate=1
 	def_special DittoSetSeenMon
 	def_special StartMarowakBattle, waitstate=1 @ Project Ditto: FireRed's Marowak ghost
+	def_special DittoForcePlayerToStartSurfing @ Project Ditto: Seafoam Islands currents
+	def_special DittoCurrentDumpsPlayerOnLand

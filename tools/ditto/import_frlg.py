@@ -115,6 +115,12 @@ WEATHER = {"WEATHER_FOG_HORIZONTAL": "WEATHER_FOG_HORIZONTAL"}
 # line at (1-2, 32-33) lets the player surf west onto Route21_TidalIsle, a
 # hand-made map outside the Kanto groups that holds the Tidal Hollow cave mouth.
 WATER_ROUTE21 = 0x12B | (1 << 12)  # Kanto sea water, no collision, elevation 1
+# Layouts no imported map points at, but a script switches to with setmaplayoutindex.
+EXTRA_LAYOUTS = (
+    "LAYOUT_SEAFOAM_ISLANDS_B3F_CURRENT_STOPPED",  # the fast current stopped (boulders in both holes)
+    "LAYOUT_SEAFOAM_ISLANDS_B4F_CURRENT_STOPPED",
+)
+
 TILE_PATCHES = {  # layout id -> [((x, y), raw map.bin value)]
     "LAYOUT_ROUTE21_NORTH": [((x, y), WATER_ROUTE21) for y in (32, 33) for x in (1, 2)],
 }
@@ -480,7 +486,7 @@ def main():
     em_layout_dirs = {Path(l["blockdata_filepath"]).parent.name for l in em_layouts["layouts"]
                       if l["id"] not in ours_layout_ids}
 
-    used_layouts = {m["layout"] for m in fr_maps.values()}
+    used_layouts = {m["layout"] for m in fr_maps.values()} | set(EXTRA_LAYOUTS)
     layout_id, layout_dir = {}, {}
     for lid in used_layouts:
         l = fr_layouts[lid]

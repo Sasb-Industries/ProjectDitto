@@ -1,4 +1,5 @@
 #include "global.h"
+#include "ditto_boulders.h"
 #include "main.h"
 #include "bike.h"
 #include "event_data.h"
@@ -832,8 +833,12 @@ static bool8 TryPushBoulder(s16 x, s16 y, u8 direction)
             x = gObjectEvents[objectEventId].currentCoords.x;
             y = gObjectEvents[objectEventId].currentCoords.y;
             MoveCoords(direction, &x, &y);
-            if (GetCollisionAtCoords(&gObjectEvents[objectEventId], x, y, direction) == COLLISION_NONE
-             && MetatileBehavior_IsNonAnimDoor(MapGridGetMetatileBehaviorAt(x, y)) == FALSE)
+            // Project Ditto: boulders fall through holes (as FireRed's MB_FALL_WARP check does, the
+            // hole tile's own collision is not looked at, only whether something stands on it)
+            if ((GetCollisionAtCoords(&gObjectEvents[objectEventId], x, y, direction) == COLLISION_NONE
+              && MetatileBehavior_IsNonAnimDoor(MapGridGetMetatileBehaviorAt(x, y)) == FALSE)
+             || (DittoBoulderCanEnterHole(&gObjectEvents[objectEventId], x, y)
+              && GetObjectEventIdByXY(x, y) == OBJECT_EVENTS_COUNT))
             {
                 StartStrengthAnim(objectEventId, direction);
                 return TRUE;
@@ -1605,6 +1610,7 @@ static bool8 PushBoulder_End(struct Task *task, struct ObjectEvent *player, stru
         ObjectEventClearHeldMovementIfFinished(boulder);
         gPlayerAvatar.preventStep = FALSE;
         UnlockPlayerFieldControls();
+        DittoBoulderCheckFall(boulder);
         DestroyTask(FindTaskIdByFunc(Task_PushBoulder));
     }
     return FALSE;
@@ -1732,6 +1738,19 @@ static void CreateStopSurfingTask(u8 direction)
     taskId = CreateTask(Task_StopSurfingInit, 0xFF);
     gTasks[taskId].data[0] = direction;
     Task_StopSurfingInit(taskId);
+}
+
+// Project Ditto: FireRed's Seafoam Islands currents (B3F, B4F) carry the player in surfing and
+// dump them back on land.
+void DittoForcePlayerToStartSurfing(void)
+{
+    SetPlayerAvatarTransitionFlags(PLAYER_AVATAR_FLAG_SURFING);
+}
+
+void DittoCurrentDumpsPlayerOnLand(void)
+{
+    if (gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_SURFING)
+        CreateStopSurfingTask(DIR_NORTH);
 }
 
 static void Task_StopSurfingInit(u8 taskId)
