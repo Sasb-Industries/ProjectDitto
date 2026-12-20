@@ -97,10 +97,6 @@ Merged into `kanto-first-visit` so far (each built, importer re-run a no-op, ful
 15. Route 23 badge guards (the Volcano Badge guard was moved to (12,61) to clear the Rock Climb landing), Victory Road boulders.
 16. Cerulean Cave guard and Mewtwo.
 
-## Known bug being fixed
-
-- **Seafoam B3F softlock** (found 2026-12-20 by the gate checker, proved by test `kgate_seafoam_b3f_pocket`). Surfing from the south-east chamber onto the current at (26,13) carries the player into a pocket at (25–26,18–22) with no way out while the current runs. Being checked against FireRed and fixed.
-
 ## Decisions waiting on Sasha
 
 **Decided 2026-12-20, being built overnight:** close Kanto's main order gaps; a player home in Pallet (blackout respawn there; who stands in for Mom still open); Seafoam's boulder puzzle on the first visit; next big piece is Johto's people and items (Crystal's NPCs, signs, items, trainers, wild Pokémon). See design.md.
@@ -115,6 +111,7 @@ Merged into `kanto-first-visit` so far (each built, importer re-run a no-op, ful
   - **Boss teams.** Leaders keep Crystal's 2–4 Pokémon (Kanto's have 4–6): pad them? The rival's best is one level over the trainer band, Rocket executives sit at the gym-ace level, Red stays at Lv 100. All in `johto_trainer_teams.py`.
   - **Stand-in sprites.** Crystal's NPCs use the nearest existing sprite; Pokémon seen on the map (Gyarados, the starters and so on) are the worst fits.
 - **Review the order blockers** (merged 2026-12-20; table in [kanto_gates.md](kanto_gates.md), "Blockers added 2026-12-20"). Hikers on Route 2 at both ways into Diglett's Cave and a camper on Route 9, until the Thunder Badge; fishermen and net boats on Route 12 until the Snorlax is gone; boats in Route 10's channel until the Soul Badge. Three small leftovers need a call: Vermilion Gym can be entered before the S.S. Anne (its cut tree needs one more blocker); the Flash aide's house on Route 2 is reachable early; so is the Super Rod house on Route 12 (shutting it takes about 12 objects).
+- **Seafoam B3F trap** (found 2026-12-20 by the gate checker; test `kgate_seafoam_b3f_pocket`). Surfing from the south-east chamber onto the current at (26,13) carries the player into a pocket at (25–26,18–22) that cannot be left while the current runs, short of Escape Rope, Dig or blacking out. A static comparison shows FireRed has the same trap (identical layout, tile behaviours, warps and scripts; not run on a FireRed ROM). Keep it as FireRed has it, or depart: a warp at the chute's bottom to B4F, or make the pocket escapable?
 - **Strength at Seafoam.** Strength needs Koga's badge, but the sea opens at Silph Co., so a player can reach Seafoam before they can push its boulders. The crossing works without the puzzle. Leave it, or change something?
 - **The Pallet home's stand-in for Mom** (merged 2026-12-20). A placeholder woman stands where FireRed's Mom does and heals the party. Who is she, and what does she say? The text still reads "MOM:" and uses FireRed's lines ("All boys leave home someday…"), which do not fit a Hoenn trainer who arrived by sea.
 

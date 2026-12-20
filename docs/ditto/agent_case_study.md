@@ -59,6 +59,7 @@ One row per task. "First pass" means merged without the lead changing the worker
 | J2 | Sonnet | S4 | Johto trainers phase 2: trainer data importer, real placed trainers, Crystal battle music | 137 | $5.65 | no | one send-back | merged; its work made the Kanto trainer importer renumber classes on re-run (run-order dependence); fixed in 16 calls after one message; the lead fixed the same class of fault in the wild importers |
 | D1 | Sonnet | S3 | Draft the Johto scripting brief: inventory, area split, gates on arrival, questions (documents and two small tools) | 68 | $3.65 | yes | none | merged; reused the gate checker's search on Johto unprompted and found the Dark Cave back door (188 vs 55 maps); 24 questions with options, none decided |
 | K3 | Sonnet | S4 | Gate checker catch-up: model scripted doors, elevators, switches, Seafoam; spinner balls | 107 | $4.79 | yes | none | merged; 57 self-checks; scanned its own model for enter-but-never-leave tiles unprompted and found a real softlock in Seafoam B3F, proved in the emulator |
+| F1 | Sonnet | S2 | Fix the Seafoam B3F softlock faithfully to FireRed | 20 | $0.58 | yes | none | no code change: showed with a byte-level comparison that FireRed has the same trap and stopped, as the brief's stop rule said, leaving the choice to Sasha (third time a worker refuted the lead's hypothesis) |
 
 ## Running totals (2026-12-19, end of the first night's merges)
 
