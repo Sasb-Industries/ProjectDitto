@@ -215,8 +215,8 @@ function test(body)
             local ok, err = coroutine.resume(co)
             if not ok then failures = failures + 1; log("FAIL error: " .. tostring(err)) end
         end
-        if coroutine.status(co) == "dead" or frames > 60 * 60 * 10 then
-            if frames > 60 * 60 * 10 then failures = failures + 1; log("FAIL timed out") end
+        if coroutine.status(co) == "dead" or frames > (MAX_FRAMES or 60 * 60 * 10) then
+            if frames > (MAX_FRAMES or 60 * 60 * 10) then failures = failures + 1; log("FAIL timed out") end
             log("DONE failures=" .. failures)
             os.exit(failures == 0 and 0 or 1)
         end

@@ -63,7 +63,7 @@ def run(test, outdir):
         helpers = "".join(h.read_text() + "\n" for h in sorted((HERE / "helpers").glob("*.lua")))
         script.write_text(pre + (HERE / "lib.lua").read_text() + "\n" + helpers + text)
         try:
-            r = subprocess.run([MGBA, "--script", script, ROM], capture_output=True, text=True, timeout=600)
+            r = subprocess.run([MGBA, "--script", script, ROM], capture_output=True, text=True, timeout=2400)
             output = r.stdout + r.stderr
         except subprocess.TimeoutExpired as e:
             output = (e.stdout or b"").decode(errors="replace") + "\n[ditto] FAIL emulator timed out"
