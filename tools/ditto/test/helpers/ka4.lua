@@ -76,3 +76,28 @@ function ka4WalkFighting(tx, ty, tries)
     local x, y = pos()
     return x == tx and y == ty, fights
 end
+
+-- Sets the player's money and coins (encrypted with the save's key, as ktrMoney() reads).
+function ka4SetMoney(n)
+    local sb1 = emu:read32(SYM.gSaveBlock1Ptr)
+    emu:write32(sb1 + 0x490, n ~ emu:read32(emu:read32(SYM.gSaveBlock2Ptr) + 0xAC))
+end
+function ka4SetCoins(n)
+    local sb1 = emu:read32(SYM.gSaveBlock1Ptr)
+    emu:write16(sb1 + 0x494, n ~ (emu:read32(emu:read32(SYM.gSaveBlock2Ptr) + 0xAC) & 0xFFFF))
+end
+
+-- The metatile id at (x, y) on the current map (low 10 bits of the live grid value).
+function ka4Metatile(x, y)
+    local v = keTile(x, y)
+    return v and (v & 0x3FF)
+end
+
+-- Opens a script menu (multichoice or yes/no) by pressing A, moves the cursor down n
+-- times and picks. Returns false if no menu opened.
+function ka4Pick(n)
+    if not untilmenu() then return false end
+    for _ = 1, n do press(KEY.DOWN, 1, 8) end
+    hold(KEY.A, 4); wait(30)
+    return true
+end
