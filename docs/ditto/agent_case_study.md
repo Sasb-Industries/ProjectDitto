@@ -58,6 +58,7 @@ One row per task. "First pass" means merged without the lead changing the worker
 | E1 | Sonnet | S4+ | End-to-end playthrough of the whole first visit in one game (8 chained tests, no flag setting) | 412 | $13.81 | yes | none | merged; 3 h 47 min, the longest and costliest Sonnet task; built its own cross-map router; survived a merge onto a much-changed ROM (136/136) |
 | J2 | Sonnet | S4 | Johto trainers phase 2: trainer data importer, real placed trainers, Crystal battle music | 137 | $5.65 | no | one send-back | merged; its work made the Kanto trainer importer renumber classes on re-run (run-order dependence); fixed in 16 calls after one message; the lead fixed the same class of fault in the wild importers |
 | D1 | Sonnet | S3 | Draft the Johto scripting brief: inventory, area split, gates on arrival, questions (documents and two small tools) | 68 | $3.65 | yes | none | merged; reused the gate checker's search on Johto unprompted and found the Dark Cave back door (188 vs 55 maps); 24 questions with options, none decided |
+| K3 | Sonnet | S4 | Gate checker catch-up: model scripted doors, elevators, switches, Seafoam; spinner balls | 107 | $4.79 | yes | none | merged; 57 self-checks; scanned its own model for enter-but-never-leave tiles unprompted and found a real softlock in Seafoam B3F, proved in the emulator |
 
 ## Running totals (2026-12-19, end of the first night's merges)
 
