@@ -109,6 +109,8 @@
 #define FLAG_KANTO_STORY_REVIVED_DOME           KANTO_STORY_FLAG(265) // FireRed's FLAG_REVIVED_DOME: the Dome Fossil has been revived (Kabuto given)
 #define FLAG_KANTO_STORY_REVIVED_AMBER          KANTO_STORY_FLAG(266) // FireRed's FLAG_REVIVED_AMBER: the Old Amber has been revived (Aerodactyl given)
 #define FLAG_KANTO_STORY_MANSION_SWITCH_STATE   KANTO_STORY_FLAG(256) // FireRed's FLAG_POKEMON_MANSION_SWITCH_STATE: the statue switch is on
+#define FLAG_KANTO_STORY_STOPPED_SEAFOAM_B3F_CURRENT KANTO_STORY_FLAG(270) // FireRed's FLAG_STOPPED_SEAFOAM_B3F_CURRENT: both boulders are in B3F's holes, the current is still
+#define FLAG_KANTO_STORY_STOPPED_SEAFOAM_B4F_CURRENT KANTO_STORY_FLAG(271) // FireRed's FLAG_STOPPED_SEAFOAM_B4F_CURRENT: both boulders are in B4F's holes, the current is still
 
 // Saved vars, from the 64 at DITTO_VARS_START. Kanto's hand scripts own the first 32.
 // ---- Shared (0-3) ----
@@ -129,5 +131,6 @@
 // Area 7 vars (28-31)
 #define VAR_KANTO_STORY_FOSSIL_STATE            (DITTO_VARS_START + 28) // FireRed's REVIVE_STATE: 0 nothing at the machine, 1 reviving (visit the lab entrance to finish), 2 ready
 #define VAR_KANTO_STORY_FOSSIL_WHICH            (DITTO_VARS_START + 29) // FireRed's WHICH_FOSSIL: 1 Helix, 2 Dome, 3 Old Amber
+#define VAR_KANTO_STORY_SEAFOAM_B4F_SCENE      (DITTO_VARS_START + 30) // FireRed's VAR_MAP_SCENE_SEAFOAM_ISLANDS_B4F: 1 carried in from B3F by the current (ride it, then 0)
 
 #endif // GUARD_CONSTANTS_DITTO_KANTO_STORY_H
