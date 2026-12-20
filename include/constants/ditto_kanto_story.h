@@ -21,6 +21,10 @@
 #define FLAG_KANTO_STORY_HIDE_SEA_BLOCKADE      KANTO_STORY_FLAG(3)  // hide flag for the Rocket blockade objects (set with SILPH_CLEARED)
 
 // ---- Area 1: arrival, Pallet, Oak's lab, Route 1, Viridian, Route 22, Route 2, Viridian Forest, Pewter (16-55) ----
+#define FLAG_KANTO_STORY_BOULDER_GUARD_OK       KANTO_STORY_FLAG(16) // Route 22 north gate guard has seen the BOULDERBADGE
+#define FLAG_KANTO_STORY_HIDE_VIRIDIAN_GARDENER KANTO_STORY_FLAG(18) // hide flag: the garden blocker in Viridian (set when the parcel is delivered)
+#define FLAG_KANTO_STORY_GOT_TM39_FROM_BROCK    KANTO_STORY_FLAG(17) // Pewter Gym: Brock's TM39 Rock Tomb
+#define FLAG_KANTO_STORY_GOT_ROUTE1_POTION      KANTO_STORY_FLAG(19) // Route 1: the Poke Mart clerk's free Potion
 
 // ---- Area 2: Route 3, Mt. Moon, Route 4, Cerulean, Routes 24-25, Bill (56-95) ----
 // Area 2's vars (8-11) are listed here with its flags:
@@ -57,6 +61,7 @@
 #define FLAG_KANTO_STORY_MAROWAK_CALMED         KANTO_STORY_FLAG(136) // FireRed VAR_MAP_SCENE_POKEMON_TOWER_6F: the Marowak ghost is laid to rest
 
 // ---- Area 5: Routes 12-18, Fuchsia, Safari Zone (176-215) ----
+#define FLAG_KANTO_STORY_GOT_TM06_FROM_KOGA     KANTO_STORY_FLAG(176)  // FireRed's FLAG_GOT_TM06_FROM_KOGA (not in the generated flags)
 
 // ---- Area 6: Saffron, Silph Co. (216-255) ----
 // FireRed's Silph Co. card-key door flags (FLAG_SILPH_*_DOOR*), set when a door has been opened.
@@ -97,7 +102,17 @@
 // Saved vars, from the 64 at DITTO_VARS_START. Kanto's hand scripts own the first 32.
 // ---- Shared (0-3) ----
 #define VAR_KANTO_STARTER                       (DITTO_VARS_START + 0)  // 0 none, 1 Bulbasaur, 2 Squirtle, 3 Charmander
-// ---- Area 1 (4-7) ---- Area 2 (8-11) ---- Area 3 (12-15) ---- Area 4 (16-19) ----
+// ---- Area 1 (4-7) ----
+#define VAR_KANTO_OAKS_LAB_SCENE                (DITTO_VARS_START + 4)  // see below
+#define VAR_KANTO_PEWTER_SCENE                  (DITTO_VARS_START + 5)  // 0 gym guide stops you going east, 1 Brock beaten: aide waits, 2 done
+#define VAR_KANTO_PEWTER_MUSEUM_SCENE           (DITTO_VARS_START + 6)  // 1 paid the museum fee (reset on entering Pewter)
+#define KANTO_STARTER_BULBASAUR                 1  // values of VAR_KANTO_STARTER
+#define KANTO_STARTER_SQUIRTLE                  2
+#define KANTO_STARTER_CHARMANDER                3
+// VAR_KANTO_OAKS_LAB_SCENE: 0 not met Oak, 2 choosing a starter, 3 starter chosen (rival battle
+// on the way out), 4 rival beaten, 5 has Oak's Parcel, 6 parcel delivered and Pokedex upgraded,
+// 7 rival beaten on Route 22 (first visit).
+// ---- Area 2 (8-11) ---- Area 3 (12-15) ---- Area 4 (16-19) ----
 // ---- Area 5 (20-23) ---- Area 6 (24-27) ---- Area 7 (28-31) ----
 
 #endif // GUARD_CONSTANTS_DITTO_KANTO_STORY_H

@@ -90,9 +90,9 @@ BEHAVIOR_OVERRIDES = {
     "MB_CAVE_DOOR": "MB_NON_ANIMATED_DOOR",
     "MB_REGULAR_WARP": "MB_AQUA_HIDEOUT_WARP",
     "MB_FALL_WARP": "MB_NON_ANIMATED_DOOR",
-    # Spinner tiles (Rocket Hideout, Viridian Gym) need engine support we do not have.
-    **{f"MB_SPIN_{d}": "MB_NORMAL" for d in ("LEFT", "RIGHT", "UP", "DOWN")},
-    "MB_STOP_SPINNING": "MB_NORMAL",
+    # Spinner tiles (Rocket Hideout, Viridian Gym): same names in our engine (src/field_player_avatar.c).
+    **{f"MB_SPIN_{d}": f"MB_SPIN_{d}" for d in ("LEFT", "RIGHT", "UP", "DOWN")},
+    "MB_STOP_SPINNING": "MB_STOP_SPINNING",
     # "Press A to read a description" furniture: no behaviour until scripts are ported.
     **{name: "MB_NORMAL" for name in (
         "MB_WINDOW", "MB_DRESSER", "MB_KITCHEN", "MB_CABINET", "MB_COMPUTER", "MB_CUP", "MB_PORTHOLE",

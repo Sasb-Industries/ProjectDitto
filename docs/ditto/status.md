@@ -37,10 +37,15 @@ Other files to read before working:
 
 ### In flight when this was written
 
-Branch `kanto-first-visit` (off `main`) collects the hand-scripting work. Areas 1–5 of kanto_scripting.md are being scripted by agents in their own worktrees. Each area is merged into `kanto-first-visit` as it finishes; areas 6–7 start as slots free up.
+Branch `kanto-first-visit` (off `main`) collects the hand-scripting work. Running: areas 1, 5 and 6 of kanto_scripting.md, plus two follow-ups from area 4 (Pokémon Tower's unidentified ghosts, uncatchable Marowak and too-heavy fog; FireRed's spinner tiles for the Rocket Hideout and Viridian Gym). Each runs in its own worktree and is merged into `kanto-first-visit` when it finishes. Area 7 starts after area 1, whose sea-blockade tiles it needs.
 
-Merged into `kanto-first-visit` so far:
-- **Kanto battle music** (2026-12-19). Kanto trainers (ids 864–1469) and wild battles on Kanto maps play FireRed's songs, chosen as FireRed does; encounter music too. Hoenn and Johto unchanged. Test `kanto_music`. Not tested: encounter music when a trainer spots the player, the champion's song. 47 of 47 tests pass.
+Merged into `kanto-first-visit` so far (each built, importer re-run a no-op, full suite passing, screenshots checked):
+- **Kanto battle music** (2026-12-19). Kanto trainers (ids 864–1469) and wild battles on Kanto maps play FireRed's songs, chosen as FireRed does; encounter music too. Test `kanto_music`. Not tested: encounter music when a trainer spots the player, the champion's song.
+- **Area 3, Vermilion** (2026-12-19). Saffron gate guards on Routes 5/6 (`VAR_KANTO_STORY_SAFFRON_GATES`, `FLAG_KANTO_GOT_TEA`), the S.S. Anne ticket check, rival, captain and a simplified departure cutscene (`src/ditto_ss_anne.c`), Fan Club, fishing guru, Route 11 aide, Lt. Surge's trash-can puzzle (`src/ditto_vermilion_gym.c`) and real battle. Tests `ka3_*`. Stubs: three in-game trades, Vs. Seeker, link attendants, Seagallop, Route 5 daycare.
+- **Area 2, Route 3 to Misty** (2026-12-19). Magikarp salesman, Miguel and the fossil choice, Cerulean rival, policeman, Rocket grunt (this game's TM28), Bike Shop (no bike), Nugget Bridge, Bill, Misty's real battle. A tile search showed Cerulean shut south and east until Bill's S.S. Ticket, as in FireRed. Tests `ka2_*`.
+- **Area 4, Rock Tunnel to Erika** (2026-12-19). Tower rival, Mr. Fuji and the Poké Flute, tea and the Route 7/8 guards, Eevee, vending machines and thirsty girl, Game Corner (clerk sells coins; prize room works; slots are stubs), poster and Rocket Hideout (Lift Key, elevator, Giovanni, Silph Scope), Dept. Store elevator, Erika's real battle. Tests `ka4_*`.
+- Merging areas 2–4 conflicted only in shared files (`import_frlg_events.py`, `script_menu.h`, `kanto_gyms.lua`); both sides were kept. The importer now has several hand-merge rules (`HAND_MERGES`, `MERGE_KEEP_FLAG`, `MERGE_KEEPS_HIDE_FLAG`, `HAND_BG`, and "label defined outside the block = hand-scripted in place"); they should be folded into one when Kanto's scripting is done.
+- 69 of 69 tests pass after area 4.
 
 ## What to do next, in order
 
@@ -72,6 +77,12 @@ Merged into `kanto-first-visit` so far:
 ## Decisions waiting on Sasha
 
 - **Moonlight.** In the game for now; Sasha is raising it with the group.
+- **Substitute rewards** for things the player already has from Hoenn (brief rule; review wanted): Soothe Bell for the Bike Voucher, Sea Incense for HM01 Cut, Quick Claw for the Itemfinder if owned, Mystic Water for the Old Rod if owned, Amulet Coin for the Coin Case if owned.
+- **The second fossil.** Mt. Moon keeps FireRed's either/or; where does the other fossil come from later (design.md Completeness says both must be obtainable)?
+- **Early cut trees.** The player arrives with Cut, so Vermilion Gym's tree, Route 9 and Celadon Gym are open early. Keep, or add a FireRed-faithful block?
+- **Badge texts** still name FireRed's field moves (Misty's says it allows CUT); area 4 dropped Erika's Strength line. Reword all Kanto badge texts to this game's field-move table? (Likely yes; not done yet.)
+- **Route 5 daycare** stays a stub unless Emerald's daycare is wanted there.
+- **S.S. Anne departure** has no wake or smoke (needs FireRed graphics). Later art pass?
 
 Answered 2026-12-19 and recorded in design.md and route.md: the railway waits for Indigo (built: Route 135 now also needs `FLAG_DITTO_INDIGO_CLEARED`); Route 27's ledge stays; the Kanto starter is level 30 in its middle form; Kanto battles, wild ones included, use FireRed's music; the hand-built Kanto teams are accepted for now.
 
