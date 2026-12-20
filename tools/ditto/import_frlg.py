@@ -426,7 +426,12 @@ def main():
             "border_filepath": f"data/layouts/{layout_dir[lid]}/border.bin",
             "blockdata_filepath": f"data/layouts/{layout_dir[lid]}/map.bin",
         })
-    em_layouts["layouts"] = [l for l in em_layouts["layouts"] if l["id"] not in ours_layout_ids] + new_layouts
+    # Put our layouts back where they were, so a re-run does not reorder the file.
+    old = em_layouts["layouts"]
+    kept = [l for l in old if l["id"] not in ours_layout_ids]
+    at = next((i for i, l in enumerate(old) if l["id"] in ours_layout_ids), len(old))
+    at = sum(1 for l in old[:at] if l["id"] not in ours_layout_ids)
+    em_layouts["layouts"] = kept[:at] + new_layouts + kept[at:]
     em_layouts_path.write_text(json.dumps(em_layouts, indent=2) + "\n")
 
     # 5. maps
@@ -477,21 +482,28 @@ def main():
         if not scripts.exists():
             scripts.write_text(f"{map_name[mid]}_MapScripts::\n\t.byte 0\n")
 
-    # 6. map groups and script includes
-    for g in ours_groups:
-        del em_groups[g]
-    em_groups["group_order"] = [g for g in em_groups["group_order"] if g not in ours_groups]
-    order = [n for n in em_groups["connections_include_order"] if n not in ours_maps]
-    rebuilt = {k: v for k, v in em_groups.items() if k != "connections_include_order"}
-    all_names = []
+    # 6. map groups and script includes. Our entries go back where they were, so that a
+    # re-run never renumbers map groups or reorders the file.
+    def splice(old, mine, new):
+        """`old` with its `mine` entries replaced, at the first one's place, by `new`."""
+        kept = [e for e in old if e not in mine]
+        at = next((i for i, e in enumerate(old) if e in mine), len(old))
+        at = sum(1 for e in old[:at] if e not in mine)
+        return kept[:at] + new + kept[at:]
+
+    new_groups, all_names, conn_names = {}, [], []
     for group, names in chosen.items():
         key = f"gMapGroup_{PREFIX}{group}"
         ids = [next(i for i, m in fr_maps.items() if m["name"] == n) for n in names]
-        rebuilt[key] = [map_name[i] for i in ids]
-        rebuilt["group_order"].append(key)
-        all_names += rebuilt[key]
-        order += [map_name[i] for i in ids if fr_maps[i].get("connections") or map_id[i] in EXTRA_CONNECTIONS]
-    rebuilt["connections_include_order"] = order
+        new_groups[key] = [map_name[i] for i in ids]
+        all_names += new_groups[key]
+        conn_names += [map_name[i] for i in ids if fr_maps[i].get("connections") or map_id[i] in EXTRA_CONNECTIONS]
+    rebuilt = {}
+    for k in splice([k for k in em_groups if k not in ("group_order", "connections_include_order")],
+                    ours_groups, list(new_groups)):
+        rebuilt[k] = new_groups[k] if k in new_groups else em_groups[k]
+    rebuilt = {"group_order": splice(em_groups["group_order"], ours_groups, list(new_groups)), **rebuilt,
+               "connections_include_order": splice(em_groups["connections_include_order"], ours_maps, conn_names)}
     em_groups_path.write_text(json.dumps(rebuilt, indent=2) + "\n")
 
     includes = "\n".join(f'\t.include "data/maps/{n}/scripts.inc"' for n in all_names)
