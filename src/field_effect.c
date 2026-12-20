@@ -1,6 +1,7 @@
 #include "global.h"
 #include "day_night.h"
 #include "decompress.h"
+#include "ditto_field_moves.h"
 #include "event_object_movement.h"
 #include "field_camera.h"
 #include "field_control_avatar.h"
@@ -2277,7 +2278,9 @@ static void EscapeRopeWarpOutEffect_Spin(struct Task *task)
         if (task->tTimer == 0 && !gPaletteFade.active && BGMusicStopped() == TRUE)
         {
             SetObjectEventDirection(objectEvent, task->tStartDir);
-            SetWarpDestinationToEscapeWarp();
+            // Project Ditto: Dig between soft-ground spots comes up at the partner spot.
+            if (!DittoTrySetDigSpotWarp())
+                SetWarpDestinationToEscapeWarp();
             WarpIntoMap();
             gFieldCallback = FieldCallback_EscapeRopeWarpIn;
             SetMainCallback2(CB2_LoadMap);

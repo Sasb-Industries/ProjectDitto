@@ -91,8 +91,8 @@ Route119_EventScript_BattleMayMudkip::
 
 Route119_EventScript_DefeatedMay::
 	msgbox Route119_Text_MayPresentForYou, MSGBOX_DEFAULT
-	call Route119_EventScript_GiveFlyHM
-	msgbox Route119_Text_MayExplainFly, MSGBOX_DEFAULT
+	call Route119_EventScript_GiveLuckyEgg
+	msgbox Route119_Text_MayExplainLuckyEgg, MSGBOX_DEFAULT
 	goto Route119_EventScript_RivalExitScottArrive
 	end
 
@@ -121,13 +121,16 @@ Route119_EventScript_BattleBrendanMudkip::
 
 Route119_EventScript_DefeatedBrendan::
 	msgbox Route119_Text_BrendanIllGiveYouThis, MSGBOX_DEFAULT
-	call Route119_EventScript_GiveFlyHM
-	msgbox Route119_Text_BrendanExplainFly, MSGBOX_DEFAULT
+	call Route119_EventScript_GiveLuckyEgg
+	msgbox Route119_Text_BrendanExplainLuckyEgg, MSGBOX_DEFAULT
 	goto Route119_EventScript_RivalExitScottArrive
 	end
 
-Route119_EventScript_GiveFlyHM::
-	giveitem ITEM_HM_FLY
+@ Project Ditto: the player already has Fly from Kanto by the time they reach
+@ Route 119 (docs/ditto/route.md), so the rival gives a Lucky Egg instead of
+@ HM02. FLAG_RECEIVED_HM_FLY is kept as the "gave the gift" flag.
+Route119_EventScript_GiveLuckyEgg::
+	giveitem ITEM_LUCKY_EGG
 	setflag FLAG_RECEIVED_HM_FLY
 	return
 
@@ -486,14 +489,12 @@ Route119_Text_MayPresentForYou:
 	.string "worry about! Keep it up!\p"
 	.string "And, here! I have a present for you.$"
 
-Route119_Text_MayExplainFly:
-	.string "MAY: Use FLY, and your POKéMON will\n"
-	.string "instantly carry you to any town you've\l"
-	.string "already visited.\p"
-	.string "But, to use FLY, you have to get\n"
-	.string "the GYM BADGE from FORTREE CITY.\l"
-	.string "That's important, so don't forget.\p"
-	.string "You should FLY home and visit\n"
+Route119_Text_MayExplainLuckyEgg:
+	.string "MAY: That's a LUCKY EGG!\p"
+	.string "If a POKéMON holds it, it'll earn\n"
+	.string "extra EXP. POINTS in battle.\p"
+	.string "You've been away for so long!\n"
+	.string "You should FLY home and visit\l"
 	.string "LITTLEROOT for a change.\p"
 	.string "I bet your mom's worried about you,\n"
 	.string "{PLAYER}{KUN}.\p"
@@ -517,12 +518,10 @@ Route119_Text_BrendanIllGiveYouThis:
 	.string "Here, I'll give you this.\n"
 	.string "Try it out.$"
 
-Route119_Text_BrendanExplainFly:
-	.string "BRENDAN: Use FLY, and your POKéMON\n"
-	.string "instantly carries you to any town\l"
-	.string "you've already visited.\p"
-	.string "But you need the FORTREE GYM BADGE \n"
-	.string "to do that.\p"
+Route119_Text_BrendanExplainLuckyEgg:
+	.string "BRENDAN: That's a LUCKY EGG.\p"
+	.string "If a POKéMON holds it, it'll earn\n"
+	.string "extra EXP. POINTS in battle.\p"
 	.string "Anyway, I have to move along.$"
 
 Route119_Text_ScottWayToGoBeSeeingYou:

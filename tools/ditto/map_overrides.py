@@ -1,0 +1,116 @@
+"""Hand-made changes to imported maps, re-applied by the importers on every run.
+
+import_frlg.py and import_crystal.py rewrite layouts (map.bin) and warps each time
+they run, so a change made by hand to those would be lost. Changes that must
+survive go here instead. Both importers apply this file after generating a
+layout or a map's warps; edit it, not the generated files, then apply the same
+change to the generated file by hand (or re-run the importer).
+
+Keys are map or layout folder names (data/maps/<Name>, data/layouts/<Name>).
+"""
+
+# --------------------------------------------------------------- the Kanto-Johto link
+# As in Gold/Silver/Crystal: Route 22's west end leads into the Pokemon League
+# reception gate (Crystal's VictoryRoadGate), which opens onto Route 26 (south)
+# and Route 28 (west). Route 22 gets a FireRed side-entry gatehouse at the west
+# end of its lower path, built from the gatehouse on FireRed's Route 8; its east
+# doorway (7,17) is a west arrow warp into the gate's Route 22 exit.
+
+# Rectangles of metatiles written over an imported layout. Each entry is either
+#   ("tiles", x, y, rows)       rows of raw map.bin values (metatile | collision << 10 | elevation << 12)
+#   ("wall", x, y, width, height)  keep the metatiles, set collision to impassable
+LAYOUT_PATCHES = {
+    "Route22": [
+        # cliff above the gatehouse ends one row higher; nook of grass beside it
+        ("tiles", 0, 13, [[0x0479, 0x047A, 0x3010, 0x3011]]),
+        # the gatehouse (FireRed Route 8, x 0-7, y 7-11), replacing the cliff and the
+        # west end of the ledge and lower path
+        ("tiles", 0, 14, [
+            [0x04E7, 0x0444, 0x0445, 0x0445, 0x0445, 0x0445, 0x0446, 0x04E7],
+            [0x318D, 0x044C, 0x044D, 0x044D, 0x044D, 0x044D, 0x044E, 0x318E],
+            [0x3138, 0x0583, 0x0584, 0x0584, 0x0584, 0x0584, 0x0585, 0x313C],
+            [0x3140, 0x05B6, 0x05B5, 0x05B5, 0x05B5, 0x05B5, 0x05B7, 0x3144],
+            [0x3148, 0x0464, 0x0465, 0x0465, 0x0465, 0x0465, 0x0466, 0x314C],
+        ]),
+        # the cliff below the lower path now runs straight under the gatehouse
+        ("tiles", 0, 19, [[0x0469] * 4, [0x046C] * 4]),
+    ],
+    # The Rock Climb gate into Victory Road. A rock face three tiles tall (FireRed's
+    # mountain top edge, interior and bottom face) is drawn across the foot of the badge
+    # gate, x 8-18, y 62-64, between the stone walls on either side. Everything north of
+    # it, both Victory Road doors and Indigo Plateau included, is reached only by climbing
+    # it where the gate's path meets it (x 13 and 14; see src/data/ditto_rock_climb_spots.h).
+    # The path through the gate now ends one row higher, at y 61.
+    "Route23": [
+        ("tiles", 12, 61, [[0x3291, 0x3292, 0x3293]]),
+        ("tiles", 8, 62, [[0x0469] * 11, [0x0471] * 11, [0x0479] * 11]),
+    ],
+    # The League gate's north door led to Crystal's Victory Road; here it would warp onto
+    # itself. Its two door tiles become walls, and a sign on them says it is sealed.
+    "VictoryRoadGate": [
+        ("wall", 9, 0, 2, 1),
+    ],
+}
+
+# Warps added after a map's imported warps, so imported warp ids stay stable.
+EXTRA_WARPS = {
+    "Route22": [
+        {"x": 7, "y": 17, "elevation": 0, "dest_map": "MAP_VICTORY_ROAD_GATE", "dest_warp_id": "0"},  # warp 2
+    ],
+}
+
+# Imported warps whose destination is replaced: (map, warp index) -> (dest_map, dest_warp_id).
+WARP_DESTINATIONS = {
+    # the gate's Route 22 exit pointed at Crystal's Route 22, which is not imported
+    ("VictoryRoadGate", 0): ("MAP_ROUTE22", "2"),
+    ("VictoryRoadGate", 1): ("MAP_ROUTE22", "2"),
+}
+
+
+# --------------------------------------------------------------- railway: Saffron station
+# The Goldenrod-Saffron-Mauville railway (docs/ditto/route.md). FireRed's Saffron
+# has no station; Crystal's stood in the north-west of the city. The doorless
+# house at the west end of the north-west row (x 17-20, y 10-14) gets the front
+# of its neighbour, Copycat's house (x 21-24), so it has a door at (18, 14).
+# That door is Saffron warp 15, into SaffronCity_RailwayStation (a hand-made map
+# in gMapGroup_DittoRailway, not touched by the importer).
+LAYOUT_PATCHES["SaffronCity"] = [
+    ("tiles", 17, 13, [
+        [0x06BE, 0x06BF, 0x06AF],
+        [0x06AE, 0x0684, 0x068C],
+    ]),
+]
+EXTRA_WARPS["SaffronCity"] = [
+    {"x": 18, "y": 14, "elevation": 0, "dest_map": "MAP_SAFFRON_CITY_RAILWAY_STATION", "dest_warp_id": "0"},  # warp 15
+]
+
+
+def patch_layout(name, cells, width):
+    """Apply LAYOUT_PATCHES[name] to a layout's list of map.bin values, in place."""
+    height = len(cells) // width
+    for patch in LAYOUT_PATCHES.get(name, []):
+        if patch[0] == "tiles":
+            _, x, y, rows = patch
+            area = [(x + dx, y + dy, v) for dy, row in enumerate(rows) for dx, v in enumerate(row)]
+        elif patch[0] == "wall":
+            _, x, y, w, h = patch
+            area = [(x + dx, y + dy, None) for dy in range(h) for dx in range(w)]
+        else:
+            raise SystemExit(f"map_overrides: unknown patch kind {patch[0]!r} for {name}")
+        for cx, cy, v in area:
+            if not (0 <= cx < width and 0 <= cy < height):
+                raise SystemExit(f"map_overrides: patch for {name} reaches ({cx}, {cy}), outside {width}x{height}")
+            i = cy * width + cx
+            cells[i] = v if v is not None else (cells[i] & ~(3 << 10)) | (1 << 10)
+    return cells
+
+
+def patch_warps(name, warps):
+    """Apply WARP_DESTINATIONS and EXTRA_WARPS to a map's list of warp dicts, in place."""
+    for (m, i), (dest_map, dest_id) in WARP_DESTINATIONS.items():
+        if m == name:
+            if i >= len(warps):
+                raise SystemExit(f"map_overrides: {name} has no warp {i}")
+            warps[i]["dest_map"], warps[i]["dest_warp_id"] = dest_map, dest_id
+    warps.extend(dict(w) for w in EXTRA_WARPS.get(name, []))
+    return warps

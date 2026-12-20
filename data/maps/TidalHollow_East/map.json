@@ -1,0 +1,42 @@
+{
+  "id": "MAP_TIDAL_HOLLOW_EAST",
+  "name": "TidalHollow_East",
+  "layout": "LAYOUT_TIDALHOLLOW_EAST",
+  "music": "MUS_RG_SEVII_CAVE",
+  "region_map_section": "MAPSEC_ROUTE_106",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_UNDERGROUND",
+  "allow_cycling": true,
+  "allow_escaping": true,
+  "allow_running": true,
+  "show_map_name": false,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [],
+  "warp_events": [
+    {
+      "x": 16,
+      "y": 20,
+      "elevation": 3,
+      "dest_map": "MAP_ROUTE135",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 4,
+      "y": 2,
+      "elevation": 3,
+      "dest_map": "MAP_TIDAL_HOLLOW_HALL",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 23,
+      "y": 2,
+      "elevation": 3,
+      "dest_map": "MAP_TIDAL_HOLLOW_HALL",
+      "dest_warp_id": "1"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": []
+}

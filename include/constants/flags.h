@@ -43,31 +43,31 @@
 #define TEMP_FLAGS_END   FLAG_TEMP_1F
 #define NUM_TEMP_FLAGS   (TEMP_FLAGS_END - TEMP_FLAGS_START + 1)
 
-#define FLAG_UNUSED_0x020    0x20 // Unused Flag
-#define FLAG_UNUSED_0x021    0x21 // Unused Flag
-#define FLAG_UNUSED_0x022    0x22 // Unused Flag
-#define FLAG_UNUSED_0x023    0x23 // Unused Flag
-#define FLAG_UNUSED_0x024    0x24 // Unused Flag
-#define FLAG_UNUSED_0x025    0x25 // Unused Flag
-#define FLAG_UNUSED_0x026    0x26 // Unused Flag
-#define FLAG_UNUSED_0x027    0x27 // Unused Flag
-#define FLAG_UNUSED_0x028    0x28 // Unused Flag
-#define FLAG_UNUSED_0x029    0x29 // Unused Flag
-#define FLAG_UNUSED_0x02A    0x2A // Unused Flag
-#define FLAG_UNUSED_0x02B    0x2B // Unused Flag
-#define FLAG_UNUSED_0x02C    0x2C // Unused Flag
-#define FLAG_UNUSED_0x02D    0x2D // Unused Flag
-#define FLAG_UNUSED_0x02E    0x2E // Unused Flag
-#define FLAG_UNUSED_0x02F    0x2F // Unused Flag
-#define FLAG_UNUSED_0x030    0x30 // Unused Flag
-#define FLAG_UNUSED_0x031    0x31 // Unused Flag
-#define FLAG_UNUSED_0x032    0x32 // Unused Flag
-#define FLAG_UNUSED_0x033    0x33 // Unused Flag
-#define FLAG_UNUSED_0x034    0x34 // Unused Flag
-#define FLAG_UNUSED_0x035    0x35 // Unused Flag
-#define FLAG_UNUSED_0x036    0x36 // Unused Flag
-#define FLAG_UNUSED_0x037    0x37 // Unused Flag
-#define FLAG_UNUSED_0x038    0x38 // Unused Flag
+#define FLAG_BADGE_KANTO_1_GET           0x20 // Project Ditto: Kanto badge
+#define FLAG_BADGE_KANTO_2_GET           0x21 // Project Ditto: Kanto badge
+#define FLAG_BADGE_KANTO_3_GET           0x22 // Project Ditto: Kanto badge
+#define FLAG_BADGE_KANTO_4_GET           0x23 // Project Ditto: Kanto badge
+#define FLAG_BADGE_KANTO_5_GET           0x24 // Project Ditto: Kanto badge
+#define FLAG_BADGE_KANTO_6_GET           0x25 // Project Ditto: Kanto badge
+#define FLAG_BADGE_KANTO_7_GET           0x26 // Project Ditto: Kanto badge
+#define FLAG_BADGE_KANTO_8_GET           0x27 // Project Ditto: Kanto badge
+#define FLAG_BADGE_JOHTO_1_GET           0x28 // Project Ditto: Johto badge
+#define FLAG_BADGE_JOHTO_2_GET           0x29 // Project Ditto: Johto badge
+#define FLAG_BADGE_JOHTO_3_GET           0x2A // Project Ditto: Johto badge
+#define FLAG_BADGE_JOHTO_4_GET           0x2B // Project Ditto: Johto badge
+#define FLAG_BADGE_JOHTO_5_GET           0x2C // Project Ditto: Johto badge
+#define FLAG_BADGE_JOHTO_6_GET           0x2D // Project Ditto: Johto badge
+#define FLAG_BADGE_JOHTO_7_GET           0x2E // Project Ditto: Johto badge
+#define FLAG_BADGE_JOHTO_8_GET           0x2F // Project Ditto: Johto badge
+#define FLAG_DITTO_EAST_HOENN_OPEN       0x30 // Project Ditto: the buried Route 118 -> 119 path has been dug through
+#define FLAG_DITTO_RAILWAY_OPEN          0x31 // Project Ditto: Goldenrod-Saffron-Mauville railway usable
+#define FLAG_DITTO_INDIGO_CLEARED        0x32 // Project Ditto: beat the Indigo Plateau league
+#define FLAG_DITTO_RECEIVED_HM09         0x33 // Project Ditto: Whirlpool
+#define FLAG_DITTO_RECEIVED_HM10         0x34 // Project Ditto: Rock Climb
+#define FLAG_DITTO_RECEIVED_HM11         0x35 // Project Ditto: Dig
+#define FLAG_DITTO_SEA_LINK_VISITED      0x36 // Project Ditto: came out of the Hoenn-Kanto sea cave on the Kanto side
+#define FLAG_DITTO_RETURNED_TO_HOENN     0x37 // Project Ditto: walked back into Hoenn on the last leg
+#define FLAG_DITTO_JOHTO_GATE_OPEN       0x38 // Project Ditto: the League gate guard has let the player through to Route 26
 #define FLAG_UNUSED_0x039    0x39 // Unused Flag
 #define FLAG_UNUSED_0x03A    0x3A // Unused Flag
 #define FLAG_UNUSED_0x03B    0x3B // Unused Flag

@@ -29,7 +29,7 @@
     F(THUNDER) \
     F(EARTHQUAKE) \
     F(RETURN) \
-    F(DIG) \
+    F(ROCK_SLIDE) /* Project Ditto: TM28 was Dig, which is now HM11 */ \
     F(PSYCHIC) \
     F(SHADOW_BALL) \
     F(BRICK_BREAK) \
@@ -62,7 +62,9 @@
     F(ROCK_SMASH) \
     F(WATERFALL) \
     F(DIVE) \
-    F(WHIRLPOOL) /* Project Ditto: HM09 */
+    F(WHIRLPOOL) /* Project Ditto: HM09 */ \
+    F(ROCK_CLIMB) /* Project Ditto: HM10 */ \
+    F(DIG) /* Project Ditto: HM11 */
 
 #define FOREACH_TMHM(F) \
     FOREACH_TM(F) \

@@ -1,7 +1,10 @@
+@ Project Ditto: the badge each field move needs (FIELD_MOVE_BADGE_*) is set in
+@ include/constants/ditto_field_moves.h.
+
 @ Interact with cuttable tree
 EventScript_CutTree::
 	lockall
-	goto_if_unset FLAG_BADGE01_GET, EventScript_CheckTreeCantCut
+	goto_if_unset FIELD_MOVE_BADGE_CUT, EventScript_CheckTreeCantCut
 	checkpartymove MOVE_CUT
 	goto_if_eq VAR_RESULT, PARTY_SIZE, EventScript_CheckTreeCantCut
 	setfieldeffectargument 0, VAR_RESULT
@@ -59,7 +62,7 @@ Text_CantCut:
 @ Interact with smashable rock
 EventScript_RockSmash::
 	lockall
-	goto_if_unset FLAG_BADGE03_GET, EventScript_CantSmashRock
+	goto_if_unset FIELD_MOVE_BADGE_ROCK_SMASH, EventScript_CantSmashRock
 	checkpartymove MOVE_ROCK_SMASH
 	goto_if_eq VAR_RESULT, PARTY_SIZE, EventScript_CantSmashRock
 	setfieldeffectargument 0, VAR_RESULT
@@ -121,7 +124,7 @@ Text_CantSmash:
 
 EventScript_StrengthBoulder::
 	lockall
-	goto_if_unset FLAG_BADGE04_GET, EventScript_CantStrength
+	goto_if_unset FIELD_MOVE_BADGE_STRENGTH, EventScript_CantStrength
 	goto_if_set FLAG_SYS_USE_STRENGTH, EventScript_CheckActivatedBoulder
 	checkpartymove MOVE_STRENGTH
 	goto_if_eq VAR_RESULT, PARTY_SIZE, EventScript_CantStrength
@@ -204,7 +207,24 @@ EventScript_EndWaterfall::
 
 Text_CantWaterfall:
 	.string "A wall of water is crashing down with\n"
-	.string "a mighty roar.$"
+	.string "a mighty roar.\p"
+	.string "A POKéMON may be able to climb it.$"
+
+@ Project Ditto: hints for Surf and Dive when the player lacks the means.
+EventScript_CannotUseSurf::
+	lockall
+	msgbox Text_CantSurf, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Text_CantSurf:
+	.string "The water is a deep blue.\p"
+	.string "A POKéMON may be able to carry you\n"
+	.string "across it.$"
+
+EventScript_CannotUseDive::
+	lockall
+	goto EventScript_CantDive
 
 Text_WantToWaterfall:
 	.string "It's a large waterfall.\n"
@@ -286,7 +306,7 @@ EventScript_FailSweetScent::
 Text_FailSweetScent:
 	.string "Looks like there's nothing here…$"
 
-@ Project Ditto: HM09 Whirlpool. Needs HM09 in the bag and a party Pokemon that can learn it.
+@ Project Ditto: HM09 Whirlpool. Needs HM09 in the bag, its badge, and a party Pokemon that knows or can learn it.
 EventScript_Whirlpool::
 	lockall
 	special DittoFindWhirlpoolUser
@@ -365,3 +385,82 @@ Text_MonDidHeadbutt:
 
 Text_HeadbuttNothing:
 	.string "Nope. Nothing...$"
+
+@ Project Ditto: HM10 Rock Climb. Runs when the player presses A facing a climbable wall
+@ (MB_ROCK_CLIMB_WALL, or an entry in src/data/ditto_rock_climb_spots.h).
+@ Needs HM10 in the bag, its badge, and a party Pokemon that knows or can learn it.
+EventScript_RockClimb::
+	lockall
+	special DittoFindRockClimbUser
+	goto_if_eq VAR_RESULT, PARTY_SIZE, EventScript_CantRockClimb
+	bufferpartymonnick STR_VAR_1, VAR_RESULT
+	setfieldeffectargument 0, VAR_RESULT
+	msgbox Text_WantToRockClimb, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, EventScript_EndRockClimb
+	msgbox Text_MonUsedRockClimb, MSGBOX_DEFAULT
+	closemessage
+	goto EventScript_DoRockClimb
+
+@ Rock Climb chosen from the party menu
+EventScript_UseRockClimb::
+	lockall
+
+EventScript_DoRockClimb::
+	special DittoStartFieldMoveShowMon
+	waitstate
+	special DittoStartRockClimb
+	waitstate
+	goto EventScript_EndRockClimb
+
+EventScript_CantRockClimb::
+	msgbox Text_CantRockClimb, MSGBOX_DEFAULT
+
+EventScript_EndRockClimb::
+	releaseall
+	end
+
+Text_CantRockClimb:
+	.string "The wall is very rocky…\n"
+	.string "A POKéMON may be able to climb it.$"
+
+Text_WantToRockClimb:
+	.string "The wall is very rocky…\n"
+	.string "Would you like to use ROCK CLIMB?$"
+
+Text_MonUsedRockClimb:
+	.string "{STR_VAR_1} used ROCK CLIMB!$"
+
+@ Project Ditto: HM11 Dig between soft-ground spots. Runs when the player presses A while
+@ standing on or facing a spot listed in src/data/ditto_dig_spots.h.
+@ Needs HM11 in the bag, its badge, and a party Pokemon that knows or can learn Dig.
+EventScript_DigSpot::
+	lockall
+	special DittoFindDigSpotUser
+	goto_if_eq VAR_RESULT, PARTY_SIZE, EventScript_CantDigSpot
+	bufferpartymonnick STR_VAR_1, VAR_RESULT
+	setfieldeffectargument 0, VAR_RESULT
+	msgbox Text_WantToDigSpot, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, EventScript_EndDigSpot
+	msgbox Text_MonUsedDig, MSGBOX_DEFAULT
+	closemessage
+	special DittoPrepareDigSpotWarp
+	dofieldeffect FLDEFF_USE_DIG
+	goto EventScript_EndDigSpot
+
+EventScript_CantDigSpot::
+	msgbox Text_CantDigSpot, MSGBOX_DEFAULT
+
+EventScript_EndDigSpot::
+	releaseall
+	end
+
+Text_CantDigSpot:
+	.string "The ground here is soft.\n"
+	.string "A POKéMON may be able to DIG through.$"
+
+Text_WantToDigSpot:
+	.string "The ground here is soft.\n"
+	.string "Would you like to use DIG?$"
+
+Text_MonUsedDig:
+	.string "{STR_VAR_1} used DIG!$"

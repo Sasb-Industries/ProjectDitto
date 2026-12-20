@@ -1,5 +1,13 @@
 #include "global.h"
 #include "overworld.h"
+#ifdef DITTO_TEST_HOOKS
+#include "item.h"
+#include "string_util.h"
+#include "script_pokemon_util.h"
+#include "constants/items.h"
+#include "constants/moves.h"
+static void DittoTestRunCommand(void);
+#endif
 #include "battle_pyramid.h"
 #include "battle_setup.h"
 #include "berry.h"
@@ -552,7 +560,7 @@ static void ClearDiveAndHoleWarps(void)
     sFixedHoleWarp = sDummyWarpData;
 }
 
-static void SetWarpData(struct WarpData *warp, s8 mapGroup, s8 mapNum, s8 warpId, s8 x, s8 y)
+static void SetWarpData(struct WarpData *warp, s8 mapGroup, s8 mapNum, s8 warpId, s16 x, s16 y)
 {
     warp->mapGroup = mapGroup;
     warp->mapNum = mapNum;
@@ -631,7 +639,7 @@ void WarpIntoMap(void)
     SetPlayerCoordsFromWarp();
 }
 
-void SetWarpDestination(s8 mapGroup, s8 mapNum, s8 warpId, s8 x, s8 y)
+void SetWarpDestination(s8 mapGroup, s8 mapNum, s8 warpId, s16 x, s16 y) // Project Ditto: x and y were s8, too small for the tallest maps
 {
     SetWarpData(&sWarpDestination, mapGroup, mapNum, warpId, x, y);
 }
@@ -1469,6 +1477,10 @@ static void DoCB1_Overworld(u16 newKeys, u16 heldKeys)
 
 void CB1_Overworld(void)
 {
+#ifdef DITTO_TEST_HOOKS
+    if (gMain.callback2 == CB2_Overworld)
+        DittoTestRunCommand();
+#endif
     if (gMain.callback2 == CB2_Overworld)
         DoCB1_Overworld(gMain.newKeys, gMain.heldKeys);
 }
@@ -1558,6 +1570,96 @@ void CB2_NewGame(void)
     SetMainCallback1(CB1_Overworld);
     SetMainCallback2(CB2_Overworld);
 }
+
+#ifdef DITTO_TEST_HOOKS
+// Project Ditto: test hooks, driven from tools/ditto/test/. An emulator script writes
+// DITTO_TEST_MAGIC to gDittoTest.magic and a command to gDittoTest.cmd; the game runs
+// it when the player next has control in the overworld and clears cmd. See
+// tools/ditto/test/README.md.
+EWRAM_DATA struct DittoTestMailbox gDittoTest = {0};
+
+// Starts a new game standing in Littleroot Town, skipping the intro and the truck.
+void CB2_DittoTestNewGame(void)
+{
+    static const u8 sName[] = _("TEST");
+
+    FieldClearVBlankHBlankCallbacks();
+    ResetSpriteData();
+    FreeAllSpritePalettes();
+    StopMapMusic();
+    ResetSafariZoneFlag_();
+    NewGameInitData();
+    StringCopy(gSaveBlock2Ptr->playerName, sName);
+    SetWarpDestination(MAP_GROUP(MAP_LITTLEROOT_TOWN), MAP_NUM(MAP_LITTLEROOT_TOWN), WARP_ID_NONE, 10, 12);
+    WarpIntoMap();
+    ResetInitialPlayerAvatarState();
+    PlayTimeCounter_Start();
+    ScriptContext_Init();
+    UnlockPlayerFieldControls();
+    gFieldCallback = NULL;
+    gFieldCallback2 = NULL;
+    DoMapLoadLoop(&gMain.state);
+    SetFieldVBlankCallback();
+    SetMainCallback1(CB1_Overworld);
+    SetMainCallback2(CB2_Overworld);
+    gDittoTest.cmd = 0;
+}
+
+static void DittoTestRunCommand(void)
+{
+    u16 *a = gDittoTest.args;
+    u32 i;
+
+    if (gDittoTest.magic != DITTO_TEST_MAGIC || gDittoTest.cmd == 0)
+        return;
+    if (ArePlayerFieldControlsLocked() || ScriptContext_IsEnabled() || IsOverworldLinkActive())
+        return;
+
+    switch (gDittoTest.cmd)
+    {
+    case DITTO_TEST_SET_FLAG:
+        FlagSet(a[0]);
+        break;
+    case DITTO_TEST_CLEAR_FLAG:
+        FlagClear(a[0]);
+        break;
+    case DITTO_TEST_SET_VAR:
+        VarSet(a[0], a[1]);
+        break;
+    case DITTO_TEST_GIVE_ITEM:
+        AddBagItem(a[0], a[1]);
+        break;
+    case DITTO_TEST_GIVE_MON: // species, level, four moves (0 keeps the level-up move)
+        if (ScriptGiveMon(a[0], a[1], ITEM_NONE, 0, 0, 0) == MON_GIVEN_TO_PARTY)
+        {
+            u32 slot = CalculatePlayerPartyCount() - 1;
+            for (i = 0; i < MAX_MON_MOVES; i++)
+            {
+                if (a[2 + i] != MOVE_NONE)
+                    SetMonMoveSlot(&gPlayerParty[slot], a[2 + i], i);
+            }
+        }
+        break;
+    case DITTO_TEST_WARP: // map group, map num, x, y
+        SetWarpDestination(a[0], a[1], WARP_ID_NONE, a[2], a[3]);
+        DoWarp();
+        ResetInitialPlayerAvatarState();
+        break;
+    case DITTO_TEST_CLEAR_PARTY:
+        ZeroPlayerPartyMons();
+        CalculatePlayerPartyCount();
+        break;
+    case DITTO_TEST_GET_FLAG:
+        a[1] = FlagGet(a[0]);
+        break;
+    case DITTO_TEST_GET_VAR:
+        a[1] = VarGet(a[0]);
+        break;
+    }
+    gDittoTest.cmd = 0;
+    gDittoTest.done++;
+}
+#endif // DITTO_TEST_HOOKS
 
 void CB2_WhiteOut(void)
 {

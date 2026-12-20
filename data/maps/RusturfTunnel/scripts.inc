@@ -44,18 +44,21 @@ RusturfTunnel_EventScript_AlreadySpokenTo::
 	release
 	end
 
+@ Project Ditto: Strength is obtained in Kanto now (docs/ditto/route.md), so
+@ Wanda's boyfriend gives TM31 Brick Break instead of HM04. The scene still
+@ sets FLAG_RECEIVED_HM_STRENGTH, which Match Call uses as a story marker.
 RusturfTunnel_EventScript_ClearTunnelScene::
 	lockall
 	call_if_eq VAR_TEMP_1, 1, RusturfTunnel_EventScript_FaceWandasBoyfriend1
 	call_if_eq VAR_TEMP_1, 2, RusturfTunnel_EventScript_FaceWandasBoyfriend2
 	call_if_eq VAR_TEMP_1, 3, RusturfTunnel_EventScript_FaceWandasBoyfriend3
 	call RusturfTunnel_EventScript_WandasBoyfriendNotice
-	msgbox RusturfTunnel_Text_YouShatteredBoulderTakeHM, MSGBOX_DEFAULT
+	msgbox RusturfTunnel_Text_YouShatteredBoulderTakeTM, MSGBOX_DEFAULT
 	call_if_eq VAR_TEMP_1, 2, RusturfTunnel_EventScript_WandasBoyfriendApproachPlayer
 	call_if_eq VAR_TEMP_1, 3, RusturfTunnel_EventScript_WandasBoyfriendApproachPlayer
-	giveitem ITEM_HM_STRENGTH
+	giveitem ITEM_TM_BRICK_BREAK
 	setflag FLAG_RECEIVED_HM_STRENGTH
-	msgbox RusturfTunnel_Text_ExplainStrength, MSGBOX_DEFAULT
+	msgbox RusturfTunnel_Text_ExplainBrickBreak, MSGBOX_DEFAULT
 	closemessage
 	call_if_eq VAR_TEMP_1, 1, RusturfTunnel_EventScript_BoyfriendApproachWanda1
 	call_if_eq VAR_TEMP_1, 2, RusturfTunnel_EventScript_BoyfriendApproachWanda2
@@ -470,17 +473,17 @@ RusturfTunnel_Text_ToGetToVerdanturf:
 	.string "you need to go to DEWFORD, then pass\l"
 	.string "through SLATEPORT and MAUVILLE…$"
 
-RusturfTunnel_Text_YouShatteredBoulderTakeHM:
+RusturfTunnel_Text_YouShatteredBoulderTakeTM:
 	.string "Wow! You shattered that boulder\n"
 	.string "blocking the way.\p"
 	.string "To show you how much I appreciate it,\n"
-	.string "I'd like you to have this HM.$"
+	.string "I'd like you to have this TM.$"
 
-RusturfTunnel_Text_ExplainStrength:
-	.string "That HM contains STRENGTH.\p"
-	.string "If a muscular POKéMON were to learn\n"
-	.string "that, it would be able to move even\l"
-	.string "large boulders.$"
+RusturfTunnel_Text_ExplainBrickBreak:
+	.string "That TM contains BRICK BREAK.\p"
+	.string "It's a chop hard enough to split\n"
+	.string "bedrock. It even smashes through\l"
+	.string "barriers like REFLECT.$"
 
 RusturfTunnel_Text_WandaReunion:
 	.string "WANDA!\n"

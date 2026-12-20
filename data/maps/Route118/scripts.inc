@@ -12,8 +12,32 @@ Route118_OnTransition:
 	end
 
 Route118_OnLoad:
+	call_if_unset FLAG_DITTO_EAST_HOENN_OPEN, Route118_EventScript_BlockStormPath
 	call_if_eq VAR_ABNORMAL_WEATHER_LOCATION, ABNORMAL_WEATHER_ROUTE_118_EAST, AbnormalWeather_EventScript_PlaceTilesRoute118East
 	call_if_eq VAR_ABNORMAL_WEATHER_LOCATION, ABNORMAL_WEATHER_ROUTE_118_WEST, AbnormalWeather_EventScript_PlaceTilesRoute118West
+	end
+
+@ Project Ditto: eastern Hoenn is shut during legs 1-4 (docs/ditto/route.md).
+@ Three storm-debris objects stand on the sand path at (57..59, 1) and hide
+@ once FLAG_DITTO_EAST_HOENN_OPEN is set. The row behind them, (57..59, 0),
+@ is also made impassable here, so the debris cannot be pushed north with
+@ Strength (the objects use the boulder graphic). The metatiles stay the same
+@ sand pit tiles; only their collision changes. When Dig opens the path, set
+@ the flag and either reload the map or undo these three tiles with
+@ setmetatile ..., FALSE and remove the debris objects.
+Route118_EventScript_BlockStormPath:
+	setmetatile 57, 0, 0x120, TRUE  @ sand pit, left edge
+	setmetatile 58, 0, METATILE_General_SandPit_Center, TRUE
+	setmetatile 59, 0, 0x122, TRUE  @ sand pit, right edge
+	return
+
+@ Placeholder text. Digging through is wired up later, with HM11 Dig.
+Route118_EventScript_StormDebris::
+	msgbox Route118_Text_StormDebris, MSGBOX_SIGN
+	end
+
+Route118_EventScript_StormResearcher::
+	msgbox Route118_Text_StormResearcher, MSGBOX_NPC
 	end
 
 Route118_OnFrame:
@@ -291,3 +315,18 @@ Route118_Text_RouteSign119:
 	.string "ROUTE 118\n"
 	.string "{UP_ARROW} ROUTE 119$"
 
+Route118_Text_StormDebris:
+	.string "Rocks and mud from the storm have\n"
+	.string "buried the road north.\p"
+	.string "The ground under the rubble looks\n"
+	.string "soft. A POKéMON might be able to\l"
+	.string "DIG through it.$"
+
+Route118_Text_StormResearcher:
+	.string "I'm with the WEATHER INSTITUTE.\p"
+	.string "The storms have been terrible. A\n"
+	.string "landslide buried the road to\l"
+	.string "ROUTE 119.\p"
+	.string "The INSTITUTE has closed this path\n"
+	.string "until it's safe. Sorry, but you'll\l"
+	.string "have to turn back.$"

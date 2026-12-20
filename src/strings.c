@@ -296,6 +296,7 @@ const u8 *const gPocketNamesStringsTable[] =
 
 const u8 gText_NumberItem_TMBerry[] = _("{NO}{STR_VAR_1}{CLEAR 7}{STR_VAR_2}");
 const u8 gText_NumberItem_HM[] = _("{CLEAR_TO 17}{STR_VAR_1}{CLEAR 5}{STR_VAR_2}");
+const u8 gText_NumberItem_HM2Digits[] = _("{CLEAR_TO 17}{STR_VAR_1}{CLEAR 2}{STR_VAR_2}"); // Project Ditto: HM10 and up
 const u8 gText_SizeSlash[] = _("SIZE /");
 const u8 gText_FirmSlash[] = _("FIRM /");
 const u8 gText_Var1DotVar2[] = _("{STR_VAR_1}.{STR_VAR_2}”");

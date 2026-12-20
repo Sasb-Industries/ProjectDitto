@@ -1255,11 +1255,14 @@ SootopolisCity_EventScript_Wallace::
 	release
 	end
 
+@ Project Ditto: the player already has Waterfall from Kanto by now
+@ (docs/ditto/route.md), so Wallace gives Leftovers instead of HM07.
+@ FLAG_RECEIVED_HM_WATERFALL is kept as the "gave the gift" flag.
 SootopolisCity_EventScript_GiveWaterfall::
 	msgbox SootopolisCity_Text_ThankYouForHelpAcceptThis, MSGBOX_DEFAULT
-	giveitem ITEM_HM_WATERFALL
+	giveitem ITEM_LEFTOVERS
 	setflag FLAG_RECEIVED_HM_WATERFALL
-	msgbox SootopolisCity_Text_ExplainWaterfallGoToGym, MSGBOX_DEFAULT
+	msgbox SootopolisCity_Text_ExplainLeftoversGoToGym, MSGBOX_DEFAULT
 	closemessage
 	call_if_eq VAR_FACING, DIR_NORTH, SootopolisCity_EventScript_WallaceMoveFromGym
 	call_if_eq VAR_FACING, DIR_EAST, SootopolisCity_EventScript_WallaceMoveFromGym
@@ -1654,14 +1657,12 @@ SootopolisCity_Text_ThankYouForHelpAcceptThis:
 	.string "This is a gift from me.\n"
 	.string "Please accept it.$"
 
-SootopolisCity_Text_ExplainWaterfallGoToGym:
-	.string "That HIDDEN MACHINE contains\n"
-	.string "WATERFALL.\p"
-	.string "If you have the RAIN BADGE, a POKéMON\n"
-	.string "that has learned that HM move can\l"
-	.string "force its way up waterfalls.\p"
-	.string "And where does one get the RAIN BADGE?\n"
-	.string "You know, don't you?\p"
+SootopolisCity_Text_ExplainLeftoversGoToGym:
+	.string "Those are LEFTOVERS.\p"
+	.string "A POKéMON holding them recovers\n"
+	.string "a little HP every turn in battle.\p"
+	.string "Now, there is one more GYM BADGE\n"
+	.string "for you to earn here in HOENN.\p"
 	.string "That's right! You have to beat\n"
 	.string "the SOOTOPOLIS GYM LEADER.\p"
 	.string "When you're all set to go, step through\n"

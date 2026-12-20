@@ -7870,6 +7870,76 @@
       "secondary_tileset": "gTileset_JohtoTraditionalHouse_Indoor",
       "border_filepath": "data/layouts/WiseTriosRoom/border.bin",
       "blockdata_filepath": "data/layouts/WiseTriosRoom/map.bin"
+    },
+    {
+      "id": "LAYOUT_ROUTE135",
+      "name": "Route135_Layout",
+      "width": 48,
+      "height": 30,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Dewford",
+      "border_filepath": "data/layouts/Route135/border.bin",
+      "blockdata_filepath": "data/layouts/Route135/map.bin"
+    },
+    {
+      "id": "LAYOUT_TIDALHOLLOW_EAST",
+      "name": "TidalHollow_East_Layout",
+      "width": 30,
+      "height": 23,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Cave",
+      "border_filepath": "data/layouts/TidalHollow_East/border.bin",
+      "blockdata_filepath": "data/layouts/TidalHollow_East/map.bin"
+    },
+    {
+      "id": "LAYOUT_TIDALHOLLOW_HALL",
+      "name": "TidalHollow_Hall_Layout",
+      "width": 44,
+      "height": 25,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Cave",
+      "border_filepath": "data/layouts/TidalHollow_Hall/border.bin",
+      "blockdata_filepath": "data/layouts/TidalHollow_Hall/map.bin"
+    },
+    {
+      "id": "LAYOUT_TIDALHOLLOW_WEST",
+      "name": "TidalHollow_West_Layout",
+      "width": 30,
+      "height": 19,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Cave",
+      "border_filepath": "data/layouts/TidalHollow_West/border.bin",
+      "blockdata_filepath": "data/layouts/TidalHollow_West/map.bin"
+    },
+    {
+      "id": "LAYOUT_ROUTE21_TIDAL_ISLE",
+      "name": "Route21_TidalIsle_Layout",
+      "width": 20,
+      "height": 20,
+      "primary_tileset": "gTileset_KantoGeneral",
+      "secondary_tileset": "gTileset_KantoCinnabarIsland",
+      "border_filepath": "data/layouts/Route21_TidalIsle/border.bin",
+      "blockdata_filepath": "data/layouts/Route21_TidalIsle/map.bin"
+    },
+    {
+      "id": "LAYOUT_SAFFRON_CITY_RAILWAY_STATION",
+      "name": "SaffronCity_RailwayStation_Layout",
+      "width": 9,
+      "height": 11,
+      "primary_tileset": "gTileset_KantoBuilding",
+      "secondary_tileset": "gTileset_KantoGenericBuilding2",
+      "border_filepath": "data/layouts/SaffronCity_RailwayStation/border.bin",
+      "blockdata_filepath": "data/layouts/SaffronCity_RailwayStation/map.bin"
+    },
+    {
+      "id": "LAYOUT_MAUVILLE_CITY_RAILWAY_STATION",
+      "name": "MauvilleCity_RailwayStation_Layout",
+      "width": 15,
+      "height": 6,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_Shop",
+      "border_filepath": "data/layouts/MauvilleCity_RailwayStation/border.bin",
+      "blockdata_filepath": "data/layouts/MauvilleCity_RailwayStation/map.bin"
     }
   ]
 }

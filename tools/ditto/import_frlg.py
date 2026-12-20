@@ -16,7 +16,9 @@ overflow (128 tiles, 128 metatiles, palette 6) followed by the FireRed
 secondary". Every tile, metatile and palette index then stays identical and
 map.bin files can be copied unchanged.
 
-Safe to re-run: generated sections are replaced, not duplicated.
+Safe to re-run: generated sections are replaced, not duplicated. Hand-made changes
+to imported layouts and warps live in tools/ditto/map_overrides.py and are
+re-applied on every run.
 """
 import json
 import re
@@ -26,6 +28,8 @@ import sys
 from pathlib import Path
 
 from PIL import Image
+
+import map_overrides  # hand-made changes re-applied on every run (tools/ditto/map_overrides.py)
 
 REPO = Path(__file__).resolve().parents[2]
 PREFIX = "Kanto"
@@ -80,9 +84,11 @@ BEHAVIOR_OVERRIDES = {
     "MB_UNION_ROOM_WARP": "MB_NORMAL",
     "MB_CYCLING_ROAD_PULL_DOWN": "MB_NORMAL",
     "MB_CYCLING_ROAD_PULL_DOWN_GRASS": "MB_TALL_GRASS",
-    # Step-on warps: cave mouths, warp pads and holes all become plain step-on warps.
+    # Step-on warps: cave mouths and holes become plain step-on warps. Warp pads (Saffron
+    # Gym, Silph Co.) become Emerald's teleport tile: arriving on a non-animated door makes
+    # the player step off it southwards, which on a pad walks them into the wall below.
     "MB_CAVE_DOOR": "MB_NON_ANIMATED_DOOR",
-    "MB_REGULAR_WARP": "MB_NON_ANIMATED_DOOR",
+    "MB_REGULAR_WARP": "MB_AQUA_HIDEOUT_WARP",
     "MB_FALL_WARP": "MB_NON_ANIMATED_DOOR",
     # Spinner tiles (Rocket Hideout, Viridian Gym) need engine support we do not have.
     **{f"MB_SPIN_{d}": "MB_NORMAL" for d in ("LEFT", "RIGHT", "UP", "DOWN")},
@@ -100,6 +106,28 @@ BEHAVIOR_OVERRIDES = {
 }
 BATTLE_SCENES = {"MAP_BATTLE_SCENE_NORMAL", "MAP_BATTLE_SCENE_GYM"}
 WEATHER = {"WEATHER_FOG_HORIZONTAL": "WEATHER_FOG_HORIZONTAL"}
+
+# Hand-made changes to imported maps. The import overwrites map.bin files and
+# connections, so these are re-applied on every run instead of being lost.
+# Keys are this repo's layout and map ids (after any renaming).
+#
+# Hoenn-Kanto sea link (docs/ditto/route.md): a gap in Route 21's west rock
+# line at (1-2, 32-33) lets the player surf west onto Route21_TidalIsle, a
+# hand-made map outside the Kanto groups that holds the Tidal Hollow cave mouth.
+WATER_ROUTE21 = 0x12B | (1 << 12)  # Kanto sea water, no collision, elevation 1
+TILE_PATCHES = {  # layout id -> [((x, y), raw map.bin value)]
+    "LAYOUT_ROUTE21_NORTH": [((x, y), WATER_ROUTE21) for y in (32, 33) for x in (1, 2)],
+}
+EXTRA_CONNECTIONS = {  # map id -> connections appended to the imported ones
+    "MAP_ROUTE21_NORTH": [{"map": "MAP_ROUTE21_TIDAL_ISLE", "offset": 22, "direction": "left"}],
+}
+
+
+def apply_tile_patches(path, width, patches):
+    data = bytearray(path.read_bytes())
+    for (x, y), value in patches:
+        struct.pack_into("<H", data, (y * width + x) * 2, value)
+    path.write_bytes(bytes(data))
 
 
 def snake(name):
@@ -367,6 +395,11 @@ def main():
         dst = REPO / "data/layouts" / layout_dir[lid]
         dst.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(frlg / l["blockdata_filepath"], dst / "map.bin")
+        if layout_dir[lid] in map_overrides.LAYOUT_PATCHES:
+            raw = (dst / "map.bin").read_bytes()
+            cells = map_overrides.patch_layout(layout_dir[lid], list(struct.unpack(f"<{len(raw) // 2}H", raw)), l["width"])
+            (dst / "map.bin").write_bytes(struct.pack(f"<{len(cells)}H", *cells))
+        apply_tile_patches(dst / "map.bin", l["width"], TILE_PATCHES.get(layout_id[lid], []))
         bw, bh = l.get("border_width", 2), l.get("border_height", 2)
         border = list(struct.unpack(f"<{bw * bh}H", (frlg / l["border_filepath"]).read_bytes()[: bw * bh * 2]))
         cells = [border[(y % bh) * bw + (x % bw)] for y in range(2) for x in range(2)]
@@ -395,6 +428,7 @@ def main():
                 conns.append({"map": map_id[c["map"]], "offset": c["offset"], "direction": c["direction"]})
             else:
                 dropped_conns += 1
+        conns += EXTRA_CONNECTIONS.get(map_id[mid], [])
         warps = []
         for i, w in enumerate(m["warp_events"]):
             w = dict(w)
@@ -404,6 +438,7 @@ def main():
                 w["dest_map"], w["dest_warp_id"] = map_id[mid], str(i)
                 dropped_warps += 1
             warps.append(w)
+        map_overrides.patch_warps(map_name[mid], warps)
         out = {
             "id": map_id[mid], "name": map_name[mid], "layout": layout_id[m["layout"]],
             "music": music, "region_map_section": m["region_map_section"],
@@ -441,7 +476,7 @@ def main():
         rebuilt[key] = [map_name[i] for i in ids]
         rebuilt["group_order"].append(key)
         all_names += rebuilt[key]
-        order += [map_name[i] for i in ids if fr_maps[i].get("connections")]
+        order += [map_name[i] for i in ids if fr_maps[i].get("connections") or map_id[i] in EXTRA_CONNECTIONS]
     rebuilt["connections_include_order"] = order
     em_groups_path.write_text(json.dumps(rebuilt, indent=2) + "\n")
 
