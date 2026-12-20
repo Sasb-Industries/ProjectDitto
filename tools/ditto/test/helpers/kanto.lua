@@ -120,6 +120,7 @@ end
 function goany(tx, ty, opts)
     opts = opts or {}
     local blocked = {}
+    for k, v in pairs(opts.blocked or {}) do blocked[k] = v end
     local startMap = map()
     local function grid()
         return emu:read32(SYM.gBackupMapLayout), emu:read32(SYM.gBackupMapLayout + 4), emu:read32(SYM.gBackupMapLayout + 8)

@@ -6,7 +6,7 @@
 -- next file starts with ke2eLoad(n). A file run alone (without its predecessor) fails with a
 -- clear message; run the whole series with `run.py ke2e`.
 
-MAX_FRAMES = 60 * 60 * 40 -- lib.lua's cap is 10 minutes of game time; a long playthrough needs more
+MAX_FRAMES = 60 * 60 * 120 -- lib.lua's cap is 10 minutes of game time; a long playthrough needs more
 
 -- ---------------------------------------------------------------------------------------
 -- Save states: the previous file's end state.
@@ -14,7 +14,7 @@ MAX_FRAMES = 60 * 60 * 40 -- lib.lua's cap is 10 minutes of game time; a long pl
 function ke2eSave(n)
     wait(30)
     local ok = emu:saveStateFile(OUT .. "/ke2e_" .. n .. ".ss", 31)
-    expect(ok, "saved the end state of part " .. n)
+    expect(ok, "saved the end state of part " .. n .. " (emulated frame " .. emu:currentFrame() .. ")")
 end
 
 function ke2eLoad(n)
@@ -131,23 +131,43 @@ function ke2eAtMap(id) return map() == ke2eNum(id) end
 -- back (battles are won with the lead's first move). Returns the number of presses.
 -- ---------------------------------------------------------------------------------------
 ke2eLog = {}
+
+-- True when the player can move: the overworld mailbox answers and no battle is running
+-- (hascontrol() alone can say yes during a battle).
+function ke2eControl()
+    if ktrInBattle() or not overworld() then return false end
+    -- no script may be alive (a script waiting on a battle or a menu leaves the mailbox open)
+    if emu:read8(sym("sGlobalScriptContextStatus")) ~= 2 then return false end
+    return hascontrol()
+end
+
 function ke2eAdvance(limit)
     if not ktrInBattle() then ke2eHeal() end
     local n = 0
     local m0 = map()
-    while not hascontrol() do
+    if ke2eVerbose then log("advance start " .. where()) end
+    local inb = false
+    while true do
+        if ke2eControl() then
+            wait(60) -- control can flicker on between a battle and the script that follows it
+            if ke2eControl() then break end
+        end
+        if ktrInBattle() and not inb then inb = true; ke2eBattles = (ke2eBattles or 0) + 1; if ke2eVerbose then local sp, lv = ktrEnemy(1); log("battle begins: " .. keMessage():sub(1, 80) .. " enemy species " .. tostring(sp) .. " lv " .. tostring(lv)) end end
+        if ke2eVerbose and n % 10 == 0 then log("msg: " .. keMessage():sub(1, 100)) end
         hold(KEY.A, 4); wait(16)
         n = n + 1
+        if n % 100 == 0 then shot("ke2e_progress") end
         if n > (limit or 600) then shot("ke2e_stuck_scene"); error("scene never ended; " .. where()) end
     end
     wait(20)
+    if ke2eVerbose then log("advance end after " .. n .. " " .. where()) end
     return n
 end
 
 -- Warps and connections lead to a new map with a fade; wait until the player is in control.
 local function settle()
     for _ = 1, 8 do
-        if hascontrol() then return true end
+        if ke2eControl() then return true end
         wait(10)
     end
     return false
@@ -159,29 +179,61 @@ end
 -- Walks to (x, y) on the current map, handling interruptions (a trainer who spots the
 -- player, a scene that takes control: ke2eAdvance() plays them out). Falls back to the
 -- surfing planner when the land planner finds no way. Returns true on arrival.
+-- Tiles of the current map's warps, except (x, y), for go() to route around.
+local function warpTiles(x, y)
+    local t = {}
+    for _, wp in ipairs(ke2eMapData(ke2eHere()).warp_events or {}) do
+        if not (wp.x == x and wp.y == y) then t[wp.x .. "," .. wp.y] = true end
+    end
+    return t
+end
+
 function ke2eGo(x, y, opts)
     local m0 = map()
     if not ktrInBattle() then ke2eHeal() end
     for attempt = 1, ((opts and opts.tries) or 6) do
         local px, py = pos()
         if px == x and py == y then return true end
-        if not hascontrol() then
+        if not ke2eControl() then
             ke2eLog[#ke2eLog + 1] = "interrupt at " .. where()
             ke2eAdvance()
             if map() ~= m0 then return false end
         end
-        local ok = go(x, y, {replans = 14})
+        local ok = go(x, y, {replans = 14, blocked = warpTiles(x, y)})
+        if map() == m0 and not ke2eControl() then
+            -- a scene started on the last step (a trigger tile): play it out, then check the position again
+            ke2eLog[#ke2eLog + 1] = "scene after go at " .. where()
+            ke2eAdvance()
+            ok = false
+        end
         ke2eLog[#ke2eLog + 1] = "go " .. x .. "," .. y .. " -> " .. tostring(ok) .. " at " .. where() .. " control " .. tostring(hascontrol())
         if map() ~= m0 then return false end
         if ok then return true end
-        if hascontrol() then
-            ok = goany(x, y, {replans = 14})
+        if ke2eControl() then
+            ok = goany(x, y, {replans = 14, blocked = warpTiles(x, y)})
             if map() ~= m0 then return false end
             if ok then return true end
         end
     end
     local px, py = pos()
-    return px == x and py == y
+    if px == x and py == y then return true end
+    -- blocked: a cut tree or Rock Smash rock may be in the way. Clear the ones that are, nearest
+    -- to the target first, and try again.
+    if not (opts and opts.noclear) and ke2eControl() then
+        local trees = {}
+        for _, o in ipairs(keObjects()) do
+            if (o.gid == 82 or o.gid == 86) and not o.invisible and o.localId ~= 0xFF then trees[#trees + 1] = o end
+        end
+        table.sort(trees, function(a, b) return math.abs(a.x - x) + math.abs(a.y - y) < math.abs(b.x - x) + math.abs(b.y - y) end)
+        for i = 1, math.min(#trees, 4) do
+            local t = trees[i]
+            ke2eLog[#ke2eLog + 1] = "clearing the object at (" .. t.x .. "," .. t.y .. ") gfx " .. t.gid
+            if ke2eCut(t.x, t.y) then
+                return ke2eGo(x, y, {tries = 3, noclear = (i >= 3)})
+            end
+        end
+    end
+    return false
 end
 
 -- Leaves the current map by the warp tile (x, y) or the connection edge: walks onto the
@@ -211,122 +263,307 @@ end
 local DIRKEY = {up = KEY.UP, down = KEY.DOWN, left = KEY.LEFT, right = KEY.RIGHT}
 local DIRVEC = {up = {0, -1}, down = {0, 1}, left = {-1, 0}, right = {1, 0}}
 
--- Crosses the map edge in direction `dir` ("up" etc.): picks the walkable border tile
--- nearest the player whose neighbour outside is walkable too (live map grid), goes there
--- and steps out. `near` = {x, y} biases the choice.
-function ke2eCrossEdge(dir, near)
-    local m0 = map()
-    local w = emu:read32(SYM.gBackupMapLayout) - 14
-    local h = emu:read32(SYM.gBackupMapLayout + 4) - 14
-    local px, py = pos()
-    if near then px, py = near[1], near[2] end
-    local v = DIRVEC[dir]
-    local best, bd
-    local function passable(x, y)
-        local t = keTile(x, y)
-        return t and ((t >> 10) & 3) == 0
+-- ---------------------------------------------------------------------------------------
+-- The static world graph. Each map's walkable tiles (collision 0) are split into regions by
+-- a flood fill over the map file; a region's exits are its warps and connection edges, and
+-- each exit leads into a region of another map. The router searches this graph, so mazes of
+-- ladders (Mt. Moon, the Rocket Hideout) are routed through the right ladders. It knows
+-- nothing about NPCs, trees, boulders or ledges: the live walker (go) learns those by
+-- bumping, and the caller handles trees and boulders.
+-- ---------------------------------------------------------------------------------------
+local layoutsById
+local gridCache = {}
+
+-- When true the static router lets regions join across water (elevation 1: Surf).
+ke2eSurf = false
+
+local function gridOf(name)
+    local ckey = name .. (ke2eSurf and "S" or "L")
+    if gridCache[ckey] then return gridCache[ckey] end
+    if not layoutsById then
+        local f = io.open(root .. "/data/layouts/layouts.json"); local d = jparse(f:read("*a")); f:close()
+        layoutsById = {}
+        for _, l in ipairs(d.layouts) do layoutsById[l.id] = l end
     end
-    local len = (dir == "up" or dir == "down") and w or h
-    for k = 0, len - 1 do
-        local x, y
-        if dir == "up" then x, y = k, 0 elseif dir == "down" then x, y = k, h - 1
-        elseif dir == "left" then x, y = 0, k else x, y = w - 1, k end
-        if passable(x, y) and passable(x + v[1], y + v[2]) then
-            local d = math.abs(x - px) + math.abs(y - py)
-            if not bd or d < bd then best, bd = {x, y}, d end
+    local data = ke2eMapData(name)
+    local l = layoutsById[data.layout]
+    local f = io.open(root .. "/" .. l.blockdata_filepath, "rb")
+    local bin = f:read("*a"); f:close()
+    local w, h = l.width, l.height
+    local g = {w = w, h = h, region = {}, n = 0, ledges = {}}
+    local elev = {}
+    -- metatile behaviours (2 bytes per metatile: low 9 bits), primary then secondary tileset
+    local function attrs(tsym, kind)
+        local folder = tsym:gsub("^gTileset_", ""):gsub("(%u)", function(c) return "_" .. c:lower() end):gsub("^_", "")
+        local af = io.open(root .. "/data/tilesets/" .. kind .. "/" .. folder .. "/metatile_attributes.bin", "rb")
+        if not af then return "" end
+        local d = af:read("*a"); af:close(); return d
+    end
+    local pa, sa = attrs(l.primary_tileset, "primary"), attrs(l.secondary_tileset, "secondary")
+    local function behaviour(mt)
+        local d, i = pa, mt
+        if mt >= 512 then d, i = sa, mt - 512 end
+        if #d < i * 2 + 2 then return 0 end
+        return (d:byte(i * 2 + 1) | (d:byte(i * 2 + 2) << 8)) & 0x1FF
+    end
+    local beh = {}
+    for y = 0, h - 1 do
+        for x = 0, w - 1 do
+            local i = (y * w + x) * 2
+            local v = bin:byte(i + 1) | (bin:byte(i + 2) << 8)
+            g.region[y * w + x] = (((v >> 10) & 3) == 0 and (ke2eSurf or (v >> 12) ~= 1)) and 0 or false -- 0: walkable, not yet in a region
+            elev[y * w + x] = v >> 12
+            beh[y * w + x] = behaviour(v & 0x3FF)
         end
     end
-    if not best then return false end
-    local tried = {}
-    ke2eGo(best[1], best[2])
-    if map() ~= m0 then settle(); return true end
-    local px2, py2 = pos()
-    if px2 ~= best[1] or py2 ~= best[2] then return false end
-    step(DIRKEY[dir])
-    if map() ~= m0 then settle(); return true end
-    return false
-end
-
--- Takes one hop of the world graph: from the current map to `dest` (a map name), by a warp
--- or a connection. `near` biases the choice of warp or edge. True if it arrived.
-function ke2eHop(dest, near)
-    local here = ke2eHere()
-    local data = ke2eMapData(here)
-    local px, py = pos()
-    if near then px, py = near[1], near[2] end
-    local cands = {}
-    loadWorld()
     for _, wp in ipairs(data.warp_events or {}) do
-        if idToName[wp.dest_map] == dest then cands[#cands + 1] = wp end
+        if wp.x >= 0 and wp.y >= 0 and wp.x < w and wp.y < h then g.region[wp.y * w + wp.x] = false end -- stepping on one leaves the map
     end
-    table.sort(cands, function(p, q)
-        return math.abs(p.x - px) + math.abs(p.y - py) < math.abs(q.x - px) + math.abs(q.y - py)
-    end)
-    for _, wp in ipairs(cands) do
-        if ke2eUseWarp(wp.x, wp.y) then return true end
-        if map() ~= ke2eNum(data.id) then return true end
-        ke2eLog[#ke2eLog + 1] = "warp tile (" .. wp.x .. "," .. wp.y .. ") on " .. here .. " did not warp"
+    for y = 0, h - 1 do
+        for x = 0, w - 1 do
+            if g.region[y * w + x] == 0 then
+                g.n = g.n + 1
+                local stack = {{x, y}}
+                g.region[y * w + x] = g.n
+                while #stack > 0 do
+                    local c = table.remove(stack)
+                    for _, d in ipairs({{1, 0}, {-1, 0}, {0, 1}, {0, -1}}) do
+                        local nx, ny = c[1] + d[1], c[2] + d[2]
+                        local e1, e2 = elev[c[2] * w + c[1]], nx >= 0 and ny >= 0 and nx < w and ny < h and elev[ny * w + nx]
+                        -- the game blocks a step between two different elevations, except onto
+                        -- elevation 0 or 15 (stairs, bridges) and water (1: Surf)
+                        local compatible = e2 and (e1 == e2 or e1 == 0 or e2 == 0 or e1 == 1 or e2 == 1)
+                        if compatible and g.region[ny * w + nx] == 0 then
+                            g.region[ny * w + nx] = g.n
+                            stack[#stack + 1] = {nx, ny}
+                        end
+                    end
+                end
+            end
+        end
     end
-    if #cands > 0 then return false end
-    for _, c in ipairs(data.connections or {}) do
-        loadWorld()
-        if idToName[c.map] == dest then return ke2eCrossEdge(c.direction, near) end
+    -- one-way ledges: from the tile before the ledge tile, over it, to the tile after
+    local JUMP = {[56] = {1, 0, "right"}, [57] = {-1, 0, "left"}, [58] = {0, -1, "up"}, [59] = {0, 1, "down"}}
+    for y = 0, h - 1 do
+        for x = 0, w - 1 do
+            local j = JUMP[beh[y * w + x]]
+            if j then
+                local fx, fy, tx, ty = x - j[1], y - j[2], x + j[1], y + j[2]
+                if fx >= 0 and fy >= 0 and tx >= 0 and ty >= 0 and fx < w and fy < h and tx < w and ty < h then
+                    local fr, tr = g.region[fy * w + fx], g.region[ty * w + tx]
+                    if fr and tr and fr ~= tr then g.ledges[#g.ledges + 1] = {fx = fx, fy = fy, dir = j[3], from = fr, to = tr} end
+                end
+            end
+        end
     end
-    error("no way from " .. here .. " to " .. dest)
+    gridCache[ckey] = g
+    return g
 end
 
--- The next hop on the shortest path (by map hops) from the current map to `target`.
-local function nextHop(from, target)
+local function regionAt(name, x, y)
+    local g = gridOf(name)
+    if x < 0 or y < 0 or x >= g.w or y >= g.h then return nil end
+    return g.region[y * g.w + x] or nil
+end
+
+-- The region of a warp tile: the tile's own, or (door tiles are blocked in the map data) the
+-- first walkable neighbour's, trying south first.
+local function portRegion(name, x, y)
+    local r = regionAt(name, x, y)
+    if r then return r end
+    for _, d in ipairs({{0, 1}, {0, -1}, {-1, 0}, {1, 0}}) do
+        r = regionAt(name, x + d[1], y + d[2])
+        if r then return r end
+    end
+    return nil
+end
+
+-- The region the player stands in (or, on a blocked tile, the first walkable neighbour's).
+function ke2eRegion()
+    local name = ke2eHere()
+    local x, y = pos()
+    local r = regionAt(name, x, y)
+    if r then return name, r end
+    for _, d in ipairs({{0, 1}, {0, -1}, {1, 0}, {-1, 0}}) do
+        r = regionAt(name, x + d[1], y + d[2])
+        if r then return name, r end
+    end
+    return name, nil
+end
+
+-- The exits of a map, grouped by region: {region = {edge, ...}}. An edge is
+-- {kind = "warp", x, y, dest = name, destRegion = r} or
+-- {kind = "conn", dir, dest = name, destRegion = r, tiles = {{x, y}, ...}}.
+local exitCache = {}
+local function exitsOf(name)
+    local ckey = name .. (ke2eSurf and "S" or "L")
+    if exitCache[ckey] then return exitCache[ckey] end
     loadWorld()
-    local prev, queue, head = {[from] = false}, {from}, 1
+    local data = ke2eMapData(name)
+    local g = gridOf(name)
+    local ex = {}
+    local function add(r, e) ex[r] = ex[r] or {}; ex[r][#ex[r] + 1] = e end
+    for _, wp in ipairs(data.warp_events or {}) do
+        local dest = idToName[wp.dest_map]
+        local id = tonumber(wp.dest_warp_id)
+        local r = portRegion(name, wp.x, wp.y)
+        if dest and id and r then
+            local dw = ke2eMapData(dest).warp_events and ke2eMapData(dest).warp_events[id + 1]
+            local dr = dw and portRegion(dest, dw.x, dw.y)
+            if dr then add(r, {kind = "warp", x = wp.x, y = wp.y, dest = dest, destRegion = dr}) end
+        end
+    end
+    for _, L in ipairs(g.ledges) do
+        add(L.from, {kind = "ledge", x = L.fx, y = L.fy, dir = L.dir, dest = name, destRegion = L.to})
+    end
+    for _, c in ipairs(data.connections or {}) do
+        local dest = idToName[c.map]
+        if dest then
+            local dg = gridOf(dest)
+            local byRegion = {}
+            local len = (c.direction == "up" or c.direction == "down") and g.w or g.h
+            for k = 0, len - 1 do
+                local x, y, nx, ny
+                if c.direction == "up" then x, y, nx, ny = k, 0, k - c.offset, dg.h - 1
+                elseif c.direction == "down" then x, y, nx, ny = k, g.h - 1, k - c.offset, 0
+                elseif c.direction == "left" then x, y, nx, ny = 0, k, dg.w - 1, k - c.offset
+                else x, y, nx, ny = g.w - 1, k, 0, k - c.offset end
+                local r, dr = regionAt(name, x, y), regionAt(dest, nx, ny)
+                if r and dr then
+                    local key = r .. ":" .. dr
+                    byRegion[key] = byRegion[key] or {r = r, dr = dr, tiles = {}}
+                    table.insert(byRegion[key].tiles, {x, y})
+                end
+            end
+            for _, e in pairs(byRegion) do
+                add(e.r, {kind = "conn", dir = c.direction, dest = dest, destRegion = e.dr, tiles = e.tiles})
+            end
+        end
+    end
+    exitCache[ckey] = ex
+    return ex
+end
+
+-- Edges the walker could not use (a blocked door, a tree): "Map#region>destMap#destRegion@x,y".
+ke2eBanned = {}
+local function edgeKey(name, r, e)
+    return name .. "#" .. r .. ">" .. e.dest .. "#" .. e.destRegion .. "@" .. (e.x or e.dir) .. "," .. (e.y or "")
+end
+
+-- Shortest path (fewest exits) from (name, r) to a region of `target` (or the one holding
+-- (tx, ty)). Returns the list of edges, each with .from = {name, region}.
+local function planRoute(name, r, target, tx, ty)
+    local goalRegion = tx and regionAt(target, tx, ty) or nil
+    local startKey = name .. "#" .. r
+    local prev, queue, head = {[startKey] = false}, {{name, r}}, 1
     while queue[head] do
         local cur = queue[head]; head = head + 1
-        if cur == target then break end
-        local d = ke2eMapData(cur)
-        local nbrs = {}
-        for _, wp in ipairs(d.warp_events or {}) do nbrs[#nbrs + 1] = idToName[wp.dest_map] end
-        for _, c in ipairs(d.connections or {}) do nbrs[#nbrs + 1] = idToName[c.map] end
-        for _, n in ipairs(nbrs) do
-            if n and prev[n] == nil and not (ke2eAvoid and ke2eAvoid[n]) then prev[n] = cur; queue[#queue + 1] = n end
+        local cname, cr = cur[1], cur[2]
+        if cname == target and (not goalRegion or cr == goalRegion) then
+            local path, k = {}, cname .. "#" .. cr
+            while prev[k] do table.insert(path, 1, prev[k]); k = prev[k].fromKey end
+            return path
+        end
+        for _, e in ipairs(exitsOf(cname)[cr] or {}) do
+            local k = e.dest .. "#" .. e.destRegion
+            if prev[k] == nil and not (ke2eAvoid and ke2eAvoid[e.dest]) and not ke2eBanned[edgeKey(cname, cr, e)] then
+                prev[k] = {edge = e, from = {cname, cr}, fromKey = cname .. "#" .. cr}
+                queue[#queue + 1] = {e.dest, e.destRegion}
+            end
         end
     end
-    if prev[target] == nil then return nil end
-    local n = target
-    while prev[n] ~= from do n = prev[n]; if n == false then return nil end end
-    return n
+    return nil
 end
 
 -- Maps the router must not route through (a table {MapName = true}); set by a beat to keep
 -- a shortcut out of the walk, e.g. ke2eAvoid = {DiglettsCave_North = true}.
 ke2eAvoid = nil
 
--- Walks, map by map, to `target` (a map name) and then to (x, y) if given. Warps and edges
--- are chosen by the graph's shortest path; interruptions are played out. True on arrival.
+-- Takes one exit: walks onto the warp tile, or out over the nearest border tile of a
+-- connection that lies in the player's region. True if the map changed.
+local function takeEdge(e, region)
+    local m0 = map()
+    if e.kind == "warp" then return ke2eUseWarp(e.x, e.y) end
+    if e.kind == "ledge" then
+        if not ke2eGo(e.x, e.y) then return false end
+        step(DIRKEY[e.dir]); wait(20)
+        local _, r2 = ke2eRegion()
+        return r2 == e.destRegion
+    end
+    local px, py = pos()
+    local best, bd
+    for _, t in ipairs(e.tiles) do
+        local d = math.abs(t[1] - px) + math.abs(t[2] - py)
+        if not bd or d < bd then best, bd = t, d end
+    end
+    ke2eGo(best[1], best[2])
+    if map() ~= m0 then settle(); return true end
+    local qx, qy = pos()
+    if qx ~= best[1] or qy ~= best[2] then return false end
+    step(DIRKEY[e.dir])
+    if map() ~= m0 then settle(); return true end
+    return false
+end
+
+-- Walks, exit by exit, to `target` (a map name) and then to (x, y) if given; with (x, y)
+-- the route ends in the region holding that tile. Interruptions are played out. True on arrival.
 function ke2eTo(target, x, y)
-    for _ = 1, 60 do
-        local here = ke2eHere()
-        if here == target then break end
-        local n = nextHop(here, target)
-        if not n then error("no route from " .. here .. " to " .. target) end
-        if not ke2eHop(n) then
-            log("could not leave " .. here .. " for " .. n .. "; " .. where())
+    local wasSurf = ke2eSurf
+    local ok = ke2eToInner(target, x, y)
+    ke2eSurf = wasSurf
+    return ok
+end
+
+function ke2eToInner(target, x, y)
+    for _ = 1, 80 do
+        local here, r = ke2eRegion()
+        if not r then error("standing in no region on " .. here .. "; " .. where()) end
+        local goalRegion = x and regionAt(target, x, y) or nil
+        if here == target and (not goalRegion or r == goalRegion) then break end
+        local path = planRoute(here, r, target, x, y)
+        if not path and not ke2eSurf then
+            -- no way on foot: allow Surf for this search
+            ke2eSurf = true -- sticky until this walk ends
+            local _, r2 = ke2eRegion()
+            if r2 then path = planRoute(here, r2, target, x, y) end
+            if path then log("route to " .. target .. " needs Surf from " .. here) else ke2eSurf = false end
+        end
+        if not path then error("no route from " .. here .. " to " .. target .. " (region " .. r .. ")") end
+        local e = path[1].edge
+        local m0 = map()
+        local desc = {}
+        for _, st in ipairs(path) do desc[#desc + 1] = (st.edge.x and ("(" .. st.edge.x .. "," .. st.edge.y .. ")") or st.edge.dir) .. ">" .. st.edge.dest .. "#" .. st.edge.destRegion end
+        ke2eLog[#ke2eLog + 1] = "plan from " .. here .. "#" .. r .. ": " .. table.concat(desc, " ")
+        local ok = takeEdge(e, r)
+        if not ok then
+            log("could not leave " .. here .. " for " .. e.dest .. "; " .. where())
             for i = math.max(1, #ke2eLog - 6), #ke2eLog do log("  " .. ke2eLog[i]) end
             shot("ke2e_stuck")
-            return false
+            ke2eBanned[edgeKey(here, r, e)] = true
+            if map() == m0 and not path[2] and false then return false end
+            ke2eStuck = (ke2eStuck or 0) + 1
+            if ke2eStuck > 3 then ke2eStuck = 0; return false end
+        else
+            ke2eLog[#ke2eLog + 1] = here .. " -> " .. e.dest
         end
-        ke2eLog[#ke2eLog + 1] = here .. " -> " .. n
     end
+    ke2eStuck = 0
     if ke2eHere() ~= target then return false end
     if x then return ke2eGo(x, y) end
     return true
 end
 
--- Walks to a tile beside the object at (nx, ny) and talks to it. True once a message is open.
+-- Walks to a tile beside the object at (nx, ny) (trying below, left, right, above; scenes on
+-- the way are played out) and talks to it. True once a message is open (the player has lost
+-- control); false if no side could be reached.
 function ke2eTalk(nx, ny)
-    for _ = 1, 4 do
-        if talkto(nx, ny) and not hascontrol() then return true end
-        if not hascontrol() then return true end
-        wait(30)
+    for _, a in ipairs({{0, 1, KEY.UP}, {-1, 0, KEY.RIGHT}, {1, 0, KEY.LEFT}, {0, -1, KEY.DOWN}}) do
+        local reached = ke2eGo(nx + a[1], ny + a[2], {tries = 3, noclear = true})
+        if ke2eVerbose then log("talk side " .. a[1] .. "," .. a[2] .. " reached=" .. tostring(reached) .. " " .. where()) end
+        if reached then
+            face(a[3]); interact()
+            if not ke2eControl() then return true end
+        end
     end
     return false
 end
@@ -409,5 +646,17 @@ function ke2eHeal()
         end
         emu:write16(p + 0x56, emu:read16(p + 0x58)) -- HP = max HP
         emu:write32(p + 0x50, 0) -- status
+    end
+end
+
+function ke2eDebugRegions(name)
+    local g = gridOf(name)
+    for y = 0, g.h - 1 do
+        local row = {}
+        for x = 0, g.w - 1 do
+            local r = g.region[y * g.w + x]
+            row[#row + 1] = r and string.format("%x", r % 16) or "."
+        end
+        log(table.concat(row))
     end
 end
