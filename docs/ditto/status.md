@@ -91,6 +91,8 @@ Merged into `kanto-first-visit` so far (each built, importer re-run a no-op, ful
 
 ## Decisions waiting on Sasha
 
+**Decided 2026-12-20, being built overnight:** close Kanto's main order gaps; a player home in Pallet (blackout respawn there; who stands in for Mom still open); Seafoam's boulder puzzle on the first visit; next big piece is Johto's people and items (Crystal's NPCs, signs, items, trainers, wild Pokémon). See design.md.
+
 - **Moonlight.** In the game for now; Sasha is raising it with the group.
 - **Substitute rewards** for things the player already has from Hoenn (brief rule; review wanted): Soothe Bell for the Bike Voucher, Sea Incense for HM01 Cut, Quick Claw for the Itemfinder if owned, Mystic Water for the Old Rod if owned, Amulet Coin for the Coin Case if owned.
 - **The second fossil.** Mt. Moon keeps FireRed's either/or; where does the other fossil come from later (design.md Completeness says both must be obtainable)?
