@@ -125,6 +125,12 @@ def main():
             print(f"{'lifted' if lifted else 'closed'} from {label}: reaches "
                   f"{len(shut)} southern-sea maps {'(' + ', '.join(shut[:4]) + ', ...)' if shut else ''}"
                   f" -> {'OK' if ok else 'FAIL'}")
+    # Seafoam Islands: from the east door, over the cave's floors (stairs, holes), the west door
+    # is reachable (map data only; boulders and currents are not modelled)
+    inside = flood(world, ids, [("SeafoamIslands_1F", 32, 20)], set())
+    ok = ("SeafoamIslands_1F", 6, 20) in inside
+    bad += not ok
+    print(f"Seafoam Islands east door joined to the west door through the cave -> {'OK' if ok else 'FAIL'}")
     return 1 if bad else 0
 
 
