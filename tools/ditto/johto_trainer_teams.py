@@ -1,0 +1,57 @@
+"""Johto's boss trainers, read by tools/ditto/import_crystal_trainers.py.
+
+*** EVERY TEAM HERE IS A FIRST DRAFT FOR SASHA TO TUNE (written 2026-12-20, not play-tested). ***
+Nothing is invented: each team is Crystal's own party (species, order and, where the Pokemon can
+legally have them in Gen 3, moves), evolved the way the importer evolves every Johto trainer and
+re-levelled so its strongest Pokemon sits at the level given here. The other Pokemon keep their
+distance below it. The two numbers to question first: how many Pokemon the leaders field (Crystal's
+two to four; Kanto's leaders field four to six) and which level each boss gets.
+
+Each entry is keyed by Crystal's trainer constant (FALKNER1, RIVAL1_1_CHIKORITA...):
+    base   where the strongest Pokemon's level comes from, relative to the trainer's stage in
+           tools/ditto/johto_levels.py:
+               "ace"          the stage's gym ace (the leaders, the Rocket executives)
+               "trainer_max"  the top of the stage's ordinary-trainer range (the rival)
+               ("fixed", n)   exactly n (Red, "level 100, set where he is scripted")
+           A stage with no gym ace (the first stage and the postgame) falls back to
+           "trainer_max".
+    shift  added to that level (default 0).
+    stage  overrides the stage of the map that uses the trainer (default: that map's stage).
+    ai     Emerald AI flags, from Crystal's class attributes. bag: items the trainer can use.
+    iv     0-255 (default: Crystal's class DVs, converted).
+The importer checks every move is legal for its species in Gen 3 (otherwise the Pokemon uses its
+default level-up moves) and that each species could exist at its level.
+
+Not here: Crystal's own Elite Four, Lance, Koga, Will, Karen, Bruno and Blue (Indigo Plateau and
+the Kanto gyms are FireRed's), Crystal's Kanto leaders, and the rival's later fights (Victory Road,
+Mt. Moon and the Indigo plateau, which this game does not use).
+"""
+
+GOOD_AI = "AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_TRY_TO_FAINT | AI_SCRIPT_CHECK_VIABILITY"
+BEST_AI = GOOD_AI + " | AI_SCRIPT_HP_AWARE"
+
+_RIVAL = dict(base="trainer_max", shift=1, ai=GOOD_AI, bag=[])
+
+BOSSES = {
+    # ---------------------------------------------------------------- gym leaders
+    "FALKNER1": dict(base="ace", ai=GOOD_AI, bag=[]),
+    "BUGSY1": dict(base="ace", ai=GOOD_AI, bag=[]),
+    "WHITNEY1": dict(base="ace", ai=GOOD_AI, bag=[]),
+    "MORTY1": dict(base="ace", ai=GOOD_AI, bag=[]),
+    "CHUCK1": dict(base="ace", ai=GOOD_AI, bag=["FULL_HEAL"]),
+    "JASMINE1": dict(base="ace", ai=GOOD_AI, bag=["HYPER_POTION"]),
+    "PRYCE1": dict(base="ace", ai=GOOD_AI, bag=["HYPER_POTION"]),
+    "CLAIR1": dict(base="ace", ai=BEST_AI, bag=["FULL_HEAL", "HYPER_POTION"]),
+    # ---------------------------------------------------------------- Team Rocket executives
+    "EXECUTIVEM_1": dict(base="ace", ai=GOOD_AI, bag=[]),
+    "EXECUTIVEM_2": dict(base="ace", ai=GOOD_AI, bag=[]),
+    "EXECUTIVEM_3": dict(base="ace", ai=GOOD_AI, bag=[]),
+    "EXECUTIVEM_4": dict(base="ace", ai=GOOD_AI, bag=[]),
+    "EXECUTIVEF_1": dict(base="ace", ai=GOOD_AI, bag=[]),
+    "EXECUTIVEF_2": dict(base="ace", ai=GOOD_AI, bag=[]),
+    # ---------------------------------------------------------------- the rival, first four fights
+    # (three starter variants each; one under the stage's best ordinary trainer plus one)
+    **{f"RIVAL1_{n}_{s}": dict(_RIVAL) for n in (1, 2, 3, 4) for s in ("CHIKORITA", "CYNDAQUIL", "TOTODILE")},
+    # ---------------------------------------------------------------- Mt. Silver
+    "RED1": dict(base=("fixed", 100), ai=BEST_AI, bag=["FULL_RESTORE", "FULL_RESTORE"]),
+}

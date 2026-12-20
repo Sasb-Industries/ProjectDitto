@@ -6427,11 +6427,12 @@ void ClearBattleMonForms(void)
 }
 
 // Project Ditto: Kanto (and Sevii) trainers and maps use FireRed's own music.
-// Kanto trainer ids run from TRAINERS_KANTO_START to TRAINERS_SEVII_END; Kanto map groups
+// Kanto trainer ids run from TRAINERS_KANTO_START up to (not including) TRAINERS_SEVII_END,
+// where Johto's begin; Kanto map groups
 // are gMapGroup_Kanto* (map_groups.json lists them together).
 bool8 IsKantoTrainerId(u16 trainerId)
 {
-    return trainerId >= TRAINERS_KANTO_START && trainerId <= TRAINERS_SEVII_END;
+    return trainerId >= TRAINERS_KANTO_START && trainerId < TRAINERS_SEVII_END;
 }
 
 static bool8 IsOnKantoMap(void)
