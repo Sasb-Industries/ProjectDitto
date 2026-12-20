@@ -1,5 +1,3 @@
-DiglettsCave_SouthEntrance_MapScripts::
-	.byte 0
 
 @ Project Ditto placeholder: HM11 Dig is handed out here on the return through
 @ Kanto, once the player has Johto's eighth badge. The real scene comes with
@@ -45,3 +43,20 @@ DiglettsCave_SouthEntrance_Text_ExplainDig:
 	.string "way and come up on the far side.\p"
 	.string "It works even when the road has been\n"
 	.string "buried by a landslide.$"
+
+@ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
+@ FireRed's events for DiglettsCave_SouthEntrance, translated by tools/ditto/import_frlg_events.py.
+
+DiglettsCave_SouthEntrance_MapScripts::
+	.byte 0
+
+DiglettsCave_SouthEntrance_EventScript_OldMan::
+	msgbox DiglettsCave_SouthEntrance_Text_DiglettDugThisTunnel, MSGBOX_NPC
+	end
+
+DiglettsCave_SouthEntrance_Text_DiglettDugThisTunnel:
+	.string "Well, isn't this a surprise!\n"
+	.string "DIGLETT dug this long tunnel!\p"
+	.string "It goes right to VIRIDIAN CITY,\n"
+	.string "they tell me.$"
+@ END ditto:import_frlg_events

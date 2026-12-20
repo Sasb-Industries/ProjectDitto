@@ -348,16 +348,16 @@ def import_tilesets(frlg, pairs, bmap):
 
 # ---------------------------------------------------------------------- maps
 
-def main():
-    if len(sys.argv) != 2:
-        raise SystemExit(__doc__)
-    frlg = Path(sys.argv[1]).resolve()
-    bmap = BehaviorMap(frlg)
+def choose_maps(frlg, fr_groups=None):
+    """The FireRed maps imported as Kanto mainland, and their names here.
 
-    fr_groups = json.loads((frlg / "data/maps/map_groups.json").read_text())
-    fr_layouts = {l["id"]: l for l in json.loads((frlg / "data/layouts/layouts.json").read_text())["layouts"] if l}
-
-    # 1. choose maps
+    Returns (chosen, fr_maps, map_name, map_id): chosen is {FireRed group: [map folder
+    names]}, fr_maps {FireRed map id: FireRed map.json}, and map_name / map_id give each
+    FireRed map id's folder name and map id in this repo (a map whose name Emerald
+    already uses gets the "Kanto_" prefix). Other Kanto tools use this so that every
+    tool names maps the same way."""
+    if fr_groups is None:
+        fr_groups = json.loads((frlg / "data/maps/map_groups.json").read_text())
     chosen = {}  # group -> [map dir names]
     fr_maps = {}
     for group in MIXED_GROUPS + INDOOR_GROUPS:
@@ -368,19 +368,10 @@ def main():
             chosen.setdefault(group, []).append(name)
             fr_maps[m["id"]] = m
 
-    # 2. names, avoiding collisions with what Emerald already has
-    em_groups_path = REPO / "data/maps/map_groups.json"
-    em_groups = json.loads(em_groups_path.read_text())
-    em_layouts_path = REPO / "data/layouts/layouts.json"
-    em_layouts = json.loads(em_layouts_path.read_text())
+    # names, avoiding collisions with what Emerald already has
+    em_groups = json.loads((REPO / "data/maps/map_groups.json").read_text())
     ours_groups = {g for g in em_groups["group_order"] if g.startswith("gMapGroup_" + PREFIX)}
-    ours_maps = {n for g in ours_groups for n in em_groups[g]}
-    ours_layout_ids = set(json.loads(MANIFEST.read_text())["layouts"]) if MANIFEST.exists() else set()
     em_map_names = {n for g in em_groups["group_order"] if g not in ours_groups for n in em_groups[g]}
-    em_layout_ids = {l["id"] for l in em_layouts["layouts"] if l["id"] not in ours_layout_ids}
-    em_layout_dirs = {Path(l["blockdata_filepath"]).parent.name for l in em_layouts["layouts"]
-                      if l["id"] not in ours_layout_ids}
-
     map_name, map_id = {}, {}
     for mid, m in fr_maps.items():
         if m["name"] in em_map_names:
@@ -388,6 +379,29 @@ def main():
             map_id[mid] = "MAP_" + PREFIX.upper() + "_" + mid[len("MAP_"):]
         else:
             map_name[mid], map_id[mid] = m["name"], mid
+    return chosen, fr_maps, map_name, map_id
+
+
+def main():
+    if len(sys.argv) != 2:
+        raise SystemExit(__doc__)
+    frlg = Path(sys.argv[1]).resolve()
+    bmap = BehaviorMap(frlg)
+
+    fr_groups = json.loads((frlg / "data/maps/map_groups.json").read_text())
+    fr_layouts = {l["id"]: l for l in json.loads((frlg / "data/layouts/layouts.json").read_text())["layouts"] if l}
+
+    chosen, fr_maps, map_name, map_id = choose_maps(frlg, fr_groups)
+    em_groups_path = REPO / "data/maps/map_groups.json"
+    em_groups = json.loads(em_groups_path.read_text())
+    em_layouts_path = REPO / "data/layouts/layouts.json"
+    em_layouts = json.loads(em_layouts_path.read_text())
+    ours_groups = {g for g in em_groups["group_order"] if g.startswith("gMapGroup_" + PREFIX)}
+    ours_maps = {n for g in ours_groups for n in em_groups[g]}
+    ours_layout_ids = set(json.loads(MANIFEST.read_text())["layouts"]) if MANIFEST.exists() else set()
+    em_layout_ids = {l["id"] for l in em_layouts["layouts"] if l["id"] not in ours_layout_ids}
+    em_layout_dirs = {Path(l["blockdata_filepath"]).parent.name for l in em_layouts["layouts"]
+                      if l["id"] not in ours_layout_ids}
 
     used_layouts = {m["layout"] for m in fr_maps.values()}
     layout_id, layout_dir = {}, {}

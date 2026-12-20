@@ -3,6 +3,7 @@
 -- gives the EARTHBADGE.
 test(function()
     newgame()
+    keBeatKantoTrainers() -- FireRed's gym trainers would stop the walk to the leader
     -- Row 12 below the door is a ledge, so the door row is reached from the side.
     warp(C.MAP_VIRIDIAN_CITY, 34, 11)
     walk(KEY.RIGHT, 3)

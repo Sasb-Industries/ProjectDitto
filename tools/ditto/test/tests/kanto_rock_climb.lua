@@ -19,6 +19,7 @@ end
 test(function()
     newgame()
     givemon(C.SPECIES_RHYDON, 60) -- can learn HM10; does not know it
+    repel() -- the grass below the rock face would otherwise start wild battles
 
     -- Without the HM: blocked, with a hint.
     warp(C.MAP_ROUTE23, 13, 67)

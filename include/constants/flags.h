@@ -1664,6 +1664,9 @@
 
 #define FLAGS_COUNT (DITTO_FLAGS_END + 1) // 0x16E0, all saved in SaveBlock1.flags
 
+// Kanto's flags, allocated from the start of the block above (tools/ditto/import_frlg_events.py).
+#include "constants/ditto_kanto_flags.h"
+
 // Special Flags (Stored in EWRAM (sSpecialFlags), not in the SaveBlock)
 #define SPECIAL_FLAGS_START                     0x4000
 #define FLAG_HIDE_MAP_NAME_POPUP                (SPECIAL_FLAGS_START + 0x0)

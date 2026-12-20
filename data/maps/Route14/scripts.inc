@@ -1,2 +1,227 @@
+@ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
+@ FireRed's events for Route14, translated by tools/ditto/import_frlg_events.py.
+
 Route14_MapScripts::
 	.byte 0
+
+Route14_EventScript_Gerald::
+	trainerbattle_single TRAINER_KANTO_BIKER_GERALD, Route14_Text_GeraldIntro, Route14_Text_GeraldDefeat
+	msgbox Route14_Text_GeraldPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route14_EventScript_Donald::
+	trainerbattle_single TRAINER_KANTO_BIRD_KEEPER_DONALD, Route14_Text_DonaldIntro, Route14_Text_DonaldDefeat
+	msgbox Route14_Text_DonaldPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route14_EventScript_Beck::
+	trainerbattle_single TRAINER_KANTO_BIRD_KEEPER_BECK, Route14_Text_BeckIntro, Route14_Text_BeckDefeat
+	msgbox Route14_Text_BeckPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route14_EventScript_Marlon::
+	trainerbattle_single TRAINER_KANTO_BIRD_KEEPER_MARLON, Route14_Text_MarlonIntro, Route14_Text_MarlonDefeat
+	msgbox Route14_Text_MarlonPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route14_EventScript_Isaac::
+	trainerbattle_single TRAINER_KANTO_BIKER_ISAAC, Route14_Text_IsaacIntro, Route14_Text_IsaacDefeat
+	msgbox Route14_Text_IsaacPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route14_EventScript_Malik::
+	trainerbattle_single TRAINER_KANTO_BIKER_MALIK, Route14_Text_MalikIntro, Route14_Text_MalikDefeat
+	msgbox Route14_Text_MalikPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route14_EventScript_Mitch::
+	trainerbattle_single TRAINER_KANTO_BIRD_KEEPER_MITCH, Route14_Text_MitchIntro, Route14_Text_MitchDefeat
+	msgbox Route14_Text_MitchPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route14_EventScript_Carter::
+	trainerbattle_single TRAINER_KANTO_BIRD_KEEPER_CARTER, Route14_Text_CarterIntro, Route14_Text_CarterDefeat
+	msgbox Route14_Text_CarterPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route14_EventScript_Lukas::
+	trainerbattle_single TRAINER_KANTO_BIKER_LUKAS, Route14_Text_LukasIntro, Route14_Text_LukasDefeat
+	msgbox Route14_Text_LukasPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route14_EventScript_Benny::
+	trainerbattle_single TRAINER_KANTO_BIRD_KEEPER_BENNY, Route14_Text_BennyIntro, Route14_Text_BennyDefeat
+	msgbox Route14_Text_BennyPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route14_EventScript_Jan::
+	trainerbattle_double TRAINER_KANTO_TWINS_KIRI_JAN, Route14_Text_JanIntro, Route14_Text_JanDefeat, Route14_Text_JanNotEnoughMons
+	msgbox Route14_Text_JanPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route14_EventScript_Kiri::
+	trainerbattle_double TRAINER_KANTO_TWINS_KIRI_JAN, Route14_Text_KiriIntro, Route14_Text_KiriDefeat, Route14_Text_KiriNotEnoughMons
+	msgbox Route14_Text_KiriPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route14_EventScript_RouteSign::
+	msgbox Route14_Text_RouteSign, MSGBOX_SIGN
+	end
+
+Route14_Text_GeraldIntro:
+	.string "We ride out here because of the\n"
+	.string "wide-open spaces.$"
+
+Route14_Text_GeraldDefeat:
+	.string "Wipeout!$"
+
+Route14_Text_GeraldPostBattle:
+	.string "It's cool you made your POKéMON so\n"
+	.string "strong.\p"
+	.string "Might is right!\n"
+	.string "And you know it!$"
+
+Route14_Text_DonaldIntro:
+	.string "Have you heard the legend of the\n"
+	.string "winged mirages?$"
+
+Route14_Text_DonaldDefeat:
+	.string "Why?\n"
+	.string "Why'd I lose?$"
+
+Route14_Text_DonaldPostBattle:
+	.string "Well, the winged mirages are the\n"
+	.string "legendary bird POKéMON.\p"
+	.string "There are three of them: ARTICUNO,\n"
+	.string "ZAPDOS, and MOLTRES.$"
+
+Route14_Text_BeckIntro:
+	.string "They have TMs on sale at the\n"
+	.string "CELADON DEPT. STORE.\p"
+	.string "TMs aren't really rare, but not\n"
+	.string "many people have HMs.$"
+
+Route14_Text_BeckDefeat:
+	.string "Aww, bummer!$"
+
+Route14_Text_BeckPostBattle:
+	.string "Try teaching POKéMON a move that's\n"
+	.string "the same type as it.\p"
+	.string "That apparently boosts the power\n"
+	.string "of the move.$"
+
+Route14_Text_MarlonIntro:
+	.string "Have you taught your bird POKéMON\n"
+	.string "how to FLY?\p"
+	.string "You'll be able to soar with it into\n"
+	.string "the sky!$"
+
+Route14_Text_MarlonDefeat:
+	.string "Shot down in flames!$"
+
+Route14_Text_MarlonPostBattle:
+	.string "Bird POKéMON are my one true love.\n"
+	.string "I don't want to raise anything else.$"
+
+Route14_Text_IsaacIntro:
+	.string "I need to burn some time.\n"
+	.string "Shut up and battle.$"
+
+Route14_Text_IsaacDefeat:
+	.string "What?\n"
+	.string "You!?$"
+
+Route14_Text_IsaacPostBattle:
+	.string "Raising POKéMON is a drag, man.$"
+
+Route14_Text_MalikIntro:
+	.string "POKéMON battle?\n"
+	.string "Cool! Rumble!$"
+
+Route14_Text_MalikDefeat:
+	.string "Blown away!$"
+
+Route14_Text_MalikPostBattle:
+	.string "You know who'd win, you and me\n"
+	.string "one-on-one!$"
+
+Route14_Text_MitchIntro:
+	.string "My bird POKéMON should be ready\n"
+	.string "for battle.$"
+
+Route14_Text_MitchDefeat:
+	.string "Not ready yet!$"
+
+Route14_Text_MitchPostBattle:
+	.string "My bird POKéMON need to learn\n"
+	.string "better moves.$"
+
+Route14_Text_CarterIntro:
+	.string "You need to use TMs to teach good\n"
+	.string "moves to POKéMON.$"
+
+Route14_Text_CarterDefeat:
+	.string "Not good enough quite yet.$"
+
+Route14_Text_CarterPostBattle:
+	.string "You have some HMs, right? POKéMON\n"
+	.string "can't forget those moves easily.$"
+
+Route14_Text_LukasIntro:
+	.string "C'mon, c'mon.\n"
+	.string "Let's go, let's go, let's go!$"
+
+Route14_Text_LukasDefeat:
+	.string "Arrg!\n"
+	.string "Lost! Get lost!$"
+
+Route14_Text_LukasPostBattle:
+	.string "What, what, what?\n"
+	.string "What do you want still?$"
+
+Route14_Text_BennyIntro:
+	.string "I'm not into it, but okay.\n"
+	.string "Let's go!$"
+
+Route14_Text_BennyDefeat:
+	.string "I knew it!$"
+
+Route14_Text_BennyPostBattle:
+	.string "Winning, losing… It's insignificant\n"
+	.string "under this huge sky.$"
+
+Route14_Text_JanIntro:
+	.string "JAN: KIRI, here we go!\n"
+	.string "We have to try hard!$"
+
+Route14_Text_JanDefeat:
+	.string "JAN: Eeeeh!\n"
+	.string "No fair!$"
+
+Route14_Text_JanNotEnoughMons:
+	.string "JAN: You want to battle?\n"
+	.string "You don't have enough POKéMON.$"
+
+Route14_Text_JanPostBattle:
+	.string "JAN: KIRI, don't cry!\n"
+	.string "We'll just try harder next time.$"
+
+Route14_Text_KiriIntro:
+	.string "KIRI: JAN, let's try really,\n"
+	.string "really hard together.$"
+
+Route14_Text_KiriDefeat:
+	.string "KIRI: Whimper…\n"
+	.string "We lost, didn't we?$"
+
+Route14_Text_KiriNotEnoughMons:
+	.string "KIRI: We can battle if you have\n"
+	.string "two POKéMON.$"
+
+Route14_Text_KiriPostBattle:
+	.string "KIRI: Did we lose because of me?$"
+
+Route14_Text_RouteSign:
+	.string "ROUTE 14\n"
+	.string "West to FUCHSIA CITY$"
+@ END ditto:import_frlg_events
