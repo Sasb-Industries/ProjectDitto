@@ -56,7 +56,7 @@ PalletTown_Text_PlayersHouse:
 	.string "{PLAYER}'s house$"
 
 PalletTown_Text_RivalsHouse:
-	.string "BLUE's house$"
+	.string "{KANTO_RIVAL}'s house$"
 
 PalletTown_Text_TownSign:
 	.string "PALLET TOWN\n"

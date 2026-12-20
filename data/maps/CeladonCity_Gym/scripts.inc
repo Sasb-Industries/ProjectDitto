@@ -179,11 +179,11 @@ CeladonCity_Gym_Text_GymStatue:
 	.string "CELADON POKéMON GYM\n"
 	.string "LEADER: ERIKA\p"
 	.string "WINNING TRAINERS:\n"
-	.string "BLUE$"
+	.string "{KANTO_RIVAL}$"
 
 CeladonCity_Gym_Text_GymStatuePlayerWon:
 	.string "CELADON POKéMON GYM\n"
 	.string "LEADER: ERIKA\p"
 	.string "WINNING TRAINERS:\n"
-	.string "BLUE, {PLAYER}$"
+	.string "{KANTO_RIVAL}, {PLAYER}$"
 @ END ditto:import_frlg_events

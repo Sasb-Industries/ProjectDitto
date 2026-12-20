@@ -84,7 +84,7 @@ VictoryRoad_2F_Text_NelsonDefeat:
 	.string "You got me!$"
 
 VictoryRoad_2F_Text_NelsonPostBattle:
-	.string "BLUE also came through here.$"
+	.string "{KANTO_RIVAL} also came through here.$"
 
 VictoryRoad_2F_Text_VincentIntro:
 	.string "Come on!\n"

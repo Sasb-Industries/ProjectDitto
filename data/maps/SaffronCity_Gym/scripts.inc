@@ -206,11 +206,11 @@ SaffronCity_Gym_Text_GymStatue:
 	.string "SAFFRON POKéMON GYM\n"
 	.string "LEADER: SABRINA\p"
 	.string "WINNING TRAINERS:\n"
-	.string "BLUE$"
+	.string "{KANTO_RIVAL}$"
 
 SaffronCity_Gym_Text_GymStatuePlayerWon:
 	.string "SAFFRON POKéMON GYM\n"
 	.string "LEADER: SABRINA\p"
 	.string "WINNING TRAINERS:\n"
-	.string "BLUE, {PLAYER}$"
+	.string "{KANTO_RIVAL}, {PLAYER}$"
 @ END ditto:import_frlg_events

@@ -50,5 +50,5 @@ ViridianCity_School_PokemonJournal_Text_SpecialFeatureProfOak:
 	.string "Special Feature: PROF. OAK,\n"
 	.string "the POKéMON Researcher!\p"
 	.string "PROF. OAK reportedly lives with his\n"
-	.string "grandchildren DAISY and BLUE.$"
+	.string "grandchildren DAISY and {KANTO_RIVAL}.$"
 @ END ditto:import_frlg_events

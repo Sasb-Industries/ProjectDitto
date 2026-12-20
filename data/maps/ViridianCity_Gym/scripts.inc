@@ -212,11 +212,11 @@ ViridianCity_Gym_Text_GymStatue:
 	.string "VIRIDIAN POKéMON GYM\n"
 	.string "LEADER: ?\p"
 	.string "WINNING TRAINERS:\n"
-	.string "BLUE$"
+	.string "{KANTO_RIVAL}$"
 
 ViridianCity_Gym_Text_GymStatuePlayerWon:
 	.string "VIRIDIAN POKéMON GYM\n"
 	.string "LEADER: GIOVANNI\p"
 	.string "WINNING TRAINERS:\n"
-	.string "BLUE, {PLAYER}$"
+	.string "{KANTO_RIVAL}, {PLAYER}$"
 @ END ditto:import_frlg_events

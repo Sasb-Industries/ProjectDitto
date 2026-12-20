@@ -221,13 +221,13 @@ CinnabarIsland_Gym_Text_GymStatue:
 	.string "CINNABAR POKéMON GYM\n"
 	.string "LEADER: BLAINE\p"
 	.string "WINNING TRAINERS:\n"
-	.string "BLUE$"
+	.string "{KANTO_RIVAL}$"
 
 CinnabarIsland_Gym_Text_GymStatuePlayerWon:
 	.string "CINNABAR POKéMON GYM\n"
 	.string "LEADER: BLAINE\p"
 	.string "WINNING TRAINERS:\n"
-	.string "BLUE, {PLAYER}$"
+	.string "{KANTO_RIVAL}, {PLAYER}$"
 
 CinnabarIsland_Gym_Text_PokemonQuizRules_Placeholder:
 	.string "POKéMON Quiz!$"

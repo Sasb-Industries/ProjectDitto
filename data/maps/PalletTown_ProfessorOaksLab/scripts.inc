@@ -122,7 +122,7 @@ PalletTown_ProfessorOaksLab_Text_ThoseArePokeBalls_Placeholder:
 	.string "They contain POKéMON!$"
 
 PalletTown_ProfessorOaksLab_Text_RivalGrampsIsntAround_Placeholder:
-	.string "BLUE: What, it's only {PLAYER}?\n"
+	.string "{KANTO_RIVAL}: What, it's only {PLAYER}?\n"
 	.string "Gramps isn't around.$"
 
 PalletTown_ProfessorOaksLab_Text_BlankEncyclopedia:

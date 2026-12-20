@@ -119,11 +119,11 @@ CeruleanCity_Gym_Text_GymStatue:
 	.string "CERULEAN POKéMON GYM\n"
 	.string "LEADER: MISTY\p"
 	.string "WINNING TRAINERS:\n"
-	.string "BLUE$"
+	.string "{KANTO_RIVAL}$"
 
 CeruleanCity_Gym_Text_GymStatuePlayerWon:
 	.string "CERULEAN POKéMON GYM\n"
 	.string "LEADER: MISTY\p"
 	.string "WINNING TRAINERS:\n"
-	.string "BLUE, {PLAYER}$"
+	.string "{KANTO_RIVAL}, {PLAYER}$"
 @ END ditto:import_frlg_events

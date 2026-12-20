@@ -194,11 +194,11 @@ FuchsiaCity_Gym_Text_GymStatue:
 	.string "FUCHSIA POKéMON GYM\n"
 	.string "LEADER: KOGA\p"
 	.string "WINNING TRAINERS:\n"
-	.string "BLUE$"
+	.string "{KANTO_RIVAL}$"
 
 FuchsiaCity_Gym_Text_GymStatuePlayerWon:
 	.string "FUCHSIA POKéMON GYM\n"
 	.string "LEADER: KOGA\p"
 	.string "WINNING TRAINERS:\n"
-	.string "BLUE, {PLAYER}$"
+	.string "{KANTO_RIVAL}, {PLAYER}$"
 @ END ditto:import_frlg_events
