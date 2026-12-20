@@ -1,5 +1,6 @@
 -- The Saffron gates on Routes 7 and 8: the thirsty guard turns the player back until he
--- is given TEA from the Celadon tea lady; once he has had it, both gates stay open.
+-- is given TEA from the Celadon tea lady; once a guard has had it, the gates stay open
+-- (VAR_KANTO_STORY_SAFFRON_GATES, shared with the Route 5 and 6 gates).
 test(function()
     newgame()
     repel()
@@ -42,6 +43,7 @@ test(function()
     dismiss()
     wait(30)
     expect(ka4Count(C.ITEM_TEA) == 0, "the guard took the TEA")
+    expect(var(C.VAR_KANTO_STORY_SAFFRON_GATES) == 1, "all four Saffron gates are open (the shared var)")
     expect(go(10, 5), "gate 7: walked through to the Saffron side (" .. where() .. ")")
     warp(C.MAP_ROUTE7_EAST_ENTRANCE, 2, 6)
     expect(go(10, 6) and hascontrol(), "gate 7: still open on a later visit (" .. where() .. ")")

@@ -1,24 +1,8 @@
 @ Project Ditto: hand-scripted from FireRed (kanto_scripting.md, area 4).
-@ The thirsty guard closes the road to Saffron until he is given TEA. FireRed opens all
-@ four Saffron gates at once (VAR_MAP_SCENE_ROUTE5_ROUTE6_ROUTE7_ROUTE8_GATES); here the
-@ shared state needs no var of its own: the gates are open once the player has had the
-@ TEA (FLAG_KANTO_GOT_TEA, FireRed's flag, from the Celadon tea lady) and no longer
-@ carries it, because the first guard to drink it takes it. The triggers fire while
-@ VAR_TEMP_2 is 0; the map script sets it when the gates are open.
-Route8_WestEntrance_MapScripts::
-	map_script MAP_SCRIPT_ON_TRANSITION, Route8_WestEntrance_OnTransition
-	.byte 0
-
-Route8_WestEntrance_OnTransition::
-	goto_if_unset FLAG_KANTO_GOT_TEA, Route8_WestEntrance_EventScript_GatesClosed
-	checkitem ITEM_TEA
-	goto_if_eq VAR_RESULT, TRUE, Route8_WestEntrance_EventScript_GatesClosed
-	setvar VAR_TEMP_2, 1
-	end
-
-Route8_WestEntrance_EventScript_GatesClosed::
-	end
-
+@ The thirsty guard closes the road to Saffron until he is given TEA (the Celadon tea
+@ lady's, FLAG_KANTO_GOT_TEA). VAR_KANTO_STORY_SAFFRON_GATES is FireRed's shared
+@ VAR_MAP_SCENE_ROUTE5_ROUTE6_ROUTE7_ROUTE8_GATES (area 3's): once any guard has had the
+@ TEA, all four gates are open.
 Route8_WestEntrance_EventScript_GuardTriggerTop::
 	lockall
 	setvar VAR_TEMP_1, 0
@@ -57,7 +41,7 @@ Route8_WestEntrance_EventScript_GiveTea::
 	call_if_eq VAR_TEMP_1, 1, Route8_WestEntrance_EventScript_WalkToGuardMid
 	call_if_eq VAR_TEMP_1, 2, Route8_WestEntrance_EventScript_WalkToGuardBottom
 	msgbox Route8_WestEntrance_Text_ThanksIllShareTeaWithGuards, MSGBOX_DEFAULT
-	setvar VAR_TEMP_2, 1
+	setvar VAR_KANTO_STORY_SAFFRON_GATES, 1
 	releaseall
 	end
 
@@ -121,6 +105,9 @@ Route8_WestEntrance_Text_ThanksIllShareTeaWithGuards:
 @ FireRed trigger not placed: (6, 4) VAR_MAP_SCENE_ROUTE5_ROUTE6_ROUTE7_ROUTE8_GATES == 0 -> Route8_WestEntrance_EventScript_GuardTriggerTop
 @ FireRed trigger not placed: (6, 5) VAR_MAP_SCENE_ROUTE5_ROUTE6_ROUTE7_ROUTE8_GATES == 0 -> Route8_WestEntrance_EventScript_GuardTriggerMid
 @ FireRed trigger not placed: (6, 6) VAR_MAP_SCENE_ROUTE5_ROUTE6_ROUTE7_ROUTE8_GATES == 0 -> Route8_WestEntrance_EventScript_GuardTriggerBottom
+
+Route8_WestEntrance_MapScripts::
+	.byte 0
 
 Route8_WestEntrance_EventScript_Guard::
 	msgbox Route8_WestEntrance_Text_HiHowsItGoing, MSGBOX_NPC
