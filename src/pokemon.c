@@ -6459,6 +6459,13 @@ u16 GetBattleBGM(void)
         case TRAINER_CLASS_AQUA_ADMIN:
         case TRAINER_CLASS_MAGMA_ADMIN:
             return MUS_VS_AQUA_MAGMA;
+        case TRAINER_CLASS_KANTO_BOSS: // Giovanni
+            return MUS_VS_AQUA_MAGMA_LEADER;
+        case TRAINER_CLASS_KANTO_TEAM_ROCKET:
+            return MUS_VS_AQUA_MAGMA;
+        case TRAINER_CLASS_KANTO_RIVAL_EARLY:
+        case TRAINER_CLASS_KANTO_RIVAL_LATE:
+            return MUS_VS_RIVAL;
         case TRAINER_CLASS_LEADER:
             return MUS_VS_GYM_LEADER;
         case TRAINER_CLASS_CHAMPION:
