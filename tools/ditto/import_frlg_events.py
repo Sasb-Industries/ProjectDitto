@@ -112,8 +112,8 @@ HAND_MERGES = {
     "CeladonCity_Gym": {"CeladonCity_Gym_EventScript_Erika": ("CeladonCity_Gym_EventScript_Erika", None)},
     "FuchsiaCity_Gym": {"FuchsiaCity_Gym_EventScript_Koga": ("FuchsiaCity_Gym_EventScript_Koga", None)},
     "SaffronCity_Gym": {"SaffronCity_Gym_EventScript_Sabrina": ("SaffronCity_Gym_EventScript_Sabrina", None)},
-    # FireRed's (5, 4) is behind the quiz doors, which are not scripted.
-    "CinnabarIsland_Gym": {"CinnabarIsland_Gym_EventScript_Blaine": ("CinnabarIsland_Gym_EventScript_Blaine", (24, 10))},
+    # (area 7: the quiz doors are scripted, so Blaine stands at FireRed's (5, 4) again)
+    "CinnabarIsland_Gym": {"CinnabarIsland_Gym_EventScript_Blaine": ("CinnabarIsland_Gym_EventScript_Blaine", None)},
     "ViridianCity_Gym": {"ViridianCity_Gym_EventScript_Giovanni": ("ViridianCity_Gym_EventScript_Giovanni", None)},
     "Route16_House": {"Route16_House_EventScript_Woman": ("Route16_House_EventScript_FlyWoman", None)},
     "Route2_EastBuilding": {"Route2_EastBuilding_EventScript_Aide": ("Route2_EastBuilding_EventScript_FlashAide", None)},

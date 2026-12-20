@@ -69,6 +69,14 @@ WARP_DESTINATIONS = {
     ("CeladonCity_DepartmentStore_Elevator", 1): ("MAP_DYNAMIC", "WARP_ID_DYNAMIC"),
     ("RocketHideout_Elevator", 0): ("MAP_DYNAMIC", "WARP_ID_DYNAMIC"),
     ("RocketHideout_Elevator", 1): ("MAP_DYNAMIC", "WARP_ID_DYNAMIC"),
+    # Pokemon Mansion: FireRed's landing pads on 1F (19,22), (20,22) and 2F (27,17), where a fall
+    # from a 3F hole ends, are warp events whose own destination is the hole they came from
+    # (3F (18,18), (19,18), (23,18)). Those holes became step-on warps with a wall below, which
+    # push a player arriving on them into the wall. Nothing walks onto a pad (a pad is plain
+    # floor), so the pads now lead to 3F's staircase landing at (11,11) instead.
+    ("PokemonMansion_1F", 7): ("MAP_POKEMON_MANSION_3F", "2"),
+    ("PokemonMansion_1F", 8): ("MAP_POKEMON_MANSION_3F", "2"),
+    ("PokemonMansion_2F", 4): ("MAP_POKEMON_MANSION_3F", "2"),
     # the Silph Co. elevator (area 6)
     ("SilphCo_Elevator", 0): ("MAP_DYNAMIC", "WARP_ID_DYNAMIC"),
 }
