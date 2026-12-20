@@ -1400,7 +1400,10 @@ bool8 IsPlayerFacingSurfableFishableWater(void)
     MoveCoords(playerObjEvent->facingDirection, &x, &y);
     if (GetCollisionAtCoords(playerObjEvent, x, y, playerObjEvent->facingDirection) == COLLISION_ELEVATION_MISMATCH
      && PlayerGetElevation() == ELEVATION_DEFAULT
-     && MetatileBehavior_IsSurfableFishableWater(MapGridGetMetatileBehaviorAt(x, y)))
+     && MetatileBehavior_IsSurfableFishableWater(MapGridGetMetatileBehaviorAt(x, y))
+     // Project Ditto: an object in the water (the Team Rocket patrol boats) blocks Surf and
+     // fishing; they stand at the water's elevation, which a player on the shore never collides with
+     && GetObjectEventIdByXY(x, y) == OBJECT_EVENTS_COUNT)
         return TRUE;
     else
         return FALSE;
