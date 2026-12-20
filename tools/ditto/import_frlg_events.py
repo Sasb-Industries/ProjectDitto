@@ -729,8 +729,14 @@ class Importer:
 
     def write_heal_locations(self):
         data = json.loads(HEAL_JSON.read_text())
-        kept = [h for h in data["heal_locations"] if not h["id"].startswith("HEAL_LOCATION_KANTO_")]
-        data["heal_locations"] = kept + list(self.heal.values())
+        # replace this region's entries where they already are, so the order does not depend
+        # on which importer ran last (the other one's entries stay where they are)
+        cur = data["heal_locations"]
+        mine = lambda h: h["id"].startswith("HEAL_LOCATION_KANTO_")
+        at = next((i for i, h in enumerate(cur) if mine(h)), len(cur))
+        before = [h for h in cur[:at] if not mine(h)]
+        after = [h for h in cur[at:] if not mine(h)]
+        data["heal_locations"] = before + list(self.heal.values()) + after
         HEAL_JSON.write_text(json.dumps(data, indent=2) + "\n")
 
     # ----------------------------------------------------------------- one map
