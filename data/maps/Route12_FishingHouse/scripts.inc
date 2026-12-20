@@ -1,23 +1,112 @@
+@ Project Ditto: the Fishing Guru's brother, hand-scripted from FireRed (kanto_scripting.md, area 5).
+@ FireRed gives the SUPER ROD. This game's player may already own one from Hoenn, so in that case
+@ the brother gives a MYSTIC WATER instead (substitution). Either way the flag is set once.
+@ Project Ditto placeholder: the MAGIKARP size record (FireRed specials GetMagikarpSizeRecordInfo and
+@ CompareMagikarpSize) is not ported, so showing him a MAGIKARP does nothing and the chart stays blank.
+Route12_FishingHouse_EventScript_FishingGuruBrother::
+	lock
+	faceplayer
+	goto_if_set FLAG_KANTO_GOT_SUPER_ROD, Route12_FishingHouse_EventScript_AlreadyGotReward
+	msgbox Route12_FishingHouse_Text_DoYouLikeToFish, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, Route12_FishingHouse_EventScript_GiveReward
+	msgbox Route12_FishingHouse_Text_OhThatsDisappointing
+	release
+	end
+
+Route12_FishingHouse_EventScript_GiveReward::
+	checkitem ITEM_SUPER_ROD
+	goto_if_eq VAR_RESULT, TRUE, Route12_FishingHouse_EventScript_GiveSubstitute
+	checkpcitem ITEM_SUPER_ROD
+	goto_if_eq VAR_RESULT, TRUE, Route12_FishingHouse_EventScript_GiveSubstitute
+	checkitemspace ITEM_SUPER_ROD
+	goto_if_eq VAR_RESULT, FALSE, Route12_FishingHouse_EventScript_NoRoomForGift
+	msgbox Route12_FishingHouse_Text_TakeThisAndFish
+	giveitem ITEM_SUPER_ROD
+	setflag FLAG_KANTO_GOT_SUPER_ROD
+	msgbox Route12_FishingHouse_Text_IfYouCatchBigMagikarpShowMe
+	release
+	end
+
+Route12_FishingHouse_EventScript_GiveSubstitute::
+	checkitemspace ITEM_MYSTIC_WATER
+	goto_if_eq VAR_RESULT, FALSE, Route12_FishingHouse_EventScript_NoRoomForGift
+	msgbox Route12_FishingHouse_Text_AlreadyHaveARod
+	giveitem ITEM_MYSTIC_WATER
+	setflag FLAG_KANTO_GOT_SUPER_ROD
+	msgbox Route12_FishingHouse_Text_IfYouCatchBigMagikarpShowMe
+	release
+	end
+
+Route12_FishingHouse_EventScript_NoRoomForGift::
+	msgbox Route12_FishingHouse_Text_NoRoomForGift
+	release
+	end
+
+Route12_FishingHouse_EventScript_AlreadyGotReward::
+	msgbox Route12_FishingHouse_Text_TryFishingBringMeMagikarp_NoRecord
+	release
+	end
+
+Route12_FishingHouse_EventScript_MagikarpRecordSign::
+	msgbox Route12_FishingHouse_Text_BlankChartOfSomeSort, MSGBOX_SIGN
+	end
+
+Route12_FishingHouse_Text_AlreadyHaveARod:
+	.string "Grand! I like your style.\n"
+	.string "I think we can be friends.\p"
+	.string "Ah, but you already carry a fine\n"
+	.string "ROD of your own!\p"
+	.string "Then take this instead, young\n"
+	.string "friend!$"
+
+Route12_FishingHouse_Text_TryFishingBringMeMagikarp_NoRecord:
+	.string "Hello there, {PLAYER}!\n"
+	.string "Have you been fishing?\p"
+	.string "Try fishing with the SUPER ROD in\n"
+	.string "any body of water.\p"
+	.string "You'll find different POKéMON in\n"
+	.string "different places.$"
+
+Route12_FishingHouse_Text_DoYouLikeToFish:
+	.string "I'm the FISHING GURU's younger\n"
+	.string "brother.\p"
+	.string "I simply looove fishing!\n"
+	.string "I can't bear to go without.\p"
+	.string "Tell me, do you like to fish?$"
+
+Route12_FishingHouse_Text_OhThatsDisappointing:
+	.string "Oh…\n"
+	.string "That's so disappointing…$"
+
+Route12_FishingHouse_Text_TakeThisAndFish:
+	.string "Grand! I like your style.\n"
+	.string "I think we can be friends.\p"
+	.string "Take this and fish, young friend!$"
+
+Route12_FishingHouse_Text_IfYouCatchBigMagikarpShowMe:
+	.string "Fishing is a way of life!\n"
+	.string "It is like the finest poetry.\p"
+	.string "From the seas to rivers, go out\n"
+	.string "and land the big one, my friend.\p"
+	.string "Now, I have a request.\p"
+	.string "If you catch a big MAGIKARP \n"
+	.string "with that ROD, I want to see it.\p"
+	.string "As much as I love to fish, I also\n"
+	.string "love seeing gigantic MAGIKARP.$"
+
+Route12_FishingHouse_Text_NoRoomForGift:
+	.string "Oh, no!\p"
+	.string "I had a gift for you, but you have\n"
+	.string "no room for it.$"
+
+Route12_FishingHouse_Text_BlankChartOfSomeSort:
+	.string "It's a blank chart of some sort.\p"
+	.string "It has spaces for writing in\n"
+	.string "records of some kind.$"
+
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for Route12_FishingHouse, translated by tools/ditto/import_frlg_events.py.
 
 Route12_FishingHouse_MapScripts::
 	.byte 0
-
-@ Project Ditto placeholder: needs hand script (party menu service: special ChoosePartyMon; FireRed Route12_FishingHouse_EventScript_FishingGuruBrother)
-Route12_FishingHouse_EventScript_FishingGuruBrother::
-	msgbox Route12_FishingHouse_Text_DoYouLikeToFish_Placeholder, MSGBOX_NPC
-	end
-
-@ Project Ditto placeholder: needs hand script (FireRed special: special GetMagikarpSizeRecordInfo; FireRed Route12_FishingHouse_EventScript_MagikarpRecordSign)
-Route12_FishingHouse_EventScript_MagikarpRecordSign::
-	msgbox Route12_FishingHouse_Text_BlankChartOfSomeSort_Placeholder, MSGBOX_SIGN
-	end
-
-Route12_FishingHouse_Text_DoYouLikeToFish_Placeholder:
-	.string "I'm the FISHING GURU's younger\n"
-	.string "brother.$"
-
-Route12_FishingHouse_Text_BlankChartOfSomeSort_Placeholder:
-	.string "It's a blank chart of some sort.$"
 @ END ditto:import_frlg_events

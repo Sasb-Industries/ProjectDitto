@@ -63,3 +63,32 @@ function ka5SetMoney(v)
     local sb2 = emu:read32(SYM.gSaveBlock2Ptr)
     emu:write32(sb1 + 0x490, v ~ emu:read32(sb2 + 0xAC))
 end
+
+-- Marks the first n National Dex entries caught (and seen) in SaveBlock2's Pokedex
+-- (owned[] at 0x28, seen[] at 0x5C; one bit per entry, entry 1 is bit 0 of byte 0).
+function ka5SetCaught(n)
+    local sb2 = emu:read32(SYM.gSaveBlock2Ptr)
+    for b = 0, 51 do
+        local bits = 0
+        for k = 0, 7 do if b * 8 + k < n then bits = bits | (1 << k) end end
+        emu:write8(sb2 + 0x28 + b, bits)
+        emu:write8(sb2 + 0x5C + b, bits)
+    end
+end
+
+-- Fast text speed (SaveBlock2 options byte 0x14, low 3 bits = 2), so pages print quickly.
+function ka5FastText()
+    local sb2 = emu:read32(SYM.gSaveBlock2Ptr)
+    emu:write8(sb2 + 0x14, (emu:read8(sb2 + 0x14) & ~7) | 2)
+end
+
+-- Reads a conversation that has `pages` pages before its YES/NO box: after the first page
+-- is open (call interact() or talkto() first), presses A through the pages, then answers.
+function ka5PagesThenAnswer(pages, yes)
+    for _ = 1, pages do
+        wait(100); hold(KEY.A, 4); wait(10)
+    end
+    wait(100)
+    if yes then hold(KEY.A, 4) else hold(KEY.B, 4) end
+    wait(20)
+end
