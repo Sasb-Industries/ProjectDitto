@@ -233,6 +233,13 @@ function ke2eGo(x, y, opts)
             end
         end
     end
+    -- doors that open on interaction (see ke2eOpenDoors)
+    if ke2eOnStuck and not ke2eInStuck and ke2eControl() then
+        ke2eInStuck = true
+        local opened = ke2eOnStuck(ke2eHere())
+        ke2eInStuck = false
+        if opened then return ke2eGo(x, y, {tries = 3, noclear = opts and opts.noclear}) end
+    end
     return false
 end
 
@@ -284,9 +291,13 @@ local gridCache = {}
 ke2eSurf = false
 -- Maps whose regions are merged for routing ({MapName = true}); see ke2eTo's fallback.
 ke2eDissolve = nil
+-- When true, bg-event doors (script name has "Door") are walls in the static router.
+ke2eDoorsClosed = false
+-- When true, objects that stand still are walls in the static router.
+ke2eObjectsSolid = false
 
 local function gridOf(name)
-    local ckey = name .. (ke2eSurf and "S" or "L") .. ((ke2eDissolve and ke2eDissolve[name]) and "D" or "")
+    local ckey = name .. (ke2eSurf and "S" or "L") .. ((ke2eDissolve and ke2eDissolve[name]) and "D" or "") .. (ke2eDoorsClosed and "C" or "") .. (ke2eObjectsSolid and "O" or "")
     if gridCache[ckey] then return gridCache[ckey] end
     if not layoutsById then
         local f = io.open(root .. "/data/layouts/layouts.json"); local d = jparse(f:read("*a")); f:close()
@@ -326,6 +337,20 @@ local function gridOf(name)
     end
     for _, wp in ipairs(data.warp_events or {}) do
         if wp.x >= 0 and wp.y >= 0 and wp.x < w and wp.y < h then g.region[wp.y * w + wp.x] = false end -- stepping on one leaves the map
+    end
+    if ke2eObjectsSolid then
+        -- people who stand still (and item balls) are walls
+        for _, o in ipairs(data.object_events or {}) do
+            local mv = o.movement_type or ""
+            if (mv:find("FACE_") or mv:find("LOOK_AROUND") or mv:find("ROTATE")) and o.x >= 0 and o.y >= 0 and o.x < w and o.y < h then g.region[o.y * w + o.x] = false end
+        end
+    end
+    if ke2eDoorsClosed then
+        -- card-key style doors count as walls until the test says they can be opened
+        for _, b in ipairs(data.bg_events or {}) do
+            local sc = b.script or ""
+            if sc:find("Door") and not sc:find("DoorAlready") and b.x >= 0 and b.y >= 0 and b.x < w and b.y < h then g.region[b.y * w + b.x] = false end
+        end
     end
     for y = 0, h - 1 do
         for x = 0, w - 1 do
@@ -409,7 +434,7 @@ end
 -- {kind = "conn", dir, dest = name, destRegion = r, tiles = {{x, y}, ...}}.
 local exitCache = {}
 local function exitsOf(name)
-    local ckey = name .. (ke2eSurf and "S" or "L") .. ((ke2eDissolve and ke2eDissolve[name]) and "D" or "")
+    local ckey = name .. (ke2eSurf and "S" or "L") .. ((ke2eDissolve and ke2eDissolve[name]) and "D" or "") .. (ke2eDoorsClosed and "C" or "") .. (ke2eObjectsSolid and "O" or "")
     if exitCache[ckey] then return exitCache[ckey] end
     loadWorld()
     local data = ke2eMapData(name)
@@ -568,7 +593,11 @@ function ke2eToInner(target, x, y)
             log("could not leave " .. here .. " for " .. e.dest .. "; " .. where())
             for i = math.max(1, #ke2eLog - 6), #ke2eLog do log("  " .. ke2eLog[i]) end
             shot("ke2e_stuck")
-            ke2eBanned[edgeKey(here, r, e)] = true
+            if ke2eOnStuck and ke2eOnStuck(here) then
+                ke2eBanned = {}
+            else
+                ke2eBanned[edgeKey(here, r, e)] = true
+            end
             if map() == m0 and not path[2] and false then return false end
             ke2eStuck = (ke2eStuck or 0) + 1
             if ke2eStuck > 3 then ke2eStuck = 0; return false end
@@ -731,4 +760,58 @@ function surfon(dir)
         if not ke2eControl() then ke2eAdvance(800) else dismiss() end
     end
     return surfing()
+end
+
+
+-- Card-key style doors: groups of bg-event tiles whose script name contains "Door", closed (solid)
+-- until interacted with. Tries each closed group from every free side; true if any was opened.
+-- Set `ke2eOnStuck = ke2eOpenDoors` to have a walk that is blocked by one open it and carry on.
+function ke2eOpenDoors(name)
+    local d = ke2eMapData(name)
+    if not d or ke2eHere() ~= name then return false end
+    local groups, order = {}, {}
+    for _, b in ipairs(d.bg_events or {}) do
+        local sc = b.script or ""
+        if sc:find("Door") and not sc:find("DoorAlready") then
+            if not groups[sc] then groups[sc] = {}; order[#order + 1] = sc end
+            groups[sc][#groups[sc] + 1] = {b.x, b.y}
+        end
+    end
+    local opened = false
+    local function solid(x, y) local v = keTile(x, y); return v ~= nil and ((v >> 10) & 3) ~= 0 end
+    for _, sc in ipairs(order) do
+        local tiles = groups[sc]
+        if solid(tiles[1][1], tiles[1][2]) then
+            local isDoor = {}
+            for _, t in ipairs(tiles) do isDoor[t[1] .. "," .. t[2]] = true end
+            local done = false
+            for _, t in ipairs(tiles) do
+                for _, a in ipairs({{0, 1, KEY.UP}, {0, -1, KEY.DOWN}, {-1, 0, KEY.RIGHT}, {1, 0, KEY.LEFT}}) do
+                    local nx, ny = t[1] + a[1], t[2] + a[2]
+                    if not done and not isDoor[nx .. "," .. ny] and not solid(nx, ny) then
+                        if ke2eGo(nx, ny, {tries = 2, noclear = true}) then
+                            face(a[3]); interact(); ke2eAdvance(200)
+                            if not solid(t[1], t[2]) then done = true; opened = true end
+                        end
+                    end
+                end
+                if done then break end
+            end
+        end
+    end
+    return opened
+end
+
+
+-- A teleport pad inside one map: steps onto the pad at (x, y) and waits to be set down on (dx, dy).
+-- True if that happened.
+function ke2ePad(x, y, dx, dy)
+    ke2eGo(x, y)
+    for _ = 1, 150 do
+        wait(1)
+        local px, py = pos()
+        if px == dx and py == dy and ke2eControl() then return true end
+    end
+    local px, py = pos()
+    return px == dx and py == dy
 end
