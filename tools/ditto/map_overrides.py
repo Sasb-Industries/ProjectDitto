@@ -69,6 +69,8 @@ WARP_DESTINATIONS = {
     ("CeladonCity_DepartmentStore_Elevator", 1): ("MAP_DYNAMIC", "WARP_ID_DYNAMIC"),
     ("RocketHideout_Elevator", 0): ("MAP_DYNAMIC", "WARP_ID_DYNAMIC"),
     ("RocketHideout_Elevator", 1): ("MAP_DYNAMIC", "WARP_ID_DYNAMIC"),
+    # the Silph Co. elevator (area 6)
+    ("SilphCo_Elevator", 0): ("MAP_DYNAMIC", "WARP_ID_DYNAMIC"),
 }
 
 

@@ -1,38 +1,135 @@
+@ Project Ditto: hand-scripted from FireRed (kanto_scripting.md, area 6). Card-key doors: the doors
+@ not yet unlocked are closed when the floor loads (shared code in data/scripts/ditto_silph.inc).
+SilphCo_6F_MapScripts::
+	map_script MAP_SCRIPT_ON_LOAD, SilphCo_6F_OnLoad
+	.byte 0
+
+SilphCo_6F_OnLoad::
+	call_if_unset FLAG_KANTO_STORY_SILPH_6F_DOOR, SilphCo_EventScript_Close6F
+	end
+
+SilphCo_6F_EventScript_Door::
+	lockall
+	goto_if_set FLAG_KANTO_STORY_SILPH_6F_DOOR, SilphCo_EventScript_DoorAlreadyOpen
+	goto_if_unset FLAG_KANTO_ITEM_SILPH_CO_5F_CARD_KEY, SilphCo_EventScript_NeedCardKey
+	call SilphCo_EventScript_CardKeyOpensDoor
+	call SilphCo_EventScript_Open6F
+	setflag FLAG_KANTO_STORY_SILPH_6F_DOOR
+	goto SilphCo_EventScript_DoorOpened
+	end
+
+@ Workers who talk differently once SILPH is cleared (FireRed's VAR_MAP_SCENE_SILPH_CO_11F >= 1).
+SilphCo_6F_EventScript_WorkerM2::
+	lock
+	faceplayer
+	goto_if_set FLAG_KANTO_STORY_SILPH_CLEARED, SilphCo_6F_EventScript_WorkerM2RocketsGone
+	msgbox SilphCo_6F_Text_TargetedSilphForOurMonProducts
+	release
+	end
+
+SilphCo_6F_EventScript_WorkerM3::
+	lock
+	faceplayer
+	goto_if_set FLAG_KANTO_STORY_SILPH_CLEARED, SilphCo_6F_EventScript_WorkerM3RocketsGone
+	msgbox SilphCo_6F_Text_RocketsTookOverBuilding
+	release
+	end
+
+SilphCo_6F_EventScript_WorkerM1::
+	lock
+	faceplayer
+	goto_if_set FLAG_KANTO_STORY_SILPH_CLEARED, SilphCo_6F_EventScript_WorkerM1RocketsGone
+	msgbox SilphCo_6F_Text_HelpMePlease
+	release
+	end
+
+SilphCo_6F_EventScript_WorkerF1::
+	lock
+	faceplayer
+	goto_if_set FLAG_KANTO_STORY_SILPH_CLEARED, SilphCo_6F_EventScript_WorkerF1RocketsGone
+	msgbox SilphCo_6F_Text_ThatManIsSuchACoward
+	release
+	end
+
+SilphCo_6F_EventScript_WorkerF2::
+	lock
+	faceplayer
+	goto_if_set FLAG_KANTO_STORY_SILPH_CLEARED, SilphCo_6F_EventScript_WorkerF2RocketsGone
+	msgbox SilphCo_6F_Text_RocketsTryingToConquerWorld
+	release
+	end
+
+SilphCo_6F_EventScript_WorkerM2RocketsGone::
+	msgbox SilphCo_6F_Text_ComeWorkForSilphWhenYoureOlder
+	release
+	end
+
+SilphCo_6F_EventScript_WorkerM3RocketsGone::
+	msgbox SilphCo_6F_Text_BetterGetBackToWork
+	release
+	end
+
+SilphCo_6F_EventScript_WorkerM1RocketsGone::
+	msgbox SilphCo_6F_Text_WeGotEngaged
+	release
+	end
+
+SilphCo_6F_EventScript_WorkerF1RocketsGone::
+	msgbox SilphCo_6F_Text_NeedsMeToLookAfterHim
+	release
+	end
+
+SilphCo_6F_EventScript_WorkerF2RocketsGone::
+	msgbox SilphCo_6F_Text_RocketsRanAwayBecauseOfYou
+	release
+	end
+
+SilphCo_6F_Text_TargetedSilphForOurMonProducts:
+	.string "They must have targeted SILPH for\n"
+	.string "our POKéMON products.$"
+
+SilphCo_6F_Text_RocketsTookOverBuilding:
+	.string "The ROCKETS came and took over\n"
+	.string "the building!$"
+
+SilphCo_6F_Text_HelpMePlease:
+	.string "Oh dear, oh dear.\n"
+	.string "Help me, please!$"
+
+SilphCo_6F_Text_ThatManIsSuchACoward:
+	.string "That man next to me…\n"
+	.string "He's such a coward!$"
+
+SilphCo_6F_Text_RocketsTryingToConquerWorld:
+	.string "TEAM ROCKET is trying to conquer\n"
+	.string "the world with POKéMON.$"
+
+SilphCo_6F_Text_ComeWorkForSilphWhenYoureOlder:
+	.string "Come work for SILPH when you\n"
+	.string "get older.$"
+
+SilphCo_6F_Text_BetterGetBackToWork:
+	.string "Well, better get back to work.$"
+
+SilphCo_6F_Text_WeGotEngaged:
+	.string "We got engaged.\n"
+	.string "Heheh!$"
+
+SilphCo_6F_Text_NeedsMeToLookAfterHim:
+	.string "He's so helpless, he needed\n"
+	.string "someone like me to look after him.$"
+
+SilphCo_6F_Text_RocketsRanAwayBecauseOfYou:
+	.string "TEAM ROCKET ran away, and it's all\n"
+	.string "because of you!$"
+
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for SilphCo_6F, translated by tools/ditto/import_frlg_events.py.
 @ FireRed map scripts not ported (story state): MAP_SCRIPT_ON_LOAD SilphCo_6F_OnLoad
 
-SilphCo_6F_MapScripts::
-	.byte 0
-
 SilphCo_6F_EventScript_Grunt1::
 	trainerbattle_single TRAINER_KANTO_TEAM_ROCKET_GRUNT_30, SilphCo_6F_Text_Grunt1Intro, SilphCo_6F_Text_Grunt1Defeat
 	msgbox SilphCo_6F_Text_Grunt1PostBattle, MSGBOX_AUTOCLOSE
-	end
-
-@ Project Ditto placeholder: needs hand script (depends on story state: goto_if_ge; FireRed SilphCo_6F_EventScript_WorkerM1)
-SilphCo_6F_EventScript_WorkerM1::
-	msgbox SilphCo_6F_Text_HelpMePlease_Placeholder, MSGBOX_NPC
-	end
-
-@ Project Ditto placeholder: needs hand script (depends on story state: goto_if_ge; FireRed SilphCo_6F_EventScript_WorkerF1)
-SilphCo_6F_EventScript_WorkerF1::
-	msgbox SilphCo_6F_Text_ThatManIsSuchACoward_Placeholder, MSGBOX_NPC
-	end
-
-@ Project Ditto placeholder: needs hand script (depends on story state: goto_if_ge; FireRed SilphCo_6F_EventScript_WorkerM2)
-SilphCo_6F_EventScript_WorkerM2::
-	msgbox SilphCo_6F_Text_TargetedSilphForOurMonProducts_Placeholder, MSGBOX_NPC
-	end
-
-@ Project Ditto placeholder: needs hand script (depends on story state: goto_if_ge; FireRed SilphCo_6F_EventScript_WorkerM3)
-SilphCo_6F_EventScript_WorkerM3::
-	msgbox SilphCo_6F_Text_RocketsTookOverBuilding_Placeholder, MSGBOX_NPC
-	end
-
-@ Project Ditto placeholder: needs hand script (depends on story state: goto_if_ge; FireRed SilphCo_6F_EventScript_WorkerF2)
-SilphCo_6F_EventScript_WorkerF2::
-	msgbox SilphCo_6F_Text_RocketsTryingToConquerWorld_Placeholder, MSGBOX_NPC
 	end
 
 SilphCo_6F_EventScript_Taylor::
@@ -53,11 +150,6 @@ SilphCo_6F_EventScript_Grunt2::
 	msgbox SilphCo_6F_Text_Grunt2PostBattle, MSGBOX_AUTOCLOSE
 	end
 
-@ Project Ditto placeholder: needs hand script (changes the map: special DrawWholeMapView; FireRed SilphCo_6F_EventScript_Door)
-SilphCo_6F_EventScript_Door::
-	msgbox SilphCo_6F_Text_TheDoorIsOpen_Placeholder, MSGBOX_SIGN
-	end
-
 SilphCo_6F_EventScript_FloorSign::
 	msgbox SilphCo_6F_Text_FloorSign, MSGBOX_SIGN
 	end
@@ -72,26 +164,6 @@ SilphCo_6F_Text_Grunt1Defeat:
 SilphCo_6F_Text_Grunt1PostBattle:
 	.string "No matter!\n"
 	.string "My brothers will avenge me!$"
-
-SilphCo_6F_Text_HelpMePlease_Placeholder:
-	.string "Oh dear, oh dear.\n"
-	.string "Help me, please!$"
-
-SilphCo_6F_Text_ThatManIsSuchACoward_Placeholder:
-	.string "That man next to me…\n"
-	.string "He's such a coward!$"
-
-SilphCo_6F_Text_TargetedSilphForOurMonProducts_Placeholder:
-	.string "They must have targeted SILPH for\n"
-	.string "our POKéMON products.$"
-
-SilphCo_6F_Text_RocketsTookOverBuilding_Placeholder:
-	.string "The ROCKETS came and took over\n"
-	.string "the building!$"
-
-SilphCo_6F_Text_RocketsTryingToConquerWorld_Placeholder:
-	.string "TEAM ROCKET is trying to conquer\n"
-	.string "the world with POKéMON.$"
 
 SilphCo_6F_Text_TaylorIntro:
 	.string "That rotten PRESIDENT!\p"
@@ -116,9 +188,6 @@ SilphCo_6F_Text_Grunt2Defeat:
 SilphCo_6F_Text_Grunt2PostBattle:
 	.string "If you stand for justice, you\n"
 	.string "betray us bad guys!$"
-
-SilphCo_6F_Text_TheDoorIsOpen_Placeholder:
-	.string "The door is open…$"
 
 SilphCo_6F_Text_FloorSign:
 	.string "SILPH CO. HEAD OFFICE\n"
