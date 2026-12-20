@@ -167,7 +167,10 @@ VAR_GFX_DEFAULTS = {
     ("FuchsiaCity", "OBJ_EVENT_GFX_VAR_0"): "OBJ_EVENT_GFX_KANTO_KABUTO",
     # The old man north of town: lying across the road until Oak's Parcel is delivered, then
     # standing (FireRed moves him too). Here he stands at FireRed's spot, out of the way.
-    ("ViridianCity", "OBJ_EVENT_GFX_VAR_0"): "OBJ_EVENT_GFX_KANTO_OLD_MAN_1",
+    # The old man north of town: lying across the road until Oak's Parcel is delivered, then
+    # standing (FireRed moves him too). The hand-written map script sets VAR_OBJ_GFX_ID_0
+    # and his place, as FireRed's does, so he keeps the var sprite.
+    ("ViridianCity", "OBJ_EVENT_GFX_VAR_0"): "OBJ_EVENT_GFX_VAR_0",
 }
 
 # FireRed objects moved because a Project Ditto change to the map put something else on
@@ -812,7 +815,7 @@ class Importer:
                 continue
             try:
                 g = VAR_GFX_DEFAULTS.get((name, o["graphics_id"])) or fr_gfx(o["graphics_id"])
-                if "_VAR_" in g:
+                if "_VAR_" in g and (name, o["graphics_id"]) not in VAR_GFX_DEFAULTS:
                     self.problems[f"{name}: object with a var sprite ({g}) needs a default in VAR_GFX_DEFAULTS"] += 1
             except KeyError:
                 self.problems[f"{name}: graphics {o['graphics_id']} not ported"] += 1
@@ -1120,7 +1123,7 @@ class Checker:
             self.repo_labels |= defined_labels(path.read_text(encoding="utf-8"))
         self.gfx = c_names("include/constants/event_objects.h")
         self.movement = c_names("include/constants/event_object_movement.h")
-        self.flags = c_names("include/constants/flags.h") | set(imp.flags.order)
+        self.flags = c_names("include/constants/flags.h") | c_names("include/constants/ditto_kanto_story.h") | set(imp.flags.order)
         self.items = imp.items
         self.trainers = c_names("include/constants/opponents.h") | set(imp.trainers_used)
         self.behaviors = self.load_behaviors()

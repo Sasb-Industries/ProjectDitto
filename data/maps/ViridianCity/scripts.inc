@@ -12,6 +12,155 @@ ViridianCity_Text_GymClosed:
 	.string "long time. Nobody knows where he\l"
 	.string "went or when he'll be back.$"
 
+@ Project Ditto: Viridian's story state, hand-scripted from FireRed (kanto_scripting.md, area 1).
+@ The old man lies across the north road until Oak's Parcel is delivered (VAR_KANTO_OAKS_LAB_SCENE
+@ 6), then stands at his usual spot. FireRed's catching tutorial battle is not ported.
+@ The player arrives with Cut, so the fenced garden west of the road (Potion at (17,5), cut tree
+@ at (18,5)) would lead round him: a gardener stands at (19,5) until the parcel is delivered.
+ViridianCity_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, ViridianCity_OnTransition
+	.byte 0
+
+ViridianCity_OnTransition::
+	call_if_lt VAR_KANTO_OAKS_LAB_SCENE, 6, ViridianCity_EventScript_SetOldManBlockingRoad
+	call_if_ge VAR_KANTO_OAKS_LAB_SCENE, 6, ViridianCity_EventScript_SetOldManNormal
+	end
+
+@ VAR_TEMP_1 is 0 on entering the map; 1 turns off the trigger at (22, 11).
+ViridianCity_EventScript_SetOldManNormal::
+	setvar VAR_TEMP_1, 1
+	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_KANTO_OLD_MAN_1
+	return
+
+ViridianCity_EventScript_SetOldManBlockingRoad::
+	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_KANTO_OLD_MAN_LYING_DOWN
+	setobjectxyperm LOCALID_TUTORIAL_MAN, 21, 11
+	setobjectmovementtype LOCALID_TUTORIAL_MAN, MOVEMENT_TYPE_FACE_DOWN
+	return
+
+ViridianCity_EventScript_RoadBlocked::
+	lockall
+	msgbox ViridianCity_Text_ThisIsPrivateProperty
+	closemessage
+	applymovement LOCALID_PLAYER, ViridianCity_Movement_WalkDown
+	waitmovement 0
+	releaseall
+	end
+
+ViridianCity_Movement_WalkDown:
+	walk_down
+	step_end
+
+ViridianCity_EventScript_TutorialOldMan::
+	lock
+	faceplayer
+	goto_if_ge VAR_KANTO_OAKS_LAB_SCENE, 6, ViridianCity_EventScript_TutorialCompleted
+	msgbox ViridianCity_Text_ThisIsPrivateProperty
+	closemessage
+	release
+	end
+
+ViridianCity_EventScript_TutorialCompleted::
+	msgbox ViridianCity_Text_WeakenMonsFirstToCatch
+	release
+	end
+
+@ Other old man, not the tutorial old man. The gym stays shut until the KANTO return.
+ViridianCity_EventScript_OldMan::
+	lock
+	faceplayer
+	msgbox ViridianCity_Text_GymClosedWonderWhoLeaderIs
+	closemessage
+	applymovement LOCALID_VIRIDIAN_OLD_MAN, Common_Movement_FaceOriginalDirection
+	waitmovement 0
+	release
+	end
+
+ViridianCity_EventScript_Youngster::
+	lock
+	faceplayer
+	msgbox ViridianCity_Text_WantToKnowAboutCaterpillarMons, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, ViridianCity_EventScript_YoungsterExplainCaterpillars
+	msgbox ViridianCity_Text_OhOkayThen
+	release
+	end
+
+ViridianCity_EventScript_YoungsterExplainCaterpillars::
+	msgbox ViridianCity_Text_ExplainCaterpieWeedle
+	release
+	end
+
+ViridianCity_EventScript_Woman::
+	lock
+	faceplayer
+	goto_if_lt VAR_KANTO_OAKS_LAB_SCENE, 6, ViridianCity_EventScript_WomanRoadBlocked
+	msgbox ViridianCity_Text_GoShoppingInPewterOccasionally
+	release
+	end
+
+ViridianCity_EventScript_WomanRoadBlocked::
+	msgbox ViridianCity_Text_GrandpaHasntHadCoffeeYet
+	closemessage
+	applymovement LOCALID_VIRIDIAN_WOMAN, Common_Movement_FaceOriginalDirection
+	waitmovement 0
+	release
+	end
+
+@ New to this game: keeps a player with Cut from going round the old man through the garden.
+ViridianCity_EventScript_Gardener::
+	msgbox ViridianCity_Text_GardenerGrandpasGarden, MSGBOX_NPC
+	end
+
+ViridianCity_Text_GardenerGrandpasGarden:
+	.string "This garden belongs to the old man\n"
+	.string "lying in the road over there.\p"
+	.string "He won't let anyone through until\n"
+	.string "he's had his coffee. Sorry!$"
+
+ViridianCity_Text_ThisIsPrivateProperty:
+	.string "I absolutely forbid you from\n"
+	.string "going through here!\p"
+	.string "This is private property!$"
+
+ViridianCity_Text_WeakenMonsFirstToCatch:
+	.string "Well, now, I've had my coffee, and\n"
+	.string "that's what I need to get going!\p"
+	.string "But I made it too strong.\n"
+	.string "It gave me a headache…\p"
+	.string "Incidentally, are you filling your\n"
+	.string "POKéDEX?\p"
+	.string "At first, focus on weakening the\n"
+	.string "POKéMON before trying to catch it.$"
+
+ViridianCity_Text_GymClosedWonderWhoLeaderIs:
+	.string "This POKéMON GYM is always closed.\p"
+	.string "I wonder who the LEADER is?$"
+
+ViridianCity_Text_WantToKnowAboutCaterpillarMons:
+	.string "You want to know about the two\n"
+	.string "kinds of caterpillar POKéMON?$"
+
+ViridianCity_Text_OhOkayThen:
+	.string "Oh, okay then!$"
+
+ViridianCity_Text_ExplainCaterpieWeedle:
+	.string "CATERPIE has no poison,\n"
+	.string "but WEEDLE does.\p"
+	.string "Watch that your POKéMON aren't\n"
+	.string "stabbed by WEEDLE's POISON STING.$"
+
+ViridianCity_Text_GrandpaHasntHadCoffeeYet:
+	.string "Oh, Grandpa!\n"
+	.string "Don't be so mean!\p"
+	.string "I'm so sorry.\n"
+	.string "He hasn't had his coffee yet.$"
+
+ViridianCity_Text_GoShoppingInPewterOccasionally:
+	.string "I go shopping in PEWTER CITY\n"
+	.string "occasionally.\p"
+	.string "I have to take the winding trail in\n"
+	.string "VIRIDIAN FOREST when I go.$"
+
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for ViridianCity, translated by tools/ditto/import_frlg_events.py.
 @ FireRed map scripts not ported (story state): MAP_SCRIPT_ON_TRANSITION ViridianCity_OnTransition
@@ -20,32 +169,9 @@ ViridianCity_Text_GymClosed:
 @ FireRed trigger not placed: (20, 8) VAR_MAP_SCENE_VIRIDIAN_CITY_OLD_MAN == 1 -> ViridianCity_EventScript_TutorialTriggerLeft
 @ FireRed trigger not placed: (22, 8) VAR_MAP_SCENE_VIRIDIAN_CITY_OLD_MAN == 1 -> ViridianCity_EventScript_TutorialTriggerRight
 
-ViridianCity_MapScripts::
-	.byte 0
-
 @ Project Ditto placeholder: needs hand script (move tutor: special ChooseMonForMoveTutor; FireRed ViridianCity_EventScript_DreamEaterTutor)
 ViridianCity_EventScript_DreamEaterTutor::
 	msgbox ViridianCity_Text_DreamEaterTeach_Placeholder, MSGBOX_NPC
-	end
-
-@ Project Ditto placeholder: needs hand script (cutscene: applymovement; FireRed ViridianCity_EventScript_OldMan)
-ViridianCity_EventScript_OldMan::
-	msgbox ViridianCity_Text_GymClosedWonderWhoLeaderIs_Placeholder, MSGBOX_NPC
-	end
-
-@ Project Ditto placeholder: needs hand script (FireRed special: special StartOldManTutorialBattle; FireRed ViridianCity_EventScript_TutorialOldMan)
-ViridianCity_EventScript_TutorialOldMan::
-	msgbox ViridianCity_Text_HowsTeachyTVHelping_Placeholder, MSGBOX_NPC
-	end
-
-@ Project Ditto placeholder: needs hand script (cutscene: applymovement; FireRed ViridianCity_EventScript_Woman)
-ViridianCity_EventScript_Woman::
-	msgbox ViridianCity_Text_GoShoppingInPewterOccasionally_Placeholder, MSGBOX_NPC
-	end
-
-@ Project Ditto placeholder: needs hand script (depends on story state: goto_if_eq; FireRed ViridianCity_EventScript_Youngster)
-ViridianCity_EventScript_Youngster::
-	msgbox ViridianCity_Text_WantToKnowAboutCaterpillarMons_Placeholder, MSGBOX_NPC
 	end
 
 ViridianCity_EventScript_Boy::
@@ -79,21 +205,6 @@ ViridianCity_EventScript_GymDoor::
 ViridianCity_Text_DreamEaterTeach_Placeholder:
 	.string "Yawn!\n"
 	.string "I must have dozed off in the sun.$"
-
-ViridianCity_Text_GymClosedWonderWhoLeaderIs_Placeholder:
-	.string "This POKéMON GYM is always closed.$"
-
-ViridianCity_Text_HowsTeachyTVHelping_Placeholder:
-	.string "Well, now, I've had my coffee, and\n"
-	.string "that's what I need to get going!$"
-
-ViridianCity_Text_GoShoppingInPewterOccasionally_Placeholder:
-	.string "I go shopping in PEWTER CITY\n"
-	.string "occasionally.$"
-
-ViridianCity_Text_WantToKnowAboutCaterpillarMons_Placeholder:
-	.string "You want to know about the two\n"
-	.string "kinds of caterpillar POKéMON?$"
 
 ViridianCity_Text_CanCarryMonsAnywhere:
 	.string "Those POKé BALLS at your waist!\n"

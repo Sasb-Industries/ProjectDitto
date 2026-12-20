@@ -1,13 +1,12 @@
 -- The placeholder Kanto gym leaders: walk in from the door, talk, get the badge; a
--- (Cerulean's Misty is a real battle now: ka2_misty.lua.)
--- second talk says the badge is already owned. Saffron's leader is reached over the
+-- second talk says the badge is already owned. Pewter's Brock (ka1_pewter.lua) and
+-- Cerulean's Misty (ka2_misty.lua) are real battles now. Saffron's leader is reached over the
 -- teleport pads (kanto_saffron_gym.lua); Viridian's is in kanto_viridian_gym.lua; Vermilion's
 -- is a real battle behind the switch puzzle (ka3_vermilion_gym.lua), and so is Celadon's
 -- ERIKA (ka4_erika.lua).
 -- FireRed's gym trainers are marked beaten so they do not stop the walk.
 local GYMS = {
     -- name, city, door x, door y, gym map, leader x, leader y, badge flag
-    {"pewter", C.MAP_PEWTER_CITY, 15, 16, C.MAP_PEWTER_CITY_GYM, 6, 5, C.FLAG_BADGE_KANTO_1_GET},
     {"fuchsia", C.MAP_FUCHSIA_CITY, 9, 32, C.MAP_FUCHSIA_CITY_GYM, 7, 13, C.FLAG_BADGE_KANTO_5_GET},
     {"cinnabar", C.MAP_CINNABAR_ISLAND, 20, 4, C.MAP_CINNABAR_ISLAND_GYM, 24, 10, C.FLAG_BADGE_KANTO_7_GET},
 }
@@ -26,7 +25,7 @@ test(function()
             face(KEY.UP)
             expect(not flag(badge), name .. ": no badge yet")
             interact()
-            if i == 1 then shot("kanto_gym_pewter_leader") end
+            if i == 1 then shot("kanto_gym_" .. name .. "_leader") end
             local n = dismiss()
             expect(n > 0 and flag(badge), name .. ": the leader gives the badge")
             interact()
