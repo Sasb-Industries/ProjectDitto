@@ -1,0 +1,10 @@
+-- Celadon Gym's flowers: 4 tiles at VRAM tile 739, every 16 frames, frames 0,1,2,1.
+test(function()
+    newgame()
+    warp(C.MAP_CELADON_CITY_GYM, 4, 15)
+    shot("kanim_celadon_gym_a")
+    local fr = kanim_load("data/tilesets/secondary/kanto_celadon_gym/anim/flowers", 3, 4 * 32)
+    local t = kanim_trace(739, 4, 400)
+    shot("kanim_celadon_gym_b")
+    kanim_verify("celadon gym flowers", t, fr, {0,1,2,1}, 16)
+end)
