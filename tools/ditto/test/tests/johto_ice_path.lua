@@ -23,6 +23,7 @@ end
 
 test(function()
     newgame()
+    repel(); givemon(C.SPECIES_LAPRAS, 100) -- Johto's wild Pokemon are imported: a repel only works against a stronger lead
     local M = C.MAP_ICE_PATH_B2F_MAHOGANY_SIDE
     warp(M, 17, 2)
     shot("johto_ice_path_start")
@@ -31,6 +32,8 @@ test(function()
     expect(at(M, 12, 3), "one push left slides the player across the ice until the fixed rock at (11,3) stops it (" .. where() .. ")")
     shot("johto_ice_path_slid")
 
+    -- Crystal's FULL HEAL ball at (8,9) (import_crystal_events.py) would stop the slide; take it first
+    setflag(C.FLAG_JOHTO_ITEM_ICE_PATH_B2F_MAHOGANY_SIDE_FULL_HEAL)
     warp(M, 17, 2)
     local keys = {D = KEY.DOWN, L = KEY.LEFT, U = KEY.UP, R = KEY.RIGHT}
     for c in ("DLLDLURDDDR"):gmatch(".") do

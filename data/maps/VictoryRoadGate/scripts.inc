@@ -74,31 +74,4 @@ VictoryRoadGate_Text_SealedPassage:
 
 VictoryRoadGate_MapScripts::
 	.byte 0
-
-@ Project Ditto placeholder: needs hand script (time, day or game state: readvar; Crystal VictoryRoadGateOfficerScript)
-VictoryRoadGate_OfficerScript::
-	msgbox VictoryRoadGate_OfficerText_Placeholder, MSGBOX_NPC
-	end
-
-VictoryRoadGate_LeftBlackBeltScript::
-	msgbox VictoryRoadGate_LeftBlackBeltText, MSGBOX_NPC
-	end
-
-VictoryRoadGate_RightBlackBeltScript::
-	msgbox VictoryRoadGate_RightBlackBeltText, MSGBOX_NPC
-	end
-
-VictoryRoadGate_OfficerText_Placeholder:
-	.string "Only trainers who have proven\n"
-	.string "themselves may pass.$"
-
-VictoryRoadGate_LeftBlackBeltText:
-	.string "This way leads to MT.SILVER.\p"
-	.string "You'll see scarystrong POKéMON out\n"
-	.string "there.$"
-
-VictoryRoadGate_RightBlackBeltText:
-	.string "Off to the POKéMON LEAGUE, are you?\p"
-	.string "The ELITE FOUR are so strong it's scary,\n"
-	.string "and they're ready for you!$"
 @ END ditto:import_crystal_events

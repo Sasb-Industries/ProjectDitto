@@ -6,17 +6,9 @@
 GoldenrodMagnetTrainStation_MapScripts::
 	.byte 0
 
-@ Project Ditto placeholder: needs hand script (Crystal special: special MagnetTrain; Crystal GoldenrodMagnetTrainStationOfficerScript)
-GoldenrodMagnetTrainStation_OfficerScript::
-	msgbox GoldenrodMagnetTrainStation_OfficerTheTrainHasntComeInText_Placeholder, MSGBOX_NPC
-	end
-
 GoldenrodMagnetTrainStation_GentlemanScript::
 	msgbox GoldenrodMagnetTrainStation_GentlemanText, MSGBOX_NPC
 	end
-
-GoldenrodMagnetTrainStation_OfficerTheTrainHasntComeInText_Placeholder:
-	.string "The train hasn't come in…$"
 
 GoldenrodMagnetTrainStation_GentlemanText:
 	.string "I'm the PRESIDENT.\p"

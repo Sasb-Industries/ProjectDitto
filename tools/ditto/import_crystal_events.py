@@ -46,8 +46,12 @@ events in map.json, and keeps everything else:
     Crystal's place, sprite, movement and hide flag and runs your script; the importer no
     longer generates it. An object or sign that Crystal has no counterpart for is hand-made:
     its label is defined outside the block and it is kept as it is.
-  * HAND_OVERRIDES lists exceptions, by Crystal's script label: "label" when the hand script
-    has a different name (the skeleton's gym leaders standing in for Crystal's).
+  * HAND_OVERRIDES lists exceptions, by Crystal's script label: "label" is the hand script's
+    name when it differs, and "keep" means Crystal's object is not placed at all: the
+    hand-made one stays exactly as it is (the skeleton's gym leaders, some of whom stand
+    where Crystal's would be unreachable).
+  * DROP_OBJECTS lists Crystal objects not placed because the hand-made design replaces them
+    (the League gate's officer and black belts).
   * Generated objects come first, in Crystal's order; hand-made ones follow, then the cut
     trees import_crystal.py made. Rocks and boulders take the temporary flags after the trees.
 
@@ -87,14 +91,25 @@ RIVAL_NAME = "???"        # Crystal's <RIVAL>; no saved Johto rival name yet
 # Crystal script label -> {"label": our hand-written label} for hand-made objects that stand in
 # for a Crystal one (the object keeps Crystal's place, sprite and movement). Per map.
 HAND_OVERRIDES = {
-    "AzaleaGym": {"AzaleaGymBugsyScript": {"label": "AzaleaGym_EventScript_Bugsy"}},
-    "VioletGym": {"VioletGymFalknerScript": {"label": "VioletGym_EventScript_Falkner"}},
-    "GoldenrodGym": {"GoldenrodGymWhitneyScript": {"label": "GoldenrodGym_EventScript_Whitney"}},
-    "EcruteakGym": {"EcruteakGymMortyScript": {"label": "EcruteakGym_EventScript_Morty"}},
-    "CianwoodGym": {"CianwoodGymChuckScript": {"label": "CianwoodGym_EventScript_Chuck"}},
-    "OlivineGym": {"OlivineGymJasmineScript": {"label": "OlivineGym_EventScript_Jasmine"}},
-    "MahoganyGym": {"MahoganyGymPryceScript": {"label": "MahoganyGym_EventScript_Pryce"}},
-    "BlackthornGym1F": {"BlackthornGymClairScript": {"label": "BlackthornGym1F_EventScript_Clair"}},
+    "AzaleaGym": {"AzaleaGymBugsyScript": {"label": "AzaleaGym_EventScript_Bugsy", "keep": True}},
+    "VioletGym": {"VioletGymFalknerScript": {"label": "VioletGym_EventScript_Falkner", "keep": True}},
+    "GoldenrodGym": {"GoldenrodGymWhitneyScript": {"label": "GoldenrodGym_EventScript_Whitney", "keep": True}},
+    "EcruteakGym": {"EcruteakGymMortyScript": {"label": "EcruteakGym_EventScript_Morty", "keep": True}},
+    "CianwoodGym": {"CianwoodGymChuckScript": {"label": "CianwoodGym_EventScript_Chuck", "keep": True}},
+    "OlivineGym": {"OlivineGymJasmineScript": {"label": "OlivineGym_EventScript_Jasmine", "keep": True}},
+    "MahoganyGym": {"MahoganyGymPryceScript": {"label": "MahoganyGym_EventScript_Pryce", "keep": True}},
+    "GoldenrodMagnetTrainStation": {"GoldenrodMagnetTrainStationOfficerScript": {
+        "label": "DittoRailway_EventScript_GoldenrodAttendant", "keep": True}},
+    "BlackthornGym1F": {"BlackthornGymClairScript": {"label": "BlackthornGym1F_EventScript_Clair", "keep": True}},
+}
+
+# Crystal objects that are not placed because the hand-made design replaces them (by Crystal
+# script label, per map). Crystal's League gate has an officer and two black belts that guard
+# the Kanto side; here the gate has our own guards (map_overrides.py), and the black belt at
+# (12, 5) would wall off the only way from Route 22's door to the rest of the gate.
+DROP_OBJECTS = {
+    "VictoryRoadGate": {"VictoryRoadGateOfficerScript", "VictoryRoadGateLeftBlackBeltScript",
+                        "VictoryRoadGateRightBlackBeltScript"},
 }
 
 # Pokemon Center 1F -> Crystal's spawn point (blackout and "last heal" location) for its town.
@@ -803,7 +818,8 @@ class Importer:
         outside = strip_block(scripts_text)
         hand = defined_labels(outside)
         overrides = HAND_OVERRIDES.get(name, {})
-        override_labels = {v["label"] for v in overrides.values()}
+        override_labels = {v["label"] for v in overrides.values() if not v.get("keep")}
+        hand = hand | {v["label"] for v in overrides.values() if v.get("keep")}
         header = [f"@ Crystal's events for {cname}, translated by tools/ditto/import_crystal_events.py."]
         if cname is None:
             self.problems[f"{name}: no Crystal map file"] += 1
@@ -817,6 +833,9 @@ class Importer:
         for args in cf.objects:
             x, y, sprite, move, rx, ry, h1, h2, pal, otype, sight, script, evflag = args[:13]
             x, y = int(x), int(y)
+            if script in DROP_OBJECTS.get(name, ()):
+                self.stats["objects dropped (replaced by hand design)"] += 1
+                continue
             spr = sprite[len("SPRITE_"):]
             try:
                 g = cgm.gfx(sprite)
@@ -837,6 +856,11 @@ class Importer:
             if script.endswith("_MapEvents"):
                 script = "ObjectEvent"      # Crystal points one object at its own event table by mistake
             spec = overrides.get(script, {})
+            if spec.get("keep"):
+                # the hand-made object stands in for Crystal's, at its own place and sprite
+                # (the placeholder gym leaders: some are not where Crystal puts them)
+                self.stats["objects: hand-made kept in place of Crystal's"] += 1
+                continue
             our_label = spec.get("label") or self.our(name, script)
             flag_const = evflag if evflag != "-1" else None
             item_ball = otype == "OBJECTTYPE_ITEMBALL"
