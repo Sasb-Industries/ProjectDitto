@@ -36,7 +36,8 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "CherrygroveCity_GuideGent",
-      "flag": "FLAG_JOHTO_HIDE_GUIDE_GENT_IN_HIS_HOUSE"
+      "flag": "FLAG_JOHTO_HIDE_GUIDE_GENT_IN_HIS_HOUSE",
+      "local_id": "LOCALID_CHERRYGROVE_CITY_GUIDE_GENT"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_BOY_3",
@@ -49,7 +50,8 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "CherrygroveCity_ObjectEvent",
-      "flag": "FLAG_JOHTO_HIDE_RIVAL_CHERRYGROVE_CITY"
+      "flag": "FLAG_JOHTO_HIDE_RIVAL_CHERRYGROVE_CITY",
+      "local_id": "LOCALID_CHERRYGROVE_CITY_RIVAL"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_WOMAN_2",
@@ -128,7 +130,26 @@
       "dest_warp_id": "0"
     }
   ],
-  "coord_events": [],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 33,
+      "y": 6,
+      "elevation": 3,
+      "var": "VAR_JOHTO_A1_PROGRESS",
+      "var_value": "4",
+      "script": "CherrygroveCity_EventScript_RivalSceneNorth"
+    },
+    {
+      "type": "trigger",
+      "x": 33,
+      "y": 7,
+      "elevation": 3,
+      "var": "VAR_JOHTO_A1_PROGRESS",
+      "var_value": "4",
+      "script": "CherrygroveCity_EventScript_RivalSceneSouth"
+    }
+  ],
   "bg_events": [
     {
       "type": "sign",

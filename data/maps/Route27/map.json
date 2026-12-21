@@ -127,7 +127,8 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "Route27_FisherScript",
-      "flag": "0"
+      "flag": "0",
+      "local_id": "LOCALID_ROUTE27_FISHER"
     }
   ],
   "warp_events": [
@@ -153,7 +154,26 @@
       "dest_warp_id": "1"
     }
   ],
-  "coord_events": [],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 18,
+      "y": 10,
+      "elevation": 3,
+      "var": "VAR_TEMP_F",
+      "var_value": "0",
+      "script": "Route27_FirstStepIntoJohtoLeft"
+    },
+    {
+      "type": "trigger",
+      "x": 19,
+      "y": 10,
+      "elevation": 3,
+      "var": "VAR_TEMP_F",
+      "var_value": "0",
+      "script": "Route27_FirstStepIntoJohtoRight"
+    }
+  ],
   "bg_events": [
     {
       "type": "sign",

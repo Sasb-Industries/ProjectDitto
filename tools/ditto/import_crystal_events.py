@@ -1048,6 +1048,14 @@ class Importer:
                 seen[tile] = o
             final.append(o)
         objects = final
+        # A hand-added "local_id" (a LOCALID_* name a hand script uses) stays on the object it was given to,
+        # found again by script label, tile and hide flag, so a re-run does not lose it.
+        prev_local = {(o.get("script"), o["x"], o["y"], o.get("flag")): o["local_id"]
+                      for o in (mj.get("object_events") or []) if o.get("local_id")}
+        for o in objects:
+            key = (o["script"], o["x"], o["y"], o.get("flag"))
+            if "local_id" not in o and key in prev_local:
+                o["local_id"] = prev_local[key]
 
         for a in cf.scenes:
             header.append(f"@ Crystal scene script not ported (story state): {', '.join(a)}")

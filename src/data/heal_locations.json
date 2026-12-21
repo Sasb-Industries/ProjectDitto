@@ -139,6 +139,72 @@
       "y": 5
     },
     {
+      "id": "HEAL_LOCATION_JOHTO_AZALEA_TOWN",
+      "map": "MAP_AZALEA_TOWN",
+      "x": 15,
+      "y": 10
+    },
+    {
+      "id": "HEAL_LOCATION_JOHTO_BLACKTHORN_CITY",
+      "map": "MAP_BLACKTHORN_CITY",
+      "x": 21,
+      "y": 30
+    },
+    {
+      "id": "HEAL_LOCATION_JOHTO_CHERRYGROVE_CITY",
+      "map": "MAP_CHERRYGROVE_CITY",
+      "x": 29,
+      "y": 4
+    },
+    {
+      "id": "HEAL_LOCATION_JOHTO_CIANWOOD_CITY",
+      "map": "MAP_CIANWOOD_CITY",
+      "x": 23,
+      "y": 44
+    },
+    {
+      "id": "HEAL_LOCATION_JOHTO_ECRUTEAK_CITY",
+      "map": "MAP_ECRUTEAK_CITY",
+      "x": 23,
+      "y": 28
+    },
+    {
+      "id": "HEAL_LOCATION_JOHTO_GOLDENROD_CITY",
+      "map": "MAP_GOLDENROD_CITY",
+      "x": 15,
+      "y": 28
+    },
+    {
+      "id": "HEAL_LOCATION_JOHTO_MAHOGANY_TOWN",
+      "map": "MAP_MAHOGANY_TOWN",
+      "x": 15,
+      "y": 14
+    },
+    {
+      "id": "HEAL_LOCATION_JOHTO_OLIVINE_CITY",
+      "map": "MAP_OLIVINE_CITY",
+      "x": 13,
+      "y": 22
+    },
+    {
+      "id": "HEAL_LOCATION_JOHTO_ROUTE_32",
+      "map": "MAP_ROUTE_32",
+      "x": 11,
+      "y": 74
+    },
+    {
+      "id": "HEAL_LOCATION_JOHTO_SILVER_CAVE_OUTSIDE",
+      "map": "MAP_SILVER_CAVE_OUTSIDE",
+      "x": 23,
+      "y": 20
+    },
+    {
+      "id": "HEAL_LOCATION_JOHTO_VIOLET_CITY",
+      "map": "MAP_VIOLET_CITY",
+      "x": 31,
+      "y": 26
+    },
+    {
       "id": "HEAL_LOCATION_KANTO_VIRIDIAN_CITY",
       "map": "MAP_VIRIDIAN_CITY",
       "x": 26,
@@ -209,72 +275,6 @@
       "map": "MAP_ROUTE10",
       "x": 13,
       "y": 21
-    },
-    {
-      "id": "HEAL_LOCATION_JOHTO_AZALEA_TOWN",
-      "map": "MAP_AZALEA_TOWN",
-      "x": 15,
-      "y": 10
-    },
-    {
-      "id": "HEAL_LOCATION_JOHTO_BLACKTHORN_CITY",
-      "map": "MAP_BLACKTHORN_CITY",
-      "x": 21,
-      "y": 30
-    },
-    {
-      "id": "HEAL_LOCATION_JOHTO_CHERRYGROVE_CITY",
-      "map": "MAP_CHERRYGROVE_CITY",
-      "x": 29,
-      "y": 4
-    },
-    {
-      "id": "HEAL_LOCATION_JOHTO_CIANWOOD_CITY",
-      "map": "MAP_CIANWOOD_CITY",
-      "x": 23,
-      "y": 44
-    },
-    {
-      "id": "HEAL_LOCATION_JOHTO_ECRUTEAK_CITY",
-      "map": "MAP_ECRUTEAK_CITY",
-      "x": 23,
-      "y": 28
-    },
-    {
-      "id": "HEAL_LOCATION_JOHTO_GOLDENROD_CITY",
-      "map": "MAP_GOLDENROD_CITY",
-      "x": 15,
-      "y": 28
-    },
-    {
-      "id": "HEAL_LOCATION_JOHTO_MAHOGANY_TOWN",
-      "map": "MAP_MAHOGANY_TOWN",
-      "x": 15,
-      "y": 14
-    },
-    {
-      "id": "HEAL_LOCATION_JOHTO_OLIVINE_CITY",
-      "map": "MAP_OLIVINE_CITY",
-      "x": 13,
-      "y": 22
-    },
-    {
-      "id": "HEAL_LOCATION_JOHTO_ROUTE_32",
-      "map": "MAP_ROUTE_32",
-      "x": 11,
-      "y": 74
-    },
-    {
-      "id": "HEAL_LOCATION_JOHTO_SILVER_CAVE_OUTSIDE",
-      "map": "MAP_SILVER_CAVE_OUTSIDE",
-      "x": 23,
-      "y": 20
-    },
-    {
-      "id": "HEAL_LOCATION_JOHTO_VIOLET_CITY",
-      "map": "MAP_VIOLET_CITY",
-      "x": 31,
-      "y": 26
     }
   ]
 }

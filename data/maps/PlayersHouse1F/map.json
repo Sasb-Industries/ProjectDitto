@@ -25,7 +25,8 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "PlayersHouse1F_MomScript",
-      "flag": "FLAG_JOHTO_HIDE_PLAYERS_HOUSE_MOM_1"
+      "flag": "FLAG_JOHTO_HIDE_PLAYERS_HOUSE_MOM_1",
+      "local_id": "LOCALID_PLAYERS_HOUSE_1F_RELATIVE"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_MOM",
@@ -77,7 +78,8 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "PlayersHouse1F_NeighborScript",
-      "flag": "FLAG_JOHTO_HIDE_PLAYERS_HOUSE_1F_NEIGHBOR"
+      "flag": "FLAG_JOHTO_HIDE_PLAYERS_HOUSE_1F_NEIGHBOR",
+      "local_id": "LOCALID_PLAYERS_HOUSE_1F_NEIGHBOR"
     }
   ],
   "warp_events": [
