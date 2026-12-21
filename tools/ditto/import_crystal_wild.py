@@ -15,10 +15,14 @@ Rules (a first draft: see the open points at the bottom; change them here, not b
   swarm tables, Headbutt trees (already in src/data/johto_field_moves.h) and roamers are not
   imported here. Fishing: every Johto map with surfable water gets its Crystal fishing group's
   tables (maps.asm), as Crystal lets the player fish anywhere there is water.
-* Time of day: Crystal has morning, day and night tables. This engine has one table per map, so
-  the DAY table is used, and the other two are dropped. Day/night wild Pokemon (Hoothoot and
-  Noctowl, Gastly in Sprout Tower at night...) need an engine decision from Sasha first: a
-  time-of-day layer in wild encounters would be a new engine feature. Listed in the report.
+* Time of day: Crystal has morning, day and night grass tables. The DAY table is the plain
+  `land_mons`; a map whose morning or night table differs from the day one (compared after all the
+  rules below) also gets `land_mons_morning` / `land_mons_night`, built by exactly the day rules
+  (slots, levels scaled from that table's own spread into the map's band, evolution, rate). The
+  engine uses them in those periods (src/wild_encounter.c); maps without them use `land_mons`.
+  Fishing groups have a day and a night entry for some fish (Corsola/Staryu): a night variant of
+  the whole fishing table, `fishing_mons_night`, is written when it differs. Surf, Headbutt and
+  Rock Smash do not vary by time in Crystal. Crystal's morning fishing is its day fishing.
 * Slots: Crystal's 7 grass slots (30, 30, 20, 10, 5, 4, 1 %) become Emerald's 12 slots
   (20, 20, 10, 10, 10, 10, 5, 5, 4, 4, 1, 1 %) by matching cumulative chance; its 3 surf slots
   (60, 30, 10 %) the 5 (60, 30, 5, 4, 1 %). Fishing: each Crystal rod's entries (chance as a
@@ -160,6 +164,20 @@ def read_grass(root):
     return out
 
 
+def read_grass_rates(root):
+    """{map const: [morning %, day %, night %]} (the three encounter rates of each grass table)."""
+    out, cur = {}, None
+    for f in ("johto_grass.asm", "kanto_grass.asm"):
+        for raw in (root / "data/wild" / f).read_text().splitlines():
+            line = strip_comment(raw)
+            m = re.match(r"def_grass_wildmons (\w+)", line)
+            if m:
+                cur = m.group(1)
+            elif cur and "percent" in line and cur not in out:
+                out[cur] = [int(x) for x in re.findall(r"(\d+) percent", line)]
+    return out
+
+
 def read_water(root):
     out, cur = {}, None
     lines = [l for f in ("johto_water.asm", "kanto_water.asm") for l in (root / "data/wild" / f).read_text().splitlines()]
@@ -183,12 +201,12 @@ def read_water(root):
     return out
 
 
-def read_fish(root):
+def read_fish(root, night=False):
     """({group index: {rod: [(cumulative %, species, level)]}}, {map name: group index})."""
     text = (root / "data/wild/fish.asm").read_text()
     times = []
     for m in re.finditer(r"^\tdb (\w+),\s*(\d+),\s*(\w+),\s*(\d+)\s*; (\d+)", text.split("TimeFishGroups:")[1], re.M):
-        times.append((m.group(1), int(m.group(2))))  # the DAY entry
+        times.append(((m.group(1), int(m.group(2))), (m.group(3), int(m.group(4)))))  # (day, night)
 
     def cum(expr):
         m = re.match(r"(\d+) percent(?: \+ (\d+))?$", expr.strip())
@@ -200,7 +218,7 @@ def read_fish(root):
         for r in m.group(2).splitlines():
             parts = [p.strip() for p in r.strip()[3:].split(";")[0].split(",")]
             if parts[1].startswith("time_group"):
-                sp, lvl = times[int(parts[1].split()[1])]
+                sp, lvl = times[int(parts[1].split()[1])][1 if night else 0]
                 rows.append((min(100.0, cum(parts[0])), sp, lvl))
             else:
                 rows.append((min(100.0, cum(parts[0])), parts[1], int(parts[2])))
@@ -283,7 +301,9 @@ def build(root):
     species = load_species()
     evos = load_level_evolutions()
     grass, water = read_grass(root), read_water(root)
+    grass_rates = read_grass_rates(root)
     fish_groups, fish_by_map = read_fish(root)
+    fish_groups_night, _ = read_fish(root, night=True)
     manifest = json.loads((REPO / "tools/ditto/import_crystal.manifest.json").read_text())["maps"]
     ids = {}
     for n in manifest:
@@ -313,14 +333,22 @@ def build(root):
             if lo_hi is None:
                 raise SystemExit(f"{name} has wild Pokemon but stage {stage} has no wild levels")
             rate, day, morn, nite = grass[const]
-            scale = level_scale(lo_hi, [l for l, _ in day])
-            chosen = pick_slots(GRASS_CRYSTAL, LAND_RATES)
-            mons = [{"min_level": scale(day[c][0])[0], "max_level": scale(day[c][0])[1], "species": sp(day[c][1])}
-                    for c in chosen]
-            mons = evolve(mons, LAND_RATES, [list(range(12))], evos)
-            entry["land_mons"] = {"encounter_rate": max(1, round(rate * CRYSTAL_TO_EMERALD_RATE)), "mons": mons}
-            if [(l, s) for l, s in day] != [(l, s) for l, s in nite]:
-                time_diff.append(name)
+            rates3 = grass_rates[const]
+
+            def land_table(slots, pct):
+                scale = level_scale(lo_hi, [l for l, _ in slots])
+                chosen = pick_slots(GRASS_CRYSTAL, LAND_RATES)
+                mons = [{"min_level": scale(slots[c][0])[0], "max_level": scale(slots[c][0])[1],
+                         "species": sp(slots[c][1])} for c in chosen]
+                mons = evolve(mons, LAND_RATES, [list(range(12))], evos)
+                return {"encounter_rate": max(1, round(pct * CRYSTAL_TO_EMERALD_RATE)), "mons": mons}
+
+            entry["land_mons"] = land_table(day, rate)
+            for key, slots, pct in (("land_mons_morning", morn, rates3[0]), ("land_mons_night", nite, rates3[2])):
+                table = land_table(slots, pct)
+                if table != entry["land_mons"]:
+                    entry[key] = table
+                    time_diff.append((name, key))
         if const in water:
             if lo_hi is None:
                 raise SystemExit(f"{name} has surf Pokemon but stage {stage} has no wild levels")
@@ -348,6 +376,17 @@ def build(root):
                     mons.append({"min_level": a, "max_level": b, "species": sp(s)})
             mons = evolve(mons, FISH_RATES, list(FISH_GROUPS.values()), evos)
             entry["fishing_mons"] = {"encounter_rate": 10, "mons": mons}
+            rods_n = fish_groups_night[group]
+            mons_n = []
+            for rod, slots in FISH_GROUPS.items():
+                rows = fish_slots(rods_n[rod], [FISH_RATES[i] for i in slots])
+                for (_, s, l), i in zip(rows, slots):
+                    a, b = scale(l)
+                    mons_n.append({"min_level": a, "max_level": b, "species": sp(s)})
+            mons_n = evolve(mons_n, FISH_RATES, list(FISH_GROUPS.values()), evos)
+            if mons_n != mons:
+                entry["fishing_mons_night"] = {"encounter_rate": 10, "mons": mons_n}
+                time_diff.append((name, "fishing_mons_night"))
         if len(entry) > 2:
             entries.append(entry)
             report.append((stage, name, entry))
@@ -403,7 +442,20 @@ def main():
     print(f"gJohto_ entries: {len(entries)} (after {kept} others); "
           f"land {sum('land_mons' in e for e in entries)}, water {sum('water_mons' in e for e in entries)}, "
           f"fishing {sum('fishing_mons' in e for e in entries)}")
-    print(f"maps whose morning/night grass tables differ from the day table (dropped): {len(time_diff)}")
+    nl = sum('land_mons_morning' in e or 'land_mons_night' in e for e in entries)
+    only = defaultdict(set)
+    for e in entries:
+        day = {m["species"] for m in e.get("land_mons", {}).get("mons", [])}
+        for key in ("land_mons_morning", "land_mons_night"):
+            if key in e:
+                for m in e[key]["mons"]:
+                    if m["species"] not in day:
+                        only[key].add(m["species"][len("SPECIES_"):].title())
+    print(f"maps with morning or night grass tables: {nl} (morning {sum('land_mons_morning' in e for e in entries)}, "
+          f"night {sum('land_mons_night' in e for e in entries)}); night fishing tables: "
+          f"{sum('fishing_mons_night' in e for e in entries)}")
+    print("species met only in the morning table of some map, not its day table: " + ", ".join(sorted(only["land_mons_morning"])))
+    print("species met only in the night table of some map, not its day table: " + ", ".join(sorted(only["land_mons_night"])))
     if "--summary" in sys.argv:
         summary(report)
 
