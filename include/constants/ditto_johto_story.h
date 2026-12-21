@@ -53,7 +53,34 @@
 
 // ---- Area 4: Ecruteak, Burned Tower, Routes 37-39 (flags 156-195, vars 44-46) ----
 
-// ---- Area 5: Olivine, Cianwood, Routes 40-41 (flags 196-225, vars 47-48) ----
+// ---- Area 5: Olivine, Cianwood, Routes 40-41 (flags 196-225, vars 47-48 and 79-81) ----
+// Flags (196-210 used, 211-225 free)
+#define FLAG_JOHTO_STORY_JASMINE_EXPLAINED_AMPHY    JOHTO_STORY_FLAG(196) // Crystal's EVENT_JASMINE_EXPLAINED_AMPHYS_SICKNESS
+#define FLAG_JOHTO_STORY_GOT_SECRET_POTION          JOHTO_STORY_FLAG(197) // the Cianwood Pharmacy gave the SECRETPOTION (EVENT_GOT_SECRETPOTION_FROM_PHARMACY)
+#define FLAG_JOHTO_STORY_AMPHY_CURED                JOHTO_STORY_FLAG(198) // Crystal's EVENT_JASMINE_RETURNED_TO_GYM: Jasmine is back in her gym
+#define FLAG_JOHTO_STORY_GOT_TM23_IRON_TAIL         JOHTO_STORY_FLAG(199) // Jasmine's TM
+#define FLAG_JOHTO_STORY_GOT_TM53_DYNAMICPUNCH      JOHTO_STORY_FLAG(200) // Chuck's TM
+#define FLAG_JOHTO_STORY_FOUGHT_EUSINE              JOHTO_STORY_FLAG(201) // Cianwood: Eusine's battle after the Suicune scene
+#define FLAG_JOHTO_STORY_GOT_FLY_SUBSTITUTE         JOHTO_STORY_FLAG(202) // Chuck's wife's gift (Crystal: HM02 Fly; substitute)
+#define FLAG_JOHTO_STORY_GOT_STRENGTH_SUBSTITUTE    JOHTO_STORY_FLAG(203) // the Olivine Cafe sailor's gift (Crystal: HM04 Strength; substitute)
+#define FLAG_JOHTO_STORY_GOT_GOOD_ROD_GIFT          JOHTO_STORY_FLAG(204) // the Olivine Good Rod guru's gift (the rod, or a substitute)
+#define FLAG_JOHTO_STORY_GOT_SILVER_WING            JOHTO_STORY_FLAG(205) // the Silver Wing (new: the Lugia house's lass gives it)
+#define FLAG_JOHTO_STORY_GOT_SHUCKLE                JOHTO_STORY_FLAG(206) // Crystal's EVENT_GOT_SHUCKIE
+#define FLAG_JOHTO_STORY_MANIA_DONE                 JOHTO_STORY_FLAG(207) // EVENT_MANIA_TOOK_SHUCKIE_OR_LET_YOU_KEEP_HIM
+#define FLAG_JOHTO_STORY_MET_MONICA                 JOHTO_STORY_FLAG(208) // Route 40: Monica of Monday has been met
+#define FLAG_JOHTO_STORY_GOT_SHARP_BEAK             JOHTO_STORY_FLAG(209) // Monica's gift
+#define FLAG_JOHTO_STORY_TIM_TRADE_DONE             JOHTO_STORY_FLAG(210) // Olivine: Tim's trade (Krabby for Voltorb)
+// Mania's Shuckle "was given today" is a daily flag (an unused one, cleared each day like Crystal's ENGINE_GOT_SHUCKIE_TODAY)
+#define FLAG_DITTO_GOT_SHUCKIE_TODAY                FLAG_UNUSED_0x95E
+// Results of special DittoManiaCheckShuckle (Crystal's SHUCKIE_* constants)
+#define SHUCKIE_WRONG_MON  0
+#define SHUCKIE_REFUSED    1
+#define SHUCKIE_HAPPY      2
+#define SHUCKIE_FAINTED    3
+#define SHUCKIE_RETURNED   4
+// Vars: 47 and 48 are the two scenes; 79-81 are free.
+#define VAR_JOHTO_OLIVINE_RIVAL_SCENE               JOHTO_STORY_VAR(47)  // Olivine City rival: 0 waiting at (13,12)/(13,13), 1 seen
+#define VAR_JOHTO_CIANWOOD_SCENE                    JOHTO_STORY_VAR(48)  // Cianwood Suicune and Eusine: 0 not yet, 1 armed (the Burned Tower or Route 36 sets it), 2 done
 
 // ---- Area 6: Mahogany, Rocket base, Lake of Rage (flags 226-275, vars 49-52 and 82-84) ----
 // Flags 226-271 and 4 spare (272-275). Crystal's own names are in the comments.

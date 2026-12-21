@@ -17,6 +17,8 @@ test(function()
     expect(jbVia({{15, 13}, {15, 21}, {13, 30}, {12, 33}}), "Route 39: walked south (" .. where() .. ")")
     expect(jbCross(10, 35, KEY.DOWN, C.MAP_OLIVINE_CITY), "into Olivine City (" .. where() .. ")")
     jbShot("jbypass_2_a")
+    -- the rival scene at (13,12)/(13,13) is a conversation, not a gate; mark it seen so the walk goes on
+    setvar(C.VAR_JOHTO_OLIVINE_RIVAL_SCENE, 1)
     expect(jbVia({{20, 8}, {20, 12}, {13, 13}, {9, 13}, {9, 17}, {13, 17}, {16, 18}, {16, 22}, {12, 22}, {4, 22}}), "Olivine: walked west (" .. where() .. ")")
     expect(jbCross(0, 22, KEY.LEFT, C.MAP_ROUTE_40), "onto Route 40 (" .. where() .. ")")
     expect(jbVia({{19, 8}, {19, 12}, {18, 15}, {18, 19}, {18, 27}, {18, 31}, {18, 34}}), "Route 40: surfed south (" .. where() .. ")")
