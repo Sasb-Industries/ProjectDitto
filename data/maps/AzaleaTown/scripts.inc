@@ -33,9 +33,24 @@ AzaleaTown_SlowpokeScript::
 	msgbox AzaleaTown_SlowpokeText1_Placeholder, MSGBOX_NPC
 	end
 
-@ Project Ditto placeholder: needs hand script (fruit tree: fruittree FRUITTREE_AZALEA_TOWN; Crystal WhiteApricornTree)
 AzaleaTown_WhiteApricornTree::
+	setvar VAR_0x8008, ITEM_WHITE_APRICORN
+	setvar VAR_0x8009, FALSE
+	call_if_set FLAG_DAILY_JOHTO_FRUIT_AZALEA_TOWN, AzaleaTown_WhiteApricornTree_PickedToday
+	goto AzaleaTown_WhiteApricornTree_Bears
+
+AzaleaTown_WhiteApricornTree_Bears::
+	call DittoJohto_EventScript_FruitTree
+	goto_if_eq VAR_RESULT, TRUE, AzaleaTown_WhiteApricornTree_Picked
 	end
+
+AzaleaTown_WhiteApricornTree_Picked::
+	setflag FLAG_DAILY_JOHTO_FRUIT_AZALEA_TOWN
+	end
+
+AzaleaTown_WhiteApricornTree_PickedToday::
+	setvar VAR_0x8009, TRUE
+	return
 
 @ Project Ditto placeholder: needs hand script (script assigned at run time (Crystal's ObjectEvent); Crystal ObjectEvent)
 AzaleaTown_ObjectEvent::

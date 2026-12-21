@@ -34,9 +34,24 @@ Route36_RockSmashGuyScript::
 	msgbox Route36_RockSmashGuyText1_Placeholder, MSGBOX_NPC
 	end
 
-@ Project Ditto placeholder: needs hand script (fruit tree: fruittree FRUITTREE_ROUTE_36; Crystal Route36FruitTree)
 Route36_FruitTree::
+	setvar VAR_0x8008, ITEM_RAWST_BERRY
+	setvar VAR_0x8009, FALSE
+	call_if_set FLAG_DAILY_JOHTO_FRUIT_ROUTE_36, Route36_FruitTree_PickedToday
+	goto Route36_FruitTree_Bears
+
+Route36_FruitTree_Bears::
+	call DittoJohto_EventScript_FruitTree
+	goto_if_eq VAR_RESULT, TRUE, Route36_FruitTree_Picked
 	end
+
+Route36_FruitTree_Picked::
+	setflag FLAG_DAILY_JOHTO_FRUIT_ROUTE_36
+	end
+
+Route36_FruitTree_PickedToday::
+	setvar VAR_0x8009, TRUE
+	return
 
 @ Project Ditto placeholder: needs hand script (time, day or game state: readvar; Crystal ArthurScript)
 Route36_ArthurScript::
