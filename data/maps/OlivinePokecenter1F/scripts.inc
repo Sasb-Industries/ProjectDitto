@@ -1,3 +1,39 @@
+@ Project Ditto: the Pokecenter's friendship checker, Crystal's HappinessCheckScript (area 5). It reads the
+@ lead Pokemon's friendship score (GetLeadMonFriendshipScore: bands 0-49, 50-99, ...) with Crystal's
+@ thresholds: under 50, under 150, and up.
+OlivinePokecenter1F_FishingGuruScript::
+	lock
+	faceplayer
+	specialvar VAR_RESULT, GetLeadMonFriendshipScore
+	goto_if_lt VAR_RESULT, FRIENDSHIP_50_TO_99, OlivinePokecenter1F_Unhappy
+	goto_if_lt VAR_RESULT, FRIENDSHIP_150_TO_199, OlivinePokecenter1F_KindaHappy
+	msgbox OlivinePokecenter1F_Text_Happy3, MSGBOX_DEFAULT
+	release
+	end
+
+OlivinePokecenter1F_KindaHappy::
+	msgbox OlivinePokecenter1F_Text_Happy2, MSGBOX_DEFAULT
+	release
+	end
+
+OlivinePokecenter1F_Unhappy::
+	msgbox OlivinePokecenter1F_Text_Happy1, MSGBOX_DEFAULT
+	release
+	end
+
+OlivinePokecenter1F_Text_Happy1:
+	.string "You haven't tamed\n"
+	.string "your POKéMON.\p"
+	.string "If you aren't nice, it'll pout.$"
+
+OlivinePokecenter1F_Text_Happy2:
+	.string "POKéMON get more friendly if you\n"
+	.string "spend time with them.$"
+
+OlivinePokecenter1F_Text_Happy3:
+	.string "Wow! You and your POKéMON are really\n"
+	.string "close!$"
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for OlivinePokecenter1F, translated by tools/ditto/import_crystal_events.py.
 
@@ -15,10 +51,6 @@ OlivinePokecenter1F_NurseScript::
 	waitmessage
 	waitbuttonpress
 	release
-	end
-
-@ Project Ditto placeholder: needs hand script (standard script HappinessCheckScript; Crystal OlivinePokecenter1FFishingGuruScript)
-OlivinePokecenter1F_FishingGuruScript::
 	end
 
 OlivinePokecenter1F_FisherScript::

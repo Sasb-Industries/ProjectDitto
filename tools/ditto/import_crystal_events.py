@@ -970,6 +970,10 @@ class Importer:
         cf = CrystalFile(self.root / "maps" / f"{cname}.asm")
         mapid = self.map_const[name][len("MAP_"):]
         existing_trees = [o for o in (mj.get("object_events") or []) if o.get("script") == "EventScript_CutTree"]
+        # an object keeps the local_id its map.json entry was given by hand (scripts name it), when the
+        # regenerated object has the same script label and tile
+        old_local_ids = {(o["script"], o["x"], o["y"]): o["local_id"]
+                         for o in (mj.get("object_events") or []) if o.get("local_id")}
         next_temp = 0x11 + len(existing_trees)
 
         objects, auto_merged = [], set()
@@ -1146,6 +1150,10 @@ class Importer:
                 seen[tile] = o
             final.append(o)
         objects = final
+        for o in objects:
+            lid = old_local_ids.get((o["script"], o["x"], o["y"]))
+            if lid and "local_id" not in o:
+                o["local_id"] = lid
 
         for a in cf.scenes:
             header.append(f"@ Crystal scene script not ported (story state): {', '.join(a)}")
