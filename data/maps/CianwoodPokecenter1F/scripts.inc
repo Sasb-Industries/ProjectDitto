@@ -1,3 +1,38 @@
+@ Project Ditto: the Cianwood gym guide, hand-scripted from Crystal (johto_scripting.md, area 5).
+CianwoodPokecenter1F_CianwoodGymGuideScript::
+	lock
+	faceplayer
+	goto_if_set FLAG_BADGE_JOHTO_5_GET, CianwoodPokecenter1F_GymGuideWon
+	msgbox CianwoodPokecenter1F_Text_GymGuide, MSGBOX_DEFAULT
+	release
+	end
+
+CianwoodPokecenter1F_GymGuideWon::
+	msgbox CianwoodPokecenter1F_Text_GymGuideWin, MSGBOX_DEFAULT
+	release
+	end
+
+CianwoodPokecenter1F_Text_GymGuide:
+	.string "The POKéMON GYM trainers here are\n"
+	.string "macho bullies.\p"
+	.string "If I stick around, they might come\n"
+	.string "after me.\p"
+	.string "Here's some advice: the GYM LEADER uses\n"
+	.string "the fighting-type.\p"
+	.string "So you should confound him with psychic\n"
+	.string "POKéMON.\p"
+	.string "Wipe out his POKé MON before they can\n"
+	.string "use their physical strength.\p"
+	.string "And those boulders in the middle of the\n"
+	.string "GYM?\p"
+	.string "If you don't move them correctly, you\n"
+	.string "won't reach the GYM LEADER.\p"
+	.string "If you get stuck, go outside.$"
+
+CianwoodPokecenter1F_Text_GymGuideWin:
+	.string "{PLAYER}! You won! I could tell by\n"
+	.string "looking at you!$"
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for CianwoodPokecenter1F, translated by tools/ditto/import_crystal_events.py.
 
@@ -21,11 +56,6 @@ CianwoodPokecenter1F_LassScript::
 	msgbox CianwoodPokecenter1F_LassText, MSGBOX_NPC
 	end
 
-@ Project Ditto placeholder: needs hand script (depends on story state: checkevent; Crystal CianwoodGymGuideScript)
-CianwoodPokecenter1F_CianwoodGymGuideScript::
-	msgbox CianwoodPokecenter1F_CianwoodGymGuideText_Placeholder, MSGBOX_NPC
-	end
-
 CianwoodPokecenter1F_SuperNerdScript::
 	msgbox CianwoodPokecenter1F_SuperNerdText, MSGBOX_NPC
 	end
@@ -34,10 +64,6 @@ CianwoodPokecenter1F_LassText:
 	.string "Did you meet the POKéMANIAC?\p"
 	.string "He's always bragging about his rare\n"
 	.string "POKéMON.$"
-
-CianwoodPokecenter1F_CianwoodGymGuideText_Placeholder:
-	.string "The POKéMON GYM trainers here are\n"
-	.string "macho bullies.$"
 
 CianwoodPokecenter1F_SuperNerdText:
 	.string "I love showing off the POKéMON that\n"

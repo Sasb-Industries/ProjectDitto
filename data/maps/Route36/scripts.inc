@@ -6,7 +6,7 @@
 @ water it too: key items have no use function here, so only talking to it works.
 @ Also: Floria, the Rock Smash man (his TM08 is a held item here: the player owns Rock Smash), Arthur of
 @ Thursday (OnTransition reads the weekday) and the Suicune sighting. Suicune waits for Route 42's sighting
-@ (VAR_JOHTO_SUICUNE_CHASE = JOHTO_SUICUNE_SEEN_ON_ROUTE_42) and writes JOHTO_SUICUNE_SEEN_ON_ROUTE_36.
+@ (VAR_JOHTO_SUICUNE_CHASE = JOHTO_SUICUNE_SEEN_ON_ROUTE_42, 3) and writes JOHTO_SUICUNE_SEEN_ON_ROUTE_36.
 Route36_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, Route36_OnTransition
 	.byte 0
@@ -23,14 +23,9 @@ Route36_EventScript_ArthurAppears::
 	goto Route36_EventScript_SuicuneCheck
 	end
 
-@ Suicune stands at (21,6) from the moment Route 42's sighting is done until the player sees it here.
+@ Suicune stands at (21,6) only once area 6's Route 42 scene has cleared FLAG_JOHTO_HIDE_SAW_SUICUNE_ON_ROUTE_36
+@ (Crystal's own flag; a new game hides it). Nothing here touches that flag until the player sees it.
 Route36_EventScript_SuicuneCheck::
-	goto_if_eq VAR_JOHTO_SUICUNE_CHASE, JOHTO_SUICUNE_SEEN_ON_ROUTE_42, Route36_EventScript_SuicuneStands
-	setflag FLAG_JOHTO_HIDE_SAW_SUICUNE_ON_ROUTE_36
-	end
-
-Route36_EventScript_SuicuneStands::
-	clearflag FLAG_JOHTO_HIDE_SAW_SUICUNE_ON_ROUTE_36
 	end
 
 Route36_SuicuneScript::

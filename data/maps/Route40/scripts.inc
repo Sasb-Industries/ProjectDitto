@@ -1,9 +1,81 @@
+@ Project Ditto: Route 40, hand-scripted from Crystal (johto_scripting.md, area 5).
+@ MONICA of Monday is only on the route on Mondays (the real calendar, through getweekday) and gives
+@ a SHARP BEAK once. Crystal's mobile-adapter branch of the pokefan is dropped.
+Route40_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, Route40_OnTransition
+	.byte 0
+
+Route40_OnTransition:
+	getweekday
+	goto_if_eq VAR_RESULT, WEEKDAY_MONDAY, Route40_MondayShowMonica
+	setflag FLAG_JOHTO_HIDE_ROUTE_40_MONICA_OF_MONDAY
+	end
+
+Route40_MondayShowMonica::
+	clearflag FLAG_JOHTO_HIDE_ROUTE_40_MONICA_OF_MONDAY
+	end
+
+Route40_MonicaScript::
+	lock
+	faceplayer
+	goto_if_set FLAG_JOHTO_STORY_GOT_SHARP_BEAK, Route40_MonicaGaveGift
+	goto_if_set FLAG_JOHTO_STORY_MET_MONICA, Route40_MonicaMetAlready
+	msgbox Route40_Text_MeetMonica, MSGBOX_DEFAULT
+	setflag FLAG_JOHTO_STORY_MET_MONICA
+Route40_MonicaMetAlready::
+	msgbox Route40_Text_MonicaGivesGift, MSGBOX_DEFAULT
+	checkitemspace ITEM_SHARP_BEAK
+	goto_if_eq VAR_RESULT, FALSE, Route40_MonicaNoRoom
+	giveitem ITEM_SHARP_BEAK
+	setflag FLAG_JOHTO_STORY_GOT_SHARP_BEAK
+	msgbox Route40_Text_MonicaGaveGift, MSGBOX_DEFAULT
+	release
+	end
+
+Route40_MonicaGaveGift::
+	msgbox Route40_Text_MonicaMonday, MSGBOX_DEFAULT
+	release
+	end
+
+Route40_MonicaNoRoom::
+	msgbox gText_TooBadBagIsFull, MSGBOX_DEFAULT
+	release
+	end
+
+Route40_PokefanMScript::
+	msgbox Route40_Text_PokefanM, MSGBOX_NPC
+	end
+
+Route40_Text_MeetMonica:
+	.string "MONICA: Glad to meet you. I'm MONICA of\n"
+	.string "Monday.$"
+
+Route40_Text_MonicaGivesGift:
+	.string "As a token of our friendship, I have a\n"
+	.string "gift for you!$"
+
+Route40_Text_MonicaGaveGift:
+	.string "MONICA: It's an item that raises the\n"
+	.string "power of flying-type moves.\p"
+	.string "You should equip a bird POKéMON with\n"
+	.string "that item.$"
+
+Route40_Text_MonicaMonday:
+	.string "MONICA: My brothers and sisters are all\n"
+	.string "over the place.\p"
+	.string "See if you could find them all!$"
+
+Route40_Text_MonicaNotMonday:
+	.string "MONICA: I don't think today is Monday.\n"
+	.string "How sad…$"
+
+Route40_Text_PokefanM:
+	.string "Hm! There's a big building up ahead!\p"
+	.string "What is it?$"
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for Route40, translated by tools/ditto/import_crystal_events.py.
 @ Crystal map callback not ported: MAPCALLBACK_OBJECTS, Route40MonicaCallback
-
-Route40_MapScripts::
-	.byte 0
 
 Route40_TrainerSwimmermSimon::
 	trainerbattle_single TRAINER_JOHTO_SWIMMERM_SIMON, Route40_SwimmermSimonSeenText, Route40_SwimmermSimonBeatenText
@@ -27,16 +99,6 @@ Route40_TrainerSwimmerfPaula::
 
 Route40_Lass1Script::
 	msgbox Route40_Lass1Text, MSGBOX_NPC
-	end
-
-@ Project Ditto placeholder: needs hand script (time, day or game state: readvar; Crystal MonicaScript)
-Route40_MonicaScript::
-	msgbox Route40_MeetMonicaText_Placeholder, MSGBOX_NPC
-	end
-
-@ Project Ditto placeholder: needs hand script (Crystal special: special CheckMobileAdapterStatusSpecial; Crystal Route40PokefanMScript)
-Route40_PokefanMScript::
-	msgbox Route40_PokefanMText_Placeholder, MSGBOX_NPC
 	end
 
 Route40_Lass2Script::
@@ -99,13 +161,6 @@ Route40_SwimmerfPaulaAfterBattleText:
 Route40_Lass1Text:
 	.string "Although you can't see it from here,\n"
 	.string "CIANWOOD is across the sea.$"
-
-Route40_MeetMonicaText_Placeholder:
-	.string "MONICA: Glad to meet you. I'm MONICA of\n"
-	.string "Monday.$"
-
-Route40_PokefanMText_Placeholder:
-	.string "Hm! There's a big building up ahead!$"
 
 Route40_Lass2Text:
 	.string "I came to OLIVINE by ship to see the\n"

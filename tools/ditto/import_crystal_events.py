@@ -963,6 +963,10 @@ class Importer:
         cf = CrystalFile(self.root / "maps" / f"{cname}.asm")
         mapid = self.map_const[name][len("MAP_"):]
         existing_trees = [o for o in (mj.get("object_events") or []) if o.get("script") == "EventScript_CutTree"]
+        # an object keeps the local_id its map.json entry was given by hand (scripts name it), when the
+        # regenerated object has the same script label and tile
+        old_local_ids = {(o["script"], o["x"], o["y"]): o["local_id"]
+                         for o in (mj.get("object_events") or []) if o.get("local_id")}
         next_temp = 0x11 + len(existing_trees)
 
         objects, auto_merged = [], set()
@@ -1134,15 +1138,10 @@ class Importer:
                 seen[tile] = o
             final.append(o)
         objects = final
-        # A hand script may need to name an object ("local_id": "LOCALID_<MAP>_<WHO>" in map.json). The
-        # objects are rebuilt on every run, so carry each id over to the object with the same script.
-        kept_ids = {}
-        for o in mj.get("object_events") or []:
-            if o.get("local_id") and not o["local_id"].endswith("_NURSE"):
-                kept_ids.setdefault(o.get("script"), o["local_id"])
         for o in objects:
-            if "local_id" not in o and o["script"] in kept_ids:
-                o["local_id"] = kept_ids.pop(o["script"])
+            lid = old_local_ids.get((o["script"], o["x"], o["y"]))
+            if lid and "local_id" not in o:
+                o["local_id"] = lid
 
         for a in cf.scenes:
             header.append(f"@ Crystal scene script not ported (story state): {', '.join(a)}")
