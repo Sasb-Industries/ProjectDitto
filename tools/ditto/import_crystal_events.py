@@ -37,8 +37,8 @@ placed, but each map's block lists them as comments for whoever scripts that map
 
 Text: Crystal's text macros become Emerald strings, re-flowed to the field message box
 (TEXT_WIDTH pixels, the same check the Kanto importer uses). "#" is "POKe", <PLAYER> and
-<PLAY_G> are {PLAYER}. <RIVAL> is written as "???" (a Johto rival has no name here yet; a saved
-name would cost save space). Text with Crystal's buffered strings is only shown by stubs.
+<PLAY_G> are {PLAYER}. <RIVAL> is written as "SILVER" (the Johto rival's name is fixed; there is no
+naming screen and no saved name). Text with Crystal's buffered strings is only shown by stubs.
 
 Generated and hand-made content (same rules as the Kanto importer)
 -------------------------------------------------------------------
@@ -98,7 +98,7 @@ CRYSTAL_MANIFEST = REPO / "tools/ditto/import_crystal.manifest.json"
 KANTO_FLAG_BUDGET = 1024
 JOHTO_FLAG_BUDGET = 1024
 TEXT_WIDTH = 208          # pixels of text on one line of the field message box
-RIVAL_NAME = "???"        # Crystal's <RIVAL>; no saved Johto rival name yet
+RIVAL_NAME = "SILVER"     # Crystal's <RIVAL>: the Johto rival's name is fixed (design.md, 2026-12-20)
 
 # Crystal script label -> {"label": our hand-written label} for hand-made objects that stand in
 # for a Crystal one (the object keeps Crystal's place, sprite and movement). Per map.

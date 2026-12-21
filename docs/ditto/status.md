@@ -1,6 +1,6 @@
 # Project Ditto — status and roadmap
 
-Last updated: 2026-12-19.
+Last updated: 2026-12-20 (evening).
 
 This is the first file to read in a new session. It says where the project stands, what is in flight, and what to do next. Keep it current: update it in the same commit as any work that changes what is true here. Nothing important should live only in a chat.
 
@@ -12,7 +12,7 @@ Other files to read before working:
 | [design.md](design.md) | Every decision made, and the questions still open for the group |
 | [route.md](route.md) | The story route, region links, gates, field moves, legendaries, level cap, build order |
 | [kanto_scripting.md](kanto_scripting.md) | The brief for hand-scripting Kanto's set pieces: shared rules and seven areas. The current work |
-| [johto_scripting.md](johto_scripting.md) | DRAFT brief for hand-scripting Johto's story: nine areas, the gates that do not hold on arrival, and 24 questions for Sasha. Nothing starts until those are answered |
+| [johto_scripting.md](johto_scripting.md) | The brief for hand-scripting Johto's story: shared rules, groundwork, and ten areas (nine plus the Bug-Catching Contest). The current work |
 | [agent_case_study.md](agent_case_study.md) | How Sonnet and Opus workers do on this project: ledger, levels, stop rules, findings |
 | [ideas.md](ideas.md) | Ideas liked but not committed. Do not build from these |
 | [tools/ditto/test/README.md](../../tools/ditto/test/README.md) | The in-game test harness: setup, helpers, how to write a test |
@@ -106,7 +106,10 @@ Merged into `kanto-first-visit` so far (each built, importer re-run a no-op, ful
 
 **Decided 2026-12-20 (morning), all built and merged:** Vermilion Gym waits for the S.S. Anne (a gym guide at its door until the captain's reward); Seafoam's B3F current carries the player down to B4F instead of trapping them (`--trapped` now finds nothing in Kanto); the adult in the Pallet home is an aunt, whose new lines Sasha still reviews. Also decided: the overnight blockers are good for now, the Flash and Super Rod houses stay open early, Strength at Seafoam is fine as is. See design.md. 145 of 145 tests pass.
 
-- **Johto's story plan**: Sasha answered the questions in [johto_scripting.md](johto_scripting.md) on 2026-12-20; every answer is in design.md's Decided table. **Nothing from those answers is built yet, and no agent is running** (Sasha stopped work that day). Next, in order: (1) edit johto_scripting.md so its body matches the answers and delete its question list; (2) build the groundwork, each piece small enough for one agent: Johto town map and Fly (Kanto's too if it is the same work), time of day and weekday readable by scripts plus morning and night wild tables, the new Johto TMs and key items (check there is room first; the TM/HM learnset bits may be tight), a second roamer (report the save space before building); (3) then the nine Johto areas. One question was never put to Sasha: the brief's Q23, whether to add 32 more story variables (64 bytes of save space; the brief recommends yes). Ask before the areas start. Still for Sasha: reviewing new lines as they are drafted.
+- **Johto is under way (2026-12-20, evening).** Sasha's answers are in design.md. Done on `kanto-first-visit`: `include/constants/ditto_johto_story.h` (story flag and var slices per area; 32 more story vars, 96 in all, SaveBlock1 13916 of 15872 bytes, 1,956 free); the Johto rival is SILVER in generated text. Decided the same evening: Raikou and Entei will **not** roam (Sasha will place each on the map later; places not chosen), so no roamer work is built.
+  - **Groundwork in flight, one Sonnet agent each, own worktree and branch:** `johto-townmap` (town map and region-limited Fly for Johto and Kanto), `johto-clock` (time of day and weekday for scripts, morning and night wild tables), `johto-items` (six new TMs 51–56, Johto key items, Apricorns and Kurt's seven balls; budget 100 bytes of save). A fourth agent is rewriting johto_scripting.md in place to match the answers. Merge each as it reports: build, all importers a no-op, full suite, look at screenshots; then fill the brief's "Groundwork" section with the names each piece provides.
+  - **Then the areas**, in the brief's dependency order, at most five agents at once: areas 1–6 and 3b first, then 7, 8, 9.
+  - **Waiting on Sasha:** where Raikou and Entei stand; whether meeting them at the Burned Tower counts for the Rainbow Wing; review of every new line the areas draft.
 - **Johto, from the phase 1 import** (2026-12-20):
   - **Levels.** `tools/ditto/johto_levels.py` is a draft: wild 51–54 on arrival rising to 66–69 at Clair, gym aces 58 to 72, postgame (Mt. Silver) 78–82. Accept, or change?
   - **Morning, day and night wild Pokémon.** Crystal's tables differ by time on 58 maps; only day tables are in. Add time-of-day encounters to the engine, or keep one table per map?
