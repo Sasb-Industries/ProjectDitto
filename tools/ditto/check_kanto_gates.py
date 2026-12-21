@@ -679,7 +679,7 @@ GATES = ROADBLOCKS + DOORS
 
 # Elevators (MAP_DYNAMIC warps): the floors the panel offers, from each elevator's scripts.inc (setdynamicwarp);
 # the lift also needs a door key to be open (a capability).
-ELEVATORS = {"SilphCo_Elevator": None, "CeladonCity_DepartmentStore_Elevator": None, "RocketHideout_Elevator": "hideout_lift"}
+ELEVATORS = {"GoldenrodDeptStoreElevator": None, "SilphCo_Elevator": None, "CeladonCity_DepartmentStore_Elevator": None, "RocketHideout_Elevator": "hideout_lift"}
 
 
 def elevator_floors():
