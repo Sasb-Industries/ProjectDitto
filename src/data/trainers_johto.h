@@ -3348,7 +3348,7 @@
         .items = {},
         .doubleBattle = FALSE,
         .aiFlags = 0,
-        .party = NO_ITEM_DEFAULT_MOVES(sParty_JohtoLeaandpia1),
+        .party = NO_ITEM_CUSTOM_MOVES(sParty_JohtoLeaandpia1),
     },
 
     [TRAINER_JOHTO_POKEFANF_BEVERLY1] =

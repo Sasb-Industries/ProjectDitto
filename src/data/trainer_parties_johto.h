@@ -2944,7 +2944,7 @@ static const struct TrainerMonNoItemCustomMoves sParty_JohtoAnthony5[] = {
     .iv = 144,
     .lvl = 56,
     .species = SPECIES_MACHAMP,
-    .moves = {MOVE_VITAL_THROW, MOVE_SUBMISSION, MOVE_CROSS_CHOP, MOVE_SCARY_FACE},
+    .moves = {MOVE_CROSS_CHOP, MOVE_SUBMISSION, MOVE_HEADBUTT, MOVE_DIG},
     },
 };
 
@@ -4048,16 +4048,18 @@ static const struct TrainerMonNoItemDefaultMoves sParty_JohtoMegandpeg2[] = {
     },
 };
 
-static const struct TrainerMonNoItemDefaultMoves sParty_JohtoLeaandpia1[] = {
+static const struct TrainerMonNoItemCustomMoves sParty_JohtoLeaandpia1[] = {
     {
     .iv = 136,
     .lvl = 70,
     .species = SPECIES_DRAGONITE,
+    .moves = {MOVE_THUNDER_WAVE, MOVE_OUTRAGE, MOVE_FLAMETHROWER, MOVE_HEADBUTT},
     },
     {
     .iv = 136,
     .lvl = 70,
     .species = SPECIES_DRAGONITE,
+    .moves = {MOVE_THUNDER_WAVE, MOVE_OUTRAGE, MOVE_ICE_BEAM, MOVE_HEADBUTT},
     },
 };
 
