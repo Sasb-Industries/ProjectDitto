@@ -1063,6 +1063,7 @@ static const struct InGameTrade sIngameTrades[] =
         .otGender = MALE,
         .sheen = 10,
         .requestedSpecies = SPECIES_KRABBY
+    },
     // Project Ditto: Johto's in-game trades (Crystal's npc_trades.asm). Kyle, Violet City: BELLSPROUT for ONIX.
     // Crystal's BITTER BERRY is not in Gen 3: PERSIM BERRY (cures confusion) stands in.
     [INGAME_TRADE_KYLE] =
