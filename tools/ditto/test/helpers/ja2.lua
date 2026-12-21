@@ -21,7 +21,7 @@ function ja2Start(starter)
     setvar(C.VAR_JOHTO_STARTER, starter or C.SPECIES_TOTODILE)
     setflag(C.FLAG_JOHTO_A2_READS_A1_GOT_TOGEPI_EGG)
     keBeatKantoTrainers()
-    kclkSet(C_TUESDAY or 2, 12)   -- pinned: Tuesday noon, so screenshots are daylight and no weekday event fires
+    kclkSet(2, 12)   -- pinned: Tuesday noon, so screenshots are daylight and no weekday event fires
 end
 
 -- Marks every Johto trainer beaten except the named ones.
