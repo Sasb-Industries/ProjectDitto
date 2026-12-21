@@ -1,36 +1,131 @@
+@ Project Ditto: Cianwood Gym, hand-scripted from Crystal (johto_scripting.md, area 5).
+@ Chuck smashes a boulder, then fights for real (TRAINER_JOHTO_CHUCK1): STORMBADGE and TM53 DynamicPunch.
+@ Winning marks the gym's four black belts defeated, as Crystal does.
 
-@ Project Ditto placeholder: CHUCK hands over the STORMBADGE with no battle.
-@ Replace with the real gym battle (trainerbattle_single + defeated script).
 CianwoodGym_EventScript_Chuck::
 	lock
 	faceplayer
-	goto_if_set FLAG_BADGE_JOHTO_5_GET, CianwoodGym_EventScript_Chuck_HaveBadge
-	msgbox CianwoodGym_Text_Chuck_Placeholder, MSGBOX_DEFAULT
-	message CianwoodGym_Text_Chuck_ReceivedBadge
+	goto_if_set FLAG_BADGE_JOHTO_5_GET, CianwoodGym_AfterBattle
+	msgbox CianwoodGym_Text_ChuckIntro1, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_CIANWOOD_GYM_CHUCK, CianwoodGym_Movement_FaceRight
+	waitmovement 0
+	msgbox CianwoodGym_Text_ChuckIntro2, MSGBOX_DEFAULT
+	closemessage
+	playse SE_M_STRENGTH
+	setvar VAR_0x8004, 1  @ vertical pan
+	setvar VAR_0x8005, 1  @ horizontal pan
+	setvar VAR_0x8006, 8  @ num shakes
+	setvar VAR_0x8007, 5  @ shake delay
+	special ShakeCamera
+	waitstate
+	removeobject LOCALID_CIANWOOD_GYM_BOULDER
+	delay 30
+	applymovement LOCALID_CIANWOOD_GYM_CHUCK, CianwoodGym_Movement_FacePlayer
+	waitmovement 0
+	msgbox CianwoodGym_Text_ChuckIntro3, MSGBOX_DEFAULT
+	trainerbattle_no_intro TRAINER_JOHTO_CHUCK1, CianwoodGym_Text_ChuckLoss
+	message CianwoodGym_Text_ReceivedBadge
 	waitmessage
 	call Common_EventScript_PlayGymBadgeFanfare
 	setflag FLAG_BADGE_JOHTO_5_GET
-	waitbuttonpress
+CianwoodGym_AfterBattle::
+	goto_if_set FLAG_JOHTO_STORY_GOT_TM53_DYNAMICPUNCH, CianwoodGym_GotTM
+	settrainerflag TRAINER_JOHTO_BLACKBELT_T_YOSHI
+	settrainerflag TRAINER_JOHTO_BLACKBELT_T_LAO
+	settrainerflag TRAINER_JOHTO_BLACKBELT_T_NOB
+	settrainerflag TRAINER_JOHTO_BLACKBELT_T_LUNG
+	msgbox CianwoodGym_Text_ExplainBadge, MSGBOX_DEFAULT
+	checkitemspace ITEM_TM53
+	goto_if_eq VAR_RESULT, FALSE, CianwoodGym_NoRoomForTM
+	giveitem ITEM_TM53
+	setflag FLAG_JOHTO_STORY_GOT_TM53_DYNAMICPUNCH
+	msgbox CianwoodGym_Text_ExplainTM, MSGBOX_DEFAULT
 	release
 	end
 
-CianwoodGym_EventScript_Chuck_HaveBadge::
-	msgbox CianwoodGym_Text_Chuck_HaveBadge, MSGBOX_DEFAULT
+CianwoodGym_GotTM::
+	msgbox CianwoodGym_Text_ChuckAfter, MSGBOX_DEFAULT
 	release
 	end
 
-CianwoodGym_Text_Chuck_Placeholder:
-	.string "CHUCK: There's no battle here\n"
-	.string "yet. This GYM is a placeholder.\p"
-	.string "Here, take the STORMBADGE.$"
+CianwoodGym_NoRoomForTM::
+	msgbox gText_TooBadBagIsFull, MSGBOX_DEFAULT
+	release
+	end
 
-CianwoodGym_Text_Chuck_ReceivedBadge:
-	.string "{PLAYER} received the STORMBADGE\n"
-	.string "from CHUCK.$"
+CianwoodGym_Statue::
+	lockall
+	goto_if_set FLAG_BADGE_JOHTO_5_GET, CianwoodGym_StatueWon
+	msgbox CianwoodGym_Text_Statue, MSGBOX_DEFAULT
+	releaseall
+	end
 
-CianwoodGym_Text_Chuck_HaveBadge:
-	.string "CHUCK: You already have the\n"
-	.string "STORMBADGE.$"
+CianwoodGym_StatueWon::
+	msgbox CianwoodGym_Text_StatueWon, MSGBOX_DEFAULT
+	releaseall
+	end
+
+CianwoodGym_Movement_FaceRight:
+	face_right
+	step_end
+
+CianwoodGym_Movement_FacePlayer:
+	face_player
+	step_end
+
+CianwoodGym_Text_ReceivedBadge:
+	.string "{PLAYER} received the STORMBADGE.$"
+
+CianwoodGym_Text_Statue:
+	.string "CIANWOOD CITY POKéMON GYM$"
+
+CianwoodGym_Text_StatueWon:
+	.string "CIANWOOD CITY POKéMON GYM\p"
+	.string "LEADER: CHUCK\p"
+	.string "WINNING TRAINERS:\n"
+	.string "{PLAYER}$"
+
+CianwoodGym_Text_ChuckIntro1:
+	.string "WAHAHAH!\p"
+	.string "So you've come this far!\p"
+	.string "Let me tell you, I'm tough!\p"
+	.string "My POKéMON will crush stones and\n"
+	.string "shatter bones!\p"
+	.string "Watch this!$"
+
+CianwoodGym_Text_ChuckIntro2:
+	.string "CHUCK: Urggh! …\p"
+	.string "Oooarrgh!$"
+
+CianwoodGym_Text_ChuckIntro3:
+	.string "There! Scared now, are you?\p"
+	.string "What? It has nothing to do with\n"
+	.string "POKéMON? That's true!\p"
+	.string "Come on. We shall do battle!$"
+
+CianwoodGym_Text_ChuckLoss:
+	.string "Wha? Huh? I lost?\p"
+	.string "How about that! You're worthy of\n"
+	.string "STORMBADGE!$"
+
+CianwoodGym_Text_ExplainBadge:
+	.string "STORMBADGE makes all POKéMON up to L70\n"
+	.string "obey, even traded ones.\p"
+	.string "It also lets your POKéMON use FLY when\n"
+	.string "you're not in a battle.\p"
+	.string "Here, take this too!$"
+
+CianwoodGym_Text_ExplainTM:
+	.string "That is DYNAMIC-PUNCH.\p"
+	.string "It doesn't always hit, but when it does,\n"
+	.string "it causes confusion!$"
+
+CianwoodGym_Text_ChuckAfter:
+	.string "WAHAHAH! I enjoyed battling you!\p"
+	.string "But a loss is a loss!\p"
+	.string "From now on, I'm going to train 24 hours\n"
+	.string "a day!$"
 
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for CianwoodGym, translated by tools/ditto/import_crystal_events.py.
@@ -56,10 +151,6 @@ CianwoodGym_TrainerBlackbeltNob::
 CianwoodGym_TrainerBlackbeltLung::
 	trainerbattle_single TRAINER_JOHTO_BLACKBELT_T_LUNG, CianwoodGym_BlackbeltLungSeenText, CianwoodGym_BlackbeltLungBeatenText
 	msgbox CianwoodGym_BlackbeltLungAfterText, MSGBOX_AUTOCLOSE
-	end
-
-@ Project Ditto placeholder: needs hand script (depends on story state: checkflag; Crystal CianwoodGymStatue)
-CianwoodGym_Statue::
 	end
 
 CianwoodGym_BlackbeltYoshiSeenText:
