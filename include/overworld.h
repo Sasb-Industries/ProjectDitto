@@ -171,6 +171,7 @@ enum
     DITTO_TEST_CLEAR_PARTY,
     DITTO_TEST_GET_FLAG,  // args[1] = FlagGet(args[0])
     DITTO_TEST_GET_VAR,   // args[1] = VarGet(args[0])
+    DITTO_TEST_WALL_MAP,  // runs the wall map script (EventScript_RegionMap), as if a wall map was checked
     DITTO_TEST_NEW_GAME = 0xFF, // handled at the copyright screen
 };
 

@@ -1,0 +1,18 @@
+-- The wall map in Kanto is Kanto's map (FireRed's picture), the head icon on Pallet Town.
+test(function()
+    newgame()
+    warp(C.MAP_PALLET_TOWN, 10, 10)
+    kmapOpenWallMap()
+    shot("kmap_wall_kanto")
+    expect(kmapWhichPicture() == "kanto", "the wall map in Pallet Town is Kanto's picture (" .. kmapWhichPicture() .. ")")
+    local px, py = kmapPlayerIcon()
+    expect(px == 8 and py == 12, "the head icon is on Pallet Town's cell (8,12) (" .. tostring(px) .. "," .. tostring(py) .. ")")
+    expect(kmapCloseWallMap() and at(C.MAP_PALLET_TOWN, 10, 10), "B closes the wall map (" .. where() .. ")")
+    -- Route 22 is Kanto too
+    warp(C.MAP_ROUTE22, 20, 10)
+    kmapOpenWallMap()
+    shot("kmap_wall_kanto_route22")
+    expect(kmapWhichPicture() == "kanto", "the wall map on Route 22 is Kanto's picture (" .. kmapWhichPicture() .. ")")
+    log("route 22 icon " .. tostring(kmapPlayerIcon()))
+    kmapCloseWallMap()
+end)

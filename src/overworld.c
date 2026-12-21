@@ -1655,6 +1655,9 @@ static void DittoTestRunCommand(void)
     case DITTO_TEST_GET_VAR:
         a[1] = VarGet(a[0]);
         break;
+    case DITTO_TEST_WALL_MAP:
+        ScriptContext_SetupScript(EventScript_RegionMap);
+        break;
     }
     gDittoTest.cmd = 0;
     gDittoTest.done++;
