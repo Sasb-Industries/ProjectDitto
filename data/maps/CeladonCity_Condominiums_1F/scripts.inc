@@ -1,3 +1,56 @@
+@ Project Ditto: hand-scripted from FireRed (kanto_scripting.md, area 4).
+@ The tea lady gives the TEA that the Saffron gate guards want (FLAG_KANTO_GOT_TEA).
+@ FireRed's after-the-Hall-of-Fame line waits for Indigo here (FLAG_DITTO_INDIGO_CLEARED),
+@ since Indigo is where Kanto's league is beaten in this game.
+CeladonCity_Condominiums_1F_EventScript_TeaWoman::
+	lock
+	faceplayer
+	goto_if_set FLAG_KANTO_TALKED_TO_TEA_LADY_AFTER_HOF, CeladonCity_Condominiums_1F_EventScript_TeaWomanAfterTea
+	goto_if_set FLAG_DITTO_INDIGO_CLEARED, CeladonCity_Condominiums_1F_EventScript_TeaWomanMentionDaisy
+	goto_if_set FLAG_KANTO_GOT_TEA, CeladonCity_Condominiums_1F_EventScript_TeaWomanAfterTea
+	msgbox CeladonCity_Condominiums_1F_Text_TryThisDrinkInstead, MSGBOX_DEFAULT
+	setflag FLAG_KANTO_GOT_TEA
+	giveitem ITEM_TEA
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_BagIsFull
+	msgbox CeladonCity_Condominiums_1F_Text_NothingBeatsThirstLikeTea, MSGBOX_DEFAULT
+	release
+	end
+
+CeladonCity_Condominiums_1F_EventScript_TeaWomanAfterTea::
+	msgbox CeladonCity_Condominiums_1F_Text_MyDearMonsKeepMeCompany, MSGBOX_DEFAULT
+	release
+	end
+
+CeladonCity_Condominiums_1F_EventScript_TeaWomanMentionDaisy::
+	setflag FLAG_KANTO_TALKED_TO_TEA_LADY_AFTER_HOF
+	msgbox CeladonCity_Condominiums_1F_Text_DaisyComesToBuyTea, MSGBOX_DEFAULT
+	release
+	end
+
+CeladonCity_Condominiums_1F_Text_TryThisDrinkInstead:
+	.string "You shouldn't spend all your money\n"
+	.string "on drinks.\p"
+	.string "Try this instead.$"
+
+CeladonCity_Condominiums_1F_Text_NothingBeatsThirstLikeTea:
+	.string "Nothing beats thirst like some hot\n"
+	.string "TEA.\p"
+	.string "It really is the best.$"
+
+CeladonCity_Condominiums_1F_Text_MyDearMonsKeepMeCompany:
+	.string "My dear POKéMON keep me company.\n"
+	.string "MEOWTH even brings money home!$"
+
+CeladonCity_Condominiums_1F_Text_DaisyComesToBuyTea:
+	.string "Oh, hello, dearie.\n"
+	.string "Did you enjoy my TEA?\p"
+	.string "By the way, dear. Are you, by any\n"
+	.string "chance, from PALLET TOWN?\p"
+	.string "A girl from PALLET TOWN, DAISY,\n"
+	.string "she enjoys TEA every day.\p"
+	.string "She visits the CELADON DEPT. STORE\n"
+	.string "to buy some TEA.$"
+
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for CeladonCity_Condominiums_1F, translated by tools/ditto/import_frlg_events.py.
 
@@ -34,11 +87,6 @@ CeladonCity_Condominiums_1F_EventScript_Nidoran::
 	release
 	end
 
-@ Project Ditto placeholder: needs hand script (gives or checks items: giveitem; FireRed CeladonCity_Condominiums_1F_EventScript_TeaWoman)
-CeladonCity_Condominiums_1F_EventScript_TeaWoman::
-	msgbox CeladonCity_Condominiums_1F_Text_TryThisDrinkInstead_Placeholder, MSGBOX_NPC
-	end
-
 CeladonCity_Condominiums_1F_EventScript_SuiteSign::
 	msgbox CeladonCity_Condominiums_1F_Text_ManagersSuite, MSGBOX_SIGN
 	end
@@ -51,10 +99,6 @@ CeladonCity_Condominiums_1F_Text_Clefairy:
 
 CeladonCity_Condominiums_1F_Text_Nidoran:
 	.string "NIDORAN♀: Kya kyaoo!$"
-
-CeladonCity_Condominiums_1F_Text_TryThisDrinkInstead_Placeholder:
-	.string "You shouldn't spend all your money\n"
-	.string "on drinks.$"
 
 CeladonCity_Condominiums_1F_Text_ManagersSuite:
 	.string "CELADON MANSION\n"

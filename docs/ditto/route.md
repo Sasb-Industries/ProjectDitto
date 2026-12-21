@@ -29,8 +29,9 @@ The regions do not have to sit in a straight line.
 |---|---|---|---|
 | Hoenn ↔ Kanto | A new sea route west of Dewford into a sea-cave dungeon with its own Pokémon, coming out on the water south of Pallet Town (Route 21) | Surf and Norman's badge | Yes |
 | Kanto ↔ Johto | The original join: Route 22, Routes 26–27 and Tohjo Falls, unchanged, to New Bark Town | Waterfall and Kanto's seventh badge | Yes |
-| Railway | A loop: Goldenrod, Saffron, Mauville | Opens when the player walks back into Hoenn on leg 5 | Yes |
+| Railway | A loop: Goldenrod, Saffron, Mauville | Opens when the player walks back into Hoenn on leg 5, after the Indigo league | Yes |
 
+- Kanto to Johto also works with Surf alone, by Crystal's one-way ledge on Route 27, which skips Tohjo Falls in that direction. Kept (decided 2026-12-19): the gate guard's seven Kanto badges is the real gate, and Johto to Kanto still needs Waterfall.
 - Links are real, walkable routes. Each should feel different from the others. No boat or cutscene travel between regions.
 - Whether a link stays open is decided link by link. Nothing is removed from Tohjo Falls.
 - The railway must never shorten the story. Fly still works only within a region.
@@ -84,7 +85,7 @@ One thread on top of the three regional plots. Each plot keeps its original beat
 
 ## Starters
 
-- The player picks one of each professor's trio on first arriving in that region.
+- The player picks one of each professor's trio on first arriving in that region. Kanto's is given at level 30 in its middle form (Ivysaur, Charmeleon or Wartortle), decided 2026-12-19.
 - The rival's starter comes as an egg from that rival after the last battle with them.
 - The remaining one comes from the professor when that region is closed.
 
@@ -98,7 +99,7 @@ Rule: where the original games had a real in-game way to earn one, keep it. Tick
 | Moltres | Mt. Ember, as in FireRed | 2 (Sevii 1–3) |
 | Articuno | Seafoam Islands, on an ice ledge visible on the first visit and reached with Rock Climb | 4 |
 | Mewtwo | Cerulean Cave, after Indigo and the Sevii quest, and after Articuno | 4 |
-| Raikou, Entei | Burned Tower, then roam Johto | 3 |
+| Raikou, Entei | Burned Tower, where they flee. They do not roam (decided 2026-12-20): each will stand somewhere on the map, places still to be chosen by Sasha | 3 |
 | Suicune | Crystal's chase, ending at the Tin Tower | 3 |
 | Lugia | Whirl Islands with the Silver Wing | 3 |
 | Ho-Oh | Tin Tower with the Rainbow Wing | 3 |

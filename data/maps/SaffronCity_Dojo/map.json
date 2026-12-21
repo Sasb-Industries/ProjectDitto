@@ -75,8 +75,8 @@
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 1,
       "movement_range_y": 1,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "2",
       "script": "SaffronCity_Dojo_EventScript_MasterKoichi",
       "flag": "0"
     },
@@ -130,7 +130,26 @@
       "dest_warp_id": "2"
     }
   ],
-  "coord_events": [],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 5,
+      "y": 5,
+      "elevation": 3,
+      "var": "VAR_KANTO_STORY_DOJO_SCENE",
+      "var_value": "0",
+      "script": "SaffronCity_Dojo_EventScript_TriggerMasterBattleLeft"
+    },
+    {
+      "type": "trigger",
+      "x": 7,
+      "y": 5,
+      "elevation": 3,
+      "var": "VAR_KANTO_STORY_DOJO_SCENE",
+      "var_value": "0",
+      "script": "SaffronCity_Dojo_EventScript_TriggerMasterBattleRight"
+    }
+  ],
   "bg_events": [
     {
       "type": "sign",

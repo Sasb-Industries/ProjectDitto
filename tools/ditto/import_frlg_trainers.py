@@ -684,8 +684,10 @@ def party_symbol(fr, t):
 
 def write_all(frlg, fr, dex, order, mainland, sevii, info, ourid, classes, pics, parties):
     em_trainers_h = (REPO / "include/constants/trainers.h").read_text()
-    pic_base = max(int(v) for v in re.findall(r"#define TRAINER_PIC_(?!KANTO_)\w+\s+(\d+)", em_trainers_h)) + 1
-    class_base = max(int(v, 0) for v in re.findall(r"#define TRAINER_CLASS_(?!KANTO_)\w+\s+(0x[0-9a-fA-F]+|\d+)", em_trainers_h)) + 1
+    # the Johto tool's block comes after Kanto's: its ids must not move ours
+    em_trainers_h = re.sub(r"// BEGIN ditto:import_crystal_trainers:.*?// END ditto:import_crystal_trainers:\w+\n", "", em_trainers_h, flags=re.S)
+    pic_base = max(int(v) for v in re.findall(r"#define TRAINER_PIC_(?!KANTO_|JOHTO_)\w+\s+(\d+)", em_trainers_h)) + 1
+    class_base = max(int(v, 0) for v in re.findall(r"#define TRAINER_CLASS_(?!KANTO_|JOHTO_)\w+\s+(0x[0-9a-fA-F]+|\d+)", em_trainers_h)) + 1
     new_classes = [c for c in classes if classes[c].startswith("TRAINER_CLASS_KANTO_")]
     pic_list = list(pics)
     if pic_base + len(pic_list) > 255 or class_base + len(new_classes) > 255:

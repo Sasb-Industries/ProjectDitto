@@ -45,6 +45,7 @@ One local patch is needed before building, or screenshots come out empty: in `sr
 
 - One `test()` call per file. Two in one file run at the same time and corrupt each other.
 - Every file in `helpers/` is loaded into every test as globals, so helper names must be unique across files. Check the other helper files before naming one.
+- `run.py` resolves only constants written literally as `C.NAME` in a test or helper. A name built at run time (`C["FLAG_X_" .. i]`) is nil, and `setflag(nil)` silently does nothing: write each constant out.
 - `dismiss()` presses B, which answers NO at a yes/no box. To answer YES, wait for the box (text prints slowly; allow about 170 frames) and press A.
 - `run.py -v` prints every log line; without it only failures print.
 - From a git worktree, set `DITTO_MGBA` to the emulator's full path.

@@ -593,6 +593,8 @@ gStdScripts_End::
 	.include "data/scripts/new_game.inc"
 	.include "data/scripts/ditto_kanto_events.inc"
 	.include "data/scripts/ditto_clock.inc"
+	.include "data/scripts/ditto_johto_events.inc"
+	.include "data/scripts/ditto_silph.inc"
 	.include "data/scripts/hall_of_fame.inc"
 
 EventScript_WhiteOut::

@@ -1,9 +1,45 @@
+@ Project Ditto: hand-scripted from FireRed (kanto_scripting.md, area 6).
+@ A Rocket guard stands in front of SILPH CO.'s door until MR. FUJI is rescued (area 4's
+@ FLAG_KANTO_RESCUED_MR_FUJI); after that he has moved aside and is asleep. The Rockets and the
+@ townspeople swap when GIOVANNI is beaten at SILPH CO. (silph 11F sets the hide flags).
+SaffronCity_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, SaffronCity_OnTransition
+	.byte 0
+
+SaffronCity_OnTransition::
+	call_if_unset FLAG_KANTO_RESCUED_MR_FUJI, SaffronCity_EventScript_MoveDoorGuardGrunt
+	end
+
+SaffronCity_EventScript_MoveDoorGuardGrunt::
+	setobjectxyperm LOCALID_SAFFRON_DOOR_GUARD_GRUNT, 33, 31
+	return
+
+SaffronCity_EventScript_DoorGuardGrunt::
+	lock
+	goto_if_set FLAG_KANTO_RESCUED_MR_FUJI, SaffronCity_EventScript_DoorGuardAsleep
+	applymovement LOCALID_SAFFRON_DOOR_GUARD_GRUNT, Common_Movement_FacePlayer
+	waitmovement 0
+	msgbox SaffronCity_Text_ImASecurityGuard, MSGBOX_DEFAULT
+	release
+	end
+
+SaffronCity_EventScript_DoorGuardAsleep::
+	msgbox SaffronCity_Text_HesTakingASnooze, MSGBOX_DEFAULT
+	release
+	end
+
+SaffronCity_Text_ImASecurityGuard:
+	.string "I'm a security guard.\p"
+	.string "Suspicious kids I don't allow in!$"
+
+SaffronCity_Text_HesTakingASnooze:
+	.string "…\n"
+	.string "Snore…\p"
+	.string "Hah! He's taking a snooze!$"
+
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for SaffronCity, translated by tools/ditto/import_frlg_events.py.
 @ FireRed map scripts not ported (story state): MAP_SCRIPT_ON_TRANSITION SaffronCity_OnTransition
-
-SaffronCity_MapScripts::
-	.byte 0
 
 SaffronCity_EventScript_RocketGrunt1::
 	msgbox SaffronCity_Text_WhatDoYouWantGetLost, MSGBOX_NPC
@@ -23,11 +59,6 @@ SaffronCity_EventScript_RocketGrunt4::
 
 SaffronCity_EventScript_RocketGrunt5::
 	msgbox SaffronCity_Text_CriminalLifeMakesMeFeelAlive, MSGBOX_NPC
-	end
-
-@ Project Ditto placeholder: needs hand script (cutscene: applymovement; FireRed SaffronCity_EventScript_DoorGuardGrunt)
-SaffronCity_EventScript_DoorGuardGrunt::
-	msgbox SaffronCity_Text_ImASecurityGuard_Placeholder, MSGBOX_NPC
 	end
 
 SaffronCity_EventScript_RocketGrunt7::
@@ -131,9 +162,6 @@ SaffronCity_Text_SaffronBelongsToTeamRocket:
 SaffronCity_Text_CriminalLifeMakesMeFeelAlive:
 	.string "My life as a criminal makes me feel\n"
 	.string "so alive!$"
-
-SaffronCity_Text_ImASecurityGuard_Placeholder:
-	.string "I'm a security guard.$"
 
 SaffronCity_Text_WeCanExploitMonsAroundWorld:
 	.string "With SILPH under control, we can\n"

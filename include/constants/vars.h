@@ -274,12 +274,12 @@
 #define VAR_UNUSED_0x40FE                                0x40FE // Unused Var
 #define VAR_UNUSED_0x40FF                                0x40FF // Unused Var
 
-// Project Ditto: 64 more saved vars for story state in the new regions, after
+// Project Ditto: 96 more saved vars (64, then 32 more for Johto on 2026-12-20) for story state in the new regions, after
 // Emerald's so no existing var moves. Unnamed here, like DITTO_FLAGS_START in
 // constants/flags.h; name them where they are allocated.
 #define DITTO_VARS_START                                 0x4100
-#define DITTO_VARS_COUNT                                 64
-#define DITTO_VARS_END                                   (DITTO_VARS_START + DITTO_VARS_COUNT - 1) // 0x413F
+#define DITTO_VARS_COUNT                                 96
+#define DITTO_VARS_END                                   (DITTO_VARS_START + DITTO_VARS_COUNT - 1) // 0x415F
 
 #define VARS_END                                         DITTO_VARS_END
 #define VARS_COUNT                                       (VARS_END - VARS_START + 1)

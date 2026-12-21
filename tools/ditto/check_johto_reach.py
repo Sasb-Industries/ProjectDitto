@@ -1,0 +1,469 @@
+#!/usr/bin/env python3
+"""Which Johto maps can the player reach with a given set of field moves? (terrain and objects only)
+
+A cut-down use of check_kanto_gates.py's search over Johto's maps. It reads every Johto map's
+collision, elevation, ledges (Crystal's one-sided walls are MB_IMPASSABLE_*, its hops are real
+MB_JUMP_* ledges), water, warps, connections and objects (an object stands in its tile unless its
+hide flag is set; the only flags set are the new-game ones in data/scripts/ditto_johto_events.inc,
+plus any --flag), and nothing else. Two Johto engine rules are added to the shared search
+(JohtoSearch): a warp that ends on a door tile walks the player one step south (the game never
+leaves them on the door), and a whirlpool is a wall unless the WHIRLPOOL ability is given.
+
+It does NOT model: any Crystal roadblock that is a coordinate trigger or a script (none are
+placed yet); Fly, Teleport, Dig; Ice Path's sliding (ice is walked on, which over-approximates
+the reach); NPC movement (wandering objects are ignored) or trainer sight; the Ice Path rocks'
+and boulders' pushing beyond Kanto's rules; cut trees growing back (a tree is passable in both
+directions once the player has Cut); Headbutt trees (walls); warps that Crystal's Kanto links turn
+back onto themselves (modelled as a warp to the same tile). So "reachable" means "no wall, water,
+tree, rock or standing NPC stops the player"; a gate Crystal builds from a trigger looks open to
+it, a gate built from a standing object shows as closed, and the one-way things (ledges, cliff
+edges, the arrival rule) are the ones that have fooled it, so every "does not hold" needs a walk
+(tools/ditto/test/tests/jbypass_*.lua).
+
+Usage:
+  python3 tools/ditto/check_johto_reach.py --self-check                     # reproduces what the in-game tests prove (all must pass)
+  python3 tools/ditto/check_johto_reach.py --table                          # maps reached per set of field moves, from New Bark and Route 26
+  python3 tools/ditto/check_johto_reach.py                                  # from New Bark, no field moves
+  python3 tools/ditto/check_johto_reach.py --with CUT,SURF,ROCK_SMASH,STRENGTH,FLASH,WATERFALL
+  python3 tools/ditto/check_johto_reach.py --with ... --unreached           # maps NOT reached, with the object or hole in the way
+  python3 tools/ditto/check_johto_reach.py --with ... --reach AzaleaTown    # a path to one map
+  python3 tools/ditto/check_johto_reach.py --minimal EcruteakCity BlackthornCity   # smallest field-move sets that reach them
+  --start MAP,x,y   where the player starts (default NewBarkTown,12,10)
+  --arrive          the start tile is a warp's destination (e.g. --start Route26,7,5 --arrive, the League gate's south
+                    door): apply the arrival rule, so a door tile puts the player one step south of it
+  --flag FLAG       an extra flag treated as set (repeatable). Nothing is assumed: only the new-game hide flags are set.
+                    E.g. FLAG_JOHTO_HIDE_ROUTE_36_SUDOWOODO shows what lies beyond Sudowoodo, FLAG_DITTO_JOHTO_GATE_OPEN
+                    the League gate guard gone, FLAG_SYS_GAME_CLEAR the Mt. Silver guard gone
+  --old-arrival     the Kanto rule (the player stays ON a door tile): reproduces the error this tool used to make
+  --trapped         enter-but-never-leave sets (see check_kanto_gates.find_trapped), for the start and field moves given;
+                    safe = the start tile, any Pokemon Center 1F, or leaving Johto (--strict: the start tile and leaving only).
+                    Terrain and objects only, so every finding needs a model-gap check (a script or trigger the model lacks)
+
+Field moves are the names check_kanto_gates.py uses (CUT, SURF, ROCK_SMASH, STRENGTH, FLASH,
+WATERFALL, ROCK_CLIMB) plus WHIRLPOOL (HM09, Johto badge 7). Badges are not modelled, only the move.
+"""
+import argparse
+import itertools
+import json
+import re
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import check_kanto_gates as C  # noqa: E402
+
+REPO = C.REPO
+HMS = ["CUT", "SURF", "ROCK_SMASH", "STRENGTH", "FLASH", "WATERFALL"]
+# Arrival field moves (what the player holds at the League gate; Fly and Dig are not modelled).
+ARRIVAL = ["CUT", "SURF", "ROCK_SMASH", "STRENGTH", "FLASH", "WATERFALL"]
+# Moves a Johto badge adds, in the order the story hands them out (include/constants/ditto_field_moves.h).
+ADDED = [("WHIRLPOOL", "Johto badge 7 + HM09"), ("ROCK_CLIMB", "Johto badge 8 + HM10")]
+WALKS_OUT = None   # filled in by build(): the behaviours a warp arrival walks the player off (see JohtoSearch.landing)
+
+
+class JohtoWorld(C.World):
+    def __init__(self):
+        groups = json.loads((REPO / "data/maps/map_groups.json").read_text())
+        names = [m for k, v in groups.items() if k.startswith("gMapGroup_Johto") for m in v]
+        self.layouts = {l["id"]: l for l in json.loads((REPO / "data/layouts/layouts.json").read_text())["layouts"]}
+        self.dirs = C.render_map.tileset_dirs()
+        self.attr_cache = {}
+        self.maps, self.by_name = {}, {}
+        for n in names:
+            m = self.load(n)
+            self.maps[m.id] = m
+            self.by_name[n] = m
+        self.rock_climb = self.load_rock_climb()
+        self.groups, self.lift_entry = {}, {}   # Kanto's run-time floor variants and keyed lifts: none in Johto
+        for m in self.maps.values():
+            self.link(m)
+
+
+class JohtoSearch(C.Search):
+    """check_kanto_gates.Search with the two Johto engine rules it lacks.
+
+    1. Arrival. The game does not leave the player on a door tile: SetUpWarpExitTask
+       (src/field_screen_effect.c) sees MB_ANIMATED_DOOR or MB_NON_ANIMATED_DOOR under the player
+       and walks them one step south (the adjusted arrival direction is DIR_SOUTH, overworld.c
+       GetAdjustedInitialDirection). Johto's cave mouths, building doors and gate doors are all
+       MB_NON_ANIMATED_DOOR (211 warp tiles), so a player leaving a cave stands one tile south of the
+       door, and the door tile itself (a step warp) is behind them. The Kanto search puts the player
+       ON the tile, which lets them walk away from a door in any direction, including through
+       whatever is north, east or west of it. Every other arrival (arrow warps, ladders, holes,
+       warp panels) leaves the player on the tile, as modelled. (Kanto keeps the old rule: its
+       results are tied to tests by check_kanto_gates --self-check and must not move.)
+    2. Whirlpools. A whirlpool tile is a wall (MB_WHIRLPOOL, collision 1) until HM09 Whirlpool
+       clears it to plain water, so with the WHIRLPOOL ability it is ordinary water.
+    """
+    walkout = True
+
+    def col_at(self, m, x, y):
+        if "WHIRLPOOL" in getattr(self, "abil", ()) and m.beh[y * m.w + x] == C.MB["MB_WHIRLPOOL"]:
+            return 0
+        return super().col_at(m, x, y)
+
+    def landing(self, dmap, wx, wy):
+        st = super().landing(dmap, wx, wy)
+        if not self.walkout or dmap.beh[wy * dmap.w + wx] not in WALKS_OUT or wy + 1 >= dmap.h:
+            return st
+        # the walk is a held movement (ObjectEventSetHeldMovement), which does no collision check: the
+        # player ends on the tile south of the door even if a wall or an object is there
+        mid, x, y, e, p = st
+        i, j = y * dmap.w + x, (y + 1) * dmap.w + x
+        te = dmap.elev[j]
+        if not (te == C.ELEV_MULTI or dmap.elev[i] == C.ELEV_MULTI):
+            e = te
+            if te not in (C.ELEV_ANY, C.ELEV_MULTI):
+                p = te
+        return (mid, x, y + 1, e, p)
+
+
+def build():
+    global WALKS_OUT
+    WALKS_OUT = frozenset((C.MB["MB_ANIMATED_DOOR"], C.MB["MB_NON_ANIMATED_DOOR"]))
+    C.ROADBLOCKS[:] = []   # Kanto's scripted roadblocks, doors and lifts do not apply here
+    C.DOORS[:] = []
+    C.FALL_TILES.clear()
+    return JohtoWorld()
+
+
+def hide_flags():
+    text = (REPO / "data/scripts/ditto_johto_events.inc").read_text()
+    return set(re.findall(r"setflag (FLAG_\w+)", text))
+
+
+def search(w, start, abilities, flags=(), arrive=False, confine=None, walkout=True):
+    """Reach search from `start` = (map name, x, y). arrive=True: the player has just come through a warp
+    that ends on that tile, so the arrival rule applies (they may be walked off a door tile).
+    Hide flags are the real new-game state only (hide_flags()); anything else comes from `flags`."""
+    story = C.Story(hide_flags() | set(flags), {}, set(), set())
+    s = JohtoSearch(w, story, ())
+    s.walkout = walkout
+    s.abil = set(abilities)
+    m = w.by_name[start[0]]
+    x, y = start[1], start[2]
+    if arrive:
+        _, x, y, _, _ = s.landing(m, x, y)
+    s.run(set(abilities), (m.id, x, y), confine=(m.id if confine else None))
+    return s
+
+
+def reached_names(w, s):
+    return {w.maps[i].name for i in s.maps_reached()}
+
+
+def blockers(w, s, name):
+    """Why a map is not reached: for each warp into it from a reached map, what stands there."""
+    tiles = {}
+    for st in s.parent:
+        tiles.setdefault(st[0], set()).add((st[1], st[2]))
+    out = []
+    u = w.by_name[name]
+    for m in w.maps.values():
+        if m.id not in tiles:
+            continue
+        for wp in m.warps:
+            if wp["dest_map"] != u.id:
+                continue
+            near = [(wp["x"] + dx, wp["y"] + dy) for dx, dy in ((0, 0), (0, 1), (0, -1), (1, 0), (-1, 0))]
+            if any(n in tiles[m.id] for n in near):
+                continue
+            objs = [f"{o.gfx.replace('OBJ_EVENT_GFX_', '')} at ({o.x},{o.y}) hide flag {o.flag}" for o in m.objs
+                    if abs(o.x - wp["x"]) <= 1 and abs(o.y - wp["y"]) <= 1 and o.kind != "item"]
+            if not objs:
+                objs = [f"{o.gfx.replace('OBJ_EVENT_GFX_', '')} at ({o.x},{o.y}) hide flag {o.flag} (2-3 tiles away)" for o in m.objs
+                        if abs(o.x - wp["x"]) <= 3 and abs(o.y - wp["y"]) <= 3 and o.kind != "item" and o.flag != "0"
+                        and o.flag not in hide_flags()]
+            out.append(f"{m.name} warp ({wp['x']},{wp['y']}): " + ("; ".join(objs) if objs else "no object; terrain or whirlpool"))
+    return out
+
+
+def arrival(w, mapname, x, y):
+    """Where a warp at (x, y) on `mapname` puts the player: (map name, x, y) of the destination warp tile
+    (the arrival rule, JohtoSearch.landing, is applied by search(..., arrive=True))."""
+    m = w.by_name[mapname]
+    dm, dx, dy = m.warp_dest[m.warp_at[(x, y)]]
+    return (w.maps[dm].name, dx, dy)
+
+
+def stepper(w, abilities, flags=()):
+    """A search object to ask single-key questions of (press); no search has been run."""
+    story = C.Story(hide_flags() | set(flags), {}, set(), set())
+    s = JohtoSearch(w, story, ())
+    s.abil = set(abilities)
+    return s
+
+
+def press_from(s, mapname, x, y, d, surfing=False):
+    """States one key press in direction d leads to from (x, y) on foot (or surfing)."""
+    m = s.w.maps[s.w.by_name[mapname].id]
+    e = C.ELEV_SURF if surfing else (m.elev[y * m.w + x] if m.elev[y * m.w + x] not in (C.ELEV_MULTI,) else C.ELEV_LAND)
+    return [(w_[0], w_[1], w_[2]) for (w_, _) in s.press(m, x, y, e, e if e != C.ELEV_ANY else C.ELEV_LAND, d)]
+
+
+# --------------------------------------------------------------------------------------------
+# --self-check: reproduce what the in-game tests prove
+# --------------------------------------------------------------------------------------------
+def self_check(w):
+    ok = [0, 0]
+
+    def check(name, cond, detail=""):
+        ok[0 if cond else 1] += 1
+        print(("ok   " if cond else "FAIL ") + name + ("" if cond else "  " + detail))
+
+    A = ARRIVAL
+
+    def reach(start, abil, flags=(), arrive=False, confine=False):
+        return search(w, start, abil, flags, arrive=arrive, confine=confine)
+
+    def has(s, mapname, x, y):
+        return (x, y) in s.tiles(mapname)
+
+    def maps(s):
+        return reached_names(w, s)
+
+    # -- the arrival rule (johto_doors, jbypass_1) -------------------------------------------------
+    door_trips = [("New Bark lab", "NewBarkTown", 6, 3, "ElmsLab"), ("New Bark house", "NewBarkTown", 13, 5, "PlayersHouse1F"),
+                  ("Violet Gym", "VioletCity", 18, 17, "VioletGym"), ("Violet Center", "VioletCity", 31, 25, "VioletPokecenter1F"),
+                  ("Azalea Gym", "AzaleaTown", 10, 15, "AzaleaGym"), ("Azalea Center", "AzaleaTown", 15, 9, "AzaleaPokecenter1F"),
+                  ("Goldenrod Gym", "GoldenrodCity", 24, 7, "GoldenrodGym"), ("Goldenrod Center", "GoldenrodCity", 15, 27, "GoldenrodPokecenter1F"),
+                  ("Ecruteak Gym", "EcruteakCity", 6, 27, "EcruteakGym"), ("Ecruteak Center", "EcruteakCity", 23, 27, "EcruteakPokecenter1F"),
+                  ("Olivine Gym", "OlivineCity", 10, 11, "OlivineGym"), ("Olivine Center", "OlivineCity", 13, 21, "OlivinePokecenter1F"),
+                  ("Cianwood Gym", "CianwoodCity", 8, 43, "CianwoodGym"), ("Cianwood Center", "CianwoodCity", 23, 43, "CianwoodPokecenter1F"),
+                  ("Mahogany Gym", "MahoganyTown", 6, 13, "MahoganyGym"), ("Mahogany Center", "MahoganyTown", 15, 13, "MahoganyPokecenter1F"),
+                  ("Blackthorn Gym", "BlackthornCity", 18, 11, "BlackthornGym1F"), ("Blackthorn Center", "BlackthornCity", 21, 29, "BlackthornPokecenter1F")]
+    s0 = stepper(w, A)
+    bad = []
+    for name, town, dx, dy, inner in door_trips:
+        inn = w.by_name[inner]
+        back = [i for i, wp in enumerate(inn.warps) if wp["dest_map"] == w.by_name[town].id]   # (the interior leads back out)
+        land = s0.landing(w.by_name[town], dx, dy)[1:3]
+        if land != (dx, dy + 1) or not back:
+            bad.append(f"{name}: {land}")
+    check("johto_doors: leaving each of the 18 gym/Center/lab doors puts the player one tile south of the door", not bad, "; ".join(bad))
+    s1 = reach(("Route46", 14, 5), A, arrive=True, confine=True)
+    check("jbypass_1: arriving on Route 46's cave door (14,5) stands the player on (14,6), not on the door",
+          has(s1, "Route46", 14, 6) and not has(s1, "Route46", 14, 5), str(sorted(s1.tiles("Route46"))[:3]))
+    k = reach(("Route46", 14, 5), A, arrive=True)
+    check("jbypass_1: stepping onto the door tile (14,5) goes back into the cave", "DarkCaveVioletEntrance" in maps(k))
+
+    # -- jbypass_1: Route 31 -> Dark Cave (Violet side) ------------------------------------------------
+    c = reach(("DarkCaveVioletEntrance", 3, 15), A, confine=True)
+    n = reach(("DarkCaveVioletEntrance", 3, 15), [a for a in A if a != "ROCK_SMASH"], confine=True)
+    rock = [o for o in w.by_name["DarkCaveVioletEntrance"].objs if (o.x, o.y) == (16, 14)]
+    check("jbypass_1: the rock at (16,14) is a Rock Smash rock", bool(rock) and rock[0].kind == "smash")
+    check("jbypass_1: without Rock Smash the cave's west half ends at the rock ((15,14) yes, (22,14) and (25,10) no)",
+          has(n, "DarkCaveVioletEntrance", 15, 14) and not has(n, "DarkCaveVioletEntrance", 22, 14) and not has(n, "DarkCaveVioletEntrance", 25, 10))
+    check("jbypass_1: with Rock Smash the cave reaches (22,14), (35,32) and the stairs (35,33)",
+          all(has(c, "DarkCaveVioletEntrance", x, y) for x, y in ((22, 14), (35, 32), (35, 33))))
+    r46 = reach(("Route46", 13, 12), A, confine=True)
+    check("jbypass_1: from Route 46 (13,12) the ledge row (12..15,11) cannot be climbed: (13,11) and (13,10) not reached",
+          has(r46, "Route46", 13, 12) and not has(r46, "Route46", 13, 11) and not has(r46, "Route46", 13, 10))
+    pk = reach(arrival(w, "DarkCaveVioletEntrance", 17, 1), A, arrive=True, confine=True)
+    pt = pk.tiles("DarkCaveBlackthornEntrance")
+    check("jbypass_1: the stairs (17,1) land in a pocket of the Blackthorn-side cave: every tile x <= 5, the Route 45 stairs side (23,4) not reached",
+          pt and max(x for x, _ in pt) <= 5 and (23, 4) not in pt, f"max x {max(x for x, _ in pt) if pt else None}")
+    pg = reach(arrival(w, "DarkCaveVioletEntrance", 17, 1), A, arrive=True)
+    check("jbypass_1: and from that pocket no map past the cave is reached except back through Violet's cave (Blackthorn City, Route 45's north not reached)",
+          "BlackthornCity" not in maps(pg) and not any(y < 70 for _, y in pg.tiles("Route45")))
+
+    # -- jbypass_6: Route 46's strip leads to a pocket of Route 45 ----------------------------------------
+    p45 = reach(("Route46", 14, 5), A, arrive=True, confine=False)
+    t45 = p45.tiles("Route45")
+    check("jbypass_6: from the cave door's arrival (14,6) Route 46's strip reaches Route 45 at (0,78), (4,78), (0,76) and (10,86), but nothing north of row 76 and not (16,82)",
+          {(0, 78), (4, 78), (0, 76), (10, 86)} <= t45 and min(y for _, y in t45) >= 76 and (16, 82) not in t45 and "BlackthornCity" not in maps(p45))
+
+    # -- jbypass_2: Route 38 onward (Surf only) ------------------------------------------------------
+    sw = reach(("Route38", 34, 9), ["SURF"])
+    sn = reach(("Route38", 34, 9), [])
+    check("jbypass_2: from the Route 38 gate, Surf alone reaches Route 39, Olivine, Route 40, Route 41 and Cianwood (and (10,20), (1,5))",
+          {"Route39", "OlivineCity", "Route40", "Route41", "CianwoodCity"} <= maps(sw) and has(sw, "CianwoodCity", 10, 20) and has(sw, "Route41", 1, 5))
+    check("jbypass_2: without Surf the walk reaches Olivine but not Route 41 or Cianwood",
+          "OlivineCity" in maps(sn) and not ({"Route41", "CianwoodCity"} & maps(sn)))
+
+    # -- jbypass_3: Azalea -> Ilex Forest -> Goldenrod --------------------------------------------------
+    af = reach(("AzaleaTown", 5, 10), A)
+    an = reach(("AzaleaTown", 5, 10), [a for a in A if a != "CUT"])
+    forest = w.by_name["IlexForest"]
+    tree = [o for o in forest.objs if (o.x, o.y) == (8, 25)]
+    check("jbypass_3: the forest's cut tree at (8,25) is an object (Cut)", bool(tree) and tree[0].kind == "cut")
+    check("jbypass_3: the quest NPCs at (14,31), (7,28), (5,28), (8,29), (3,24) are hidden by the new-game flags",
+          all((x, y) not in af.objects[forest.id] for x, y in ((14, 31), (7, 28), (5, 28), (8, 29), (3, 24))))
+    check("jbypass_3: with Cut Azalea reaches (8,24), Route 34 (9,1) and Goldenrod City",
+          has(af, "IlexForest", 8, 24) and has(af, "Route34", 9, 1) and "GoldenrodCity" in maps(af))
+    check("jbypass_3: without Cut it reaches neither Goldenrod nor the forest's north half",
+          "GoldenrodCity" not in maps(an) and not has(an, "IlexForest", 8, 24))
+
+    # -- jbypass_4: Sudowoodo --------------------------------------------------------------------------
+    sudo = [o for o in w.by_name["Route36"].objs if (o.x, o.y) == (35, 9)]
+    v = reach(("VioletCity", 38, 24), A)
+    check("jbypass_4: Sudowoodo is a standing object at (35,9) with its hide flag clear",
+          bool(sudo) and sudo[0].kind == "npc" and sudo[0].flag not in hide_flags())
+    v36 = reach(("Route36", 36, 9), A, confine=True)
+    check("jbypass_4: on Route 36 the Violet half reaches (36,9) and (59,8) but not (32,9) or the Route 37 exit (28,1)",
+          has(v36, "Route36", 36, 9) and has(v36, "Route36", 59, 8) and not has(v36, "Route36", 32, 9) and not has(v36, "Route36", 28, 1))
+    g36 = reach(("Route36", 17, 15), A, confine=True)
+    check("jbypass_4: the Goldenrod half (17,15) reaches neither (28,1) nor (59,8)",
+          has(g36, "Route36", 17, 15) and not has(g36, "Route36", 28, 1) and not has(g36, "Route36", 59, 8))
+    check("jbypass_4: from Violet with every arrival move Ecruteak, Olivine, Mahogany and Blackthorn are not reached",
+          not ({"EcruteakCity", "OlivineCity", "MahoganyTown", "BlackthornCity", "Route37"} & maps(v)))
+
+    # -- jbypass_5: Route 30 ----------------------------------------------------------------------------
+    r30 = w.by_name["Route30"]
+    cg = reach(("CherrygroveCity", 30, 8), A)
+    cn = reach(("CherrygroveCity", 30, 8), [a for a in A if a != "CUT"])
+    cs = reach(("CherrygroveCity", 30, 8), [])
+    check("jbypass_5: FLAG_JOHTO_HIDE_ROUTE_30_BATTLE is clear at new game and Joey and the Zigzagoons stand at (5,26), (5,25), (5,24)",
+          "FLAG_JOHTO_HIDE_ROUTE_30_BATTLE" not in hide_flags() and all((5, y) in cg.objects[r30.id] for y in (24, 25, 26)))
+    check("jbypass_5: the cut tree at (8,6) closes the eastern road's north end",
+          [o.kind for o in r30.objs if (o.x, o.y) == (8, 6)] == ["cut"])
+    check("jbypass_5: with Cut Cherrygrove reaches Route 30's north end (6,1) and Route 31", has(cg, "Route30", 6, 1) and "Route31" in maps(cg))
+    check("jbypass_5 (search): without Cut (even with the other five arrival moves) Cherrygrove reaches neither Route 30's north end (6,1) nor Route 31, Violet or Azalea: Cut is the only way past Joey",
+          not has(cn, "Route30", 6, 1) and not ({"Route31", "VioletCity", "AzaleaTown"} & maps(cn)) and not ({"Route31"} & maps(cs)))
+    w30 = reach(("Route30", 5, 27), A, confine=True)
+    check("jbypass_5: in the west corridor (5,27) the player reaches (4,26) but not (5,26) or (4,25) (Joey; the south-only ledge)",
+          has(w30, "Route30", 5, 27) and has(w30, "Route30", 4, 26) and not has(w30, "Route30", 5, 26) and not has(w30, "Route30", 4, 25))
+    e30 = reach(("Route30", 12, 31), A, confine=True)
+    e30n = reach(("Route30", 12, 31), [a for a in A if a != "CUT"], confine=True)
+    check("jbypass_5: the eastern road reaches the tree's south side (9,6), and with Cut (6,1); without Cut not (7,6) or (6,1)",
+          has(e30, "Route30", 9, 6) and has(e30, "Route30", 6, 1) and has(e30n, "Route30", 9, 6) and not has(e30n, "Route30", 7, 6) and not has(e30n, "Route30", 6, 1))
+
+    # -- other tests ------------------------------------------------------------------------------------
+    sp = stepper(w, A)
+    check("johto_ledges: Route 29 (24,8) hops south to (24,10); (24,10) cannot climb back",
+          press_from(sp, "Route29", 24, 8, C.S) == [(w.by_name["Route29"].id, 24, 10)] and not press_from(sp, "Route29", 24, 10, C.N))
+    check("johto_ledges: Route 27 (31,8) hops west to (29,8) and not back east",
+          press_from(sp, "Route27", 31, 8, C.W) == [(w.by_name["Route27"].id, 29, 8)] and not press_from(sp, "Route27", 29, 8, C.E))
+    nocut = stepper(w, [a for a in A if a != "CUT"])
+    check("johto_cut_headbutt: the Ilex Forest cut tree (8,25) blocks without Cut and opens with it",
+          not press_from(nocut, "IlexForest", 8, 26, C.N) and press_from(sp, "IlexForest", 8, 26, C.N) == [(w.by_name["IlexForest"].id, 8, 25)])
+    wp = stepper(w, A + ["WHIRLPOOL"])
+    check("johto_whirlpool: Route 27's whirlpool (66,14) stops a surfing player at (66,15) without HM09 and lets them through with it",
+          not press_from(sp, "Route27", 66, 15, C.N, True) and press_from(wp, "Route27", 66, 15, C.N, True) == [(w.by_name["Route27"].id, 66, 14)])
+    ice = [(o.x, o.y) for o in w.by_name["IcePathB2FMahoganySide"].objs if o.kind == "npc"]
+    check("johto_ice_path: the four fixed rocks (11,3), (4,7), (3,12), (12,13) are standing objects", sorted(ice) == [(3, 12), (4, 7), (11, 3), (12, 13)], str(ice))
+    tj = reach(("Route26", 7, 5), A, arrive=True)
+    check("kjlink_tohjo: from Route 26 the arrival moves reach Tohjo Falls' top (20,5), the west exit side and New Bark Town",
+          has(tj, "TohjoFalls", 20, 5) and "NewBarkTown" in maps(tj))
+    ts = reach(("Route26", 7, 5), [a for a in A if a != "SURF"], arrive=True)
+    check("kjlink_tohjo: without Surf Route 26 does not reach New Bark Town", "NewBarkTown" not in maps(ts))
+    tf_with = reach(("TohjoFalls", 20, 10), A, confine=True)
+    tf_without = reach(("TohjoFalls", 20, 10), [a for a in A if a != "WATERFALL"], confine=True)
+    check("kjlink_waterfall_badge: at the foot of the east falls (20,10) the top (20,5) is reached with Waterfall and not without",
+          has(tf_with, "TohjoFalls", 20, 5) and not has(tf_without, "TohjoFalls", 20, 5))
+    tw = reach(("Route26", 7, 5), [a for a in A if a != "WATERFALL"], arrive=True)
+    nw = reach(("NewBarkTown", 12, 10), [a for a in A if a != "WATERFALL"])
+    check("kjlink_tohjo (search; CLAUDE.md): Route 27's ledge (30,8) lets Surf alone go from Kanto to New Bark Town, but going back needs Waterfall",
+          "NewBarkTown" in maps(tw) and "Route26" not in maps(nw))
+    nb = reach(("NewBarkTown", 12, 10), A)
+    check("kjlink_tohjo: from New Bark Town the walk back east reaches Route 26 and the League gate", {"Route26", "VictoryRoadGate"} <= maps(nb))
+    gt = reach(("VictoryRoadGate", 17, 7), A, arrive=True)
+    gto = reach(("VictoryRoadGate", 17, 7), A, ["FLAG_DITTO_JOHTO_GATE_OPEN"], arrive=True)
+    check("kjlink_gate: from the Route 22 side the Johto guard (10,11) shuts the corridor south; Route 26 is not reached, Route 28 neither",
+          "Route26" not in maps(gt) and "Route28" not in maps(gt))
+    check("kjlink_gate: with FLAG_DITTO_JOHTO_GATE_OPEN (seven badges) the corridor south is open: Route 26 is reached, Route 28 still not",
+          "Route26" in maps(gto) and "Route28" not in maps(gto))
+    gc = reach(("VictoryRoadGate", 17, 7), A, ["FLAG_DITTO_JOHTO_GATE_OPEN", "FLAG_SYS_GAME_CLEAR"], arrive=True)
+    check("kjlink_gate (search only): with the Hoenn league beaten as well, Route 28 opens", "Route28" in maps(gc))
+    r26 = reach(("Route26", 7, 5), A, arrive=True)
+    check("kjlink_gate: Route 26's arrival tile is the step below the door, (7,6)", has(r26, "Route26", 7, 6) and not has(r26, "Route26", 7, 5))
+    # -- the numbers the doc quotes (docs/ditto/johto_scripting.md) --------------------------------------
+    def count(start, abil, flags=(), arrive=False):
+        return len(maps(reach(start, abil, flags, arrive)))
+    nb = ("NewBarkTown", 12, 10)
+    r26 = ("Route26", 7, 5)
+    sudo_flag = ["FLAG_JOHTO_HIDE_ROUTE_36_SUDOWOODO"]
+    got = [count(nb, []), count(r26, [], arrive=True), count(nb, A), count(r26, A, arrive=True),
+           count(nb, A + ["WHIRLPOOL", "ROCK_CLIMB"]), count(nb, A, sudo_flag), count(nb, A + ["WHIRLPOOL", "ROCK_CLIMB"], sudo_flag)]
+    check("doc numbers: maps reached (New Bark none / Route 26 none / New Bark six / Route 26 six / + Whirlpool, Rock Climb / Sudowoodo cleared / and + both)"
+          " = 18 / 5 / 102 / 102 / 102 / 186 / 194", got == [18, 5, 102, 102, 102, 186, 194], str(got))
+    print(f"{ok[0]} passed, {ok[1]} failed")
+    return ok[1] == 0
+
+
+def table(w):
+    """The reach table: maps reached from New Bark and from the Route 26 arrival, per set of field moves."""
+    rows = [("no field moves", []), ("arrival six", ARRIVAL)]
+    prev = list(ARRIVAL)
+    for mv, why in ADDED:
+        prev = prev + [mv]
+        rows.append((f"+ {mv} ({why})", list(prev)))
+    out = []
+    starts = [("New Bark Town (12,10)", ("NewBarkTown", 12, 10), False), ("Route 26 arrival (7,5)", ("Route26", 7, 5), True)]
+    for label, ab in rows:
+        cells = []
+        for _, st, arr in starts:
+            s = search(w, st, ab, arrive=arr)
+            cells.append(f"{len(reached_names(w, s)):3} maps / {len(s.parent):6} states")
+        out.append(f"{label:50} " + " | ".join(cells))
+    s = search(w, starts[0][1], ARRIVAL, ["FLAG_JOHTO_HIDE_ROUTE_36_SUDOWOODO"])
+    s2 = search(w, starts[0][1], ARRIVAL + ["WHIRLPOOL", "ROCK_CLIMB"], ["FLAG_JOHTO_HIDE_ROUTE_36_SUDOWOODO"])
+    out.append(f"{'arrival six, Sudowoodo cleared (hypothetical)':50} {len(reached_names(w, s)):3} maps / {len(s.parent):6} states")
+    out.append(f"{'+ WHIRLPOOL + ROCK_CLIMB, Sudowoodo cleared':50} {len(reached_names(w, s2)):3} maps / {len(s2.parent):6} states")
+    print(f"{'(of ' + str(len(w.maps)) + ' maps)':50} " + " | ".join(f"{n:^25}" for n, _, _ in starts))
+    print("\n".join(out))
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--start", default="NewBarkTown,12,10")
+    ap.add_argument("--arrive", action="store_true", help="the start tile is a warp's destination: apply the arrival rule (a door tile walks the player one step south)")
+    ap.add_argument("--with", dest="abil", default="")
+    ap.add_argument("--flag", action="append", default=[])
+    ap.add_argument("--reach")
+    ap.add_argument("--unreached", action="store_true")
+    ap.add_argument("--minimal", nargs="+")
+    ap.add_argument("--trapped", action="store_true")
+    ap.add_argument("--strict", action="store_true")
+    ap.add_argument("--self-check", action="store_true")
+    ap.add_argument("--table", action="store_true")
+    ap.add_argument("--old-arrival", action="store_true", help="the Kanto rule (the player stays ON a door tile after a warp): shows the error this tool used to make")
+    a = ap.parse_args()
+    w = build()
+    if a.self_check:
+        sys.exit(0 if self_check(w) else 1)
+    if a.table:
+        table(w)
+        return
+    sm, sx, sy = a.start.split(",")
+    start = (sm, int(sx), int(sy))
+    abil = [x for x in a.abil.split(",") if x]
+    if a.minimal:
+        found = {t: [] for t in a.minimal}
+        pool = HMS + [m for m, _ in ADDED]
+        for r in range(len(pool) + 1):
+            for sub in itertools.combinations(pool, r):
+                names = reached_names(w, search(w, start, sub, a.flag, arrive=a.arrive, walkout=not a.old_arrival))
+                for t in a.minimal:
+                    if t in names and not any(set(p) <= set(sub) for p in found[t]):
+                        found[t].append(sub)
+        for t, subs in found.items():
+            print(f"{t:28}", " | ".join("+".join(x) or "nothing" for x in subs) if subs else "not reached with any of them")
+        return
+    s = search(w, start, abil, a.flag, arrive=a.arrive, walkout=not a.old_arrival)
+    if a.trapped:
+        root = next(t for t, (par, note) in s.parent.items() if par is None)
+        safe = {root[:3]}
+        centers = set() if a.strict else {m.id for m in w.maps.values() if "Pokecenter1F" in m.name}
+        comps = C.find_trapped(w, s, safe, centers)
+        out = [f"{len(s.parent)} states reached from {a.start} with [{', '.join(abil) or 'no field moves'}]: {len(comps)} trapped set(s)"]
+        C.report_trapped(w, s, comps, "set", out)
+        print("\n".join(out))
+        return
+    names = reached_names(w, s)
+    if a.reach:
+        st = s.maps_reached().get(w.by_name[a.reach].id)
+        if st is None:
+            print(f"{a.reach} is not reached")
+            sys.exit(1)
+        print("\n".join(C.describe_path(w, s, st)))
+        return
+    print(f"{len(names)} of {len(w.maps)} Johto maps reached from {a.start} with [{', '.join(abil) or 'no field moves'}]")
+    if a.unreached:
+        for n in sorted(set(w.by_name) - names):
+            why = blockers(w, s, n)
+            print(f"  {n}" + (f"  <- {why[0]}" if why else ""))
+
+
+if __name__ == "__main__":
+    main()

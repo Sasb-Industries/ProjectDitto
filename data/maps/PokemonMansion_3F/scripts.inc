@@ -1,9 +1,26 @@
+@ Project Ditto: Pokemon Mansion 3F. FireRed's OnLoad redraws this floor's barriers when the
+@ switch is on; the statue is FireRed's.
+PokemonMansion_3F_MapScripts::
+	map_script MAP_SCRIPT_ON_LOAD, PokemonMansion_3F_OnLoad
+	.byte 0
+
+PokemonMansion_3F_OnLoad::
+	call_if_set FLAG_KANTO_STORY_MANSION_SWITCH_STATE, PokemonMansion_EventScript_PressSwitch_3F
+	end
+
+PokemonMansion_3F_EventScript_Statue::
+	lockall
+	setvar VAR_0x8004, 2
+	call PokemonMansion_EventScript_SecretSwitch
+	playse SE_UNLOCK
+	special DrawWholeMapView
+	waitse
+	releaseall
+	end
+
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for PokemonMansion_3F, translated by tools/ditto/import_frlg_events.py.
 @ FireRed map scripts not ported (story state): MAP_SCRIPT_ON_LOAD PokemonMansion_3F_OnLoad
-
-PokemonMansion_3F_MapScripts::
-	.byte 0
 
 PokemonMansion_3F_EventScript_Simon::
 	trainerbattle_single TRAINER_KANTO_BURGLAR_SIMON, PokemonMansion_1F_Text_SimonIntro, PokemonMansion_1F_Text_SimonDefeat
@@ -26,12 +43,4 @@ PokemonMansion_3F_EventScript_ItemIron::
 PokemonMansion_3F_EventScript_DiaryFeb6th::
 	msgbox PokemonMansion_1F_Text_MewGaveBirthToMewtwo, MSGBOX_SIGN
 	end
-
-@ Project Ditto placeholder: needs hand script (changes the map: special DrawWholeMapView; FireRed PokemonMansion_3F_EventScript_Statue)
-PokemonMansion_3F_EventScript_Statue::
-	msgbox PokemonMansion_3F_PokemonMansion_Text_PressSecretSwitch_Placeholder, MSGBOX_SIGN
-	end
-
-PokemonMansion_3F_PokemonMansion_Text_PressSecretSwitch_Placeholder:
-	.string "A secret switch!$"
 @ END ditto:import_frlg_events

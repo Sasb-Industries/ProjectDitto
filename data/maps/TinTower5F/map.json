@@ -13,7 +13,21 @@
   "show_map_name": true,
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
   "connections": null,
-  "object_events": [],
+  "object_events": [
+    {
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 9,
+      "y": 9,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "TinTower5F_RareCandy",
+      "flag": "FLAG_JOHTO_ITEM_TIN_TOWER_5F_RARE_CANDY"
+    }
+  ],
   "warp_events": [
     {
       "x": 11,
@@ -45,5 +59,22 @@
     }
   ],
   "coord_events": [],
-  "bg_events": []
+  "bg_events": [
+    {
+      "type": "hidden_item",
+      "x": 16,
+      "y": 14,
+      "elevation": 0,
+      "item": "ITEM_FULL_RESTORE",
+      "flag": "FLAG_JOHTO_HIDDEN_ITEM_TIN_TOWER_5F_FULL_RESTORE"
+    },
+    {
+      "type": "hidden_item",
+      "x": 3,
+      "y": 15,
+      "elevation": 0,
+      "item": "ITEM_CARBOS",
+      "flag": "FLAG_JOHTO_HIDDEN_ITEM_TIN_TOWER_5F_CARBOS"
+    }
+  ]
 }

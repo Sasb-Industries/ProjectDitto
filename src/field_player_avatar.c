@@ -1,4 +1,5 @@
 #include "global.h"
+#include "ditto_boulders.h"
 #include "main.h"
 #include "bike.h"
 #include "event_data.h"
@@ -26,11 +27,12 @@
 #include "constants/event_object_movement.h"
 #include "constants/field_effects.h"
 #include "constants/items.h"
+#include "constants/metatile_behaviors.h"
 #include "constants/moves.h"
 #include "constants/songs.h"
 #include "constants/trainer_types.h"
 
-#define NUM_FORCED_MOVEMENTS 18
+#define NUM_FORCED_MOVEMENTS 22
 #define NUM_ACRO_BIKE_COLLISIONS 5
 
 static EWRAM_DATA u8 sSpinStartFacingDir = 0;
@@ -40,6 +42,11 @@ EWRAM_DATA struct PlayerAvatar gPlayerAvatar = {};
 // static declarations
 static u8 ObjectEventCB2_NoMovement2(void);
 static bool8 TryInterruptObjectEventSpecialAnim(struct ObjectEvent *, u8);
+static bool8 TryUpdatePlayerSpinDirection(void);
+static bool8 ForcedMovement_SpinRight(void);
+static bool8 ForcedMovement_SpinLeft(void);
+static bool8 ForcedMovement_SpinUp(void);
+static bool8 ForcedMovement_SpinDown(void);
 static void npc_clear_strange_bits(struct ObjectEvent *);
 static void MovePlayerAvatarUsingKeypadInput(u8, u16, u16);
 static void PlayerAllowForcedMovementIfMovingSameDirection(void);
@@ -161,6 +168,10 @@ static bool8 (*const sForcedMovementTestFuncs[NUM_FORCED_MOVEMENTS])(u8) =
     MetatileBehavior_IsSecretBaseJumpMat,
     MetatileBehavior_IsSecretBaseSpinMat,
     MetatileBehavior_IsMuddySlope,
+    MetatileBehavior_IsSpinRight,
+    MetatileBehavior_IsSpinLeft,
+    MetatileBehavior_IsSpinUp,
+    MetatileBehavior_IsSpinDown,
 };
 
 // + 1 for ForcedMovement_None, which is excluded above
@@ -185,6 +196,10 @@ static bool8 (*const sForcedMovementFuncs[NUM_FORCED_MOVEMENTS + 1])(void) =
     ForcedMovement_MatJump,
     ForcedMovement_MatSpin,
     ForcedMovement_MuddySlope,
+    ForcedMovement_SpinRight,
+    ForcedMovement_SpinLeft,
+    ForcedMovement_SpinUp,
+    ForcedMovement_SpinDown,
 };
 
 static void (*const sPlayerNotOnBikeFuncs[])(u8, u16) =
@@ -334,7 +349,7 @@ void PlayerStep(u8 direction, u16 newKeys, u16 heldKeys)
     struct ObjectEvent *playerObjEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
 
     HideShowWarpArrow(playerObjEvent);
-    if (gPlayerAvatar.preventStep == FALSE)
+    if (gPlayerAvatar.preventStep == FALSE && !TryUpdatePlayerSpinDirection())
     {
         Bike_TryAcroBikeHistoryUpdate(newKeys, heldKeys);
         if (TryInterruptObjectEventSpecialAnim(playerObjEvent, direction) == 0)
@@ -436,6 +451,7 @@ static bool8 ForcedMovement_None(void)
         playerObjEvent->enableAnim = TRUE;
         SetObjectEventDirection(playerObjEvent, playerObjEvent->facingDirection);
         gPlayerAvatar.flags &= ~PLAYER_AVATAR_FLAG_FORCED_MOVE;
+        gPlayerAvatar.lastSpinTile = 0;
     }
     return FALSE;
 }
@@ -550,6 +566,63 @@ static bool8 ForcedMovement_SlideWest(void)
 static bool8 ForcedMovement_SlideEast(void)
 {
     return ForcedMovement_Slide(DIR_EAST, PlayerWalkFast);
+}
+
+// Project Ditto: FireRed's spinner tiles. The player keeps sliding in the direction of the
+// last arrow tile stepped on, across plain floor, until a stop tile, a wall or an obstacle.
+static bool8 TryUpdatePlayerSpinDirection(void)
+{
+    if ((gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_FORCED_MOVE) && MetatileBehavior_IsSpinTile(gPlayerAvatar.lastSpinTile))
+    {
+        struct ObjectEvent *playerObjEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
+
+        if (playerObjEvent->heldMovementFinished)
+        {
+            if (MetatileBehavior_IsStopSpinning(playerObjEvent->currentMetatileBehavior))
+            {
+                gPlayerAvatar.lastSpinTile = 0;
+                return FALSE;
+            }
+            if (MetatileBehavior_IsSpinTile(playerObjEvent->currentMetatileBehavior))
+                gPlayerAvatar.lastSpinTile = playerObjEvent->currentMetatileBehavior;
+            ObjectEventClearHeldMovement(playerObjEvent);
+            switch (gPlayerAvatar.lastSpinTile)
+            {
+            case MB_SPIN_RIGHT: ForcedMovement_SpinRight(); break;
+            case MB_SPIN_LEFT:  ForcedMovement_SpinLeft(); break;
+            case MB_SPIN_UP:    ForcedMovement_SpinUp(); break;
+            case MB_SPIN_DOWN:  ForcedMovement_SpinDown(); break;
+            }
+        }
+        return TRUE;
+    }
+    return FALSE;
+}
+
+static bool8 ForcedMovement_Spin(u8 direction, u8 tile)
+{
+    gPlayerAvatar.lastSpinTile = tile;
+    return ForcedMovement_Slide(direction, PlayerWalkFast);
+}
+
+static bool8 ForcedMovement_SpinRight(void)
+{
+    return ForcedMovement_Spin(DIR_EAST, MB_SPIN_RIGHT);
+}
+
+static bool8 ForcedMovement_SpinLeft(void)
+{
+    return ForcedMovement_Spin(DIR_WEST, MB_SPIN_LEFT);
+}
+
+static bool8 ForcedMovement_SpinUp(void)
+{
+    return ForcedMovement_Spin(DIR_NORTH, MB_SPIN_UP);
+}
+
+static bool8 ForcedMovement_SpinDown(void)
+{
+    return ForcedMovement_Spin(DIR_SOUTH, MB_SPIN_DOWN);
 }
 
 static bool8 ForcedMovement_MatJump(void)
@@ -760,8 +833,12 @@ static bool8 TryPushBoulder(s16 x, s16 y, u8 direction)
             x = gObjectEvents[objectEventId].currentCoords.x;
             y = gObjectEvents[objectEventId].currentCoords.y;
             MoveCoords(direction, &x, &y);
-            if (GetCollisionAtCoords(&gObjectEvents[objectEventId], x, y, direction) == COLLISION_NONE
-             && MetatileBehavior_IsNonAnimDoor(MapGridGetMetatileBehaviorAt(x, y)) == FALSE)
+            // Project Ditto: boulders fall through holes (as FireRed's MB_FALL_WARP check does, the
+            // hole tile's own collision is not looked at, only whether something stands on it)
+            if ((GetCollisionAtCoords(&gObjectEvents[objectEventId], x, y, direction) == COLLISION_NONE
+              && MetatileBehavior_IsNonAnimDoor(MapGridGetMetatileBehaviorAt(x, y)) == FALSE)
+             || (DittoBoulderCanEnterHole(&gObjectEvents[objectEventId], x, y)
+              && GetObjectEventIdByXY(x, y) == OBJECT_EVENTS_COUNT))
             {
                 StartStrengthAnim(objectEventId, direction);
                 return TRUE;
@@ -1328,7 +1405,10 @@ bool8 IsPlayerFacingSurfableFishableWater(void)
     MoveCoords(playerObjEvent->facingDirection, &x, &y);
     if (GetCollisionAtCoords(playerObjEvent, x, y, playerObjEvent->facingDirection) == COLLISION_ELEVATION_MISMATCH
      && PlayerGetElevation() == ELEVATION_DEFAULT
-     && MetatileBehavior_IsSurfableFishableWater(MapGridGetMetatileBehaviorAt(x, y)))
+     && MetatileBehavior_IsSurfableFishableWater(MapGridGetMetatileBehaviorAt(x, y))
+     // Project Ditto: an object in the water (the Team Rocket patrol boats) blocks Surf and
+     // fishing; they stand at the water's elevation, which a player on the shore never collides with
+     && GetObjectEventIdByXY(x, y) == OBJECT_EVENTS_COUNT)
         return TRUE;
     else
         return FALSE;
@@ -1530,6 +1610,7 @@ static bool8 PushBoulder_End(struct Task *task, struct ObjectEvent *player, stru
         ObjectEventClearHeldMovementIfFinished(boulder);
         gPlayerAvatar.preventStep = FALSE;
         UnlockPlayerFieldControls();
+        DittoBoulderCheckFall(boulder);
         DestroyTask(FindTaskIdByFunc(Task_PushBoulder));
     }
     return FALSE;
@@ -1657,6 +1738,19 @@ static void CreateStopSurfingTask(u8 direction)
     taskId = CreateTask(Task_StopSurfingInit, 0xFF);
     gTasks[taskId].data[0] = direction;
     Task_StopSurfingInit(taskId);
+}
+
+// Project Ditto: FireRed's Seafoam Islands currents (B3F, B4F) carry the player in surfing and
+// dump them back on land.
+void DittoForcePlayerToStartSurfing(void)
+{
+    SetPlayerAvatarTransitionFlags(PLAYER_AVATAR_FLAG_SURFING);
+}
+
+void DittoCurrentDumpsPlayerOnLand(void)
+{
+    if (gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_SURFING)
+        CreateStopSurfingTask(DIR_NORTH);
 }
 
 static void Task_StopSurfingInit(u8 taskId)

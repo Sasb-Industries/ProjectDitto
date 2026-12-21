@@ -552,3 +552,7 @@ gSpecials::
 	def_special GetDittoTimeOfDay
 	def_special GetDittoWeekday
 	def_special GetDittoHour
+	def_special DittoSetSeenMon
+	def_special StartMarowakBattle, waitstate=1 @ Project Ditto: FireRed's Marowak ghost
+	def_special DittoForcePlayerToStartSurfing @ Project Ditto: Seafoam Islands currents
+	def_special DittoCurrentDumpsPlayerOnLand

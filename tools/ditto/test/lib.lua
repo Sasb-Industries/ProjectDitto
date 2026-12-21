@@ -154,6 +154,7 @@ function surfing() return emu:read8(SYM.gPlayerAvatar) & 8 ~= 0 end
 function go(tx, ty, opts)
     opts = opts or {}
     local blocked = {}
+    for k, v in pairs(opts.blocked or {}) do blocked[k] = v end -- tiles to route around (opts.blocked)
     local w = emu:read32(SYM.gBackupMapLayout)
     local h = emu:read32(SYM.gBackupMapLayout + 4)
     local grid = emu:read32(SYM.gBackupMapLayout + 8)
@@ -215,8 +216,8 @@ function test(body)
             local ok, err = coroutine.resume(co)
             if not ok then failures = failures + 1; log("FAIL error: " .. tostring(err)) end
         end
-        if coroutine.status(co) == "dead" or frames > 60 * 60 * 10 then
-            if frames > 60 * 60 * 10 then failures = failures + 1; log("FAIL timed out") end
+        if coroutine.status(co) == "dead" or frames > (MAX_FRAMES or 60 * 60 * 10) then
+            if frames > (MAX_FRAMES or 60 * 60 * 10) then failures = failures + 1; log("FAIL timed out; " .. where()) shot("timeout") end
             log("DONE failures=" .. failures)
             os.exit(failures == 0 and 0 or 1)
         end

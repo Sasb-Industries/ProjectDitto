@@ -1,5 +1,3 @@
-DragonShrine_MapScripts::
-	.byte 0
 
 @ Project Ditto placeholder: the Dragon's Den elder hands over HM10 Rock Climb
 @ once the player has Blackthorn's badge. The real scene comes with Johto's content.
@@ -42,3 +40,51 @@ DragonShrine_Text_ExplainRockClimb:
 	.string "walls that block your way.\p"
 	.string "The road to the INDIGO PLATEAU has\n"
 	.string "such a wall, I am told.$"
+
+@ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
+@ Crystal's events for DragonShrine, translated by tools/ditto/import_crystal_events.py.
+@ Crystal scene script not ported (story state): DragonShrineTakeTestScene, SCENE_DRAGONSHRINE_TAKE_TEST
+@ Crystal scene script not ported (story state): DragonShrineNoopScene, SCENE_DRAGONSHRINE_NOOP
+
+DragonShrine_MapScripts::
+	.byte 0
+
+@ Project Ditto placeholder: needs hand script (gift Pokemon: givepoke; Crystal DragonShrineElder1Script)
+DragonShrine_Elder1Script::
+	msgbox DragonShrine_ClairsGrandfatherText_Placeholder, MSGBOX_NPC
+	end
+
+DragonShrine_Elder2Script::
+	lock
+	faceplayer
+	msgbox DragonShrine_Elder2Text, MSGBOX_DEFAULT
+	release
+	end
+
+DragonShrine_Elder3Script::
+	lock
+	faceplayer
+	msgbox DragonShrine_Elder3Text, MSGBOX_DEFAULT
+	release
+	end
+
+@ Project Ditto placeholder: needs hand script (script assigned at run time (Crystal's ObjectEvent); Crystal ObjectEvent)
+DragonShrine_ObjectEvent::
+	end
+
+DragonShrine_ClairsGrandfatherText_Placeholder:
+	.string "CLAIR appears to have learned an\n"
+	.string "invaluable lesson from you.$"
+
+DragonShrine_Elder2Text:
+	.string "It's been quite some time since a\n"
+	.string "trainer has gained our MASTER's rare\l"
+	.string "approval.\p"
+	.string "In fact, not since Master LANCE.$"
+
+DragonShrine_Elder3Text:
+	.string "You know young Master LANCE?\p"
+	.string "He looks so much like our MASTER did in\n"
+	.string "his youth.\p"
+	.string "It's in their blood.$"
+@ END ditto:import_crystal_events

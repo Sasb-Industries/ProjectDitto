@@ -1,3 +1,16 @@
+
+@ Project Ditto: Power Plant channel blocker (docs/ditto/kanto_gates.md). The player arrives with Surf, so
+@ the channel (x = 19-21) east of Route 10's north half would reach the POWER PLANT before FireRed
+@ does (Surf comes with the Soul Badge). Three boats close row y = 30 until FLAG_BADGE_KANTO_5_GET.
+Route10_EventScript_ChannelBoat::
+	msgbox Route10_Text_ChannelBoat, MSGBOX_SIGN
+	end
+
+Route10_Text_ChannelBoat:
+	.string "A boat is moored here.\p"
+	.string "The current ahead is far too\n"
+	.string "strong to cross for now.$"
+
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for Route10, translated by tools/ditto/import_frlg_events.py.
 

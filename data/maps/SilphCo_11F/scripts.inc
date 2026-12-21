@@ -1,16 +1,190 @@
+@ Project Ditto: hand-scripted from FireRed (kanto_scripting.md, area 6). Card-key doors: the doors
+@ not yet unlocked are closed when the floor loads (shared code in data/scripts/ditto_silph.inc).
+SilphCo_11F_MapScripts::
+	map_script MAP_SCRIPT_ON_LOAD, SilphCo_11F_OnLoad
+	.byte 0
+
+SilphCo_11F_OnLoad::
+	call_if_unset FLAG_KANTO_STORY_SILPH_11F_DOOR, SilphCo_EventScript_Close11F
+	end
+
+SilphCo_11F_EventScript_Door::
+	lockall
+	goto_if_set FLAG_KANTO_STORY_SILPH_11F_DOOR, SilphCo_EventScript_DoorAlreadyOpen
+	goto_if_unset FLAG_KANTO_ITEM_SILPH_CO_5F_CARD_KEY, SilphCo_EventScript_NeedCardKey
+	call SilphCo_EventScript_CardKeyOpensDoor
+	call SilphCo_EventScript_Open11F
+	setflag FLAG_KANTO_STORY_SILPH_11F_DOOR
+	goto SilphCo_EventScript_DoorOpened
+	end
+
+@ The PRESIDENT's gift is the generic obtained-item message instead of FireRed's custom one.
+SilphCo_11F_EventScript_President::
+	lock
+	faceplayer
+	goto_if_set FLAG_KANTO_GOT_MASTER_BALL_FROM_SILPH, SilphCo_11F_EventScript_AlreadyGotMasterBall
+	checkplayergender
+	call_if_eq VAR_RESULT, MALE, SilphCo_11F_EventScript_PresidentThanksMale
+	call_if_eq VAR_RESULT, FEMALE, SilphCo_11F_EventScript_PresidentThanksFemale
+	checkitemspace ITEM_MASTER_BALL
+	goto_if_eq VAR_RESULT, FALSE, SilphCo_11F_EventScript_NoRoomForMasterBall
+	giveitem ITEM_MASTER_BALL
+	msgbox SilphCo_11F_Text_ThatsOurSecretPrototype, MSGBOX_DEFAULT
+	setflag FLAG_KANTO_GOT_MASTER_BALL_FROM_SILPH
+	release
+	end
+
+SilphCo_11F_EventScript_PresidentThanksMale::
+	msgbox SilphCo_11F_Text_ThanksForSavingMeDearBoy, MSGBOX_DEFAULT
+	return
+
+SilphCo_11F_EventScript_PresidentThanksFemale::
+	msgbox SilphCo_11F_Text_ThanksForSavingMeDearGirl, MSGBOX_DEFAULT
+	return
+
+SilphCo_11F_EventScript_NoRoomForMasterBall::
+	msgbox SilphCo_11F_Text_YouHaveNoRoomForThis, MSGBOX_DEFAULT
+	release
+	end
+
+SilphCo_11F_EventScript_AlreadyGotMasterBall::
+	msgbox SilphCo_11F_Text_ThatsOurSecretPrototype, MSGBOX_DEFAULT
+	release
+	end
+
+@ GIOVANNI waits in the boardroom. Beating him clears SILPH: FireRed's VAR_MAP_SCENE_SILPH_CO_11F
+@ becomes FLAG_KANTO_STORY_SILPH_CLEARED; the Rockets leave SAFFRON, its townspeople return, and
+@ the sea blockade on Route 21 lifts (FLAG_KANTO_STORY_HIDE_SEA_BLOCKADE, built by area 1).
+SilphCo_11F_EventScript_GiovanniTriggerLeft::
+	lockall
+	setvar VAR_TEMP_1, 0
+	goto SilphCo_11F_EventScript_BattleGiovanni
+	end
+
+SilphCo_11F_EventScript_GiovanniTriggerRight::
+	lockall
+	setvar VAR_TEMP_1, 1
+	goto SilphCo_11F_EventScript_BattleGiovanni
+	end
+
+SilphCo_11F_EventScript_BattleGiovanni::
+	applymovement LOCALID_SILPH_CO_GIOVANNI, Common_Movement_WalkInPlaceFasterDown
+	waitmovement 0
+	delay 25
+	msgbox SilphCo_11F_Text_GiovanniIntro, MSGBOX_DEFAULT
+	closemessage
+	call_if_eq VAR_TEMP_1, 0, SilphCo_11F_EventScript_GiovanniApproachLeft
+	call_if_eq VAR_TEMP_1, 1, SilphCo_11F_EventScript_GiovanniApproachRight
+	setvar VAR_LAST_TALKED, LOCALID_SILPH_CO_GIOVANNI
+	trainerbattle_no_intro TRAINER_KANTO_BOSS_GIOVANNI_2, SilphCo_11F_Text_GiovanniDefeat
+	msgbox SilphCo_11F_Text_GiovanniPostBattle, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_SILPH_CO_GIOVANNI
+	removeobject LOCALID_SILPH_CO_11F_GRUNT1
+	removeobject LOCALID_SILPH_CO_11F_GRUNT2
+	fadescreen FADE_FROM_BLACK
+	setvar VAR_KANTO_STORY_SILPH_11F, 1
+	setflag FLAG_KANTO_STORY_SILPH_CLEARED
+	setflag FLAG_KANTO_STORY_HIDE_SEA_BLOCKADE
+	setflag FLAG_KANTO_HIDE_SAFFRON_ROCKETS
+	clearflag FLAG_KANTO_HIDE_SAFFRON_CIVILIANS
+	releaseall
+	end
+
+SilphCo_11F_EventScript_GiovanniApproachLeft::
+	applymovement LOCALID_SILPH_CO_GIOVANNI, SilphCo_11F_Movement_GiovanniApproachLeft
+	applymovement LOCALID_PLAYER, SilphCo_11F_Movement_PlayerFaceGiovanni
+	waitmovement 0
+	return
+
+SilphCo_11F_EventScript_GiovanniApproachRight::
+	applymovement LOCALID_SILPH_CO_GIOVANNI, SilphCo_11F_Movement_GiovanniApproachRight
+	waitmovement 0
+	return
+
+SilphCo_11F_Movement_GiovanniApproachLeft:
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_in_place_faster_left
+	step_end
+
+SilphCo_11F_Movement_GiovanniApproachRight:
+	walk_down
+	walk_down
+	walk_down
+	step_end
+
+SilphCo_11F_Movement_PlayerFaceGiovanni:
+	delay_16
+	delay_16
+	delay_16
+	delay_8
+	delay_4
+	walk_in_place_faster_right
+	step_end
+
+SilphCo_11F_Text_ThanksForSavingMeDearBoy:
+	.string "PRESIDENT: Oh, dear boy!\n"
+	.string "Thank you for saving SILPH.\p"
+	.string "I will never forget you saved us in\n"
+	.string "our moment of peril.\p"
+	.string "I have to thank you in some way.\p"
+	.string "Because I am rich, I can give you\n"
+	.string "anything.\p"
+	.string "Here, maybe this will do.$"
+
+SilphCo_11F_Text_ThanksForSavingMeDearGirl:
+	.string "PRESIDENT: Oh, dear girl!\n"
+	.string "Thank you for saving SILPH.\p"
+	.string "I will never forget you saved us in\n"
+	.string "our moment of peril.\p"
+	.string "I have to thank you in some way.\p"
+	.string "Because I am rich, I can give you\n"
+	.string "anything.\p"
+	.string "Here, maybe this will do.$"
+
+SilphCo_11F_Text_ThatsOurSecretPrototype:
+	.string "PRESIDENT: You can't buy that\n"
+	.string "anywhere.\p"
+	.string "It's our secret prototype MASTER\n"
+	.string "BALL.\p"
+	.string "It will catch any POKéMON without\n"
+	.string "fail!\p"
+	.string "You should be quiet about using it,\n"
+	.string "though.$"
+
+SilphCo_11F_Text_YouHaveNoRoomForThis:
+	.string "You have no room for this.$"
+
+SilphCo_11F_Text_GiovanniIntro:
+	.string "Ah, {PLAYER}!\n"
+	.string "So we meet again!\p"
+	.string "The PRESIDENT and I are discussing\n"
+	.string "a vital business proposition.\p"
+	.string "Keep your nose out of grown-up\n"
+	.string "matters…\p"
+	.string "Or, experience a world of pain!$"
+
+SilphCo_11F_Text_GiovanniDefeat:
+	.string "Arrgh!!\n"
+	.string "I lost again!?$"
+
+SilphCo_11F_Text_GiovanniPostBattle:
+	.string "Blast it all!\n"
+	.string "You ruined our plans for SILPH!\p"
+	.string "But, TEAM ROCKET will never fall!\p"
+	.string "{PLAYER}! Never forget that all\n"
+	.string "POKéMON exist for TEAM ROCKET!\p"
+	.string "I must go, but I shall return!$"
+
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for SilphCo_11F, translated by tools/ditto/import_frlg_events.py.
 @ FireRed map scripts not ported (story state): MAP_SCRIPT_ON_LOAD SilphCo_11F_OnLoad
 @ FireRed trigger not placed: (5, 15) VAR_MAP_SCENE_SILPH_CO_11F == 0 -> SilphCo_11F_EventScript_GiovanniTriggerLeft
 @ FireRed trigger not placed: (6, 15) VAR_MAP_SCENE_SILPH_CO_11F == 0 -> SilphCo_11F_EventScript_GiovanniTriggerRight
-
-SilphCo_11F_MapScripts::
-	.byte 0
-
-@ Project Ditto placeholder: needs hand script (gives or checks items: giveitem_msg; FireRed SilphCo_11F_EventScript_President)
-SilphCo_11F_EventScript_President::
-	msgbox SilphCo_11F_Text_ThatsOurSecretPrototype_Placeholder, MSGBOX_NPC
-	end
 
 SilphCo_11F_EventScript_Secretary::
 	msgbox SilphCo_11F_Text_ThanksForRescuingUs, MSGBOX_NPC
@@ -30,18 +204,9 @@ SilphCo_11F_EventScript_Grunt2::
 	msgbox SilphCo_11F_Text_Grunt2PostBattle, MSGBOX_AUTOCLOSE
 	end
 
-@ Project Ditto placeholder: needs hand script (changes the map: special DrawWholeMapView; FireRed SilphCo_11F_EventScript_Door)
-SilphCo_11F_EventScript_Door::
-	msgbox SilphCo_11F_Text_TheDoorIsOpen_Placeholder, MSGBOX_SIGN
-	end
-
 SilphCo_11F_EventScript_FloorSign::
 	msgbox SilphCo_11F_Text_FloorSign, MSGBOX_SIGN
 	end
-
-SilphCo_11F_Text_ThatsOurSecretPrototype_Placeholder:
-	.string "PRESIDENT: You can't buy that\n"
-	.string "anywhere.$"
 
 SilphCo_11F_Text_ThanksForRescuingUs:
 	.string "SECRETARY: Thank you for rescuing\n"
@@ -71,9 +236,6 @@ SilphCo_11F_Text_Grunt2Defeat:
 
 SilphCo_11F_Text_Grunt2PostBattle:
 	.string "So, you want to see my BOSS?$"
-
-SilphCo_11F_Text_TheDoorIsOpen_Placeholder:
-	.string "The door is open…$"
 
 SilphCo_11F_Text_FloorSign:
 	.string "SILPH CO. HEAD OFFICE\n"

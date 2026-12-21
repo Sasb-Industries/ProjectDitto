@@ -1,9 +1,46 @@
+@ Project Ditto: hand-scripted from FireRed (kanto_scripting.md, area 6). Card-key doors: the doors
+@ not yet unlocked are closed when the floor loads (shared code in data/scripts/ditto_silph.inc).
+SilphCo_8F_MapScripts::
+	map_script MAP_SCRIPT_ON_LOAD, SilphCo_8F_OnLoad
+	.byte 0
+
+SilphCo_8F_OnLoad::
+	call_if_unset FLAG_KANTO_STORY_SILPH_8F_DOOR, SilphCo_EventScript_Close8F
+	end
+
+SilphCo_8F_EventScript_Door::
+	lockall
+	goto_if_set FLAG_KANTO_STORY_SILPH_8F_DOOR, SilphCo_EventScript_DoorAlreadyOpen
+	goto_if_unset FLAG_KANTO_ITEM_SILPH_CO_5F_CARD_KEY, SilphCo_EventScript_NeedCardKey
+	call SilphCo_EventScript_CardKeyOpensDoor
+	call SilphCo_EventScript_Open8F
+	setflag FLAG_KANTO_STORY_SILPH_8F_DOOR
+	goto SilphCo_EventScript_DoorOpened
+	end
+
+@ Workers who talk differently once SILPH is cleared (FireRed's VAR_MAP_SCENE_SILPH_CO_11F >= 1).
+SilphCo_8F_EventScript_WorkerM::
+	lock
+	faceplayer
+	goto_if_set FLAG_KANTO_STORY_SILPH_CLEARED, SilphCo_8F_EventScript_WorkerMRocketsGone
+	msgbox SilphCo_8F_Text_WonderIfSilphIsFinished
+	release
+	end
+
+SilphCo_8F_EventScript_WorkerMRocketsGone::
+	msgbox SilphCo_8F_Text_ThanksForSavingUs
+	release
+	end
+
+SilphCo_8F_Text_WonderIfSilphIsFinished:
+	.string "I wonder if SILPH is finished…$"
+
+SilphCo_8F_Text_ThanksForSavingUs:
+	.string "Thanks for saving us!$"
+
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for SilphCo_8F, translated by tools/ditto/import_frlg_events.py.
 @ FireRed map scripts not ported (story state): MAP_SCRIPT_ON_LOAD SilphCo_8F_OnLoad
-
-SilphCo_8F_MapScripts::
-	.byte 0
 
 SilphCo_8F_EventScript_Grunt1::
 	trainerbattle_single TRAINER_KANTO_TEAM_ROCKET_GRUNT_32, SilphCo_8F_Text_Grunt1Intro, SilphCo_8F_Text_Grunt1Defeat
@@ -20,11 +57,6 @@ SilphCo_8F_EventScript_Parker::
 	msgbox SilphCo_8F_Text_ParkerPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-@ Project Ditto placeholder: needs hand script (depends on story state: goto_if_ge; FireRed SilphCo_8F_EventScript_WorkerM)
-SilphCo_8F_EventScript_WorkerM::
-	msgbox SilphCo_8F_Text_WonderIfSilphIsFinished_Placeholder, MSGBOX_NPC
-	end
-
 SilphCo_8F_EventScript_ItemIron::
 	finditem ITEM_IRON
 	end
@@ -34,11 +66,6 @@ SilphCo_8F_EventScript_Scientist::
 	faceplayer
 	msgbox SilphCo_8F_Text_ToRocketBossMonsAreTools
 	release
-	end
-
-@ Project Ditto placeholder: needs hand script (changes the map: special DrawWholeMapView; FireRed SilphCo_8F_EventScript_Door)
-SilphCo_8F_EventScript_Door::
-	msgbox SilphCo_8F_Text_TheDoorIsOpen_Placeholder, MSGBOX_SIGN
 	end
 
 SilphCo_8F_EventScript_FloorSign::
@@ -77,9 +104,6 @@ SilphCo_8F_Text_ParkerPostBattle:
 	.string "So, what do you think of SILPH\n"
 	.string "BUILDING's maze?$"
 
-SilphCo_8F_Text_WonderIfSilphIsFinished_Placeholder:
-	.string "I wonder if SILPH is finished…$"
-
 SilphCo_8F_Text_ToRocketBossMonsAreTools:
 	.string "TEAM ROCKET's BOSS is terribly\n"
 	.string "cruel!\p"
@@ -87,9 +111,6 @@ SilphCo_8F_Text_ToRocketBossMonsAreTools:
 	.string "be used.\p"
 	.string "What will happen if that tyrant\n"
 	.string "takes over our company…$"
-
-SilphCo_8F_Text_TheDoorIsOpen_Placeholder:
-	.string "The door is open…$"
 
 SilphCo_8F_Text_FloorSign:
 	.string "SILPH CO. HEAD OFFICE\n"

@@ -1,13 +1,148 @@
+@ Project Ditto: the Fan Club chairman. FireRed gives the BIKE VOUCHER; the player already owns both
+@ bikes, so he gives a SOOTHE BELL instead (FLAG_KANTO_GOT_BIKE_VOUCHER still means "heard the story").
+VermilionCity_PokemonFanClub_EventScript_Chairman::
+	lock
+	faceplayer
+	goto_if_set FLAG_KANTO_GOT_BIKE_VOUCHER, VermilionCity_PokemonFanClub_EventScript_AlreadyHeardStory
+	msgbox VermilionCity_PokemonFanClub_Text_DidYouComeToHearAboutMyMons, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, VermilionCity_PokemonFanClub_EventScript_ChairmanStory
+	msgbox VermilionCity_PokemonFanClub_Text_ComeBackToHearStory
+	release
+	end
+
+VermilionCity_PokemonFanClub_EventScript_AlreadyHeardStory::
+	msgbox VermilionCity_PokemonFanClub_Text_DidntComeToSeeAboutMonsAgain
+	release
+	end
+
+VermilionCity_PokemonFanClub_EventScript_ChairmanStory::
+	msgbox VermilionCity_PokemonFanClub_Text_ChairmansStory
+	checkitemspace ITEM_SOOTHE_BELL
+	goto_if_eq VAR_RESULT, FALSE, VermilionCity_PokemonFanClub_EventScript_NoRoomForGift
+	giveitem ITEM_SOOTHE_BELL
+	setflag FLAG_KANTO_GOT_BIKE_VOUCHER
+	msgbox VermilionCity_PokemonFanClub_Text_ExplainSootheBell
+	release
+	end
+
+VermilionCity_PokemonFanClub_EventScript_NoRoomForGift::
+	msgbox VermilionCity_PokemonFanClub_Text_MakeRoomForThis
+	release
+	end
+
+VermilionCity_PokemonFanClub_EventScript_Woman::
+	lock
+	faceplayer
+	goto_if_set FLAG_TEMP_3, VermilionCity_PokemonFanClub_EventScript_WomanSpokeToFatMan
+	msgbox VermilionCity_PokemonFanClub_Text_AdoreMySeel
+	closemessage
+	applymovement LOCALID_POKEMON_FAN_CLUB_WOMAN, Common_Movement_FaceOriginalDirection
+	waitmovement 0
+	setflag FLAG_TEMP_2
+	release
+	end
+
+VermilionCity_PokemonFanClub_EventScript_WomanSpokeToFatMan::
+	msgbox VermilionCity_PokemonFanClub_Text_SeelFarMoreAttractive
+	closemessage
+	applymovement LOCALID_POKEMON_FAN_CLUB_WOMAN, Common_Movement_FaceOriginalDirection
+	waitmovement 0
+	clearflag FLAG_TEMP_3
+	release
+	end
+
+VermilionCity_PokemonFanClub_EventScript_FatMan::
+	lock
+	faceplayer
+	goto_if_set FLAG_TEMP_2, VermilionCity_PokemonFanClub_EventScript_FatManSpokeToWoman
+	msgbox VermilionCity_PokemonFanClub_Text_AdmirePikachusTail
+	closemessage
+	applymovement LOCALID_POKEMON_FAN_CLUB_FAT_MAN, Common_Movement_FaceOriginalDirection
+	waitmovement 0
+	setflag FLAG_TEMP_3
+	release
+	end
+
+VermilionCity_PokemonFanClub_EventScript_FatManSpokeToWoman::
+	msgbox VermilionCity_PokemonFanClub_Text_PikachuTwiceAsCute
+	closemessage
+	applymovement LOCALID_POKEMON_FAN_CLUB_FAT_MAN, Common_Movement_FaceOriginalDirection
+	waitmovement 0
+	clearflag FLAG_TEMP_2
+	release
+	end
+
+VermilionCity_PokemonFanClub_Text_DidYouComeToHearAboutMyMons:
+	.string "I chair the POKéMON Fan Club!\p"
+	.string "I raise more than a hundred\n"
+	.string "POKéMON!\p"
+	.string "I'm very fussy when it comes to\n"
+	.string "POKéMON! I surely am!\p"
+	.string "So…\p"
+	.string "Did you come visit to hear about\n"
+	.string "my POKéMON?$"
+
+VermilionCity_PokemonFanClub_Text_ComeBackToHearStory:
+	.string "Oh. Come back when you want to\n"
+	.string "hear my story!$"
+
+VermilionCity_PokemonFanClub_Text_DidntComeToSeeAboutMonsAgain:
+	.string "Hello, {PLAYER}!\p"
+	.string "Did you come see me about my\n"
+	.string "POKéMON again?\p"
+	.string "No?\n"
+	.string "Too bad!$"
+
+VermilionCity_PokemonFanClub_Text_ChairmansStory:
+	.string "Good!\n"
+	.string "Then listen up!\p"
+	.string "My favorite RAPIDASH…\p"
+	.string "It's…cute…lovely…smart… \n"
+	.string "plus…amazing…you think so?…\l"
+	.string "oh yes…it's…stunning…\l"
+	.string "kindly…love it!\p"
+	.string "Hug it…when…sleeping…warm\n"
+	.string "and cuddly…spectacular…\l"
+	.string "ravishing…\l"
+	.string "…Oops! Look at the time!\l"
+	.string "I kept you too long!\p"
+	.string "Thanks for hearing me out!\n"
+	.string "I want you to have this!$"
+
+VermilionCity_PokemonFanClub_Text_MakeRoomForThis:
+	.string "Make room for this!$"
+
+VermilionCity_PokemonFanClub_Text_AdoreMySeel:
+	.string "I just adore my SEEL!\n"
+	.string "It's so lovable!\p"
+	.string "It squeals, “Kyuuuh,” when I\n"
+	.string "hug it!$"
+
+VermilionCity_PokemonFanClub_Text_SeelFarMoreAttractive:
+	.string "Oh, dear!\p"
+	.string "My SEEL is far more attractive.\n"
+	.string "By double, I would say.$"
+
+VermilionCity_PokemonFanClub_Text_AdmirePikachusTail:
+	.string "Won't you admire my PIKACHU's\n"
+	.string "adorable tail?$"
+
+VermilionCity_PokemonFanClub_Text_PikachuTwiceAsCute:
+	.string "Humph!\p"
+	.string "My PIKACHU is twice as cute as\n"
+	.string "that one!$"
+
+VermilionCity_PokemonFanClub_Text_ExplainSootheBell:
+	.string "That's a SOOTHE BELL.\p"
+	.string "A POKéMON that holds it grows\n"
+	.string "friendlier. It's yours as thanks\l"
+	.string "for listening to me!$"
+
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for VermilionCity_PokemonFanClub, translated by tools/ditto/import_frlg_events.py.
 
 VermilionCity_PokemonFanClub_MapScripts::
 	.byte 0
-
-@ Project Ditto placeholder: needs hand script (gives or checks items: giveitem_msg; FireRed VermilionCity_PokemonFanClub_EventScript_Chairman)
-VermilionCity_PokemonFanClub_EventScript_Chairman::
-	msgbox VermilionCity_PokemonFanClub_Text_DidYouComeToHearAboutMyMons_Placeholder, MSGBOX_NPC
-	end
 
 VermilionCity_PokemonFanClub_EventScript_WorkerF::
 	lock
@@ -42,16 +177,6 @@ VermilionCity_PokemonFanClub_EventScript_Seel::
 	release
 	end
 
-@ Project Ditto placeholder: needs hand script (depends on SPOKE_TO_FAT_MAN_LAST; FireRed VermilionCity_PokemonFanClub_EventScript_Woman)
-VermilionCity_PokemonFanClub_EventScript_Woman::
-	msgbox VermilionCity_PokemonFanClub_Text_AdoreMySeel_Placeholder, MSGBOX_NPC
-	end
-
-@ Project Ditto placeholder: needs hand script (depends on SPOKE_TO_WOMAN_LAST; FireRed VermilionCity_PokemonFanClub_EventScript_FatMan)
-VermilionCity_PokemonFanClub_EventScript_FatMan::
-	msgbox VermilionCity_PokemonFanClub_Text_AdmirePikachusTail_Placeholder, MSGBOX_NPC
-	end
-
 VermilionCity_PokemonFanClub_EventScript_RulesSign1::
 	msgbox VermilionCity_PokemonFanClub_Text_ListenPolitelyToOtherTrainers, MSGBOX_SIGN
 	end
@@ -59,9 +184,6 @@ VermilionCity_PokemonFanClub_EventScript_RulesSign1::
 VermilionCity_PokemonFanClub_EventScript_RulesSign2::
 	msgbox VermilionCity_PokemonFanClub_Text_SomeoneBragsBragBack, MSGBOX_SIGN
 	end
-
-VermilionCity_PokemonFanClub_Text_DidYouComeToHearAboutMyMons_Placeholder:
-	.string "I chair the POKéMON Fan Club!$"
 
 VermilionCity_PokemonFanClub_Text_ChairmanVeryVocalAboutPokemon:
 	.string "Our CHAIRMAN is very vocal about\n"
@@ -78,14 +200,6 @@ VermilionCity_PokemonFanClub_Text_Pikachu:
 
 VermilionCity_PokemonFanClub_Text_Seel:
 	.string "SEEL: Kyuoo!$"
-
-VermilionCity_PokemonFanClub_Text_AdoreMySeel_Placeholder:
-	.string "I just adore my SEEL!\n"
-	.string "It's so lovable!$"
-
-VermilionCity_PokemonFanClub_Text_AdmirePikachusTail_Placeholder:
-	.string "Won't you admire my PIKACHU's\n"
-	.string "adorable tail?$"
 
 VermilionCity_PokemonFanClub_Text_ListenPolitelyToOtherTrainers:
 	.string "Let's all listen politely to other\n"

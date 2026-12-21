@@ -3,6 +3,7 @@
 -- north door, the south door to Route 26 and the east exit back to Route 22.
 test(function()
     newgame()
+    repel(); givemon(C.SPECIES_LAPRAS, 100) -- Johto's wild Pokemon are imported: a repel only works against a stronger lead
     -- Route 22's gatehouse doorway at (7,17) is a west arrow warp.
     warp(C.MAP_ROUTE22, 9, 17)
     shot("kjlink_route22_gatehouse")

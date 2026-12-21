@@ -59,7 +59,7 @@ test(function()
     -- Viridian City north: FireRed's townsfolk, Emerald's item ball and cut tree.
     warp(C.MAP_VIRIDIAN_CITY, 20, 9); wait(60)
     shot("kanto_sprites_viridian")
-    for _, name in ipairs({"KANTO_OLD_MAN_1", "KANTO_WOMAN_3", "ITEM_BALL", "CUTTABLE_TREE"}) do
+    for _, name in ipairs({"KANTO_OLD_MAN_LYING_DOWN", "KANTO_WOMAN_3", "ITEM_BALL", "CUTTABLE_TREE"}) do
         expect(keFindGfx(keGfx(name)) ~= nil, "Viridian City: " .. name .. " is there")
     end
     n, ok = kePalettes()

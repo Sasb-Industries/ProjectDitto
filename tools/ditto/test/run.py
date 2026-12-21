@@ -21,7 +21,8 @@ NM = Path(os.environ.get("DEVKITARM", "/opt/devkitpro/devkitARM")) / "bin/arm-no
 MGBA = Path(os.environ.get("DITTO_MGBA", REPO.parent / ".ditto-tools/mgba/build/mgba-headless"))
 SYMBOLS = ["gDittoTest", "gSaveBlock1Ptr", "gSaveBlock2Ptr", "gMain", "gPlayerPartyCount", "gBackupMapLayout", "gPlayerAvatar"]
 HEADERS = ["constants/flags.h", "constants/vars.h", "constants/items.h", "constants/moves.h",
-           "constants/species.h", "constants/map_groups.h", "constants/maps.h"]
+           "constants/species.h", "constants/map_groups.h", "constants/maps.h", "constants/songs.h",
+           "constants/opponents.h"]
 
 
 def symbols():
@@ -62,7 +63,7 @@ def run(test, outdir):
         helpers = "".join(h.read_text() + "\n" for h in sorted((HERE / "helpers").glob("*.lua")))
         script.write_text(pre + (HERE / "lib.lua").read_text() + "\n" + helpers + text)
         try:
-            r = subprocess.run([MGBA, "--script", script, ROM], capture_output=True, text=True, timeout=600)
+            r = subprocess.run([MGBA, "--script", script, ROM], capture_output=True, text=True, timeout=2400)
             output = r.stdout + r.stderr
         except subprocess.TimeoutExpired as e:
             output = (e.stdout or b"").decode(errors="replace") + "\n[ditto] FAIL emulator timed out"

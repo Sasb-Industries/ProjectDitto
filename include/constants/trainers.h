@@ -468,4 +468,18 @@
 #define TRAINER_CLASS_KANTO_CRUSH_GIRL           0x53
 #define TRAINER_CLASS_KANTO_PAINTER              0x54
 // END ditto:import_frlg_trainers:constants
+// BEGIN ditto:import_crystal_trainers:constants (generated, do not edit by hand)
+// Johto trainer classes with no Emerald or Kanto equivalent (names and prize money only; the
+// pictures are stand-ins, see tools/ditto/import_crystal_trainers.py).
+#define TRAINER_CLASS_JOHTO_SKIER                0x55
+#define TRAINER_CLASS_JOHTO_TEACHER              0x56
+#define TRAINER_CLASS_JOHTO_EXECUTIVE            0x57
+#define TRAINER_CLASS_JOHTO_SAGE                 0x58
+#define TRAINER_CLASS_JOHTO_MEDIUM               0x59
+#define TRAINER_CLASS_JOHTO_BOARDER              0x5a
+#define TRAINER_CLASS_JOHTO_KIMONO_GIRL          0x5b
+#define TRAINER_CLASS_JOHTO_RED                  0x5c
+#define TRAINER_CLASS_JOHTO_OFFICER              0x5d
+#define TRAINER_CLASS_JOHTO_MYSTICALMAN          0x5e
+// END ditto:import_crystal_trainers:constants
 #endif  // GUARD_TRAINERS_H

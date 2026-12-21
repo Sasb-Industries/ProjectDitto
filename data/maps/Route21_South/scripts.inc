@@ -1,8 +1,42 @@
+@ Project Ditto: the Team Rocket sea blockade (new to this game; route.md, "Gates inside Kanto";
+@ kanto_scripting.md, area 1). Row y = 45 of Route 21 South is the narrowest line of the channel
+@ south of Pallet and the Tidal Isle: boats on the water at x = 5, 8, 9, 10, 11, 14, 15 and two
+@ grunts on the sandbar at x = 12, 13 close it completely. All nine are hidden by
+@ FLAG_KANTO_STORY_HIDE_SEA_BLOCKADE, which area 6 sets with FLAG_KANTO_STORY_SILPH_CLEARED.
+Route21_South_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, Route21_South_OnTransition
+	.byte 0
+
+Route21_South_OnTransition::
+	call_if_set FLAG_KANTO_STORY_SILPH_CLEARED, Route21_South_EventScript_LiftBlockade
+	end
+
+Route21_South_EventScript_LiftBlockade::
+	setflag FLAG_KANTO_STORY_HIDE_SEA_BLOCKADE
+	return
+
+Route21_South_EventScript_RocketBoat::
+	msgbox Route21_South_Text_RocketBoat, MSGBOX_SIGN
+	end
+
+Route21_South_EventScript_RocketGrunt::
+	msgbox Route21_South_Text_RocketGrunt, MSGBOX_NPC
+	end
+
+Route21_South_Text_RocketBoat:
+	.string "A TEAM ROCKET patrol boat blocks\n"
+	.string "the way.\p"
+	.string "ROCKET: Turn back, kid! Nobody\n"
+	.string "sails south while we're on watch!$"
+
+Route21_South_Text_RocketGrunt:
+	.string "This sea belongs to TEAM ROCKET!\p"
+	.string "The boss's orders: nobody gets\n"
+	.string "through to CINNABAR.\p"
+	.string "Now scram!$"
+
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for Route21_South, translated by tools/ditto/import_frlg_events.py.
-
-Route21_South_MapScripts::
-	.byte 0
 
 Route21_South_EventScript_Claude::
 	trainerbattle_single TRAINER_KANTO_FISHERMAN_CLAUDE, Route21_South_Text_ClaudeIntro, Route21_South_Text_ClaudeDefeat

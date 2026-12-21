@@ -508,6 +508,8 @@ u16 SpeciesToPokedexNum(u16 species);
 bool32 IsSpeciesInHoennDex(u16 species);
 void ClearBattleMonForms(void);
 u16 GetBattleBGM(void);
+bool8 IsKantoTrainerId(u16 trainerId); // Kanto and Sevii trainers use FireRed's music
+bool8 IsJohtoTrainerId(u16 trainerId); // Johto trainers use Crystal's music
 void PlayBattleBGM(void);
 void PlayMapChosenOrBattleBGM(u16 songId);
 void CreateTask_PlayMapChosenOrBattleBGM(u16 songId);
