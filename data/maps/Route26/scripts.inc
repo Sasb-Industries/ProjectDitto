@@ -88,7 +88,7 @@ Route26_CooltrainerfJoyceAfterBattleText:
 	.string "I'll have to try harder next time.$"
 
 Route26_CooltrainerfBeth1SeenText:
-	.string "I lost to a trainer named ???.\p"
+	.string "I lost to a trainer named SILVER.\p"
 	.string "He was really strong, but…\p"
 	.string "It was as if he absolutely had to win at\n"
 	.string "any cost.\p"

@@ -79,7 +79,8 @@ Route43_PokemaniacBrentAfterBattleText:
 
 Route43_PokemaniacRonSeenText:
 	.string "Would you get this?\p"
-	.string "Some ??? guy made fun of my POKéMON!\p"
+	.string "Some SILVER guy made fun of my\n"
+	.string "POKéMON!\p"
 	.string "Darn it! My POKé MON's great!$"
 
 Route43_PokemaniacRonBeatenText:
