@@ -44,6 +44,32 @@
 #define VAR_JOHTO_SUICUNE_CHASE                 JOHTO_STORY_VAR(33)  // Crystal's Suicune sightings: each area writes its own step, area 9 reads
 
 // ---- Area 1: arrival, New Bark to Violet (flags 16-55, vars 34-36) ----
+// VAR_JOHTO_STARTER (shared, above) holds the BASE species of the ball chosen (CHIKORITA, CYNDAQUIL or TOTODILE),
+// not the level-40 middle form that was given. Every later rival battle reads it.
+//   0 nothing yet | 1 Elm has greeted the player (cannot leave the lab) | 2 starter taken (aide's Potion pending)
+//   3 on the errand to MR.POKEMON | 4 MYSTERY EGG in hand, the theft is news (cop scene pending in the lab)
+//   5 cop scene seen | 6 EGG handed to Elm (aide's POKe BALLS pending; Route 30 open) | 7 aide's balls given
+#define VAR_JOHTO_A1_PROGRESS                   JOHTO_STORY_VAR(34)
+#define FLAG_JOHTO_A1_ARRIVED                   JOHTO_STORY_FLAG(16)  // first arrival in Johto: the house in New Bark is the respawn
+#define FLAG_JOHTO_A1_BEAT_CHERRYGROVE_RIVAL    JOHTO_STORY_FLAG(17)  // SILVER's first battle (Crystal's scene SCENE_CHERRYGROVECITY_MEET_RIVAL done)
+#define FLAG_JOHTO_A1_GOT_MYSTERY_EGG           JOHTO_STORY_FLAG(18)  // Crystal EVENT_GOT_MYSTERY_EGG_FROM_MR_POKEMON
+#define FLAG_JOHTO_A1_GAVE_EGG_TO_ELM           JOHTO_STORY_FLAG(19)  // Crystal EVENT_GAVE_MYSTERY_EGG_TO_ELM
+#define FLAG_JOHTO_A1_GOT_TOGEPI_EGG            JOHTO_STORY_FLAG(20)  // Crystal EVENT_GOT_TOGEPI_EGG_FROM_ELMS_AIDE
+#define FLAG_JOHTO_A1_REFUSED_TOGEPI_EGG        JOHTO_STORY_FLAG(21)  // Crystal EVENT_REFUSED_TO_TAKE_EGG_FROM_ELMS_AIDE
+#define FLAG_JOHTO_A1_GOT_MYSTIC_WATER          JOHTO_STORY_FLAG(22)  // Cherrygrove's old man
+#define FLAG_JOHTO_A1_GOT_MAP_CARD              JOHTO_STORY_FLAG(23)  // the Guide Gent's tour done (and his gift)
+#define FLAG_JOHTO_A1_GOT_FLASH_GIFT            JOHTO_STORY_FLAG(24)  // Sage Li's substitute reward
+#define FLAG_JOHTO_A1_SEEN_SPROUT_RIVAL         JOHTO_STORY_FLAG(25)  // SILVER on Sprout Tower 3F
+#define FLAG_JOHTO_A1_GOT_TM51                  JOHTO_STORY_FLAG(26)  // Falkner's TM (separate so a full bag can retry)
+#define FLAG_JOHTO_A1_GOT_RED_SCALE_GIFT        JOHTO_STORY_FLAG(27)  // Mr. Pokemon's Red Scale swap, and Oak's gift
+#define FLAG_JOHTO_A1_GOT_NIGHTMARE_TM          JOHTO_STORY_FLAG(28)  // Route 31 mail recipient
+#define FLAG_JOHTO_A1_SEEN_ROUTE27_FISHER       JOHTO_STORY_FLAG(30)  // the Route 27 fisher's first-step speech
+#define FLAG_JOHTO_A1_GOT_SANDSTORM_TM          JOHTO_STORY_FLAG(31)  // Route 27 house: TM37 given
+#define FLAG_JOHTO_A1_GOT_PINK_BOW              JOHTO_STORY_FLAG(32)  // Tuscany's gift (SILK SCARF for the Gen 2 PINK BOW)
+#define FLAG_JOHTO_A1_MET_TUSCANY               JOHTO_STORY_FLAG(33)
+#define FLAG_JOHTO_A1_GOT_BERRY                 JOHTO_STORY_FLAG(34)  // Route 30 berry house
+#define FLAG_JOHTO_A1_KYLE_TRADE_DONE           JOHTO_STORY_FLAG(35)  // Kyle's Onix-for-Bellsprout trade
+#define FLAG_JOHTO_A1_MET_RELATIVE              JOHTO_STORY_FLAG(29)  // the relative in the New Bark house has welcomed the player
 
 // ---- Area 2: Ruins of Alph, Union Cave, Azalea, Ilex Forest (flags 56-95, vars 37-39) ----
 
