@@ -46,8 +46,7 @@ test(function()
     kjtBeatAll()
     -- Falkner is a real battle now: kjt_gym_trainer and ja1_violet_falkner play it
     simple("bugsy", C.MAP_AZALEA_TOWN, 10, 15, C.MAP_AZALEA_GYM, 5, 7, C.FLAG_BADGE_JOHTO_2_GET)
-    simple("whitney", C.MAP_GOLDENROD_CITY, 24, 7, C.MAP_GOLDENROD_GYM, 8, 3, C.FLAG_BADGE_JOHTO_3_GET)
-    -- Chuck and Jasmine are real battles now: see ja5_cianwood.lua and ja5_spine.lua
+    -- Whitney, Chuck and Jasmine are real battles now: see ja3_whitney.lua, ja5_cianwood.lua and ja5_spine.lua
 
     -- Ecruteak: invisible floor; the pits drop the player back at the entrance.
     enter(C.MAP_ECRUTEAK_CITY, 6, 27, C.MAP_ECRUTEAK_GYM)

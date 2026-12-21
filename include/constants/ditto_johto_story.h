@@ -74,6 +74,28 @@
 // ---- Area 2: Ruins of Alph, Union Cave, Azalea, Ilex Forest (flags 56-95, vars 37-39) ----
 
 // ---- Area 3: Goldenrod, Day-Care, Sudowoodo (flags 96-155, vars 40-43 and 70-72) ----
+// Whitney's gym.
+#define FLAG_JOHTO_STORY_GOT_TM45_ATTRACT         JOHTO_STORY_FLAG(96)   // Whitney's TM45 given
+#define VAR_JOHTO_WHITNEY_SCENE                   JOHTO_STORY_VAR(40)    // 1 = Whitney is crying after the battle (cleared by the (8,5) trigger)
+// Floria, the SquirtBottle and Route 36.
+#define FLAG_JOHTO_STORY_MET_FLORIA               JOHTO_STORY_FLAG(97)   // Crystal's EVENT_MET_FLORIA (talked to her on Route 36)
+#define FLAG_JOHTO_STORY_TALKED_TO_FLORIA_SHOP    JOHTO_STORY_FLAG(98)   // EVENT_TALKED_TO_FLORIA_AT_FLOWER_SHOP
+#define FLAG_JOHTO_STORY_GOT_SQUIRT_BOTTLE        JOHTO_STORY_FLAG(99)   // the teacher's SquirtBottle given
+#define FLAG_JOHTO_STORY_GOT_ROUTE_36_GIFT        JOHTO_STORY_FLAG(100)  // the Rock Smash man's substitute gift
+#define FLAG_JOHTO_STORY_MET_ARTHUR               JOHTO_STORY_FLAG(101)  // Arthur of Thursday
+#define FLAG_JOHTO_STORY_GOT_HARD_STONE           JOHTO_STORY_FLAG(102)
+#define FLAG_JOHTO_STORY_GOT_KENYA               JOHTO_STORY_FLAG(104)  // Randy's mail-carrying Spearow taken (Route 35 gate)
+#define FLAG_JOHTO_STORY_GAVE_KENYA              JOHTO_STORY_FLAG(105)  // delivered on Route 31: area 1 sets this when it scripts the sleeper
+#define FLAG_JOHTO_STORY_GOT_HP_UP_FROM_RANDY    JOHTO_STORY_FLAG(106)
+#define FLAG_JOHTO_STORY_TRADED_WITH_MIKE        JOHTO_STORY_FLAG(107)  // Goldenrod 5F: Abra for Machop done
+#define FLAG_JOHTO_STORY_GOT_TM27_RETURN         JOHTO_STORY_FLAG(108)  // today's Return/Frustration TM from the 5F lady (cleared on any non-Sunday visit)
+#define FLAG_JOHTO_STORY_GOT_BIKE_FROM_SHOP      JOHTO_STORY_FLAG(109)
+#define FLAG_JOHTO_STORY_GOT_ODD_EGG             JOHTO_STORY_FLAG(103)  // the Day-Care man's ODD EGG given
+// Suicune on Route 36: VAR_JOHTO_SUICUNE_CHASE steps. Crystal's order is Route 42, Route 36, Cianwood, Tin Tower.
+// Agreed steps: 1 = beasts released (area 4), 2 = seen at Cianwood (area 5), 3 = seen on Route 42 (area 6, which
+// then clears FLAG_JOHTO_HIDE_SAW_SUICUNE_ON_ROUTE_36), 4 = seen on Route 36 (area 3).
+#define JOHTO_SUICUNE_SEEN_ON_ROUTE_42            3   // area 6 writes this; area 3's Route 36 trigger waits for it
+#define JOHTO_SUICUNE_SEEN_ON_ROUTE_36            4   // area 3 writes this
 
 // ---- Area 3b: National Park and the Bug-Catching Contest (flags 481-500, vars 62-63 and 73-75) ----
 

@@ -2379,6 +2379,16 @@ void ShowScrollableMultichoice(void)
         task->tKeepOpenAfterSelect = FALSE;
         task->tTaskId = taskId;
         break;
+    case SCROLL_MULTI_JOHTO_GOLDENROD_FLOORS:
+        task->tMaxItemsOnScreen = MAX_SCROLL_MULTI_ON_SCREEN;
+        task->tNumItems = 8;
+        task->tLeft = 1;
+        task->tTop = 1;
+        task->tWidth = 5;
+        task->tHeight = 12;
+        task->tKeepOpenAfterSelect = FALSE;
+        task->tTaskId = taskId;
+        break;
     default:
         gSpecialVar_Result = MULTI_B_PRESSED;
         DestroyTask(taskId);
@@ -2557,6 +2567,10 @@ static const u8 *const sScrollableMultichoiceOptions[][MAX_SCROLL_MULTI_LENGTH] 
         sText_SilphFloor11, sText_SilphFloor10, sText_SilphFloor9, sText_SilphFloor8,
         sText_SilphFloor7, sText_SilphFloor6, sText_SilphFloor5, sText_SilphFloor4,
         sText_SilphFloor3, sText_SilphFloor2, sText_SilphFloor1, gText_Exit
+    },
+    [SCROLL_MULTI_JOHTO_GOLDENROD_FLOORS] =
+    {
+        gText_6F, gText_5F, gText_4F, gText_3F, gText_2F, gText_1F, gText_B1F, gText_Exit
     }
 };
 

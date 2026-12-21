@@ -387,7 +387,7 @@ def self_check(w):
     got = [count(nb, []), count(r26, [], arrive=True), count(nb, A, rf), count(r26, A, rf, arrive=True),
            count(nb, A + ["WHIRLPOOL", "ROCK_CLIMB"], rf), count(nb, A, sudo_flag + rf), count(nb, A + ["WHIRLPOOL", "ROCK_CLIMB"], sudo_flag + rf)]
     check("doc numbers: maps reached (New Bark none / Route 26 none / New Bark six / Route 26 six / + Whirlpool, Rock Climb / Sudowoodo cleared / and + both)"
-          " = 18 / 5 / 102 / 102 / 102 / 186 / 194", got == [18, 5, 102, 102, 102, 186, 194], str(got))
+          " = 18 / 5 / 103 / 103 / 103 / 187 / 195", got == [18, 5, 103, 103, 103, 187, 195], str(got))
     print(f"{ok[0]} passed, {ok[1]} failed")
     return ok[1] == 0
 
