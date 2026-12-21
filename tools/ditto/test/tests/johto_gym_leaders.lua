@@ -1,4 +1,4 @@
--- Each Johto placeholder gym leader, reached on foot from the gym door: talking gives the
+-- Each Johto placeholder gym leader (not Falkner: a real battle since area 1), reached on foot from the gym door: talking gives the
 -- badge once, and a second talk only says the player already has it.
 -- The pit tiles (MB_LADDER) of Ecruteak Gym. Crystal also lists a warp at (6,7), but that
 -- tile is floor there and here: it is the one way through.
@@ -44,7 +44,7 @@ end
 test(function()
     newgame()
     kjtBeatAll()
-    simple("falkner", C.MAP_VIOLET_CITY, 18, 17, C.MAP_VIOLET_GYM, 5, 1, C.FLAG_BADGE_JOHTO_1_GET)
+    -- Falkner is a real battle now: kjt_gym_trainer and ja1_violet_falkner play it
     simple("bugsy", C.MAP_AZALEA_TOWN, 10, 15, C.MAP_AZALEA_GYM, 5, 7, C.FLAG_BADGE_JOHTO_2_GET)
     simple("whitney", C.MAP_GOLDENROD_CITY, 24, 7, C.MAP_GOLDENROD_GYM, 8, 3, C.FLAG_BADGE_JOHTO_3_GET)
     simple("chuck", C.MAP_CIANWOOD_CITY, 8, 43, C.MAP_CIANWOOD_GYM, 4, 1, C.FLAG_BADGE_JOHTO_5_GET, true)
