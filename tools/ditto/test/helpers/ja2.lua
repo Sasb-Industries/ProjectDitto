@@ -73,3 +73,12 @@ function ja2Count(item)
     for _, name in ipairs({"items", "key", "balls", "tmhm", "berries"}) do n = n + kitmCount(name, item) end
     return n
 end
+
+-- Walks to (x, y), faces `dir` and presses A; returns the first message (closed afterwards).
+function ja2TalkFrom(x, y, dir, shotname)
+    local ok = go(x, y, {replans = 12})
+    expect(ok, "walked to (" .. x .. "," .. y .. ") (" .. where() .. ")")
+    if not ok then return "" end
+    face(dir); interact()
+    return ja2Read(shotname)
+end

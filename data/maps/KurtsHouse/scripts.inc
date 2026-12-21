@@ -279,6 +279,16 @@ KurtsHouse_Text_KurtsGranddaughterSlowpokeBackText:
 	.string "The SLOWPOKE my dad gave me came back!\n"
 	.string "Its TAIL is growing back too!$"
 
+
+@ Crystal's KurtsHouseRadio: the radio is dropped, so it is a line of text.
+KurtsHouse_Radio::
+	msgbox KurtsHouse_Text_Radio, MSGBOX_SIGN
+	end
+
+@ Project Ditto: NEW LINE for Sasha's review
+KurtsHouse_Text_Radio:
+	.string "A radio is playing soft music.$"
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for KurtsHouse, translated by tools/ditto/import_crystal_events.py.
 @ Crystal map callback not ported: MAPCALLBACK_OBJECTS, KurtsHouseKurtCallback
@@ -303,10 +313,6 @@ KurtsHouse_Kurt2::
 @ Project Ditto placeholder: needs hand script (cutscene: turnobject; Crystal KurtsGranddaughter2)
 KurtsHouse_KurtsGranddaughter2::
 	msgbox KurtsHouse_KurtsGranddaughterHelpText_Placeholder, MSGBOX_NPC
-	end
-
-@ Project Ditto placeholder: needs hand script (standard script Radio2Script; Crystal KurtsHouseRadio)
-KurtsHouse_Radio::
 	end
 
 KurtsHouse_OakPhoto::
