@@ -106,7 +106,7 @@ Merged into `kanto-first-visit` so far (each built, importer re-run a no-op, ful
 
 **Decided 2026-12-20 (morning), all built and merged:** Vermilion Gym waits for the S.S. Anne (a gym guide at its door until the captain's reward); Seafoam's B3F current carries the player down to B4F instead of trapping them (`--trapped` now finds nothing in Kanto); the adult in the Pallet home is an aunt, whose new lines Sasha still reviews. Also decided: the overnight blockers are good for now, the Flash and Super Rod houses stay open early, Strength at Seafoam is fine as is. See design.md. 145 of 145 tests pass.
 
-- **Johto's story plan**: Sasha answered the questions in [johto_scripting.md](johto_scripting.md) on 2026-12-20 (all recorded in design.md's Decided table). Before the nine areas start: the brief is being updated to the answers, and the engine pieces they need are being built (Johto town map and Fly, time-of-day and weekday for scripts, the new TMs and key items, a second roamer). Still for Sasha: reviewing new lines as they are drafted.
+- **Johto's story plan**: Sasha answered the questions in [johto_scripting.md](johto_scripting.md) on 2026-12-20; every answer is in design.md's Decided table. **Nothing from those answers is built yet, and no agent is running** (Sasha stopped work that day). Next, in order: (1) edit johto_scripting.md so its body matches the answers and delete its question list; (2) build the groundwork, each piece small enough for one agent: Johto town map and Fly (Kanto's too if it is the same work), time of day and weekday readable by scripts plus morning and night wild tables, the new Johto TMs and key items (check there is room first; the TM/HM learnset bits may be tight), a second roamer (report the save space before building); (3) then the nine Johto areas. One question was never put to Sasha: the brief's Q23, whether to add 32 more story variables (64 bytes of save space; the brief recommends yes). Ask before the areas start. Still for Sasha: reviewing new lines as they are drafted.
 - **Johto, from the phase 1 import** (2026-12-20):
   - **Levels.** `tools/ditto/johto_levels.py` is a draft: wild 51–54 on arrival rising to 66–69 at Clair, gym aces 58 to 72, postgame (Mt. Silver) 78–82. Accept, or change?
   - **Morning, day and night wild Pokémon.** Crystal's tables differ by time on 58 maps; only day tables are in. Add time-of-day encounters to the engine, or keep one table per map?
@@ -165,6 +165,10 @@ Small known bugs:
 - Blackthorn Gym has no boulders, so its pits are open. The Mahogany Whirlpool giver uses Drake's sprite.
 
 To remove before 1.0: the ROUTE TESTER in Littleroot Town, and `DITTO_TEST_HOOKS` in `include/config.h`.
+
+## Playing on real hardware
+
+Asked 2026-12-20; nothing bought or tested. The game fits a normal GBA cartridge (32 MB ROM, 128 KB flash save, real-time clock for day and night). For a Game Boy Advance SP the suggestion was an EverDrive GBA Mini with a microSD card, which holds the game file and its saves and can hold several builds. Before any cartridge build: comment out `DITTO_TEST_HOOKS` and remove the Littleroot route tester. It has never run on real hardware.
 
 ## Things outside the repo
 

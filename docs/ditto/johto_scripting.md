@@ -2,6 +2,8 @@
 
 Written 2026-12-20 as a draft. **Nothing here is decided except what design.md and route.md already say.** Everything else is a proposal, and every real choice is listed in "Questions for Sasha before this starts" at the end. Once those are answered, the answers go into design.md and route.md, the brief is edited to match, and one agent per area can start. [status.md](status.md) says which areas are done.
 
+**Update 2026-12-20: Sasha has answered the questions at the end, except Q23 (32 more story variables), which was never asked.** The answers are in design.md's Decided table and win wherever this brief says otherwise. The body below has NOT been edited to match yet: do that first, and remove the question list, before any area agent is given this file.
+
 This is the Johto counterpart of [kanto_scripting.md](kanto_scripting.md), which seven agents used to hand-script Kanto's first visit. Johto is split into nine areas so several can be scripted at once without two agents editing the same map. Each area has its own maps, its own slice of story flags and vars, and its own test prefix. The shared brief applies to every area; the area sections add the specifics. When starting an agent on an area, give it this file and name its area.
 
 ## What Johto looks like now (the inventory)
