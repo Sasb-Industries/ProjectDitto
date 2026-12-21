@@ -1,5 +1,6 @@
 #include "global.h"
 #include "day_night.h"
+#include "ditto_clock.h"
 #include "event_object_movement.h"
 #include "field_weather.h"
 #include "fieldmap.h"
@@ -92,11 +93,9 @@ u8 GetTimeOfDay(void)
 #ifdef DITTO_FORCE_TIME_OF_DAY
     return DITTO_FORCE_TIME_OF_DAY;
 #else
-    // Without a working clock, stay in daytime rather than guess.
-    if (RtcGetErrorStatus() & RTC_ERR_FLAG_MASK)
-        return TIME_OF_DAY_DAY;
-    RtcCalcLocalTime();
-    return GetTimeOfDayForHour(gLocalTime.hours);
+    // The hour comes from ditto_clock.c (real clock, or the test hook's forced
+    // clock); without a working clock it stays in daytime rather than guess.
+    return GetTimeOfDayForHour(GetDittoHourValue());
 #endif
 }
 

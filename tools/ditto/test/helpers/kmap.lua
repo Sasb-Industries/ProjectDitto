@@ -107,7 +107,7 @@ end
 -- Runs the wall map script (a test-only mailbox command, 10), closes its message and waits
 -- for the map to fade in.
 function kmapOpenWallMap()
-    cmd(10)
+    cmd(13)
     wait(200) -- the message prints slowly
     press(KEY.A, 1, 60)
     wait(150)

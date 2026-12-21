@@ -1767,7 +1767,7 @@ static void PopulateSpeciesFromTrainerLocation(int matchCallId, u8 *destStr)
         if (gWildMonHeaders[i].landMonsInfo)
         {
             slot = GetLandEncounterSlot();
-            species[numSpecies++] = gWildMonHeaders[i].landMonsInfo->wildPokemon[slot].species;
+            species[numSpecies++] = GetLandMonsInfoForNow(&gWildMonHeaders[i])->wildPokemon[slot].species;
         }
 
         if (gWildMonHeaders[i].waterMonsInfo)

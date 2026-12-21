@@ -4,6 +4,7 @@
 test(function()
     newgame()
     givemon(C.SPECIES_LAPRAS, 100) -- fast enough to always escape
+    kclkSet(3, 12) -- the day table, whatever the real time is
     local t = kwildTable("gJohto_Route29", "land_mons")
     expect(#t == 12, "Route 29 has a 12-slot land table")
     for _, s in ipairs(t) do
