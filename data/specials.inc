@@ -549,3 +549,6 @@ gSpecials::
 	def_special CloseDeptStoreElevatorWindow
 	def_special TrySetBattleTowerLinkType
 	def_special NameKantoRival, waitstate=1
+	def_special GetDittoTimeOfDay
+	def_special GetDittoWeekday
+	def_special GetDittoHour

@@ -15,6 +15,7 @@ static void DittoTestRunCommand(void);
 #include "cable_club.h"
 #include "clock.h"
 #include "day_night.h"
+#include "ditto_clock.h"
 #include "event_data.h"
 #include "event_object_movement.h"
 #include "event_scripts.h"
@@ -1577,6 +1578,7 @@ void CB2_NewGame(void)
 // it when the player next has control in the overworld and clears cmd. See
 // tools/ditto/test/README.md.
 EWRAM_DATA struct DittoTestMailbox gDittoTest = {0};
+extern const u8 Ditto_EventScript_ClockProbe[];
 
 // Starts a new game standing in Littleroot Town, skipping the intro and the truck.
 void CB2_DittoTestNewGame(void)
@@ -1654,6 +1656,17 @@ static void DittoTestRunCommand(void)
         break;
     case DITTO_TEST_GET_VAR:
         a[1] = VarGet(a[0]);
+        break;
+    case DITTO_TEST_SET_CLOCK:
+        gDittoClockForced = (a[0] != 0xFFFF);
+        gDittoForcedClockHours = a[0] % 168;
+        break;
+    case DITTO_TEST_ADVANCE_CLOCK:
+        if (gDittoClockForced)
+            gDittoForcedClockHours = (gDittoForcedClockHours + a[0]) % 168;
+        break;
+    case DITTO_TEST_RUN_CLOCK_SCRIPT:
+        ScriptContext_SetupScript(Ditto_EventScript_ClockProbe);
         break;
     }
     gDittoTest.cmd = 0;

@@ -29,6 +29,7 @@
 #include "constants/field_weather.h"
 #include "constants/flags.h"
 #include "constants/ditto_field_moves.h"
+#include "constants/ditto_clock.h"
 #include "constants/frontier_util.h"
 #include "constants/game_stat.h"
 #include "constants/item.h"
@@ -591,6 +592,7 @@ gStdScripts_End::
 	.include "data/scripts/trainer_battle.inc"
 	.include "data/scripts/new_game.inc"
 	.include "data/scripts/ditto_kanto_events.inc"
+	.include "data/scripts/ditto_clock.inc"
 	.include "data/scripts/hall_of_fame.inc"
 
 EventScript_WhiteOut::

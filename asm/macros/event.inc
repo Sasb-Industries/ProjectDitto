@@ -2000,3 +2000,19 @@
 	applymovement \localId, \movements, \map
 	waitmovement
 	.endm
+
+	@ Project Ditto: clock for scripts. Each puts its answer in VAR_RESULT.
+	@ gettimeofday: TIME_MORNING (4:00-9:59), TIME_DAY (10:00-17:59) or TIME_NIGHT (18:00-3:59).
+	.macro gettimeofday
+	special GetDittoTimeOfDay
+	.endm
+
+	@ getweekday: WEEKDAY_SUNDAY (0) ... WEEKDAY_SATURDAY (6), following the real calendar.
+	.macro getweekday
+	special GetDittoWeekday
+	.endm
+
+	@ gethour: 0-23.
+	.macro gethour
+	special GetDittoHour
+	.endm
