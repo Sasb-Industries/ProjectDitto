@@ -99,7 +99,7 @@ Rule: where the original games had a real in-game way to earn one, keep it. Tick
 | Moltres | Mt. Ember, as in FireRed | 2 (Sevii 1–3) |
 | Articuno | Seafoam Islands, on an ice ledge visible on the first visit and reached with Rock Climb | 4 |
 | Mewtwo | Cerulean Cave, after Indigo and the Sevii quest, and after Articuno | 4 |
-| Raikou, Entei | Burned Tower, then roam Johto | 3 |
+| Raikou, Entei | Burned Tower, where they flee. They do not roam (decided 2026-12-20): each will stand somewhere on the map, places still to be chosen by Sasha | 3 |
 | Suicune | Crystal's chase, ending at the Tin Tower | 3 |
 | Lugia | Whirl Islands with the Silver Wing | 3 |
 | Ho-Oh | Tin Tower with the Rainbow Wing | 3 |
