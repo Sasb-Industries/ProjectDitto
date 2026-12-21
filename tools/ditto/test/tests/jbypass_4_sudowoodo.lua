@@ -1,10 +1,9 @@
--- JOHTO BYPASS 4: Route 36's Sudowoodo. CURRENT BEHAVIOUR, not a decision. The claim was that
--- the player can get from Violet to Ecruteak past or round Sudowoodo. It is REFUTED: the
--- Sudowoodo object (35,9) plugs the one-tile corridor that joins the Violet half of Route 36
--- to the north exit (Route 37 and Ecruteak), and the Goldenrod half (Route 35, the National
--- Park gate) has no way to that exit. Talking to it only shows a placeholder line.
--- This test PASSES while Sudowoodo blocks. When Sasha decides question 5 in
--- docs/ditto/johto_scripting.md (and Sudowoodo is scripted for real), invert or remove it.
+-- JOHTO BYPASS 4: Route 36's Sudowoodo. The claim was that the player can get from Violet to
+-- Ecruteak past or round Sudowoodo. It is REFUTED: the Sudowoodo object (35,9) plugs the
+-- one-tile corridor that joins the Violet half of Route 36 to the north exit (Route 37 and
+-- Ecruteak), and the Goldenrod half (Route 35, the National Park gate) has no way to that exit.
+-- Without the SQUIRTBOTTLE, talking to it only makes it shake (no message, no battle). Decided:
+-- Sudowoodo stays the hard gate to Ecruteak. ja3_sudowoodo.lua proves it opens with the bottle.
 test(function()
     jbStart()
     expect(jbNoJohtoBadges(), "no Johto badge")
@@ -16,15 +15,11 @@ test(function()
     jbShot("jbypass_4_a")
     local s = keObjectAt(35, 9)
     expect(s ~= nil and s.gid == keGfx("SUDOWOODO"), "Sudowoodo stands at (35,9) on the first visit")
-    -- A: talk to it
+    -- A: talk to it (no SQUIRTBOTTLE): it shakes, and the player has control straight away
     face(KEY.LEFT); interact()
-    wait(60)
-    local msg = keMessage()
-    log("Sudowoodo says: " .. msg:gsub("\n", " / "))
+    wait(120)
     jbShot("jbypass_4_talk")
-    expect(msg ~= "", "talking to Sudowoodo opens a message")
-    dismiss()
-    wait(30)
+    expect(hascontrol() and not ktrInBattle(), "talking to Sudowoodo without the bottle opens nothing (" .. where() .. ")")
     expect(at(C.MAP_ROUTE_36, 36, 9) and hascontrol(), "no battle starts; the player is still at (36,9) (" .. where() .. ")")
     expect(keObjectAt(35, 9) ~= nil, "and Sudowoodo has not moved")
     -- walking into it, and every other way round, fails
