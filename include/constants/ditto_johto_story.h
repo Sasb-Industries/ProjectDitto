@@ -48,6 +48,20 @@
 // ---- Area 2: Ruins of Alph, Union Cave, Azalea, Ilex Forest (flags 56-95, vars 37-39) ----
 
 // ---- Area 3: Goldenrod, Day-Care, Sudowoodo (flags 96-155, vars 40-43 and 70-72) ----
+// Whitney's gym.
+#define FLAG_JOHTO_STORY_GOT_TM45_ATTRACT         JOHTO_STORY_FLAG(96)   // Whitney's TM45 given
+#define VAR_JOHTO_WHITNEY_SCENE                   JOHTO_STORY_VAR(40)    // 1 = Whitney is crying after the battle (cleared by the (8,5) trigger)
+// Floria, the SquirtBottle and Route 36.
+#define FLAG_JOHTO_STORY_MET_FLORIA               JOHTO_STORY_FLAG(97)   // Crystal's EVENT_MET_FLORIA (talked to her on Route 36)
+#define FLAG_JOHTO_STORY_TALKED_TO_FLORIA_SHOP    JOHTO_STORY_FLAG(98)   // EVENT_TALKED_TO_FLORIA_AT_FLOWER_SHOP
+#define FLAG_JOHTO_STORY_GOT_SQUIRT_BOTTLE        JOHTO_STORY_FLAG(99)   // the teacher's SquirtBottle given
+#define FLAG_JOHTO_STORY_GOT_ROUTE_36_GIFT        JOHTO_STORY_FLAG(100)  // the Rock Smash man's substitute gift
+#define FLAG_JOHTO_STORY_MET_ARTHUR               JOHTO_STORY_FLAG(101)  // Arthur of Thursday
+#define FLAG_JOHTO_STORY_GOT_HARD_STONE           JOHTO_STORY_FLAG(102)
+// Suicune on Route 36: VAR_JOHTO_SUICUNE_CHASE steps. Crystal's order is Route 42, Route 36, Cianwood, Tin Tower.
+// The shared var is not agreed between areas yet: these two values are area 3's reading of it.
+#define JOHTO_SUICUNE_SEEN_ON_ROUTE_42            1   // area 6 writes this; area 3's Route 36 trigger waits for it
+#define JOHTO_SUICUNE_SEEN_ON_ROUTE_36            2   // area 3 writes this; area 5's Cianwood scene waits for it
 
 // ---- Area 3b: National Park and the Bug-Catching Contest (flags 481-500, vars 62-63 and 73-75) ----
 

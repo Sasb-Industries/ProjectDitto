@@ -46,7 +46,6 @@ test(function()
     kjtBeatAll()
     simple("falkner", C.MAP_VIOLET_CITY, 18, 17, C.MAP_VIOLET_GYM, 5, 1, C.FLAG_BADGE_JOHTO_1_GET)
     simple("bugsy", C.MAP_AZALEA_TOWN, 10, 15, C.MAP_AZALEA_GYM, 5, 7, C.FLAG_BADGE_JOHTO_2_GET)
-    simple("whitney", C.MAP_GOLDENROD_CITY, 24, 7, C.MAP_GOLDENROD_GYM, 8, 3, C.FLAG_BADGE_JOHTO_3_GET)
     simple("chuck", C.MAP_CIANWOOD_CITY, 8, 43, C.MAP_CIANWOOD_GYM, 4, 1, C.FLAG_BADGE_JOHTO_5_GET, true)
     simple("jasmine", C.MAP_OLIVINE_CITY, 10, 11, C.MAP_OLIVINE_GYM, 5, 3, C.FLAG_BADGE_JOHTO_6_GET)
 

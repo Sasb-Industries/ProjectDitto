@@ -1048,6 +1048,15 @@ class Importer:
                 seen[tile] = o
             final.append(o)
         objects = final
+        # A hand script may need to name an object ("local_id": "LOCALID_<MAP>_<WHO>" in map.json). The
+        # objects are rebuilt on every run, so carry each id over to the object with the same script.
+        kept_ids = {}
+        for o in mj.get("object_events") or []:
+            if o.get("local_id") and not o["local_id"].endswith("_NURSE"):
+                kept_ids.setdefault(o.get("script"), o["local_id"])
+        for o in objects:
+            if "local_id" not in o and o["script"] in kept_ids:
+                o["local_id"] = kept_ids.pop(o["script"])
 
         for a in cf.scenes:
             header.append(f"@ Crystal scene script not ported (story state): {', '.join(a)}")
