@@ -82,3 +82,24 @@ function ja2TalkFrom(x, y, dir, shotname)
     face(dir); interact()
     return ja2Read(shotname)
 end
+
+-- Warps beside an object, faces it and talks; returns the first message (closed afterwards).
+function ja2WarpTalk(mapConst, x, y, dir, shotname)
+    warp(mapConst, x, y)
+    wait(20)
+    face(dir); interact()
+    return ja2Read(shotname, 90)
+end
+
+-- Presses A through a whole conversation, returning every distinct message seen.
+function ja2ReadAll(maxPages)
+    local seen, last = {}, ""
+    for _ = 1, (maxPages or 14) do
+        wait(70)
+        local m = keMessage()
+        if m ~= last and m ~= "" then seen[#seen + 1] = m; last = m end
+        if hascontrol() then break end
+        hold(KEY.A, 4)
+    end
+    return table.concat(seen, " || ")
+end
