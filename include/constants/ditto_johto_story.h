@@ -67,13 +67,15 @@
 #define FLAG_JOHTO_A2_SOLVED_OMANYTE_PUZZLE     JOHTO_STORY_FLAG(74)
 #define FLAG_JOHTO_A2_SOLVED_AERODACTYL_PUZZLE  JOHTO_STORY_FLAG(75)
 #define FLAG_JOHTO_A2_MET_RUINS_SCIENTIST       JOHTO_STORY_FLAG(76)  // talked to the scientist outside the Ruins
-#define FLAG_JOHTO_A2_GOT_ELIXER_PRIZE          JOHTO_STORY_FLAG(77)  // spare
+#define FLAG_JOHTO_A2_MADE_UNOWN_APPEAR         JOHTO_STORY_FLAG(77)  // Crystal EVENT_MADE_UNOWN_APPEAR_IN_RUINS: the Inner Chamber scene is done
+#define FLAG_JOHTO_A2_TALKED_TO_RUINS_COWARD    JOHTO_STORY_FLAG(78)  // Crystal EVENT_TALKED_TO_RUINS_COWARD (the tourist fisherman outside)
 // Reads area 1's Togepi-egg flag (FLAG_JOHTO_A1_GOT_TOGEPI_EGG, JOHTO_STORY_FLAG(20)) by value, so this area builds before area 1 merges.
 #define FLAG_JOHTO_A2_READS_A1_GOT_TOGEPI_EGG   JOHTO_STORY_FLAG(20)
 // A daily flag (Emerald's DAILY_FLAGS block, cleared when the in-game day changes; costs no save space):
 // Crystal's ENGINE_UNION_CAVE_LAPRAS, the Friday Lapras was met today.
 #define FLAG_DAILY_JOHTO_A2_UNION_CAVE_LAPRAS   (DAILY_FLAGS_START + 0x3E)
 #define VAR_JOHTO_A2_AZALEA_SCENE               JOHTO_STORY_VAR(38)  // 0 nothing, 1 SILVER waits at Azalea's west edge (set when the Well is cleared), 2 fought
+#define VAR_JOHTO_A2_RUINS_SCENE                JOHTO_STORY_VAR(39)  // 1: the scientist has led the player to the Research Center (its Unown Dex scene is due), 0 otherwise
 #define VAR_JOHTO_A2_FARFETCHD_POS              JOHTO_STORY_VAR(37)  // Crystal wFarfetchdPosition: 1-10 (0: not placed yet)
 
 // ---- Area 3: Goldenrod, Day-Care, Sudowoodo (flags 96-155, vars 40-43 and 70-72) ----

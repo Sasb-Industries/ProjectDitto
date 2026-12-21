@@ -21,6 +21,7 @@ Route32_OnTransition_Friday::
 @ Crystal's Route32CooltrainerMStopsYouScene: until the Egg has been fetched in Violet (Crystal ends the scene when
 @ Elm's aide gives it) he stops the player at (18,8) and walks them back toward VIOLET CITY.
 Route32_CooltrainerMStopsYouScene::
+	setvar VAR_TEMP_0, 1
 	goto_if_set FLAG_JOHTO_A2_READS_A1_GOT_TOGEPI_EGG, Route32_CooltrainerMStopsYouScene_Done
 	lockall
 	applymovement Route32_Obj_Cooltrainer, Common_Movement_FaceLeft
@@ -78,6 +79,7 @@ Route32_NoRoom::
 
 @ Crystal's offer scene (7,71): once, after the Egg, the SLOWPOKETAIL salesman asks the player to buy one.
 Route32_WannaBuyASlowpokeTailScript::
+	setvar VAR_TEMP_0, 1
 	goto_if_unset FLAG_JOHTO_A2_READS_A1_GOT_TOGEPI_EGG, Route32_WannaBuyASlowpokeTailScript_Done
 	goto_if_set FLAG_JOHTO_A2_SLOWPOKETAIL_OFFERED, Route32_WannaBuyASlowpokeTailScript_Done
 	lockall
