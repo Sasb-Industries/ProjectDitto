@@ -1564,3 +1564,131 @@ static const u8 sOldSeaMapDesc[] = _(
     "A faded sea chart\n"
     "that shows the way\n"
     "to a certain island.");
+
+// Project Ditto: Johto
+static const u8 sTM51Desc[] = _(
+    "Hurls mud in the\n"
+    "foe's face to lower\n"
+    "its accuracy.");
+
+static const u8 sTM52Desc[] = _(
+    "Slashes the foe.\n"
+    "Power grows with\n"
+    "each hit in a row.");
+
+static const u8 sTM53Desc[] = _(
+    "A powerful punch\n"
+    "that always\n"
+    "confuses the foe.");
+
+static const u8 sTM54Desc[] = _(
+    "A chilling gust\n"
+    "that hurts and\n"
+    "slows the foes.");
+
+static const u8 sTM55Desc[] = _(
+    "Strikes the foe\n"
+    "with a blast of\n"
+    "breath. May paralyze.");
+
+static const u8 sTM56Desc[] = _(
+    "A ramming attack.\n"
+    "May make the foe\n"
+    "flinch.");
+
+static const u8 sSquirtBottleDesc[] = _(
+    "A bottle used for\n"
+    "watering plants.");
+
+static const u8 sSecretPotionDesc[] = _(
+    "Fully heals any\n"
+    "POKéMON.");
+
+static const u8 sClearBellDesc[] = _(
+    "Makes a gentle\n"
+    "ringing.");
+
+static const u8 sSilverWingDesc[] = _(
+    "A strange, silver-\n"
+    "colored feather.");
+
+static const u8 sRainbowWingDesc[] = _(
+    "A mystical, rainbow-\n"
+    "colored feather.");
+
+static const u8 sGsBallDesc[] = _(
+    "The mysterious\n"
+    "BALL.");
+
+static const u8 sMysteryEggDesc[] = _(
+    "An EGG obtained\n"
+    "from MR. POKéMON.");
+
+static const u8 sRedScaleDesc[] = _(
+    "A scale from the\n"
+    "red GYARADOS.");
+
+static const u8 sLostItemDesc[] = _(
+    "The POKé DOLL lost\n"
+    "by the COPYCAT.");
+
+static const u8 sMachinePartDesc[] = _(
+    "A machine part for\n"
+    "the POWER PLANT.");
+
+static const u8 sBlueCardDesc[] = _(
+    "Card to save\n"
+    "points.");
+
+static const u8 sPassDesc[] = _(
+    "A ticket for the\n"
+    "MAGNET TRAIN.");
+
+static const u8 sRedApricornDesc[] = _(
+    "A red APRICORN.");
+
+static const u8 sBlueApricornDesc[] = _(
+    "A blue APRICORN.");
+
+static const u8 sYellowApricornDesc[] = _(
+    "A yellow APRICORN.");
+
+static const u8 sGreenApricornDesc[] = _(
+    "A green APRICORN.");
+
+static const u8 sWhiteApricornDesc[] = _(
+    "A white APRICORN.");
+
+static const u8 sBlackApricornDesc[] = _(
+    "A black APRICORN.");
+
+static const u8 sPinkApricornDesc[] = _(
+    "A pink APRICORN.");
+
+static const u8 sLevelBallDesc[] = _(
+    "A BALL for lower-\n"
+    "level POKéMON.");
+
+static const u8 sLureBallDesc[] = _(
+    "A BALL for POKéMON\n"
+    "hooked by a ROD.");
+
+static const u8 sMoonBallDesc[] = _(
+    "A BALL for MOON\n"
+    "STONE evolvers.");
+
+static const u8 sFriendBallDesc[] = _(
+    "A BALL that makes\n"
+    "POKéMON friendly.");
+
+static const u8 sFastBallDesc[] = _(
+    "A BALL for catch-\n"
+    "ing fast POKéMON.");
+
+static const u8 sHeavyBallDesc[] = _(
+    "A BALL for catch-\n"
+    "ing heavy POKéMON.");
+
+static const u8 sLoveBallDesc[] = _(
+    "For catching the\n"
+    "opposite gender.");

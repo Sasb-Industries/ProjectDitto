@@ -53,6 +53,15 @@
     F(SNATCH) \
     F(OVERHEAT)
 
+// Project Ditto: Johto's gym TMs and Headbutt, TM51-TM56. Their items are not contiguous with TM01-TM50 (see items.h).
+#define FOREACH_TM_JOHTO(F) \
+    F(MUD_SLAP) \
+    F(FURY_CUTTER) \
+    F(DYNAMIC_PUNCH) \
+    F(ICY_WIND) \
+    F(DRAGON_BREATH) \
+    F(HEADBUTT)
+
 #define FOREACH_HM(F) \
     F(CUT) \
     F(FLY) \
@@ -68,6 +77,7 @@
 
 #define FOREACH_TMHM(F) \
     FOREACH_TM(F) \
+    FOREACH_TM_JOHTO(F) \
     FOREACH_HM(F)
 
 #endif

@@ -70,14 +70,14 @@ function talkto(nx, ny)
     return false
 end
 
--- How many of an item are in the TM/HM pocket (SaveBlock1 0x690, 64 slots; quantities
+-- How many of an item are in the TM/HM pocket (SaveBlock1 0x6E8, 67 slots; quantities
 -- are XORed with the low half of SaveBlock2's encryption key at 0xAC).
 function hmcount(item)
     local sb1 = emu:read32(SYM.gSaveBlock1Ptr)
     local key = emu:read32(emu:read32(SYM.gSaveBlock2Ptr) + 0xAC) & 0xFFFF
     local n = 0
-    for i = 0, 63 do
-        local a = sb1 + 0x690 + i * 4
+    for i = 0, 66 do
+        local a = sb1 + 0x6E8 + i * 4
         if emu:read16(a) == item then n = n + (emu:read16(a + 2) ~ key) end
     end
     return n

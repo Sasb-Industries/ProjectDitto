@@ -379,7 +379,7 @@ static u16 GetRandomAlternateMove(u8 monId)
                 }
                 while (!shouldUseMove);
 
-                move = ItemIdToBattleMoveId(ITEM_TM01 + id);
+                move = ItemIdToBattleMoveId(TMHM_INDEX_TO_ITEM(id));
                 shouldUseMove = TRUE;
 
                 if (numLearnsetMoves <= MAX_MON_MOVES)

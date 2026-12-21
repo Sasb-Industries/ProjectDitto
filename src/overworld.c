@@ -4,9 +4,13 @@
 #include "item.h"
 #include "string_util.h"
 #include "script_pokemon_util.h"
+#include "ditto_balls.h"
+#include "pokemon.h"
+#include "constants/battle.h"
 #include "constants/items.h"
 #include "constants/moves.h"
 static void DittoTestRunCommand(void);
+extern const u8 DittoTest_EventScript_WildBattle[];
 #endif
 #include "battle_pyramid.h"
 #include "battle_setup.h"
@@ -1657,6 +1661,39 @@ static void DittoTestRunCommand(void)
     case DITTO_TEST_GET_VAR:
         a[1] = VarGet(a[0]);
         break;
+    case DITTO_TEST_WILD_BATTLE:
+    {
+        u32 status = STATUS1_SLEEP_TURN(5);
+        u32 hp = 1;
+
+        CreateScriptedWildMon(a[0], a[1], ITEM_NONE);
+        SetMonData(&gEnemyParty[0], MON_DATA_STATUS, &status);
+        SetMonData(&gEnemyParty[0], MON_DATA_HP, &hp);
+        gDittoFishingBattle = a[2] != 0;
+        ScriptContext_SetupScript(DittoTest_EventScript_WildBattle);
+        break;
+    }
+    case DITTO_TEST_READ_MON:
+        a[1] = GetMonData(&gPlayerParty[a[0]], MON_DATA_SPECIES);
+        a[2] = GetMonData(&gPlayerParty[a[0]], MON_DATA_POKEBALL);
+        a[3] = GetMonData(&gPlayerParty[a[0]], MON_DATA_FRIENDSHIP);
+        a[4] = GetMonData(&gPlayerParty[a[0]], MON_DATA_LEVEL);
+        a[5] = GetMonData(&gPlayerParty[a[0]], MON_DATA_HP);
+        break;
+    case DITTO_TEST_READ_MOVES:
+        for (i = 0; i < MAX_MON_MOVES; i++)
+            a[1 + i] = GetMonData(&gPlayerParty[a[0]], MON_DATA_MOVE1 + i);
+        break;
+    case DITTO_TEST_SET_MON_LEVEL:
+    {
+        u32 exp = gExperienceTables[gSpeciesInfo[GetMonData(&gPlayerParty[a[0]], MON_DATA_SPECIES)].growthRate][a[1]];
+        u8 lvl = a[1];
+
+        SetMonData(&gPlayerParty[a[0]], MON_DATA_EXP, &exp);
+        SetMonData(&gPlayerParty[a[0]], MON_DATA_LEVEL, &lvl);
+        CalculateMonStats(&gPlayerParty[a[0]]);
+        break;
+    }
     case DITTO_TEST_SET_CLOCK:
         gDittoClockForced = (a[0] != 0xFFFF);
         gDittoForcedClockHours = a[0] % 168;
