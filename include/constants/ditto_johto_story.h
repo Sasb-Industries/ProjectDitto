@@ -47,7 +47,9 @@
 
 // ---- Area 2: Ruins of Alph, Union Cave, Azalea, Ilex Forest (flags 56-95, vars 37-39) ----
 
-// ---- Area 3: Goldenrod, Day-Care, National Park, Sudowoodo (flags 96-155, vars 40-43) ----
+// ---- Area 3: Goldenrod, Day-Care, Sudowoodo (flags 96-155, vars 40-43 and 70-72) ----
+
+// ---- Area 3b: National Park and the Bug-Catching Contest (flags 481-500, vars 62-63 and 73-75) ----
 
 // ---- Area 4: Ecruteak, Burned Tower, Routes 37-39 (flags 156-195, vars 44-46) ----
 
