@@ -70,6 +70,14 @@
 #define FLAG_JOHTO_STORY_MET_MONICA                 JOHTO_STORY_FLAG(208) // Route 40: Monica of Monday has been met
 #define FLAG_JOHTO_STORY_GOT_SHARP_BEAK             JOHTO_STORY_FLAG(209) // Monica's gift
 #define FLAG_JOHTO_STORY_TIM_TRADE_DONE             JOHTO_STORY_FLAG(210) // Olivine: Tim's trade (Krabby for Voltorb)
+// Mania's Shuckle "was given today" is a daily flag (an unused one, cleared each day like Crystal's ENGINE_GOT_SHUCKIE_TODAY)
+#define FLAG_DITTO_GOT_SHUCKIE_TODAY                FLAG_UNUSED_0x95E
+// Results of special DittoManiaCheckShuckle (Crystal's SHUCKIE_* constants)
+#define SHUCKIE_WRONG_MON  0
+#define SHUCKIE_REFUSED    1
+#define SHUCKIE_HAPPY      2
+#define SHUCKIE_FAINTED    3
+#define SHUCKIE_RETURNED   4
 // Vars: 47 and 48 are the two scenes; 79-81 are free.
 #define VAR_JOHTO_OLIVINE_RIVAL_SCENE               JOHTO_STORY_VAR(47)  // Olivine City rival: 0 waiting at (13,12)/(13,13), 1 seen
 #define VAR_JOHTO_CIANWOOD_SCENE                    JOHTO_STORY_VAR(48)  // Cianwood Suicune and Eusine: 0 not yet, 1 armed (the Burned Tower or Route 36 sets it), 2 done

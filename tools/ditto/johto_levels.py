@@ -69,7 +69,7 @@ STAGE_MAPS = {
         "IlexForest", "IlexForestAzaleaGate", "Route34", "Route34IlexForestGate", "GoldenrodCity", "Goldenrod*",
         "DayCare", "Route35", "Route35GoldenrodGate", "Route35NationalParkGate", "NationalPark",
         "NationalParkBugContest", "Route36", "Route36NationalParkGate", "Route36RuinsOfAlphGate",
-        "RadioTower*", "MoveDeletersHouse", "ManiasHouse", "DayOfWeekSiblingsHouse",
+        "RadioTower*", "MoveDeletersHouse", "DayOfWeekSiblingsHouse",
     ],
     "morty": [
         "Route37", "Route38", "Route38EcruteakGate", "Route39", "Route39Barn", "Route39Farmhouse",
@@ -80,7 +80,7 @@ STAGE_MAPS = {
         "OlivineCity", "OlivineCafe", "OlivineGoodRodHouse", "OlivineHouseBeta", "OlivineLighthouse*",
         "OlivineMart", "OlivinePokecenter1F", "OlivinePort", "OlivinePortPassage", "OlivinePunishmentSpeechHouse",
         "OlivineTimsHouse", "Route40", "Route40BattleTowerGate", "Route41", "CianwoodCity", "Cianwood*",
-        "WhirlIsland*", "PokeSeersHouse",
+        "WhirlIsland*", "PokeSeersHouse", "ManiasHouse",
     ],
     "jasmine": ["OlivineGym"],
     "pryce": [
