@@ -612,6 +612,14 @@ void CompactItemsInBagPocket(struct BagPocket *bagPocket)
     }
 }
 
+// Project Ditto: TM51-TM56 have ids after HM11 but belong between TM50 and HM01 in the TM/HM pocket.
+static u16 GetBagSortKey(u16 itemId)
+{
+    if (IS_TMHM_ITEM(itemId))
+        return ITEM_TO_TMHM_INDEX(itemId);
+    return itemId;
+}
+
 void SortBerriesOrTMHMs(struct BagPocket *bagPocket)
 {
     u16 i, j;
@@ -624,7 +632,7 @@ void SortBerriesOrTMHMs(struct BagPocket *bagPocket)
             {
                 if (GetBagItemQuantity(&bagPocket->itemSlots[j].quantity) == 0)
                     continue;
-                if (bagPocket->itemSlots[i].itemId <= bagPocket->itemSlots[j].itemId)
+                if (GetBagSortKey(bagPocket->itemSlots[i].itemId) <= GetBagSortKey(bagPocket->itemSlots[j].itemId))
                     continue;
             }
             SwapItemSlots(&bagPocket->itemSlots[i], &bagPocket->itemSlots[j]);

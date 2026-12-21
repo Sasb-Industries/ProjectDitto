@@ -86,6 +86,7 @@ u8 GetItemSecondaryId(u16 itemId);
  * }; */
 #define ENUM_TM(id) CAT(ITEM_TM_, id),
 #define ENUM_HM(id) CAT(ITEM_HM_, id),
+#define ENUM_TM_JOHTO(id) CAT(ITEM_TM_, id),
 enum
 {
     ENUM_TM_START_ = ITEM_TM01 - 1,
@@ -94,7 +95,15 @@ enum
     ENUM_HM_START_ = ITEM_HM01 - 1,
     FOREACH_HM(ENUM_HM)
 };
+
+// Project Ditto: TM51-TM56 are ITEM_TM_MUD_SLAP... with ids from ITEM_TM51
+enum
+{
+    ENUM_TM_JOHTO_START_ = ITEM_TM51 - 1,
+    FOREACH_TM_JOHTO(ENUM_TM_JOHTO)
+};
 #undef ENUM_TM
 #undef ENUM_HM
+#undef ENUM_TM_JOHTO
 
 #endif // GUARD_ITEM_H

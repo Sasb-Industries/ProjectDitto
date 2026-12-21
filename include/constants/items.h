@@ -409,6 +409,48 @@ enum {
     ITEM_MAGMA_EMBLEM,
     ITEM_OLD_SEA_MAP,
 
+    // Project Ditto: Johto. Ids are appended so that no earlier item id moves.
+    // The new TMs are contiguous with each other but not with TM01-TM50 (HM01-HM11 sit between);
+    // use ITEM_TO_TMHM_INDEX / TMHM_INDEX_TO_ITEM, never ITEM_TM01 + n, for a learnset index.
+    ITEM_TM51, // Mud-Slap
+    ITEM_TM52, // Fury Cutter
+    ITEM_TM53, // DynamicPunch
+    ITEM_TM54, // Icy Wind
+    ITEM_TM55, // DragonBreath
+    ITEM_TM56, // Headbutt
+
+    // Johto key items (Crystal's names in parentheses where they differ)
+    ITEM_SQUIRT_BOTTLE,
+    ITEM_SECRET_POTION, // SecretPotion
+    ITEM_CLEAR_BELL,
+    ITEM_SILVER_WING,
+    ITEM_RAINBOW_WING,
+    ITEM_GS_BALL,
+    ITEM_MYSTERY_EGG,
+    ITEM_RED_SCALE,
+    ITEM_LOST_ITEM,
+    ITEM_MACHINE_PART,
+    ITEM_BLUE_CARD,
+    ITEM_PASS, // the Magnet Train pass
+
+    // Apricorns (Items pocket)
+    ITEM_RED_APRICORN,
+    ITEM_BLUE_APRICORN,
+    ITEM_YELLOW_APRICORN,
+    ITEM_GREEN_APRICORN,
+    ITEM_WHITE_APRICORN,
+    ITEM_BLACK_APRICORN,
+    ITEM_PINK_APRICORN,
+
+    // Kurt's balls (Poké Balls pocket). Not contiguous with the Emerald balls: see IS_BALL_ITEM.
+    ITEM_LEVEL_BALL,
+    ITEM_LURE_BALL,
+    ITEM_MOON_BALL,
+    ITEM_FRIEND_BALL,
+    ITEM_FAST_BALL,
+    ITEM_HEAVY_BALL,
+    ITEM_LOVE_BALL,
+
     ITEMS_COUNT
 };
 
@@ -418,6 +460,11 @@ enum {
 
 #define FIRST_BALL ITEM_MASTER_BALL
 #define LAST_BALL  ITEM_PREMIER_BALL
+#define FIRST_JOHTO_BALL ITEM_LEVEL_BALL
+#define LAST_JOHTO_BALL  ITEM_LOVE_BALL
+#define IS_JOHTO_BALL_ITEM(id) ((id) >= FIRST_JOHTO_BALL && (id) <= LAST_JOHTO_BALL)
+// Any Poké Ball: Emerald's twelve (ids 1-12) or Kurt's seven
+#define IS_BALL_ITEM(id) (((id) >= FIRST_BALL && (id) <= LAST_BALL) || IS_JOHTO_BALL_ITEM(id))
 
 #define FIRST_MAIL_INDEX ITEM_ORANGE_MAIL
 
@@ -447,8 +494,21 @@ enum {
 #define ITEM_TO_MAIL(itemId) ((itemId) - FIRST_MAIL_INDEX)
 #define MAIL_NONE 0xFF
 
-#define NUM_TECHNICAL_MACHINES 50
+#define NUM_TECHNICAL_MACHINES 56
 #define NUM_HIDDEN_MACHINES    11
+
+#define NUM_TECHNICAL_MACHINES_EMERALD 50 // TM01-TM50; TM51-TM56 are the Johto TMs (ITEM_TM51...)
+
+// A TM or HM item id is in one of three ranges; the learnset bit / move table index runs TM01-TM56 then HM01-HM11.
+#define IS_HM_ITEM(id)  ((id) >= ITEM_HM01 && (id) < ITEM_HM01 + NUM_HIDDEN_MACHINES)
+#define IS_TM_ITEM(id)  (((id) >= ITEM_TM01 && (id) < ITEM_TM01 + NUM_TECHNICAL_MACHINES_EMERALD) || ((id) >= ITEM_TM51 && (id) <= ITEM_TM56))
+#define IS_TMHM_ITEM(id) (IS_TM_ITEM(id) || IS_HM_ITEM(id))
+// TM number shown in the bag (1-56) or HM number (1-11)
+#define TM_ITEM_TO_NUMBER(id) ((id) >= ITEM_TM51 ? (id) - ITEM_TM51 + 51 : (id) - ITEM_TM01 + 1)
+#define HM_ITEM_TO_NUMBER(id) ((id) - ITEM_HM01 + 1)
+// Learnset/move-table index of a TM/HM item, and back
+#define ITEM_TO_TMHM_INDEX(id) (IS_HM_ITEM(id) ? NUM_TECHNICAL_MACHINES + ((id) - ITEM_HM01) : TM_ITEM_TO_NUMBER(id) - 1)
+#define TMHM_INDEX_TO_ITEM(i) ((i) >= NUM_TECHNICAL_MACHINES ? ITEM_HM01 + ((i) - NUM_TECHNICAL_MACHINES) : ((i) >= NUM_TECHNICAL_MACHINES_EMERALD ? ITEM_TM51 + ((i) - NUM_TECHNICAL_MACHINES_EMERALD) : ITEM_TM01 + (i)))
 
 #define MAX_BAG_ITEM_CAPACITY  99
 #define MAX_PC_ITEM_CAPACITY   999

@@ -2040,9 +2040,9 @@ static u8 CanMonLearnTMTutor(struct Pokemon *mon, u16 item, u8 tutor)
     if (GetMonData(mon, MON_DATA_IS_EGG))
         return CANNOT_LEARN_MOVE_IS_EGG;
 
-    if (item >= ITEM_TM01)
+    if (IS_TMHM_ITEM(item))
     {
-        if (!CanMonLearnTMHM(mon, item - ITEM_TM01))
+        if (!CanMonLearnTMHM(mon, ITEM_TO_TMHM_INDEX(item)))
             return CANNOT_LEARN_MOVE;
         else
             move = ItemIdToBattleMoveId(item);
@@ -4697,8 +4697,8 @@ void ItemUseCB_PPUp(u8 taskId, TaskFunc task)
 
 u16 ItemIdToBattleMoveId(u16 item)
 {
-    u16 tmNumber = item - ITEM_TM01;
-    return sTMHMMoves[tmNumber];
+    // Project Ditto: TM51-TM56 are not contiguous with the rest, so go through the index.
+    return sTMHMMoves[ITEM_TO_TMHM_INDEX(item)];
 }
 
 bool8 IsMoveHm(u16 move)
@@ -4785,7 +4785,7 @@ static void Task_LearnedMove(u8 taskId)
     if (move[1] == 0)
     {
         AdjustFriendship(mon, FRIENDSHIP_EVENT_LEARN_TMHM);
-        if (item < ITEM_HM01)
+        if (!IS_HM_ITEM(item))
             RemoveBagItem(item, 1);
     }
     GetMonNickname(mon, gStringVar1);
