@@ -75,6 +75,7 @@ Humans edit maps in Porymap (open this folder as the project). Agents edit the s
 Our own tooling goes in `tools/ditto/` and is written in Python (needs Pillow).
 
 - `render_map.py <MapName> out.png [--grid] [--collision] [--scale N]` draws a map as the game would, with warps in blue and NPCs in yellow. Use it to look at a map before and after editing it; `--grid` gives tile coordinates for placing events.
+- `render_world.py <SeedMap> out.png [--px N] [--json f]` stitches a region's outdoor maps into one overhead picture by following map connections (seeds: `LittlerootTown`, `PalletTown`, `NewBarkTown`). `render_route_map.py` puts the three on one canvas and draws the story route, gyms, links and gates over them (`docs/ditto/overview/world_route.jpg`); its `LEGS`, `GYMS` and `GATES` tables are edited by hand when the route changes.
 - `import_frlg.py <pokefirered checkout>` imports the Kanto mainland; `import_frlg_wild.py` adds its wild Pokémon. See below.
 - `import_crystal.py <pokecrystal checkout>` imports Johto. See below.
 - `convert_crystal_music.py <pokecrystal checkout>` converts Crystal's 102 songs to GBA songs (`MUS_GSC_*`, in `sound/songs/gsc/`) in their original Game Boy sound, and writes `crystal_music_map.json`. Run it before `import_crystal.py`, which reads that file.

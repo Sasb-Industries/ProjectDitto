@@ -19,6 +19,8 @@ Other files to read before working:
 
 ## Where we are
 
+**For the group:** [overview/README.md](overview/README.md) is a plain-language review document (written 2026-12-20) listing every decision and change with its build status, the story, the region links, and an overhead map of the whole route. Regenerate the map with `tools/ditto/render_world.py` and `render_route_map.py`; update the document when decisions change.
+
 **Phase 1, the route skeleton, is done and on `main`.** The whole story route can be walked with placeholders: three regions joined on foot, every gate, the new HMs, placeholder gym leaders and HM givers, a placeholder railway, and 36 in-game tests.
 
 **Phase 2, Kanto's first-visit content, is in progress.** The data and placement half is done and on `main` (merged from `kanto-content` on 2026-12-19). The hand-scripting half has not started.
