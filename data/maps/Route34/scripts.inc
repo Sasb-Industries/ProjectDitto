@@ -1,9 +1,157 @@
+@ Hand-written (Project Ditto, Johto area 3): the Day-Care's front yard and Officer Keith.
+@ Crystal's callback (Route34EggCheckCallback): the man stands out here only while an egg is waiting
+@ (FLAG_PENDING_DAYCARE_EGG), and each Pokémon left in care is seen in the yard.
+Route34_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, Route34_OnTransition
+	.byte 0
+
+Route34_OnTransition:
+	setflag FLAG_JOHTO_HIDE_DAY_CARE_MAN_ON_ROUTE_34
+	setflag FLAG_JOHTO_HIDE_DAY_CARE_MON_1
+	setflag FLAG_JOHTO_HIDE_DAY_CARE_MON_2
+	specialvar VAR_RESULT, GetDaycareState
+	goto_if_eq VAR_RESULT, DAYCARE_NO_MONS, Route34_OnTransition_Done
+	clearflag FLAG_JOHTO_HIDE_DAY_CARE_MON_1
+	goto_if_ge VAR_RESULT, DAYCARE_TWO_MONS, Route34_OnTransition_TwoMons
+	goto_if_eq VAR_RESULT, DAYCARE_EGG_WAITING, Route34_OnTransition_TwoMons
+	goto Route34_OnTransition_Done
+
+Route34_OnTransition_TwoMons:
+	clearflag FLAG_JOHTO_HIDE_DAY_CARE_MON_2
+Route34_OnTransition_Done:
+	goto_if_unset FLAG_PENDING_DAYCARE_EGG, Route34_OnTransition_End
+	clearflag FLAG_JOHTO_HIDE_DAY_CARE_MAN_ON_ROUTE_34
+Route34_OnTransition_End:
+	end
+
+@ Gramps outside with an egg: asks, gives it (Emerald's egg engine), then walks back into the house.
+Route34_DayCareManScript_Outside::
+	lock
+	faceplayer
+	msgbox Route117_Text_DoYouWantEgg, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, Route34_DayCareMan_AcceptEgg
+	msgbox Route117_Text_IWillKeepDoYouWantIt, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, Route34_DayCareMan_AcceptEgg
+	msgbox Route117_Text_IllKeepIt, MSGBOX_DEFAULT
+	clearflag FLAG_PENDING_DAYCARE_EGG
+	special RejectEggFromDayCare
+	goto Route34_DayCareMan_WalkBack
+	end
+
+Route34_DayCareMan_AcceptEgg::
+	specialvar VAR_RESULT, CalculatePlayerPartyCount
+	goto_if_ne VAR_RESULT, PARTY_SIZE, Route34_DayCareMan_ReceiveEgg
+	msgbox Route117_Text_YouHaveNoRoomForIt, MSGBOX_DEFAULT
+	release
+	end
+
+Route34_DayCareMan_ReceiveEgg::
+	message Route117_Text_ReceivedEgg
+	playfanfare MUS_LEVEL_UP
+	waitfanfare
+	waitbuttonpress
+	msgbox Route117_Text_TakeGoodCareOfIt, MSGBOX_DEFAULT
+	special GiveEggFromDaycare
+	clearflag FLAG_PENDING_DAYCARE_EGG
+	goto Route34_DayCareMan_WalkBack
+	end
+
+Route34_DayCareMan_WalkBack::
+	closemessage
+	specialvar VAR_RESULT, GetPlayerFacingDirection
+	goto_if_eq VAR_RESULT, DIR_EAST, Route34_DayCareMan_WalkAround
+	applymovement LOCALID_ROUTE34_DAY_CARE_MAN, Route34_Movement_ManWalksBackInside
+	waitmovement 0
+	playse SE_EXIT
+	setflag FLAG_JOHTO_HIDE_DAY_CARE_MAN_ON_ROUTE_34
+	removeobject LOCALID_ROUTE34_DAY_CARE_MAN
+	release
+	end
+
+Route34_DayCareMan_WalkAround::
+	applymovement LOCALID_ROUTE34_DAY_CARE_MAN, Route34_Movement_ManWalksBackInsideAroundPlayer
+	waitmovement 0
+	playse SE_EXIT
+	setflag FLAG_JOHTO_HIDE_DAY_CARE_MAN_ON_ROUTE_34
+	removeobject LOCALID_ROUTE34_DAY_CARE_MAN
+	release
+	end
+
+Route34_Movement_ManWalksBackInside:
+	walk_left
+	walk_left
+	walk_up
+	step_end
+
+Route34_Movement_ManWalksBackInsideAroundPlayer:
+	walk_down
+	walk_left
+	walk_left
+	walk_up
+	walk_up
+	step_end
+
+@ The Pokémon in the yard (Crystal's DayCareMon1/2): the first was left with the man, the second with the lady.
+Route34_DayCareMon1Script::
+	lock
+	faceplayer
+	special GetDaycareMonNicknames
+	msgbox Route34_Text_LeftWithMan, MSGBOX_DEFAULT
+	release
+	end
+
+Route34_DayCareMon2Script::
+	lock
+	faceplayer
+	special GetDaycareMonNicknames
+	msgbox Route34_Text_LeftWithLady, MSGBOX_DEFAULT
+	release
+	end
+
+Route34_Text_LeftWithMan:
+	.string "It's {STR_VAR_1} that was left with\n"
+	.string "the DAY-CARE MAN.$"
+
+Route34_Text_LeftWithLady:
+	.string "It's {STR_VAR_2} that was left with\n"
+	.string "the DAY-CARE LADY.$"
+
+@ Officer Keith fights only at night; by day he is on patrol.
+Route34_OfficerKeithScript::
+	lock
+	faceplayer
+	gettimeofday
+	goto_if_ne VAR_RESULT, TIME_NIGHT, Route34_OfficerKeith_Daytime
+	goto_if_defeated TRAINER_JOHTO_OFFICER_KEITH, Route34_OfficerKeith_After
+	trainerbattle_single TRAINER_JOHTO_OFFICER_KEITH, Route34_Text_OfficerKeithSeen, Route34_Text_OfficerKeithBeaten
+Route34_OfficerKeith_After::
+	msgbox Route34_Text_OfficerKeithAfter, MSGBOX_DEFAULT
+	release
+	end
+
+Route34_OfficerKeith_Daytime::
+	msgbox Route34_Text_OfficerKeithDaytime, MSGBOX_DEFAULT
+	release
+	end
+
+Route34_Text_OfficerKeithSeen:
+	.string "Who goes there?\n"
+	.string "What are you up to?$"
+
+Route34_Text_OfficerKeithBeaten:
+	.string "You're a tough little kid.$"
+
+Route34_Text_OfficerKeithAfter:
+	.string "Yep, I see nothing wrong today. You be\n"
+	.string "good and stay out of trouble.$"
+
+Route34_Text_OfficerKeithDaytime:
+	.string "I'm on patrol for suspicious\n"
+	.string "individuals.$"
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for Route34, translated by tools/ditto/import_crystal_events.py.
 @ Crystal map callback not ported: MAPCALLBACK_OBJECTS, Route34EggCheckCallback
-
-Route34_MapScripts::
-	.byte 0
 
 Route34_TrainerCamperTodd1::
 	trainerbattle_single TRAINER_JOHTO_CAMPER_TODD1, Route34_CamperTodd1SeenText, Route34_CamperTodd1BeatenText
@@ -25,26 +173,9 @@ Route34_TrainerPicnickerGina1::
 	msgbox Route34_PicnickerGina1AfterText, MSGBOX_AUTOCLOSE
 	end
 
-@ Project Ditto placeholder: needs hand script (static encounter: startbattle; Crystal OfficerKeithScript)
-Route34_OfficerKeithScript::
-	msgbox Route34_OfficerKeithSeenText_Placeholder, MSGBOX_NPC
-	end
-
 Route34_TrainerPokefanmBrandon::
 	trainerbattle_single TRAINER_JOHTO_POKEFANM_BRANDON, Route34_PokefanmBrandonSeenText, Route34_PokefanmBrandonBeatenText
 	msgbox Route34_PokefanmBrandonAfterText, MSGBOX_AUTOCLOSE
-	end
-
-@ Project Ditto placeholder: needs hand script (Crystal special: special DayCareManOutside; Crystal DayCareManScript_Outside)
-Route34_DayCareManScript_Outside::
-	end
-
-@ Project Ditto placeholder: needs hand script (Crystal special: special DayCareMon1; Crystal DayCareMon1Script)
-Route34_DayCareMon1Script::
-	end
-
-@ Project Ditto placeholder: needs hand script (Crystal special: special DayCareMon2; Crystal DayCareMon2Script)
-Route34_DayCareMon2Script::
 	end
 
 Route34_TrainerCooltrainerfIrene::
@@ -121,9 +252,6 @@ Route34_PicnickerGina1BeatenText:
 Route34_PicnickerGina1AfterText:
 	.string "You're too strong to be a practice\n"
 	.string "partner.$"
-
-Route34_OfficerKeithSeenText_Placeholder:
-	.string "Who goes there? What are you up to?$"
 
 Route34_PokefanmBrandonSeenText:
 	.string "I just got my POKéMON back from\n"

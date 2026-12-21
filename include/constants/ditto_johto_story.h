@@ -58,6 +58,10 @@
 #define FLAG_JOHTO_STORY_GOT_ROUTE_36_GIFT        JOHTO_STORY_FLAG(100)  // the Rock Smash man's substitute gift
 #define FLAG_JOHTO_STORY_MET_ARTHUR               JOHTO_STORY_FLAG(101)  // Arthur of Thursday
 #define FLAG_JOHTO_STORY_GOT_HARD_STONE           JOHTO_STORY_FLAG(102)
+#define FLAG_JOHTO_STORY_GOT_KENYA               JOHTO_STORY_FLAG(104)  // Randy's mail-carrying Spearow taken (Route 35 gate)
+#define FLAG_JOHTO_STORY_GAVE_KENYA              JOHTO_STORY_FLAG(105)  // delivered on Route 31: area 1 sets this when it scripts the sleeper
+#define FLAG_JOHTO_STORY_GOT_HP_UP_FROM_RANDY    JOHTO_STORY_FLAG(106)
+#define FLAG_JOHTO_STORY_GOT_ODD_EGG             JOHTO_STORY_FLAG(103)  // the Day-Care man's ODD EGG given
 // Suicune on Route 36: VAR_JOHTO_SUICUNE_CHASE steps. Crystal's order is Route 42, Route 36, Cianwood, Tin Tower.
 // The shared var is not agreed between areas yet: these two values are area 3's reading of it.
 #define JOHTO_SUICUNE_SEEN_ON_ROUTE_42            1   // area 6 writes this; area 3's Route 36 trigger waits for it
