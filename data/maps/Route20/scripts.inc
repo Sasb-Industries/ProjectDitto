@@ -1,9 +1,38 @@
+@ Project Ditto: FireRed's Route 20 resets the Seafoam Islands boulder puzzle on every visit until the
+@ matching current has been stopped: the 1F boulders show, the ones on the floors below are hidden until
+@ a boulder falls through a hole (src/ditto_boulders.c; B3F and B4F scripts do the rest).
+Route20_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, Route20_OnTransition
+	.byte 0
+
+Route20_OnTransition::
+	call_if_unset FLAG_KANTO_STORY_STOPPED_SEAFOAM_B3F_CURRENT, Route20_EventScript_ResetSeafoamBouldersForB3F
+	call_if_unset FLAG_KANTO_STORY_STOPPED_SEAFOAM_B4F_CURRENT, Route20_EventScript_ResetSeafoamBouldersForB4F
+	end
+
+Route20_EventScript_ResetSeafoamBouldersForB3F::
+	clearflag FLAG_KANTO_HIDE_SEAFOAM_1F_BOULDER_1
+	clearflag FLAG_KANTO_HIDE_SEAFOAM_1F_BOULDER_2
+	setflag FLAG_KANTO_HIDE_SEAFOAM_B1F_BOULDER_1
+	setflag FLAG_KANTO_HIDE_SEAFOAM_B1F_BOULDER_2
+	setflag FLAG_KANTO_HIDE_SEAFOAM_B2F_BOULDER_1
+	setflag FLAG_KANTO_HIDE_SEAFOAM_B2F_BOULDER_2
+	setflag FLAG_KANTO_HIDE_SEAFOAM_B3F_BOULDER_1
+	setflag FLAG_KANTO_HIDE_SEAFOAM_B3F_BOULDER_2
+	return
+
+Route20_EventScript_ResetSeafoamBouldersForB4F::
+	clearflag FLAG_KANTO_HIDE_SEAFOAM_B3F_BOULDER_3
+	clearflag FLAG_KANTO_HIDE_SEAFOAM_B3F_BOULDER_4
+	clearflag FLAG_KANTO_HIDE_SEAFOAM_B3F_BOULDER_5
+	clearflag FLAG_KANTO_HIDE_SEAFOAM_B3F_BOULDER_6
+	setflag FLAG_KANTO_HIDE_SEAFOAM_B4F_BOULDER_1
+	setflag FLAG_KANTO_HIDE_SEAFOAM_B4F_BOULDER_2
+	return
+
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for Route20, translated by tools/ditto/import_frlg_events.py.
 @ FireRed map scripts not ported (story state): MAP_SCRIPT_ON_TRANSITION Route20_OnTransition
-
-Route20_MapScripts::
-	.byte 0
 
 Route20_EventScript_Melissa::
 	trainerbattle_single TRAINER_KANTO_SWIMMER_FEMALE_MELISSA, Route20_Text_MelissaIntro, Route20_Text_MelissaDefeat

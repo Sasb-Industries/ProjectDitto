@@ -1,2 +1,115 @@
+@ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
+@ Crystal's events for Route42, translated by tools/ditto/import_crystal_events.py.
+@ Crystal scene script not ported (story state): Route42Noop1Scene, SCENE_ROUTE42_NOOP
+@ Crystal scene script not ported (story state): Route42Noop2Scene, SCENE_ROUTE42_SUICUNE
+@ Crystal trigger not placed: (24, 14) SCENE_ROUTE42_SUICUNE -> Route42SuicuneScript
+
 Route42_MapScripts::
 	.byte 0
+
+Route42_TrainerFisherTully::
+	trainerbattle_single TRAINER_JOHTO_FISHER_TULLY1, Route42_FisherTullySeenText, Route42_FisherTullyBeatenText
+	msgbox Route42_FisherTullyAfterBattleText, MSGBOX_AUTOCLOSE
+	end
+
+Route42_TrainerHikerBenjamin::
+	trainerbattle_single TRAINER_JOHTO_HIKER_BENJAMIN, Route42_HikerBenjaminSeenText, Route42_HikerBenjaminBeatenText
+	msgbox Route42_HikerBenjaminAfterBattleText, MSGBOX_AUTOCLOSE
+	end
+
+Route42_TrainerPokemaniacShane::
+	trainerbattle_single TRAINER_JOHTO_POKEMANIAC_SHANE, Route42_PokemaniacShaneSeenText, Route42_PokemaniacShaneBeatenText
+	msgbox Route42_PokemaniacShaneAfterBattleText, MSGBOX_AUTOCLOSE
+	end
+
+@ Project Ditto placeholder: needs hand script (fruit tree: fruittree FRUITTREE_ROUTE_42_1; Crystal Route42FruitTree1)
+Route42_FruitTree1::
+	end
+
+@ Project Ditto placeholder: needs hand script (fruit tree: fruittree FRUITTREE_ROUTE_42_2; Crystal Route42FruitTree2)
+Route42_FruitTree2::
+	end
+
+@ Project Ditto placeholder: needs hand script (fruit tree: fruittree FRUITTREE_ROUTE_42_3; Crystal Route42FruitTree3)
+Route42_FruitTree3::
+	end
+
+Route42_UltraBall::
+	finditem ITEM_ULTRA_BALL
+	end
+
+Route42_SuperPotion::
+	finditem ITEM_SUPER_POTION
+	end
+
+@ Project Ditto placeholder: needs hand script (script assigned at run time (Crystal's ObjectEvent); Crystal ObjectEvent)
+Route42_ObjectEvent::
+	end
+
+Route42_Sign1::
+	msgbox Route42_Sign1Text, MSGBOX_SIGN
+	end
+
+Route42_MtMortarSign1::
+	msgbox Route42_MtMortarSign1Text, MSGBOX_SIGN
+	end
+
+Route42_MtMortarSign2::
+	msgbox Route42_MtMortarSign2Text, MSGBOX_SIGN
+	end
+
+Route42_Sign2::
+	msgbox Route42_Sign2Text, MSGBOX_SIGN
+	end
+
+Route42_FisherTullySeenText:
+	.string "Let me demonstrate the power of the\n"
+	.string "POKéMON I caught!$"
+
+Route42_FisherTullyBeatenText:
+	.string "What? That's not right.$"
+
+Route42_FisherTullyAfterBattleText:
+	.string "I want to become the trainer CHAMP\n"
+	.string "using the POKéMON I caught.\p"
+	.string "That's the best part of fishing!$"
+
+Route42_HikerBenjaminSeenText:
+	.string "Ah, it's good to be outside! I feel so\n"
+	.string "free!$"
+
+Route42_HikerBenjaminBeatenText:
+	.string "Gahahah!$"
+
+Route42_HikerBenjaminAfterBattleText:
+	.string "Losing feels insignificant if you look\n"
+	.string "up at the big sky!$"
+
+Route42_PokemaniacShaneSeenText:
+	.string "HEY!\p"
+	.string "This is my secret place! Get lost, you\n"
+	.string "outsider!$"
+
+Route42_PokemaniacShaneBeatenText:
+	.string "I should have used my MOON STONE…$"
+
+Route42_PokemaniacShaneAfterBattleText:
+	.string "You're working on a POKéDEX?\p"
+	.string "Wow, you must know some pretty rare\n"
+	.string "POKéMON!\p"
+	.string "May I please see it. Please?$"
+
+Route42_Sign1Text:
+	.string "ROUTE 42 ECRUTEAK CITY - MAHOGANY\n"
+	.string "TOWN$"
+
+Route42_MtMortarSign1Text:
+	.string "MT.MORTAR WATERFALL CAVE INSIDE$"
+
+Route42_MtMortarSign2Text:
+	.string "MT.MORTAR WATERFALL CAVE INSIDE$"
+
+Route42_Sign2Text:
+	.string "ROUTE 42 ECRUTEAK CITY - MAHOGANY\n"
+	.string "TOWN$"
+@ END ditto:import_crystal_events

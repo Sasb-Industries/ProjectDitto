@@ -1,5 +1,6 @@
 #include "global.h"
 #include "battle.h"
+#include "ditto_ghost.h"
 #include "pokemon.h"
 #include "battle_controllers.h"
 #include "battle_interface.h"
@@ -1929,6 +1930,9 @@ static void UpdateNickInHealthbox(u8 healthboxSpriteId, struct Pokemon *mon)
     if ((species == SPECIES_NIDORAN_F || species == SPECIES_NIDORAN_M) && StringCompare(nickname, gSpeciesNames[species]) == 0)
         gender = 100;
 
+    if (DittoIsMonShownAsGhost(gSprites[healthboxSpriteId].hMain_Battler)) // Project Ditto
+        gender = 100;
+
     // AddTextPrinterAndCreateWindowOnHealthbox's arguments are the same in all 3 cases.
     // It's possible they may have been different in early development phases.
     switch (gender)
@@ -1978,6 +1982,8 @@ static void TryAddPokeballIconToHealthbox(u8 healthboxSpriteId, bool8 noStatus)
 
     battler = gSprites[healthboxSpriteId].hMain_Battler;
     if (GetBattlerSide(battler) == B_SIDE_PLAYER)
+        return;
+    if (DittoIsMonShownAsGhost(battler)) // Project Ditto
         return;
     if (!GetSetPokedexFlag(SpeciesToNationalPokedexNum(GetMonData(&gEnemyParty[gBattlerPartyIndexes[battler]], MON_DATA_SPECIES)), FLAG_GET_CAUGHT))
         return;
@@ -2069,6 +2075,13 @@ static void UpdateStatusIconInHealthbox(u8 healthboxSpriteId)
         }
     }
     TryAddPokeballIconToHealthbox(healthboxSpriteId, FALSE);
+}
+
+// Project Ditto: redraws the name and caught icon once the SILPH SCOPE has unmasked the ghost.
+void DittoRefreshHealthboxAfterUnveil(u8 healthboxSpriteId, struct Pokemon *mon)
+{
+    UpdateNickInHealthbox(healthboxSpriteId, mon);
+    TryAddPokeballIconToHealthbox(healthboxSpriteId, TRUE);
 }
 
 static u8 GetStatusIconForBattlerId(u8 statusElementId, u8 battler)

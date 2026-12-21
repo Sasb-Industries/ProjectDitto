@@ -1,36 +1,90 @@
 
-@ Project Ditto placeholder: KOGA hands over the badge with no battle.
-@ Replace with the real gym battle (trainerbattle_single + defeated script).
+@ Project Ditto: Koga, hand-scripted from FireRed (kanto_scripting.md, area 5). A real battle against
+@ TRAINER_KANTO_LEADER_KOGA; the SOULBADGE is Kanto badge 5 (it unlocks STRENGTH here, not SURF as in
+@ FireRed, so his explanation says so). The invisible walls are in the map's collision.
 FuchsiaCity_Gym_EventScript_Koga::
-	lock
-	faceplayer
-	goto_if_set FLAG_BADGE_KANTO_5_GET, FuchsiaCity_Gym_EventScript_Koga_HaveBadge
-	msgbox FuchsiaCity_Gym_Text_Koga_Placeholder, MSGBOX_DEFAULT
+	trainerbattle_single TRAINER_KANTO_LEADER_KOGA, FuchsiaCity_Gym_Text_KogaIntro, FuchsiaCity_Gym_Text_KogaDefeat, FuchsiaCity_Gym_EventScript_DefeatedKoga, NO_MUSIC
+	goto_if_unset FLAG_KANTO_STORY_GOT_TM06_FROM_KOGA, FuchsiaCity_Gym_EventScript_GiveTM06
+	msgbox FuchsiaCity_Gym_Text_KogaPostBattle, MSGBOX_DEFAULT
+	release
+	end
+
+FuchsiaCity_Gym_EventScript_DefeatedKoga::
 	message FuchsiaCity_Gym_Text_Koga_ReceivedBadge
 	waitmessage
 	call Common_EventScript_PlayGymBadgeFanfare
 	setflag FLAG_BADGE_KANTO_5_GET
-	waitbuttonpress
+	@ FireRed's set_gym_trainers 5: the gym's trainers no longer battle once Koga is beaten.
+	settrainerflag TRAINER_KANTO_JUGGLER_KAYDEN
+	settrainerflag TRAINER_KANTO_JUGGLER_SHAWN
+	settrainerflag TRAINER_KANTO_JUGGLER_KIRK
+	settrainerflag TRAINER_KANTO_TAMER_EDGAR
+	settrainerflag TRAINER_KANTO_TAMER_PHIL
+	settrainerflag TRAINER_KANTO_JUGGLER_NATE
+	goto FuchsiaCity_Gym_EventScript_GiveTM06
+	end
+
+FuchsiaCity_Gym_EventScript_GiveTM06::
+	msgbox FuchsiaCity_Gym_Text_KogaExplainSoulBadge
+	checkitemspace ITEM_TM06
+	goto_if_eq VAR_RESULT, FALSE, FuchsiaCity_Gym_EventScript_NoRoomForTM06
+	giveitem ITEM_TM06
+	setflag FLAG_KANTO_STORY_GOT_TM06_FROM_KOGA
+	msgbox FuchsiaCity_Gym_Text_KogaExplainTM06
 	release
 	end
 
-FuchsiaCity_Gym_EventScript_Koga_HaveBadge::
-	msgbox FuchsiaCity_Gym_Text_Koga_HaveBadge, MSGBOX_DEFAULT
+FuchsiaCity_Gym_EventScript_NoRoomForTM06::
+	msgbox FuchsiaCity_Gym_Text_MakeSpaceForThis
 	release
 	end
-
-FuchsiaCity_Gym_Text_Koga_Placeholder:
-	.string "KOGA: There's no battle here\n"
-	.string "yet. This GYM is a placeholder.\p"
-	.string "Here, take the SOULBADGE.$"
 
 FuchsiaCity_Gym_Text_Koga_ReceivedBadge:
 	.string "{PLAYER} received the SOULBADGE\n"
 	.string "from KOGA.$"
 
-FuchsiaCity_Gym_Text_Koga_HaveBadge:
-	.string "KOGA: You already have the\n"
-	.string "SOULBADGE.$"
+FuchsiaCity_Gym_Text_KogaIntro:
+	.string "KOGA: Fwahahaha!\p"
+	.string "A mere child like you dares to\n"
+	.string "challenge me?\p"
+	.string "The very idea makes me shiver\n"
+	.string "with mirth!\p"
+	.string "Very well, I shall show you true\n"
+	.string "terror as a ninja master.\p"
+	.string "Poison brings steady doom.\n"
+	.string "Sleep renders foes helpless.\p"
+	.string "Despair to the creeping horror of\n"
+	.string "POISON-type POKéMON!{PLAY_BGM}{MUS_RG_ENCOUNTER_GYM_LEADER}$"
+
+FuchsiaCity_Gym_Text_KogaDefeat:
+	.string "Humph!\n"
+	.string "You have proven your worth!\p"
+	.string "Here!\n"
+	.string "Take the SOULBADGE!$"
+
+FuchsiaCity_Gym_Text_KogaPostBattle:
+	.string "When afflicted by TOXIC, a POKéMON\n"
+	.string "suffers more and more.\p"
+	.string "It suffers worsening damage as the\n"
+	.string "battle wears on!\p"
+	.string "It will surely terrorize foes!$"
+
+FuchsiaCity_Gym_Text_KogaExplainSoulBadge:
+	.string "Now that you have the SOULBADGE,\n"
+	.string "the DEFENSE of your POKéMON rises.\p"
+	.string "It also lets you use STRENGTH\n"
+	.string "outside of battle.\p"
+	.string "Ah!\n"
+	.string "Take this, too!$"
+
+FuchsiaCity_Gym_Text_KogaExplainTM06:
+	.string "Sealed within that TM06 lies\n"
+	.string "TOXIC!\p"
+	.string "It is a secret technique dating\n"
+	.string "back some four hundred years.$"
+
+FuchsiaCity_Gym_Text_MakeSpaceForThis:
+	.string "Make space for this, child!$"
 
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for FuchsiaCity_Gym, translated by tools/ditto/import_frlg_events.py.

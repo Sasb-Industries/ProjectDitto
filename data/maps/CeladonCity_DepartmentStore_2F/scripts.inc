@@ -1,8 +1,14 @@
+@ Project Ditto (area 4): tells the elevator which floor the player came from.
+CeladonCity_DepartmentStore_2F_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, CeladonCity_DepartmentStore_2F_OnTransition
+	.byte 0
+
+CeladonCity_DepartmentStore_2F_OnTransition::
+	setvar VAR_DEPT_STORE_FLOOR, DEPT_STORE_FLOORNUM_2F
+	end
+
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for CeladonCity_DepartmentStore_2F, translated by tools/ditto/import_frlg_events.py.
-
-CeladonCity_DepartmentStore_2F_MapScripts::
-	.byte 0
 
 CeladonCity_DepartmentStore_2F_EventScript_Lass::
 	msgbox CeladonCity_DepartmentStore_2F_Text_BuyReviveForLongOutings, MSGBOX_NPC

@@ -1,13 +1,63 @@
+@ Project Ditto: the little girl with TM27, hand-scripted from FireRed (kanto_scripting.md, area 5).
+Route12_NorthEntrance_2F_EventScript_Lass::
+	lock
+	faceplayer
+	goto_if_set FLAG_KANTO_GOT_TM27, Route12_NorthEntrance_2F_EventScript_ExplainTM27
+	checkplayergender
+	call_if_eq VAR_RESULT, MALE, Route12_NorthEntrance_2F_EventScript_TakeTMMale
+	call_if_eq VAR_RESULT, FEMALE, Route12_NorthEntrance_2F_EventScript_TakeTMFemale
+	checkitemspace ITEM_TM27
+	goto_if_eq VAR_RESULT, FALSE, Route12_NorthEntrance_2F_EventScript_NoRoomForTM27
+	giveitem ITEM_TM27
+	setflag FLAG_KANTO_GOT_TM27
+	msgbox Route12_NorthEntrance_2F_Text_ExplainTM27
+	release
+	end
+
+Route12_NorthEntrance_2F_EventScript_TakeTMMale::
+	msgbox Route12_NorthEntrance_2F_Text_TakeTMDontNeedAnymoreMale
+	return
+
+Route12_NorthEntrance_2F_EventScript_TakeTMFemale::
+	msgbox Route12_NorthEntrance_2F_Text_TakeTMDontNeedAnymoreFemale
+	return
+
+Route12_NorthEntrance_2F_EventScript_NoRoomForTM27::
+	msgbox Route12_NorthEntrance_2F_Text_DontHaveRoomForThis
+	release
+	end
+
+Route12_NorthEntrance_2F_EventScript_ExplainTM27::
+	msgbox Route12_NorthEntrance_2F_Text_ExplainTM27
+	release
+	end
+
+Route12_NorthEntrance_2F_Text_TakeTMDontNeedAnymoreMale:
+	.string "My POKéMON's ashes are stored in\n"
+	.string "POKéMON TOWER.\p"
+	.string "You can have this TM.\n"
+	.string "I don't need it anymore…$"
+
+Route12_NorthEntrance_2F_Text_TakeTMDontNeedAnymoreFemale:
+	.string "My POKéMON's ashes are stored in\n"
+	.string "POKéMON TOWER.\p"
+	.string "You can have this TM.\n"
+	.string "I don't need it anymore…$"
+
+Route12_NorthEntrance_2F_Text_ExplainTM27:
+	.string "TM27 is a move called RETURN…\p"
+	.string "If you treat your POKéMON good,\n"
+	.string "it will return your love by working\l"
+	.string "its hardest in battle.$"
+
+Route12_NorthEntrance_2F_Text_DontHaveRoomForThis:
+	.string "You don't have room for this.$"
+
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for Route12_NorthEntrance_2F, translated by tools/ditto/import_frlg_events.py.
 
 Route12_NorthEntrance_2F_MapScripts::
 	.byte 0
-
-@ Project Ditto placeholder: needs hand script (gives or checks items: giveitem_msg; FireRed Route12_NorthEntrance_2F_EventScript_Lass)
-Route12_NorthEntrance_2F_EventScript_Lass::
-	msgbox Route12_NorthEntrance_2F_Text_ExplainTM27_Placeholder, MSGBOX_NPC
-	end
 
 Route12_NorthEntrance_2F_EventScript_LeftBinoculars::
 	msgbox Route12_NorthEntrance_2F_Text_TheresManFishing, MSGBOX_SIGN
@@ -16,9 +66,6 @@ Route12_NorthEntrance_2F_EventScript_LeftBinoculars::
 Route12_NorthEntrance_2F_EventScript_RightBinoculars::
 	msgbox Route12_NorthEntrance_2F_Text_ItsPokemonTower, MSGBOX_SIGN
 	end
-
-Route12_NorthEntrance_2F_Text_ExplainTM27_Placeholder:
-	.string "TM27 is a move called RETURN…$"
 
 Route12_NorthEntrance_2F_Text_TheresManFishing:
 	.string "Let's see what the binoculars have\n"

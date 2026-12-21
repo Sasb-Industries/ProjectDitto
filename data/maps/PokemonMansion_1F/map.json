@@ -135,14 +135,14 @@
       "y": 22,
       "elevation": 3,
       "dest_map": "MAP_POKEMON_MANSION_3F",
-      "dest_warp_id": "3"
+      "dest_warp_id": "2"
     },
     {
       "x": 20,
       "y": 22,
       "elevation": 3,
       "dest_map": "MAP_POKEMON_MANSION_3F",
-      "dest_warp_id": "4"
+      "dest_warp_id": "2"
     },
     {
       "x": 11,

@@ -1,6 +1,6 @@
 # Project Ditto — status and roadmap
 
-Last updated: 2026-12-19.
+Last updated: 2026-12-20 (evening).
 
 This is the first file to read in a new session. It says where the project stands, what is in flight, and what to do next. Keep it current: update it in the same commit as any work that changes what is true here. Nothing important should live only in a chat.
 
@@ -12,10 +12,14 @@ Other files to read before working:
 | [design.md](design.md) | Every decision made, and the questions still open for the group |
 | [route.md](route.md) | The story route, region links, gates, field moves, legendaries, level cap, build order |
 | [kanto_scripting.md](kanto_scripting.md) | The brief for hand-scripting Kanto's set pieces: shared rules and seven areas. The current work |
+| [johto_scripting.md](johto_scripting.md) | The brief for hand-scripting Johto's story: shared rules, groundwork, and ten areas (nine plus the Bug-Catching Contest). The current work |
+| [agent_case_study.md](agent_case_study.md) | How Sonnet and Opus workers do on this project: ledger, levels, stop rules, findings |
 | [ideas.md](ideas.md) | Ideas liked but not committed. Do not build from these |
 | [tools/ditto/test/README.md](../../tools/ditto/test/README.md) | The in-game test harness: setup, helpers, how to write a test |
 
 ## Where we are
+
+**For the group:** [overview/README.md](overview/README.md) is a plain-language review document (written 2026-12-20) listing every decision and change with its build status, the story, the region links, and an overhead map of the whole route. Regenerate the map with `tools/ditto/render_world.py` and `render_route_map.py`; update the document when decisions change.
 
 **Phase 1, the route skeleton, is done and on `main`.** The whole story route can be walked with placeholders: three regions joined on foot, every gate, the new HMs, placeholder gym leaders and HM givers, a placeholder railway, and 36 in-game tests.
 
@@ -36,7 +40,38 @@ Other files to read before working:
 
 ### In flight when this was written
 
-Nothing is running and no branch holds unmerged work. Four scripting agents (areas 1–4) were about to start when the session ended; none did.
+Branch `kanto-first-visit` (off `main`) collects the hand-scripting work. **All seven areas are merged**, the end-to-end playthrough passes, and Johto has people, items, wild Pokémon and trainers. Nothing is running. As of 2026-12-20, 145 of 145 tests pass on `kanto-first-visit` (pushed, not merged to `main`). Kanto's first visit now waits only on Sasha's play-test before the PR to `main`; Johto's story scripting waits on the questions in johto_scripting.md. 113 tests (108 plus 5 bypass proofs) pass on `kanto-first-visit`.
+
+Merged into `kanto-first-visit` so far (each built, importer re-run a no-op, full suite passing, screenshots checked):
+- **Kanto battle music** (2026-12-19). Kanto trainers (ids 864–1469) and wild battles on Kanto maps play FireRed's songs, chosen as FireRed does; encounter music too. Test `kanto_music`. Not tested: encounter music when a trainer spots the player, the champion's song.
+- **Area 3, Vermilion** (2026-12-19). Saffron gate guards on Routes 5/6 (`VAR_KANTO_STORY_SAFFRON_GATES`, `FLAG_KANTO_GOT_TEA`), the S.S. Anne ticket check, rival, captain and a simplified departure cutscene (`src/ditto_ss_anne.c`), Fan Club, fishing guru, Route 11 aide, Lt. Surge's trash-can puzzle (`src/ditto_vermilion_gym.c`) and real battle. Tests `ka3_*`. Stubs: three in-game trades, Vs. Seeker, link attendants, Seagallop, Route 5 daycare.
+- **Area 2, Route 3 to Misty** (2026-12-19). Magikarp salesman, Miguel and the fossil choice, Cerulean rival, policeman, Rocket grunt (this game's TM28), Bike Shop (no bike), Nugget Bridge, Bill, Misty's real battle. A tile search showed Cerulean shut south and east until Bill's S.S. Ticket, as in FireRed. Tests `ka2_*`.
+- **Area 4, Rock Tunnel to Erika** (2026-12-19). Tower rival, Mr. Fuji and the Poké Flute, tea and the Route 7/8 guards, Eevee, vending machines and thirsty girl, Game Corner (clerk sells coins; prize room works; slots are stubs), poster and Rocket Hideout (Lift Key, elevator, Giovanni, Silph Scope), Dept. Store elevator, Erika's real battle. Tests `ka4_*`.
+- Merging areas 2–4 conflicted only in shared files (`import_frlg_events.py`, `script_menu.h`, `kanto_gyms.lua`); both sides were kept. The importer now has several hand-merge rules (`HAND_MERGES`, `MERGE_KEEP_FLAG`, `MERGE_KEEPS_HIDE_FLAG`, `HAND_BG`, and "label defined outside the block = hand-scripted in place"); they should be folded into one when Kanto's scripting is done.
+- 69 of 69 tests pass after area 4.
+- **Area 1, arrival to Brock** (2026-12-19). Oak's lab (Norman's child, rival naming, Lv 30 middle-form starter, the rival takes the strong one, the third ball stays), parcel and National Pokédex (`EnableNationalPokedex`; Birch's postgame upgrade becomes redundant), the old man lying across Viridian's road plus a new gardener NPC closing the Cut bypass round him, Route 22 rival and Boulder Badge guard, Pewter guide, museum and Old Amber, Brock's real battle, and the sea blockade on Route21_South row y=45 (boats at x=5, 8–11, 14, 15; grunts at 12, 13). Tests `ka1_*`. Running Shoes become 2 Rare Candies. Stubs: Pallet house and Mom, Daisy's Town Map, Viridian school, flavour NPCs, tutors, trades.
+- **Area 5, Snorlax to Koga** (2026-12-19). Both Snorlax (Poké Flute; Lv 44, set by the lead to the stage's wild band), Route 12–16 aides and gifts, rod brothers, Move Deleter, Secret House (HM03 or 3 PP Ups), Koga's invisible walls and real battle (badge text names Strength, this game's move for badge 5). Safari Zone: walkable for free, the entrance explains the game is not ported. Cycling Road not forced. Tests `ka5_*`.
+- **Spinner tiles** (2026-12-19). FireRed's `MB_SPIN_*`/`MB_STOP_SPINNING` ported; the importer maps them; Rocket Hideout B2F/B3F and Viridian Gym now slide. `tools/ditto/check_kanto_spinners.py` proves no endless slide or trapped position on all three maps and prints key-press routes. Tests `kspin_*`. The player's spin animation is not ported.
+- 83 of 83 tests pass after these.
+- **Area 6, Saffron and Silph Co.** (2026-12-19). Silph's door guard (moves once Mr. Fuji is rescued), Rocket/townsperson swap, card-key doors on 2F–11F, the elevator (scrolling floor menu), 7F rival and Lapras (Lv 47), Giovanni (sets `FLAG_KANTO_STORY_SILPH_CLEARED` and `FLAG_KANTO_STORY_HIDE_SEA_BLOCKADE`), the president's Master Ball, Mr. Psychic, the Fighting Dojo (one Hitmon, Lv 47), Sabrina's real battle. Tests `ka6_*`.
+- **Pokémon Tower ghosts** (2026-12-19). Without the Silph Scope a Tower wild battle is FireRed's unidentified GHOST (can't attack, balls dodged, run works); the 6F Marowak is the same fight and stays uncatchable when unmasked (`src/ditto_ghost.c`). The "heavy fog" was a screenshot taken mid-fade: the fog code and assets are FireRed's. Tests `kt_ghost_*`.
+- **Early rival battle** (2026-12-19). FireRed's `trainerbattle_earlyrival` ported: losing the lab battle carries on (rival's win line, party healed); losing the early Route 22 battle blacks out and the scene replays, as in FireRed. Also fixed a soft reset when a trainer's win line was shown. Tests `krl_*`.
+- 95 of 95 tests pass after these.
+- **Kanto's order gaps closed** (2026-12-20). Six blockers (Route 2 ×2, Route 9, Route 12 pier and nets, Route 10 channel), each lifting where FireRed's own order opens that area. Reachable Kanto maps after Oak's parcel: 35 (was 173; FireRed's order gives 27), and every later state is within 9 maps of FireRed's, 7 of them the sea link to Hoenn. The checker also learned that a boat blocks Surf. The `kbypass_*` tests now assert each way is shut and opens at its point. 118 of 118 pass.
+- **Johto's people, items and wild Pokémon, phase 1** (2026-12-20). `tools/ditto/import_crystal_events.py` and `import_crystal_wild.py` placed Crystal's events on all 230 Johto maps: 325 signs, 58 hidden items, 143 item balls, 246 talkers, 10 Mart clerks, 11 nurses (each center a heal location), rocks and boulders, and 596 marked stubs (245 trainers, the rest story scenes). Wild tables on 78 maps (day tables only) with levels from the new `tools/ditto/johto_levels.py`, a first draft. NPC sprites are stand-ins (`crystal_gfx_map.py`). 391 of Johto's 1,024 flags used; save usage unchanged. Tests `kj_*`; 125 of 125 pass.
+- **End-to-end playthrough** (2026-12-20). Eight chained tests (`ke2e_1_pallet` … `ke2e_8_cinnabar`, each loading the previous one's save state) play the whole first visit in one game, Pallet arrival to Blaine's badge, with no story flag set by hand. No script bug found. Not walked: Seafoam and Routes 19/20, the Safari Zone, Cycling Road. The parts are timing-sensitive: a ROM change can shift a battle or scene and need a test-side fix.
+- **Johto trainers, phase 2** (2026-12-20). `tools/ditto/import_crystal_trainers.py`: 292 `TRAINER_JOHTO_*` (ids 1469–1760, 511 left), Crystal's species re-levelled from `johto_levels.py`; 244 placed trainers are real battles. Leaders, rival, Rocket executives and Red are first drafts in `tools/ditto/johto_trainer_teams.py` (Crystal's teams re-levelled). Classes and pictures are stand-ins. Johto battles play Crystal's music. Gym leaders still hand over badges without a battle. All importers are now no-ops in any run order. Tests `kjt_*`; 136 of 136 pass.
+- **Gate checker catch-up** (2026-12-20). `check_kanto_gates.py` now models Silph's card-key doors and door guard, the three elevators, the Rocket Hideout barriers and keyed lift, the Game Corner poster, the Mansion statue switches, Cinnabar Gym's lock and quiz doors, Seafoam's holes and stopped currents, and waterfalls pushing south; 17 story states, 57 self-checks. No new early bypass. The spinner checker treats item balls as blockers until taken. Rock Tunnel is not gated on Flash (it is only dark).
+- **Trapped-tile scan** (2026-12-20). `check_kanto_gates.py --trapped` and `check_johto_reach.py --trapped` list places the player can enter and never leave. Kanto: only the Seafoam B3F current (below, in the questions). Johto: none (terrain and objects only; scripts and triggers not seen).
+- **Seafoam's boulder puzzle** (2026-12-20). Strength boulders fall through the holes floor by floor (`src/ditto_boulders.c`); with both dam boulders down, B3F's and B4F's currents stop (FireRed's `CurrentStopped` layouts, imported by `import_frlg.py`), and the fall-in current rides work as in FireRed. Articuno stays a placeholder for the return visit. Tests `ksea_*`; 122 of 122 pass.
+- **The player's Pallet home** (2026-12-20). FireRed's player house is the Kanto home: a placeholder stand-in for Mom heals the party, the TV and bedroom PC work. First arrival on the Tidal Isle sets the respawn to the house, so a blackout before any Kanto Pokémon Center wakes the player there; any Kanto center replaces it. Tests `kph_*`; 117 of 117 pass.
+- **Area 7, the southern sea and Blaine** (2026-12-19). A second Rocket blockade on Route 19 row y=12 (3 boats, 6 grunts, same flags; `tools/ditto/check_kanto_sea.py` proves the southern sea shut from both sides until Silph); Seafoam crossable (boulder-and-current puzzle not ported, the route.md return visit); Mansion statue switches and Secret Key (`check_kanto_mansion.py`); Cinnabar Gym lock and quiz doors; Blaine's real battle; the fossil lab (one YES/NO per fossil, revival on re-entry, Lv 50); Power Plant Zapdos (Lv 55, FireRed's legendary music) and Electrode. Engine: Surf and fishing are refused onto a tile with an object (a boat could be surfed onto). The Mansion 3F landing bug could not be reproduced; three pad warps were retargeted defensively. `kanto_gyms.lua` removed, as every Kanto leader but Viridian's is a real battle. Tests `ka7_*`.
+- **Kanto tileset animations** (2026-12-19). FireRed's water edges, currents, flowers, Celadon and Silph fountains, Celadon Gym flowers and Vermilion Gym's door, generated by `import_frlg.py` into `src/data/tilesets/kanto_anims.h`. Tests `kanim_*` read VRAM every frame and match each state, its order and timing against FireRed's frames. Mt. Ember steam waits for Sevii.
+
+**Gate problems found** (for step 2, the cross-area gate check). `tools/ditto/check_kanto_gates.py` (merged 2026-12-19; report in [kanto_gates.md](kanto_gates.md)) models every Kanto map, blocker and scripted roadblock per story state, with this game's HMs and with FireRed's:
+- Kanto's order held badly on arrival (173 maps open after Oak's parcel against FireRed's 27); closed on 2026-12-20, see "Merged so far".
+- **Diglett's Cave skips Brock and Misty.** With Cut on arrival, Route 2's east strip (cut trees at (16,62) or (15,69), then (18,26)) leads to Diglett's Cave north entrance (17,11), which comes out on Route 11 by Vermilion. Not fixed: a decision for Sasha.
+- **The Route 12 Snorlax can be surfed round** from the pier at (14,70) (open water at x=15, y=68–72). Route 16's Snorlax still needs the flute from the Celadon side.
 
 ## What to do next, in order
 
@@ -67,18 +102,47 @@ Nothing is running and no branch holds unmerged work. Four scripting agents (are
 
 ## Decisions waiting on Sasha
 
-- **The railway can open before Indigo.** It opens on returning to Hoenn with the eighth Johto badge, which a player can do before clearing Indigo. It skips no gate. Gate it on `FLAG_DITTO_INDIGO_CLEARED` or leave it?
-- **Kanto to Johto works with Surf alone.** Crystal's one-way ledge on Route 27 skips Tohjo Falls in that direction. The gate guard still needs seven Kanto badges. Close the ledge or leave it?
+**Decided 2026-12-20, being built overnight:** close Kanto's main order gaps; a player home in Pallet (blackout respawn there; who stands in for Mom still open); Seafoam's boulder puzzle on the first visit; next big piece is Johto's people and items (Crystal's NPCs, signs, items, trainers, wild Pokémon). See design.md.
+
+**Decided 2026-12-20 (morning), all built and merged:** Vermilion Gym waits for the S.S. Anne (a gym guide at its door until the captain's reward); Seafoam's B3F current carries the player down to B4F instead of trapping them (`--trapped` now finds nothing in Kanto); the adult in the Pallet home is an aunt, whose new lines Sasha still reviews. Also decided: the overnight blockers are good for now, the Flash and Super Rod houses stay open early, Strength at Seafoam is fine as is. See design.md. 145 of 145 tests pass.
+
+- **Johto is under way (2026-12-20, evening).** Sasha's answers are in design.md. Done on `kanto-first-visit`: `include/constants/ditto_johto_story.h` (story flag and var slices per area; 32 more story vars, 96 in all, SaveBlock1 13916 of 15872 bytes, 1,956 free); the Johto rival is SILVER in generated text. Decided the same evening: Raikou and Entei will **not** roam (Sasha will place each on the map later; places not chosen), so no roamer work is built.
+  - **Groundwork in flight, one Sonnet agent each, own worktree and branch:** `johto-townmap` (town map and region-limited Fly for Johto and Kanto), `johto-clock` (time of day and weekday for scripts, morning and night wild tables), `johto-items` (six new TMs 51–56, Johto key items, Apricorns and Kurt's seven balls; budget 100 bytes of save). A fourth agent is rewriting johto_scripting.md in place to match the answers. Merge each as it reports: build, all importers a no-op, full suite, look at screenshots; then fill the brief's "Groundwork" section with the names each piece provides.
+  - **Then the areas**, in the brief's dependency order, at most five agents at once: areas 1–6 and 3b first, then 7, 8, 9.
+  - **Waiting on Sasha:** where Raikou and Entei stand; whether meeting them at the Burned Tower counts for the Rainbow Wing; review of every new line the areas draft.
+- **Johto, from the phase 1 import** (2026-12-20):
+  - **Levels.** `tools/ditto/johto_levels.py` is a draft: wild 51–54 on arrival rising to 66–69 at Clair, gym aces 58 to 72, postgame (Mt. Silver) 78–82. Accept, or change?
+  - **Morning, day and night wild Pokémon.** Crystal's tables differ by time on 58 maps; only day tables are in. Add time-of-day encounters to the engine, or keep one table per map?
+  - **The Johto rival's name.** Named by the player like Kanto's, or fixed? Text shows "???" until decided.
+  - **Gen 2 items with no Gen 3 form.** 15 item balls were dropped (Gen 2 TMs such as Endure and Swagger, mail, RageCandyBar) and Crystal's berries. Replace them with something?
+  - **Night-only NPCs** show all day for now.
+  - **Boss teams.** Leaders keep Crystal's 2–4 Pokémon (Kanto's have 4–6): pad them? The rival's best is one level over the trainer band, Rocket executives sit at the gym-ace level, Red stays at Lv 100. All in `johto_trainer_teams.py`.
+  - **Stand-in sprites.** Crystal's NPCs use the nearest existing sprite; Pokémon seen on the map (Gyarados, the starters and so on) are the worst fits.
+
 - **Moonlight.** In the game for now; Sasha is raising it with the group.
-- **The Kanto starter's level.** The brief gives it at level 30 in its base form, a provisional call.
-- **The hand-built Kanto teams** in `tools/ditto/kanto_trainer_teams.py`: shown to Sasha on 2026-12-19, awaiting comments. The Viridian Gym, Elite Four, champion and admin teams are first drafts.
-- **Kanto battle music.** Rocket and Giovanni use Emerald's Aqua/Magma music, the rival Emerald's rival music, leaders Emerald's gym music. FireRed's own songs are in the ROM (`MUS_RG_*`) and could be used for Kanto.
+- **Substitute rewards** for things the player already has from Hoenn (brief rule; review wanted): Soothe Bell for the Bike Voucher, Sea Incense for HM01 Cut, Quick Claw for the Itemfinder if owned, Mystic Water for the Old Rod if owned, Amulet Coin for the Coin Case if owned.
+- **The second fossil.** Mt. Moon keeps FireRed's either/or; where does the other fossil come from later (design.md Completeness says both must be obtainable)?
+- **Early cut trees.** The player arrives with Cut, so Vermilion Gym's tree, Route 9 and Celadon Gym are open early. Keep, or add a FireRed-faithful block?
+- **Badge texts** still name FireRed's field moves (Misty's says it allows CUT); area 4 dropped Erika's Strength line. Reword all Kanto badge texts to this game's field-move table? (Likely yes; not done yet.)
+- **Route 5 daycare** stays a stub unless Emerald's daycare is wanted there.
+- **S.S. Anne departure** has no wake or smoke (needs FireRed graphics). Later art pass?
+- **Diglett's Cave bypass** (above): block it before Brock and Misty, or leave it?
+- **Route 12 Snorlax surf bypass** (above): close it with blockers, or leave it?
+- **Daisy's Town Map:** keep (there is no Kanto town map yet), or give something else?
+- **Running Shoes substitute:** 2 Rare Candies from Oak's aide. OK?
+- **Safari Zone stand-in:** (A) reuse Emerald's own Safari mode (30 balls, step limit, Safari battle menu) with a small Kanto time-up script, (B) free walk-in as now, (C) a ¥500 fee and nothing else.
+- **Strength and the Gold Teeth:** restore FireRed's fetch quest for the warden's HM04 (Kanto badge 5 still needed to use it), or keep the skeleton's direct gift?
+- **Cycling Road:** force the bike as FireRed does (needs an engine rule), or leave it walkable?
+- **Late Route 22 rival** (eight badges): belongs to the Kanto return; not scripted yet.
+- **The second Hitmon.** The Dojo keeps FireRed's either/or; like the second fossil, the other needs a later source.
+
+Answered 2026-12-19 and recorded in design.md and route.md: the railway waits for Indigo (built: Route 135 now also needs `FLAG_DITTO_INDIGO_CLEARED`); Route 27's ledge stays; the Kanto starter is level 30 in its middle form; Kanto battles, wild ones included, use FireRed's music; the hand-built Kanto teams are accepted for now.
 
 ## Known gaps and things not yet built
 
 Content:
 - Kanto has wild Pokémon and, once the in-flight work lands, NPCs and trainers. Its cutscenes, gyms, roadblocks and Rocket story are not scripted.
-- Johto has no NPCs, signs, trainers, items or wild encounters, apart from headbutt trees still at Crystal's level 10.
+- Johto's gym leaders give badges without a battle, 63 rematch teams are skipped, and its story scenes, gift Pokémon, fruit trees, trades and 97 step triggers are placeholders (phase 2 of `import_crystal_events.py`). Morning and night wild tables, Rock Smash, swarms and roamers are not imported. `--check` still lists 49 placement findings, mostly Crystal's own (objects on counters).
 - Sevii Islands are not imported.
 - Indigo's Elite Four is a guard who checks badges. Kanto's and Johto's gym leaders hand over badges without a battle.
 - Strength has no story gate and Kanto has no boulders placed by hand yet. Flash is not a real gate until Rock Tunnel's content is in.
@@ -99,12 +163,15 @@ Small known bugs:
 - `beaten()` in `tools/ditto/test/helpers/hoenn.lua` sets the wrong flag for trainer ids from 864 up. Use `ktrFlag()` in `helpers/kanto_trainers.lua` for Kanto trainers.
 - Sevii trainer levels are provisional (Islands 1–3 at 48–55, 4–7 at 72–80) and rematch levels are a guess; `kanto_levels.py` has no Sevii stages yet.
 - Kanto trainers of classes shared with Emerald pay Emerald's prize money, not FireRed's.
-- Pokémon Mansion 3F: three hole-landing tiles push the player into a wall. One-line importer fix.
 - The Lilycove questionnaire still says it enables Mystery Gift.
 - The Fossil Maniac's brother still mentions Dig the old way.
 - Blackthorn Gym has no boulders, so its pits are open. The Mahogany Whirlpool giver uses Drake's sprite.
 
 To remove before 1.0: the ROUTE TESTER in Littleroot Town, and `DITTO_TEST_HOOKS` in `include/config.h`.
+
+## Playing on real hardware
+
+Asked 2026-12-20; nothing bought or tested. The game fits a normal GBA cartridge (32 MB ROM, 128 KB flash save, real-time clock for day and night). For a Game Boy Advance SP the suggestion was an EverDrive GBA Mini with a microSD card, which holds the game file and its saves and can hold several builds. Before any cartridge build: comment out `DITTO_TEST_HOOKS` and remove the Littleroot route tester. It has never run on real hardware.
 
 ## Things outside the repo
 

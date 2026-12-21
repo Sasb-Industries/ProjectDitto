@@ -868,7 +868,7 @@
 // One past the highest trainer id in use; gTrainers is sized by it. Kanto and Sevii
 // ids (constants/opponents_kanto.h, generated) run from MAX_EMERALD_TRAINERS_COUNT;
 // a new region's ids go after them and move this up.
-#define TRAINERS_COUNT                      TRAINERS_SEVII_END
+#define TRAINERS_COUNT                      TRAINERS_JOHTO_END
 #define EMERALD_TRAINERS_COUNT              855
 #define MAX_EMERALD_TRAINERS_COUNT          864
 #define MAX_TRAINERS_COUNT                  (MAX_EMERALD_TRAINERS_COUNT + 1408) // 2272
@@ -879,4 +879,10 @@
 #error "Kanto trainer ids pass MAX_TRAINERS_COUNT"
 #endif
 // END ditto:import_frlg_trainers:include
+// BEGIN ditto:import_crystal_trainers:include (generated, do not edit by hand)
+#include "constants/opponents_johto.h"
+#if TRAINERS_JOHTO_END > MAX_TRAINERS_COUNT
+#error "Johto trainer ids pass MAX_TRAINERS_COUNT"
+#endif
+// END ditto:import_crystal_trainers:include
 #endif  // GUARD_CONSTANTS_OPPONENTS_H

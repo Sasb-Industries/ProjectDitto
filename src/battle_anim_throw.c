@@ -74,6 +74,8 @@ static void LoadBallParticleGfx(u8);
 static void SpriteCB_CaptureStar_Flicker(struct Sprite *);
 static void SpriteCB_Ball_Release_Wait(struct Sprite *);
 static void SpriteCB_Ball_Block_Step(struct Sprite *);
+static void SpriteCB_Ball_GhostDodge(struct Sprite *);
+static void SpriteCB_Ball_GhostDodge_Step(struct Sprite *);
 static void PokeBallOpenParticleAnimation_Step1(struct Sprite *);
 static void PokeBallOpenParticleAnimation_Step2(struct Sprite *);
 static void DestroyBallOpenAnimationParticle(struct Sprite *);
@@ -719,6 +721,8 @@ void AnimTask_IsBallBlockedByTrainer(u8 taskId)
 {
     if (gBattleSpritesDataPtr->animationData->ballThrowCaseId == BALL_TRAINER_BLOCK)
         gBattleAnimArgs[ARG_RET_ID] = -1;
+    else if (gBattleSpritesDataPtr->animationData->ballThrowCaseId == BALL_GHOST_DODGE) // Project Ditto
+        gBattleAnimArgs[ARG_RET_ID] = -2;
     else
         gBattleAnimArgs[ARG_RET_ID] = 0;
 
@@ -902,6 +906,10 @@ static void SpriteCB_Ball_Arc(struct Sprite *sprite)
         if (gBattleSpritesDataPtr->animationData->ballThrowCaseId == BALL_TRAINER_BLOCK)
         {
             sprite->callback = SpriteCB_Ball_Block;
+        }
+        else if (gBattleSpritesDataPtr->animationData->ballThrowCaseId == BALL_GHOST_DODGE)
+        {
+            sprite->callback = SpriteCB_Ball_GhostDodge;
         }
         else
         {
@@ -1577,6 +1585,37 @@ static void SpriteCB_Ball_Block_Step(struct Sprite *sprite)
 
 #undef sDy
 #undef sDx
+
+// Project Ditto (from pokefirered): the GHOST dodges the ball, which tumbles to the ground.
+static void SpriteCB_Ball_GhostDodge(struct Sprite *sprite)
+{
+    sprite->x += sprite->x2;
+    sprite->y += sprite->y2;
+    sprite->x2 = sprite->y2 = 0;
+    sprite->data[0] = 0x22;
+    sprite->data[1] = sprite->x;
+    sprite->data[2] = sprite->x - 8;
+    sprite->data[3] = sprite->y;
+    sprite->data[4] = 0x90;
+    sprite->data[5] = 0x20;
+    InitAnimArcTranslation(sprite);
+    TranslateAnimVerticalArc(sprite);
+    sprite->callback = SpriteCB_Ball_GhostDodge_Step;
+}
+
+static void SpriteCB_Ball_GhostDodge_Step(struct Sprite *sprite)
+{
+    if (!TranslateAnimVerticalArc(sprite))
+    {
+        if ((sprite->y + sprite->y2) < 65)
+            return;
+    }
+
+    sprite->data[0] = 0;
+    sprite->callback = DestroySpriteAfterOneFrame;
+    gDoingBattleAnim = 0;
+    UpdateOamPriorityInAllHealthboxes(1);
+}
 
 #undef sFrame
 

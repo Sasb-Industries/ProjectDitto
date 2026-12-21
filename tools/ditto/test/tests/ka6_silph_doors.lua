@@ -1,0 +1,56 @@
+-- Silph Co. card-key doors: closed when a floor loads, "needs a CARD KEY" without the key,
+-- opened by the key, and they stay open (only that door) when the floor is entered again.
+local function solid(x, y) return ka6Solid(x, y) end
+
+test(function()
+    newgame()
+    repel()
+    ka6SetDoorFlags(false)
+    clearflag(C.FLAG_KANTO_ITEM_SILPH_CO_5F_CARD_KEY)
+
+    -- 2F, door 1: the barrier at (5..6, 8..9), opened from (6, 10)
+    warp(C.MAP_SILPH_CO_2F, 6, 11)
+    expect(ka4Metatile(5, 8) == 0x3B0 and solid(5, 9), "2F: door 1 is closed on load (" .. tostring(ka4Metatile(5, 8)) .. ")")
+    expect(ka4Metatile(5, 15) == 0x3B0, "2F: door 2 is closed on load")
+    shot("ka6_doors_closed")
+    expect(go(6, 10), "2F: walked to the door (" .. where() .. ")")
+    face(KEY.UP)
+    interact()
+    shot("ka6_doors_needs_key")
+    dismiss()
+    expect(not flag(C.FLAG_KANTO_STORY_SILPH_2F_DOOR_1), "2F: no key, the door stays shut")
+    expect(solid(5, 9) and ka4Metatile(6, 8) == 0x3B1, "2F: still closed")
+
+    ka6GiveCardKey()
+    face(KEY.UP)
+    interact()
+    wait(30)
+    shot("ka6_doors_opening")
+    dismiss()
+    wait(60)
+    shot("ka6_doors_open")
+    expect(flag(C.FLAG_KANTO_STORY_SILPH_2F_DOOR_1), "2F: door 1 flag set")
+    expect(not flag(C.FLAG_KANTO_STORY_SILPH_2F_DOOR_2), "2F: door 2 flag unset")
+    expect(ka4Metatile(5, 8) == 0x335 and ka4Metatile(6, 8) == 0x334 and not solid(6, 8), "2F: the barrier tiles are floor")
+    expect(go(6, 7), "2F: walked through the opened door (" .. where() .. ")")
+
+    -- facing the open door again says it is open
+    expect(go(6, 9), "2F: back at the door (" .. where() .. ")")
+    face(KEY.UP); wait(2)
+    -- re-enter: door 1 stays open, door 2 shut
+    warp(C.MAP_SILPH_CO_3F, 2, 2)
+    warp(C.MAP_SILPH_CO_2F, 6, 11)
+    expect(ka4Metatile(6, 8) == 0x334 and not solid(5, 9), "2F: door 1 stays open after re-entering")
+    expect(ka4Metatile(5, 15) == 0x3B0, "2F: door 2 is still shut")
+
+    -- a door of another orientation: 3F door 1, vertical barrier at (9..10, 11..13)
+    warp(C.MAP_SILPH_CO_3F, 8, 12)
+    expect(ka4Metatile(9, 11) == 0x3C0 and solid(9, 12), "3F: door 1 closed (" .. tostring(ka4Metatile(9, 11)) .. ")")
+    expect(go(8, 12), "3F: at the door")
+    face(KEY.RIGHT)
+    interact()
+    wait(60); dismiss(); wait(60)
+    expect(flag(C.FLAG_KANTO_STORY_SILPH_3F_DOOR_1), "3F: door 1 opened")
+    expect(ka4Metatile(9, 12) == 0x335 and not solid(9, 12), "3F: floor where the barrier was")
+    shot("ka6_doors_3f_open")
+end)

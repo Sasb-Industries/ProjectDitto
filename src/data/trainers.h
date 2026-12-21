@@ -10263,4 +10263,7 @@ const struct Trainer gTrainers[TRAINERS_COUNT] = {
 // BEGIN ditto:import_frlg_trainers:trainers (generated, do not edit by hand)
 #include "trainers_kanto.h"
 // END ditto:import_frlg_trainers:trainers
+// BEGIN ditto:import_crystal_trainers:trainers (generated, do not edit by hand)
+#include "trainers_johto.h"
+// END ditto:import_crystal_trainers:trainers
 };

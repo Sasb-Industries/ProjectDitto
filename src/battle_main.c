@@ -1,5 +1,6 @@
 #include "global.h"
 #include "battle.h"
+#include "ditto_ghost.h"
 #include "battle_anim.h"
 #include "battle_ai_script_commands.h"
 #include "battle_arena.h"
@@ -10,6 +11,7 @@
 #include "battle_pyramid.h"
 #include "battle_scripts.h"
 #include "battle_setup.h"
+#include "constants/battle_setup.h"
 #include "battle_tower.h"
 #include "battle_util.h"
 #include "berry.h"
@@ -549,6 +551,18 @@ const struct TrainerMoney gTrainerMoneyTable[] =
     {TRAINER_CLASS_KANTO_CRUSH_GIRL, 6},
     {TRAINER_CLASS_KANTO_PAINTER, 4},
     // END ditto:import_frlg_trainers:money
+    // BEGIN ditto:import_crystal_trainers:money (generated, do not edit by hand)
+    {TRAINER_CLASS_JOHTO_SKIER, 18},
+    {TRAINER_CLASS_JOHTO_TEACHER, 18},
+    {TRAINER_CLASS_JOHTO_EXECUTIVE, 18},
+    {TRAINER_CLASS_JOHTO_SAGE, 8},
+    {TRAINER_CLASS_JOHTO_MEDIUM, 10},
+    {TRAINER_CLASS_JOHTO_BOARDER, 18},
+    {TRAINER_CLASS_JOHTO_KIMONO_GIRL, 18},
+    {TRAINER_CLASS_JOHTO_RED, 25},
+    {TRAINER_CLASS_JOHTO_OFFICER, 10},
+    {TRAINER_CLASS_JOHTO_MYSTICALMAN, 25},
+    // END ditto:import_crystal_trainers:money
     {0xFF, 5}, // Any trainer class not listed above uses this
 };
 
@@ -3435,11 +3449,13 @@ static void BattleIntroDrawTrainersOrMonsSprites(void)
         {
             if (GetBattlerSide(gActiveBattler) == B_SIDE_OPPONENT)
             {
+                // Project Ditto: an unidentified GHOST is not recorded in the Pokédex.
                 if (!(gBattleTypeFlags & (BATTLE_TYPE_EREADER_TRAINER
                                       | BATTLE_TYPE_FRONTIER
                                       | BATTLE_TYPE_LINK
                                       | BATTLE_TYPE_RECORDED_LINK
-                                      | BATTLE_TYPE_TRAINER_HILL)))
+                                      | BATTLE_TYPE_TRAINER_HILL))
+                 && !IS_DITTO_GHOST_BATTLE())
                 {
                     HandleSetPokedexFlag(SpeciesToNationalPokedexNum(gBattleMons[gActiveBattler].species), FLAG_SET_SEEN, gBattleMons[gActiveBattler].personality);
                 }
@@ -3560,6 +3576,12 @@ static void BattleIntroPrintWildMonAttacked(void)
     {
         gBattleMainFunc = BattleIntroPrintPlayerSendsOut;
         PrepareStringBattle(STRINGID_INTROMSG, 0);
+        // Project Ditto: the SILPH SCOPE unmasks the Marowak ghost.
+        if (IS_DITTO_GHOST_WITH_SCOPE())
+        {
+            gBattleScripting.battler = GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT);
+            BattleScriptExecute(BattleScript_SilphScopeUnveiled);
+        }
     }
 }
 
@@ -5026,6 +5048,13 @@ static void HandleEndTurn_BattleLost(void)
             gBattleOutcome &= ~B_OUTCOME_LINK_BATTLE_RAN;
         }
     }
+    else if (gBattleTypeFlags & BATTLE_TYPE_TRAINER && GetTrainerBattleMode() == TRAINER_BATTLE_EARLY_RIVAL)
+    {
+        // Project Ditto: FireRed's early rival battle: the rival says his win line first.
+        gBattlerAttacker = GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT);
+        gBattleCommunication[MULTISTRING_CHOOSER] = (GetRivalBattleFlags() & RIVAL_BATTLE_HEAL_AFTER) ? 1 : 2;
+        gBattlescriptCurrInstr = BattleScript_EarlyRivalBattleLost;
+    }
     else
     {
         gBattlescriptCurrInstr = BattleScript_LocalBattleLost;
@@ -5199,6 +5228,9 @@ static void WaitForEvoSceneToFinish(void)
 
 static void ReturnFromBattleToOverworld(void)
 {
+    gDittoGhostBattle = DITTO_GHOST_NONE;
+    gDittoGhostRevealed = FALSE;
+
     if (!(gBattleTypeFlags & BATTLE_TYPE_LINK))
     {
         RandomlyGivePartyPokerus(gPlayerParty);

@@ -13,7 +13,86 @@
   "show_map_name": true,
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
   "connections": null,
-  "object_events": [],
+  "object_events": [
+    {
+      "graphics_id": "OBJ_EVENT_GFX_KANTO_ROCKET_M",
+      "x": 9,
+      "y": 8,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "GoldenrodUndergroundWarehouse_TrainerGruntM24",
+      "flag": "FLAG_JOHTO_HIDE_RADIO_TOWER_ROCKET_TAKEOVER"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_KANTO_ROCKET_M",
+      "x": 8,
+      "y": 15,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "GoldenrodUndergroundWarehouse_TrainerGruntM14",
+      "flag": "FLAG_JOHTO_HIDE_RADIO_TOWER_ROCKET_TAKEOVER"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_KANTO_ROCKET_M",
+      "x": 14,
+      "y": 3,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "4",
+      "script": "GoldenrodUndergroundWarehouse_TrainerGruntM15",
+      "flag": "FLAG_JOHTO_HIDE_RADIO_TOWER_ROCKET_TAKEOVER"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_GENTLEMAN",
+      "x": 12,
+      "y": 8,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "GoldenrodUndergroundWarehouse_DirectorScript",
+      "flag": "FLAG_JOHTO_HIDE_RADIO_TOWER_ROCKET_TAKEOVER"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 18,
+      "y": 15,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "GoldenrodUndergroundWarehouse_MaxEther",
+      "flag": "FLAG_JOHTO_ITEM_GOLDENROD_UNDERGROUND_WAREHOUSE_MAX_ETHER"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 2,
+      "y": 1,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "GoldenrodUndergroundWarehouse_UltraBall",
+      "flag": "FLAG_JOHTO_ITEM_GOLDENROD_UNDERGROUND_WAREHOUSE_ULTRA_BALL"
+    }
+  ],
   "warp_events": [
     {
       "x": 2,

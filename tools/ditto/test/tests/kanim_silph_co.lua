@@ -1,0 +1,10 @@
+-- Silph Co.'s fountain: 8 tiles at VRAM tile 976, every 10 frames through 4 frames.
+test(function()
+    newgame()
+    warp(C.MAP_SILPH_CO_1F, 8, 12)
+    shot("kanim_silph_a")
+    local fr = kanim_load("data/tilesets/secondary/kanto_silph_co/anim/fountain", 4, 8 * 32)
+    local t = kanim_trace(976, 8, 400)
+    shot("kanim_silph_b")
+    kanim_verify("silph co fountain", t, fr, {0,1,2,3}, 10)
+end)

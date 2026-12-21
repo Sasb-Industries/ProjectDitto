@@ -9,124 +9,232 @@ static const struct FieldMoveReplacement sWhirlpoolReplacements[] =
 
 #define TREEMON_COUNT 6
 
-static const struct TreeMon sTreeMons_Canyon_Common[] =
+static const struct TreeMon sTreeMons_Town_bugsy_Common[] =
 {
-    { 50, SPECIES_SPEAROW, 10 },
-    { 15, SPECIES_SPEAROW, 10 },
-    { 15, SPECIES_SPEAROW, 10 },
-    { 10, SPECIES_AIPOM, 10 },
-    { 5, SPECIES_AIPOM, 10 },
-    { 5, SPECIES_AIPOM, 10 },
+    { 50, SPECIES_SPEAROW, 55 },
+    { 15, SPECIES_EKANS, 55 },
+    { 15, SPECIES_SPEAROW, 55 },
+    { 10, SPECIES_AIPOM, 55 },
+    { 5, SPECIES_AIPOM, 55 },
+    { 5, SPECIES_AIPOM, 55 },
 };
-static const struct TreeMon sTreeMons_Canyon_Rare[] =
+static const struct TreeMon sTreeMons_Town_bugsy_Rare[] =
 {
-    { 50, SPECIES_SPEAROW, 10 },
-    { 15, SPECIES_HERACROSS, 10 },
-    { 15, SPECIES_HERACROSS, 10 },
-    { 10, SPECIES_AIPOM, 10 },
-    { 5, SPECIES_AIPOM, 10 },
-    { 5, SPECIES_AIPOM, 10 },
+    { 50, SPECIES_SPEAROW, 55 },
+    { 15, SPECIES_HERACROSS, 55 },
+    { 15, SPECIES_HERACROSS, 55 },
+    { 10, SPECIES_AIPOM, 55 },
+    { 5, SPECIES_AIPOM, 55 },
+    { 5, SPECIES_AIPOM, 55 },
 };
-static const struct TreeMon sTreeMons_Town_Common[] =
+static const struct TreeMon sTreeMons_Rock_chuck_Common[] =
 {
-    { 50, SPECIES_SPEAROW, 10 },
-    { 15, SPECIES_EKANS, 10 },
-    { 15, SPECIES_SPEAROW, 10 },
-    { 10, SPECIES_AIPOM, 10 },
-    { 5, SPECIES_AIPOM, 10 },
-    { 5, SPECIES_AIPOM, 10 },
-};
-static const struct TreeMon sTreeMons_Town_Rare[] =
-{
-    { 50, SPECIES_SPEAROW, 10 },
-    { 15, SPECIES_HERACROSS, 10 },
-    { 15, SPECIES_HERACROSS, 10 },
-    { 10, SPECIES_AIPOM, 10 },
-    { 5, SPECIES_AIPOM, 10 },
-    { 5, SPECIES_AIPOM, 10 },
-};
-static const struct TreeMon sTreeMons_Route_Common[] =
-{
-    { 50, SPECIES_HOOTHOOT, 10 },
-    { 15, SPECIES_SPINARAK, 10 },
-    { 15, SPECIES_LEDYBA, 10 },
-    { 10, SPECIES_EXEGGCUTE, 10 },
-    { 5, SPECIES_EXEGGCUTE, 10 },
-    { 5, SPECIES_EXEGGCUTE, 10 },
-};
-static const struct TreeMon sTreeMons_Route_Rare[] =
-{
-    { 50, SPECIES_HOOTHOOT, 10 },
-    { 15, SPECIES_PINECO, 10 },
-    { 15, SPECIES_PINECO, 10 },
-    { 10, SPECIES_EXEGGCUTE, 10 },
-    { 5, SPECIES_EXEGGCUTE, 10 },
-    { 5, SPECIES_EXEGGCUTE, 10 },
-};
-static const struct TreeMon sTreeMons_Kanto_Common[] =
-{
-    { 50, SPECIES_HOOTHOOT, 10 },
-    { 15, SPECIES_EKANS, 10 },
-    { 15, SPECIES_HOOTHOOT, 10 },
-    { 10, SPECIES_EXEGGCUTE, 10 },
-    { 5, SPECIES_EXEGGCUTE, 10 },
-    { 5, SPECIES_EXEGGCUTE, 10 },
-};
-static const struct TreeMon sTreeMons_Kanto_Rare[] =
-{
-    { 50, SPECIES_HOOTHOOT, 10 },
-    { 15, SPECIES_PINECO, 10 },
-    { 15, SPECIES_PINECO, 10 },
-    { 10, SPECIES_EXEGGCUTE, 10 },
-    { 5, SPECIES_EXEGGCUTE, 10 },
-    { 5, SPECIES_EXEGGCUTE, 10 },
-};
-static const struct TreeMon sTreeMons_Lake_Common[] =
-{
-    { 50, SPECIES_HOOTHOOT, 10 },
-    { 15, SPECIES_VENONAT, 10 },
-    { 15, SPECIES_HOOTHOOT, 10 },
-    { 10, SPECIES_EXEGGCUTE, 10 },
-    { 5, SPECIES_EXEGGCUTE, 10 },
-    { 5, SPECIES_EXEGGCUTE, 10 },
-};
-static const struct TreeMon sTreeMons_Lake_Rare[] =
-{
-    { 50, SPECIES_HOOTHOOT, 10 },
-    { 15, SPECIES_PINECO, 10 },
-    { 15, SPECIES_PINECO, 10 },
-    { 10, SPECIES_EXEGGCUTE, 10 },
-    { 5, SPECIES_EXEGGCUTE, 10 },
-    { 5, SPECIES_EXEGGCUTE, 10 },
-};
-static const struct TreeMon sTreeMons_Forest_Common[] =
-{
-    { 50, SPECIES_HOOTHOOT, 10 },
-    { 15, SPECIES_PINECO, 10 },
-    { 15, SPECIES_PINECO, 10 },
-    { 10, SPECIES_NOCTOWL, 10 },
-    { 5, SPECIES_BUTTERFREE, 10 },
-    { 5, SPECIES_BEEDRILL, 10 },
-};
-static const struct TreeMon sTreeMons_Forest_Rare[] =
-{
-    { 50, SPECIES_HOOTHOOT, 10 },
-    { 15, SPECIES_CATERPIE, 10 },
-    { 15, SPECIES_WEEDLE, 10 },
-    { 10, SPECIES_HOOTHOOT, 10 },
-    { 5, SPECIES_METAPOD, 10 },
-    { 5, SPECIES_KAKUNA, 10 },
-};
-static const struct TreeMon sTreeMons_Rock_Common[] =
-{
-    { 90, SPECIES_KRABBY, 15 },
-    { 10, SPECIES_SHUCKLE, 15 },
+    { 90, SPECIES_KRABBY, 61 },
+    { 10, SPECIES_SHUCKLE, 61 },
     { 0, SPECIES_NONE, 0 },
     { 0, SPECIES_NONE, 0 },
     { 0, SPECIES_NONE, 0 },
     { 0, SPECIES_NONE, 0 },
 };
-static const struct TreeMon sTreeMons_Rock_Rare[] =
+static const struct TreeMon sTreeMons_Rock_chuck_Rare[] =
+{
+    { 0, SPECIES_NONE, 0 },
+    { 0, SPECIES_NONE, 0 },
+    { 0, SPECIES_NONE, 0 },
+    { 0, SPECIES_NONE, 0 },
+    { 0, SPECIES_NONE, 0 },
+    { 0, SPECIES_NONE, 0 },
+};
+static const struct TreeMon sTreeMons_Rock_arrival_Common[] =
+{
+    { 90, SPECIES_KRABBY, 52 },
+    { 10, SPECIES_SHUCKLE, 52 },
+    { 0, SPECIES_NONE, 0 },
+    { 0, SPECIES_NONE, 0 },
+    { 0, SPECIES_NONE, 0 },
+    { 0, SPECIES_NONE, 0 },
+};
+static const struct TreeMon sTreeMons_Rock_arrival_Rare[] =
+{
+    { 0, SPECIES_NONE, 0 },
+    { 0, SPECIES_NONE, 0 },
+    { 0, SPECIES_NONE, 0 },
+    { 0, SPECIES_NONE, 0 },
+    { 0, SPECIES_NONE, 0 },
+    { 0, SPECIES_NONE, 0 },
+};
+static const struct TreeMon sTreeMons_Forest_whitney_Common[] =
+{
+    { 50, SPECIES_HOOTHOOT, 57 },
+    { 15, SPECIES_PINECO, 57 },
+    { 15, SPECIES_PINECO, 57 },
+    { 10, SPECIES_NOCTOWL, 57 },
+    { 5, SPECIES_BUTTERFREE, 57 },
+    { 5, SPECIES_BEEDRILL, 57 },
+};
+static const struct TreeMon sTreeMons_Forest_whitney_Rare[] =
+{
+    { 50, SPECIES_HOOTHOOT, 57 },
+    { 15, SPECIES_CATERPIE, 57 },
+    { 15, SPECIES_WEEDLE, 57 },
+    { 10, SPECIES_HOOTHOOT, 57 },
+    { 5, SPECIES_METAPOD, 57 },
+    { 5, SPECIES_KAKUNA, 57 },
+};
+static const struct TreeMon sTreeMons_Lake_pryce_Common[] =
+{
+    { 50, SPECIES_HOOTHOOT, 65 },
+    { 15, SPECIES_VENONAT, 65 },
+    { 15, SPECIES_HOOTHOOT, 65 },
+    { 10, SPECIES_EXEGGCUTE, 65 },
+    { 5, SPECIES_EXEGGCUTE, 65 },
+    { 5, SPECIES_EXEGGCUTE, 65 },
+};
+static const struct TreeMon sTreeMons_Lake_pryce_Rare[] =
+{
+    { 50, SPECIES_HOOTHOOT, 65 },
+    { 15, SPECIES_PINECO, 65 },
+    { 15, SPECIES_PINECO, 65 },
+    { 10, SPECIES_EXEGGCUTE, 65 },
+    { 5, SPECIES_EXEGGCUTE, 65 },
+    { 5, SPECIES_EXEGGCUTE, 65 },
+};
+static const struct TreeMon sTreeMons_Kanto_arrival_Common[] =
+{
+    { 50, SPECIES_HOOTHOOT, 52 },
+    { 15, SPECIES_EKANS, 52 },
+    { 15, SPECIES_HOOTHOOT, 52 },
+    { 10, SPECIES_EXEGGCUTE, 52 },
+    { 5, SPECIES_EXEGGCUTE, 52 },
+    { 5, SPECIES_EXEGGCUTE, 52 },
+};
+static const struct TreeMon sTreeMons_Kanto_arrival_Rare[] =
+{
+    { 50, SPECIES_HOOTHOOT, 52 },
+    { 15, SPECIES_PINECO, 52 },
+    { 15, SPECIES_PINECO, 52 },
+    { 10, SPECIES_EXEGGCUTE, 52 },
+    { 5, SPECIES_EXEGGCUTE, 52 },
+    { 5, SPECIES_EXEGGCUTE, 52 },
+};
+static const struct TreeMon sTreeMons_Route_arrival_Common[] =
+{
+    { 50, SPECIES_HOOTHOOT, 52 },
+    { 15, SPECIES_SPINARAK, 52 },
+    { 15, SPECIES_LEDYBA, 52 },
+    { 10, SPECIES_EXEGGCUTE, 52 },
+    { 5, SPECIES_EXEGGCUTE, 52 },
+    { 5, SPECIES_EXEGGCUTE, 52 },
+};
+static const struct TreeMon sTreeMons_Route_arrival_Rare[] =
+{
+    { 50, SPECIES_HOOTHOOT, 52 },
+    { 15, SPECIES_PINECO, 52 },
+    { 15, SPECIES_PINECO, 52 },
+    { 10, SPECIES_EXEGGCUTE, 52 },
+    { 5, SPECIES_EXEGGCUTE, 52 },
+    { 5, SPECIES_EXEGGCUTE, 52 },
+};
+static const struct TreeMon sTreeMons_Kanto_bugsy_Common[] =
+{
+    { 50, SPECIES_HOOTHOOT, 55 },
+    { 15, SPECIES_EKANS, 55 },
+    { 15, SPECIES_HOOTHOOT, 55 },
+    { 10, SPECIES_EXEGGCUTE, 55 },
+    { 5, SPECIES_EXEGGCUTE, 55 },
+    { 5, SPECIES_EXEGGCUTE, 55 },
+};
+static const struct TreeMon sTreeMons_Kanto_bugsy_Rare[] =
+{
+    { 50, SPECIES_HOOTHOOT, 55 },
+    { 15, SPECIES_PINECO, 55 },
+    { 15, SPECIES_PINECO, 55 },
+    { 10, SPECIES_EXEGGCUTE, 55 },
+    { 5, SPECIES_EXEGGCUTE, 55 },
+    { 5, SPECIES_EXEGGCUTE, 55 },
+};
+static const struct TreeMon sTreeMons_Route_whitney_Common[] =
+{
+    { 50, SPECIES_HOOTHOOT, 57 },
+    { 15, SPECIES_SPINARAK, 57 },
+    { 15, SPECIES_LEDYBA, 57 },
+    { 10, SPECIES_EXEGGCUTE, 57 },
+    { 5, SPECIES_EXEGGCUTE, 57 },
+    { 5, SPECIES_EXEGGCUTE, 57 },
+};
+static const struct TreeMon sTreeMons_Route_whitney_Rare[] =
+{
+    { 50, SPECIES_HOOTHOOT, 57 },
+    { 15, SPECIES_PINECO, 57 },
+    { 15, SPECIES_PINECO, 57 },
+    { 10, SPECIES_EXEGGCUTE, 57 },
+    { 5, SPECIES_EXEGGCUTE, 57 },
+    { 5, SPECIES_EXEGGCUTE, 57 },
+};
+static const struct TreeMon sTreeMons_Route_morty_Common[] =
+{
+    { 50, SPECIES_HOOTHOOT, 59 },
+    { 15, SPECIES_SPINARAK, 59 },
+    { 15, SPECIES_LEDYBA, 59 },
+    { 10, SPECIES_EXEGGCUTE, 59 },
+    { 5, SPECIES_EXEGGCUTE, 59 },
+    { 5, SPECIES_EXEGGCUTE, 59 },
+};
+static const struct TreeMon sTreeMons_Route_morty_Rare[] =
+{
+    { 50, SPECIES_HOOTHOOT, 59 },
+    { 15, SPECIES_PINECO, 59 },
+    { 15, SPECIES_PINECO, 59 },
+    { 10, SPECIES_EXEGGCUTE, 59 },
+    { 5, SPECIES_EXEGGCUTE, 59 },
+    { 5, SPECIES_EXEGGCUTE, 59 },
+};
+static const struct TreeMon sTreeMons_Town_pryce_Common[] =
+{
+    { 50, SPECIES_SPEAROW, 65 },
+    { 15, SPECIES_EKANS, 65 },
+    { 15, SPECIES_SPEAROW, 65 },
+    { 10, SPECIES_AIPOM, 65 },
+    { 5, SPECIES_AIPOM, 65 },
+    { 5, SPECIES_AIPOM, 65 },
+};
+static const struct TreeMon sTreeMons_Town_pryce_Rare[] =
+{
+    { 50, SPECIES_SPEAROW, 65 },
+    { 15, SPECIES_HERACROSS, 65 },
+    { 15, SPECIES_HERACROSS, 65 },
+    { 10, SPECIES_AIPOM, 65 },
+    { 5, SPECIES_AIPOM, 65 },
+    { 5, SPECIES_AIPOM, 65 },
+};
+static const struct TreeMon sTreeMons_Canyon_clair_Common[] =
+{
+    { 50, SPECIES_SPEAROW, 67 },
+    { 15, SPECIES_SPEAROW, 67 },
+    { 15, SPECIES_SPEAROW, 67 },
+    { 10, SPECIES_AIPOM, 67 },
+    { 5, SPECIES_AIPOM, 67 },
+    { 5, SPECIES_AIPOM, 67 },
+};
+static const struct TreeMon sTreeMons_Canyon_clair_Rare[] =
+{
+    { 50, SPECIES_SPEAROW, 67 },
+    { 15, SPECIES_HERACROSS, 67 },
+    { 15, SPECIES_HERACROSS, 67 },
+    { 10, SPECIES_AIPOM, 67 },
+    { 5, SPECIES_AIPOM, 67 },
+    { 5, SPECIES_AIPOM, 67 },
+};
+static const struct TreeMon sTreeMons_Rock_bugsy_Common[] =
+{
+    { 90, SPECIES_KRABBY, 55 },
+    { 10, SPECIES_SHUCKLE, 55 },
+    { 0, SPECIES_NONE, 0 },
+    { 0, SPECIES_NONE, 0 },
+    { 0, SPECIES_NONE, 0 },
+    { 0, SPECIES_NONE, 0 },
+};
+static const struct TreeMon sTreeMons_Rock_bugsy_Rare[] =
 {
     { 0, SPECIES_NONE, 0 },
     { 0, SPECIES_NONE, 0 },
@@ -138,40 +246,46 @@ static const struct TreeMon sTreeMons_Rock_Rare[] =
 
 static const struct TreeMonSet sTreeMonSets[] =
 {
-    { sTreeMons_Canyon_Common, sTreeMons_Canyon_Rare },
-    { sTreeMons_Town_Common, sTreeMons_Town_Rare },
-    { sTreeMons_Route_Common, sTreeMons_Route_Rare },
-    { sTreeMons_Kanto_Common, sTreeMons_Kanto_Rare },
-    { sTreeMons_Lake_Common, sTreeMons_Lake_Rare },
-    { sTreeMons_Forest_Common, sTreeMons_Forest_Rare },
-    { sTreeMons_Rock_Common, sTreeMons_Rock_Rare },
+    { sTreeMons_Town_bugsy_Common, sTreeMons_Town_bugsy_Rare },
+    { sTreeMons_Rock_chuck_Common, sTreeMons_Rock_chuck_Rare },
+    { sTreeMons_Rock_arrival_Common, sTreeMons_Rock_arrival_Rare },
+    { sTreeMons_Forest_whitney_Common, sTreeMons_Forest_whitney_Rare },
+    { sTreeMons_Lake_pryce_Common, sTreeMons_Lake_pryce_Rare },
+    { sTreeMons_Kanto_arrival_Common, sTreeMons_Kanto_arrival_Rare },
+    { sTreeMons_Route_arrival_Common, sTreeMons_Route_arrival_Rare },
+    { sTreeMons_Kanto_bugsy_Common, sTreeMons_Kanto_bugsy_Rare },
+    { sTreeMons_Route_whitney_Common, sTreeMons_Route_whitney_Rare },
+    { sTreeMons_Route_morty_Common, sTreeMons_Route_morty_Rare },
+    { sTreeMons_Town_pryce_Common, sTreeMons_Town_pryce_Rare },
+    { sTreeMons_Canyon_clair_Common, sTreeMons_Canyon_clair_Rare },
+    { sTreeMons_Rock_bugsy_Common, sTreeMons_Rock_bugsy_Rare },
 };
 
 static const struct TreeMonMap sTreeMonMaps[] =
 {
-    { MAP_GROUP(MAP_AZALEA_TOWN), MAP_NUM(MAP_AZALEA_TOWN), 1 },
-    { MAP_GROUP(MAP_CIANWOOD_CITY), MAP_NUM(MAP_CIANWOOD_CITY), 6 },
-    { MAP_GROUP(MAP_DARK_CAVE_VIOLET_ENTRANCE), MAP_NUM(MAP_DARK_CAVE_VIOLET_ENTRANCE), 6 },
-    { MAP_GROUP(MAP_ILEX_FOREST), MAP_NUM(MAP_ILEX_FOREST), 5 },
+    { MAP_GROUP(MAP_AZALEA_TOWN), MAP_NUM(MAP_AZALEA_TOWN), 0 },
+    { MAP_GROUP(MAP_CIANWOOD_CITY), MAP_NUM(MAP_CIANWOOD_CITY), 1 },
+    { MAP_GROUP(MAP_DARK_CAVE_VIOLET_ENTRANCE), MAP_NUM(MAP_DARK_CAVE_VIOLET_ENTRANCE), 2 },
+    { MAP_GROUP(MAP_ILEX_FOREST), MAP_NUM(MAP_ILEX_FOREST), 3 },
     { MAP_GROUP(MAP_LAKE_OF_RAGE), MAP_NUM(MAP_LAKE_OF_RAGE), 4 },
-    { MAP_GROUP(MAP_ROUTE_26), MAP_NUM(MAP_ROUTE_26), 3 },
-    { MAP_GROUP(MAP_ROUTE_27), MAP_NUM(MAP_ROUTE_27), 3 },
-    { MAP_GROUP(MAP_ROUTE_29), MAP_NUM(MAP_ROUTE_29), 2 },
-    { MAP_GROUP(MAP_ROUTE_30), MAP_NUM(MAP_ROUTE_30), 2 },
-    { MAP_GROUP(MAP_ROUTE_31), MAP_NUM(MAP_ROUTE_31), 2 },
-    { MAP_GROUP(MAP_ROUTE_32), MAP_NUM(MAP_ROUTE_32), 3 },
-    { MAP_GROUP(MAP_ROUTE_33), MAP_NUM(MAP_ROUTE_33), 1 },
-    { MAP_GROUP(MAP_ROUTE_34), MAP_NUM(MAP_ROUTE_34), 2 },
-    { MAP_GROUP(MAP_ROUTE_35), MAP_NUM(MAP_ROUTE_35), 2 },
-    { MAP_GROUP(MAP_ROUTE_36), MAP_NUM(MAP_ROUTE_36), 2 },
-    { MAP_GROUP(MAP_ROUTE_37), MAP_NUM(MAP_ROUTE_37), 2 },
-    { MAP_GROUP(MAP_ROUTE_38), MAP_NUM(MAP_ROUTE_38), 2 },
-    { MAP_GROUP(MAP_ROUTE_39), MAP_NUM(MAP_ROUTE_39), 2 },
-    { MAP_GROUP(MAP_ROUTE_40), MAP_NUM(MAP_ROUTE_40), 6 },
-    { MAP_GROUP(MAP_ROUTE_42), MAP_NUM(MAP_ROUTE_42), 1 },
+    { MAP_GROUP(MAP_ROUTE_26), MAP_NUM(MAP_ROUTE_26), 5 },
+    { MAP_GROUP(MAP_ROUTE_27), MAP_NUM(MAP_ROUTE_27), 5 },
+    { MAP_GROUP(MAP_ROUTE_29), MAP_NUM(MAP_ROUTE_29), 6 },
+    { MAP_GROUP(MAP_ROUTE_30), MAP_NUM(MAP_ROUTE_30), 6 },
+    { MAP_GROUP(MAP_ROUTE_31), MAP_NUM(MAP_ROUTE_31), 6 },
+    { MAP_GROUP(MAP_ROUTE_32), MAP_NUM(MAP_ROUTE_32), 7 },
+    { MAP_GROUP(MAP_ROUTE_33), MAP_NUM(MAP_ROUTE_33), 0 },
+    { MAP_GROUP(MAP_ROUTE_34), MAP_NUM(MAP_ROUTE_34), 8 },
+    { MAP_GROUP(MAP_ROUTE_35), MAP_NUM(MAP_ROUTE_35), 8 },
+    { MAP_GROUP(MAP_ROUTE_36), MAP_NUM(MAP_ROUTE_36), 8 },
+    { MAP_GROUP(MAP_ROUTE_37), MAP_NUM(MAP_ROUTE_37), 9 },
+    { MAP_GROUP(MAP_ROUTE_38), MAP_NUM(MAP_ROUTE_38), 9 },
+    { MAP_GROUP(MAP_ROUTE_39), MAP_NUM(MAP_ROUTE_39), 9 },
+    { MAP_GROUP(MAP_ROUTE_40), MAP_NUM(MAP_ROUTE_40), 1 },
+    { MAP_GROUP(MAP_ROUTE_42), MAP_NUM(MAP_ROUTE_42), 10 },
     { MAP_GROUP(MAP_ROUTE_43), MAP_NUM(MAP_ROUTE_43), 4 },
-    { MAP_GROUP(MAP_ROUTE_44), MAP_NUM(MAP_ROUTE_44), 0 },
-    { MAP_GROUP(MAP_ROUTE_45), MAP_NUM(MAP_ROUTE_45), 0 },
-    { MAP_GROUP(MAP_ROUTE_46), MAP_NUM(MAP_ROUTE_46), 0 },
-    { MAP_GROUP(MAP_SLOWPOKE_WELL_B1F), MAP_NUM(MAP_SLOWPOKE_WELL_B1F), 6 },
+    { MAP_GROUP(MAP_ROUTE_44), MAP_NUM(MAP_ROUTE_44), 11 },
+    { MAP_GROUP(MAP_ROUTE_45), MAP_NUM(MAP_ROUTE_45), 11 },
+    { MAP_GROUP(MAP_ROUTE_46), MAP_NUM(MAP_ROUTE_46), 11 },
+    { MAP_GROUP(MAP_SLOWPOKE_WELL_B1F), MAP_NUM(MAP_SLOWPOKE_WELL_B1F), 12 },
 };

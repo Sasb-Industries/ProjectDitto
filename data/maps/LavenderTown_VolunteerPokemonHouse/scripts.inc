@@ -1,13 +1,55 @@
+@ Project Ditto: hand-scripted from FireRed (kanto_scripting.md, area 4).
+@ Mr. Fuji is home once rescued from Pokemon Tower 7F, and gives the POKe FLUTE.
+LavenderTown_VolunteerPokemonHouse_EventScript_MrFuji::
+	lock
+	faceplayer
+	goto_if_set FLAG_KANTO_GOT_POKE_FLUTE, LavenderTown_VolunteerPokemonHouse_EventScript_AlreadyHavePokeFlute
+	msgbox LavenderTown_VolunteerPokemonHouse_Text_IdLikeYouToHaveThis, MSGBOX_DEFAULT
+	checkitemspace ITEM_POKE_FLUTE
+	goto_if_eq VAR_RESULT, FALSE, LavenderTown_VolunteerPokemonHouse_EventScript_NoRoomForPokeFlute
+	setflag FLAG_KANTO_GOT_POKE_FLUTE
+	giveitem ITEM_POKE_FLUTE
+	msgbox LavenderTown_VolunteerPokemonHouse_Text_ExplainPokeFlute, MSGBOX_DEFAULT
+	release
+	end
+
+LavenderTown_VolunteerPokemonHouse_EventScript_AlreadyHavePokeFlute::
+	msgbox LavenderTown_VolunteerPokemonHouse_Text_HasPokeFluteHelpedYou, MSGBOX_DEFAULT
+	release
+	end
+
+LavenderTown_VolunteerPokemonHouse_EventScript_NoRoomForPokeFlute::
+	msgbox LavenderTown_VolunteerPokemonHouse_Text_MustMakeRoomForThis, MSGBOX_DEFAULT
+	release
+	end
+
+LavenderTown_VolunteerPokemonHouse_Text_IdLikeYouToHaveThis:
+	.string "MR. FUJI: {PLAYER}…\p"
+	.string "Your POKéDEX quest is one that\n"
+	.string "requires strong dedication.\p"
+	.string "Without deep love for POKéMON,\n"
+	.string "your quest may fail.\p"
+	.string "I'm not sure if this will help you,\n"
+	.string "but I'd like you to have it.$"
+
+LavenderTown_VolunteerPokemonHouse_Text_ExplainPokeFlute:
+	.string "Upon hearing the POKé FLUTE,\n"
+	.string "sleeping POKéMON will spring awake.\p"
+	.string "Try using it on POKéMON that are\n"
+	.string "sleeping obstacles.$"
+
+LavenderTown_VolunteerPokemonHouse_Text_HasPokeFluteHelpedYou:
+	.string "MR. FUJI: Has my POKé FLUTE\n"
+	.string "helped you?$"
+
+LavenderTown_VolunteerPokemonHouse_Text_MustMakeRoomForThis:
+	.string "You must make room for this!$"
+
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for LavenderTown_VolunteerPokemonHouse, translated by tools/ditto/import_frlg_events.py.
 
 LavenderTown_VolunteerPokemonHouse_MapScripts::
 	.byte 0
-
-@ Project Ditto placeholder: needs hand script (gives or checks items: giveitem_msg; FireRed LavenderTown_VolunteerPokemonHouse_EventScript_MrFuji)
-LavenderTown_VolunteerPokemonHouse_EventScript_MrFuji::
-	msgbox LavenderTown_VolunteerPokemonHouse_Text_IdLikeYouToHaveThis_Placeholder, MSGBOX_NPC
-	end
 
 LavenderTown_VolunteerPokemonHouse_EventScript_Nidorino::
 	lock
@@ -62,9 +104,6 @@ LavenderTown_VolunteerPokemonHouse_EventScript_PokemonFanMagazine::
 LavenderTown_VolunteerPokemonHouse_EventScript_Bookshelf::
 	msgbox LavenderTown_VolunteerPokemonHouse_Text_PokemonMagazinesLineShelf, MSGBOX_SIGN
 	end
-
-LavenderTown_VolunteerPokemonHouse_Text_IdLikeYouToHaveThis_Placeholder:
-	.string "MR. FUJI: {PLAYER}…$"
 
 LavenderTown_VolunteerPokemonHouse_Text_Nidorino:
 	.string "NIDORINO: Gaoo!$"

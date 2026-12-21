@@ -1,14 +1,119 @@
+@ Project Ditto: hand-scripted from FireRed (kanto_scripting.md, area 4), on Emerald's
+@ department store elevator window and floor menu. The floors set VAR_DEPT_STORE_FLOOR as
+@ the player enters them, and the elevator's warps are dynamic (tools/ditto/map_overrides.py),
+@ so leaving without choosing returns to the floor the player came from. The ride is
+@ sound only: Emerald's MoveElevator draws Battle Frontier window tiles, and FireRed's
+@ elevator lights are not ported.
+CeladonCity_DepartmentStore_Elevator_EventScript_FloorSelect::
+	lockall
+	copyvar VAR_0x8005, VAR_DEPT_STORE_FLOOR
+	special ShowDeptStoreElevatorFloorSelect
+	message CeladonCity_DepartmentStore_Elevator_Text_WantWhichFloor
+	waitmessage
+	switch VAR_DEPT_STORE_FLOOR
+	case DEPT_STORE_FLOORNUM_5F, CeladonCity_DepartmentStore_Elevator_EventScript_FloorSelectFrom5F
+	case DEPT_STORE_FLOORNUM_4F, CeladonCity_DepartmentStore_Elevator_EventScript_FloorSelectFrom4F
+	case DEPT_STORE_FLOORNUM_3F, CeladonCity_DepartmentStore_Elevator_EventScript_FloorSelectFrom3F
+	case DEPT_STORE_FLOORNUM_2F, CeladonCity_DepartmentStore_Elevator_EventScript_FloorSelectFrom2F
+	goto CeladonCity_DepartmentStore_Elevator_EventScript_FloorSelectFrom1F
+	end
+
+CeladonCity_DepartmentStore_Elevator_EventScript_FloorSelectFrom5F::
+	multichoicedefault 0, 0, MULTI_FLOORS, 0, FALSE
+	goto CeladonCity_DepartmentStore_Elevator_EventScript_ChooseFloor
+	end
+
+CeladonCity_DepartmentStore_Elevator_EventScript_FloorSelectFrom4F::
+	multichoicedefault 0, 0, MULTI_FLOORS, 1, FALSE
+	goto CeladonCity_DepartmentStore_Elevator_EventScript_ChooseFloor
+	end
+
+CeladonCity_DepartmentStore_Elevator_EventScript_FloorSelectFrom3F::
+	multichoicedefault 0, 0, MULTI_FLOORS, 2, FALSE
+	goto CeladonCity_DepartmentStore_Elevator_EventScript_ChooseFloor
+	end
+
+CeladonCity_DepartmentStore_Elevator_EventScript_FloorSelectFrom2F::
+	multichoicedefault 0, 0, MULTI_FLOORS, 3, FALSE
+	goto CeladonCity_DepartmentStore_Elevator_EventScript_ChooseFloor
+	end
+
+CeladonCity_DepartmentStore_Elevator_EventScript_FloorSelectFrom1F::
+	multichoicedefault 0, 0, MULTI_FLOORS, 4, FALSE
+	goto CeladonCity_DepartmentStore_Elevator_EventScript_ChooseFloor
+	end
+
+CeladonCity_DepartmentStore_Elevator_EventScript_ChooseFloor::
+	switch VAR_RESULT
+	case 0, CeladonCity_DepartmentStore_Elevator_EventScript_To5F
+	case 1, CeladonCity_DepartmentStore_Elevator_EventScript_To4F
+	case 2, CeladonCity_DepartmentStore_Elevator_EventScript_To3F
+	case 3, CeladonCity_DepartmentStore_Elevator_EventScript_To2F
+	case 4, CeladonCity_DepartmentStore_Elevator_EventScript_To1F
+	goto CeladonCity_DepartmentStore_Elevator_EventScript_ExitFloorSelect
+	end
+
+CeladonCity_DepartmentStore_Elevator_EventScript_To5F::
+	setdynamicwarp MAP_CELADON_CITY_DEPARTMENT_STORE_5F, 6, 1
+	goto_if_eq VAR_DEPT_STORE_FLOOR, DEPT_STORE_FLOORNUM_5F, CeladonCity_DepartmentStore_Elevator_EventScript_ExitFloorSelect
+	call CeladonCity_DepartmentStore_Elevator_EventScript_MoveElevator
+	setvar VAR_DEPT_STORE_FLOOR, DEPT_STORE_FLOORNUM_5F
+	goto CeladonCity_DepartmentStore_Elevator_EventScript_ExitFloorSelect
+	end
+
+CeladonCity_DepartmentStore_Elevator_EventScript_To4F::
+	setdynamicwarp MAP_CELADON_CITY_DEPARTMENT_STORE_4F, 6, 1
+	goto_if_eq VAR_DEPT_STORE_FLOOR, DEPT_STORE_FLOORNUM_4F, CeladonCity_DepartmentStore_Elevator_EventScript_ExitFloorSelect
+	call CeladonCity_DepartmentStore_Elevator_EventScript_MoveElevator
+	setvar VAR_DEPT_STORE_FLOOR, DEPT_STORE_FLOORNUM_4F
+	goto CeladonCity_DepartmentStore_Elevator_EventScript_ExitFloorSelect
+	end
+
+CeladonCity_DepartmentStore_Elevator_EventScript_To3F::
+	setdynamicwarp MAP_CELADON_CITY_DEPARTMENT_STORE_3F, 6, 1
+	goto_if_eq VAR_DEPT_STORE_FLOOR, DEPT_STORE_FLOORNUM_3F, CeladonCity_DepartmentStore_Elevator_EventScript_ExitFloorSelect
+	call CeladonCity_DepartmentStore_Elevator_EventScript_MoveElevator
+	setvar VAR_DEPT_STORE_FLOOR, DEPT_STORE_FLOORNUM_3F
+	goto CeladonCity_DepartmentStore_Elevator_EventScript_ExitFloorSelect
+	end
+
+CeladonCity_DepartmentStore_Elevator_EventScript_To2F::
+	setdynamicwarp MAP_CELADON_CITY_DEPARTMENT_STORE_2F, 6, 1
+	goto_if_eq VAR_DEPT_STORE_FLOOR, DEPT_STORE_FLOORNUM_2F, CeladonCity_DepartmentStore_Elevator_EventScript_ExitFloorSelect
+	call CeladonCity_DepartmentStore_Elevator_EventScript_MoveElevator
+	setvar VAR_DEPT_STORE_FLOOR, DEPT_STORE_FLOORNUM_2F
+	goto CeladonCity_DepartmentStore_Elevator_EventScript_ExitFloorSelect
+	end
+
+CeladonCity_DepartmentStore_Elevator_EventScript_To1F::
+	setdynamicwarp MAP_CELADON_CITY_DEPARTMENT_STORE_1F, 6, 1
+	goto_if_eq VAR_DEPT_STORE_FLOOR, DEPT_STORE_FLOORNUM_1F, CeladonCity_DepartmentStore_Elevator_EventScript_ExitFloorSelect
+	call CeladonCity_DepartmentStore_Elevator_EventScript_MoveElevator
+	setvar VAR_DEPT_STORE_FLOOR, DEPT_STORE_FLOORNUM_1F
+	goto CeladonCity_DepartmentStore_Elevator_EventScript_ExitFloorSelect
+	end
+
+CeladonCity_DepartmentStore_Elevator_EventScript_ExitFloorSelect::
+	special CloseDeptStoreElevatorWindow
+	releaseall
+	end
+
+CeladonCity_DepartmentStore_Elevator_EventScript_MoveElevator::
+	special CloseDeptStoreElevatorWindow
+	closemessage
+	waitse
+	playse SE_ELEVATOR
+	delay 100
+	playse SE_DING_DONG
+	waitse
+	return
+
+CeladonCity_DepartmentStore_Elevator_Text_WantWhichFloor:
+	.string "Which floor do you want?$"
+
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for CeladonCity_DepartmentStore_Elevator, translated by tools/ditto/import_frlg_events.py.
 
 CeladonCity_DepartmentStore_Elevator_MapScripts::
 	.byte 0
-
-@ Project Ditto placeholder: needs hand script (elevator: special DrawElevatorCurrentFloorWindow; FireRed CeladonCity_DepartmentStore_Elevator_EventScript_FloorSelect)
-CeladonCity_DepartmentStore_Elevator_EventScript_FloorSelect::
-	msgbox CeladonCity_DepartmentStore_Elevator_Text_WantWhichFloor_Placeholder, MSGBOX_SIGN
-	end
-
-CeladonCity_DepartmentStore_Elevator_Text_WantWhichFloor_Placeholder:
-	.string "Which floor do you want?$"
 @ END ditto:import_frlg_events

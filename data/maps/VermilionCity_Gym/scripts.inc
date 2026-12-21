@@ -1,45 +1,369 @@
+@ Metatile ids of the beam between the gym's two halves (FireRed's metatile_labels.h; the Kanto
+@ gym tileset keeps FireRed's ids).
+.set METATILE_VermilionGym_Floor, 0x281
+.set METATILE_VermilionGym_Beam_MidTop, 0x285
+.set METATILE_VermilionGym_Beam_MidBottom, 0x28D
+.set METATILE_VermilionGym_Beam_MidTop_HalfOn, 0x2BD
+.set METATILE_VermilionGym_Beam_MidBottom_HalfOn, 0x2C5
+.set METATILE_VermilionGym_Beam_Node_TopLeft_On, 0x2A9
+.set METATILE_VermilionGym_Beam_Node_TopLeft_Edge_On, 0x2AA
+.set METATILE_VermilionGym_Beam_Node_TopRight_Edge_On, 0x2AB
+.set METATILE_VermilionGym_Beam_Node_TopRight_On, 0x2AC
+.set METATILE_VermilionGym_Beam_Node_BottomLeft_On, 0x2B1
+.set METATILE_VermilionGym_Beam_Node_BottomLeft_Edge_On, 0x2B2
+.set METATILE_VermilionGym_Beam_Node_BottomRight_Edge_On, 0x2B3
+.set METATILE_VermilionGym_Beam_Node_BottomRight_On, 0x2B4
+.set METATILE_VermilionGym_Beam_Node_TopLeft_HalfOn, 0x2BB
+.set METATILE_VermilionGym_Beam_Node_TopLeft_Edge_HalfOn, 0x2BC
+.set METATILE_VermilionGym_Beam_Node_TopRight_Edge_HalfOn, 0x2BE
+.set METATILE_VermilionGym_Beam_Node_TopRight_HalfOn, 0x2BF
+.set METATILE_VermilionGym_Beam_Node_BottomLeft_HalfOn, 0x2C3
+.set METATILE_VermilionGym_Beam_Node_BottomLeft_Edge_HalfOn, 0x2C4
+.set METATILE_VermilionGym_Beam_Node_BottomRight_Edge_HalfOn, 0x2C6
+.set METATILE_VermilionGym_Beam_Node_BottomRight_HalfOn, 0x2C7
+.set METATILE_VermilionGym_Beam_Node_TopLeft_Off, 0x293
+.set METATILE_VermilionGym_Beam_Node_TopLeft_Edge_Off, 0x294
+.set METATILE_VermilionGym_Beam_Node_TopRight_Edge_Off, 0x295
+.set METATILE_VermilionGym_Beam_Node_TopRight_Off, 0x296
+.set METATILE_VermilionGym_Beam_Node_BottomLeft_Off, 0x29B
+.set METATILE_VermilionGym_Beam_Node_BottomLeft_Edge_Off, 0x29C
+.set METATILE_VermilionGym_Beam_Node_BottomRight_Edge_Off, 0x29D
+.set METATILE_VermilionGym_Beam_Node_BottomRight_Off, 0x29E
 
-@ Project Ditto placeholder: LT. SURGE hands over the badge with no battle.
-@ Replace with the real gym battle (trainerbattle_single + defeated script).
-@ Stands south of the electric barrier at (5, 8): the barrier tiles are closed in the imported
-@ layout and the trash-can switch puzzle is not scripted, so FireRed's spot (5, 2) is unreachable.
+.equ FOUND_FIRST_SWITCH, FLAG_TEMP_1
+.equ SWITCH1_ID,         VAR_0x8004
+.equ SWITCH2_ID,         VAR_0x8005
+.equ TRASH_CAN_ID,       VAR_0x8008
+
+@ Project Ditto: Vermilion Gym as in FireRed. Two switches are hidden under two neighbouring trash
+@ cans (picked at random each visit until both are found); the first opens half the electric
+@ beam, the second opens it for good. FLAG_KANTO_STORY_VERMILION_GYM_SWITCHES remembers that.
+VermilionCity_Gym_MapScripts::
+	map_script MAP_SCRIPT_ON_LOAD, VermilionCity_Gym_OnLoad
+	map_script MAP_SCRIPT_ON_TRANSITION, VermilionCity_Gym_OnTransition
+	.byte 0
+
+VermilionCity_Gym_OnLoad:
+	call_if_set FOUND_FIRST_SWITCH, VermilionCity_Gym_EventScript_SetOneBeamOff
+	call_if_set FLAG_KANTO_STORY_VERMILION_GYM_SWITCHES, VermilionCity_Gym_EventScript_SetBeamsOff
+	end
+
+VermilionCity_Gym_EventScript_SetOneBeamOff::
+	setmetatile 3, 6, METATILE_VermilionGym_Beam_Node_TopLeft_HalfOn, 1
+	setmetatile 4, 6, METATILE_VermilionGym_Beam_Node_TopLeft_Edge_HalfOn, 1
+	setmetatile 5, 6, METATILE_VermilionGym_Beam_MidTop_HalfOn, 1
+	setmetatile 6, 6, METATILE_VermilionGym_Beam_Node_TopRight_Edge_HalfOn, 1
+	setmetatile 7, 6, METATILE_VermilionGym_Beam_Node_TopRight_HalfOn, 1
+	setmetatile 3, 7, METATILE_VermilionGym_Beam_Node_BottomLeft_HalfOn, 1
+	setmetatile 4, 7, METATILE_VermilionGym_Beam_Node_BottomLeft_Edge_HalfOn, 1
+	setmetatile 5, 7, METATILE_VermilionGym_Beam_MidBottom_HalfOn, 1
+	setmetatile 6, 7, METATILE_VermilionGym_Beam_Node_BottomRight_Edge_HalfOn, 1
+	setmetatile 7, 7, METATILE_VermilionGym_Beam_Node_BottomRight_HalfOn, 1
+	return
+
+VermilionCity_Gym_EventScript_SetBeamsOff::
+	setmetatile 3, 6, METATILE_VermilionGym_Beam_Node_TopLeft_Off, 1
+	setmetatile 4, 6, METATILE_VermilionGym_Beam_Node_TopLeft_Edge_Off, 0
+	setmetatile 5, 6, METATILE_VermilionGym_Floor, 0
+	setmetatile 6, 6, METATILE_VermilionGym_Beam_Node_TopRight_Edge_Off, 0
+	setmetatile 7, 6, METATILE_VermilionGym_Beam_Node_TopRight_Off, 1
+	setmetatile 3, 7, METATILE_VermilionGym_Beam_Node_BottomLeft_Off, 1
+	setmetatile 4, 7, METATILE_VermilionGym_Beam_Node_BottomLeft_Edge_Off, 0
+	setmetatile 5, 7, METATILE_VermilionGym_Floor, 0
+	setmetatile 6, 7, METATILE_VermilionGym_Beam_Node_BottomRight_Edge_Off, 0
+	setmetatile 7, 7, METATILE_VermilionGym_Beam_Node_BottomRight_Off, 1
+	return
+
+VermilionCity_Gym_EventScript_SetBeamsOn::
+	setmetatile 3, 6, METATILE_VermilionGym_Beam_Node_TopLeft_On, 1
+	setmetatile 4, 6, METATILE_VermilionGym_Beam_Node_TopLeft_Edge_On, 1
+	setmetatile 5, 6, METATILE_VermilionGym_Beam_MidTop, 1
+	setmetatile 6, 6, METATILE_VermilionGym_Beam_Node_TopRight_Edge_On, 1
+	setmetatile 7, 6, METATILE_VermilionGym_Beam_Node_TopRight_On, 1
+	setmetatile 3, 7, METATILE_VermilionGym_Beam_Node_BottomLeft_On, 1
+	setmetatile 4, 7, METATILE_VermilionGym_Beam_Node_BottomLeft_Edge_On, 1
+	setmetatile 5, 7, METATILE_VermilionGym_Beam_MidBottom, 1
+	setmetatile 6, 7, METATILE_VermilionGym_Beam_Node_BottomRight_Edge_On, 1
+	setmetatile 7, 7, METATILE_VermilionGym_Beam_Node_BottomRight_On, 1
+	return
+
+VermilionCity_Gym_OnTransition:
+	call VermilionCity_Gym_EventScript_InitTrashCans
+	end
+
+VermilionCity_Gym_EventScript_InitTrashCans::
+	goto_if_set FLAG_KANTO_STORY_VERMILION_GYM_SWITCHES, Common_EventScript_NopReturn
+	callnative SetVermilionTrashCans
+	copyvar VAR_TEMP_0, SWITCH1_ID
+	copyvar VAR_TEMP_1, SWITCH2_ID
+	return
+
+VermilionCity_Gym_EventScript_TrashCan1::
+	lockall
+	setvar VAR_0x8008, 1
+	goto VermilionCity_Gym_EventScript_TrashCan
+	end
+
+VermilionCity_Gym_EventScript_TrashCan2::
+	lockall
+	setvar VAR_0x8008, 2
+	goto VermilionCity_Gym_EventScript_TrashCan
+	end
+
+VermilionCity_Gym_EventScript_TrashCan3::
+	lockall
+	setvar VAR_0x8008, 3
+	goto VermilionCity_Gym_EventScript_TrashCan
+	end
+
+VermilionCity_Gym_EventScript_TrashCan4::
+	lockall
+	setvar VAR_0x8008, 4
+	goto VermilionCity_Gym_EventScript_TrashCan
+	end
+
+VermilionCity_Gym_EventScript_TrashCan5::
+	lockall
+	setvar VAR_0x8008, 5
+	goto VermilionCity_Gym_EventScript_TrashCan
+	end
+
+VermilionCity_Gym_EventScript_TrashCan6::
+	lockall
+	setvar VAR_0x8008, 6
+	goto VermilionCity_Gym_EventScript_TrashCan
+	end
+
+VermilionCity_Gym_EventScript_TrashCan7::
+	lockall
+	setvar VAR_0x8008, 7
+	goto VermilionCity_Gym_EventScript_TrashCan
+	end
+
+VermilionCity_Gym_EventScript_TrashCan8::
+	lockall
+	setvar VAR_0x8008, 8
+	goto VermilionCity_Gym_EventScript_TrashCan
+	end
+
+VermilionCity_Gym_EventScript_TrashCan9::
+	lockall
+	setvar VAR_0x8008, 9
+	goto VermilionCity_Gym_EventScript_TrashCan
+	end
+
+VermilionCity_Gym_EventScript_TrashCan10::
+	lockall
+	setvar VAR_0x8008, 10
+	goto VermilionCity_Gym_EventScript_TrashCan
+	end
+
+VermilionCity_Gym_EventScript_TrashCan11::
+	lockall
+	setvar VAR_0x8008, 11
+	goto VermilionCity_Gym_EventScript_TrashCan
+	end
+
+VermilionCity_Gym_EventScript_TrashCan12::
+	lockall
+	setvar VAR_0x8008, 12
+	goto VermilionCity_Gym_EventScript_TrashCan
+	end
+
+VermilionCity_Gym_EventScript_TrashCan13::
+	lockall
+	setvar VAR_0x8008, 13
+	goto VermilionCity_Gym_EventScript_TrashCan
+	end
+
+VermilionCity_Gym_EventScript_TrashCan14::
+	lockall
+	setvar VAR_0x8008, 14
+	goto VermilionCity_Gym_EventScript_TrashCan
+	end
+
+VermilionCity_Gym_EventScript_TrashCan15::
+	lockall
+	setvar VAR_0x8008, 15
+	goto VermilionCity_Gym_EventScript_TrashCan
+	end
+
+VermilionCity_Gym_EventScript_TrashCan::
+	copyvar SWITCH1_ID, VAR_TEMP_0
+	copyvar SWITCH2_ID, VAR_TEMP_1
+	goto_if_set FLAG_KANTO_STORY_VERMILION_GYM_SWITCHES, VermilionCity_Gym_EventScript_LocksAlreadyOpen
+	goto_if_set FOUND_FIRST_SWITCH, VermilionCity_Gym_EventScript_TrySwitchTwo
+	goto_if_eq SWITCH1_ID, TRASH_CAN_ID, VermilionCity_Gym_EventScript_FoundSwitchOne
+	msgbox VermilionCity_Gym_Text_NopeOnlyTrashHere
+	releaseall
+	end
+
+VermilionCity_Gym_EventScript_FoundSwitchOne::
+	msgbox VermilionCity_Gym_Text_SwitchUnderTrashFirstLockOpened
+	playse SE_PIN
+	waitse
+	call VermilionCity_Gym_EventScript_SetOneBeamOff
+	special DrawWholeMapView
+	setflag FOUND_FIRST_SWITCH
+	releaseall
+	end
+
+VermilionCity_Gym_EventScript_TrySwitchTwo::
+	goto_if_eq SWITCH2_ID, TRASH_CAN_ID, VermilionCity_Gym_EventScript_FoundSwitchTwo
+	msgbox VermilionCity_Gym_Text_OnlyTrashLocksWereReset
+	clearflag FOUND_FIRST_SWITCH
+	callnative SetVermilionTrashCans
+	copyvar VAR_TEMP_0, SWITCH1_ID
+	copyvar VAR_TEMP_1, SWITCH2_ID
+	call VermilionCity_Gym_EventScript_SetBeamsOn
+	special DrawWholeMapView
+	releaseall
+	end
+
+VermilionCity_Gym_EventScript_FoundSwitchTwo::
+	msgbox VermilionCity_Gym_Text_SecondLockOpened
+	closemessage
+	call VermilionCity_Gym_EventScript_SetBeamsOff
+	special DrawWholeMapView
+	playse SE_UNLOCK
+	waitse
+	setflag FLAG_KANTO_STORY_VERMILION_GYM_SWITCHES
+	releaseall
+	end
+
+VermilionCity_Gym_EventScript_LocksAlreadyOpen::
+	msgbox VermilionCity_Gym_Text_NopeOnlyTrashHere
+	releaseall
+	end
+
 VermilionCity_Gym_EventScript_LtSurge::
-	lock
-	faceplayer
-	goto_if_set FLAG_BADGE_KANTO_3_GET, VermilionCity_Gym_EventScript_LtSurge_HaveBadge
-	msgbox VermilionCity_Gym_Text_LtSurge_Placeholder, MSGBOX_DEFAULT
-	message VermilionCity_Gym_Text_LtSurge_ReceivedBadge
+	trainerbattle_single TRAINER_KANTO_LEADER_LT_SURGE, VermilionCity_Gym_Text_LtSurgeIntro, VermilionCity_Gym_Text_LtSurgeDefeat, VermilionCity_Gym_EventScript_DefeatedLtSurge, NO_MUSIC
+	goto_if_unset FLAG_KANTO_STORY_GOT_TM34, VermilionCity_Gym_EventScript_GiveTM34
+	msgbox VermilionCity_Gym_Text_LtSurgePostBattle
+	release
+	end
+
+VermilionCity_Gym_EventScript_DefeatedLtSurge::
+	call VermilionCity_Gym_EventScript_ShowOaksAide
+	message VermilionCity_Gym_Text_ReceivedThunderBadge
 	waitmessage
 	call Common_EventScript_PlayGymBadgeFanfare
 	setflag FLAG_BADGE_KANTO_3_GET
+	@ FireRed's set_gym_trainers 3: the gym's trainers count as beaten (Kanto ids use the second
+	@ trainer-flag range, so TRAINER_FLAG() cannot be used in a script).
+	setflag TRAINER_FLAGS_2_START + TRAINER_KANTO_ENGINEER_BAILY - MAX_EMERALD_TRAINERS_COUNT
+	setflag TRAINER_FLAGS_2_START + TRAINER_KANTO_SAILOR_DWAYNE - MAX_EMERALD_TRAINERS_COUNT
+	setflag TRAINER_FLAGS_2_START + TRAINER_KANTO_GENTLEMAN_TUCKER - MAX_EMERALD_TRAINERS_COUNT
 	waitbuttonpress
+	goto VermilionCity_Gym_EventScript_GiveTM34
+	end
+
+@ FireRed shows the aide in Vermilion after Lt. Surge unless the player already has HM05 (FLASH).
+VermilionCity_Gym_EventScript_ShowOaksAide::
+	checkitem ITEM_HM05
+	goto_if_eq VAR_RESULT, TRUE, Common_EventScript_NopReturn
+	checkpcitem ITEM_HM05
+	goto_if_eq VAR_RESULT, TRUE, Common_EventScript_NopReturn
+	clearflag FLAG_KANTO_HIDE_VERMILION_CITY_OAKS_AIDE
+	return
+
+VermilionCity_Gym_EventScript_GiveTM34::
+	msgbox VermilionCity_Gym_Text_ExplainThunderBadgeTakeThis
+	checkitemspace ITEM_TM34
+	goto_if_eq VAR_RESULT, FALSE, VermilionCity_Gym_EventScript_NoRoomForTM34
+	giveitem ITEM_TM34
+	setflag FLAG_KANTO_STORY_GOT_TM34
+	msgbox VermilionCity_Gym_Text_ExplainTM34
 	release
 	end
 
-VermilionCity_Gym_EventScript_LtSurge_HaveBadge::
-	msgbox VermilionCity_Gym_Text_LtSurge_HaveBadge, MSGBOX_DEFAULT
+VermilionCity_Gym_EventScript_NoRoomForTM34::
+	msgbox VermilionCity_Gym_Text_MakeRoomInYourBag
 	release
 	end
 
-VermilionCity_Gym_Text_LtSurge_Placeholder:
-	.string "LT. SURGE: There's no battle here\n"
-	.string "yet. This GYM is a placeholder.\p"
-	.string "Here, take the THUNDERBADGE.$"
+VermilionCity_Gym_EventScript_Tucker::
+	trainerbattle_single TRAINER_KANTO_GENTLEMAN_TUCKER, VermilionCity_Gym_Text_TuckerIntro, VermilionCity_Gym_Text_TuckerDefeat
+	msgbox VermilionCity_Gym_Text_TuckerPostBattle, MSGBOX_AUTOCLOSE
+	end
 
-VermilionCity_Gym_Text_LtSurge_ReceivedBadge:
+VermilionCity_Gym_Text_ReceivedThunderBadge:
 	.string "{PLAYER} received the THUNDERBADGE\n"
 	.string "from LT. SURGE.$"
 
-VermilionCity_Gym_Text_LtSurge_HaveBadge:
-	.string "LT. SURGE: You already have the\n"
-	.string "THUNDERBADGE.$"
+VermilionCity_Gym_Text_LtSurgeIntro:
+	.string "Hey, kid! What do you think you're\n"
+	.string "doing here?\p"
+	.string "You won't live long in combat!\n"
+	.string "Not with your puny power!\p"
+	.string "I tell you, kid, electric POKéMON\n"
+	.string "saved me during the war!\p"
+	.string "They zapped my enemies into\n"
+	.string "paralysis!\p"
+	.string "The same as I'll do to you!$"
+
+VermilionCity_Gym_Text_LtSurgeDefeat:
+	.string "Now that's a shocker!\p"
+	.string "You're the real deal, kid!\p"
+	.string "Fine, then, take the THUNDERBADGE!$"
+
+VermilionCity_Gym_Text_LtSurgePostBattle:
+	.string "A little word of advice, kid!\p"
+	.string "Electricity is sure powerful!\p"
+	.string "But, it's useless against GROUND-\n"
+	.string "type POKéMON!$"
+
+VermilionCity_Gym_Text_ExplainThunderBadgeTakeThis:
+	.string "The THUNDERBADGE cranks up your\n"
+	.string "POKéMON's SPEED!\p"
+	.string "It also lets your POKéMON FLY\n"
+	.string "lightning-quick anytime, kid!\p"
+	.string "You're special, kid!\n"
+	.string "Take this!$"
+
+VermilionCity_Gym_Text_ExplainTM34:
+	.string "TM34 contains SHOCK WAVE!\p"
+	.string "Teach it to an ELECTRIC POKéMON!$"
+
+VermilionCity_Gym_Text_MakeRoomInYourBag:
+	.string "Yo, kid, make room in your BAG!$"
+
+VermilionCity_Gym_Text_TuckerIntro:
+	.string "When I was in the Army, LT. SURGE\n"
+	.string "was my strict CO.\p"
+	.string "He was a hard taskmaster.$"
+
+VermilionCity_Gym_Text_TuckerDefeat:
+	.string "Stop!\n"
+	.string "You're very good!$"
+
+VermilionCity_Gym_Text_TuckerPostBattle:
+	.string "It's not easy opening that door.\p"
+	.string "LT. SURGE was always famous for\n"
+	.string "his cautious nature in the Army.$"
+
+VermilionCity_Gym_Text_NopeOnlyTrashHere:
+	.string "Nope!\n"
+	.string "There's only trash here.$"
+
+VermilionCity_Gym_Text_SwitchUnderTrashFirstLockOpened:
+	.string "Hey! There's a switch under the\n"
+	.string "trash! Turn it on!\p"
+	.string "The first electric lock opened!$"
+
+VermilionCity_Gym_Text_SecondLockOpened:
+	.string "The second electric lock opened!\n"
+	.string "The motorized door opened!$"
+
+VermilionCity_Gym_Text_OnlyTrashLocksWereReset:
+	.string "Nope!\n"
+	.string "There's only trash here.\p"
+	.string "Hey!\n"
+	.string "The electric locks were reset!$"
 
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for VermilionCity_Gym, translated by tools/ditto/import_frlg_events.py.
 @ FireRed map scripts not ported (story state): MAP_SCRIPT_ON_LOAD VermilionCity_Gym_OnLoad; MAP_SCRIPT_ON_TRANSITION VermilionCity_Gym_OnTransition
-
-VermilionCity_Gym_MapScripts::
-	.byte 0
 
 VermilionCity_Gym_EventScript_Baily::
 	trainerbattle_single TRAINER_KANTO_ENGINEER_BAILY, VermilionCity_Gym_Text_BailyIntro, VermilionCity_Gym_Text_BailyDefeat
@@ -64,11 +388,6 @@ VermilionCity_Gym_EventScript_GymGuyPostVictory::
 	release
 	end
 
-@ Project Ditto placeholder: needs hand script (trainer battle with a scripted outcome: trainerbattle_single; FireRed VermilionCity_Gym_EventScript_Tucker)
-VermilionCity_Gym_EventScript_Tucker::
-	msgbox VermilionCity_Gym_Text_TuckerIntro_Placeholder, MSGBOX_NPC
-	end
-
 VermilionCity_Gym_EventScript_GymStatue::
 	lockall
 	goto_if_set FLAG_BADGE_KANTO_3_GET, VermilionCity_Gym_EventScript_GymStatuePostVictory
@@ -79,81 +398,6 @@ VermilionCity_Gym_EventScript_GymStatue::
 VermilionCity_Gym_EventScript_GymStatuePostVictory::
 	msgbox VermilionCity_Gym_Text_GymStatuePlayerWon
 	releaseall
-	end
-
-@ Project Ditto placeholder: needs hand script (Vermilion Gym trash cans: special SetVermilionTrashCans; FireRed VermilionCity_Gym_EventScript_TrashCan1)
-VermilionCity_Gym_EventScript_TrashCan1::
-	msgbox VermilionCity_Gym_Text_NopeOnlyTrashHere_Placeholder, MSGBOX_SIGN
-	end
-
-@ Project Ditto placeholder: needs hand script (Vermilion Gym trash cans: special SetVermilionTrashCans; FireRed VermilionCity_Gym_EventScript_TrashCan2)
-VermilionCity_Gym_EventScript_TrashCan2::
-	msgbox VermilionCity_Gym_Text_NopeOnlyTrashHere_Placeholder, MSGBOX_SIGN
-	end
-
-@ Project Ditto placeholder: needs hand script (Vermilion Gym trash cans: special SetVermilionTrashCans; FireRed VermilionCity_Gym_EventScript_TrashCan3)
-VermilionCity_Gym_EventScript_TrashCan3::
-	msgbox VermilionCity_Gym_Text_NopeOnlyTrashHere_Placeholder, MSGBOX_SIGN
-	end
-
-@ Project Ditto placeholder: needs hand script (Vermilion Gym trash cans: special SetVermilionTrashCans; FireRed VermilionCity_Gym_EventScript_TrashCan4)
-VermilionCity_Gym_EventScript_TrashCan4::
-	msgbox VermilionCity_Gym_Text_NopeOnlyTrashHere_Placeholder, MSGBOX_SIGN
-	end
-
-@ Project Ditto placeholder: needs hand script (Vermilion Gym trash cans: special SetVermilionTrashCans; FireRed VermilionCity_Gym_EventScript_TrashCan5)
-VermilionCity_Gym_EventScript_TrashCan5::
-	msgbox VermilionCity_Gym_Text_NopeOnlyTrashHere_Placeholder, MSGBOX_SIGN
-	end
-
-@ Project Ditto placeholder: needs hand script (Vermilion Gym trash cans: special SetVermilionTrashCans; FireRed VermilionCity_Gym_EventScript_TrashCan6)
-VermilionCity_Gym_EventScript_TrashCan6::
-	msgbox VermilionCity_Gym_Text_NopeOnlyTrashHere_Placeholder, MSGBOX_SIGN
-	end
-
-@ Project Ditto placeholder: needs hand script (Vermilion Gym trash cans: special SetVermilionTrashCans; FireRed VermilionCity_Gym_EventScript_TrashCan7)
-VermilionCity_Gym_EventScript_TrashCan7::
-	msgbox VermilionCity_Gym_Text_NopeOnlyTrashHere_Placeholder, MSGBOX_SIGN
-	end
-
-@ Project Ditto placeholder: needs hand script (Vermilion Gym trash cans: special SetVermilionTrashCans; FireRed VermilionCity_Gym_EventScript_TrashCan8)
-VermilionCity_Gym_EventScript_TrashCan8::
-	msgbox VermilionCity_Gym_Text_NopeOnlyTrashHere_Placeholder, MSGBOX_SIGN
-	end
-
-@ Project Ditto placeholder: needs hand script (Vermilion Gym trash cans: special SetVermilionTrashCans; FireRed VermilionCity_Gym_EventScript_TrashCan9)
-VermilionCity_Gym_EventScript_TrashCan9::
-	msgbox VermilionCity_Gym_Text_NopeOnlyTrashHere_Placeholder, MSGBOX_SIGN
-	end
-
-@ Project Ditto placeholder: needs hand script (Vermilion Gym trash cans: special SetVermilionTrashCans; FireRed VermilionCity_Gym_EventScript_TrashCan10)
-VermilionCity_Gym_EventScript_TrashCan10::
-	msgbox VermilionCity_Gym_Text_NopeOnlyTrashHere_Placeholder, MSGBOX_SIGN
-	end
-
-@ Project Ditto placeholder: needs hand script (Vermilion Gym trash cans: special SetVermilionTrashCans; FireRed VermilionCity_Gym_EventScript_TrashCan11)
-VermilionCity_Gym_EventScript_TrashCan11::
-	msgbox VermilionCity_Gym_Text_NopeOnlyTrashHere_Placeholder, MSGBOX_SIGN
-	end
-
-@ Project Ditto placeholder: needs hand script (Vermilion Gym trash cans: special SetVermilionTrashCans; FireRed VermilionCity_Gym_EventScript_TrashCan12)
-VermilionCity_Gym_EventScript_TrashCan12::
-	msgbox VermilionCity_Gym_Text_NopeOnlyTrashHere_Placeholder, MSGBOX_SIGN
-	end
-
-@ Project Ditto placeholder: needs hand script (Vermilion Gym trash cans: special SetVermilionTrashCans; FireRed VermilionCity_Gym_EventScript_TrashCan13)
-VermilionCity_Gym_EventScript_TrashCan13::
-	msgbox VermilionCity_Gym_Text_NopeOnlyTrashHere_Placeholder, MSGBOX_SIGN
-	end
-
-@ Project Ditto placeholder: needs hand script (Vermilion Gym trash cans: special SetVermilionTrashCans; FireRed VermilionCity_Gym_EventScript_TrashCan14)
-VermilionCity_Gym_EventScript_TrashCan14::
-	msgbox VermilionCity_Gym_Text_NopeOnlyTrashHere_Placeholder, MSGBOX_SIGN
-	end
-
-@ Project Ditto placeholder: needs hand script (Vermilion Gym trash cans: special SetVermilionTrashCans; FireRed VermilionCity_Gym_EventScript_TrashCan15)
-VermilionCity_Gym_EventScript_TrashCan15::
-	msgbox VermilionCity_Gym_Text_NopeOnlyTrashHere_Placeholder, MSGBOX_SIGN
 	end
 
 VermilionCity_Gym_Text_BailyIntro:
@@ -204,10 +448,6 @@ VermilionCity_Gym_Text_GymGuyPostVictory:
 	.string "Whew!\n"
 	.string "That match was electric!$"
 
-VermilionCity_Gym_Text_TuckerIntro_Placeholder:
-	.string "When I was in the Army, LT. SURGE\n"
-	.string "was my strict CO.$"
-
 VermilionCity_Gym_Text_GymStatue:
 	.string "VERMILION POKéMON GYM\n"
 	.string "LEADER: LT. SURGE\p"
@@ -219,8 +459,4 @@ VermilionCity_Gym_Text_GymStatuePlayerWon:
 	.string "LEADER: LT. SURGE\p"
 	.string "WINNING TRAINERS:\n"
 	.string "{KANTO_RIVAL}, {PLAYER}$"
-
-VermilionCity_Gym_Text_NopeOnlyTrashHere_Placeholder:
-	.string "Nope!\n"
-	.string "There's only trash here.$"
 @ END ditto:import_frlg_events

@@ -1,8 +1,45 @@
+@ Project Ditto: the Team Rocket sea blockade, southern half (new to this game; route.md, "Gates
+@ inside Kanto"; kanto_scripting.md, area 7). Route 19 below Fuchsia opens onto the same sea as
+@ Route 21, so it is shut the same way as area 1 shut Route 21 South: row y = 12 (the narrowest
+@ line, the sandy beach south of the ledges) has boats on the water at x = 7, 8, 16 and Rocket
+@ grunts on the sand at x = 9-12, 14, 15 (13 is the route sign). All are hidden by
+@ FLAG_KANTO_STORY_HIDE_SEA_BLOCKADE, which Silph Co. sets with FLAG_KANTO_STORY_SILPH_CLEARED, and
+@ which this map also sets on entry once SILPH_CLEARED is set. tools/ditto/check_kanto_sea.py proves
+@ that, with both blockades up, nothing from Fuchsia or Pallet reaches Route 20, Seafoam or Cinnabar.
+Route19_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, Route19_OnTransition
+	.byte 0
+
+Route19_OnTransition::
+	call_if_set FLAG_KANTO_STORY_SILPH_CLEARED, Route19_EventScript_LiftBlockade
+	end
+
+Route19_EventScript_LiftBlockade::
+	setflag FLAG_KANTO_STORY_HIDE_SEA_BLOCKADE
+	return
+
+Route19_EventScript_RocketBoat::
+	msgbox Route19_Text_RocketBoat, MSGBOX_SIGN
+	end
+
+Route19_EventScript_RocketGrunt::
+	msgbox Route19_Text_RocketGrunt, MSGBOX_NPC
+	end
+
+Route19_Text_RocketBoat:
+	.string "A TEAM ROCKET patrol boat blocks\n"
+	.string "the way.\p"
+	.string "ROCKET: Turn back, kid! Nobody\n"
+	.string "sails south while we're on watch!$"
+
+Route19_Text_RocketGrunt:
+	.string "This sea belongs to TEAM ROCKET!\p"
+	.string "The boss's orders: nobody gets\n"
+	.string "through to SEAFOAM or CINNABAR.\p"
+	.string "Now scram!$"
+
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for Route19, translated by tools/ditto/import_frlg_events.py.
-
-Route19_MapScripts::
-	.byte 0
 
 Route19_EventScript_Reece::
 	trainerbattle_single TRAINER_KANTO_SWIMMER_MALE_REECE, Route19_Text_ReeceIntro, Route19_Text_ReeceDefeat

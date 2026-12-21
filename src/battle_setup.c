@@ -1,5 +1,6 @@
 #include "global.h"
 #include "battle.h"
+#include "ditto_ghost.h"
 #include "battle_setup.h"
 #include "battle_transition.h"
 #include "main.h"
@@ -7,6 +8,7 @@
 #include "safari_zone.h"
 #include "script.h"
 #include "event_data.h"
+#include "item.h"
 #include "metatile_behavior.h"
 #include "field_player_avatar.h"
 #include "fieldmap.h"
@@ -76,6 +78,8 @@ struct TrainerBattleParameter
 static void DoBattlePikeWildBattle(void);
 static void DoSafariBattle(void);
 static void DoStandardWildBattle(void);
+static void DoGhostBattle(void);
+static void CB2_EndMarowakBattle(void);
 static void CB2_EndWildBattle(void);
 static void CB2_EndScriptedWildBattle(void);
 static u8 GetWildBattleTransition(void);
@@ -94,6 +98,7 @@ static const u8 *GetIntroSpeechOfApproachingTrainer(void);
 static const u8 *GetTrainerCantBattleSpeech(void);
 
 EWRAM_DATA static u16 sTrainerBattleMode = 0;
+EWRAM_DATA static u16 sRivalBattleFlags = 0; // Project Ditto: TRAINER_BATTLE_EARLY_RIVAL (from FireRed)
 EWRAM_DATA u16 gTrainerBattleOpponent_A = 0;
 EWRAM_DATA u16 gTrainerBattleOpponent_B = 0;
 EWRAM_DATA u16 gPartnerTrainerId = 0;
@@ -195,6 +200,20 @@ static const struct TrainerBattleParameter sDoubleBattleParams[] =
     {&sTrainerADefeatSpeech,        TRAINER_PARAM_LOAD_VAL_32BIT},
     {&sTrainerVictorySpeech,        TRAINER_PARAM_CLEAR_VAL_32BIT},
     {&sTrainerCannotBattleSpeech,   TRAINER_PARAM_LOAD_VAL_32BIT},
+    {&sTrainerABattleScriptRetAddr, TRAINER_PARAM_CLEAR_VAL_32BIT},
+    {&sTrainerBattleEndScript,      TRAINER_PARAM_LOAD_SCRIPT_RET_ADDR},
+};
+
+// Project Ditto: FireRed's early rival battle. The third argument is the rival flags, not a local id.
+static const struct TrainerBattleParameter sEarlyRivalBattleParams[] =
+{
+    {&sTrainerBattleMode,           TRAINER_PARAM_LOAD_VAL_8BIT},
+    {&gTrainerBattleOpponent_A,     TRAINER_PARAM_LOAD_VAL_16BIT},
+    {&sRivalBattleFlags,            TRAINER_PARAM_LOAD_VAL_16BIT},
+    {&sTrainerAIntroSpeech,         TRAINER_PARAM_CLEAR_VAL_32BIT},
+    {&sTrainerADefeatSpeech,        TRAINER_PARAM_LOAD_VAL_32BIT},
+    {&sTrainerVictorySpeech,        TRAINER_PARAM_LOAD_VAL_32BIT},
+    {&sTrainerCannotBattleSpeech,   TRAINER_PARAM_CLEAR_VAL_32BIT},
     {&sTrainerABattleScriptRetAddr, TRAINER_PARAM_CLEAR_VAL_32BIT},
     {&sTrainerBattleEndScript,      TRAINER_PARAM_LOAD_SCRIPT_RET_ADDR},
 };
@@ -382,17 +401,57 @@ static void CreateBattleStartTask(u8 transition, u16 song)
 
     gTasks[taskId].tTransition = transition;
     PlayMapChosenOrBattleBGM(song);
+    // Project Ditto: only a ghost battle sets these again, right after this call.
+    gDittoGhostBattle = DITTO_GHOST_NONE;
+    gDittoGhostRevealed = FALSE;
 }
 
 #undef tState
 #undef tTransition
 
+// Project Ditto: FireRed's Pokémon Tower. Without the SILPH SCOPE every wild
+// Pokémon there is an unidentified GHOST.
+static bool8 CheckSilphScopeInPokemonTower(u16 mapGroup, u16 mapNum)
+{
+    if (mapGroup == MAP_GROUP(MAP_POKEMON_TOWER_1F)
+     && (mapNum == MAP_NUM(MAP_POKEMON_TOWER_1F)
+      || mapNum == MAP_NUM(MAP_POKEMON_TOWER_2F)
+      || mapNum == MAP_NUM(MAP_POKEMON_TOWER_3F)
+      || mapNum == MAP_NUM(MAP_POKEMON_TOWER_4F)
+      || mapNum == MAP_NUM(MAP_POKEMON_TOWER_5F)
+      || mapNum == MAP_NUM(MAP_POKEMON_TOWER_6F)
+      || mapNum == MAP_NUM(MAP_POKEMON_TOWER_7F))
+     && !CheckBagHasItem(ITEM_SILPH_SCOPE, 1))
+        return TRUE;
+    else
+        return FALSE;
+}
+
 void BattleSetup_StartWildBattle(void)
 {
     if (GetSafariZoneFlag())
         DoSafariBattle();
+    else if (CheckSilphScopeInPokemonTower(gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum))
+        DoGhostBattle();
     else
         DoStandardWildBattle();
+}
+
+// Project Ditto: the wild battle of FireRed's tower without the SILPH SCOPE.
+static void DoGhostBattle(void)
+{
+    LockPlayerFieldControls();
+    FreezeObjectEvents();
+    StopPlayerAvatar();
+    gMain.savedCallback = CB2_EndWildBattle;
+    gBattleTypeFlags = 0;
+    CreateBattleStartTask(GetWildBattleTransition(), 0);
+    gDittoGhostBattle = DITTO_GHOST_HIDDEN;
+    SetMonData(&gEnemyParty[0], MON_DATA_NICKNAME, gDittoText_Ghost);
+    IncrementGameStat(GAME_STAT_TOTAL_BATTLES);
+    IncrementGameStat(GAME_STAT_WILD_BATTLES);
+    IncrementDailyWildBattles();
+    TryUpdateGymLeaderRematchFromWild();
 }
 
 void BattleSetup_StartBattlePikeWildBattle(void)
@@ -537,6 +596,9 @@ void BattleSetup_StartLegendaryBattle(void)
         break;
     case SPECIES_LUGIA:
     case SPECIES_HO_OH:
+    case SPECIES_ARTICUNO: // Project Ditto: Kanto's legendary birds, as in FireRed
+    case SPECIES_ZAPDOS:
+    case SPECIES_MOLTRES:
         CreateBattleStartTask(B_TRANSITION_BLUR, MUS_RG_VS_LEGEND);
         break;
     case SPECIES_MEW:
@@ -614,6 +676,47 @@ static void CB2_EndWildBattle(void)
     {
         SetMainCallback2(CB2_ReturnToField);
         gFieldCallback = FieldCB_ReturnToFieldNoScriptCheckMusic;
+    }
+}
+
+// Project Ditto: FireRed's Marowak ghost on the 6th floor of Pokémon Tower. The enemy is
+// set up by the script (setwildbattle). Without the SILPH SCOPE it is an unidentified
+// GHOST that cannot be fought; with it, it is unmasked at the start. Either way it cannot be
+// caught. The script then reads VAR_RESULT: FALSE if the spirit was calmed (the player won).
+void StartMarowakBattle(void)
+{
+    LockPlayerFieldControls();
+    gMain.savedCallback = CB2_EndMarowakBattle;
+    gBattleTypeFlags = 0;
+    CreateBattleStartTask(GetWildBattleTransition(), 0);
+    if (CheckBagHasItem(ITEM_SILPH_SCOPE, 1))
+        gDittoGhostBattle = DITTO_GHOST_UNVEILED;
+    else
+        gDittoGhostBattle = DITTO_GHOST_HIDDEN;
+    SetMonData(&gEnemyParty[0], MON_DATA_NICKNAME, gDittoText_Ghost);
+    IncrementGameStat(GAME_STAT_TOTAL_BATTLES);
+    IncrementGameStat(GAME_STAT_WILD_BATTLES);
+    IncrementDailyWildBattles();
+    TryUpdateGymLeaderRematchFromWild();
+}
+
+static void CB2_EndMarowakBattle(void)
+{
+    CpuFill16(0, (void *)(BG_PLTT), BG_PLTT_SIZE);
+    ResetOamRange(0, 128);
+
+    if (IsPlayerDefeated(gBattleOutcome) == TRUE)
+    {
+        SetMainCallback2(CB2_WhiteOut);
+    }
+    else
+    {
+        // VAR_RESULT is TRUE if the player did not defeat Marowak: the script forces them back from the stairs.
+        if (gBattleOutcome == B_OUTCOME_WON)
+            gSpecialVar_Result = FALSE;
+        else
+            gSpecialVar_Result = TRUE;
+        SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
     }
 }
 
@@ -1033,6 +1136,7 @@ static void InitTrainerBattleVariables(void)
         sTrainerBBattleScriptRetAddr = NULL;
     }
     sTrainerObjectEventLocalId = 0;
+    sRivalBattleFlags = 0;
     sTrainerVictorySpeech = NULL;
     sTrainerCannotBattleSpeech = NULL;
     sTrainerBattleEndScript = NULL;
@@ -1111,6 +1215,9 @@ const u8 *BattleSetup_ConfigureTrainerBattle(const u8 *data)
     {
     case TRAINER_BATTLE_SINGLE_NO_INTRO_TEXT:
         TrainerBattleLoadArgs(sOrdinaryNoIntroBattleParams, data);
+        return EventScript_DoNoIntroTrainerBattle;
+    case TRAINER_BATTLE_EARLY_RIVAL:
+        TrainerBattleLoadArgs(sEarlyRivalBattleParams, data);
         return EventScript_DoNoIntroTrainerBattle;
     case TRAINER_BATTLE_DOUBLE:
         TrainerBattleLoadArgs(sDoubleBattleParams, data);
@@ -1234,6 +1341,11 @@ u8 GetTrainerBattleMode(void)
     return sTrainerBattleMode;
 }
 
+u16 GetRivalBattleFlags(void)
+{
+    return sRivalBattleFlags;
+}
+
 bool8 GetTrainerFlag(void)
 {
     if (CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE)
@@ -1328,6 +1440,26 @@ void BattleSetup_StartTrainerBattle(void)
 
 static void CB2_EndTrainerBattle(void)
 {
+    if (sTrainerBattleMode == TRAINER_BATTLE_EARLY_RIVAL)
+    {
+        // Project Ditto: FireRed's early rival battle. Losing carries on (and heals) if HEAL_AFTER, else whites out.
+        sTrainerBattleMode = 0;
+        if (IsPlayerDefeated(gBattleOutcome) == TRUE)
+        {
+            if (sRivalBattleFlags & RIVAL_BATTLE_HEAL_AFTER)
+            {
+                HealPlayerParty();
+            }
+            else
+            {
+                SetMainCallback2(CB2_WhiteOut);
+                return;
+            }
+        }
+        SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
+        SetBattledTrainersFlags();
+        return;
+    }
     if (gTrainerBattleOpponent_A == TRAINER_SECRET_BASE)
     {
         SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
@@ -1452,6 +1584,76 @@ void PlayTrainerEncounterMusic(void)
     if (sTrainerBattleMode != TRAINER_BATTLE_CONTINUE_SCRIPT_NO_MUSIC
         && sTrainerBattleMode != TRAINER_BATTLE_CONTINUE_SCRIPT_DOUBLE_NO_MUSIC)
     {
+        if (IsKantoTrainerId(trainerId))
+        {
+            // FireRed's PlayTrainerEncounterMusic: the same ids, FireRed's songs.
+            switch (GetTrainerEncounterMusicId(trainerId))
+            {
+            case TRAINER_ENCOUNTER_MUSIC_FEMALE:
+            case TRAINER_ENCOUNTER_MUSIC_GIRL:
+            case TRAINER_ENCOUNTER_MUSIC_TWINS:
+                music = MUS_RG_ENCOUNTER_GIRL;
+                break;
+            case TRAINER_ENCOUNTER_MUSIC_MALE:
+            case TRAINER_ENCOUNTER_MUSIC_INTENSE:
+            case TRAINER_ENCOUNTER_MUSIC_COOL:
+            case TRAINER_ENCOUNTER_MUSIC_SWIMMER:
+            case TRAINER_ENCOUNTER_MUSIC_ELITE_FOUR:
+            case TRAINER_ENCOUNTER_MUSIC_HIKER:
+            case TRAINER_ENCOUNTER_MUSIC_INTERVIEWER:
+            case TRAINER_ENCOUNTER_MUSIC_RICH:
+                music = MUS_RG_ENCOUNTER_BOY;
+                break;
+            default:
+                music = MUS_RG_ENCOUNTER_ROCKET;
+                break;
+            }
+            PlayNewMapMusic(music);
+            return;
+        }
+        if (IsJohtoTrainerId(trainerId))
+        {
+            // Crystal's encounter songs; import_crystal_trainers.py stores each class's song as
+            // the nearest Emerald encounter id.
+            switch (GetTrainerEncounterMusicId(trainerId))
+            {
+            case TRAINER_ENCOUNTER_MUSIC_FEMALE:
+                music = MUS_GSC_BEAUTY_ENCOUNTER;
+                break;
+            case TRAINER_ENCOUNTER_MUSIC_GIRL:
+                music = MUS_GSC_LASS_ENCOUNTER;
+                break;
+            case TRAINER_ENCOUNTER_MUSIC_SUSPICIOUS:
+                music = MUS_GSC_POKEMANIAC_ENCOUNTER;
+                break;
+            case TRAINER_ENCOUNTER_MUSIC_INTENSE:
+                music = MUS_GSC_OFFICER_ENCOUNTER;
+                break;
+            case TRAINER_ENCOUNTER_MUSIC_COOL:
+                music = MUS_GSC_SAGE_ENCOUNTER;
+                break;
+            case TRAINER_ENCOUNTER_MUSIC_AQUA:
+                music = MUS_GSC_ROCKET_ENCOUNTER;
+                break;
+            case TRAINER_ENCOUNTER_MUSIC_TWINS:
+                music = MUS_GSC_KIMONO_ENCOUNTER;
+                break;
+            case TRAINER_ENCOUNTER_MUSIC_ELITE_FOUR:
+                music = MUS_GSC_MYSTICALMAN_ENCOUNTER;
+                break;
+            case TRAINER_ENCOUNTER_MUSIC_INTERVIEWER:
+                music = MUS_GSC_RIVAL_ENCOUNTER;
+                break;
+            case TRAINER_ENCOUNTER_MUSIC_HIKER:
+                music = MUS_GSC_HIKER_ENCOUNTER;
+                break;
+            default:
+                music = MUS_GSC_YOUNGSTER_ENCOUNTER;
+                break;
+            }
+            PlayNewMapMusic(music);
+            return;
+        }
         switch (GetTrainerEncounterMusicId(trainerId))
         {
         case TRAINER_ENCOUNTER_MUSIC_MALE:

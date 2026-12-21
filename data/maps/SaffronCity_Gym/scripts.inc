@@ -1,36 +1,81 @@
 
-@ Project Ditto placeholder: SABRINA hands over the badge with no battle.
-@ Replace with the real gym battle (trainerbattle_single + defeated script).
+@ Project Ditto: SABRINA, hand-scripted from FireRed (kanto_scripting.md, area 6): a real battle, the
+@ MARSHBADGE, TM04 (CALM MIND) and, as FireRed's set_gym_trainers 6, the gym's trainers stop battling.
 SaffronCity_Gym_EventScript_Sabrina::
-	lock
-	faceplayer
-	goto_if_set FLAG_BADGE_KANTO_6_GET, SaffronCity_Gym_EventScript_Sabrina_HaveBadge
-	msgbox SaffronCity_Gym_Text_Sabrina_Placeholder, MSGBOX_DEFAULT
-	message SaffronCity_Gym_Text_Sabrina_ReceivedBadge
-	waitmessage
-	call Common_EventScript_PlayGymBadgeFanfare
+	trainerbattle_single TRAINER_KANTO_LEADER_SABRINA, SaffronCity_Gym_Text_SabrinaIntro, SaffronCity_Gym_Text_SabrinaDefeat, SaffronCity_Gym_EventScript_DefeatedSabrina, NO_MUSIC
+	goto_if_unset FLAG_KANTO_STORY_GOT_TM04_FROM_SABRINA, SaffronCity_Gym_EventScript_GiveTM04
+	msgbox SaffronCity_Gym_Text_ExplainTM04, MSGBOX_DEFAULT
+	release
+	end
+
+SaffronCity_Gym_EventScript_DefeatedSabrina::
+	setflag FLAG_KANTO_STORY_DEFEATED_SABRINA
 	setflag FLAG_BADGE_KANTO_6_GET
-	waitbuttonpress
+	@ FireRed's set_gym_trainers 6
+	settrainerflag TRAINER_KANTO_PSYCHIC_JOHAN
+	settrainerflag TRAINER_KANTO_PSYCHIC_TYRON
+	settrainerflag TRAINER_KANTO_PSYCHIC_CAMERON
+	settrainerflag TRAINER_KANTO_PSYCHIC_PRESTON
+	settrainerflag TRAINER_KANTO_CHANNELER_AMANDA
+	settrainerflag TRAINER_KANTO_CHANNELER_STACY
+	settrainerflag TRAINER_KANTO_CHANNELER_TASHA
+	goto SaffronCity_Gym_EventScript_GiveTM04
+	end
+
+SaffronCity_Gym_EventScript_GiveTM04::
+	msgbox SaffronCity_Gym_Text_ExplainMarshBadgeTakeThis, MSGBOX_DEFAULT
+	checkitemspace ITEM_TM04
+	goto_if_eq VAR_RESULT, FALSE, SaffronCity_Gym_EventScript_NoRoomForTM04
+	giveitem ITEM_TM04
+	setflag FLAG_KANTO_STORY_GOT_TM04_FROM_SABRINA
+	msgbox SaffronCity_Gym_Text_SabrinaPostBattle, MSGBOX_DEFAULT
 	release
 	end
 
-SaffronCity_Gym_EventScript_Sabrina_HaveBadge::
-	msgbox SaffronCity_Gym_Text_Sabrina_HaveBadge, MSGBOX_DEFAULT
+SaffronCity_Gym_EventScript_NoRoomForTM04::
+	msgbox SaffronCity_Gym_Text_BagFullOfOtherItems, MSGBOX_DEFAULT
 	release
 	end
 
-SaffronCity_Gym_Text_Sabrina_Placeholder:
-	.string "SABRINA: There's no battle here\n"
-	.string "yet. This GYM is a placeholder.\p"
-	.string "Here, take the MARSHBADGE.$"
+SaffronCity_Gym_Text_SabrinaIntro:
+	.string "I had a vision of your arrival.\p"
+	.string "I have had psychic powers since\n"
+	.string "I was a child.\p"
+	.string "It started when a spoon I\n"
+	.string "carelessly tossed, bent.\p"
+	.string "I dislike battling, but if you wish,\n"
+	.string "I will show you my powers!$"
 
-SaffronCity_Gym_Text_Sabrina_ReceivedBadge:
-	.string "{PLAYER} received the MARSHBADGE\n"
-	.string "from SABRINA.$"
-
-SaffronCity_Gym_Text_Sabrina_HaveBadge:
-	.string "SABRINA: You already have the\n"
+SaffronCity_Gym_Text_SabrinaDefeat:
+	.string "This loss shocks me!\n"
+	.string "But, a loss is a loss.\p"
+	.string "I admit, I didn't work hard enough\n"
+	.string "to win.\p"
+	.string "Your victory has earned you the\n"
 	.string "MARSHBADGE.$"
+
+SaffronCity_Gym_Text_SabrinaPostBattle:
+	.string "Psychic power isn't something that\n"
+	.string "only a few people have.\p"
+	.string "Everyone has psychic power.\n"
+	.string "People just don't realize it.$"
+
+SaffronCity_Gym_Text_ExplainMarshBadgeTakeThis:
+	.string "The MARSHBADGE makes POKéMON up\n"
+	.string "to Lv. 70 obey you.\p"
+	.string "Stronger POKéMON will become wild,\n"
+	.string "ignoring your orders in battle.\p"
+	.string "Just don't raise your POKéMON too\n"
+	.string "much to avoid that problem.\p"
+	.string "Wait, please take this TM with you.$"
+
+SaffronCity_Gym_Text_ExplainTM04:
+	.string "TM04 is CALM MIND.\p"
+	.string "It makes the POKéMON concentrate\n"
+	.string "to raise both SP. ATK and SP. DEF.$"
+
+SaffronCity_Gym_Text_BagFullOfOtherItems:
+	.string "Your BAG is full of other items.$"
 
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for SaffronCity_Gym, translated by tools/ditto/import_frlg_events.py.

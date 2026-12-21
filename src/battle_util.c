@@ -1,5 +1,6 @@
 #include "global.h"
 #include "battle.h"
+#include "ditto_ghost.h"
 #include "battle_anim.h"
 #include "battle_arena.h"
 #include "battle_pyramid.h"
@@ -449,6 +450,12 @@ bool8 TryRunFromBattle(u8 battler)
     else if (gBattleTypeFlags & (BATTLE_TYPE_FRONTIER | BATTLE_TYPE_TRAINER_HILL) && gBattleTypeFlags & BATTLE_TYPE_TRAINER)
     {
         effect++;
+    }
+    else if (IS_DITTO_GHOST_WITHOUT_SCOPE())
+    {
+        // Project Ditto: running from an unidentified GHOST always works (the opponent cannot run).
+        if (GetBattlerSide(battler) == B_SIDE_PLAYER)
+            effect++;
     }
     else
     {
@@ -1980,6 +1987,7 @@ enum
     CANCELER_IMPRISONED,
     CANCELER_CONFUSED,
     CANCELER_PARALYZED,
+    CANCELER_GHOST, // Project Ditto
     CANCELER_IN_LOVE,
     CANCELER_BIDE,
     CANCELER_THAW,
@@ -2180,6 +2188,18 @@ u8 AtkCanceler_UnableToUseMove(void)
                 //CancelMultiTurnMoves(gBattlerAttacker);
                 gBattlescriptCurrInstr = BattleScript_MoveUsedIsParalyzed;
                 gHitMarker |= HITMARKER_UNABLE_TO_USE_MOVE;
+                effect = 1;
+            }
+            gBattleStruct->atkCancelerTracker++;
+            break;
+        case CANCELER_GHOST: // Project Ditto: the GHOST in Pokémon Tower
+            if (IS_DITTO_GHOST_WITHOUT_SCOPE())
+            {
+                if (GetBattlerSide(gBattlerAttacker) == B_SIDE_PLAYER)
+                    gBattlescriptCurrInstr = BattleScript_TooScaredToMove;
+                else
+                    gBattlescriptCurrInstr = BattleScript_GhostGetOutGetOut;
+                gBattleCommunication[MULTISTRING_CHOOSER] = 0;
                 effect = 1;
             }
             gBattleStruct->atkCancelerTracker++;
@@ -2466,6 +2486,11 @@ u8 AbilityBattleEffects(u8 caseID, u8 battler, u8 ability, u8 special, u16 moveA
             move = gCurrentMove;
 
         GET_MOVE_TYPE(move, moveType);
+
+        // Project Ditto: abilities that act on the other side do nothing to an unidentified GHOST.
+        if (IS_DITTO_GHOST_WITHOUT_SCOPE()
+         && (gLastUsedAbility == ABILITY_INTIMIDATE || gLastUsedAbility == ABILITY_TRACE))
+            return effect;
 
         switch (caseID)
         {

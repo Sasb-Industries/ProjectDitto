@@ -19,7 +19,7 @@ One Game Boy Advance game on the Emerald engine covering Hoenn, Kanto, the Sevii
 | Story shape | One authored route starting in Littleroot. A choice of starting town is a post-1.0 idea (ideas.md). |
 | Region order | Nested: Hoenn badges 1–5 → Kanto badges 1–7 and Sevii 1–3 → all of Johto, ending at Blackthorn → back through Kanto for Viridian Gym, Indigo and Sevii 4–7 → back to Hoenn for badges 6–8 and the league. Details in route.md. Reconfirmed 2026-12-19 over Hoenn → Johto → Kanto: Kanto must come before Johto for the Rocket through-line. |
 | Region links | Real, walkable routes, each different, each gated; no boat or cutscene travel between regions. Hoenn–Kanto: a new sea route west of Dewford into a sea-cave dungeon, out south of Pallet Town, gated by Surf. Kanto–Johto: Tohjo Falls unchanged, gated by Waterfall. Both stay open once passed. The regions need not sit in a line. |
-| Railway | A loop through Goldenrod, Saffron and Mauville. It opens when the player walks back into Hoenn, and must never shorten the story. |
+| Railway | A loop through Goldenrod, Saffron and Mauville. It opens when the player walks back into Hoenn after beating the Indigo league (decided 2026-12-19: walking back with the eighth Johto badge alone is not enough), and must never shorten the story. |
 | Eastern Hoenn | Shut by storms at the Route 118 → Route 119 path until the Hoenn return, where Dig reopens it. |
 | Gyms and leagues | All 24 gyms. Two leagues: Indigo, fought once for Kanto and Johto with FireRed's line-up and Kanto's rival as champion; and Hoenn's, the finale. No Johto league for now. Red on Mt. Silver is the post-credits superboss. |
 | Finale | Hoenn's last gym is the last gym of the game. The Hoenn Elite Four is the final, hardest challenge, with the rival as part of it. |
@@ -69,6 +69,45 @@ One Game Boy Advance game on the Emerald engine covering Hoenn, Kanto, the Sevii
 | Completeness | All 386 obtainable in one solo playthrough. Trade evolutions become item or level evolutions. All nine starters, both fossils of each pair and the event-only mythicals are obtainable in-game. |
 | Old Emerald features | Battle Frontier, contests and the rest stay for now. The one cut (2026-12-19): Mystery Gift and e-Reader storage, removed to free save space for the new regions' flags. Every mythical has an in-game route instead. |
 | Kanto trainers and wild Pokémon | FireRed's, re-levelled to the route (first visit about 30–55). Route trainers keep FireRed's species, evolved to suit their level. Gym leaders and Rocket bosses keep their signature Pokémon but get fuller teams of their type from Gen 1–3, with real movesets. Wild tables merge FireRed and LeafGreen; extra Gen 2–3 placement is a later pass. Encounter rates are FireRed's scaled ×1.8, so a step has the same chance as in FireRed (the two engines roll differently); confirmed 2026-12-19. |
+| Route 27's one-way ledge | Kept as in Crystal (decided 2026-12-19). A Kanto player can reach New Bark Town with Surf alone, skipping Tohjo Falls in that direction; the gate guard's seven Kanto badges is the real gate. Johto to Kanto still needs Waterfall. |
+| Kanto starter | Given at level 30 in its middle form (Ivysaur, Charmeleon or Wartortle), decided 2026-12-19. The rival's starter is in its middle form from the lab fight on, as his teams already had it. |
+| Kanto battle music | FireRed's own songs (`MUS_RG_*`) for Kanto's battles: rival, Team Rocket and Giovanni, gym leaders, trainers, and wild battles on Kanto maps. Decided 2026-12-19. |
+| Kanto hand-built teams | The teams in `tools/ditto/kanto_trainer_teams.py` are accepted for now (2026-12-19); tune by playing. |
+| Kanto's story order | Close the main gaps (decided 2026-12-20). The player arrives with Cut and Surf, which opened most of Kanto right after Oak's parcel. The main bypasses (Diglett's Cave from Route 2, Route 6's pond to the Underground Path, the Route 9/10 and Route 8 cut trees, surfing round Route 12's Snorlax) get FireRed-style blockers so the order stays close to FireRed's. The blockers added on 2026-12-20 (table in kanto_gates.md) are accepted for now, to be tuned by playing. Vermilion Gym also waits for the S.S. Anne: someone stands by its tree until the captain has been helped (decided 2026-12-20). The Flash aide's house on Route 2 and the Super Rod house on Route 12 stay reachable early (decided 2026-12-20). |
+| The player's home in Pallet | Yes (decided 2026-12-20): FireRed's house in Pallet is the player's Kanto home, with someone standing in for Mom, and blacking out in Kanto before any Kanto Pokémon Center wakes the player there, as in FireRed. The adult there is a relative: an aunt who lives in Pallet, looks after the house, welcomes the Hoenn trainer and offers a rest (decided 2026-12-20). Her lines are new, short, and Sasha reviews them. |
+| Seafoam's boulder puzzle | Built on the first visit, faithful to FireRed (decided 2026-12-20). Articuno stays on the Rock Climb return visit as route.md says. |
+| Seafoam's B3F current | A departure from FireRed (decided 2026-12-20): surfing onto the fast current on B3F carries the player down to B4F, where a fall from above lands, instead of into FireRed's inescapable pocket. |
+| Strength at Seafoam | Left as is (decided 2026-12-20): the sea opens after Silph Co. while Strength needs Koga's badge, so a player who skips Koga can cross Seafoam but not push its boulders yet. |
+| Johto's opening | Elm's errand stays (decided 2026-12-20): Elm greets the player as a returning trainer and sends them to Mr. Pokémon about a strange egg, keeping Crystal's first hour, the rival's theft and the Togepi egg. |
+| Johto starter | Given at level 40 in its middle form (Bayleef, Quilava or Croconaw), decided 2026-12-20. |
+| Johto rival's name | Fixed: Silver (decided 2026-12-20). No naming screen, no save space. |
+| The old house in New Bark | A relative looks after it and offers a rest, the same idea as the aunt in Pallet (decided 2026-12-20). Who, and their lines, are written new for Sasha's review. |
+| Johto's story order | Sudowoodo stays the hard gate to Ecruteak and the east, and the small gaps are closed too (decided 2026-12-20): the Ilex Forest Farfetch'd quest and Route 30's scene are made unavoidable with Crystal-style blockers, so the first three gyms run in Crystal's order. |
+| Johto HM givers | Same rule as Kanto (decided 2026-12-20): where a Johto NPC gives an HM the player already has, they give a held item or TM of similar worth, listed for Sasha's review. |
+| Johto gym TMs and key items | Add them all (decided 2026-12-20): new TMs for the Johto gym moves Emerald lacks and new key items for Crystal's story items (SquirtBottle, Secret Potion, Clear Bell, Silver Wing, Rainbow Wing and the rest), after a check that there is room. |
+| Raikou and Entei | They will not roam (decided 2026-12-20, replacing the same day's earlier answer that both roam as in Crystal). Sasha wants each placed somewhere on the map instead; where is not decided yet. Until then the Burned Tower scene plays and they flee, and no roaming is built (it would have cost 56 bytes of save space). |
+| More story variables | 32 more for Johto, 96 in all (decided 2026-12-20). Costs 64 bytes of the main save block. |
+| Silver Wing and Rainbow Wing | Staggered (decided 2026-12-20): Silver Wing from an NPC in Cianwood or Olivine after Jasmine's badge; Rainbow Wing after the eighth badge once all three beasts have been met. |
+| Celebi and the GS Ball | The GS Ball turns up at Goldenrod's Pokémon Center once the Radio Tower is cleared; Kurt and the Ilex shrine follow (decided 2026-12-20). |
+| Giovanni at the Radio Tower | He is the boss fight in the tower's top office and escapes afterwards; Viridian Gym stays locked until the Kanto return (decided 2026-12-20). |
+| New story lines | Each area's agent drafts lines Crystal or FireRed lack from route.md's outline, short and marked for Sasha's review (decided 2026-12-20). |
+| Pokégear, phone and radio | Dropped (decided 2026-12-20). No Pokégear; each call that matters becomes a meeting in person or is dropped; radio shows become text. Rematch teams stay out. |
+| Timed events | Time of day and day of the week are both readable by scripts, so Crystal's timed events work, including morning, day and night wild Pokémon (decided 2026-12-20). |
+| The clock | Set once at the start, then fixed to real time; it cannot be changed in the game (decided 2026-12-20; this closes open question 16). |
+| Bug-Catching Contest | Ported, playable on any day, once a day, with Crystal's prizes (decided 2026-12-20). |
+| Ruins of Alph puzzles | The four sliding-tile puzzles are built as in Crystal (decided 2026-12-20). |
+| Eggs in Johto | All three: the Togepi egg, the Odd Egg, and a working Day-Care on Route 34 (decided 2026-12-20). |
+| Johto Fly and town map | Built before Johto's story scripting starts (decided 2026-12-20); Kanto's at the same time if it is the same work. |
+| Johto levels and boss teams | The drafts in `johto_levels.py` and `johto_trainer_teams.py` are accepted for now (2026-12-20); tune by playing. Leaders keep Crystal's 2–4 Pokémon. |
+| Friendship | Kept as Crystal has it (decided 2026-12-20): the mechanic stays, and Johto's friendship gifts (Return and Frustration TMs) and rater are built. |
+| Name Rater and Magikarp prize | Both built (decided 2026-12-20). |
+| Game Corner slots | Working slot machines, reusing Emerald's, in Goldenrod and Kanto; card flip stays a placeholder (decided 2026-12-20). |
+| Cianwood photo studio | Kept: the photo is taken and shown to the player on a framed picture screen (trainer beside the first party Pokémon), with no printing and nothing saved (decided 2026-12-20). |
+| Goldenrod's Pokécom Center | The big Center and its office stay; the Mobile staff become ordinary people with plain lines (decided 2026-12-20). |
+| Unown printer | Removed from the research center (decided 2026-12-20). |
+| Department Store Game Boy people | Kept, with the joke reworded for a Game Boy Advance; lines drafted for Sasha's review (decided 2026-12-20). |
+| Johto trades and gift Pokémon | Every gift Pokémon and the four in-game trades are built now (decided 2026-12-20). |
+| Rocket base, postgame, Fast Ship | The Mahogany base's traps and cameras are ported. The postgame (Mt. Silver, Red, Battle Tower) gets its own plan after the Hoenn return. The Fast Ship stays shut for now; its fate is decided then (decided 2026-12-20). |
 | Kanto rival's name | Chosen by the player, as in FireRed (decided 2026-12-19). Saved; defaults to BLUE. Text uses `{KANTO_RIVAL}`; the naming screen opens from Oak's lab on arrival in Kanto. |
 | Map tooling | Porymap for humans, plus our own Python toolkit in `tools/ditto/` that AI agents drive. No custom map editor. |
 | Repo | Public. Started from a snapshot of pokeemerald without its history; we do not merge upstream updates. No ROM files committed. |
@@ -93,7 +132,7 @@ Items marked "Resolved" were decided on 2026-12-19 and keep their numbers so old
 13. **Physical/special details.** Moves that need a call, such as Hidden Power and Curse.
 14. **TM shops.** Where each TM is sold.
 15. **Badge level cap.** Resolved: a generous disobedience cap. See Decided.
-16. **Changing the clock.** Can players set the time freely, or only skip the night at hotels?
+16. ~~**Changing the clock.**~~ Decided 2026-12-20: set once, then fixed (see the Decided table).
 17. **Incubator details.** How many eggs it holds, and how they hatch (steps walked, time, or both).
 18. **Room for 16 boxes.** Free the two save blocks used by Trainer Hill and recorded battles (cuts those saves), store boxed Pokémon more compactly (more work, cuts nothing), or drop the backup save copy (last resort).
 19. **Fairy moves.** Gen 3 has only three moves that later became Fairy (Charm, Sweet Kiss, Moonlight), none of them attacks. Fairy Pokémon need attacking moves (Moonblast, Dazzling Gleam, Play Rough, Fairy Wind, Draining Kiss), which would be the first later-gen moves we add.

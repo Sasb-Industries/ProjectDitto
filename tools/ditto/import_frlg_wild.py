@@ -323,8 +323,11 @@ def write(em_json, em_group, entries):
     old = body(em_group["encounters"])
     if old not in text:
         raise SystemExit("could not find gWildMonHeaders' encounter list in the expected layout")
-    keep = [e for e in em_group["encounters"] if not e["base_label"].startswith(LABEL_PREFIX)]
-    new = body(keep + entries)
+    # Johto's entries (import_crystal_wild.py) stay after Kanto's, so the two tools' run order does not matter.
+    rest = [e for e in em_group["encounters"] if not e["base_label"].startswith(LABEL_PREFIX)]
+    keep = [e for e in rest if not e["base_label"].startswith("gJohto_")]
+    johto = [e for e in rest if e["base_label"].startswith("gJohto_")]
+    new = body(keep + entries + johto)
     text = text.replace(old, new, 1)
     json.loads(text)  # still valid
     WILD_JSON.write_text(text)
