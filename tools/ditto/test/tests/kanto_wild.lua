@@ -38,7 +38,7 @@ test(function()
     setvar(C.VAR_REPEL_STEP_COUNT, 0)
     -- the emulator is deterministic, so this test's random numbers depend on the ROM's
     -- timing; a few frames' wait picks a sequence in which pacing finds a water battle
-    wait(5)
+    wait(3)
     expect(kwildPace(3, 20, 400), "Route 21 North: a wild battle started on the water (" .. where() .. ")")
     if kwildInBattle() then battle("Route 21 North", "gKanto_Route21_North", "water_mons") end
     expect(surfing() and at(C.MAP_ROUTE21_NORTH), "still surfing on Route 21 North (" .. where() .. ")")
