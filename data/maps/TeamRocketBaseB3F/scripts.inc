@@ -402,7 +402,7 @@ TeamRocketBaseB3F_ScientistRossBeatenText:
 	.string "A mere tactical error cost me…$"
 
 TeamRocketBaseB3F_ScientistRossAfterBattleText:
-	.string "A radio signal that drives POKéMON\n"
+	.string "A radio signal that drives POKé MON\n"
 	.string "mad…\p"
 	.string "My experiment is a complete success.\p"
 	.string "My promotion is assured. This loss\n"

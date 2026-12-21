@@ -113,6 +113,31 @@ MahoganyGym_Text_StatueBeaten:
 	.string "WINNING TRAINERS:\n"
 	.string "???, {PLAYER}$"
 
+MahoganyGym_GuideScript::
+	lock
+	faceplayer
+	goto_if_set FLAG_BADGE_JOHTO_7_GET, MahoganyGym_GuideWin
+	msgbox MahoganyGym_Text_MahoganyGymGuide, MSGBOX_DEFAULT
+	release
+	end
+
+MahoganyGym_GuideWin::
+	msgbox MahoganyGym_Text_MahoganyGymGuideWin, MSGBOX_DEFAULT
+	release
+	end
+
+MahoganyGym_Statue::
+	lockall
+	goto_if_set FLAG_BADGE_JOHTO_7_GET, MahoganyGym_StatueBeaten
+	msgbox MahoganyGym_Text_Statue, MSGBOX_DEFAULT
+	releaseall
+	end
+
+MahoganyGym_StatueBeaten::
+	msgbox MahoganyGym_Text_StatueBeaten, MSGBOX_DEFAULT
+	releaseall
+	end
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for MahoganyGym, translated by tools/ditto/import_crystal_events.py.
 
@@ -142,15 +167,6 @@ MahoganyGym_TrainerBoarderBrad::
 MahoganyGym_TrainerBoarderDouglas::
 	trainerbattle_single TRAINER_JOHTO_BOARDER_DOUGLAS, MahoganyGym_BoarderDouglasSeenText, MahoganyGym_BoarderDouglasBeatenText
 	msgbox MahoganyGym_BoarderDouglasAfterBattleText, MSGBOX_AUTOCLOSE
-	end
-
-@ Project Ditto placeholder: needs hand script (depends on story state: checkevent; Crystal MahoganyGymGuideScript)
-MahoganyGym_GuideScript::
-	msgbox MahoganyGym_GuideText_Placeholder, MSGBOX_NPC
-	end
-
-@ Project Ditto placeholder: needs hand script (depends on story state: checkflag; Crystal MahoganyGymStatue)
-MahoganyGym_Statue::
 	end
 
 MahoganyGym_SkierRoxanneSeenText:
@@ -207,8 +223,4 @@ MahoganyGym_BoarderDouglasAfterBattleText:
 	.string "The secret behind PRYCE's power…\p"
 	.string "He meditates under a waterfall daily to\n"
 	.string "strengthen his mind and body.$"
-
-MahoganyGym_GuideText_Placeholder:
-	.string "PRYCE is a veteran who has trained\n"
-	.string "POKéMON for some 50 years.$"
 @ END ditto:import_crystal_events

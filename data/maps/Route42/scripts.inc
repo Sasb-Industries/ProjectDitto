@@ -1,3 +1,41 @@
+@ Hand scripts (Project Ditto, Johto area 6). Crystal's Route42SuicuneScript: Suicune races across the
+@ road at (24,14). Crystal arms the scene from the Burned Tower; here it waits for
+@ FLAG_JOHTO_STORY_BEASTS_RELEASED (area 4) and for the chase to be at its start. It writes step 1
+@ (area 3's JOHTO_SUICUNE_SEEN_ON_ROUTE_42) of VAR_JOHTO_SUICUNE_CHASE, which opens Route 36's sighting.
+@ Local ids: 1-3 the trainers, 4-6 fruit trees, 7-8 items, 9 Suicune.
+Route42_SuicuneScript::
+	lockall
+	goto_if_unset FLAG_JOHTO_STORY_BEASTS_RELEASED, Route42_SuicuneNotYet
+	goto_if_set FLAG_JOHTO_A6_SUICUNE_SEEN_42, Route42_SuicuneNotYet
+	clearflag FLAG_JOHTO_HIDE_SAW_SUICUNE_ON_ROUTE_42
+	addobject 9
+	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_ExclamationMark
+	waitmovement 0
+	delay 15
+	playse SE_WARP_OUT
+	applymovement 9, Route42_Movement_SuicuneRuns
+	waitmovement 0
+	removeobject 9
+	setflag FLAG_JOHTO_HIDE_SAW_SUICUNE_ON_ROUTE_42
+	delay 10
+	setflag FLAG_JOHTO_A6_SUICUNE_SEEN_42
+	setvar VAR_JOHTO_SUICUNE_CHASE, 1 @ JOHTO_SUICUNE_SEEN_ON_ROUTE_42
+	releaseall
+	end
+
+Route42_SuicuneNotYet::
+	releaseall
+	end
+
+Route42_Movement_SuicuneRuns:
+	walk_faster_up
+	walk_faster_up
+	walk_faster_up
+	walk_faster_right
+	walk_faster_right
+	walk_faster_right
+	step_end
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for Route42, translated by tools/ditto/import_crystal_events.py.
 @ Crystal scene script not ported (story state): Route42Noop1Scene, SCENE_ROUTE42_NOOP
