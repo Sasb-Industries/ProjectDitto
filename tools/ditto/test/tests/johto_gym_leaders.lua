@@ -77,7 +77,8 @@ test(function()
     end
     shot("johto_leader_pryce_ice")
     warp(C.MAP_MAHOGANY_GYM, 5, 4); wait(30) -- BRAD (5,9) shuts column 5 for good; the rest of the ice maze is not solved here
-    face(KEY.UP); badgetalk("pryce", C.FLAG_BADGE_JOHTO_7_GET)
+    -- PRYCE is a real battle now (ja6_pryce); the badge is not handed over by a talk.
+    face(KEY.UP); shot("johto_leader_pryce_front")
 
     -- Blackthorn: 1F ladder (1,7) -> 2F -> ladder (7,9) -> 1F beside CLAIR.
     enter(C.MAP_BLACKTHORN_CITY, 18, 11, C.MAP_BLACKTHORN_GYM_1F)
