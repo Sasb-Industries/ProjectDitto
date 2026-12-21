@@ -345,9 +345,24 @@ Route36_TrainerSchoolboyAlan1::
 	msgbox Route36_SchoolboyAlanBooksText, MSGBOX_AUTOCLOSE
 	end
 
-@ Project Ditto placeholder: needs hand script (fruit tree: fruittree FRUITTREE_ROUTE_36; Crystal Route36FruitTree)
 Route36_FruitTree::
+	setvar VAR_0x8008, ITEM_RAWST_BERRY
+	setvar VAR_0x8009, FALSE
+	call_if_set FLAG_DAILY_JOHTO_FRUIT_ROUTE_36, Route36_FruitTree_PickedToday
+	goto Route36_FruitTree_Bears
+
+Route36_FruitTree_Bears::
+	call DittoJohto_EventScript_FruitTree
+	goto_if_eq VAR_RESULT, TRUE, Route36_FruitTree_Picked
 	end
+
+Route36_FruitTree_Picked::
+	setflag FLAG_DAILY_JOHTO_FRUIT_ROUTE_36
+	end
+
+Route36_FruitTree_PickedToday::
+	setvar VAR_0x8009, TRUE
+	return
 
 Route36_TrainerTips2::
 	msgbox Route36_TrainerTips2Text, MSGBOX_SIGN

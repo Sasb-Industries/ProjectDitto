@@ -23,9 +23,24 @@ Route31_CooltrainerMScript::
 	msgbox Route31_CooltrainerMText, MSGBOX_NPC
 	end
 
-@ Project Ditto placeholder: needs hand script (fruit tree: fruittree FRUITTREE_ROUTE_31; Crystal Route31FruitTree)
 Route31_FruitTree::
+	setvar VAR_0x8008, ITEM_PERSIM_BERRY
+	setvar VAR_0x8009, FALSE
+	call_if_set FLAG_DAILY_JOHTO_FRUIT_ROUTE_31, Route31_FruitTree_PickedToday
+	goto Route31_FruitTree_Bears
+
+Route31_FruitTree_Bears::
+	call DittoJohto_EventScript_FruitTree
+	goto_if_eq VAR_RESULT, TRUE, Route31_FruitTree_Picked
 	end
+
+Route31_FruitTree_Picked::
+	setflag FLAG_DAILY_JOHTO_FRUIT_ROUTE_31
+	end
+
+Route31_FruitTree_PickedToday::
+	setvar VAR_0x8009, TRUE
+	return
 
 Route31_Potion::
 	finditem ITEM_POTION

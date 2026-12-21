@@ -34,9 +34,24 @@ Route26_TrainerFisherScott::
 	msgbox Route26_FisherScottAfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
-@ Project Ditto placeholder: needs hand script (fruit tree: fruittree FRUITTREE_ROUTE_26; Crystal Route26FruitTree)
 Route26_FruitTree::
+	setvar VAR_0x8008, ITEM_RAWST_BERRY
+	setvar VAR_0x8009, FALSE
+	call_if_set FLAG_DAILY_JOHTO_FRUIT_ROUTE_26, Route26_FruitTree_PickedToday
+	goto Route26_FruitTree_Bears
+
+Route26_FruitTree_Bears::
+	call DittoJohto_EventScript_FruitTree
+	goto_if_eq VAR_RESULT, TRUE, Route26_FruitTree_Picked
 	end
+
+Route26_FruitTree_Picked::
+	setflag FLAG_DAILY_JOHTO_FRUIT_ROUTE_26
+	end
+
+Route26_FruitTree_PickedToday::
+	setvar VAR_0x8009, TRUE
+	return
 
 Route26_MaxElixer::
 	finditem ITEM_MAX_ELIXIR
