@@ -52,6 +52,15 @@ function ja6Mash(n)
             while ktrInBattle() do
                 -- keep the lead's first move usable (gBattleMons[0].pp[0], offset 0x24): long fights run it dry
                 emu:write8(sym("gBattleMons") + 0x24, 10)
+                -- and keep the lead alive and awake (gBattleMons[0].hp 0x28, maxHP 0x2C, status1 0x4C): these
+                -- tests are about the story scripts, not about winning fights
+                local fainted = emu:read16(sym("gBattleMons") + 0x28) == 0
+                if not fainted then
+                    emu:write16(sym("gBattleMons") + 0x28, emu:read16(sym("gBattleMons") + 0x2C))
+                    emu:write32(sym("gBattleMons") + 0x4C, 0)
+                else -- Destiny Bond and Explosion take the lead with them: send the next one out
+                    hold(KEY.DOWN, 4); wait(12)
+                end
                 hold(KEY.A, 4); wait(16)
             end
         else
@@ -70,4 +79,6 @@ end
 -- are not immune to it as they are to Psychic). A fight's PP is topped up by ja6Mash.
 function ja6Army()
     ka5Lead(C.SPECIES_MEWTWO, C.MOVE_SWIFT)
+    givemon(C.SPECIES_MEWTWO, 100, C.MOVE_SWIFT)
+    givemon(C.SPECIES_MEWTWO, 100, C.MOVE_SWIFT)
 end
