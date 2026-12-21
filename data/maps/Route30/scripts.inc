@@ -33,13 +33,43 @@ Route30_YoungsterScript::
 Route30_ObjectEvent::
 	end
 
-@ Project Ditto placeholder: needs hand script (fruit tree: fruittree FRUITTREE_ROUTE_30_1; Crystal Route30FruitTree1)
 Route30_FruitTree1::
+	setvar VAR_0x8008, ITEM_ORAN_BERRY
+	setvar VAR_0x8009, FALSE
+	call_if_set FLAG_DAILY_JOHTO_FRUIT_ROUTE_30_1, Route30_FruitTree1_PickedToday
+	goto Route30_FruitTree1_Bears
+
+Route30_FruitTree1_Bears::
+	call DittoJohto_EventScript_FruitTree
+	goto_if_eq VAR_RESULT, TRUE, Route30_FruitTree1_Picked
 	end
 
-@ Project Ditto placeholder: needs hand script (fruit tree: fruittree FRUITTREE_ROUTE_30_2; Crystal Route30FruitTree2)
-Route30_FruitTree2::
+Route30_FruitTree1_Picked::
+	setflag FLAG_DAILY_JOHTO_FRUIT_ROUTE_30_1
 	end
+
+Route30_FruitTree1_PickedToday::
+	setvar VAR_0x8009, TRUE
+	return
+
+Route30_FruitTree2::
+	setvar VAR_0x8008, ITEM_PECHA_BERRY
+	setvar VAR_0x8009, FALSE
+	call_if_set FLAG_DAILY_JOHTO_FRUIT_ROUTE_30_2, Route30_FruitTree2_PickedToday
+	goto Route30_FruitTree2_Bears
+
+Route30_FruitTree2_Bears::
+	call DittoJohto_EventScript_FruitTree
+	goto_if_eq VAR_RESULT, TRUE, Route30_FruitTree2_Picked
+	end
+
+Route30_FruitTree2_Picked::
+	setflag FLAG_DAILY_JOHTO_FRUIT_ROUTE_30_2
+	end
+
+Route30_FruitTree2_PickedToday::
+	setvar VAR_0x8009, TRUE
+	return
 
 Route30_CooltrainerFScript::
 	msgbox Route30_CooltrainerFText, MSGBOX_NPC
