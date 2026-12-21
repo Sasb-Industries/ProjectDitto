@@ -45,7 +45,36 @@
 
 // ---- Area 1: arrival, New Bark to Violet (flags 16-55, vars 34-36) ----
 
-// ---- Area 2: Ruins of Alph, Union Cave, Azalea, Ilex Forest (flags 56-95, vars 37-39) ----
+// ---- Area 2: Ruins of Alph, Union Cave, Azalea, Ilex Forest (flags 56-95, vars 37-39 and 67-69) ----
+#define FLAG_JOHTO_A2_SLOWPOKE_WELL_CLEARED     JOHTO_STORY_FLAG(56)  // Crystal EVENT_CLEARED_SLOWPOKE_WELL: Kurt's rescued, the Rockets are gone
+#define FLAG_JOHTO_A2_AZALEA_RIVAL_PENDING      JOHTO_STORY_FLAG(57)  // SILVER waits at Azalea's west edge (Crystal's SCENE_AZALEATOWN_RIVAL_BATTLE); cleared after the fight
+#define FLAG_JOHTO_A2_HERDED_FARFETCHD          JOHTO_STORY_FLAG(58)  // Crystal EVENT_HERDED_FARFETCHD: also the hide flag of Ilex Forest's path blocker
+#define FLAG_JOHTO_A2_GOT_CUT_GIFT              JOHTO_STORY_FLAG(59)  // Crystal EVENT_GOT_HM01_CUT: the Charcoal Master's substitute reward is taken
+#define FLAG_JOHTO_A2_GOT_CHARCOAL              JOHTO_STORY_FLAG(60)  // the Charcoal Kiln apprentice's CHARCOAL
+#define FLAG_JOHTO_A2_GOT_HEADBUTT              JOHTO_STORY_FLAG(61)  // Crystal EVENT_GOT_TM02_HEADBUTT (here TM56)
+#define FLAG_JOHTO_A2_GOT_MIRACLE_SEED          JOHTO_STORY_FLAG(62)  // Route 32 cooltrainer
+#define FLAG_JOHTO_A2_GOT_ROAR                  JOHTO_STORY_FLAG(63)  // Route 32 Roar TM guy (TM05)
+#define FLAG_JOHTO_A2_GOT_POISON_BARB           JOHTO_STORY_FLAG(64)  // Frieda of Friday
+#define FLAG_JOHTO_A2_MET_FRIEDA                JOHTO_STORY_FLAG(65)
+#define FLAG_JOHTO_A2_GOT_OLD_ROD_GIFT          JOHTO_STORY_FLAG(66)  // Route 32 fishing guru (a substitute if the player owns an Old Rod)
+#define FLAG_JOHTO_A2_GOT_KINGS_ROCK            JOHTO_STORY_FLAG(67)  // Slowpoke Well B2F gym guide
+#define FLAG_JOHTO_A2_KURT_GAVE_LURE_BALL       JOHTO_STORY_FLAG(68)  // Kurt's thank-you after the Well
+#define FLAG_JOHTO_A2_SLOWPOKETAIL_OFFERED      JOHTO_STORY_FLAG(69)  // Route 32 salesman's trigger at (7, 71) has fired once
+#define FLAG_JOHTO_A2_GOT_FURY_CUTTER           JOHTO_STORY_FLAG(70)  // Bugsy's TM52 (separate so a full bag can retry)
+#define FLAG_JOHTO_A2_GOT_UNOWN_DEX             JOHTO_STORY_FLAG(71)  // the scientist's Unown Dex scene is done
+#define FLAG_JOHTO_A2_SOLVED_HO_OH_PUZZLE       JOHTO_STORY_FLAG(72)  // Ruins of Alph sliding-tile puzzles, one per chamber
+#define FLAG_JOHTO_A2_SOLVED_KABUTO_PUZZLE      JOHTO_STORY_FLAG(73)
+#define FLAG_JOHTO_A2_SOLVED_OMANYTE_PUZZLE     JOHTO_STORY_FLAG(74)
+#define FLAG_JOHTO_A2_SOLVED_AERODACTYL_PUZZLE  JOHTO_STORY_FLAG(75)
+#define FLAG_JOHTO_A2_MET_RUINS_SCIENTIST       JOHTO_STORY_FLAG(76)  // talked to the scientist outside the Ruins
+#define FLAG_JOHTO_A2_GOT_ELIXER_PRIZE          JOHTO_STORY_FLAG(77)  // spare
+// Reads area 1's Togepi-egg flag (FLAG_JOHTO_A1_GOT_TOGEPI_EGG, JOHTO_STORY_FLAG(20)) by value, so this area builds before area 1 merges.
+#define FLAG_JOHTO_A2_READS_A1_GOT_TOGEPI_EGG   JOHTO_STORY_FLAG(20)
+// A daily flag (Emerald's DAILY_FLAGS block, cleared when the in-game day changes; costs no save space):
+// Crystal's ENGINE_UNION_CAVE_LAPRAS, the Friday Lapras was met today.
+#define FLAG_DAILY_JOHTO_A2_UNION_CAVE_LAPRAS   (DAILY_FLAGS_START + 0x3E)
+#define VAR_JOHTO_A2_AZALEA_SCENE               JOHTO_STORY_VAR(38)  // 0 nothing, 1 SILVER waits at Azalea's west edge (set when the Well is cleared), 2 fought
+#define VAR_JOHTO_A2_FARFETCHD_POS              JOHTO_STORY_VAR(37)  // Crystal wFarfetchdPosition: 1-10 (0: not placed yet)
 
 // ---- Area 3: Goldenrod, Day-Care, Sudowoodo (flags 96-155, vars 40-43 and 70-72) ----
 

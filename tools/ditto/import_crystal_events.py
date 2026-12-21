@@ -121,6 +121,13 @@ HAND_OVERRIDES = {
     "BlackthornGym1F": {"BlackthornGymClairScript": {"label": "BlackthornGym1F_EventScript_Clair", "keep": True}},
 }
 
+# Crystal script label -> graphics id, per map, where Crystal draws one object with a sprite that
+# its script swaps at run time (variablesprite): the object keeps Crystal's place and gets the
+# sprite it will show. AzaleaTown's "ObjectEvent" is the rival, drawn as a Rocket until the Well is cleared.
+GFX_OVERRIDES = {
+    "AzaleaTown": {"ObjectEvent": "OBJ_EVENT_GFX_BOY_3"},
+}
+
 # Crystal objects that are not placed because the hand-made design replaces them (by Crystal
 # script label, per map). Crystal's League gate has an officer and two black belts that guard
 # the Kanto side; here the gate has our own guards (map_overrides.py), and the black belt at
@@ -980,6 +987,7 @@ class Importer:
                 self.problems[f"{name}: {e} not in crystal_gfx_map"] += 1
                 continue
             self.sprites_used[spr] += 1
+            g = GFX_OVERRIDES.get(name, {}).get(script, g)
             obj = OrderedDict([
                 ("graphics_id", g), ("x", x), ("y", y), ("elevation", 3), ("movement_type", mt),
                 ("movement_range_x", int(rx)), ("movement_range_y", int(ry)),
@@ -1003,6 +1011,10 @@ class Importer:
             if our_label in hand:
                 obj["script"] = our_label
                 obj["flag"] = self.event_flag(flag_const, "HIDE") if flag_const else "0"
+                if otype == "OBJECTTYPE_TRAINER":
+                    # a hand-scripted trainer (scripted outcome) keeps Crystal's sight, as Kanto's does
+                    obj["trainer_type"] = "TRAINER_TYPE_NORMAL"
+                    obj["trainer_sight_or_berry_tree_id"] = str(int(sight))
                 auto_merged.add(our_label)
                 self.stats["objects: hand-scripted in place"] += 1
                 objects.append(obj)

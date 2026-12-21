@@ -143,7 +143,7 @@
       "flag": "0"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_KANTO_ROCKET_M",
+      "graphics_id": "OBJ_EVENT_GFX_BOY_3",
       "x": 11,
       "y": 10,
       "elevation": 3,
@@ -240,7 +240,26 @@
       "dest_warp_id": "3"
     }
   ],
-  "coord_events": [],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 5,
+      "y": 10,
+      "elevation": 0,
+      "var": "VAR_JOHTO_A2_AZALEA_SCENE",
+      "var_value": "1",
+      "script": "AzaleaTown_EventScript_RivalTriggerUp"
+    },
+    {
+      "type": "trigger",
+      "x": 5,
+      "y": 11,
+      "elevation": 0,
+      "var": "VAR_JOHTO_A2_AZALEA_SCENE",
+      "var_value": "1",
+      "script": "AzaleaTown_EventScript_RivalTriggerDown"
+    }
+  ],
   "bg_events": [
     {
       "type": "sign",
