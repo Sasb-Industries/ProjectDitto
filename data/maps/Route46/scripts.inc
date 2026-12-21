@@ -19,13 +19,43 @@ Route46_TrainerPicnickerErin1::
 	msgbox Route46_PicnickerErinAfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
-@ Project Ditto placeholder: needs hand script (fruit tree: fruittree FRUITTREE_ROUTE_46_1; Crystal Route46FruitTree1)
 Route46_FruitTree1::
+	setvar VAR_0x8008, ITEM_ORAN_BERRY
+	setvar VAR_0x8009, FALSE
+	call_if_set FLAG_DAILY_JOHTO_FRUIT_ROUTE_46_1, Route46_FruitTree1_PickedToday
+	goto Route46_FruitTree1_Bears
+
+Route46_FruitTree1_Bears::
+	call DittoJohto_EventScript_FruitTree
+	goto_if_eq VAR_RESULT, TRUE, Route46_FruitTree1_Picked
 	end
 
-@ Project Ditto placeholder: needs hand script (fruit tree: fruittree FRUITTREE_ROUTE_46_2; Crystal Route46FruitTree2)
-Route46_FruitTree2::
+Route46_FruitTree1_Picked::
+	setflag FLAG_DAILY_JOHTO_FRUIT_ROUTE_46_1
 	end
+
+Route46_FruitTree1_PickedToday::
+	setvar VAR_0x8009, TRUE
+	return
+
+Route46_FruitTree2::
+	setvar VAR_0x8008, ITEM_CHERI_BERRY
+	setvar VAR_0x8009, FALSE
+	call_if_set FLAG_DAILY_JOHTO_FRUIT_ROUTE_46_2, Route46_FruitTree2_PickedToday
+	goto Route46_FruitTree2_Bears
+
+Route46_FruitTree2_Bears::
+	call DittoJohto_EventScript_FruitTree
+	goto_if_eq VAR_RESULT, TRUE, Route46_FruitTree2_Picked
+	end
+
+Route46_FruitTree2_Picked::
+	setflag FLAG_DAILY_JOHTO_FRUIT_ROUTE_46_2
+	end
+
+Route46_FruitTree2_PickedToday::
+	setvar VAR_0x8009, TRUE
+	return
 
 Route46_XSpeed::
 	finditem ITEM_X_SPEED

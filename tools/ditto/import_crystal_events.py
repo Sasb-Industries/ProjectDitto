@@ -18,6 +18,12 @@ events (signs, hidden items), and translates Crystal's scripts by pattern:
   nurses, marts       this engine's nurse script and pokemart with Crystal's stock
   rocks, boulders     this engine's Rock Smash and Strength scripts (cut trees are tiles,
                       made by import_crystal.py)
+  fruit trees         `fruittree` objects: the tree's item (Crystal's data/items/fruit_trees.asm,
+                      Gen 2 berries mapped to Gen 3 by effect, see FRUIT_ITEMS) and a daily flag
+                      (FLAG_DAILY_JOHTO_FRUIT_*, include/constants/ditto_johto_fruit_trees.h,
+                      generated); the shared script is data/scripts/ditto_johto_fruit_trees.inc.
+                      The flags are Emerald daily flags, which the clock clears at midnight, so the
+                      trees bear again every day and cost no save space.
   trainers            `trainer` objects become real trainers (PHASE 2): trainerbattle_single with
                       the TRAINER_JOHTO_* that import_crystal_trainers.py generated (looked up in
                       tools/ditto/crystal_trainer_map.py, so run that tool first), Crystal's
@@ -26,7 +32,7 @@ events (signs, hidden items), and translates Crystal's scripts by pattern:
                       Time-of-day limits are ignored (a night trainer stands there all day).
 
 Every other script (cutscenes, story-state talkers, gifts, trades, tutors, phone calls, time
-or day-of-week events, fruit trees, Kurt, the Radio Tower...) becomes a stub that says the
+or day-of-week events, Kurt, the Radio Tower...) becomes a stub that says the
 first paragraph of its Crystal text, marked
 "@ Project Ditto placeholder: needs hand script (<reason>; Crystal <label>)". grep for that
 marker to find what still needs hand scripting. A trainer whose script is not the plain `trainer`
@@ -162,6 +168,26 @@ ITEM_ALIASES = {
 MOVE_ALIASES = {"DYNAMICPUNCH": "DYNAMIC_PUNCH", "SELFDESTRUCT": "SELF_DESTRUCT", "THUNDERPUNCH": "THUNDER_PUNCH",
                 "ICE_BEAM": "ICE_BEAM", "SOLARBEAM": "SOLAR_BEAM", "PSYCH_UP": "PSYCH_UP", "ROLLOUT": "ROLLOUT"}
 
+# Crystal's fruit trees (data/items/fruit_trees.asm) give a Gen 2 berry or an Apricorn. Gen 2 berries
+# become the Gen 3 berry with the same effect: BERRY (10 HP) Oran, PSNCUREBERRY (poison) Pecha,
+# PRZCUREBERRY (paralysis) Cheri, MINT_BERRY (sleep) Chesto, BURNT_BERRY (freeze) Aspear,
+# ICE_BERRY (burn) Rawst, BITTER_BERRY (confusion) Persim, MYSTERYBERRY (5 PP) Leppa,
+# MIRACLEBERRY (all status) Lum, GOLD_BERRY (30 HP) Sitrus. Kept apart from ITEM_ALIASES so item
+# balls and shops are unchanged.
+FRUIT_ITEMS = {
+    "BERRY": "ITEM_ORAN_BERRY", "GOLD_BERRY": "ITEM_SITRUS_BERRY", "PSNCUREBERRY": "ITEM_PECHA_BERRY",
+    "PRZCUREBERRY": "ITEM_CHERI_BERRY", "MINT_BERRY": "ITEM_CHESTO_BERRY", "BURNT_BERRY": "ITEM_ASPEAR_BERRY",
+    "ICE_BERRY": "ITEM_RAWST_BERRY", "BITTER_BERRY": "ITEM_PERSIM_BERRY", "MIRACLEBERRY": "ITEM_LUM_BERRY",
+    "MYSTERYBERRY": "ITEM_LEPPA_BERRY",
+    "RED_APRICORN": "ITEM_RED_APRICORN", "BLU_APRICORN": "ITEM_BLUE_APRICORN", "YLW_APRICORN": "ITEM_YELLOW_APRICORN",
+    "GRN_APRICORN": "ITEM_GREEN_APRICORN", "WHT_APRICORN": "ITEM_WHITE_APRICORN", "BLK_APRICORN": "ITEM_BLACK_APRICORN",
+    "PNK_APRICORN": "ITEM_PINK_APRICORN",
+}
+# Fruit tree flags: the 23 Johto trees (Crystal's FRUITTREE ids 1-23, the rest are Kanto's) take Emerald's
+# daily flags DAILY_FLAGS_START + 0x15 ... 0x2B (formerly unused), in Crystal's order. Never move them.
+FRUIT_DAILY_FIRST = 0x15
+FRUIT_HEADER = REPO / "include/constants/ditto_johto_fruit_trees.h"
+
 # Standard scripts that only show a text (Crystal engine/events/std_scripts.asm).
 STD_TEXT_SCRIPTS = {
     "DifficultBookshelfScript": "DifficultBookshelfText", "PictureBookshelfScript": "PictureBookshelfText",
@@ -188,7 +214,7 @@ STUB_REASONS = [
     ("setevent|clearevent|setflag|clearflag|setscene|setmapscene|setval|addval|writevar", "sets story state"),
     ("checkevent|checkflag|iftrue|iffalse|ifequal|ifnotequal|ifgreater|ifless", "depends on story state"),
     ("yesorno|loadmenu|verticalmenu|getmonname|getitemname|name", "asks a question"),
-    ("random", "random lines"), ("fruittree", "fruit tree"),
+    ("random", "random lines"),
 ]
 TERMINATORS = {"end", "sjump", "jump", "jumptext", "jumptextfaceplayer", "jumpstd", "endcallback", "farsjump",
                "endtext", "farjumptext", "endifjustbattled"}
@@ -507,6 +533,8 @@ class Importer:
         self.item_by_norm = {norm(n[len("ITEM_"):]): n for n in self.items if n.startswith("ITEM_")}
         self.species_by_norm = {norm(n[len("SPECIES_"):]): n for n in self.species if n.startswith("SPECIES_")}
         self.tm_by_move = {}
+        self.fruit_used = {}
+        self.load_fruit_trees()
         for n in self.items:
             m = re.match(r"ITEM_(TM|HM)(\d+)_(\w+)$", n)
             if m:
@@ -828,6 +856,55 @@ class Importer:
         self.emit(items_label, mapname, "data", ["\t.align 2"] + [f"\t.2byte {i}" for i in items] + ["\tpokemartlistend"])
         return ours, None
 
+    def load_fruit_trees(self):
+        """{FRUITTREE_NAME: (id starting at 1, Crystal item)} from Crystal's constants and item table."""
+        consts = re.findall(r"^\s*const (FRUITTREE_\w+)", (self.root / "constants/script_constants.asm").read_text(), re.M)
+        table = (self.root / "data/items/fruit_trees.asm").read_text()
+        items = re.findall(r"^\s*db (\w+)\s*(?:;|$)", table.split("FruitTreeItems:")[1], re.M)
+        self.fruit_trees = {c: (i + 1, items[i]) for i, c in enumerate(consts)}
+
+    def fruit_flag_name(self, tree):
+        return "FLAG_DAILY_JOHTO_FRUIT_" + tree[len("FRUITTREE_"):]
+
+    def fruit_tree(self, mapname, ours, tree):
+        """The script of a fruit tree: its item and flag, then the shared body. (our label, None) or (None, reason)."""
+        info = self.fruit_trees.get(tree)
+        if info is None:
+            return None, f"unknown fruit tree {tree}"
+        tid, crystal_item = info
+        if tid > 23:
+            return None, f"{tree} is a Kanto tree"
+        item = FRUIT_ITEMS.get(crystal_item)
+        if item is None or item not in self.items:
+            return None, f"fruit {crystal_item} has no item in this game"
+        flag = self.fruit_flag_name(tree)
+        self.fruit_used[tree] = (tid, item, crystal_item)
+        self.emit(ours, mapname, "script", [
+            f"\tsetvar VAR_0x8008, {item}", "\tsetvar VAR_0x8009, FALSE",
+            f"\tcall_if_set {flag}, {ours}_PickedToday", f"\tgoto {ours}_Bears",
+        ])
+        self.emit(ours + "_Bears", mapname, "script", [
+            "\tcall DittoJohto_EventScript_FruitTree",
+            f"\tgoto_if_eq VAR_RESULT, TRUE, {ours}_Picked", "\tend"])
+        self.emit(ours + "_Picked", mapname, "script", [f"\tsetflag {flag}", "\tend"])
+        self.emit(ours + "_PickedToday", mapname, "script", ["\tsetvar VAR_0x8009, TRUE", "\treturn"])
+        self.stats["objects: fruit tree"] += 1
+        return ours, None
+
+    def write_fruit_header(self):
+        lines = [
+            "#ifndef GUARD_CONSTANTS_DITTO_JOHTO_FRUIT_TREES_H", "#define GUARD_CONSTANTS_DITTO_JOHTO_FRUIT_TREES_H", "",
+            "// Generated by tools/ditto/import_crystal_events.py; do not edit by hand.",
+            "// One picked-today flag per Johto fruit tree (Crystal's FRUITTREE ids 1-23). They are Emerald daily",
+            "// flags (DAILY_FLAGS_START + 0x15 ... 0x2B), cleared by ClearDailyFlags when the in-game day changes,",
+            "// so every tree bears again each day and nothing extra is saved. Included from flags.h.", ""]
+        names = sorted(((i, c) for c, (i, _) in self.fruit_trees.items() if i <= 23))
+        w = max(len(self.fruit_flag_name(c)) for _, c in names)
+        for i, c in names:
+            lines.append(f"#define {self.fruit_flag_name(c):<{w}} (DAILY_FLAGS_START + {FRUIT_DAILY_FIRST + i - 1:#x})")
+        lines += ["", "#endif // GUARD_CONSTANTS_DITTO_JOHTO_FRUIT_TREES_H", ""]
+        FRUIT_HEADER.write_text("\n".join(lines))
+
     def nurse(self, mapname, ours, local_id):
         self.emit(ours, mapname, "script", [
             f"\tsetvar VAR_0x800B, {local_id}", "\tcall Common_EventScript_PkmnCenterNurse",
@@ -948,6 +1025,15 @@ class Importer:
                 self.stats["objects: boulder"] += 1
                 objects.append(obj)
                 continue
+            if first == "fruittree" and len(cmds) == 1 and not time_limited:
+                result, reason = self.fruit_tree(name, our_label, cmds[0][1][0])
+                if result:
+                    obj["script"] = result
+                    if flag_const:
+                        obj["flag"] = self.event_flag(flag_const, "HIDE")
+                    objects.append(obj)
+                    continue
+                self.problems[f"{name}: {reason}"] += 1
             if item_ball:
                 item = cmds[0][1][0] if first == "itemball" else None
                 qty = cmds[0][1][1] if first == "itemball" and len(cmds[0][1]) > 1 else "1"
@@ -1119,6 +1205,7 @@ class Importer:
         if by_owner:
             raise SystemExit(f"labels with no map to hold them: {sorted(by_owner)[:5]}")
         self.flags.write()
+        self.write_fruit_header()
         self.write_common()
         self.write_heal_locations()
 
@@ -1178,7 +1265,7 @@ class Checker:
             self.repo_labels |= defined_labels(path.read_text(encoding="utf-8"))
         self.gfx = c_names("include/constants/event_objects.h")
         self.movement = c_names("include/constants/event_object_movement.h")
-        self.flags = c_names("include/constants/flags.h") | set(imp.flags.order)
+        self.flags = c_names("include/constants/flags.h") | set(imp.flags.order) | {imp.fruit_flag_name(c) for c in imp.fruit_trees}
         self.items = imp.items
         self.behaviors = self.load_behaviors()
         self.attr_cache = {}
