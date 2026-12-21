@@ -90,6 +90,23 @@ One Game Boy Advance game on the Emerald engine covering Hoenn, Kanto, the Sevii
 | Celebi and the GS Ball | The GS Ball turns up at Goldenrod's Pokémon Center once the Radio Tower is cleared; Kurt and the Ilex shrine follow (decided 2026-12-20). |
 | Giovanni at the Radio Tower | He is the boss fight in the tower's top office and escapes afterwards; Viridian Gym stays locked until the Kanto return (decided 2026-12-20). |
 | New story lines | Each area's agent drafts lines Crystal or FireRed lack from route.md's outline, short and marked for Sasha's review (decided 2026-12-20). |
+| Pokégear, phone and radio | Dropped (decided 2026-12-20). No Pokégear; each call that matters becomes a meeting in person or is dropped; radio shows become text. Rematch teams stay out. |
+| Timed events | Time of day and day of the week are both readable by scripts, so Crystal's timed events work, including morning, day and night wild Pokémon (decided 2026-12-20). |
+| The clock | Set once at the start, then fixed to real time; it cannot be changed in the game (decided 2026-12-20; this closes open question 16). |
+| Bug-Catching Contest | Ported, playable on any day, once a day, with Crystal's prizes (decided 2026-12-20). |
+| Ruins of Alph puzzles | The four sliding-tile puzzles are built as in Crystal (decided 2026-12-20). |
+| Eggs in Johto | All three: the Togepi egg, the Odd Egg, and a working Day-Care on Route 34 (decided 2026-12-20). |
+| Johto Fly and town map | Built before Johto's story scripting starts (decided 2026-12-20); Kanto's at the same time if it is the same work. |
+| Johto levels and boss teams | The drafts in `johto_levels.py` and `johto_trainer_teams.py` are accepted for now (2026-12-20); tune by playing. Leaders keep Crystal's 2–4 Pokémon. |
+| Friendship | Kept as Crystal has it (decided 2026-12-20): the mechanic stays, and Johto's friendship gifts (Return and Frustration TMs) and rater are built. |
+| Name Rater and Magikarp prize | Both built (decided 2026-12-20). |
+| Game Corner slots | Working slot machines, reusing Emerald's, in Goldenrod and Kanto; card flip stays a placeholder (decided 2026-12-20). |
+| Cianwood photo studio | Kept: the photo is taken and shown to the player on a framed picture screen (trainer beside the first party Pokémon), with no printing and nothing saved (decided 2026-12-20). |
+| Goldenrod's Pokécom Center | The big Center and its office stay; the Mobile staff become ordinary people with plain lines (decided 2026-12-20). |
+| Unown printer | Removed from the research center (decided 2026-12-20). |
+| Department Store Game Boy people | Kept, with the joke reworded for a Game Boy Advance; lines drafted for Sasha's review (decided 2026-12-20). |
+| Johto trades and gift Pokémon | Every gift Pokémon and the four in-game trades are built now (decided 2026-12-20). |
+| Rocket base, postgame, Fast Ship | The Mahogany base's traps and cameras are ported. The postgame (Mt. Silver, Red, Battle Tower) gets its own plan after the Hoenn return. The Fast Ship stays shut for now; its fate is decided then (decided 2026-12-20). |
 | Kanto rival's name | Chosen by the player, as in FireRed (decided 2026-12-19). Saved; defaults to BLUE. Text uses `{KANTO_RIVAL}`; the naming screen opens from Oak's lab on arrival in Kanto. |
 | Map tooling | Porymap for humans, plus our own Python toolkit in `tools/ditto/` that AI agents drive. No custom map editor. |
 | Repo | Public. Started from a snapshot of pokeemerald without its history; we do not merge upstream updates. No ROM files committed. |
@@ -114,7 +131,7 @@ Items marked "Resolved" were decided on 2026-12-19 and keep their numbers so old
 13. **Physical/special details.** Moves that need a call, such as Hidden Power and Curse.
 14. **TM shops.** Where each TM is sold.
 15. **Badge level cap.** Resolved: a generous disobedience cap. See Decided.
-16. **Changing the clock.** Can players set the time freely, or only skip the night at hotels?
+16. ~~**Changing the clock.**~~ Decided 2026-12-20: set once, then fixed (see the Decided table).
 17. **Incubator details.** How many eggs it holds, and how they hatch (steps walked, time, or both).
 18. **Room for 16 boxes.** Free the two save blocks used by Trainer Hill and recorded battles (cuts those saves), store boxed Pokémon more compactly (more work, cuts nothing), or drop the backup save copy (last resort).
 19. **Fairy moves.** Gen 3 has only three moves that later became Fairy (Charm, Sweet Kiss, Moonlight), none of them attacks. Fairy Pokémon need attacking moves (Moonblast, Dazzling Gleam, Play Rough, Fairy Wind, Draining Kiss), which would be the first later-gen moves we add.
