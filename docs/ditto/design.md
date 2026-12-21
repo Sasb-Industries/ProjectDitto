@@ -78,6 +78,18 @@ One Game Boy Advance game on the Emerald engine covering Hoenn, Kanto, the Sevii
 | Seafoam's boulder puzzle | Built on the first visit, faithful to FireRed (decided 2026-12-20). Articuno stays on the Rock Climb return visit as route.md says. |
 | Seafoam's B3F current | A departure from FireRed (decided 2026-12-20): surfing onto the fast current on B3F carries the player down to B4F, where a fall from above lands, instead of into FireRed's inescapable pocket. |
 | Strength at Seafoam | Left as is (decided 2026-12-20): the sea opens after Silph Co. while Strength needs Koga's badge, so a player who skips Koga can cross Seafoam but not push its boulders yet. |
+| Johto's opening | Elm's errand stays (decided 2026-12-20): Elm greets the player as a returning trainer and sends them to Mr. Pokémon about a strange egg, keeping Crystal's first hour, the rival's theft and the Togepi egg. |
+| Johto starter | Given at level 40 in its middle form (Bayleef, Quilava or Croconaw), decided 2026-12-20. |
+| Johto rival's name | Fixed: Silver (decided 2026-12-20). No naming screen, no save space. |
+| The old house in New Bark | A relative looks after it and offers a rest, the same idea as the aunt in Pallet (decided 2026-12-20). Who, and their lines, are written new for Sasha's review. |
+| Johto's story order | Sudowoodo stays the hard gate to Ecruteak and the east, and the small gaps are closed too (decided 2026-12-20): the Ilex Forest Farfetch'd quest and Route 30's scene are made unavoidable with Crystal-style blockers, so the first three gyms run in Crystal's order. |
+| Johto HM givers | Same rule as Kanto (decided 2026-12-20): where a Johto NPC gives an HM the player already has, they give a held item or TM of similar worth, listed for Sasha's review. |
+| Johto gym TMs and key items | Add them all (decided 2026-12-20): new TMs for the Johto gym moves Emerald lacks and new key items for Crystal's story items (SquirtBottle, Secret Potion, Clear Bell, Silver Wing, Rainbow Wing and the rest), after a check that there is room. |
+| Raikou and Entei | Both roam Johto as in Crystal (decided 2026-12-20); the engine's single roamer is extended. Report the save space first. |
+| Silver Wing and Rainbow Wing | Staggered (decided 2026-12-20): Silver Wing from an NPC in Cianwood or Olivine after Jasmine's badge; Rainbow Wing after the eighth badge once all three beasts have been met. |
+| Celebi and the GS Ball | The GS Ball turns up at Goldenrod's Pokémon Center once the Radio Tower is cleared; Kurt and the Ilex shrine follow (decided 2026-12-20). |
+| Giovanni at the Radio Tower | He is the boss fight in the tower's top office and escapes afterwards; Viridian Gym stays locked until the Kanto return (decided 2026-12-20). |
+| New story lines | Each area's agent drafts lines Crystal or FireRed lack from route.md's outline, short and marked for Sasha's review (decided 2026-12-20). |
 | Kanto rival's name | Chosen by the player, as in FireRed (decided 2026-12-19). Saved; defaults to BLUE. Text uses `{KANTO_RIVAL}`; the naming screen opens from Oak's lab on arrival in Kanto. |
 | Map tooling | Porymap for humans, plus our own Python toolkit in `tools/ditto/` that AI agents drive. No custom map editor. |
 | Repo | Public. Started from a snapshot of pokeemerald without its history; we do not merge upstream updates. No ROM files committed. |
