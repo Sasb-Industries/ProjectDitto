@@ -38,3 +38,36 @@ end
 function ja6Lead()
     ka5Lead(C.SPECIES_MEWTWO, C.MOVE_PSYCHIC)
 end
+
+-- Mashes A through a scripted scene (no mailbox calls, which wait for player control), winning any
+-- battle that starts. Returns how many battles were fought. `n` is the number of A presses.
+function ja6Mash(n)
+    local battles = 0
+    for _ = 1, n do
+        if ktrInBattle() then
+            battles = battles + 1
+            local sp, lvl = ktrEnemy(1)
+            log("battle " .. battles .. ": species " .. tostring(sp) .. " Lv" .. tostring(lvl))
+            wait(120)
+            while ktrInBattle() do
+                -- keep the lead's first move usable (gBattleMons[0].pp[0], offset 0x24): long fights run it dry
+                emu:write8(sym("gBattleMons") + 0x24, 10)
+                hold(KEY.A, 4); wait(16)
+            end
+        else
+            hold(KEY.A, 4); wait(14)
+        end
+    end
+    return battles
+end
+
+-- Holds a direction for `frames` frames without waiting for control (the first frames may only turn).
+function ja6Hold(dir, frames)
+    emu:setKeys(dir); wait(frames or 40); emu:setKeys(0); wait(10)
+end
+
+-- A strong lead for long fights: Lv 100 Mewtwo whose only move is Swift (never misses, and Dark types
+-- are not immune to it as they are to Psychic). A fight's PP is topped up by ja6Mash.
+function ja6Army()
+    ka5Lead(C.SPECIES_MEWTWO, C.MOVE_SWIFT)
+end
