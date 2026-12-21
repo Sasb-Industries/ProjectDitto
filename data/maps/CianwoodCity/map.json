@@ -161,7 +161,8 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "CianwoodCity_ObjectEvent",
-      "flag": "FLAG_JOHTO_HIDE_CIANWOOD_CITY_EUSINE"
+      "flag": "FLAG_JOHTO_HIDE_CIANWOOD_CITY_EUSINE",
+      "local_id": "LOCALID_CIANWOOD_CITY_EUSINE"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_KANTO_SUICUNE",
@@ -174,7 +175,8 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "CianwoodCity_ObjectEvent",
-      "flag": "FLAG_JOHTO_HIDE_SAW_SUICUNE_AT_CIANWOOD_CITY"
+      "flag": "FLAG_JOHTO_HIDE_SAW_SUICUNE_AT_CIANWOOD_CITY",
+      "local_id": "LOCALID_CIANWOOD_CITY_SUICUNE"
     }
   ],
   "warp_events": [
@@ -228,7 +230,17 @@
       "dest_warp_id": "0"
     }
   ],
-  "coord_events": [],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 11,
+      "y": 16,
+      "elevation": 3,
+      "var": "VAR_JOHTO_CIANWOOD_SCENE",
+      "var_value": "1",
+      "script": "CianwoodCity_SuicuneAndEusine"
+    }
+  ],
   "bg_events": [
     {
       "type": "sign",

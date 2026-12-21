@@ -886,8 +886,10 @@ class Importer:
         cf = CrystalFile(self.root / "maps" / f"{cname}.asm")
         mapid = self.map_const[name][len("MAP_"):]
         existing_trees = [o for o in (mj.get("object_events") or []) if o.get("script") == "EventScript_CutTree"]
-        # a hand-scripted object keeps the local_id its map.json entry was given (scripts name it)
-        old_local_ids = {o["script"]: o["local_id"] for o in (mj.get("object_events") or []) if o.get("local_id")}
+        # an object keeps the local_id its map.json entry was given by hand (scripts name it), when the
+        # regenerated object has the same script label and tile
+        old_local_ids = {(o["script"], o["x"], o["y"]): o["local_id"]
+                         for o in (mj.get("object_events") or []) if o.get("local_id")}
         next_temp = 0x11 + len(existing_trees)
 
         objects, auto_merged = [], set()
@@ -927,8 +929,6 @@ class Importer:
             item_ball = otype == "OBJECTTYPE_ITEMBALL"
             if our_label in hand:
                 obj["script"] = our_label
-                if our_label in old_local_ids:
-                    obj["local_id"] = old_local_ids[our_label]
                 obj["flag"] = self.event_flag(flag_const, "HIDE") if flag_const else "0"
                 auto_merged.add(our_label)
                 self.stats["objects: hand-scripted in place"] += 1
@@ -1052,6 +1052,10 @@ class Importer:
                 seen[tile] = o
             final.append(o)
         objects = final
+        for o in objects:
+            lid = old_local_ids.get((o["script"], o["x"], o["y"]))
+            if lid and "local_id" not in o:
+                o["local_id"] = lid
 
         for a in cf.scenes:
             header.append(f"@ Crystal scene script not ported (story state): {', '.join(a)}")
