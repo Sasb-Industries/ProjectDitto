@@ -55,7 +55,62 @@
 
 // ---- Area 5: Olivine, Cianwood, Routes 40-41 (flags 196-225, vars 47-48) ----
 
-// ---- Area 6: Mahogany, Rocket base, Lake of Rage (flags 226-275, vars 49-52) ----
+// ---- Area 6: Mahogany, Rocket base, Lake of Rage (flags 226-275, vars 49-52 and 82-84) ----
+// Flags 226-271 and 4 spare (272-275). Crystal's own names are in the comments.
+#define FLAG_JOHTO_A6_LANCE_REFUSED           JOHTO_STORY_FLAG(226) // EVENT_REFUSED_TO_HELP_LANCE_AT_LAKE_OF_RAGE
+#define FLAG_JOHTO_A6_LANCE_AGREED            JOHTO_STORY_FLAG(227) // EVENT_DECIDED_TO_HELP_LANCE
+#define FLAG_JOHTO_A6_STAIRS_UNCOVERED        JOHTO_STORY_FLAG(228) // EVENT_UNCOVERED_STAIRCASE_IN_MAHOGANY_MART
+#define FLAG_JOHTO_A6_TRANSMITTER_DOOR_OPEN   JOHTO_STORY_FLAG(229) // EVENT_OPENED_DOOR_TO_ROCKET_HIDEOUT_TRANSMITTER
+#define FLAG_JOHTO_A6_LEARNED_HAIL_GIOVANNI   JOHTO_STORY_FLAG(230) // the Murkrow's password
+#define FLAG_JOHTO_A6_OFFICE_DOOR_OPEN        JOHTO_STORY_FLAG(231) // EVENT_OPENED_DOOR_TO_GIOVANNIS_OFFICE
+#define FLAG_JOHTO_A6_LEARNED_SLOWPOKETAIL    JOHTO_STORY_FLAG(232)
+#define FLAG_JOHTO_A6_LEARNED_RATICATE_TAIL   JOHTO_STORY_FLAG(233)
+#define FLAG_JOHTO_A6_CAMERAS_OFF             JOHTO_STORY_FLAG(234) // EVENT_TURNED_OFF_SECURITY_CAMERAS
+#define FLAG_JOHTO_A6_CAMERA_1                JOHTO_STORY_FLAG(235) // EVENT_SECURITY_CAMERA_1..5: this camera's grunts have been beaten
+#define FLAG_JOHTO_A6_CAMERA_2                JOHTO_STORY_FLAG(236)
+#define FLAG_JOHTO_A6_CAMERA_3                JOHTO_STORY_FLAG(237)
+#define FLAG_JOHTO_A6_CAMERA_4                JOHTO_STORY_FLAG(238)
+#define FLAG_JOHTO_A6_CAMERA_5                JOHTO_STORY_FLAG(239)
+#define FLAG_JOHTO_A6_MET_WESLEY              JOHTO_STORY_FLAG(240)
+#define FLAG_JOHTO_A6_GOT_BLACK_BELT          JOHTO_STORY_FLAG(241) // Wesley's gift
+#define FLAG_JOHTO_A6_GOT_HIDDEN_POWER        JOHTO_STORY_FLAG(242)
+#define FLAG_JOHTO_A6_GOT_SLUDGE_BOMB         JOHTO_STORY_FLAG(243) // substitute TM, see the script
+#define FLAG_JOHTO_A6_GOT_TYROGUE             JOHTO_STORY_FLAG(244)
+#define FLAG_JOHTO_A6_MAGIKARP_EXPLAINED      JOHTO_STORY_FLAG(245)
+#define FLAG_JOHTO_A6_MAGIKARP_ASKED          JOHTO_STORY_FLAG(246)
+#define FLAG_JOHTO_A6_MAGIKARP_PRIZE_WAITING  JOHTO_STORY_FLAG(247) // EVENT_LAKE_OF_RAGE_ELIXIR_ON_STANDBY
+#define FLAG_JOHTO_A6_GOT_ICY_WIND            JOHTO_STORY_FLAG(248)
+#define FLAG_JOHTO_A6_LANCE_HEALED_PLAYER     JOHTO_STORY_FLAG(249)
+#define FLAG_JOHTO_A6_TRAP_1              JOHTO_STORY_FLAG(250) // EVENT_EXPLODING_TRAP_1..22 are flags 250..271 in order: that trap has gone off
+#define FLAG_JOHTO_A6_TRAP_2              JOHTO_STORY_FLAG(251)
+#define FLAG_JOHTO_A6_TRAP_3              JOHTO_STORY_FLAG(252)
+#define FLAG_JOHTO_A6_TRAP_4              JOHTO_STORY_FLAG(253)
+#define FLAG_JOHTO_A6_TRAP_5              JOHTO_STORY_FLAG(254)
+#define FLAG_JOHTO_A6_TRAP_6              JOHTO_STORY_FLAG(255)
+#define FLAG_JOHTO_A6_TRAP_7              JOHTO_STORY_FLAG(256)
+#define FLAG_JOHTO_A6_TRAP_8              JOHTO_STORY_FLAG(257)
+#define FLAG_JOHTO_A6_TRAP_9              JOHTO_STORY_FLAG(258)
+#define FLAG_JOHTO_A6_TRAP_10             JOHTO_STORY_FLAG(259)
+#define FLAG_JOHTO_A6_TRAP_11             JOHTO_STORY_FLAG(260)
+#define FLAG_JOHTO_A6_TRAP_12             JOHTO_STORY_FLAG(261)
+#define FLAG_JOHTO_A6_TRAP_13             JOHTO_STORY_FLAG(262)
+#define FLAG_JOHTO_A6_TRAP_14             JOHTO_STORY_FLAG(263)
+#define FLAG_JOHTO_A6_TRAP_15             JOHTO_STORY_FLAG(264)
+#define FLAG_JOHTO_A6_TRAP_16             JOHTO_STORY_FLAG(265)
+#define FLAG_JOHTO_A6_TRAP_17             JOHTO_STORY_FLAG(266)
+#define FLAG_JOHTO_A6_TRAP_18             JOHTO_STORY_FLAG(267)
+#define FLAG_JOHTO_A6_TRAP_19             JOHTO_STORY_FLAG(268)
+#define FLAG_JOHTO_A6_TRAP_20             JOHTO_STORY_FLAG(269)
+#define FLAG_JOHTO_A6_TRAP_21             JOHTO_STORY_FLAG(270)
+#define FLAG_JOHTO_A6_TRAP_22             JOHTO_STORY_FLAG(271)
+#define FLAG_JOHTO_A6_SUICUNE_SEEN_42         JOHTO_STORY_FLAG(272) // the Route 42 sighting happened
+
+#define VAR_JOHTO_A6_B2F_SCENE                JOHTO_STORY_VAR(49) // Rocket base B2F: 0 Lance heals, 1 executive, 2 electrodes, 3 done
+#define VAR_JOHTO_A6_B3F_SCENE                JOHTO_STORY_VAR(50) // B3F: 0 Lance and the passwords, 1 rival, 2 executive, 3 done
+#define VAR_JOHTO_A6_MART_SCENE               JOHTO_STORY_VAR(51) // Mahogany Mart: 1 Lance uncovers the stairs
+#define VAR_JOHTO_A6_ROUTE43_TOLL             JOHTO_STORY_VAR(52) // Route 43 gate: 0 the toll is due, 1 paid for this visit
+#define VAR_JOHTO_A6_TOWN_SCENE               JOHTO_STORY_VAR(83) // Mahogany Town: 0 the merchant stops you, 1 he is gone (area 7 sets it when the Rockets take the Radio Tower)
+#define VAR_JOHTO_MAGIKARP_RECORD             JOHTO_STORY_VAR(82) // longest Magikarp shown to the Lake of Rage guru (feet*100 + hundredths)
 
 // ---- Area 7: Radio Tower takeover, Goldenrod Underground (flags 276-315, vars 53-55) ----
 
