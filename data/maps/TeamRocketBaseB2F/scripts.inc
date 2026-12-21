@@ -668,7 +668,7 @@ TeamRocketBaseB2F_GruntM18AfterBattleText:
 	.string "I got wiped out on the last mission by a\n"
 	.string "kid too.\p"
 	.string "When we were abducting POKéMON, this\n"
-	.string "kid with long red hair and mean- looking\l"
+	.string "kid with long red hair and mean-looking\l"
 	.string "eyes just creamed me…$"
 
 TeamRocketBaseB2F_GruntM19SeenText:

@@ -264,7 +264,7 @@ LakeOfRage_FisherAndreSeenText:
 
 LakeOfRage_FisherAndreBeatenText:
 	.string "I might be an expert angler, but I stink\n"
-	.string "as a POKé MON trainer…$"
+	.string "as a POKéMON trainer…$"
 
 LakeOfRage_FisherAndreAfterBattleText:
 	.string "I won't lose as an angler! I catch\n"
@@ -272,7 +272,7 @@ LakeOfRage_FisherAndreAfterBattleText:
 
 LakeOfRage_FisherRaymondSeenText:
 	.string "No matter what I do, all I catch are the\n"
-	.string "same POKé MON…$"
+	.string "same POKéMON…$"
 
 LakeOfRage_FisherRaymondBeatenText:
 	.string "My line's all tangled up…$"

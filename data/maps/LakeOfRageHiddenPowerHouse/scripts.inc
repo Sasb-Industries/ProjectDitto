@@ -29,7 +29,7 @@ LakeOfRageHiddenPowerHouse_Text_HiddenPowerGuyText2:
 	.string "It draws out the power of POKéMON for\n"
 	.string "attacking.\p"
 	.string "Remember this: its type and power\n"
-	.string "depend on the POKé MON using it.$"
+	.string "depend on the POKéMON using it.$"
 
 LakeOfRageHiddenPowerHouse_Text_HiddenPowerGuyText3:
 	.string "I am meditating…$"
