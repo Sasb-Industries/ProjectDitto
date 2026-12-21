@@ -1594,29 +1594,29 @@
 #define FLAG_UNUSED_0x933                           (DAILY_FLAGS_START + 0x13) // Unused Flag
 #define FLAG_DAILY_APPRENTICE_LEAVES                (DAILY_FLAGS_START + 0x14)
 
-#define FLAG_UNUSED_0x935                           (DAILY_FLAGS_START + 0x15) // Unused Flag
-#define FLAG_UNUSED_0x936                           (DAILY_FLAGS_START + 0x16) // Unused Flag
-#define FLAG_UNUSED_0x937                           (DAILY_FLAGS_START + 0x17) // Unused Flag
-#define FLAG_UNUSED_0x938                           (DAILY_FLAGS_START + 0x18) // Unused Flag
-#define FLAG_UNUSED_0x939                           (DAILY_FLAGS_START + 0x19) // Unused Flag
-#define FLAG_UNUSED_0x93A                           (DAILY_FLAGS_START + 0x1A) // Unused Flag
-#define FLAG_UNUSED_0x93B                           (DAILY_FLAGS_START + 0x1B) // Unused Flag
-#define FLAG_UNUSED_0x93C                           (DAILY_FLAGS_START + 0x1C) // Unused Flag
-#define FLAG_UNUSED_0x93D                           (DAILY_FLAGS_START + 0x1D) // Unused Flag
-#define FLAG_UNUSED_0x93E                           (DAILY_FLAGS_START + 0x1E) // Unused Flag
-#define FLAG_UNUSED_0x93F                           (DAILY_FLAGS_START + 0x1F) // Unused Flag
-#define FLAG_UNUSED_0x940                           (DAILY_FLAGS_START + 0x20) // Unused Flag
-#define FLAG_UNUSED_0x941                           (DAILY_FLAGS_START + 0x21) // Unused Flag
-#define FLAG_UNUSED_0x942                           (DAILY_FLAGS_START + 0x22) // Unused Flag
-#define FLAG_UNUSED_0x943                           (DAILY_FLAGS_START + 0x23) // Unused Flag
-#define FLAG_UNUSED_0x944                           (DAILY_FLAGS_START + 0x24) // Unused Flag
-#define FLAG_UNUSED_0x945                           (DAILY_FLAGS_START + 0x25) // Unused Flag
-#define FLAG_UNUSED_0x946                           (DAILY_FLAGS_START + 0x26) // Unused Flag
-#define FLAG_UNUSED_0x947                           (DAILY_FLAGS_START + 0x27) // Unused Flag
-#define FLAG_UNUSED_0x948                           (DAILY_FLAGS_START + 0x28) // Unused Flag
-#define FLAG_UNUSED_0x949                           (DAILY_FLAGS_START + 0x29) // Unused Flag
-#define FLAG_UNUSED_0x94A                           (DAILY_FLAGS_START + 0x2A) // Unused Flag
-#define FLAG_UNUSED_0x94B                           (DAILY_FLAGS_START + 0x2B) // Unused Flag
+#define FLAG_UNUSED_0x935                           (DAILY_FLAGS_START + 0x15) // Johto fruit tree (ditto_johto_fruit_trees.h)
+#define FLAG_UNUSED_0x936                           (DAILY_FLAGS_START + 0x16) // Johto fruit tree (ditto_johto_fruit_trees.h)
+#define FLAG_UNUSED_0x937                           (DAILY_FLAGS_START + 0x17) // Johto fruit tree (ditto_johto_fruit_trees.h)
+#define FLAG_UNUSED_0x938                           (DAILY_FLAGS_START + 0x18) // Johto fruit tree (ditto_johto_fruit_trees.h)
+#define FLAG_UNUSED_0x939                           (DAILY_FLAGS_START + 0x19) // Johto fruit tree (ditto_johto_fruit_trees.h)
+#define FLAG_UNUSED_0x93A                           (DAILY_FLAGS_START + 0x1A) // Johto fruit tree (ditto_johto_fruit_trees.h)
+#define FLAG_UNUSED_0x93B                           (DAILY_FLAGS_START + 0x1B) // Johto fruit tree (ditto_johto_fruit_trees.h)
+#define FLAG_UNUSED_0x93C                           (DAILY_FLAGS_START + 0x1C) // Johto fruit tree (ditto_johto_fruit_trees.h)
+#define FLAG_UNUSED_0x93D                           (DAILY_FLAGS_START + 0x1D) // Johto fruit tree (ditto_johto_fruit_trees.h)
+#define FLAG_UNUSED_0x93E                           (DAILY_FLAGS_START + 0x1E) // Johto fruit tree (ditto_johto_fruit_trees.h)
+#define FLAG_UNUSED_0x93F                           (DAILY_FLAGS_START + 0x1F) // Johto fruit tree (ditto_johto_fruit_trees.h)
+#define FLAG_UNUSED_0x940                           (DAILY_FLAGS_START + 0x20) // Johto fruit tree (ditto_johto_fruit_trees.h)
+#define FLAG_UNUSED_0x941                           (DAILY_FLAGS_START + 0x21) // Johto fruit tree (ditto_johto_fruit_trees.h)
+#define FLAG_UNUSED_0x942                           (DAILY_FLAGS_START + 0x22) // Johto fruit tree (ditto_johto_fruit_trees.h)
+#define FLAG_UNUSED_0x943                           (DAILY_FLAGS_START + 0x23) // Johto fruit tree (ditto_johto_fruit_trees.h)
+#define FLAG_UNUSED_0x944                           (DAILY_FLAGS_START + 0x24) // Johto fruit tree (ditto_johto_fruit_trees.h)
+#define FLAG_UNUSED_0x945                           (DAILY_FLAGS_START + 0x25) // Johto fruit tree (ditto_johto_fruit_trees.h)
+#define FLAG_UNUSED_0x946                           (DAILY_FLAGS_START + 0x26) // Johto fruit tree (ditto_johto_fruit_trees.h)
+#define FLAG_UNUSED_0x947                           (DAILY_FLAGS_START + 0x27) // Johto fruit tree (ditto_johto_fruit_trees.h)
+#define FLAG_UNUSED_0x948                           (DAILY_FLAGS_START + 0x28) // Johto fruit tree (ditto_johto_fruit_trees.h)
+#define FLAG_UNUSED_0x949                           (DAILY_FLAGS_START + 0x29) // Johto fruit tree (ditto_johto_fruit_trees.h)
+#define FLAG_UNUSED_0x94A                           (DAILY_FLAGS_START + 0x2A) // Johto fruit tree (ditto_johto_fruit_trees.h)
+#define FLAG_UNUSED_0x94B                           (DAILY_FLAGS_START + 0x2B) // Johto fruit tree (ditto_johto_fruit_trees.h)
 #define FLAG_UNUSED_0x94C                           (DAILY_FLAGS_START + 0x2C) // Unused Flag
 #define FLAG_UNUSED_0x94D                           (DAILY_FLAGS_START + 0x2D) // Unused Flag
 #define FLAG_UNUSED_0x94E                           (DAILY_FLAGS_START + 0x2E) // Unused Flag
@@ -1670,6 +1670,8 @@
 // Johto's flags, after Kanto's 1024 (tools/ditto/import_crystal_events.py).
 #include "constants/ditto_johto_flags.h"
 #include "constants/ditto_johto_story.h"
+// Johto's fruit trees: daily flags (tools/ditto/import_crystal_events.py).
+#include "constants/ditto_johto_fruit_trees.h"
 
 // Special Flags (Stored in EWRAM (sSpecialFlags), not in the SaveBlock)
 #define SPECIAL_FLAGS_START                     0x4000

@@ -1700,7 +1700,13 @@ static void DittoTestRunCommand(void)
         break;
     case DITTO_TEST_ADVANCE_CLOCK:
         if (gDittoClockForced)
+        {
+            // The real day rollover (UpdatePerDay) follows the RTC, which the pinned clock does not
+            // touch. Crossing midnight on the pinned clock does what UpdatePerDay does to flags.
+            if (gDittoForcedClockHours % 24 + a[0] >= 24)
+                ClearDailyFlags();
             gDittoForcedClockHours = (gDittoForcedClockHours + a[0]) % 168;
+        }
         break;
     case DITTO_TEST_RUN_CLOCK_SCRIPT:
         ScriptContext_SetupScript(Ditto_EventScript_ClockProbe);

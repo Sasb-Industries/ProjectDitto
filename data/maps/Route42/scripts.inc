@@ -60,17 +60,62 @@ Route42_TrainerPokemaniacShane::
 	msgbox Route42_PokemaniacShaneAfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
-@ Project Ditto placeholder: needs hand script (fruit tree: fruittree FRUITTREE_ROUTE_42_1; Crystal Route42FruitTree1)
 Route42_FruitTree1::
+	setvar VAR_0x8008, ITEM_PINK_APRICORN
+	setvar VAR_0x8009, FALSE
+	call_if_set FLAG_DAILY_JOHTO_FRUIT_ROUTE_42_1, Route42_FruitTree1_PickedToday
+	goto Route42_FruitTree1_Bears
+
+Route42_FruitTree1_Bears::
+	call DittoJohto_EventScript_FruitTree
+	goto_if_eq VAR_RESULT, TRUE, Route42_FruitTree1_Picked
 	end
 
-@ Project Ditto placeholder: needs hand script (fruit tree: fruittree FRUITTREE_ROUTE_42_2; Crystal Route42FruitTree2)
+Route42_FruitTree1_Picked::
+	setflag FLAG_DAILY_JOHTO_FRUIT_ROUTE_42_1
+	end
+
+Route42_FruitTree1_PickedToday::
+	setvar VAR_0x8009, TRUE
+	return
+
 Route42_FruitTree2::
+	setvar VAR_0x8008, ITEM_GREEN_APRICORN
+	setvar VAR_0x8009, FALSE
+	call_if_set FLAG_DAILY_JOHTO_FRUIT_ROUTE_42_2, Route42_FruitTree2_PickedToday
+	goto Route42_FruitTree2_Bears
+
+Route42_FruitTree2_Bears::
+	call DittoJohto_EventScript_FruitTree
+	goto_if_eq VAR_RESULT, TRUE, Route42_FruitTree2_Picked
 	end
 
-@ Project Ditto placeholder: needs hand script (fruit tree: fruittree FRUITTREE_ROUTE_42_3; Crystal Route42FruitTree3)
-Route42_FruitTree3::
+Route42_FruitTree2_Picked::
+	setflag FLAG_DAILY_JOHTO_FRUIT_ROUTE_42_2
 	end
+
+Route42_FruitTree2_PickedToday::
+	setvar VAR_0x8009, TRUE
+	return
+
+Route42_FruitTree3::
+	setvar VAR_0x8008, ITEM_YELLOW_APRICORN
+	setvar VAR_0x8009, FALSE
+	call_if_set FLAG_DAILY_JOHTO_FRUIT_ROUTE_42_3, Route42_FruitTree3_PickedToday
+	goto Route42_FruitTree3_Bears
+
+Route42_FruitTree3_Bears::
+	call DittoJohto_EventScript_FruitTree
+	goto_if_eq VAR_RESULT, TRUE, Route42_FruitTree3_Picked
+	end
+
+Route42_FruitTree3_Picked::
+	setflag FLAG_DAILY_JOHTO_FRUIT_ROUTE_42_3
+	end
+
+Route42_FruitTree3_PickedToday::
+	setvar VAR_0x8009, TRUE
+	return
 
 Route42_UltraBall::
 	finditem ITEM_ULTRA_BALL

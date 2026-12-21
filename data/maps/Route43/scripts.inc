@@ -43,9 +43,24 @@ Route43_TrainerCamperSpencer::
 	msgbox Route43_CamperSpencerAfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
-@ Project Ditto placeholder: needs hand script (fruit tree: fruittree FRUITTREE_ROUTE_43; Crystal Route43FruitTree)
 Route43_FruitTree::
+	setvar VAR_0x8008, ITEM_PERSIM_BERRY
+	setvar VAR_0x8009, FALSE
+	call_if_set FLAG_DAILY_JOHTO_FRUIT_ROUTE_43, Route43_FruitTree_PickedToday
+	goto Route43_FruitTree_Bears
+
+Route43_FruitTree_Bears::
+	call DittoJohto_EventScript_FruitTree
+	goto_if_eq VAR_RESULT, TRUE, Route43_FruitTree_Picked
 	end
+
+Route43_FruitTree_Picked::
+	setflag FLAG_DAILY_JOHTO_FRUIT_ROUTE_43
+	end
+
+Route43_FruitTree_PickedToday::
+	setvar VAR_0x8009, TRUE
+	return
 
 Route43_MaxEther::
 	finditem ITEM_MAX_ETHER
