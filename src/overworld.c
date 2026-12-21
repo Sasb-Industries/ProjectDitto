@@ -1668,6 +1668,9 @@ static void DittoTestRunCommand(void)
     case DITTO_TEST_RUN_CLOCK_SCRIPT:
         ScriptContext_SetupScript(Ditto_EventScript_ClockProbe);
         break;
+    case DITTO_TEST_WALL_MAP:
+        ScriptContext_SetupScript(EventScript_RegionMap);
+        break;
     }
     gDittoTest.cmd = 0;
     gDittoTest.done++;

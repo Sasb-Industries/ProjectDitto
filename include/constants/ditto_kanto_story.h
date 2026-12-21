@@ -10,7 +10,8 @@
 //
 // These flags are taken from the TOP of Kanto's 1,024-flag budget, counting down, so they
 // never meet the generated ones, which count up from the bottom. Each story area owns a
-// slice; add new names inside your area's slice only.
+// slice; add new names inside your area's slice only. Slices: shared 0-15, areas 1-7 from 16 to 295,
+// groundwork (town map and Fly) 296-325.
 
 #define KANTO_STORY_FLAG(n) (DITTO_KANTO_FLAGS_START + DITTO_KANTO_FLAGS_BUDGET - 1 - (n))
 
@@ -111,6 +112,23 @@
 #define FLAG_KANTO_STORY_MANSION_SWITCH_STATE   KANTO_STORY_FLAG(256) // FireRed's FLAG_POKEMON_MANSION_SWITCH_STATE: the statue switch is on
 #define FLAG_KANTO_STORY_STOPPED_SEAFOAM_B3F_CURRENT KANTO_STORY_FLAG(270) // FireRed's FLAG_STOPPED_SEAFOAM_B3F_CURRENT: both boulders are in B3F's holes, the current is still
 #define FLAG_KANTO_STORY_STOPPED_SEAFOAM_B4F_CURRENT KANTO_STORY_FLAG(271) // FireRed's FLAG_STOPPED_SEAFOAM_B4F_CURRENT: both boulders are in B4F's holes, the current is still
+
+// ---- Groundwork: town map and Fly (296-325), above every area's slice ----
+// Set on entering the town's map (DittoSetVisitedFlagForCurrentMap in region_map.c, called on every map
+// load; Routes 4 and 10 on entering their Pokemon Center, as in FireRed). 296-308 are used, 309-325 are free.
+#define FLAG_KANTO_VISITED_PALLET_TOWN          KANTO_STORY_FLAG(296)
+#define FLAG_KANTO_VISITED_VIRIDIAN_CITY        KANTO_STORY_FLAG(297)
+#define FLAG_KANTO_VISITED_PEWTER_CITY          KANTO_STORY_FLAG(298)
+#define FLAG_KANTO_VISITED_CERULEAN_CITY        KANTO_STORY_FLAG(299)
+#define FLAG_KANTO_VISITED_LAVENDER_TOWN        KANTO_STORY_FLAG(300)
+#define FLAG_KANTO_VISITED_VERMILION_CITY       KANTO_STORY_FLAG(301)
+#define FLAG_KANTO_VISITED_CELADON_CITY         KANTO_STORY_FLAG(302)
+#define FLAG_KANTO_VISITED_FUCHSIA_CITY         KANTO_STORY_FLAG(303)
+#define FLAG_KANTO_VISITED_CINNABAR_ISLAND      KANTO_STORY_FLAG(304)
+#define FLAG_KANTO_VISITED_INDIGO_PLATEAU       KANTO_STORY_FLAG(305)
+#define FLAG_KANTO_VISITED_SAFFRON_CITY         KANTO_STORY_FLAG(306)
+#define FLAG_KANTO_VISITED_ROUTE4_POKECENTER    KANTO_STORY_FLAG(307)
+#define FLAG_KANTO_VISITED_ROUTE10_POKECENTER   KANTO_STORY_FLAG(308)
 
 // Saved vars, from the 64 at DITTO_VARS_START. Kanto's hand scripts own the first 32.
 // ---- Shared (0-3) ----

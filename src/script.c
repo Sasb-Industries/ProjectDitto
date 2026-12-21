@@ -1,6 +1,7 @@
 #include "global.h"
 #include "script.h"
 #include "event_data.h"
+#include "region_map.h"
 #include "util.h"
 #include "constants/event_objects.h"
 #include "constants/map_scripts.h"
@@ -329,6 +330,7 @@ void RunOnLoadMapScript(void)
 
 void RunOnTransitionMapScript(void)
 {
+    DittoSetVisitedFlagForCurrentMap(); // Kanto's and Johto's Fly destinations (region_map.c)
     MapHeaderRunScriptType(MAP_SCRIPT_ON_TRANSITION);
 }
 

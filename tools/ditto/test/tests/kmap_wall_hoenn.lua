@@ -1,0 +1,11 @@
+-- The wall map in Hoenn is Hoenn's own map, with the head icon on Littleroot Town.
+test(function()
+    newgame()
+    kmapOpenWallMap()
+    shot("kmap_wall_hoenn")
+    expect(kmapWhichPicture() == "hoenn", "the wall map in Littleroot Town is Hoenn's picture (" .. kmapWhichPicture() .. ")")
+    local px, py = kmapPlayerIcon()
+    log("player icon " .. tostring(px) .. "," .. tostring(py))
+    expect(px == 5 and py == 13, "the head icon is on Littleroot Town's cell (5,13) (" .. tostring(px) .. "," .. tostring(py) .. ")")
+    expect(kmapCloseWallMap() and at(C.MAP_LITTLEROOT_TOWN), "B closes the wall map (" .. where() .. ")")
+end)

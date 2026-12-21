@@ -66,5 +66,18 @@
 // ---- Postgame, reserved (flags 396-440) ----
 
 // ---- Groundwork: town map and Fly (flags 441-470), other systems (471-480) ----
+// Fly: set on entering the town's map (DittoSetVisitedFlagForCurrentMap in region_map.c, called on every
+// map load; Silver Cave's is the outdoor map in front of the cave). 441-451 are used, 452-470 are free.
+#define FLAG_JOHTO_VISITED_NEW_BARK_TOWN      JOHTO_STORY_FLAG(441)
+#define FLAG_JOHTO_VISITED_CHERRYGROVE_CITY   JOHTO_STORY_FLAG(442)
+#define FLAG_JOHTO_VISITED_VIOLET_CITY        JOHTO_STORY_FLAG(443)
+#define FLAG_JOHTO_VISITED_AZALEA_TOWN        JOHTO_STORY_FLAG(444)
+#define FLAG_JOHTO_VISITED_GOLDENROD_CITY     JOHTO_STORY_FLAG(445)
+#define FLAG_JOHTO_VISITED_ECRUTEAK_CITY      JOHTO_STORY_FLAG(446)
+#define FLAG_JOHTO_VISITED_OLIVINE_CITY       JOHTO_STORY_FLAG(447)
+#define FLAG_JOHTO_VISITED_CIANWOOD_CITY      JOHTO_STORY_FLAG(448)
+#define FLAG_JOHTO_VISITED_MAHOGANY_TOWN      JOHTO_STORY_FLAG(449)
+#define FLAG_JOHTO_VISITED_BLACKTHORN_CITY    JOHTO_STORY_FLAG(450)
+#define FLAG_JOHTO_VISITED_SILVER_CAVE        JOHTO_STORY_FLAG(451)
 
 #endif // GUARD_CONSTANTS_DITTO_JOHTO_STORY_H
