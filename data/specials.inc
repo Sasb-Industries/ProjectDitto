@@ -561,3 +561,4 @@ gSpecials::
 	def_special DittoBufferMagikarpRecord
 	def_special DittoPartyHasMagikarp
 	def_special DittoTakeAllMoney
+	def_special DittoMakeScriptedWildMonSelfDestruct

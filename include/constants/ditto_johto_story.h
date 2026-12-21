@@ -110,6 +110,7 @@
 #define VAR_JOHTO_A6_MART_SCENE               JOHTO_STORY_VAR(51) // Mahogany Mart: 1 Lance uncovers the stairs
 #define VAR_JOHTO_A6_ROUTE43_TOLL             JOHTO_STORY_VAR(52) // Route 43 gate: 0 the toll is due, 1 paid for this visit
 #define VAR_JOHTO_A6_TOWN_SCENE               JOHTO_STORY_VAR(83) // Mahogany Town: 0 the merchant stops you, 1 he is gone (area 7 sets it when the Rockets take the Radio Tower)
+#define VAR_JOHTO_A6_B1F_SCENE                JOHTO_STORY_VAR(84) // Rocket base B1F: gates the camera and trap triggers; always 0 (Crystal's SCENE_..._TRAPS)
 #define VAR_JOHTO_MAGIKARP_RECORD             JOHTO_STORY_VAR(82) // longest Magikarp shown to the Lake of Rage guru (feet*100 + hundredths)
 
 // ---- Area 7: Radio Tower takeover, Goldenrod Underground (flags 276-315, vars 53-55) ----

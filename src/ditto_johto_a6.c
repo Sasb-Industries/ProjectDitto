@@ -9,6 +9,7 @@
 #include "constants/characters.h"
 #include "constants/flags.h"
 #include "constants/vars.h"
+#include "constants/moves.h"
 #include "constants/species.h"
 #include "constants/ditto_johto_story.h"
 
@@ -136,4 +137,21 @@ void DittoPartyHasMagikarp(void)
 void DittoTakeAllMoney(void)
 {
     SetMoney(&gSaveBlock1Ptr->money, 0);
+}
+
+// Crystal's BATTLETYPE_TRAP (the Rocket base's floor traps): the wild Pokemon knows only Self-Destruct.
+void DittoMakeScriptedWildMonSelfDestruct(void)
+{
+    u16 move = MOVE_SELF_DESTRUCT;
+    u8 pp = 5, zero = 0;
+    u8 i;
+
+    SetMonData(&gEnemyParty[0], MON_DATA_MOVE1, &move);
+    SetMonData(&gEnemyParty[0], MON_DATA_PP1, &pp);
+    for (i = 1; i < MAX_MON_MOVES; i++)
+    {
+        u16 none = MOVE_NONE;
+        SetMonData(&gEnemyParty[0], MON_DATA_MOVE1 + i, &none);
+        SetMonData(&gEnemyParty[0], MON_DATA_PP1 + i, &zero);
+    }
 }
