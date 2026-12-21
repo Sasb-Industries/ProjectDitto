@@ -9,6 +9,8 @@
 #define INGAME_TRADE_PLUSLE 1
 #define INGAME_TRADE_HORSEA 2
 #define INGAME_TRADE_MEOWTH 3
+// Project Ditto: Johto (area 1 owns Kyle; the other areas append after it)
+#define INGAME_TRADE_KYLE 4
 
 // Return values for CanTradeSelectedMon and CanSpinTradeMon
 #define CAN_TRADE_MON              0

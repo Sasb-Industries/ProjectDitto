@@ -51,7 +51,8 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "EarlsPokemonAcademy_GameboyKid1Script",
-      "flag": "0"
+      "flag": "0",
+      "local_id": "LOCALID_EARLS_POKEMON_ACADEMY_GAMEBOY_KID1"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_GAMEBOY_KID",
@@ -64,7 +65,8 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "EarlsPokemonAcademy_GameboyKid2Script",
-      "flag": "0"
+      "flag": "0",
+      "local_id": "LOCALID_EARLS_POKEMON_ACADEMY_GAMEBOY_KID2"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_YOUNGSTER",

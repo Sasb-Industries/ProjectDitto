@@ -205,6 +205,12 @@
       "y": 26
     },
     {
+      "id": "HEAL_LOCATION_JOHTO_PLAYERS_HOUSE",
+      "map": "MAP_PLAYERS_HOUSE_1F",
+      "x": 7,
+      "y": 5
+    },
+    {
       "id": "HEAL_LOCATION_KANTO_VIRIDIAN_CITY",
       "map": "MAP_VIRIDIAN_CITY",
       "x": 26,

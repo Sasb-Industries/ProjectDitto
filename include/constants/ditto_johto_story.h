@@ -68,6 +68,7 @@
 #define FLAG_JOHTO_A1_GOT_PINK_BOW              JOHTO_STORY_FLAG(32)  // Tuscany's gift (SILK SCARF for the Gen 2 PINK BOW)
 #define FLAG_JOHTO_A1_MET_TUSCANY               JOHTO_STORY_FLAG(33)
 #define FLAG_JOHTO_A1_GOT_BERRY                 JOHTO_STORY_FLAG(34)  // Route 30 berry house
+#define FLAG_JOHTO_A1_KYLE_TRADE_DONE           JOHTO_STORY_FLAG(35)  // Kyle's Onix-for-Bellsprout trade
 #define FLAG_JOHTO_A1_MET_RELATIVE              JOHTO_STORY_FLAG(29)  // the relative in the New Bark house has welcomed the player
 
 // ---- Area 2: Ruins of Alph, Union Cave, Azalea, Ilex Forest (flags 56-95, vars 37-39) ----

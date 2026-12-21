@@ -1,14 +1,81 @@
+@ Project Ditto: Earl (johto_scripting.md, area 1). Crystal's `follow` (Earl leads the player to the
+@ Academy) is not in this engine: Earl spins, says his line, then walks to his Academy by himself
+@ and appears inside (FLAG_JOHTO_HIDE_EARLS_ACADEMY_EARL cleared). Crystal's last line, spoken at the
+@ door, is dropped with it.
+VioletCity_EarlScript::
+	lock
+	faceplayer
+	applymovement LOCALID_VIOLET_CITY_EARL, VioletCity_Movement_EarlSpin
+	waitmovement 0
+	faceplayer
+	msgbox VioletCity_EarlAsks, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, VioletCity_EventScript_EarlFollow
+	msgbox VioletCity_VeryNice, MSGBOX_DEFAULT
+	release
+	end
+
+VioletCity_EventScript_EarlFollow::
+	msgbox VioletCity_FollowEarl, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_VIOLET_CITY_EARL, VioletCity_Movement_EarlToAcademy
+	waitmovement 0
+	playse SE_EXIT
+	removeobject LOCALID_VIOLET_CITY_EARL
+	setflag FLAG_JOHTO_HIDE_VIOLET_CITY_EARL
+	clearflag FLAG_JOHTO_HIDE_EARLS_ACADEMY_EARL
+	release
+	end
+
+VioletCity_Movement_EarlSpin:
+	face_down
+	face_left
+	face_up
+	face_right
+	face_down
+	step_end
+
+VioletCity_Movement_EarlToAcademy:
+	walk_fast_down
+	walk_fast_down
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_down
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_up
+	walk_up
+	step_end
+
+VioletCity_EarlAsks:
+	.string "Hello! You are trainer?\p"
+	.string "Battle GYM LEADER, win you did?$"
+
+VioletCity_VeryNice:
+	.string "Ooh, la la! Very indeed nice!$"
+
+VioletCity_FollowEarl:
+	.string "Is that so? Then study shall you!\n"
+	.string "Follow me!$"
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for VioletCity, translated by tools/ditto/import_crystal_events.py.
 @ Crystal map callback not ported: MAPCALLBACK_NEWMAP, VioletCityFlypointCallback
 
 VioletCity_MapScripts::
 	.byte 0
-
-@ Project Ditto placeholder: needs hand script (Crystal special: special RestartMapMusic; Crystal VioletCityEarlScript)
-VioletCity_EarlScript::
-	msgbox VioletCity_Text_EarlAsksIfYouBeatFalkner_Placeholder, MSGBOX_NPC
-	end
 
 VioletCity_LassScript::
 	msgbox VioletCity_LassText, MSGBOX_NPC
@@ -59,9 +126,6 @@ VioletCity_PokecenterSign::
 
 VioletCity_MartSign::
 	goto DittoJohto_EventScript_MartSign
-
-VioletCity_Text_EarlAsksIfYouBeatFalkner_Placeholder:
-	.string "Hello! You are trainer?$"
 
 VioletCity_LassText:
 	.string "Ghosts are rumored to appear in SPROUT\n"

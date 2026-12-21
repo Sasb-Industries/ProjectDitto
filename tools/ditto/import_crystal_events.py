@@ -859,7 +859,11 @@ class Importer:
         at = next((i for i, h in enumerate(cur) if mine(h)), len(cur))
         before = [h for h in cur[:at] if not mine(h)]
         after = [h for h in cur[at:] if not mine(h)]
-        data["heal_locations"] = before + list(self.heal.values()) + after
+        mine_new = list(self.heal.values())
+        # the player's house in New Bark is the respawn point before any Johto Pokemon Center
+        # (area 1; PlayersHouse1F's script calls setrespawn on arrival): hand-made, kept here
+        mine_new.append({"id": "HEAL_LOCATION_JOHTO_PLAYERS_HOUSE", "map": "MAP_PLAYERS_HOUSE_1F", "x": 7, "y": 5})
+        data["heal_locations"] = before + mine_new + after
         HEAL_JSON.write_text(json.dumps(data, indent=2) + "\n")
 
     def layout_size(self, mj):
