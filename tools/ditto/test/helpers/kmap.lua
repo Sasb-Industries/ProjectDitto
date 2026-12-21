@@ -144,7 +144,11 @@ end
 -- Waits for a Fly to end in the given map (the flight takes a few hundred frames).
 function kmapWaitFlight(mapConst)
     for _ = 1, 900 do
-        if at(mapConst) then wait(120); return true end
+        if at(mapConst) then
+            for _ = 1, 40 do if hascontrol() then break end wait(30) end -- the bird lands first
+            wait(30)
+            return true
+        end
         wait(1)
     end
     return false

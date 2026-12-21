@@ -1,0 +1,28 @@
+-- The head icon follows the player on each region's map, and places with no spot of their
+-- own on the map (caves, interiors) fall back to the outdoor place the player came in from.
+test(function()
+    newgame()
+    -- Johto: a route, then a cave entered by its door (so the escape warp is the route)
+    warp(C.MAP_ROUTE_29, 30, 10)
+    kmapOpenWallMap()
+    shot("kmap_icon_johto_route29")
+    local x, y = kmapPlayerIcon()
+    -- Route 29's cells run along tile row 12, from x 17 to 22
+    expect(kmapWhichPicture() == "johto" and y == 12 and x >= 17 and x <= 22, "Route 29: the icon is on Route 29's road (" .. tostring(x) .. "," .. tostring(y) .. ")")
+    kmapCloseWallMap()
+    -- Kanto: Mt. Moon has no cell of its own
+    warp(C.MAP_MT_MOON_1F, 10, 10)
+    kmapOpenWallMap()
+    shot("kmap_icon_kanto_mt_moon")
+    x, y = kmapPlayerIcon()
+    log("Mt. Moon 1F icon " .. tostring(x) .. "," .. tostring(y))
+    expect(kmapWhichPicture() == "kanto" and x ~= nil, "Mt. Moon: the wall map opens with an icon (" .. tostring(x) .. "," .. tostring(y) .. ")")
+    kmapCloseWallMap()
+    warp(C.MAP_UNION_CAVE_1F, 10, 10)
+    kmapOpenWallMap()
+    shot("kmap_icon_johto_union_cave")
+    x, y = kmapPlayerIcon()
+    log("Union Cave icon " .. tostring(x) .. "," .. tostring(y))
+    expect(kmapWhichPicture() == "johto" and x ~= nil, "Union Cave: the wall map opens with an icon (" .. tostring(x) .. "," .. tostring(y) .. ")")
+    kmapCloseWallMap()
+end)

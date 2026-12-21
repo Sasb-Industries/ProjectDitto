@@ -1,5 +1,4 @@
--- Kanto field moves in the field: Flash lights Rock Tunnel, Fly opens the fly map from
--- Kanto without trouble. (Kanto has no boulder objects yet, so Strength is untested here.)
+-- Kanto field moves in the field: Flash lights Rock Tunnel, Fly opens Kanto's fly map and flies. (Kanto has no boulder objects yet, so Strength is untested here.)
 local function partymove(slot, movepos)
     press(KEY.START, 1, 30); press(KEY.A, 1, 60)
     for _ = 2, slot do press(KEY.DOWN, 1, 20) end
@@ -42,13 +41,11 @@ test(function()
     wait(60)
     expect(at(C.MAP_PALLET_TOWN, 10, 10) and hascontrol(), "the fly map opens and closes from Kanto (" .. where() .. ")")
     shot("kanto_fly_cancelled")
-    -- The cursor starts on PALLET TOWN, drawn over the Hoenn map (known: there is no Kanto
-    -- fly map yet). A there does nothing; B still leaves.
+    -- The fly map is Kanto's now and the cursor starts on PALLET TOWN, which has been visited: A there
+    -- flies to FireRed's spot in Pallet Town. (kmap_fly_kanto covers the rest.)
     partymove(2, 1)
     press(KEY.A, 1, 120)
     press(KEY.A, 1, 60)
     shot("kanto_fly_chosen")
-    press(KEY.B, 1, 120); press(KEY.B, 1, 60); press(KEY.B, 1, 60)
-    wait(60)
-    expect(at(C.MAP_PALLET_TOWN, 10, 10) and hascontrol(), "pressing A on Pallet Town on the fly map does nothing and B leaves (" .. where() .. ")")
+    expect(kmapWaitFlight(C.MAP_PALLET_TOWN) and at(C.MAP_PALLET_TOWN, 6, 8) and hascontrol(), "pressing A on Pallet Town on the fly map flies to (6,8) (" .. where() .. ")")
 end)
