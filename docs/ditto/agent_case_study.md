@@ -68,6 +68,8 @@ One row per task. "First pass" means merged without the lead changing the worker
 | D2 | Sonnet | S2 | Rewrite the Johto brief to Sasha's answers, remove the question list (document only) | 17 | n/m | yes | three stale lines (importer already changed; cards not added; header comment) | merged; took two mid-task decision changes by message; listed seven ambiguities instead of resolving them |
 | C1 | Sonnet | S3 | Clock for scripts (period, weekday, hour), morning/night wild tables in engine and importer, runtime test hook | 102 | n/m | yes | none | merged 2026-12-21; 150/150; weekday from the RTC date with no save data; fixed a cross-importer failure its own change caused (the J2 lesson, named in the brief) and said plainly it had not re-run the full suite after its last merge (the lead did); narrowed an existing flaky test's ranges and claimed it failed before its change (not checked) |
 
+Costs marked n/m were not measured (2026-12-20 onward, Johto: the lead is Fable 5.2).
+
 ## Running totals (2026-12-19, end of the first night's merges)
 
 | Who | Tasks | Cost (API-price proxy) | First pass |
