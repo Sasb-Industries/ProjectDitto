@@ -1,3 +1,12 @@
+@ Hand-written (Project Ditto, Johto area 3): see GoldenrodNameRater for the radio.
+GoldenrodPPSpeechHouse_Radio::
+	@ Project Ditto: NEW LINE for Sasha's review (Crystal's radio shows a live broadcast; this game has no radio)
+	msgbox GoldenrodPPSpeechHouse_Text_Radio, MSGBOX_SIGN
+	end
+
+GoldenrodPPSpeechHouse_Text_Radio:
+	.string "It's a radio. It's only playing static.$"
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for GoldenrodPPSpeechHouse, translated by tools/ditto/import_crystal_events.py.
 
@@ -17,10 +26,6 @@ GoldenrodPPSpeechHouse_Bookshelf1::
 
 GoldenrodPPSpeechHouse_Bookshelf2::
 	goto DittoJohto_EventScript_DifficultBookshelf
-
-@ Project Ditto placeholder: needs hand script (standard script Radio2Script; Crystal GoldenrodPPSpeechHouseRadio)
-GoldenrodPPSpeechHouse_Radio::
-	end
 
 GoldenrodPPSpeechHouse_FisherText:
 	.string "Once while I was battling, my POKéMON\n"

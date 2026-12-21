@@ -1,3 +1,13 @@
+GoldenrodDeptStore6F_ElevatorButton::
+	goto GoldenrodDeptStoreElevator_ButtonScript
+	end
+
+@ Crystal's vending machine sells FRESH WATER, SODA POP and LEMONADE at 200/300/350: the same machine
+@ as Lilycove's rooftop, so this reuses its script.
+GoldenrodDeptStore6F_GoldenrodVendingMachine::
+	goto LilycoveCity_DepartmentStoreRooftop_EventScript_VendingMachine
+	end
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for GoldenrodDeptStore6F, translated by tools/ditto/import_crystal_events.py.
 
@@ -16,15 +26,6 @@ GoldenrodDeptStore6F_Directory::
 	msgbox GoldenrodDeptStore6F_DirectoryText, MSGBOX_SIGN
 	end
 
-@ Project Ditto placeholder: needs hand script (standard script ElevatorButtonScript; Crystal GoldenrodDeptStore6FElevatorButton)
-GoldenrodDeptStore6F_ElevatorButton::
-	end
-
-@ Project Ditto placeholder: needs hand script (Crystal special: special PlaceMoneyTopRight; Crystal GoldenrodVendingMachine)
-GoldenrodDeptStore6F_GoldenrodVendingMachine::
-	msgbox GoldenrodDeptStore6F_GoldenrodVendingText_Placeholder, MSGBOX_SIGN
-	end
-
 GoldenrodDeptStore6F_LassText:
 	.string "Do you listen to LUCKY CHANNEL?\p"
 	.string "If you want to win, trade POKéMON with\n"
@@ -39,7 +40,4 @@ GoldenrodDeptStore6F_SuperNerdText:
 GoldenrodDeptStore6F_DirectoryText:
 	.string "Take a Break from Shopping!\p"
 	.string "6F TRANQUIL SQUARE$"
-
-GoldenrodDeptStore6F_GoldenrodVendingText_Placeholder:
-	.string "A vending machine! Here's the menu.$"
 @ END ditto:import_crystal_events

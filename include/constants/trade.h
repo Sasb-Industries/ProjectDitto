@@ -9,6 +9,7 @@
 #define INGAME_TRADE_PLUSLE 1
 #define INGAME_TRADE_HORSEA 2
 #define INGAME_TRADE_MEOWTH 3
+#define INGAME_TRADE_MIKE   4 // Project Ditto: Goldenrod Dept. Store 5F (Crystal's Mike, Abra for Machop)
 
 // Return values for CanTradeSelectedMon and CanSpinTradeMon
 #define CAN_TRADE_MON              0

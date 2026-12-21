@@ -1,3 +1,24 @@
+GoldenrodDeptStore4F_ElevatorButton::
+	goto GoldenrodDeptStoreElevator_ButtonScript
+	end
+
+GoldenrodDeptStore4F_GameboyKidScript::
+	lock
+	faceplayer
+	msgbox GoldenrodDeptStore4F_Text_GameboyKid, MSGBOX_DEFAULT
+	applymovement VAR_LAST_TALKED, Common_Movement_FaceDown
+	waitmovement 0
+	release
+	end
+
+@ Project Ditto: NEW LINE for Sasha's review (Crystal's "Game Link cable" reworded for the Game Boy Advance)
+GoldenrodDeptStore4F_Text_GameboyKid:
+	.string "Some POKéMON evolve only by being\n"
+	.string "traded with a friend's Game Boy Advance.\p"
+	.string "I know of four: MACHOKE, KADABRA,\n"
+	.string "HAUNTER and, um, GRAVELER.\p"
+	.string "I heard there are others too.$"
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for GoldenrodDeptStore4F, translated by tools/ditto/import_crystal_events.py.
 
@@ -22,17 +43,8 @@ GoldenrodDeptStore4F_BugCatcherScript::
 	msgbox GoldenrodDeptStore4F_BugCatcherText, MSGBOX_NPC
 	end
 
-@ Project Ditto placeholder: needs hand script (cutscene: turnobject; Crystal GoldenrodDeptStore4FGameboyKidScript)
-GoldenrodDeptStore4F_GameboyKidScript::
-	msgbox GoldenrodDeptStore4F_GameboyKidText_Placeholder, MSGBOX_NPC
-	end
-
 GoldenrodDeptStore4F_Directory::
 	msgbox GoldenrodDeptStore4F_DirectoryText, MSGBOX_SIGN
-	end
-
-@ Project Ditto placeholder: needs hand script (standard script ElevatorButtonScript; Crystal GoldenrodDeptStore4FElevatorButton)
-GoldenrodDeptStore4F_ElevatorButton::
 	end
 
 GoldenrodDeptStore4F_Items_Goldenrod4F:
@@ -51,10 +63,6 @@ GoldenrodDeptStore4F_CooltrainerMText:
 
 GoldenrodDeptStore4F_BugCatcherText:
 	.string "IRON adds to your POKéMON's DEFENSE.$"
-
-GoldenrodDeptStore4F_GameboyKidText_Placeholder:
-	.string "Some POKéMON evolve only by being\n"
-	.string "traded via a Game Link cable.$"
 
 GoldenrodDeptStore4F_DirectoryText:
 	.string "Let Us Pump Up Your POKéMON!\p"
