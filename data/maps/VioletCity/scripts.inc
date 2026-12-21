@@ -93,9 +93,24 @@ VioletCity_YoungsterScript::
 	msgbox VioletCity_YoungsterText, MSGBOX_NPC
 	end
 
-@ Project Ditto placeholder: needs hand script (fruit tree: fruittree FRUITTREE_VIOLET_CITY; Crystal VioletCityFruitTree)
 VioletCity_FruitTree::
+	setvar VAR_0x8008, ITEM_CHERI_BERRY
+	setvar VAR_0x8009, FALSE
+	call_if_set FLAG_DAILY_JOHTO_FRUIT_VIOLET_CITY, VioletCity_FruitTree_PickedToday
+	goto VioletCity_FruitTree_Bears
+
+VioletCity_FruitTree_Bears::
+	call DittoJohto_EventScript_FruitTree
+	goto_if_eq VAR_RESULT, TRUE, VioletCity_FruitTree_Picked
 	end
+
+VioletCity_FruitTree_Picked::
+	setflag FLAG_DAILY_JOHTO_FRUIT_VIOLET_CITY
+	end
+
+VioletCity_FruitTree_PickedToday::
+	setvar VAR_0x8009, TRUE
+	return
 
 VioletCity_PPUp::
 	finditem ITEM_PP_UP

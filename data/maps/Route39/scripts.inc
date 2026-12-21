@@ -32,9 +32,24 @@ Route39_TrainerPsychicNorman::
 	msgbox Route39_PsychicNormanAfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
-@ Project Ditto placeholder: needs hand script (fruit tree: fruittree FRUITTREE_ROUTE_39; Crystal Route39FruitTree)
 Route39_FruitTree::
+	setvar VAR_0x8008, ITEM_CHESTO_BERRY
+	setvar VAR_0x8009, FALSE
+	call_if_set FLAG_DAILY_JOHTO_FRUIT_ROUTE_39, Route39_FruitTree_PickedToday
+	goto Route39_FruitTree_Bears
+
+Route39_FruitTree_Bears::
+	call DittoJohto_EventScript_FruitTree
+	goto_if_eq VAR_RESULT, TRUE, Route39_FruitTree_Picked
 	end
+
+Route39_FruitTree_Picked::
+	setflag FLAG_DAILY_JOHTO_FRUIT_ROUTE_39
+	end
+
+Route39_FruitTree_PickedToday::
+	setvar VAR_0x8009, TRUE
+	return
 
 @ Project Ditto placeholder: needs hand script (static encounter: startbattle; Crystal TrainerPokefanfJaime)
 Route39_TrainerPokefanfJaime::

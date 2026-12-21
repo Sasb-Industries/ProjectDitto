@@ -134,9 +134,24 @@ Route29_TeacherScript::
 	msgbox Route29_TeacherText, MSGBOX_NPC
 	end
 
-@ Project Ditto placeholder: needs hand script (fruit tree: fruittree FRUITTREE_ROUTE_29; Crystal Route29FruitTree)
 Route29_FruitTree::
+	setvar VAR_0x8008, ITEM_ORAN_BERRY
+	setvar VAR_0x8009, FALSE
+	call_if_set FLAG_DAILY_JOHTO_FRUIT_ROUTE_29, Route29_FruitTree_PickedToday
+	goto Route29_FruitTree_Bears
+
+Route29_FruitTree_Bears::
+	call DittoJohto_EventScript_FruitTree
+	goto_if_eq VAR_RESULT, TRUE, Route29_FruitTree_Picked
 	end
+
+Route29_FruitTree_Picked::
+	setflag FLAG_DAILY_JOHTO_FRUIT_ROUTE_29
+	end
+
+Route29_FruitTree_PickedToday::
+	setvar VAR_0x8009, TRUE
+	return
 
 Route29_FisherScript::
 	msgbox Route29_FisherText, MSGBOX_NPC

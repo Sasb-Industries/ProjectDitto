@@ -39,9 +39,24 @@ Route44_TrainerCooltrainerfCybil::
 	msgbox Route44_CooltrainerfCybilAfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
-@ Project Ditto placeholder: needs hand script (fruit tree: fruittree FRUITTREE_ROUTE_44; Crystal Route44FruitTree)
 Route44_FruitTree::
+	setvar VAR_0x8008, ITEM_ASPEAR_BERRY
+	setvar VAR_0x8009, FALSE
+	call_if_set FLAG_DAILY_JOHTO_FRUIT_ROUTE_44, Route44_FruitTree_PickedToday
+	goto Route44_FruitTree_Bears
+
+Route44_FruitTree_Bears::
+	call DittoJohto_EventScript_FruitTree
+	goto_if_eq VAR_RESULT, TRUE, Route44_FruitTree_Picked
 	end
+
+Route44_FruitTree_Picked::
+	setflag FLAG_DAILY_JOHTO_FRUIT_ROUTE_44
+	end
+
+Route44_FruitTree_PickedToday::
+	setvar VAR_0x8009, TRUE
+	return
 
 Route44_MaxRevive::
 	finditem ITEM_MAX_REVIVE
