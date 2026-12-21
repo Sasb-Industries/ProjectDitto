@@ -112,8 +112,12 @@ test(function()
     ke2eUseWarp(2, 5)
     expect(at(C.MAP_ROCKET_HIDEOUT_B1F), "out of the lift on B1F (" .. where() .. ")")
     ke2eShot("5_15_b1f_lift")
-    expect(ke2eTalk(21, 27), "reached the grunt behind the barrier (" .. where() .. ")")
+    -- The grunt may spot the player first (it depends on the frame the player arrives on), in
+    -- which case the talk never happens but the battle does; either way counts as reaching him.
+    local talked = ke2eTalk(21, 27)
+    local reached = where()
     ke2eAdvance(800)
+    expect(talked or flag(ka4Flag("TRAINER_KANTO_TEAM_ROCKET_GRUNT_12")), "reached the grunt behind the barrier (" .. reached .. ")")
     expect(flag(ka4Flag("TRAINER_KANTO_TEAM_ROCKET_GRUNT_12")), "beat the grunt")
     expect(ke2eTo("CeladonCity"), "walked out through the Game Corner (" .. where() .. ")")
     ke2eShot("5_16_celadon_after")

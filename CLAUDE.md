@@ -44,12 +44,21 @@ open -a mGBA pokeemerald_modern.gba  # play it
 
 ## Save-file space
 
-The build prints memory usage. `SaveBlock1` is 87% used (13852 of 15872 bytes, 2020 free), `SaveBlock2` 98% and `PokemonStorage` 94%. Every new flag, variable or saved struct costs save space, so report the new usage figures from the build output with any change to them. ROM space is not a concern (44% of 32 MB used).
+The build prints memory usage. `SaveBlock1` is 88% used (14016 of 15872 bytes, 1856 free), `SaveBlock2` 98% and `PokemonStorage` 94%. Every new flag, variable or saved struct costs save space, so report the new usage figures from the build output with any change to them. ROM space is not a concern (44% of 32 MB used).
 
 - Mystery Gift, Wonder Cards/News, Mystery Events, ram scripts, the e-Reader (its Enigma Berry falls back to the default), external Colosseum/Box event data and the duplicate Pokédex seen flags were cut to make room, so saves from before the cut are invalid. Do not bring them back.
 - New regions' flags come from `DITTO_FLAGS_START` (0xEE0, 2048 flags, to 0x16DF) in `include/constants/flags.h`. They are unnamed there: allocate in order from the start, naming them in a generated or per-region header, and check what is already taken first.
 - Trainer ids may go up to `MAX_TRAINERS_COUNT - 1` (2271). Ids from 864 up get their flags from a second range after the daily flags; always use `TRAINER_FLAG(id)`, never `TRAINER_FLAGS_START + id`.
-- Story vars: `DITTO_VARS_START` (0x4100, 64 vars) in `include/constants/vars.h`, allocated the same way. Emerald's unused flags and vars can still be reused too.
+- Story vars: `DITTO_VARS_START` (0x4100, 96 vars: Kanto's 32, then Johto's 64, sliced per area in `include/constants/ditto_johto_story.h`) in `include/constants/vars.h`, allocated the same way. Emerald's unused flags and vars can still be reused too.
+
+## Johto items (TMs, key items, Apricorns, Kurt's balls)
+
+- Item ids for all of these are appended before `ITEMS_COUNT` in `include/constants/items.h`; no earlier id moved. Pockets: TM/HM 67 slots, balls 19, key items 49 (the worst case a player can hold is 47 kept for good plus hand-in items), items 30. Together they cost 100 bytes of SaveBlock1.
+- TM51–TM56 (`ITEM_TM51`..`ITEM_TM56`: Mud-Slap, Fury Cutter, DynamicPunch, Icy Wind, DragonBreath, Headbutt) have ids after HM11. Never write `ITEM_TM01 + n`; use `ITEM_TO_TMHM_INDEX(item)` / `TMHM_INDEX_TO_ITEM(i)`, `IS_TM_ITEM` / `IS_HM_ITEM` / `IS_TMHM_ITEM` (items.h). Learnset bit and move-table order is TM01–56 then HM01–11 (`NUM_TECHNICAL_MACHINES` is 56); the bag sorts the same way. Their learnsets come from `tools/ditto/gen_johto_tm_learnsets.py <pokecrystal>` (rule in its docstring; Headbutt and DragonBreath are a first draft to check). The Johto trainer importer reads these learnsets, so re-run it after changing them.
+- Key items: `ITEM_SQUIRT_BOTTLE`, `ITEM_SECRET_POTION`, `ITEM_CLEAR_BELL`, `ITEM_SILVER_WING`, `ITEM_RAINBOW_WING`, `ITEM_GS_BALL`, `ITEM_MYSTERY_EGG`, `ITEM_RED_SCALE`, `ITEM_LOST_ITEM`, `ITEM_MACHINE_PART`, `ITEM_BLUE_CARD`, `ITEM_PASS`. No use function; scripts check them with `checkitem`. The Pokégear and its cards do not exist.
+- Apricorns: `ITEM_RED_APRICORN` … `ITEM_PINK_APRICORN` (Items pocket; shown as BLU, YLW, GRN, WHT, BLK, PNK APRICORN).
+- Balls: Emerald's 12 are ids 1–12 and the Pokémon data holds a 4-bit ball id, so Kurt's seven (`ITEM_LEVEL_BALL`, `_LURE_`, `_MOON_`, `_FRIEND_`, `_FAST_`, `_HEAVY_`, `ITEM_LOVE_BALL`) are items outside that range, thrown with the nearest Emerald ball's animation (`ItemIdToBallId`), and a Pokémon caught in one is stored as a plain Poké Ball (Friend Ball sets friendship 200). Use `IS_BALL_ITEM`, never `<= LAST_BALL`. Rules and code: `src/ditto_balls.c`.
+- Tests: `kitm_*.lua`, helper `helpers/kitm.lua`. Test hook commands (`include/overworld.h`): clock 10–12, wall map 13, wild battle 14, read mon 15, set level 16, read moves 17.
 
 ## Where things are
 
