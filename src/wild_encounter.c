@@ -3,6 +3,7 @@
 #include "battle_pike.h"
 #include "battle_pyramid.h"
 #include "event_data.h"
+#include "day_night.h"
 #include "fieldmap.h"
 #include "field_player_avatar.h"
 #include "link.h"
@@ -302,6 +303,29 @@ static u8 ChooseWildMonLevel(const struct WildPokemon *wildPokemon)
     return min + rand;
 }
 
+const struct WildPokemonInfo *GetLandMonsInfoForNow(const struct WildPokemonHeader *header)
+{
+    switch (GetTimeOfDay())
+    {
+    case TIME_OF_DAY_MORNING:
+        if (header->landMonsInfoMorning != NULL)
+            return header->landMonsInfoMorning;
+        break;
+    case TIME_OF_DAY_NIGHT:
+        if (header->landMonsInfoNight != NULL)
+            return header->landMonsInfoNight;
+        break;
+    }
+    return header->landMonsInfo;
+}
+
+const struct WildPokemonInfo *GetFishingMonsInfoForNow(const struct WildPokemonHeader *header)
+{
+    if (GetTimeOfDay() == TIME_OF_DAY_NIGHT && header->fishingMonsInfoNight != NULL)
+        return header->fishingMonsInfoNight;
+    return header->fishingMonsInfo;
+}
+
 static u16 GetCurrentMapWildMonHeaderId(void)
 {
     u16 i;
@@ -598,7 +622,7 @@ bool8 StandardWildEncounter(u16 curMetatileBehavior, u16 prevMetatileBehavior)
                 return FALSE;
             else if (prevMetatileBehavior != curMetatileBehavior && !AllowWildCheckOnNewMetatile())
                 return FALSE;
-            else if (WildEncounterCheck(gWildMonHeaders[headerId].landMonsInfo->encounterRate, FALSE) != TRUE)
+            else if (WildEncounterCheck(GetLandMonsInfoForNow(&gWildMonHeaders[headerId])->encounterRate, FALSE) != TRUE)
                 return FALSE;
 
             if (TryStartRoamerEncounter() == TRUE)
@@ -619,7 +643,7 @@ bool8 StandardWildEncounter(u16 curMetatileBehavior, u16 prevMetatileBehavior)
                 }
 
                 // try a regular wild land encounter
-                if (TryGenerateWildMon(gWildMonHeaders[headerId].landMonsInfo, WILD_AREA_LAND, WILD_CHECK_REPEL | WILD_CHECK_KEEN_EYE) == TRUE)
+                if (TryGenerateWildMon(GetLandMonsInfoForNow(&gWildMonHeaders[headerId]), WILD_AREA_LAND, WILD_CHECK_REPEL | WILD_CHECK_KEEN_EYE) == TRUE)
                 {
                     BattleSetup_StartWildBattle();
                     return TRUE;
@@ -740,7 +764,7 @@ bool8 SweetScentWildEncounter(void)
             if (DoMassOutbreakEncounterTest() == TRUE)
                 SetUpMassOutbreakEncounter(0);
             else
-                TryGenerateWildMon(gWildMonHeaders[headerId].landMonsInfo, WILD_AREA_LAND, 0);
+                TryGenerateWildMon(GetLandMonsInfoForNow(&gWildMonHeaders[headerId]), WILD_AREA_LAND, 0);
 
             BattleSetup_StartWildBattle();
             return TRUE;
@@ -790,7 +814,7 @@ void FishingWildEncounter(u8 rod)
     }
     else
     {
-        species = GenerateFishingWildMon(gWildMonHeaders[GetCurrentMapWildMonHeaderId()].fishingMonsInfo, rod);
+        species = GenerateFishingWildMon(GetFishingMonsInfoForNow(&gWildMonHeaders[GetCurrentMapWildMonHeaderId()]), rod);
     }
     IncrementGameStat(GAME_STAT_FISHING_ENCOUNTERS);
     SetPokemonAnglerSpecies(species);
@@ -807,7 +831,7 @@ u16 GetLocalWildMon(bool8 *isWaterMon)
     headerId = GetCurrentMapWildMonHeaderId();
     if (headerId == HEADER_NONE)
         return SPECIES_NONE;
-    landMonsInfo = gWildMonHeaders[headerId].landMonsInfo;
+    landMonsInfo = GetLandMonsInfoForNow(&gWildMonHeaders[headerId]);
     waterMonsInfo = gWildMonHeaders[headerId].waterMonsInfo;
     // Neither
     if (landMonsInfo == NULL && waterMonsInfo == NULL)

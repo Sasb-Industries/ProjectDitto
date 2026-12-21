@@ -387,6 +387,12 @@ static bool8 MapHasSpecies(const struct WildPokemonHeader *info, u16 species)
 
     if (MonListHasSpecies(info->landMonsInfo, species, NUM_LAND_MONS_ENCOUNTER_SLOTS))
         return TRUE;
+    // Project Ditto: the morning and night land tables count too, so the area shows
+    // everywhere the species can be met at any time of day.
+    if (MonListHasSpecies(info->landMonsInfoMorning, species, NUM_LAND_MONS_ENCOUNTER_SLOTS))
+        return TRUE;
+    if (MonListHasSpecies(info->landMonsInfoNight, species, NUM_LAND_MONS_ENCOUNTER_SLOTS))
+        return TRUE;
     if (MonListHasSpecies(info->waterMonsInfo, species, NUM_WATER_MONS_ENCOUNTER_SLOTS))
         return TRUE;
 // When searching the fishing encounters, this incorrectly uses the size of the land encounters.

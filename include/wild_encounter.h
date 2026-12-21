@@ -24,9 +24,20 @@ struct WildPokemonHeader
     const struct WildPokemonInfo *waterMonsInfo;
     const struct WildPokemonInfo *rockSmashMonsInfo;
     const struct WildPokemonInfo *fishingMonsInfo;
+    // Project Ditto: optional time-of-day versions (Johto, from Crystal). NULL means the
+    // plain table above is used in that period. Land: morning and night (the plain table
+    // is the day table). Fishing: night only (Crystal's fishing groups have day and night).
+    const struct WildPokemonInfo *landMonsInfoMorning;
+    const struct WildPokemonInfo *landMonsInfoNight;
+    const struct WildPokemonInfo *fishingMonsInfoNight;
 };
 
 extern const struct WildPokemonHeader gWildMonHeaders[];
+
+// The land and fishing tables to use right now: the morning or night version if the map
+// has one and it is that time of day, else the plain table.
+const struct WildPokemonInfo *GetLandMonsInfoForNow(const struct WildPokemonHeader *header);
+const struct WildPokemonInfo *GetFishingMonsInfoForNow(const struct WildPokemonHeader *header);
 
 void DisableWildEncounters(bool8 disabled);
 bool8 StandardWildEncounter(u16 curMetatileBehavior, u16 prevMetatileBehavior);
