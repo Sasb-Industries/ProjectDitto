@@ -200,7 +200,7 @@
       "y": 14,
       "elevation": 3,
       "var": "VAR_JOHTO_SUICUNE_CHASE",
-      "var_value": "0",
+      "var_value": "2",
       "script": "Route42_SuicuneScript"
     }
   ],

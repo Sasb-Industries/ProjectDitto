@@ -1,7 +1,7 @@
 @ Hand scripts (Project Ditto, Johto area 6). Crystal's Route42SuicuneScript: Suicune races across the
 @ road at (24,14). Crystal arms the scene from the Burned Tower; here it waits for
-@ FLAG_JOHTO_STORY_BEASTS_RELEASED (area 4) and for the chase to be at its start. It writes step 1
-@ (area 3's JOHTO_SUICUNE_SEEN_ON_ROUTE_42) of VAR_JOHTO_SUICUNE_CHASE, which opens Route 36's sighting.
+@ the chase to be at step 2 (seen at Cianwood, area 5), the Beasts having been released. It writes step 3
+@ (seen on Route 42) of VAR_JOHTO_SUICUNE_CHASE and clears the Route 36 sighting's hide flag, as Crystal does.
 @ Local ids: 1-3 the trainers, 4-6 fruit trees, 7-8 items, 9 Suicune.
 Route42_SuicuneScript::
 	lockall
@@ -19,7 +19,8 @@ Route42_SuicuneScript::
 	setflag FLAG_JOHTO_HIDE_SAW_SUICUNE_ON_ROUTE_42
 	delay 10
 	setflag FLAG_JOHTO_A6_SUICUNE_SEEN_42
-	setvar VAR_JOHTO_SUICUNE_CHASE, 1 @ JOHTO_SUICUNE_SEEN_ON_ROUTE_42
+	setvar VAR_JOHTO_SUICUNE_CHASE, 3
+	clearflag FLAG_JOHTO_HIDE_SAW_SUICUNE_ON_ROUTE_36
 	releaseall
 	end
 
