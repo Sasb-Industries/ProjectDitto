@@ -317,9 +317,10 @@ void HandleAction_UseItem(void)
     ClearFuryCutterDestinyBondGrudge(gBattlerAttacker);
     gLastUsedItem = gBattleBufferB[gBattlerAttacker][1] | (gBattleBufferB[gBattlerAttacker][2] << 8);
 
-    if (gLastUsedItem <= LAST_BALL) // is ball
+    if (IS_BALL_ITEM(gLastUsedItem)) // is ball
     {
-        gBattlescriptCurrInstr = gBattlescriptsForBallThrow[gLastUsedItem];
+        // Project Ditto: Kurt's balls use the Poké Ball's script
+        gBattlescriptCurrInstr = gBattlescriptsForBallThrow[IS_JOHTO_BALL_ITEM(gLastUsedItem) ? ITEM_POKE_BALL : gLastUsedItem];
     }
     else if (gLastUsedItem == ITEM_POKE_DOLL || gLastUsedItem == ITEM_FLUFFY_TAIL)
     {

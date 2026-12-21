@@ -52,6 +52,7 @@
 #include "constants/rgb.h"
 #include "constants/songs.h"
 #include "constants/trainers.h"
+#include "ditto_balls.h"
 
 extern const u8 *const gBattleScriptsForMoveEffects[];
 
@@ -9903,6 +9904,15 @@ static void Cmd_removelightscreenreflect(void)
     gBattlescriptCurrInstr++;
 }
 
+// Kurt's balls are stored as a plain Poké Ball: the Pokémon data has room for ball ids 1-15 only.
+static void DittoSetCaughtMonBall(struct Pokemon *mon, u16 ball)
+{
+    u16 stored = DittoStoredBallItem(ball);
+
+    SetMonData(mon, MON_DATA_POKEBALL, &stored);
+    DittoOnBallCatch(mon, ball);
+}
+
 static void Cmd_handleballthrow(void)
 {
     u8 ballMultiplier = 0;
@@ -9935,7 +9945,13 @@ static void Cmd_handleballthrow(void)
         else
             catchRate = gSpeciesInfo[gBattleMons[gBattlerTarget].species].catchRate;
 
-        if (gLastUsedItem > ITEM_SAFARI_BALL)
+        catchRate = DittoAdjustCatchRateForBall(gLastUsedItem, catchRate);
+
+        if (IS_JOHTO_BALL_ITEM(gLastUsedItem))
+        {
+            ballMultiplier = DittoGetJohtoBallMultiplier(gLastUsedItem);
+        }
+        else if (gLastUsedItem > ITEM_SAFARI_BALL)
         {
             switch (gLastUsedItem)
             {
@@ -10000,7 +10016,7 @@ static void Cmd_handleballthrow(void)
             {
                 gBattleResults.usedMasterBall = TRUE;
             }
-            else
+            else if (gLastUsedItem <= LAST_BALL) // Kurt's balls are not counted in the battle results
             {
                 if (gBattleResults.catchAttempts[gLastUsedItem - ITEM_ULTRA_BALL] < 255)
                     gBattleResults.catchAttempts[gLastUsedItem - ITEM_ULTRA_BALL]++;
@@ -10012,7 +10028,7 @@ static void Cmd_handleballthrow(void)
             BtlController_EmitBallThrowAnim(B_COMM_TO_CONTROLLER, BALL_3_SHAKES_SUCCESS);
             MarkBattlerForControllerExec(gActiveBattler);
             gBattlescriptCurrInstr = BattleScript_SuccessBallThrow;
-            SetMonData(&gEnemyParty[gBattlerPartyIndexes[gBattlerTarget]], MON_DATA_POKEBALL, &gLastUsedItem);
+            DittoSetCaughtMonBall(&gEnemyParty[gBattlerPartyIndexes[gBattlerTarget]], gLastUsedItem);
 
             if (CalculatePlayerPartyCount() == PARTY_SIZE)
                 gBattleCommunication[MULTISTRING_CHOOSER] = 0;
@@ -10037,7 +10053,7 @@ static void Cmd_handleballthrow(void)
             if (shakes == BALL_3_SHAKES_SUCCESS) // mon caught, copy of the code above
             {
                 gBattlescriptCurrInstr = BattleScript_SuccessBallThrow;
-                SetMonData(&gEnemyParty[gBattlerPartyIndexes[gBattlerTarget]], MON_DATA_POKEBALL, &gLastUsedItem);
+                DittoSetCaughtMonBall(&gEnemyParty[gBattlerPartyIndexes[gBattlerTarget]], gLastUsedItem);
 
                 if (CalculatePlayerPartyCount() == PARTY_SIZE)
                     gBattleCommunication[MULTISTRING_CHOOSER] = 0;

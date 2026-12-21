@@ -751,6 +751,21 @@ u8 ItemIdToBallId(u16 ballItem)
         return BALL_LUXURY;
     case ITEM_PREMIER_BALL:
         return BALL_PREMIER;
+    // Project Ditto: Kurt's balls borrow the nearest-looking Emerald ball's graphics and animation
+    case ITEM_LEVEL_BALL:
+        return BALL_PREMIER;
+    case ITEM_LURE_BALL:
+        return BALL_GREAT;
+    case ITEM_MOON_BALL:
+        return BALL_DIVE;
+    case ITEM_FRIEND_BALL:
+        return BALL_NEST;
+    case ITEM_FAST_BALL:
+        return BALL_ULTRA;
+    case ITEM_HEAVY_BALL:
+        return BALL_TIMER;
+    case ITEM_LOVE_BALL:
+        return BALL_MASTER;
     case ITEM_POKE_BALL:
     default:
         return BALL_POKE;

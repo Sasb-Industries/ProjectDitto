@@ -38,6 +38,7 @@
 #include "field_screen_effect.h"
 #include "data.h"
 #include "constants/battle_frontier.h"
+#include "ditto_balls.h"
 #include "constants/battle_setup.h"
 #include "constants/event_objects.h"
 #include "constants/game_stat.h"
@@ -601,6 +602,7 @@ void StartRegiBattle(void)
 
 static void CB2_EndWildBattle(void)
 {
+    gDittoFishingBattle = FALSE;
     CpuFill16(0, (void *)(BG_PLTT), BG_PLTT_SIZE);
     ResetOamRange(0, 128);
 
