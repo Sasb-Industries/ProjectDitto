@@ -121,9 +121,9 @@ function kitmUseTM(item, slot, tag)
     shot(tag .. "_result")
 end
 
--- The moves of a party slot (0-based), through the test hook (command 12).
+-- The moves of a party slot (0-based), through the test hook (command 16).
 function kitmMoves(slot)
-    cmd(13, slot)
+    cmd(16, slot)
     return {emu:read16(MB_ARGS + 2), emu:read16(MB_ARGS + 4), emu:read16(MB_ARGS + 6), emu:read16(MB_ARGS + 8)}
 end
 
@@ -132,9 +132,9 @@ function kitmHasMove(slot, move)
     return false
 end
 
--- A party slot's species, ball item id, friendship, level and HP (test hook command 11).
+-- A party slot's species, ball item id, friendship, level and HP (test hook command 14).
 function kitmMon(slot)
-    cmd(11, slot)
+    cmd(14, slot)
     return {species = emu:read16(MB_ARGS + 2), ball = emu:read16(MB_ARGS + 4), friendship = emu:read16(MB_ARGS + 6), level = emu:read16(MB_ARGS + 8), hp = emu:read16(MB_ARGS + 10)}
 end
 
@@ -171,7 +171,7 @@ end
 -- `tag` names the screenshots.
 function kitmThrowBall(tag, species, level, fishing)
     SYM_BCF = sym("gBattlerControllerFuncs")
-    cmd(10, species, level, fishing and 1 or 0)
+    cmd(13, species, level, fishing and 1 or 0)
     expect(kitmWaitBattleMenu(), tag .. ": the battle menu comes up")
     shot(tag .. "_battle")
     for i = 5, 27 do emu:write8(sym("gBagPosition") + i, 0) end -- the bag opens on Items

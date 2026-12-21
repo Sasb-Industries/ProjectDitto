@@ -65,6 +65,10 @@ One row per task. "First pass" means merged without the lead changing the worker
 | J4 | Sonnet | S3 | Correct the Johto reach search and tie it to the walks with self-checks | 79 | $3.16 | yes | none | merged; found the general cause (door arrival walks one tile south; 199 tiles) in engine code; 41 self-checks, 6 of which fail under the old rule; deleted its own wrong draft test and said so |
 | L1 | Sonnet | S2 | Vermilion Gym guard (waits for the S.S. Anne) and the aunt's lines in the Pallet home | 46 | $1.09 | yes | none | merged; moved the guard to the gym door after the checker showed Surf also reaches the yard |
 | L2 | Sonnet | S3 | Seafoam B3F current carries the player down to B4F (departure from FireRed) | 59 | $1.92 | yes | none | merged; worked out that step triggers do not fire on forced-movement tiles and placed them on the first ordinary tile; no new flag |
+| D2 | Sonnet | S2 | Rewrite the Johto brief to Sasha's answers, remove the question list (document only) | 17 | n/m | yes | three stale lines (importer already changed; cards not added; header comment) | merged; took two mid-task decision changes by message; listed seven ambiguities instead of resolving them |
+| C1 | Sonnet | S3 | Clock for scripts (period, weekday, hour), morning/night wild tables in engine and importer, runtime test hook | 102 | n/m | yes | none | merged 2026-12-21; 150/150; weekday from the RTC date with no save data; fixed a cross-importer failure its own change caused (the J2 lesson, named in the brief) and said plainly it had not re-run the full suite after its last merge (the lead did); narrowed an existing flaky test's ranges and claimed it failed before its change (not checked) |
+
+Costs marked n/m were not measured (2026-12-20 onward, Johto: the lead is Fable 5.2).
 
 ## Running totals (2026-12-19, end of the first night's merges)
 

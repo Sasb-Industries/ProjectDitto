@@ -42,6 +42,36 @@ const struct WildPokemon {{ encounter.base_label }}_FishingMons[] =
 
 const struct WildPokemonInfo {{ encounter.base_label }}_FishingMonsInfo = { {{encounter.fishing_mons.encounter_rate}}, {{ encounter.base_label }}_FishingMons };
 {% endif %}
+{% if existsIn(encounter, "land_mons_morning") %}
+const struct WildPokemon {{ encounter.base_label }}_LandMonsMorning[] =
+{
+## for wild_mon in encounter.land_mons_morning.mons
+    { {{ wild_mon.min_level }}, {{ wild_mon.max_level }}, {{ wild_mon.species }} },
+## endfor
+};
+
+const struct WildPokemonInfo {{ encounter.base_label }}_LandMonsInfoMorning = { {{encounter.land_mons_morning.encounter_rate}}, {{ encounter.base_label }}_LandMonsMorning };
+{% endif %}
+{% if existsIn(encounter, "land_mons_night") %}
+const struct WildPokemon {{ encounter.base_label }}_LandMonsNight[] =
+{
+## for wild_mon in encounter.land_mons_night.mons
+    { {{ wild_mon.min_level }}, {{ wild_mon.max_level }}, {{ wild_mon.species }} },
+## endfor
+};
+
+const struct WildPokemonInfo {{ encounter.base_label }}_LandMonsInfoNight = { {{encounter.land_mons_night.encounter_rate}}, {{ encounter.base_label }}_LandMonsNight };
+{% endif %}
+{% if existsIn(encounter, "fishing_mons_night") %}
+const struct WildPokemon {{ encounter.base_label }}_FishingMonsNight[] =
+{
+## for wild_mon in encounter.fishing_mons_night.mons
+    { {{ wild_mon.min_level }}, {{ wild_mon.max_level }}, {{ wild_mon.species }} },
+## endfor
+};
+
+const struct WildPokemonInfo {{ encounter.base_label }}_FishingMonsInfoNight = { {{encounter.fishing_mons_night.encounter_rate}}, {{ encounter.base_label }}_FishingMonsNight };
+{% endif %}
 ## endfor
 
 const struct WildPokemonHeader {{ wild_encounter_group.label }}[] =
@@ -54,6 +84,9 @@ const struct WildPokemonHeader {{ wild_encounter_group.label }}[] =
         .waterMonsInfo = {% if existsIn(encounter, "water_mons") %}&{{ encounter.base_label }}_WaterMonsInfo{% else %}NULL{% endif %},
         .rockSmashMonsInfo = {% if existsIn(encounter, "rock_smash_mons") %}&{{ encounter.base_label }}_RockSmashMonsInfo{% else %}NULL{% endif %},
         .fishingMonsInfo = {% if existsIn(encounter, "fishing_mons") %}&{{ encounter.base_label }}_FishingMonsInfo{% else %}NULL{% endif %},
+        .landMonsInfoMorning = {% if existsIn(encounter, "land_mons_morning") %}&{{ encounter.base_label }}_LandMonsInfoMorning{% else %}NULL{% endif %},
+        .landMonsInfoNight = {% if existsIn(encounter, "land_mons_night") %}&{{ encounter.base_label }}_LandMonsInfoNight{% else %}NULL{% endif %},
+        .fishingMonsInfoNight = {% if existsIn(encounter, "fishing_mons_night") %}&{{ encounter.base_label }}_FishingMonsInfoNight{% else %}NULL{% endif %},
     },
 ## endfor
     {

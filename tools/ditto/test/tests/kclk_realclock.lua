@@ -1,0 +1,10 @@
+-- With no pinned clock, the weekday and hour follow the emulator's real-time clock.
+test(function()
+    newgame()
+    kclkRelease()
+    local t0 = os.date("*t")
+    local p, w, h = kclkRead()
+    local t1 = os.date("*t")
+    local ok = (w == t0.wday - 1 and h == t0.hour) or (w == t1.wday - 1 and h == t1.hour)
+    expect(ok, string.format("real clock: game says weekday %d hour %d, host says %d/%d", w, h, t1.wday - 1, t1.hour))
+end)

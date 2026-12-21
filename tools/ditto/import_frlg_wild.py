@@ -222,7 +222,9 @@ def build(frlg):
     fr_group = fr_json["wild_encounter_groups"][0]
     em_group = next(g for g in em_json["wild_encounter_groups"] if g["label"] == "gWildMonHeaders")
     fields = {f["type"]: f for f in fr_group["fields"]}
-    if fr_group["fields"] != em_group["fields"]:
+    # Project Ditto's optional time-of-day fields (Johto only) are not part of the comparison.
+    em_fields = [f for f in em_group["fields"] if f["type"] in fields]
+    if fr_group["fields"] != em_fields:
         raise SystemExit("FireRed's and Emerald's encounter slot layouts differ; the merge assumes they match")
     rates = {t: fields[t]["encounter_rates"] for t in TYPES}
 
