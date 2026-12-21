@@ -90,7 +90,8 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "EcruteakGym_ObjectEvent",
-      "flag": "FLAG_JOHTO_HIDE_ECRUTEAK_GYM_GRAMPS"
+      "flag": "FLAG_JOHTO_HIDE_ECRUTEAK_GYM_GRAMPS",
+      "local_id": "LOCALID_ECRUTEAK_GYM_GRAMPS"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_PSYCHIC_M",
