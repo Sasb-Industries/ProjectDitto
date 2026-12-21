@@ -1,3 +1,20 @@
+
+@ ---- Area 2 (Project Ditto): the sliding-tile puzzles are NOT built (see the Puzzle stubs in this map), so the scientist
+@ can only say his "puzzle not solved" line.
+RuinsOfAlphKabutoChamber_ScientistScript::
+	lock
+	faceplayer
+	msgbox RuinsOfAlphKabutoChamber_Text_RuinsOfAlphKabutoChamberScientistCrypticText, MSGBOX_DEFAULT
+	release
+	end
+
+RuinsOfAlphKabutoChamber_Text_RuinsOfAlphKabutoChamberScientistCrypticText:
+	.string "Recently, strange, cryptic patterns\n"
+	.string "have appeared.\p"
+	.string "It's odd. They weren't here a little\n"
+	.string "while ago…\p"
+	.string "You should take a look at the walls.$"
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for RuinsOfAlphKabutoChamber, translated by tools/ditto/import_crystal_events.py.
 @ Crystal scene script not ported (story state): RuinsOfAlphKabutoChamberCheckWallScene, SCENE_RUINSOFALPHKABUTOCHAMBER_CHECK_WALL
@@ -9,11 +26,6 @@ RuinsOfAlphKabutoChamber_MapScripts::
 
 RuinsOfAlphKabutoChamber_ReceptionistScript::
 	msgbox RuinsOfAlphKabutoChamber_ReceptionistText, MSGBOX_NPC
-	end
-
-@ Project Ditto placeholder: needs hand script (time, day or game state: readvar; Crystal RuinsOfAlphKabutoChamberScientistScript)
-RuinsOfAlphKabutoChamber_ScientistScript::
-	msgbox RuinsOfAlphKabutoChamber_ScientistTremorText_Placeholder, MSGBOX_NPC
 	end
 
 RuinsOfAlphKabutoChamber_AncientReplica::
@@ -48,9 +60,6 @@ RuinsOfAlphKabutoChamber_ReceptionistText:
 	.string "POKéMON.\p"
 	.string "Scientists in the back are examining\n"
 	.string "some newly found patterns.$"
-
-RuinsOfAlphKabutoChamber_ScientistTremorText_Placeholder:
-	.string "That tremor was pretty scary!$"
 
 RuinsOfAlphKabutoChamber_AncientReplicaText:
 	.string "It's a replica of an ancient POKé MON.$"
