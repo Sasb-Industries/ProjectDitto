@@ -90,7 +90,7 @@ class Sheet:
         lines = ["JASC-PAL", "0100", "48"]
         cols = self.colours + [(0, 0, 0)] * (48 - len(self.colours))
         lines += [f"{r} {g} {b}" for r, g, b in cols]
-        (GFX / f"{name}.pal").write_text("\n".join(lines) + "\n")
+        (GFX / f"{name}.pal").write_bytes(("\r\n".join(lines) + "\r\n").encode())  # .pal files are CRLF (.gitattributes)
         data = bytearray(4096)
         for y in range(H):
             for x in range(W):
