@@ -1047,6 +1047,22 @@ static const struct InGameTrade sIngameTrades[] =
         .otGender = FEMALE,
         .sheen = 10,
         .requestedSpecies = SPECIES_SKITTY
+    },
+    [INGAME_TRADE_VOLTORB] = // Project Ditto: Crystal's Tim wants a KRABBY and gives VOLTY
+    {
+        .nickname = _("VOLTY"),
+        .species = SPECIES_VOLTORB,
+        .ivs = {8, 9, 8, 8, 8, 8},
+        .abilityNum = 0,
+        .otId = 29189,
+        .conditions = {5, 5, 5, 5, 5},
+        .personality = 0x9C,
+        .heldItem = ITEM_CHERI_BERRY,
+        .mailNum = -1,
+        .otName = _("TIM"),
+        .otGender = MALE,
+        .sheen = 10,
+        .requestedSpecies = SPECIES_KRABBY
     }
 };
 
