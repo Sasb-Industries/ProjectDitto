@@ -21,7 +21,7 @@ test(function()
     expect(ktrMoney() <= money0, "money not gained")
     shot("ja1_home_3_after")
     -- a Pokémon Center overrides the house
-    warp(C.MAP_VIOLET_POKECENTER_1F, 7, 8)
+    warp(C.MAP_VIOLET_POKECENTER_1F, 3, 6)
     wait(40)
     kphBlackout(300)
     shot("ja1_home_4_violet")

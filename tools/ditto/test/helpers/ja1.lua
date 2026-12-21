@@ -37,3 +37,13 @@ function ja1Count(item)
     for name, _ in pairs(KITM_POCKET) do n = n + kitmCount(name, item) end
     return n
 end
+
+-- Presses A (letting text print) until the party menu is open, or fails after `limit` presses.
+function ja1UntilPartyMenu(limit)
+    local cb = sym("CB2_UpdatePartyMenu") & ~1
+    for _ = 1, (limit or 12) do
+        if (emu:read32(SYM.gMain + 4) & ~1) == cb then wait(30); return true end
+        hold(KEY.A, 4); wait(70)
+    end
+    return (emu:read32(SYM.gMain + 4) & ~1) == cb
+end
