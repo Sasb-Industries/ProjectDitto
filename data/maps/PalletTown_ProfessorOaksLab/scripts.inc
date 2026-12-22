@@ -20,7 +20,24 @@ PalletTown_ProfessorOaksLab_OnTransition::
 	clearflag FLAG_KANTO_HIDE_OAK_IN_HIS_LAB
 	call_if_eq VAR_KANTO_OAKS_LAB_SCENE, 0, PalletTown_ProfessorOaksLab_EventScript_HideRivalUntilArrival
 	call_if_set FLAG_DITTO_INDIGO_CLEARED, PalletTown_ProfessorOaksLab_EventScript_RivalReturns
+	call_if_set FLAG_DITTO_INDIGO_CLEARED, PalletTown_ProfessorOaksLab_EventScript_CheckNews
 	end
+
+@ Project Ditto: story thread. VAR_TEMP_1 picks what OAK has to say on the way in:
+@ 1 NORMAN's phone call (after Indigo, until the player is home), 2 MT. SILVER (after HOENN's league).
+PalletTown_ProfessorOaksLab_EventScript_CheckNews::
+	goto_if_set FLAG_SYS_GAME_CLEAR, PalletTown_ProfessorOaksLab_EventScript_CheckNewsSilver
+	goto_if_set FLAG_DITTO_SAID_OAK_PHONE, Common_EventScript_NopReturn
+	goto_if_set FLAG_DITTO_RETURNED_TO_HOENN, Common_EventScript_NopReturn
+	goto_if_set FLAG_BADGE08_GET, Common_EventScript_NopReturn
+	setvar VAR_TEMP_1, 1
+	return
+
+PalletTown_ProfessorOaksLab_EventScript_CheckNewsSilver::
+	goto_if_set FLAG_DITTO_SAID_OAK_SILVER, Common_EventScript_NopReturn
+	goto_if_defeated TRAINER_JOHTO_RED1, Common_EventScript_NopReturn
+	setvar VAR_TEMP_1, 2
+	return
 
 @ After Indigo the rival waits here until their EGG has been taken.
 PalletTown_ProfessorOaksLab_EventScript_RivalReturns::
@@ -45,7 +62,45 @@ PalletTown_ProfessorOaksLab_EventScript_ReadyPlayerForArrival::
 
 PalletTown_ProfessorOaksLab_OnFrame::
 	map_script_2 VAR_KANTO_OAKS_LAB_SCENE, 0, PalletTown_ProfessorOaksLab_EventScript_ArrivalScene
+	map_script_2 VAR_TEMP_1, 1, PalletTown_ProfessorOaksLab_EventScript_PhoneNews
+	map_script_2 VAR_TEMP_1, 2, PalletTown_ProfessorOaksLab_EventScript_SilverNews
 	.2byte 0
+
+@ Up from the door to OAK's side, as on the first arrival. Anywhere else the player stays put.
+PalletTown_ProfessorOaksLab_EventScript_WalkUpToOak::
+	getplayerxy VAR_TEMP_2, VAR_TEMP_3
+	goto_if_ne VAR_TEMP_2, 6, Common_EventScript_NopReturn
+	goto_if_ne VAR_TEMP_3, 12, Common_EventScript_NopReturn
+	applymovement LOCALID_PLAYER, PalletTown_ProfessorOaksLab_Movement_PlayerEnter
+	waitmovement 0
+	return
+
+PalletTown_ProfessorOaksLab_EventScript_PhoneNews::
+	lockall
+	setvar VAR_TEMP_1, 0
+	setflag FLAG_DITTO_SAID_OAK_PHONE
+	call PalletTown_ProfessorOaksLab_EventScript_WalkUpToOak
+	msgbox PalletTown_ProfessorOaksLab_Text_DittoNormanPhoned, MSGBOX_DEFAULT
+	goto_if_set FLAG_DITTO_EAST_HOENN_OPEN, PalletTown_ProfessorOaksLab_EventScript_PhoneNewsRoadOpen
+	msgbox PalletTown_ProfessorOaksLab_Text_DittoRoadBuried, MSGBOX_DEFAULT
+	goto_if_set FLAG_DITTO_RECEIVED_HM11, PalletTown_ProfessorOaksLab_EventScript_PhoneNewsDone
+	msgbox PalletTown_ProfessorOaksLab_Text_DittoDiglettMan, MSGBOX_DEFAULT
+	goto PalletTown_ProfessorOaksLab_EventScript_PhoneNewsDone
+
+PalletTown_ProfessorOaksLab_EventScript_PhoneNewsRoadOpen::
+	msgbox PalletTown_ProfessorOaksLab_Text_DittoWantsYouHome, MSGBOX_DEFAULT
+PalletTown_ProfessorOaksLab_EventScript_PhoneNewsDone::
+	releaseall
+	end
+
+PalletTown_ProfessorOaksLab_EventScript_SilverNews::
+	lockall
+	setvar VAR_TEMP_1, 0
+	setflag FLAG_DITTO_SAID_OAK_SILVER
+	call PalletTown_ProfessorOaksLab_EventScript_WalkUpToOak
+	msgbox PalletTown_ProfessorOaksLab_Text_DittoMtSilver, MSGBOX_DEFAULT
+	releaseall
+	end
 
 PalletTown_ProfessorOaksLab_EventScript_ArrivalScene::
 	lockall
@@ -1318,6 +1373,7 @@ PalletTown_ProfessorOaksLab_Text_AllMonTypesHaveStrongAndWeakPoints:
 	.string "All POKéMON types have strong and\n"
 	.string "weak points against others.$"
 
+@ Project Ditto: story thread
 PalletTown_ProfessorOaksLab_Text_OakWelcomeFromHoenn:
 	.string "OAK: Ah, you must be {PLAYER}!\n"
 	.string "Welcome to KANTO!\p"
@@ -1328,7 +1384,11 @@ PalletTown_ProfessorOaksLab_Text_OakWelcomeFromHoenn:
 	.string "traced to a buyer here in KANTO.\p"
 	.string "I'll keep my ears open for you.\p"
 	.string "But to find your way around KANTO,\n"
-	.string "you'll want a partner from here.$"
+	.string "you'll want a partner from here.\p"
+	.string "A buyer of stolen research will be\n"
+	.string "somewhere big.\p"
+	.string "The GYMS will take you to every city in\n"
+	.string "KANTO. Keep your eyes open as you go.$"
 
 PalletTown_ProfessorOaksLab_Text_OakWhatWasHisName:
 	.string "OAK: Ah, this is my grandson.\n"
@@ -1351,6 +1411,41 @@ PalletTown_ProfessorOaksLab_Text_OakLetMeSeeYourPokedex:
 PalletTown_ProfessorOaksLab_Text_RivalVictory::
 	.string "{KANTO_RIVAL}: Yeah!\n"
 	.string "Am I great or what?$"
+
+@ Project Ditto: story thread
+PalletTown_ProfessorOaksLab_Text_DittoNormanPhoned:
+	.string "OAK: {PLAYER}, NORMAN phoned from\n"
+	.string "HOENN.\p"
+	.string "The storms are worse than ever, and now\n"
+	.string "the sea is rising, too.\p"
+	.string "He thinks AQUA and MAGMA have switched\n"
+	.string "on those machines.$"
+
+@ Project Ditto: story thread
+PalletTown_ProfessorOaksLab_Text_DittoRoadBuried:
+	.string "He wants you home. The road from ROUTE\n"
+	.string "118 is still buried, though.$"
+
+@ Project Ditto: story thread
+PalletTown_ProfessorOaksLab_Text_DittoWantsYouHome:
+	.string "He wants you home.$"
+
+@ Project Ditto: story thread
+PalletTown_ProfessorOaksLab_Text_DittoDiglettMan:
+	.string "There's a man in DIGLETT'S CAVE who\n"
+	.string "studies how they DIG.\p"
+	.string "Talk to him at the south end, by\n"
+	.string "VERMILION, before you leave.$"
+
+@ Project Ditto: story thread
+PalletTown_ProfessorOaksLab_Text_DittoMtSilver:
+	.string "OAK: HOENN's CHAMPION as well!\p"
+	.string "There's one trainer who might still give\n"
+	.string "you trouble.\p"
+	.string "He went up MT. SILVER and never came\n"
+	.string "down.\p"
+	.string "The guard west of VIRIDIAN will let you\n"
+	.string "through now.$"
 
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for PalletTown_ProfessorOaksLab, translated by tools/ditto/import_frlg_events.py.

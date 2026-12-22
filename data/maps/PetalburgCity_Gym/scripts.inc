@@ -101,6 +101,16 @@ PetalburgCity_Gym_Movement_WallyExitGym:
 PetalburgCity_Gym_EventScript_Norman::
 	lock
 	faceplayer
+@ Project Ditto: story thread, said once on the way home, until the storm path is cleared
+	goto_if_unset FLAG_DITTO_RETURNED_TO_HOENN, PetalburgCity_Gym_EventScript_NormanUsual
+	goto_if_set FLAG_DITTO_EAST_HOENN_OPEN, PetalburgCity_Gym_EventScript_NormanUsual
+	goto_if_set FLAG_DITTO_SAID_NORMAN_HOME, PetalburgCity_Gym_EventScript_NormanUsual
+	msgbox PetalburgCity_Gym_Text_DittoWelcomeHome, MSGBOX_DEFAULT
+	setflag FLAG_DITTO_SAID_NORMAN_HOME
+	release
+	end
+
+PetalburgCity_Gym_EventScript_NormanUsual::
 	switch VAR_PETALBURG_GYM_STATE
 	case 2, PetalburgCity_Gym_EventScript_NormanNoBadges
 	case 3, PetalburgCity_Gym_EventScript_NormanOneBadge
@@ -1608,3 +1618,12 @@ PetalburgCity_Gym_Text_NormanRematchNeedTwoMons:
 	.string "Sorry, but you'll have to come back\n"
 	.string "with at least two POKéMON.$"
 
+@ Project Ditto: story thread
+PetalburgCity_Gym_Text_DittoWelcomeHome:
+	.string "DAD: {PLAYER}! You're back!\p"
+	.string "BIRCH and OAK told me everything.\n"
+	.string "KANTO, JOHTO… I'm proud of you.\p"
+	.string "But HOENN needs you now.\p"
+	.string "The WEATHER INSTITUTE past ROUTE 118\n"
+	.string "has stopped answering.\p"
+	.string "Clear the road north, and be careful.$"

@@ -116,12 +116,16 @@ ViridianCity_Gym_Text_ReceivedBadge:
 	.string "{PLAYER} received the EARTHBADGE\n"
 	.string "from GIOVANNI.$"
 
+@ Project Ditto: story thread
 ViridianCity_Gym_Text_GiovanniPostBattle:
 	.string "Having lost in this fashion, \n"
 	.string "I can't face my followers.\l"
 	.string "I have betrayed their trust.\p"
 	.string "As of today, TEAM ROCKET is\n"
 	.string "finished forever!\p"
+	.string "The machines are in HOENN, and I can't\n"
+	.string "call them back.\p"
+	.string "That is for you to settle now.\p"
 	.string "As for myself, I shall dedicate\n"
 	.string "my life to training again.\p"
 	.string "Let us meet again someday!\n"

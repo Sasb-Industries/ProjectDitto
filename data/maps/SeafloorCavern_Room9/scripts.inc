@@ -264,13 +264,17 @@ SeafloorCavern_Room9_Text_ArchieWhatRainingTooHard:
 	.string "Hold your position and monitor\n"
 	.string "the situation!$"
 
+@ Project Ditto: story thread
 SeafloorCavern_Room9_Text_ArchieWhyDidKyogreDisappear:
 	.string "ARCHIE: There's something wrong…\p"
 	.string "The RED ORB is supposed to awaken\n"
 	.string "and control KYOGRE…\p"
 	.string "But… Why?\n"
 	.string "Why did KYOGRE disappear?\p"
-	.string "Why?!$"
+	.string "Why?!\p"
+	.string "The machine won't stop!\p"
+	.string "TEAM ROCKET never told us it couldn't\n"
+	.string "be switched off!$"
 
 SeafloorCavern_Room9_Text_MaxieWhatHaveYouWrought:
 	.string "MAXIE: What have you wrought?\p"
