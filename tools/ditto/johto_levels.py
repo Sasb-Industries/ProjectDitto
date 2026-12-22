@@ -104,6 +104,14 @@ GYM_MAPS = {
 }
 
 
+# The Radio Tower and Goldenrod Underground takeover (Sasha, 2026-12-21): the Rockets there are at
+# 65-70, although the maps belong to the whitney stage. Grunts are scaled into this band by their
+# Crystal levels; the executives are set in tools/ditto/johto_trainer_teams.py (68-70).
+TAKEOVER_GRUNT_RANGE = (65, 68)
+TAKEOVER_GRUNTS = tuple(f"GRUNTM_{n}" for n in (3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 14, 15, 24, 25)) \
+    + tuple(f"GRUNTF_{n}" for n in (2, 3, 4))
+
+
 def stage_of(map_name):
     """The stage of a Johto map (folder name in data/maps). KeyError if it has none."""
     if map_name in GYM_MAPS:
