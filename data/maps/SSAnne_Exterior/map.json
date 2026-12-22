@@ -83,7 +83,43 @@
   "coord_events": [
     {
       "type": "trigger",
-      "x": 52,
+      "x": 47,
+      "y": 2,
+      "elevation": 0,
+      "var": "VAR_TEMP_D",
+      "var_value": "0",
+      "script": "SSAnne_Exterior_EventScript_MewGlimpse"
+    },
+    {
+      "type": "trigger",
+      "x": 48,
+      "y": 2,
+      "elevation": 0,
+      "var": "VAR_TEMP_D",
+      "var_value": "0",
+      "script": "SSAnne_Exterior_EventScript_MewGlimpse"
+    },
+    {
+      "type": "trigger",
+      "x": 49,
+      "y": 2,
+      "elevation": 0,
+      "var": "VAR_TEMP_D",
+      "var_value": "0",
+      "script": "SSAnne_Exterior_EventScript_MewGlimpse"
+    },
+    {
+      "type": "trigger",
+      "x": 50,
+      "y": 2,
+      "elevation": 0,
+      "var": "VAR_TEMP_D",
+      "var_value": "0",
+      "script": "SSAnne_Exterior_EventScript_MewGlimpse"
+    },
+    {
+      "type": "trigger",
+      "x": 51,
       "y": 2,
       "elevation": 0,
       "var": "VAR_TEMP_D",
@@ -93,6 +129,114 @@
     {
       "type": "trigger",
       "x": 52,
+      "y": 2,
+      "elevation": 0,
+      "var": "VAR_TEMP_D",
+      "var_value": "0",
+      "script": "SSAnne_Exterior_EventScript_MewGlimpse"
+    },
+    {
+      "type": "trigger",
+      "x": 53,
+      "y": 2,
+      "elevation": 0,
+      "var": "VAR_TEMP_D",
+      "var_value": "0",
+      "script": "SSAnne_Exterior_EventScript_MewGlimpse"
+    },
+    {
+      "type": "trigger",
+      "x": 54,
+      "y": 2,
+      "elevation": 0,
+      "var": "VAR_TEMP_D",
+      "var_value": "0",
+      "script": "SSAnne_Exterior_EventScript_MewGlimpse"
+    },
+    {
+      "type": "trigger",
+      "x": 58,
+      "y": 2,
+      "elevation": 0,
+      "var": "VAR_TEMP_D",
+      "var_value": "0",
+      "script": "SSAnne_Exterior_EventScript_MewGlimpse"
+    },
+    {
+      "type": "trigger",
+      "x": 47,
+      "y": 3,
+      "elevation": 0,
+      "var": "VAR_TEMP_D",
+      "var_value": "0",
+      "script": "SSAnne_Exterior_EventScript_MewGlimpse"
+    },
+    {
+      "type": "trigger",
+      "x": 48,
+      "y": 3,
+      "elevation": 0,
+      "var": "VAR_TEMP_D",
+      "var_value": "0",
+      "script": "SSAnne_Exterior_EventScript_MewGlimpse"
+    },
+    {
+      "type": "trigger",
+      "x": 49,
+      "y": 3,
+      "elevation": 0,
+      "var": "VAR_TEMP_D",
+      "var_value": "0",
+      "script": "SSAnne_Exterior_EventScript_MewGlimpse"
+    },
+    {
+      "type": "trigger",
+      "x": 50,
+      "y": 3,
+      "elevation": 0,
+      "var": "VAR_TEMP_D",
+      "var_value": "0",
+      "script": "SSAnne_Exterior_EventScript_MewGlimpse"
+    },
+    {
+      "type": "trigger",
+      "x": 51,
+      "y": 3,
+      "elevation": 0,
+      "var": "VAR_TEMP_D",
+      "var_value": "0",
+      "script": "SSAnne_Exterior_EventScript_MewGlimpse"
+    },
+    {
+      "type": "trigger",
+      "x": 52,
+      "y": 3,
+      "elevation": 0,
+      "var": "VAR_TEMP_D",
+      "var_value": "0",
+      "script": "SSAnne_Exterior_EventScript_MewGlimpse"
+    },
+    {
+      "type": "trigger",
+      "x": 53,
+      "y": 3,
+      "elevation": 0,
+      "var": "VAR_TEMP_D",
+      "var_value": "0",
+      "script": "SSAnne_Exterior_EventScript_MewGlimpse"
+    },
+    {
+      "type": "trigger",
+      "x": 54,
+      "y": 3,
+      "elevation": 0,
+      "var": "VAR_TEMP_D",
+      "var_value": "0",
+      "script": "SSAnne_Exterior_EventScript_MewGlimpse"
+    },
+    {
+      "type": "trigger",
+      "x": 58,
       "y": 3,
       "elevation": 0,
       "var": "VAR_TEMP_D",

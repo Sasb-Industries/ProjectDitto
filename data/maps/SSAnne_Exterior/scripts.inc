@@ -84,10 +84,19 @@ SSAnne_Exterior_Movement_WalkDown:
 SSAnne_Exterior_EventScript_MewGlimpse::
 	lockall
 	goto_if_set FLAG_DITTO_MEW_SEEN_KANTO, DittoMew_EventScript_NoGlimpse
-	setvar VAR_0x8004, 54
+	@ By the truck, or on the far side of the player if they are already there.
+	getplayerxy VAR_0x8004, VAR_0x8005
 	setvar VAR_0x8005, 2
+	goto_if_ge VAR_0x8004, 53, SSAnne_Exterior_EventScript_MewWest
+	setvar VAR_0x8004, 54
+SSAnne_Exterior_EventScript_MewShow::
 	setvar VAR_0x8006, LOCALID_DITTO_MEW_KANTO
 	call DittoMew_EventScript_Glimpse
 	setflag FLAG_DITTO_MEW_SEEN_KANTO
 	goto DittoMew_EventScript_NoGlimpse
+	end
+
+SSAnne_Exterior_EventScript_MewWest::
+	setvar VAR_0x8004, 49
+	goto SSAnne_Exterior_EventScript_MewShow
 	end
