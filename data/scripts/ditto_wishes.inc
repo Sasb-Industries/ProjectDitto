@@ -720,8 +720,8 @@ DittoWish_Text_Kid_Answer:
 	.string "{PLAYER} handed over the answer.\p"
 	.string "…\p"
 	.string "My friend remembers me! And they\n"
-	.string "say the KECLEON on the bridge\l"
-	.string "should say hello to me!$"
+	.string "want me to say hello to the\l"
+	.string "KECLEON for them!$"
 
 DittoWish_Text_Kid_Thanks:
 	.string "I keep the letter under my pillow.\n"
