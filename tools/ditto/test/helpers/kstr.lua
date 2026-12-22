@@ -116,7 +116,7 @@ end
 -- full: nil, "party" (to the PC) or "boxes" (no room at all the first time).
 function kstrJohtoRun(tag, choice, eggSpecies, thirdSpecies, full)
     kstrJohtoStart(choice, full == "party" and 4 or 2)
-    if full then kstrFillParty() end
+    if full then kstrFillParty(); kincFill() end -- the incubator takes eggs first (tests/kinc_*.lua)
     if full == "boxes" then kstrFillBoxes() end
     local n = kstrCount()
     local function den(talk)
@@ -174,7 +174,7 @@ local LAB = "MAP_LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB"
 function kstrHoennRun(tag, choice, eggSpecies, thirdSpecies, full, dexState)
     kstrHoennStart(choice, dexState)
     local lab = C.MAP_LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB
-    if full then kstrFillParty() end
+    if full then kstrFillParty(); kincFill() end -- the incubator takes eggs first (tests/kinc_*.lua)
     if full == "boxes" then kstrFillBoxes() end
     local n = kstrCount()
     if dexState == 1 then

@@ -176,3 +176,8 @@ function kincTickSoon() emu:write8(emu:read32(SYM.gSaveBlock1Ptr) + emu:read32(s
 function kincStep(key)
     step(key); wait(10)
 end
+
+-- Fills the incubator (with copies of party Pokemon 1), so that eggs given by scripts go past it.
+function kincFill()
+    for slot = 1, 6 do kincPlace(slot, 1) end
+end
