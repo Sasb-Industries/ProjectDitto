@@ -210,7 +210,7 @@ One shared incubator for six eggs (`src/ditto_incubator.c`, `data/scripts/ditto_
 
 - Cable trades and battles work between two copies of this game only: `DITTO_LINK_VERSION` (`include/constants/ditto_link.h`) and a data fingerprint made on every build (`tools/ditto/link_fingerprint.py`) must match. Raise the version by hand for a change that matters to a link but is outside the fingerprinted files. Contests, the blender, minigames and the Frontier's link rooms are closed. Johto's attendant is a shared-label object on the 11 Centers' ground floor. Tests for two emulated consoles: `tools/ditto/test/link/` (not run by `run.py`); real hardware is untested, steps in `docs/ditto/link_test.md`.
 - Beds let the player sleep from 18:00 to 3:59 until 8:00 (`data/scripts/ditto_bed.inc`; `VAR_DITTO_SLEPT_DAYS` keeps the weekday right). Union Cave's Friday Lapras has perfect IVs and EVs. SILVER battles in the Dragon's Den daily after badge 8 until his egg is taken, then Tuesday, Thursday and Saturday. The Hoenn rival's last battle is at Victory Road 1F (30-32, 11). Cerulean Cave's guard needs Indigo and `FLAG_DITTO_SAPPHIRE_DELIVERED`; Articuno no longer matters. Tests `ksml_*`.
-- Fairy is type 18 with Gen 6's chart (`python3 tools/ditto/check_type_chart.py` checks it); the five Fairy moves are in, with later games' learnsets written from memory. Tests `kfry_*`.
+- Fairy is type 18 with Gen 6's chart (`python3 tools/ditto/check_type_chart.py` checks it); the five Fairy moves are in, with later games' TM lists (checked 2026-12-22); level-up Fairy moves stay on the Fairy species. `check_trainer_moves.py` lists trainer moves a species cannot learn; only Emerald's and FireRed's own remain. Tests `kfry_*`.
 
 ## Bag and move sources
 

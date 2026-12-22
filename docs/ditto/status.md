@@ -35,7 +35,7 @@ Sasha's usage was running out, so the running work was closed out. How to go on:
    |---|---|
    | `story-thread` | The lines that tie the regions together, `story_thread.md` (flags 493-499) |
    | `safari` | Fuchsia's Safari Game: finished, merged into `merge20`, waits for the next full test run |
-   | `move-facts` | Learnsets written from memory checked against a source, impossible trainer moves |
+   | `move-facts` | Learnsets checked against a source, impossible trainer moves fixed: finished, merged into `merge20`, same test run |
    | `release-build` | `make release`, bigger pockets, save-layout check: finished, merged into `merge20`, waits for the next full test run |
 
 6. **How the lead works:** one agent per piece, each in its own worktree and branch, Sonnet at low effort, at most six; rules for them in [agent_rules.md](agent_rules.md). Merge each into a new `mergeN`, build, run its tests, look at the screenshots (`tools/ditto/lead/shots.py <dir> <out.png> <prefix>`), run the full suite, merge into `kanto-first-visit`, update docs, push. Ask Sasha before merging into `main`. **After every batch** run `python3 tools/ditto/lead/agent_cost.py --markdown > docs/ditto/agent_costs.md` and put each agent's cost in its case-study row: Sasha wants costs tracked, the lead's included. If it cannot be measured, tell Sasha.
@@ -57,8 +57,6 @@ What stands between here and Sasha's first real playthrough:
 - Cosmetic: many Johto people and all Johto trainer pictures are stand-ins; no door animations in Kanto; the player does not spin on spinner tiles.
 - FireRed's Vs. Seeker and Fame Checker, and the link minigames, are left out on purpose.
 - Levels in all three regions, and most boss teams, are first drafts to be judged by playing. `check_level_curve.py` only estimates.
-- The Rock Climb learners and the Fairy learnsets were written from memory and need checking against a source.
-- DIANNE's Lanturn knows Earthquake, which it cannot learn.
 - Test helper: `beaten()` in `helpers/hoenn.lua` sets the wrong flag for trainer ids from 864 up; use `ktrFlag()`.
 
 A player's build is `make release`: it leaves out the ROUTE TESTER in Littleroot Town and the test hooks.

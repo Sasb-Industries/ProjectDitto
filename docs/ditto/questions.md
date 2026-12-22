@@ -28,6 +28,9 @@ Questions 29-88 are answered or tabled; the answers are in design.md. Read as ag
 - Mew: glimpsed at Vermilion's truck, the Lake of Rage and Mt. Pyre's summit, in any order; met on Faraway Island at level 85; it comes back if it flees or faints. The pale stones hide a MOON STONE (Mt. Moon), LEFTOVERS (Ilex Forest) and a PP MAX (Petalburg Woods). The Mt. Moon tutor teaches MOONLIGHT to moon-like Pokémon only (the Clefairy, Jigglypuff, Nidoran, Oddish, Exeggcute and Skitty families, Umbreon, Dustox, Volbeat, Illumise, Sableye, Lunatone).
 - Trainer Tower is level 74 throughout, with FireRed's four prizes, once each: Up-Grade, Dragon Scale, Metal Coat, King's Rock.
 
+- Who can learn ROCK CLIMB now follows Gen 4's own list (63 species; it had been written from memory). Charizard and Linoone can no longer learn it; the other fully grown starters can.
+- The bag has spare slots (key items 53, TMs 78, balls 24), because pocket sizes cannot change once a real playthrough has started.
+
 **Bring up again BEFORE Sasha starts the real playthrough:**
 
 79. Navel Rock: who or what is there. Sasha will say when ready to discuss it.
