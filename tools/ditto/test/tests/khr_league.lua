@@ -31,7 +31,9 @@ test(function()
         khrShot(r[3])
     end
     clearparty()
-    givemon(C.SPECIES_RAYQUAZA, 100, C.MOVE_DRAGON_CLAW, C.MOVE_FLY, C.MOVE_CUT, C.MOVE_ROCK_SMASH)
+    -- Mewtwo, not a Dragon: a critical Blizzard from WALLACE's WAILORD knocked Rayquaza out
+    -- whatever its HP was set to.
+    givemon(C.SPECIES_MEWTWO, 100, C.MOVE_THUNDERBOLT, C.MOVE_FLY, C.MOVE_CUT, C.MOVE_ROCK_SMASH)
     pcall(warp, C.MAP_EVER_GRANDE_CITY_CHAMPIONS_ROOM, 6, 12) -- the room script takes over at once
     local shots = 0
     local hof = false

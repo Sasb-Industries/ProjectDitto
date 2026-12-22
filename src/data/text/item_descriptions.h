@@ -1201,8 +1201,8 @@ static const u8 sTM15Desc[] = _(
 
 static const u8 sTM16Desc[] = _(
     "Creates a wall of\n"
-    "light that lowers\n"
-    "SP. ATK damage.");
+    "light that weakens\n"
+    "special attacks.");
 
 static const u8 sTM17Desc[] = _(
     "Negates all damage,\n"

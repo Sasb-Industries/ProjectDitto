@@ -3656,6 +3656,10 @@ static void PrintMovePowerAndAccuracy(u16 moveIndex)
 
         PrintTextOnWindow(PSS_LABEL_WINDOW_MOVES_POWER_ACC, text, 53, 1, 0, 0);
 
+        // Project Ditto: the move's category, between "POWER" and its number
+        FillWindowPixelRect(PSS_LABEL_WINDOW_MOVES_POWER_ACC, PIXEL_FILL(0), 33, 0, 20, 16);
+        AddTextPrinterParameterized4(PSS_LABEL_WINDOW_MOVES_POWER_ACC, FONT_SMALL, 34, 2, 0, 0, sTextColors[0], 0, gMoveCategoryNames[gBattleMoves[moveIndex].category]);
+
         if (gBattleMoves[moveIndex].accuracy == 0)
         {
             text = gText_ThreeDashes;
