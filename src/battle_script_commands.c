@@ -10015,7 +10015,7 @@ static void Cmd_handleballthrow(void)
         }
         else if (gLastUsedItem == ITEM_SAFARI_BALL && gDittoBugContestBattle)
         {
-            ballMultiplier = 10; // Project Ditto: a PARK BALL works like a POKé BALL (Crystal)
+            ballMultiplier = 15; // Project Ditto: a PARK BALL is as good as a GREAT BALL (Crystal's ParkBallMultiplier)
         }
         else
         {

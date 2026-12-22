@@ -247,15 +247,24 @@ void DittoBugContestStartBattle(void)
 // Called when a contest battle ends, on every exit (before anything else reads the party).
 void DittoBugContestEndBattle(void)
 {
-    u8 i;
+    struct Pokemon shedinja;
+    u8 i, count;
 
     if (!gDittoBugContestBattle)
         return;
     gDittoBugContestBattle = FALSE;
     sEntrantRest[sEntrantSlot] = gPlayerParty[0]; // its HP, experience and level from the battle
+    // A NINCADA that evolved after the battle left its SHEDINJA in the empty slot 1: keep it if the
+    // real party has a free slot (vanilla's rule).
+    shedinja = gPlayerParty[1];
     for (i = 0; i < PARTY_SIZE; i++)
         gPlayerParty[i] = sEntrantRest[i];
-    CalculatePlayerPartyCount();
+    count = CalculatePlayerPartyCount();
+    if (GetMonData(&shedinja, MON_DATA_SPECIES) != SPECIES_NONE && count < PARTY_SIZE)
+    {
+        gPlayerParty[count] = shedinja;
+        CalculatePlayerPartyCount();
+    }
 }
 
 const u8 *DittoBugContestAfterBattleScript(void)
