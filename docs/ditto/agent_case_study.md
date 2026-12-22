@@ -93,6 +93,9 @@ One row per task. "First pass" means merged without the lead changing the worker
 | MN | Sonnet, low | S4 | Town Map item, Pokédex times and regions, Kurt's balls | 72 | n/m | yes | none | merged; found spare bits, so no save space; both together 320/320 |
 | KA | Sonnet, low | S4 | Sasha's Kanto answers: Day-Care, evolution rule, tutors, shop | 83 | n/m | yes | none | merged; used 84 save bytes where 140 were expected |
 | JA | Sonnet, low | S4 | Sasha's Johto answers: beasts, returning legendaries, levels, tutor, trees | 146 | n/m | yes | two scientists' levels; its tutor used the same move numbers as KA's, caught at the merge | merged; both together 335/335 |
+| HR | Sonnet, low | S5 | Late Hoenn: levels, story order, League doors, five families | 148 | n/m | yes | none | merged; found that the finale could be skipped |
+| GC | Sonnet, low | S4 | Route checkers for Sevii, the Kanto return and Johto | 88 | n/m | yes | none | merged; proved a permanent lock-in and a lift with no exit |
+| MY | Sonnet, low | S4 | Deoxys's maze and puzzle, the second Lati | 102 | n/m | yes | the 386 checker did not know the Lati route | merged; the three together 355/355 |
 
 Costs marked n/m were not measured (2026-12-20 onward, Johto: the lead is Fable 5.2).
 

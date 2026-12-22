@@ -444,6 +444,14 @@ bool32 DittoGetRegionMapBox(u8 regionType, mapsec_u16_t mapSecId, u16 *x, u16 *y
     return TRUE;
 }
 
+// The screen tile of one cell of a region's grid (for places the picture has no name box for).
+void DittoGetRegionMapCell(u8 regionType, u16 cellX, u16 cellY, u16 *x, u16 *y)
+{
+    sRegionMapType = regionType;
+    *x = sRegionDef->xMin + cellX;
+    *y = sRegionDef->yMin + cellY;
+}
+
 // Marks a town as visited (and so a Fly destination) when its map loads. Emerald does this in
 // each town's OnTransition script; here one table does it for Kanto and Johto, so the maps'
 // generated scripts need no edits. Called from RunOnTransitionMapScript.

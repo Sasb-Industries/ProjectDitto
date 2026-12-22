@@ -1,0 +1,10932 @@
+{
+ "parties": {
+  "sParty_Aaron": [
+   {
+    "lvl": 34,
+    "moves": [
+     "MOVE_DRAGON_BREATH",
+     "MOVE_HEADBUTT",
+     "MOVE_FOCUS_ENERGY",
+     "MOVE_EMBER"
+    ],
+    "species": "SPECIES_BAGON"
+   }
+  ],
+  "sParty_Aidan": [
+   {
+    "lvl": 32,
+    "moves": null,
+    "species": "SPECIES_SWELLOW"
+   },
+   {
+    "lvl": 32,
+    "moves": null,
+    "species": "SPECIES_SKARMORY"
+   }
+  ],
+  "sParty_Albert": [
+   {
+    "lvl": 43,
+    "moves": null,
+    "species": "SPECIES_MAGNETON"
+   },
+   {
+    "lvl": 43,
+    "moves": null,
+    "species": "SPECIES_MUK"
+   }
+  ],
+  "sParty_Alberto": [
+   {
+    "lvl": 30,
+    "moves": null,
+    "species": "SPECIES_PELIPPER"
+   },
+   {
+    "lvl": 30,
+    "moves": null,
+    "species": "SPECIES_XATU"
+   }
+  ],
+  "sParty_Alex": [
+   {
+    "lvl": 33,
+    "moves": null,
+    "species": "SPECIES_NATU"
+   },
+   {
+    "lvl": 33,
+    "moves": null,
+    "species": "SPECIES_SWELLOW"
+   }
+  ],
+  "sParty_Alexa": [
+   {
+    "lvl": 34,
+    "moves": null,
+    "species": "SPECIES_GLOOM"
+   },
+   {
+    "lvl": 34,
+    "moves": null,
+    "species": "SPECIES_AZUMARILL"
+   }
+  ],
+  "sParty_Alexis": [
+   {
+    "lvl": 41,
+    "moves": null,
+    "species": "SPECIES_KIRLIA"
+   },
+   {
+    "lvl": 41,
+    "moves": null,
+    "species": "SPECIES_XATU"
+   }
+  ],
+  "sParty_Allison": [
+   {
+    "lvl": 27,
+    "moves": null,
+    "species": "SPECIES_WINGULL"
+   },
+   {
+    "lvl": 33,
+    "moves": null,
+    "species": "SPECIES_STARYU"
+   }
+  ],
+  "sParty_Alvaro": [
+   {
+    "lvl": 41,
+    "moves": null,
+    "species": "SPECIES_BANETTE"
+   },
+   {
+    "lvl": 41,
+    "moves": null,
+    "species": "SPECIES_KADABRA"
+   }
+  ],
+  "sParty_Andrea": [
+   {
+    "lvl": 40,
+    "moves": null,
+    "species": "SPECIES_LUVDISC"
+   }
+  ],
+  "sParty_Angelica": [
+   {
+    "lvl": 30,
+    "moves": [
+     "MOVE_RAIN_DANCE",
+     "MOVE_WEATHER_BALL",
+     "MOVE_THUNDER",
+     "MOVE_WATER_PULSE"
+    ],
+    "species": "SPECIES_CASTFORM"
+   }
+  ],
+  "sParty_Annika": [
+   {
+    "lvl": 39,
+    "moves": [
+     "MOVE_FLAIL",
+     "MOVE_WATER_PULSE",
+     "MOVE_RETURN",
+     "MOVE_ATTRACT"
+    ],
+    "species": "SPECIES_FEEBAS"
+   },
+   {
+    "lvl": 39,
+    "moves": [
+     "MOVE_FLAIL",
+     "MOVE_WATER_PULSE",
+     "MOVE_RETURN",
+     "MOVE_ATTRACT"
+    ],
+    "species": "SPECIES_FEEBAS"
+   }
+  ],
+  "sParty_Archie": [
+   {
+    "lvl": 41,
+    "moves": null,
+    "species": "SPECIES_MIGHTYENA"
+   },
+   {
+    "lvl": 41,
+    "moves": null,
+    "species": "SPECIES_CROBAT"
+   },
+   {
+    "lvl": 43,
+    "moves": null,
+    "species": "SPECIES_SHARPEDO"
+   }
+  ],
+  "sParty_Ashley": [
+   {
+    "lvl": 27,
+    "moves": null,
+    "species": "SPECIES_SWABLU"
+   },
+   {
+    "lvl": 27,
+    "moves": null,
+    "species": "SPECIES_SWABLU"
+   },
+   {
+    "lvl": 27,
+    "moves": null,
+    "species": "SPECIES_SWABLU"
+   }
+  ],
+  "sParty_Athena": [
+   {
+    "lvl": 32,
+    "moves": [
+     "MOVE_THUNDER",
+     "MOVE_THUNDER_WAVE",
+     "MOVE_QUICK_ATTACK",
+     "MOVE_NONE"
+    ],
+    "species": "SPECIES_MANECTRIC"
+   },
+   {
+    "lvl": 32,
+    "moves": [
+     "MOVE_SURF",
+     "MOVE_THIEF",
+     "MOVE_NONE",
+     "MOVE_NONE"
+    ],
+    "species": "SPECIES_LINOONE"
+   }
+  ],
+  "sParty_Atsushi": [
+   {
+    "lvl": 32,
+    "moves": null,
+    "species": "SPECIES_HARIYAMA"
+   }
+  ],
+  "sParty_Auron": [
+   {
+    "lvl": 33,
+    "moves": null,
+    "species": "SPECIES_MANECTRIC"
+   },
+   {
+    "lvl": 33,
+    "moves": null,
+    "species": "SPECIES_MACHAMP"
+   }
+  ],
+  "sParty_Barry": [
+   {
+    "lvl": 34,
+    "moves": null,
+    "species": "SPECIES_GYARADOS"
+   }
+  ],
+  "sParty_Beck": [
+   {
+    "lvl": 34,
+    "moves": null,
+    "species": "SPECIES_TROPIUS"
+   }
+  ],
+  "sParty_Benny": [
+   {
+    "lvl": 36,
+    "moves": null,
+    "species": "SPECIES_SWELLOW"
+   },
+   {
+    "lvl": 36,
+    "moves": null,
+    "species": "SPECIES_PELIPPER"
+   },
+   {
+    "lvl": 36,
+    "moves": null,
+    "species": "SPECIES_XATU"
+   }
+  ],
+  "sParty_Bethany": [
+   {
+    "lvl": 35,
+    "moves": null,
+    "species": "SPECIES_AZURILL"
+   },
+   {
+    "lvl": 37,
+    "moves": null,
+    "species": "SPECIES_MARILL"
+   },
+   {
+    "lvl": 39,
+    "moves": null,
+    "species": "SPECIES_AZUMARILL"
+   }
+  ],
+  "sParty_Blake": [
+   {
+    "lvl": 36,
+    "moves": null,
+    "species": "SPECIES_GIRAFARIG"
+   }
+  ],
+  "sParty_Braxton": [
+   {
+    "lvl": 28,
+    "moves": [
+     "MOVE_FOCUS_ENERGY",
+     "MOVE_QUICK_ATTACK",
+     "MOVE_WING_ATTACK",
+     "MOVE_ENDEAVOR"
+    ],
+    "species": "SPECIES_SWELLOW"
+   },
+   {
+    "lvl": 28,
+    "moves": [
+     "MOVE_BITE",
+     "MOVE_DIG",
+     "MOVE_FAINT_ATTACK",
+     "MOVE_SAND_TOMB"
+    ],
+    "species": "SPECIES_TRAPINCH"
+   },
+   {
+    "lvl": 28,
+    "moves": [
+     "MOVE_ROLLOUT",
+     "MOVE_WHIRLPOOL",
+     "MOVE_ASTONISH",
+     "MOVE_WATER_PULSE"
+    ],
+    "species": "SPECIES_WAILMER"
+   },
+   {
+    "lvl": 28,
+    "moves": [
+     "MOVE_THUNDERBOLT",
+     "MOVE_SUPERSONIC",
+     "MOVE_THUNDER_WAVE",
+     "MOVE_SONIC_BOOM"
+    ],
+    "species": "SPECIES_MAGNETON"
+   },
+   {
+    "lvl": 28,
+    "moves": [
+     "MOVE_GIGA_DRAIN",
+     "MOVE_FAINT_ATTACK",
+     "MOVE_DOUBLE_TEAM",
+     "MOVE_SWAGGER"
+    ],
+    "species": "SPECIES_SHIFTRY"
+   }
+  ],
+  "sParty_Brenda": [
+   {
+    "lvl": 34,
+    "moves": null,
+    "species": "SPECIES_GOLDEEN"
+   }
+  ],
+  "sParty_BrendanLilycoveMudkip": [
+   {
+    "lvl": 31,
+    "moves": null,
+    "species": "SPECIES_TROPIUS"
+   },
+   {
+    "lvl": 32,
+    "moves": null,
+    "species": "SPECIES_SLUGMA"
+   },
+   {
+    "lvl": 32,
+    "moves": null,
+    "species": "SPECIES_PELIPPER"
+   },
+   {
+    "lvl": 34,
+    "moves": null,
+    "species": "SPECIES_GROVYLE"
+   }
+  ],
+  "sParty_BrendanLilycoveTorchic": [
+   {
+    "lvl": 31,
+    "moves": null,
+    "species": "SPECIES_TROPIUS"
+   },
+   {
+    "lvl": 32,
+    "moves": null,
+    "species": "SPECIES_LUDICOLO"
+   },
+   {
+    "lvl": 32,
+    "moves": null,
+    "species": "SPECIES_SLUGMA"
+   },
+   {
+    "lvl": 34,
+    "moves": null,
+    "species": "SPECIES_MARSHTOMP"
+   }
+  ],
+  "sParty_BrendanLilycoveTreecko": [
+   {
+    "lvl": 31,
+    "moves": null,
+    "species": "SPECIES_TROPIUS"
+   },
+   {
+    "lvl": 32,
+    "moves": null,
+    "species": "SPECIES_PELIPPER"
+   },
+   {
+    "lvl": 32,
+    "moves": null,
+    "species": "SPECIES_LUDICOLO"
+   },
+   {
+    "lvl": 34,
+    "moves": null,
+    "species": "SPECIES_COMBUSKEN"
+   }
+  ],
+  "sParty_BrendanRoute119Mudkip": [
+   {
+    "lvl": 29,
+    "moves": null,
+    "species": "SPECIES_SLUGMA"
+   },
+   {
+    "lvl": 29,
+    "moves": null,
+    "species": "SPECIES_PELIPPER"
+   },
+   {
+    "lvl": 31,
+    "moves": null,
+    "species": "SPECIES_GROVYLE"
+   }
+  ],
+  "sParty_BrendanRoute119Torchic": [
+   {
+    "lvl": 29,
+    "moves": null,
+    "species": "SPECIES_LOMBRE"
+   },
+   {
+    "lvl": 29,
+    "moves": null,
+    "species": "SPECIES_SLUGMA"
+   },
+   {
+    "lvl": 31,
+    "moves": null,
+    "species": "SPECIES_MARSHTOMP"
+   }
+  ],
+  "sParty_BrendanRoute119Treecko": [
+   {
+    "lvl": 29,
+    "moves": null,
+    "species": "SPECIES_PELIPPER"
+   },
+   {
+    "lvl": 29,
+    "moves": null,
+    "species": "SPECIES_LOMBRE"
+   },
+   {
+    "lvl": 31,
+    "moves": null,
+    "species": "SPECIES_COMBUSKEN"
+   }
+  ],
+  "sParty_Brent": [
+   {
+    "lvl": 26,
+    "moves": null,
+    "species": "SPECIES_SURSKIT"
+   }
+  ],
+  "sParty_Brianna": [
+   {
+    "lvl": 40,
+    "moves": null,
+    "species": "SPECIES_SEAKING"
+   }
+  ],
+  "sParty_Bridget": [
+   {
+    "lvl": 40,
+    "moves": null,
+    "species": "SPECIES_AZUMARILL"
+   }
+  ],
+  "sParty_Cale": [
+   {
+    "lvl": 29,
+    "moves": null,
+    "species": "SPECIES_DUSTOX"
+   },
+   {
+    "lvl": 29,
+    "moves": null,
+    "species": "SPECIES_BEAUTIFLY"
+   }
+  ],
+  "sParty_Callie": [
+   {
+    "lvl": 28,
+    "moves": null,
+    "species": "SPECIES_MEDITITE"
+   },
+   {
+    "lvl": 28,
+    "moves": null,
+    "species": "SPECIES_MAKUHITA"
+   }
+  ],
+  "sParty_Camden": [
+   {
+    "lvl": 33,
+    "moves": null,
+    "species": "SPECIES_STARYU"
+   },
+   {
+    "lvl": 33,
+    "moves": null,
+    "species": "SPECIES_STARYU"
+   }
+  ],
+  "sParty_Cameron1": [
+   {
+    "lvl": 31,
+    "moves": null,
+    "species": "SPECIES_SOLROCK"
+   }
+  ],
+  "sParty_Cameron2": [
+   {
+    "lvl": 33,
+    "moves": null,
+    "species": "SPECIES_KADABRA"
+   },
+   {
+    "lvl": 33,
+    "moves": null,
+    "species": "SPECIES_SOLROCK"
+   }
+  ],
+  "sParty_Cameron3": [
+   {
+    "lvl": 38,
+    "moves": null,
+    "species": "SPECIES_KADABRA"
+   },
+   {
+    "lvl": 38,
+    "moves": null,
+    "species": "SPECIES_SOLROCK"
+   }
+  ],
+  "sParty_Cameron4": [
+   {
+    "lvl": 41,
+    "moves": null,
+    "species": "SPECIES_KADABRA"
+   },
+   {
+    "lvl": 41,
+    "moves": null,
+    "species": "SPECIES_SOLROCK"
+   }
+  ],
+  "sParty_Cameron5": [
+   {
+    "lvl": 45,
+    "moves": null,
+    "species": "SPECIES_SOLROCK"
+   },
+   {
+    "lvl": 45,
+    "moves": null,
+    "species": "SPECIES_ALAKAZAM"
+   }
+  ],
+  "sParty_Carlee": [
+   {
+    "lvl": 35,
+    "moves": null,
+    "species": "SPECIES_SEAKING"
+   }
+  ],
+  "sParty_Caroline": [
+   {
+    "lvl": 43,
+    "moves": null,
+    "species": "SPECIES_SKARMORY"
+   },
+   {
+    "lvl": 43,
+    "moves": null,
+    "species": "SPECIES_SABLEYE"
+   }
+  ],
+  "sParty_Catherine1": [
+   {
+    "lvl": 26,
+    "moves": null,
+    "species": "SPECIES_GLOOM"
+   },
+   {
+    "lvl": 26,
+    "moves": null,
+    "species": "SPECIES_ROSELIA"
+   }
+  ],
+  "sParty_Catherine2": [
+   {
+    "lvl": 30,
+    "moves": null,
+    "species": "SPECIES_GLOOM"
+   },
+   {
+    "lvl": 30,
+    "moves": null,
+    "species": "SPECIES_ROSELIA"
+   }
+  ],
+  "sParty_Catherine3": [
+   {
+    "lvl": 33,
+    "moves": null,
+    "species": "SPECIES_GLOOM"
+   },
+   {
+    "lvl": 33,
+    "moves": null,
+    "species": "SPECIES_ROSELIA"
+   }
+  ],
+  "sParty_Catherine4": [
+   {
+    "lvl": 36,
+    "moves": null,
+    "species": "SPECIES_GLOOM"
+   },
+   {
+    "lvl": 36,
+    "moves": null,
+    "species": "SPECIES_ROSELIA"
+   }
+  ],
+  "sParty_Catherine5": [
+   {
+    "lvl": 39,
+    "moves": null,
+    "species": "SPECIES_BELLOSSOM"
+   },
+   {
+    "lvl": 39,
+    "moves": null,
+    "species": "SPECIES_ROSELIA"
+   }
+  ],
+  "sParty_Cedric": [
+   {
+    "lvl": 32,
+    "moves": [
+     "MOVE_DESTINY_BOND",
+     "MOVE_SAFEGUARD",
+     "MOVE_COUNTER",
+     "MOVE_MIRROR_COAT"
+    ],
+    "species": "SPECIES_WOBBUFFET"
+   }
+  ],
+  "sParty_Chad": [
+   {
+    "lvl": 33,
+    "moves": null,
+    "species": "SPECIES_TENTACOOL"
+   },
+   {
+    "lvl": 33,
+    "moves": null,
+    "species": "SPECIES_WAILMER"
+   }
+  ],
+  "sParty_Chase": [
+   {
+    "lvl": 26,
+    "moves": null,
+    "species": "SPECIES_WINGULL"
+   },
+   {
+    "lvl": 34,
+    "moves": null,
+    "species": "SPECIES_STARYU"
+   }
+  ],
+  "sParty_Chip": [
+   {
+    "lvl": 27,
+    "moves": [
+     "MOVE_PSYBEAM",
+     "MOVE_SELF_DESTRUCT",
+     "MOVE_SANDSTORM",
+     "MOVE_ANCIENT_POWER"
+    ],
+    "species": "SPECIES_BALTOY"
+   },
+   {
+    "lvl": 27,
+    "moves": [
+     "MOVE_DIG",
+     "MOVE_SLASH",
+     "MOVE_SAND_ATTACK",
+     "MOVE_POISON_STING"
+    ],
+    "species": "SPECIES_SANDSHREW"
+   },
+   {
+    "lvl": 27,
+    "moves": [
+     "MOVE_DIG",
+     "MOVE_SLASH",
+     "MOVE_SAND_ATTACK",
+     "MOVE_POISON_STING"
+    ],
+    "species": "SPECIES_SANDSLASH"
+   }
+  ],
+  "sParty_Chris": [
+   {
+    "lvl": 29,
+    "moves": null,
+    "species": "SPECIES_MAGIKARP"
+   },
+   {
+    "lvl": 20,
+    "moves": null,
+    "species": "SPECIES_TENTACOOL"
+   },
+   {
+    "lvl": 26,
+    "moves": null,
+    "species": "SPECIES_FEEBAS"
+   },
+   {
+    "lvl": 23,
+    "moves": null,
+    "species": "SPECIES_CARVANHA"
+   }
+  ],
+  "sParty_Clarence": [
+   {
+    "lvl": 34,
+    "moves": null,
+    "species": "SPECIES_SHARPEDO"
+   }
+  ],
+  "sParty_Clarissa": [
+   {
+    "lvl": 28,
+    "moves": null,
+    "species": "SPECIES_ROSELIA"
+   },
+   {
+    "lvl": 28,
+    "moves": null,
+    "species": "SPECIES_WAILMER"
+   }
+  ],
+  "sParty_Clifford": [
+   {
+    "lvl": 36,
+    "moves": null,
+    "species": "SPECIES_GIRAFARIG"
+   }
+  ],
+  "sParty_Colin": [
+   {
+    "lvl": 28,
+    "moves": null,
+    "species": "SPECIES_WINGULL"
+   },
+   {
+    "lvl": 28,
+    "moves": null,
+    "species": "SPECIES_NATU"
+   }
+  ],
+  "sParty_Colton": [
+   {
+    "lvl": 22,
+    "moves": [
+     "MOVE_ASSIST",
+     "MOVE_CHARM",
+     "MOVE_FAINT_ATTACK",
+     "MOVE_HEAL_BELL"
+    ],
+    "species": "SPECIES_SKITTY"
+   },
+   {
+    "lvl": 36,
+    "moves": [
+     "MOVE_ASSIST",
+     "MOVE_CHARM",
+     "MOVE_FAINT_ATTACK",
+     "MOVE_HEAL_BELL"
+    ],
+    "species": "SPECIES_SKITTY"
+   },
+   {
+    "lvl": 40,
+    "moves": [
+     "MOVE_ASSIST",
+     "MOVE_CHARM",
+     "MOVE_FAINT_ATTACK",
+     "MOVE_HEAL_BELL"
+    ],
+    "species": "SPECIES_SKITTY"
+   },
+   {
+    "lvl": 12,
+    "moves": [
+     "MOVE_ASSIST",
+     "MOVE_CHARM",
+     "MOVE_FAINT_ATTACK",
+     "MOVE_HEAL_BELL"
+    ],
+    "species": "SPECIES_SKITTY"
+   },
+   {
+    "lvl": 30,
+    "moves": [
+     "MOVE_ASSIST",
+     "MOVE_CHARM",
+     "MOVE_FAINT_ATTACK",
+     "MOVE_HEAL_BELL"
+    ],
+    "species": "SPECIES_SKITTY"
+   },
+   {
+    "lvl": 42,
+    "moves": [
+     "MOVE_ASSIST",
+     "MOVE_CHARM",
+     "MOVE_FAINT_ATTACK",
+     "MOVE_HEAL_BELL"
+    ],
+    "species": "SPECIES_DELCATTY"
+   }
+  ],
+  "sParty_Connie": [
+   {
+    "lvl": 40,
+    "moves": null,
+    "species": "SPECIES_GOLDEEN"
+   }
+  ],
+  "sParty_Conor": [
+   {
+    "lvl": 33,
+    "moves": null,
+    "species": "SPECIES_CHINCHOU"
+   },
+   {
+    "lvl": 33,
+    "moves": null,
+    "species": "SPECIES_HARIYAMA"
+   }
+  ],
+  "sParty_Crissy": [
+   {
+    "lvl": 39,
+    "moves": null,
+    "species": "SPECIES_GOLDEEN"
+   },
+   {
+    "lvl": 39,
+    "moves": null,
+    "species": "SPECIES_WAILMER"
+   }
+  ],
+  "sParty_Cristin1": [
+   {
+    "lvl": 29,
+    "moves": null,
+    "species": "SPECIES_LOUDRED"
+   },
+   {
+    "lvl": 29,
+    "moves": null,
+    "species": "SPECIES_VIGOROTH"
+   }
+  ],
+  "sParty_Cristin2": [
+   {
+    "lvl": 35,
+    "moves": null,
+    "species": "SPECIES_LOUDRED"
+   },
+   {
+    "lvl": 35,
+    "moves": null,
+    "species": "SPECIES_VIGOROTH"
+   }
+  ],
+  "sParty_Cristin3": [
+   {
+    "lvl": 37,
+    "moves": null,
+    "species": "SPECIES_SPINDA"
+   },
+   {
+    "lvl": 37,
+    "moves": null,
+    "species": "SPECIES_LOUDRED"
+   },
+   {
+    "lvl": 37,
+    "moves": null,
+    "species": "SPECIES_VIGOROTH"
+   }
+  ],
+  "sParty_Cristin4": [
+   {
+    "lvl": 39,
+    "moves": null,
+    "species": "SPECIES_SPINDA"
+   },
+   {
+    "lvl": 39,
+    "moves": null,
+    "species": "SPECIES_LOUDRED"
+   },
+   {
+    "lvl": 39,
+    "moves": null,
+    "species": "SPECIES_VIGOROTH"
+   }
+  ],
+  "sParty_Cristin5": [
+   {
+    "lvl": 41,
+    "moves": null,
+    "species": "SPECIES_SPINDA"
+   },
+   {
+    "lvl": 41,
+    "moves": null,
+    "species": "SPECIES_EXPLOUD"
+   },
+   {
+    "lvl": 41,
+    "moves": null,
+    "species": "SPECIES_SLAKING"
+   }
+  ],
+  "sParty_Dana": [
+   {
+    "lvl": 34,
+    "moves": null,
+    "species": "SPECIES_AZUMARILL"
+   }
+  ],
+  "sParty_Daphne": [
+   {
+    "lvl": 39,
+    "moves": [
+     "MOVE_ATTRACT",
+     "MOVE_SWEET_KISS",
+     "MOVE_FLAIL",
+     "MOVE_WATER_PULSE"
+    ],
+    "species": "SPECIES_LUVDISC"
+   },
+   {
+    "lvl": 39,
+    "moves": [
+     "MOVE_ATTRACT",
+     "MOVE_SAFEGUARD",
+     "MOVE_TAKE_DOWN",
+     "MOVE_WATER_PULSE"
+    ],
+    "species": "SPECIES_LUVDISC"
+   }
+  ],
+  "sParty_Darcy": [
+   {
+    "lvl": 33,
+    "moves": null,
+    "species": "SPECIES_PELIPPER"
+   },
+   {
+    "lvl": 33,
+    "moves": null,
+    "species": "SPECIES_CAMERUPT"
+   }
+  ],
+  "sParty_Darius": [
+   {
+    "lvl": 30,
+    "moves": null,
+    "species": "SPECIES_TROPIUS"
+   }
+  ],
+  "sParty_Dayton": [
+   {
+    "lvl": 25,
+    "moves": null,
+    "species": "SPECIES_SLUGMA"
+   },
+   {
+    "lvl": 25,
+    "moves": null,
+    "species": "SPECIES_NUMEL"
+   }
+  ],
+  "sParty_Dean": [
+   {
+    "lvl": 31,
+    "moves": null,
+    "species": "SPECIES_CARVANHA"
+   },
+   {
+    "lvl": 31,
+    "moves": null,
+    "species": "SPECIES_WINGULL"
+   },
+   {
+    "lvl": 31,
+    "moves": null,
+    "species": "SPECIES_CARVANHA"
+   }
+  ],
+  "sParty_Debra": [
+   {
+    "lvl": 34,
+    "moves": null,
+    "species": "SPECIES_SEAKING"
+   }
+  ],
+  "sParty_Declan": [
+   {
+    "lvl": 34,
+    "moves": null,
+    "species": "SPECIES_GYARADOS"
+   }
+  ],
+  "sParty_DezAndLuke": [
+   {
+    "lvl": 31,
+    "moves": null,
+    "species": "SPECIES_DELCATTY"
+   },
+   {
+    "lvl": 31,
+    "moves": null,
+    "species": "SPECIES_MANECTRIC"
+   }
+  ],
+  "sParty_Dianne": [
+   {
+    "lvl": 43,
+    "moves": [
+     "MOVE_SKILL_SWAP",
+     "MOVE_EARTHQUAKE",
+     "MOVE_NONE",
+     "MOVE_NONE"
+    ],
+    "species": "SPECIES_CLAYDOL"
+   },
+   {
+    "lvl": 43,
+    "moves": [
+     "MOVE_THUNDERBOLT",
+     "MOVE_EARTHQUAKE",
+     "MOVE_NONE",
+     "MOVE_NONE"
+    ],
+    "species": "SPECIES_LANTURN"
+   }
+  ],
+  "sParty_Donald": [
+   {
+    "lvl": 24,
+    "moves": null,
+    "species": "SPECIES_WURMPLE"
+   },
+   {
+    "lvl": 24,
+    "moves": null,
+    "species": "SPECIES_SILCOON"
+   },
+   {
+    "lvl": 24,
+    "moves": null,
+    "species": "SPECIES_BEAUTIFLY"
+   }
+  ],
+  "sParty_Donny": [
+   {
+    "lvl": 26,
+    "moves": null,
+    "species": "SPECIES_WINGULL"
+   },
+   {
+    "lvl": 34,
+    "moves": null,
+    "species": "SPECIES_STARYU"
+   }
+  ],
+  "sParty_Doug": [
+   {
+    "lvl": 28,
+    "moves": null,
+    "species": "SPECIES_NINCADA"
+   },
+   {
+    "lvl": 28,
+    "moves": null,
+    "species": "SPECIES_NINJASK"
+   }
+  ],
+  "sParty_Drake": [
+   {
+    "lvl": 52,
+    "moves": [
+     "MOVE_ROCK_TOMB",
+     "MOVE_DRAGON_CLAW",
+     "MOVE_PROTECT",
+     "MOVE_DOUBLE_EDGE"
+    ],
+    "species": "SPECIES_SHELGON"
+   },
+   {
+    "lvl": 54,
+    "moves": [
+     "MOVE_DOUBLE_EDGE",
+     "MOVE_DRAGON_BREATH",
+     "MOVE_DRAGON_DANCE",
+     "MOVE_AERIAL_ACE"
+    ],
+    "species": "SPECIES_ALTARIA"
+   },
+   {
+    "lvl": 53,
+    "moves": [
+     "MOVE_SMOKESCREEN",
+     "MOVE_DRAGON_DANCE",
+     "MOVE_SURF",
+     "MOVE_BODY_SLAM"
+    ],
+    "species": "SPECIES_KINGDRA"
+   },
+   {
+    "lvl": 53,
+    "moves": [
+     "MOVE_FLAMETHROWER",
+     "MOVE_CRUNCH",
+     "MOVE_DRAGON_BREATH",
+     "MOVE_EARTHQUAKE"
+    ],
+    "species": "SPECIES_FLYGON"
+   },
+   {
+    "lvl": 55,
+    "moves": [
+     "MOVE_FLAMETHROWER",
+     "MOVE_DRAGON_CLAW",
+     "MOVE_ROCK_SLIDE",
+     "MOVE_CRUNCH"
+    ],
+    "species": "SPECIES_SALAMENCE"
+   }
+  ],
+  "sParty_Ed": [
+   {
+    "lvl": 30,
+    "moves": null,
+    "species": "SPECIES_ZANGOOSE"
+   },
+   {
+    "lvl": 30,
+    "moves": null,
+    "species": "SPECIES_SEVIPER"
+   }
+  ],
+  "sParty_Edgar": [
+   {
+    "lvl": 43,
+    "moves": null,
+    "species": "SPECIES_CACTURNE"
+   },
+   {
+    "lvl": 43,
+    "moves": null,
+    "species": "SPECIES_PELIPPER"
+   }
+  ],
+  "sParty_Edwardo": [
+   {
+    "lvl": 29,
+    "moves": null,
+    "species": "SPECIES_DODUO"
+   },
+   {
+    "lvl": 29,
+    "moves": null,
+    "species": "SPECIES_PELIPPER"
+   }
+  ],
+  "sParty_Ernest1": [
+   {
+    "lvl": 33,
+    "moves": null,
+    "species": "SPECIES_WINGULL"
+   },
+   {
+    "lvl": 33,
+    "moves": null,
+    "species": "SPECIES_MACHOKE"
+   }
+  ],
+  "sParty_Ernest2": [
+   {
+    "lvl": 36,
+    "moves": null,
+    "species": "SPECIES_WINGULL"
+   },
+   {
+    "lvl": 36,
+    "moves": null,
+    "species": "SPECIES_TENTACOOL"
+   },
+   {
+    "lvl": 36,
+    "moves": null,
+    "species": "SPECIES_MACHOKE"
+   }
+  ],
+  "sParty_Ernest3": [
+   {
+    "lvl": 39,
+    "moves": null,
+    "species": "SPECIES_PELIPPER"
+   },
+   {
+    "lvl": 39,
+    "moves": null,
+    "species": "SPECIES_TENTACOOL"
+   },
+   {
+    "lvl": 39,
+    "moves": null,
+    "species": "SPECIES_MACHOKE"
+   }
+  ],
+  "sParty_Ernest4": [
+   {
+    "lvl": 42,
+    "moves": null,
+    "species": "SPECIES_PELIPPER"
+   },
+   {
+    "lvl": 42,
+    "moves": null,
+    "species": "SPECIES_TENTACOOL"
+   },
+   {
+    "lvl": 42,
+    "moves": null,
+    "species": "SPECIES_MACHOKE"
+   }
+  ],
+  "sParty_Ernest5": [
+   {
+    "lvl": 45,
+    "moves": null,
+    "species": "SPECIES_PELIPPER"
+   },
+   {
+    "lvl": 45,
+    "moves": null,
+    "species": "SPECIES_MACHOKE"
+   },
+   {
+    "lvl": 45,
+    "moves": null,
+    "species": "SPECIES_TENTACRUEL"
+   }
+  ],
+  "sParty_Everett": [
+   {
+    "lvl": 41,
+    "moves": null,
+    "species": "SPECIES_WOBBUFFET"
+   }
+  ],
+  "sParty_Fabian": [
+   {
+    "lvl": 26,
+    "moves": null,
+    "species": "SPECIES_MANECTRIC"
+   }
+  ],
+  "sParty_Felix": [
+   {
+    "lvl": 43,
+    "moves": [
+     "MOVE_PSYCHIC",
+     "MOVE_NONE",
+     "MOVE_NONE",
+     "MOVE_NONE"
+    ],
+    "species": "SPECIES_MEDICHAM"
+   },
+   {
+    "lvl": 43,
+    "moves": [
+     "MOVE_SKILL_SWAP",
+     "MOVE_EARTHQUAKE",
+     "MOVE_NONE",
+     "MOVE_NONE"
+    ],
+    "species": "SPECIES_CLAYDOL"
+   }
+  ],
+  "sParty_Fernando1": [
+   {
+    "lvl": 30,
+    "moves": null,
+    "species": "SPECIES_ELECTRIKE"
+   },
+   {
+    "lvl": 30,
+    "moves": null,
+    "species": "SPECIES_LOUDRED"
+   }
+  ],
+  "sParty_Fernando2": [
+   {
+    "lvl": 35,
+    "moves": null,
+    "species": "SPECIES_ELECTRIKE"
+   },
+   {
+    "lvl": 35,
+    "moves": null,
+    "species": "SPECIES_ELECTRIKE"
+   },
+   {
+    "lvl": 35,
+    "moves": null,
+    "species": "SPECIES_LOUDRED"
+   }
+  ],
+  "sParty_Fernando3": [
+   {
+    "lvl": 37,
+    "moves": null,
+    "species": "SPECIES_ELECTRIKE"
+   },
+   {
+    "lvl": 37,
+    "moves": null,
+    "species": "SPECIES_MANECTRIC"
+   },
+   {
+    "lvl": 37,
+    "moves": null,
+    "species": "SPECIES_LOUDRED"
+   }
+  ],
+  "sParty_Fernando4": [
+   {
+    "lvl": 39,
+    "moves": null,
+    "species": "SPECIES_MANECTRIC"
+   },
+   {
+    "lvl": 39,
+    "moves": null,
+    "species": "SPECIES_MANECTRIC"
+   },
+   {
+    "lvl": 39,
+    "moves": null,
+    "species": "SPECIES_LOUDRED"
+   }
+  ],
+  "sParty_Fernando5": [
+   {
+    "lvl": 41,
+    "moves": null,
+    "species": "SPECIES_MANECTRIC"
+   },
+   {
+    "lvl": 41,
+    "moves": null,
+    "species": "SPECIES_MANECTRIC"
+   },
+   {
+    "lvl": 41,
+    "moves": null,
+    "species": "SPECIES_EXPLOUD"
+   }
+  ],
+  "sParty_Flint": [
+   {
+    "lvl": 29,
+    "moves": null,
+    "species": "SPECIES_SWELLOW"
+   },
+   {
+    "lvl": 29,
+    "moves": null,
+    "species": "SPECIES_XATU"
+   }
+  ],
+  "sParty_Franklin": [
+   {
+    "lvl": 34,
+    "moves": null,
+    "species": "SPECIES_SEALEO"
+   }
+  ],
+  "sParty_Fredrick": [
+   {
+    "lvl": 30,
+    "moves": null,
+    "species": "SPECIES_MAKUHITA"
+   },
+   {
+    "lvl": 30,
+    "moves": null,
+    "species": "SPECIES_MACHOKE"
+   }
+  ],
+  "sParty_Gabrielle1": [
+   {
+    "lvl": 26,
+    "moves": null,
+    "species": "SPECIES_SKITTY"
+   },
+   {
+    "lvl": 26,
+    "moves": null,
+    "species": "SPECIES_POOCHYENA"
+   },
+   {
+    "lvl": 26,
+    "moves": null,
+    "species": "SPECIES_ZIGZAGOON"
+   },
+   {
+    "lvl": 26,
+    "moves": null,
+    "species": "SPECIES_LOTAD"
+   },
+   {
+    "lvl": 26,
+    "moves": null,
+    "species": "SPECIES_SEEDOT"
+   },
+   {
+    "lvl": 26,
+    "moves": null,
+    "species": "SPECIES_TAILLOW"
+   }
+  ],
+  "sParty_Gabrielle2": [
+   {
+    "lvl": 31,
+    "moves": null,
+    "species": "SPECIES_SKITTY"
+   },
+   {
+    "lvl": 31,
+    "moves": null,
+    "species": "SPECIES_MIGHTYENA"
+   },
+   {
+    "lvl": 31,
+    "moves": null,
+    "species": "SPECIES_ZIGZAGOON"
+   },
+   {
+    "lvl": 31,
+    "moves": null,
+    "species": "SPECIES_LOTAD"
+   },
+   {
+    "lvl": 31,
+    "moves": null,
+    "species": "SPECIES_SEEDOT"
+   },
+   {
+    "lvl": 31,
+    "moves": null,
+    "species": "SPECIES_TAILLOW"
+   }
+  ],
+  "sParty_Gabrielle3": [
+   {
+    "lvl": 33,
+    "moves": null,
+    "species": "SPECIES_SKITTY"
+   },
+   {
+    "lvl": 33,
+    "moves": null,
+    "species": "SPECIES_MIGHTYENA"
+   },
+   {
+    "lvl": 33,
+    "moves": null,
+    "species": "SPECIES_LINOONE"
+   },
+   {
+    "lvl": 33,
+    "moves": null,
+    "species": "SPECIES_LOMBRE"
+   },
+   {
+    "lvl": 33,
+    "moves": null,
+    "species": "SPECIES_NUZLEAF"
+   },
+   {
+    "lvl": 33,
+    "moves": null,
+    "species": "SPECIES_TAILLOW"
+   }
+  ],
+  "sParty_Gabrielle4": [
+   {
+    "lvl": 35,
+    "moves": null,
+    "species": "SPECIES_DELCATTY"
+   },
+   {
+    "lvl": 35,
+    "moves": null,
+    "species": "SPECIES_MIGHTYENA"
+   },
+   {
+    "lvl": 35,
+    "moves": null,
+    "species": "SPECIES_LINOONE"
+   },
+   {
+    "lvl": 35,
+    "moves": null,
+    "species": "SPECIES_LOMBRE"
+   },
+   {
+    "lvl": 35,
+    "moves": null,
+    "species": "SPECIES_NUZLEAF"
+   },
+   {
+    "lvl": 35,
+    "moves": null,
+    "species": "SPECIES_SWELLOW"
+   }
+  ],
+  "sParty_Gabrielle5": [
+   {
+    "lvl": 37,
+    "moves": null,
+    "species": "SPECIES_DELCATTY"
+   },
+   {
+    "lvl": 37,
+    "moves": null,
+    "species": "SPECIES_MIGHTYENA"
+   },
+   {
+    "lvl": 37,
+    "moves": null,
+    "species": "SPECIES_LINOONE"
+   },
+   {
+    "lvl": 37,
+    "moves": null,
+    "species": "SPECIES_LUDICOLO"
+   },
+   {
+    "lvl": 37,
+    "moves": null,
+    "species": "SPECIES_SHIFTRY"
+   },
+   {
+    "lvl": 37,
+    "moves": null,
+    "species": "SPECIES_SWELLOW"
+   }
+  ],
+  "sParty_Garret": [
+   {
+    "lvl": 45,
+    "moves": null,
+    "species": "SPECIES_AZUMARILL"
+   }
+  ],
+  "sParty_Gilbert": [
+   {
+    "lvl": 34,
+    "moves": null,
+    "species": "SPECIES_SHARPEDO"
+   }
+  ],
+  "sParty_Glacia": [
+   {
+    "lvl": 50,
+    "moves": [
+     "MOVE_ENCORE",
+     "MOVE_BODY_SLAM",
+     "MOVE_HAIL",
+     "MOVE_ICE_BALL"
+    ],
+    "species": "SPECIES_SEALEO"
+   },
+   {
+    "lvl": 50,
+    "moves": [
+     "MOVE_LIGHT_SCREEN",
+     "MOVE_CRUNCH",
+     "MOVE_ICY_WIND",
+     "MOVE_ICE_BEAM"
+    ],
+    "species": "SPECIES_GLALIE"
+   },
+   {
+    "lvl": 52,
+    "moves": [
+     "MOVE_ATTRACT",
+     "MOVE_DOUBLE_EDGE",
+     "MOVE_HAIL",
+     "MOVE_BLIZZARD"
+    ],
+    "species": "SPECIES_SEALEO"
+   },
+   {
+    "lvl": 52,
+    "moves": [
+     "MOVE_SHADOW_BALL",
+     "MOVE_EXPLOSION",
+     "MOVE_HAIL",
+     "MOVE_ICE_BEAM"
+    ],
+    "species": "SPECIES_GLALIE"
+   },
+   {
+    "lvl": 53,
+    "moves": [
+     "MOVE_SURF",
+     "MOVE_BODY_SLAM",
+     "MOVE_ICE_BEAM",
+     "MOVE_SHEER_COLD"
+    ],
+    "species": "SPECIES_WALREIN"
+   }
+  ],
+  "sParty_Grace": [
+   {
+    "lvl": 34,
+    "moves": null,
+    "species": "SPECIES_MARILL"
+   }
+  ],
+  "sParty_Greg": [
+   {
+    "lvl": 25,
+    "moves": null,
+    "species": "SPECIES_VOLBEAT"
+   },
+   {
+    "lvl": 25,
+    "moves": null,
+    "species": "SPECIES_ILLUMISE"
+   }
+  ],
+  "sParty_GruntAquaHideout1": [
+   {
+    "lvl": 32,
+    "moves": null,
+    "species": "SPECIES_POOCHYENA"
+   }
+  ],
+  "sParty_GruntAquaHideout2": [
+   {
+    "lvl": 31,
+    "moves": null,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "lvl": 31,
+    "moves": null,
+    "species": "SPECIES_CARVANHA"
+   }
+  ],
+  "sParty_GruntAquaHideout3": [
+   {
+    "lvl": 32,
+    "moves": null,
+    "species": "SPECIES_ZUBAT"
+   }
+  ],
+  "sParty_GruntAquaHideout4": [
+   {
+    "lvl": 32,
+    "moves": null,
+    "species": "SPECIES_CARVANHA"
+   }
+  ],
+  "sParty_GruntAquaHideout5": [
+   {
+    "lvl": 32,
+    "moves": null,
+    "species": "SPECIES_CARVANHA"
+   }
+  ],
+  "sParty_GruntAquaHideout6": [
+   {
+    "lvl": 32,
+    "moves": null,
+    "species": "SPECIES_ZUBAT"
+   }
+  ],
+  "sParty_GruntAquaHideout7": [
+   {
+    "lvl": 31,
+    "moves": null,
+    "species": "SPECIES_POOCHYENA"
+   },
+   {
+    "lvl": 31,
+    "moves": null,
+    "species": "SPECIES_ZUBAT"
+   }
+  ],
+  "sParty_GruntAquaHideout8": [
+   {
+    "lvl": 32,
+    "moves": null,
+    "species": "SPECIES_CARVANHA"
+   }
+  ],
+  "sParty_GruntMagmaHideout1": [
+   {
+    "lvl": 29,
+    "moves": null,
+    "species": "SPECIES_ZUBAT"
+   }
+  ],
+  "sParty_GruntMagmaHideout10": [
+   {
+    "lvl": 29,
+    "moves": null,
+    "species": "SPECIES_MIGHTYENA"
+   }
+  ],
+  "sParty_GruntMagmaHideout11": [
+   {
+    "lvl": 29,
+    "moves": null,
+    "species": "SPECIES_BALTOY"
+   }
+  ],
+  "sParty_GruntMagmaHideout12": [
+   {
+    "lvl": 29,
+    "moves": null,
+    "species": "SPECIES_NUMEL"
+   }
+  ],
+  "sParty_GruntMagmaHideout13": [
+   {
+    "lvl": 29,
+    "moves": null,
+    "species": "SPECIES_ZUBAT"
+   }
+  ],
+  "sParty_GruntMagmaHideout14": [
+   {
+    "lvl": 29,
+    "moves": null,
+    "species": "SPECIES_MIGHTYENA"
+   }
+  ],
+  "sParty_GruntMagmaHideout15": [
+   {
+    "lvl": 29,
+    "moves": null,
+    "species": "SPECIES_NUMEL"
+   }
+  ],
+  "sParty_GruntMagmaHideout16": [
+   {
+    "lvl": 29,
+    "moves": null,
+    "species": "SPECIES_BALTOY"
+   }
+  ],
+  "sParty_GruntMagmaHideout2": [
+   {
+    "lvl": 29,
+    "moves": null,
+    "species": "SPECIES_POOCHYENA"
+   }
+  ],
+  "sParty_GruntMagmaHideout3": [
+   {
+    "lvl": 29,
+    "moves": null,
+    "species": "SPECIES_NUMEL"
+   }
+  ],
+  "sParty_GruntMagmaHideout4": [
+   {
+    "lvl": 28,
+    "moves": null,
+    "species": "SPECIES_BALTOY"
+   },
+   {
+    "lvl": 28,
+    "moves": null,
+    "species": "SPECIES_ZUBAT"
+   }
+  ],
+  "sParty_GruntMagmaHideout5": [
+   {
+    "lvl": 28,
+    "moves": null,
+    "species": "SPECIES_BALTOY"
+   },
+   {
+    "lvl": 28,
+    "moves": null,
+    "species": "SPECIES_NUMEL"
+   }
+  ],
+  "sParty_GruntMagmaHideout6": [
+   {
+    "lvl": 29,
+    "moves": null,
+    "species": "SPECIES_MIGHTYENA"
+   }
+  ],
+  "sParty_GruntMagmaHideout7": [
+   {
+    "lvl": 29,
+    "moves": null,
+    "species": "SPECIES_ZUBAT"
+   }
+  ],
+  "sParty_GruntMagmaHideout8": [
+   {
+    "lvl": 29,
+    "moves": null,
+    "species": "SPECIES_POOCHYENA"
+   }
+  ],
+  "sParty_GruntMagmaHideout9": [
+   {
+    "lvl": 29,
+    "moves": null,
+    "species": "SPECIES_ZUBAT"
+   }
+  ],
+  "sParty_GruntMtPyre1": [
+   {
+    "lvl": 32,
+    "moves": null,
+    "species": "SPECIES_ZUBAT"
+   }
+  ],
+  "sParty_GruntMtPyre2": [
+   {
+    "lvl": 32,
+    "moves": null,
+    "species": "SPECIES_CARVANHA"
+   }
+  ],
+  "sParty_GruntMtPyre3": [
+   {
+    "lvl": 30,
+    "moves": null,
+    "species": "SPECIES_POOCHYENA"
+   },
+   {
+    "lvl": 30,
+    "moves": null,
+    "species": "SPECIES_CARVANHA"
+   }
+  ],
+  "sParty_GruntMtPyre4": [
+   {
+    "lvl": 30,
+    "moves": null,
+    "species": "SPECIES_WAILMER"
+   },
+   {
+    "lvl": 30,
+    "moves": null,
+    "species": "SPECIES_ZUBAT"
+   }
+  ],
+  "sParty_GruntSeafloorCavern1": [
+   {
+    "lvl": 36,
+    "moves": null,
+    "species": "SPECIES_POOCHYENA"
+   }
+  ],
+  "sParty_GruntSeafloorCavern2": [
+   {
+    "lvl": 36,
+    "moves": null,
+    "species": "SPECIES_CARVANHA"
+   }
+  ],
+  "sParty_GruntSeafloorCavern3": [
+   {
+    "lvl": 36,
+    "moves": null,
+    "species": "SPECIES_ZUBAT"
+   }
+  ],
+  "sParty_GruntSeafloorCavern4": [
+   {
+    "lvl": 36,
+    "moves": null,
+    "species": "SPECIES_CARVANHA"
+   }
+  ],
+  "sParty_GruntSeafloorCavern5": [
+   {
+    "lvl": 35,
+    "moves": null,
+    "species": "SPECIES_MIGHTYENA"
+   },
+   {
+    "lvl": 35,
+    "moves": null,
+    "species": "SPECIES_GOLBAT"
+   }
+  ],
+  "sParty_GruntSpaceCenter1": [
+   {
+    "lvl": 32,
+    "moves": null,
+    "species": "SPECIES_NUMEL"
+   }
+  ],
+  "sParty_GruntSpaceCenter2": [
+   {
+    "lvl": 26,
+    "moves": null,
+    "species": "SPECIES_MIGHTYENA"
+   },
+   {
+    "lvl": 28,
+    "moves": null,
+    "species": "SPECIES_MIGHTYENA"
+   },
+   {
+    "lvl": 30,
+    "moves": null,
+    "species": "SPECIES_NUMEL"
+   }
+  ],
+  "sParty_GruntSpaceCenter3": [
+   {
+    "lvl": 31,
+    "moves": null,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "lvl": 31,
+    "moves": null,
+    "species": "SPECIES_POOCHYENA"
+   }
+  ],
+  "sParty_GruntSpaceCenter4": [
+   {
+    "lvl": 32,
+    "moves": null,
+    "species": "SPECIES_BALTOY"
+   }
+  ],
+  "sParty_GruntSpaceCenter5": [
+   {
+    "lvl": 32,
+    "moves": null,
+    "species": "SPECIES_ZUBAT"
+   }
+  ],
+  "sParty_GruntSpaceCenter6": [
+   {
+    "lvl": 32,
+    "moves": null,
+    "species": "SPECIES_MIGHTYENA"
+   }
+  ],
+  "sParty_GruntSpaceCenter7": [
+   {
+    "lvl": 32,
+    "moves": null,
+    "species": "SPECIES_BALTOY"
+   }
+  ],
+  "sParty_GruntWeatherInst1": [
+   {
+    "lvl": 27,
+    "moves": null,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "lvl": 27,
+    "moves": null,
+    "species": "SPECIES_POOCHYENA"
+   }
+  ],
+  "sParty_GruntWeatherInst2": [
+   {
+    "lvl": 27,
+    "moves": null,
+    "species": "SPECIES_POOCHYENA"
+   },
+   {
+    "lvl": 27,
+    "moves": null,
+    "species": "SPECIES_CARVANHA"
+   }
+  ],
+  "sParty_GruntWeatherInst3": [
+   {
+    "lvl": 26,
+    "moves": null,
+    "species": "SPECIES_POOCHYENA"
+   },
+   {
+    "lvl": 26,
+    "moves": null,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "lvl": 26,
+    "moves": null,
+    "species": "SPECIES_CARVANHA"
+   }
+  ],
+  "sParty_GruntWeatherInst4": [
+   {
+    "lvl": 28,
+    "moves": null,
+    "species": "SPECIES_CARVANHA"
+   }
+  ],
+  "sParty_GruntWeatherInst5": [
+   {
+    "lvl": 27,
+    "moves": null,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "lvl": 27,
+    "moves": null,
+    "species": "SPECIES_POOCHYENA"
+   }
+  ],
+  "sParty_Halle": [
+   {
+    "lvl": 43,
+    "moves": null,
+    "species": "SPECIES_SABLEYE"
+   },
+   {
+    "lvl": 43,
+    "moves": null,
+    "species": "SPECIES_ABSOL"
+   }
+  ],
+  "sParty_Hannah": [
+   {
+    "lvl": 36,
+    "moves": null,
+    "species": "SPECIES_KIRLIA"
+   }
+  ],
+  "sParty_Harrison": [
+   {
+    "lvl": 35,
+    "moves": null,
+    "species": "SPECIES_TENTACRUEL"
+   }
+  ],
+  "sParty_Henry": [
+   {
+    "lvl": 31,
+    "moves": null,
+    "species": "SPECIES_CARVANHA"
+   },
+   {
+    "lvl": 34,
+    "moves": null,
+    "species": "SPECIES_TENTACRUEL"
+   }
+  ],
+  "sParty_Herman": [
+   {
+    "lvl": 33,
+    "moves": null,
+    "species": "SPECIES_WINGULL"
+   },
+   {
+    "lvl": 33,
+    "moves": null,
+    "species": "SPECIES_TENTACRUEL"
+   }
+  ],
+  "sParty_Hideo": [
+   {
+    "lvl": 25,
+    "moves": [
+     "MOVE_TACKLE",
+     "MOVE_SELF_DESTRUCT",
+     "MOVE_SLUDGE",
+     "MOVE_SMOKESCREEN"
+    ],
+    "species": "SPECIES_KOFFING"
+   },
+   {
+    "lvl": 25,
+    "moves": [
+     "MOVE_TACKLE",
+     "MOVE_POISON_GAS",
+     "MOVE_SLUDGE",
+     "MOVE_SMOKESCREEN"
+    ],
+    "species": "SPECIES_KOFFING"
+   }
+  ],
+  "sParty_Hitoshi": [
+   {
+    "lvl": 32,
+    "moves": null,
+    "species": "SPECIES_MACHOP"
+   },
+   {
+    "lvl": 32,
+    "moves": null,
+    "species": "SPECIES_MACHOKE"
+   }
+  ],
+  "sParty_Hope": [
+   {
+    "lvl": 45,
+    "moves": null,
+    "species": "SPECIES_ROSELIA"
+   }
+  ],
+  "sParty_Hudson": [
+   {
+    "lvl": 34,
+    "moves": null,
+    "species": "SPECIES_WAILMER"
+   }
+  ],
+  "sParty_Hugh": [
+   {
+    "lvl": 25,
+    "moves": null,
+    "species": "SPECIES_WINGULL"
+   },
+   {
+    "lvl": 25,
+    "moves": null,
+    "species": "SPECIES_TROPIUS"
+   }
+  ],
+  "sParty_Humberto": [
+   {
+    "lvl": 30,
+    "moves": null,
+    "species": "SPECIES_SKARMORY"
+   }
+  ],
+  "sParty_Isabella": [
+   {
+    "lvl": 34,
+    "moves": null,
+    "species": "SPECIES_STARYU"
+   }
+  ],
+  "sParty_Isaiah1": [
+   {
+    "lvl": 35,
+    "moves": null,
+    "species": "SPECIES_STARYU"
+   }
+  ],
+  "sParty_Isaiah2": [
+   {
+    "lvl": 39,
+    "moves": null,
+    "species": "SPECIES_STARYU"
+   }
+  ],
+  "sParty_Isaiah3": [
+   {
+    "lvl": 42,
+    "moves": null,
+    "species": "SPECIES_STARYU"
+   }
+  ],
+  "sParty_Isaiah4": [
+   {
+    "lvl": 45,
+    "moves": null,
+    "species": "SPECIES_STARMIE"
+   }
+  ],
+  "sParty_Isaiah5": [
+   {
+    "lvl": 48,
+    "moves": null,
+    "species": "SPECIES_STARMIE"
+   }
+  ],
+  "sParty_Isobel": [
+   {
+    "lvl": 34,
+    "moves": null,
+    "species": "SPECIES_STARYU"
+   }
+  ],
+  "sParty_Jack": [
+   {
+    "lvl": 34,
+    "moves": null,
+    "species": "SPECIES_GYARADOS"
+   }
+  ],
+  "sParty_Jacki1": [
+   {
+    "lvl": 30,
+    "moves": null,
+    "species": "SPECIES_KADABRA"
+   },
+   {
+    "lvl": 30,
+    "moves": null,
+    "species": "SPECIES_LUNATONE"
+   }
+  ],
+  "sParty_Jacki2": [
+   {
+    "lvl": 34,
+    "moves": null,
+    "species": "SPECIES_KADABRA"
+   },
+   {
+    "lvl": 34,
+    "moves": null,
+    "species": "SPECIES_LUNATONE"
+   }
+  ],
+  "sParty_Jacki3": [
+   {
+    "lvl": 37,
+    "moves": null,
+    "species": "SPECIES_KADABRA"
+   },
+   {
+    "lvl": 37,
+    "moves": null,
+    "species": "SPECIES_LUNATONE"
+   }
+  ],
+  "sParty_Jacki4": [
+   {
+    "lvl": 40,
+    "moves": null,
+    "species": "SPECIES_KADABRA"
+   },
+   {
+    "lvl": 40,
+    "moves": null,
+    "species": "SPECIES_LUNATONE"
+   }
+  ],
+  "sParty_Jacki5": [
+   {
+    "lvl": 43,
+    "moves": null,
+    "species": "SPECIES_LUNATONE"
+   },
+   {
+    "lvl": 43,
+    "moves": null,
+    "species": "SPECIES_ALAKAZAM"
+   }
+  ],
+  "sParty_Jackson1": [
+   {
+    "lvl": 27,
+    "moves": null,
+    "species": "SPECIES_BRELOOM"
+   }
+  ],
+  "sParty_Jackson2": [
+   {
+    "lvl": 31,
+    "moves": null,
+    "species": "SPECIES_BRELOOM"
+   }
+  ],
+  "sParty_Jackson3": [
+   {
+    "lvl": 34,
+    "moves": null,
+    "species": "SPECIES_BRELOOM"
+   }
+  ],
+  "sParty_Jackson4": [
+   {
+    "lvl": 37,
+    "moves": null,
+    "species": "SPECIES_BRELOOM"
+   }
+  ],
+  "sParty_Jackson5": [
+   {
+    "lvl": 39,
+    "moves": null,
+    "species": "SPECIES_KECLEON"
+   },
+   {
+    "lvl": 39,
+    "moves": null,
+    "species": "SPECIES_BRELOOM"
+   }
+  ],
+  "sParty_Jared": [
+   {
+    "lvl": 27,
+    "moves": null,
+    "species": "SPECIES_DODUO"
+   },
+   {
+    "lvl": 27,
+    "moves": null,
+    "species": "SPECIES_SKARMORY"
+   },
+   {
+    "lvl": 27,
+    "moves": null,
+    "species": "SPECIES_TROPIUS"
+   }
+  ],
+  "sParty_Jeffrey1": [
+   {
+    "lvl": 27,
+    "moves": null,
+    "species": "SPECIES_SURSKIT"
+   },
+   {
+    "lvl": 27,
+    "moves": null,
+    "species": "SPECIES_SURSKIT"
+   },
+   {
+    "lvl": 27,
+    "moves": null,
+    "species": "SPECIES_SURSKIT"
+   }
+  ],
+  "sParty_Jeffrey2": [
+   {
+    "lvl": 31,
+    "moves": null,
+    "species": "SPECIES_SURSKIT"
+   },
+   {
+    "lvl": 31,
+    "moves": null,
+    "species": "SPECIES_SURSKIT"
+   },
+   {
+    "lvl": 31,
+    "moves": null,
+    "species": "SPECIES_SURSKIT"
+   }
+  ],
+  "sParty_Jeffrey3": [
+   {
+    "lvl": 34,
+    "moves": null,
+    "species": "SPECIES_SURSKIT"
+   },
+   {
+    "lvl": 34,
+    "moves": null,
+    "species": "SPECIES_SURSKIT"
+   },
+   {
+    "lvl": 34,
+    "moves": null,
+    "species": "SPECIES_MASQUERAIN"
+   }
+  ],
+  "sParty_Jeffrey4": [
+   {
+    "lvl": 36,
+    "moves": null,
+    "species": "SPECIES_SURSKIT"
+   },
+   {
+    "lvl": 36,
+    "moves": null,
+    "species": "SPECIES_WURMPLE"
+   },
+   {
+    "lvl": 36,
+    "moves": null,
+    "species": "SPECIES_SURSKIT"
+   },
+   {
+    "lvl": 36,
+    "moves": null,
+    "species": "SPECIES_MASQUERAIN"
+   }
+  ],
+  "sParty_Jeffrey5": [
+   {
+    "lvl": 38,
+    "moves": null,
+    "species": "SPECIES_SURSKIT"
+   },
+   {
+    "lvl": 38,
+    "moves": null,
+    "species": "SPECIES_DUSTOX"
+   },
+   {
+    "lvl": 38,
+    "moves": null,
+    "species": "SPECIES_SURSKIT"
+   },
+   {
+    "lvl": 38,
+    "moves": null,
+    "species": "SPECIES_MASQUERAIN"
+   },
+   {
+    "lvl": 38,
+    "moves": null,
+    "species": "SPECIES_BEAUTIFLY"
+   }
+  ],
+  "sParty_Jenna": [
+   {
+    "lvl": 28,
+    "moves": null,
+    "species": "SPECIES_LOTAD"
+   },
+   {
+    "lvl": 28,
+    "moves": null,
+    "species": "SPECIES_LOMBRE"
+   },
+   {
+    "lvl": 28,
+    "moves": null,
+    "species": "SPECIES_NUZLEAF"
+   }
+  ],
+  "sParty_Jennifer": [
+   {
+    "lvl": 30,
+    "moves": null,
+    "species": "SPECIES_SABLEYE"
+   }
+  ],
+  "sParty_Jenny1": [
+   {
+    "lvl": 34,
+    "moves": null,
+    "species": "SPECIES_WAILMER"
+   }
+  ],
+  "sParty_Jenny2": [
+   {
+    "lvl": 38,
+    "moves": null,
+    "species": "SPECIES_WAILMER"
+   }
+  ],
+  "sParty_Jenny3": [
+   {
+    "lvl": 41,
+    "moves": null,
+    "species": "SPECIES_WAILMER"
+   }
+  ],
+  "sParty_Jenny4": [
+   {
+    "lvl": 43,
+    "moves": null,
+    "species": "SPECIES_STARYU"
+   },
+   {
+    "lvl": 43,
+    "moves": null,
+    "species": "SPECIES_WAILMER"
+   }
+  ],
+  "sParty_Jenny5": [
+   {
+    "lvl": 45,
+    "moves": null,
+    "species": "SPECIES_LUVDISC"
+   },
+   {
+    "lvl": 45,
+    "moves": null,
+    "species": "SPECIES_WAILMER"
+   },
+   {
+    "lvl": 45,
+    "moves": null,
+    "species": "SPECIES_STARMIE"
+   }
+  ],
+  "sParty_Jessica1": [
+   {
+    "lvl": 29,
+    "moves": [
+     "MOVE_BIND",
+     "MOVE_LICK",
+     "MOVE_FURY_SWIPES",
+     "MOVE_FAINT_ATTACK"
+    ],
+    "species": "SPECIES_KECLEON"
+   },
+   {
+    "lvl": 29,
+    "moves": [
+     "MOVE_POISON_TAIL",
+     "MOVE_SCREECH",
+     "MOVE_GLARE",
+     "MOVE_CRUNCH"
+    ],
+    "species": "SPECIES_SEVIPER"
+   }
+  ],
+  "sParty_Jessica2": [
+   {
+    "lvl": 35,
+    "moves": [
+     "MOVE_BIND",
+     "MOVE_LICK",
+     "MOVE_FURY_SWIPES",
+     "MOVE_FAINT_ATTACK"
+    ],
+    "species": "SPECIES_KECLEON"
+   },
+   {
+    "lvl": 35,
+    "moves": [
+     "MOVE_POISON_TAIL",
+     "MOVE_SCREECH",
+     "MOVE_GLARE",
+     "MOVE_CRUNCH"
+    ],
+    "species": "SPECIES_SEVIPER"
+   }
+  ],
+  "sParty_Jessica3": [
+   {
+    "lvl": 38,
+    "moves": [
+     "MOVE_BIND",
+     "MOVE_LICK",
+     "MOVE_FURY_SWIPES",
+     "MOVE_FAINT_ATTACK"
+    ],
+    "species": "SPECIES_KECLEON"
+   },
+   {
+    "lvl": 38,
+    "moves": [
+     "MOVE_POISON_TAIL",
+     "MOVE_SCREECH",
+     "MOVE_GLARE",
+     "MOVE_CRUNCH"
+    ],
+    "species": "SPECIES_SEVIPER"
+   }
+  ],
+  "sParty_Jessica4": [
+   {
+    "lvl": 41,
+    "moves": [
+     "MOVE_BIND",
+     "MOVE_LICK",
+     "MOVE_FURY_SWIPES",
+     "MOVE_FAINT_ATTACK"
+    ],
+    "species": "SPECIES_KECLEON"
+   },
+   {
+    "lvl": 41,
+    "moves": [
+     "MOVE_POISON_TAIL",
+     "MOVE_SCREECH",
+     "MOVE_GLARE",
+     "MOVE_CRUNCH"
+    ],
+    "species": "SPECIES_SEVIPER"
+   }
+  ],
+  "sParty_Jessica5": [
+   {
+    "lvl": 44,
+    "moves": [
+     "MOVE_BIND",
+     "MOVE_LICK",
+     "MOVE_FURY_SWIPES",
+     "MOVE_FAINT_ATTACK"
+    ],
+    "species": "SPECIES_KECLEON"
+   },
+   {
+    "lvl": 44,
+    "moves": [
+     "MOVE_POISON_TAIL",
+     "MOVE_SCREECH",
+     "MOVE_GLARE",
+     "MOVE_CRUNCH"
+    ],
+    "species": "SPECIES_SEVIPER"
+   }
+  ],
+  "sParty_Jonah": [
+   {
+    "lvl": 30,
+    "moves": null,
+    "species": "SPECIES_WAILMER"
+   },
+   {
+    "lvl": 31,
+    "moves": null,
+    "species": "SPECIES_TENTACOOL"
+   },
+   {
+    "lvl": 32,
+    "moves": null,
+    "species": "SPECIES_SHARPEDO"
+   }
+  ],
+  "sParty_Jonas": [
+   {
+    "lvl": 31,
+    "moves": [
+     "MOVE_TOXIC",
+     "MOVE_THUNDER",
+     "MOVE_SELF_DESTRUCT",
+     "MOVE_SLUDGE_BOMB"
+    ],
+    "species": "SPECIES_KOFFING"
+   }
+  ],
+  "sParty_Jonathan": [
+   {
+    "lvl": 33,
+    "moves": null,
+    "species": "SPECIES_KECLEON"
+   },
+   {
+    "lvl": 33,
+    "moves": null,
+    "species": "SPECIES_LOUDRED"
+   }
+  ],
+  "sParty_Joshua": [
+   {
+    "lvl": 41,
+    "moves": null,
+    "species": "SPECIES_KADABRA"
+   },
+   {
+    "lvl": 41,
+    "moves": null,
+    "species": "SPECIES_SOLROCK"
+   }
+  ],
+  "sParty_Juan1": [
+   {
+    "lvl": 41,
+    "moves": [
+     "MOVE_WATER_PULSE",
+     "MOVE_ATTRACT",
+     "MOVE_SWEET_KISS",
+     "MOVE_FLAIL"
+    ],
+    "species": "SPECIES_LUVDISC"
+   },
+   {
+    "lvl": 41,
+    "moves": [
+     "MOVE_RAIN_DANCE",
+     "MOVE_WATER_PULSE",
+     "MOVE_AMNESIA",
+     "MOVE_EARTHQUAKE"
+    ],
+    "species": "SPECIES_WHISCASH"
+   },
+   {
+    "lvl": 43,
+    "moves": [
+     "MOVE_ENCORE",
+     "MOVE_BODY_SLAM",
+     "MOVE_AURORA_BEAM",
+     "MOVE_WATER_PULSE"
+    ],
+    "species": "SPECIES_SEALEO"
+   },
+   {
+    "lvl": 43,
+    "moves": [
+     "MOVE_WATER_PULSE",
+     "MOVE_CRABHAMMER",
+     "MOVE_TAUNT",
+     "MOVE_LEER"
+    ],
+    "species": "SPECIES_CRAWDAUNT"
+   },
+   {
+    "lvl": 46,
+    "moves": [
+     "MOVE_WATER_PULSE",
+     "MOVE_DOUBLE_TEAM",
+     "MOVE_ICE_BEAM",
+     "MOVE_REST"
+    ],
+    "species": "SPECIES_KINGDRA"
+   }
+  ],
+  "sParty_Juan2": [
+   {
+    "lvl": 46,
+    "moves": [
+     "MOVE_HYPNOSIS",
+     "MOVE_RAIN_DANCE",
+     "MOVE_PROTECT",
+     "MOVE_HYDRO_PUMP"
+    ],
+    "species": "SPECIES_POLIWAG"
+   },
+   {
+    "lvl": 46,
+    "moves": [
+     "MOVE_RAIN_DANCE",
+     "MOVE_WATER_PULSE",
+     "MOVE_DOUBLE_TEAM",
+     "MOVE_FISSURE"
+    ],
+    "species": "SPECIES_WHISCASH"
+   },
+   {
+    "lvl": 48,
+    "moves": [
+     "MOVE_WATER_PULSE",
+     "MOVE_BODY_SLAM",
+     "MOVE_PROTECT",
+     "MOVE_ICE_BEAM"
+    ],
+    "species": "SPECIES_WALREIN"
+   },
+   {
+    "lvl": 48,
+    "moves": [
+     "MOVE_REST",
+     "MOVE_CRABHAMMER",
+     "MOVE_TAUNT",
+     "MOVE_DOUBLE_TEAM"
+    ],
+    "species": "SPECIES_CRAWDAUNT"
+   },
+   {
+    "lvl": 51,
+    "moves": [
+     "MOVE_WATER_PULSE",
+     "MOVE_DOUBLE_TEAM",
+     "MOVE_ICE_BEAM",
+     "MOVE_REST"
+    ],
+    "species": "SPECIES_KINGDRA"
+   }
+  ],
+  "sParty_Juan3": [
+   {
+    "lvl": 50,
+    "moves": [
+     "MOVE_HYPNOSIS",
+     "MOVE_RAIN_DANCE",
+     "MOVE_PROTECT",
+     "MOVE_HYDRO_PUMP"
+    ],
+    "species": "SPECIES_POLIWHIRL"
+   },
+   {
+    "lvl": 51,
+    "moves": [
+     "MOVE_RAIN_DANCE",
+     "MOVE_WATER_PULSE",
+     "MOVE_DOUBLE_TEAM",
+     "MOVE_FISSURE"
+    ],
+    "species": "SPECIES_WHISCASH"
+   },
+   {
+    "lvl": 53,
+    "moves": [
+     "MOVE_WATER_PULSE",
+     "MOVE_BODY_SLAM",
+     "MOVE_PROTECT",
+     "MOVE_ICE_BEAM"
+    ],
+    "species": "SPECIES_WALREIN"
+   },
+   {
+    "lvl": 53,
+    "moves": [
+     "MOVE_REST",
+     "MOVE_GUILLOTINE",
+     "MOVE_TAUNT",
+     "MOVE_DOUBLE_TEAM"
+    ],
+    "species": "SPECIES_CRAWDAUNT"
+   },
+   {
+    "lvl": 56,
+    "moves": [
+     "MOVE_WATER_PULSE",
+     "MOVE_DOUBLE_TEAM",
+     "MOVE_ICE_BEAM",
+     "MOVE_REST"
+    ],
+    "species": "SPECIES_KINGDRA"
+   }
+  ],
+  "sParty_Juan4": [
+   {
+    "lvl": 56,
+    "moves": [
+     "MOVE_HYDRO_PUMP",
+     "MOVE_PERISH_SONG",
+     "MOVE_ICE_BEAM",
+     "MOVE_CONFUSE_RAY"
+    ],
+    "species": "SPECIES_LAPRAS"
+   },
+   {
+    "lvl": 58,
+    "moves": [
+     "MOVE_RAIN_DANCE",
+     "MOVE_WATER_PULSE",
+     "MOVE_DOUBLE_TEAM",
+     "MOVE_FISSURE"
+    ],
+    "species": "SPECIES_WHISCASH"
+   },
+   {
+    "lvl": 56,
+    "moves": [
+     "MOVE_HYPNOSIS",
+     "MOVE_RAIN_DANCE",
+     "MOVE_PROTECT",
+     "MOVE_HYDRO_PUMP"
+    ],
+    "species": "SPECIES_POLIWHIRL"
+   },
+   {
+    "lvl": 58,
+    "moves": [
+     "MOVE_WATER_PULSE",
+     "MOVE_BODY_SLAM",
+     "MOVE_PROTECT",
+     "MOVE_ICE_BEAM"
+    ],
+    "species": "SPECIES_WALREIN"
+   },
+   {
+    "lvl": 58,
+    "moves": [
+     "MOVE_REST",
+     "MOVE_GUILLOTINE",
+     "MOVE_TAUNT",
+     "MOVE_DOUBLE_TEAM"
+    ],
+    "species": "SPECIES_CRAWDAUNT"
+   },
+   {
+    "lvl": 61,
+    "moves": [
+     "MOVE_WATER_PULSE",
+     "MOVE_DOUBLE_TEAM",
+     "MOVE_ICE_BEAM",
+     "MOVE_REST"
+    ],
+    "species": "SPECIES_KINGDRA"
+   }
+  ],
+  "sParty_Juan5": [
+   {
+    "lvl": 61,
+    "moves": [
+     "MOVE_HYDRO_PUMP",
+     "MOVE_PERISH_SONG",
+     "MOVE_ICE_BEAM",
+     "MOVE_CONFUSE_RAY"
+    ],
+    "species": "SPECIES_LAPRAS"
+   },
+   {
+    "lvl": 63,
+    "moves": [
+     "MOVE_RAIN_DANCE",
+     "MOVE_WATER_PULSE",
+     "MOVE_DOUBLE_TEAM",
+     "MOVE_FISSURE"
+    ],
+    "species": "SPECIES_WHISCASH"
+   },
+   {
+    "lvl": 61,
+    "moves": [
+     "MOVE_HYPNOSIS",
+     "MOVE_RAIN_DANCE",
+     "MOVE_HYDRO_PUMP",
+     "MOVE_PERISH_SONG"
+    ],
+    "species": "SPECIES_POLITOED"
+   },
+   {
+    "lvl": 63,
+    "moves": [
+     "MOVE_WATER_PULSE",
+     "MOVE_BODY_SLAM",
+     "MOVE_PROTECT",
+     "MOVE_SHEER_COLD"
+    ],
+    "species": "SPECIES_WALREIN"
+   },
+   {
+    "lvl": 63,
+    "moves": [
+     "MOVE_REST",
+     "MOVE_GUILLOTINE",
+     "MOVE_TAUNT",
+     "MOVE_DOUBLE_TEAM"
+    ],
+    "species": "SPECIES_CRAWDAUNT"
+   },
+   {
+    "lvl": 66,
+    "moves": [
+     "MOVE_WATER_PULSE",
+     "MOVE_DOUBLE_TEAM",
+     "MOVE_ICE_BEAM",
+     "MOVE_REST"
+    ],
+    "species": "SPECIES_KINGDRA"
+   }
+  ],
+  "sParty_Julie": [
+   {
+    "lvl": 42,
+    "moves": null,
+    "species": "SPECIES_SANDSLASH"
+   },
+   {
+    "lvl": 42,
+    "moves": null,
+    "species": "SPECIES_NINETALES"
+   },
+   {
+    "lvl": 42,
+    "moves": null,
+    "species": "SPECIES_TROPIUS"
+   }
+  ],
+  "sParty_Kara": [
+   {
+    "lvl": 34,
+    "moves": null,
+    "species": "SPECIES_SEAKING"
+   }
+  ],
+  "sParty_KateAndJoy": [
+   {
+    "lvl": 30,
+    "moves": [
+     "MOVE_HYPNOSIS",
+     "MOVE_PSYBEAM",
+     "MOVE_DIZZY_PUNCH",
+     "MOVE_TEETER_DANCE"
+    ],
+    "species": "SPECIES_SPINDA"
+   },
+   {
+    "lvl": 32,
+    "moves": [
+     "MOVE_FOCUS_PUNCH",
+     "MOVE_YAWN",
+     "MOVE_SLACK_OFF",
+     "MOVE_FAINT_ATTACK"
+    ],
+    "species": "SPECIES_SLAKING"
+   }
+  ],
+  "sParty_Katelyn1": [
+   {
+    "lvl": 35,
+    "moves": null,
+    "species": "SPECIES_STARYU"
+   }
+  ],
+  "sParty_Katelyn2": [
+   {
+    "lvl": 39,
+    "moves": null,
+    "species": "SPECIES_STARYU"
+   }
+  ],
+  "sParty_Katelyn3": [
+   {
+    "lvl": 42,
+    "moves": null,
+    "species": "SPECIES_STARYU"
+   }
+  ],
+  "sParty_Katelyn4": [
+   {
+    "lvl": 45,
+    "moves": null,
+    "species": "SPECIES_STARMIE"
+   }
+  ],
+  "sParty_Katelyn5": [
+   {
+    "lvl": 48,
+    "moves": null,
+    "species": "SPECIES_STARMIE"
+   }
+  ],
+  "sParty_Katelynn": [
+   {
+    "lvl": 43,
+    "moves": [
+     "MOVE_SKILL_SWAP",
+     "MOVE_PSYCHIC",
+     "MOVE_THUNDERBOLT",
+     "MOVE_CALM_MIND"
+    ],
+    "species": "SPECIES_GARDEVOIR"
+   },
+   {
+    "lvl": 43,
+    "moves": [
+     "MOVE_EARTHQUAKE",
+     "MOVE_SHADOW_BALL",
+     "MOVE_AERIAL_ACE",
+     "MOVE_BRICK_BREAK"
+    ],
+    "species": "SPECIES_SLAKING"
+   }
+  ],
+  "sParty_Kathleen": [
+   {
+    "lvl": 36,
+    "moves": null,
+    "species": "SPECIES_KADABRA"
+   }
+  ],
+  "sParty_Katie": [
+   {
+    "lvl": 33,
+    "moves": null,
+    "species": "SPECIES_GOLDEEN"
+   },
+   {
+    "lvl": 33,
+    "moves": null,
+    "species": "SPECIES_SPHEAL"
+   }
+  ],
+  "sParty_Kayla": [
+   {
+    "lvl": 26,
+    "moves": null,
+    "species": "SPECIES_WOBBUFFET"
+   },
+   {
+    "lvl": 26,
+    "moves": null,
+    "species": "SPECIES_NATU"
+   },
+   {
+    "lvl": 26,
+    "moves": null,
+    "species": "SPECIES_KADABRA"
+   }
+  ],
+  "sParty_Kayley": [
+   {
+    "lvl": 31,
+    "moves": [
+     "MOVE_SUNNY_DAY",
+     "MOVE_WEATHER_BALL",
+     "MOVE_FLAMETHROWER",
+     "MOVE_SOLAR_BEAM"
+    ],
+    "species": "SPECIES_CASTFORM"
+   }
+  ],
+  "sParty_Keigo": [
+   {
+    "lvl": 28,
+    "moves": [
+     "MOVE_POISON_GAS",
+     "MOVE_SELF_DESTRUCT",
+     "MOVE_SLUDGE",
+     "MOVE_SMOKESCREEN"
+    ],
+    "species": "SPECIES_KOFFING"
+   },
+   {
+    "lvl": 28,
+    "moves": [
+     "MOVE_SAND_ATTACK",
+     "MOVE_DOUBLE_TEAM",
+     "MOVE_FURY_CUTTER",
+     "MOVE_SWORDS_DANCE"
+    ],
+    "species": "SPECIES_NINJASK"
+   }
+  ],
+  "sParty_Keira": [
+   {
+    "lvl": 45,
+    "moves": null,
+    "species": "SPECIES_LAIRON"
+   },
+   {
+    "lvl": 45,
+    "moves": null,
+    "species": "SPECIES_MANECTRIC"
+   }
+  ],
+  "sParty_Kelvin": [
+   {
+    "lvl": 33,
+    "moves": null,
+    "species": "SPECIES_MACHOKE"
+   },
+   {
+    "lvl": 33,
+    "moves": null,
+    "species": "SPECIES_SPHEAL"
+   }
+  ],
+  "sParty_Kent": [
+   {
+    "lvl": 25,
+    "moves": null,
+    "species": "SPECIES_NINJASK"
+   }
+  ],
+  "sParty_Kevin": [
+   {
+    "lvl": 34,
+    "moves": null,
+    "species": "SPECIES_SPHEAL"
+   }
+  ],
+  "sParty_KimAndIris": [
+   {
+    "lvl": 32,
+    "moves": [
+     "MOVE_SING",
+     "MOVE_FURY_ATTACK",
+     "MOVE_SAFEGUARD",
+     "MOVE_AERIAL_ACE"
+    ],
+    "species": "SPECIES_SWABLU"
+   },
+   {
+    "lvl": 35,
+    "moves": [
+     "MOVE_FLAMETHROWER",
+     "MOVE_TAKE_DOWN",
+     "MOVE_REST",
+     "MOVE_EARTHQUAKE"
+    ],
+    "species": "SPECIES_NUMEL"
+   }
+  ],
+  "sParty_Kindra": [
+   {
+    "lvl": 30,
+    "moves": null,
+    "species": "SPECIES_DUSKULL"
+   },
+   {
+    "lvl": 30,
+    "moves": null,
+    "species": "SPECIES_SHUPPET"
+   }
+  ],
+  "sParty_Kiyo": [
+   {
+    "lvl": 34,
+    "moves": null,
+    "species": "SPECIES_HARIYAMA"
+   }
+  ],
+  "sParty_Koji1": [
+   {
+    "lvl": 34,
+    "moves": null,
+    "species": "SPECIES_MACHOKE"
+   }
+  ],
+  "sParty_Koji2": [
+   {
+    "lvl": 37,
+    "moves": null,
+    "species": "SPECIES_MACHOKE"
+   },
+   {
+    "lvl": 37,
+    "moves": null,
+    "species": "SPECIES_MACHOKE"
+   }
+  ],
+  "sParty_Koji3": [
+   {
+    "lvl": 39,
+    "moves": null,
+    "species": "SPECIES_MAKUHITA"
+   },
+   {
+    "lvl": 39,
+    "moves": null,
+    "species": "SPECIES_MACHOKE"
+   },
+   {
+    "lvl": 39,
+    "moves": null,
+    "species": "SPECIES_MACHOKE"
+   }
+  ],
+  "sParty_Koji4": [
+   {
+    "lvl": 41,
+    "moves": null,
+    "species": "SPECIES_HARIYAMA"
+   },
+   {
+    "lvl": 41,
+    "moves": null,
+    "species": "SPECIES_MACHOKE"
+   },
+   {
+    "lvl": 41,
+    "moves": null,
+    "species": "SPECIES_MACHOKE"
+   }
+  ],
+  "sParty_Koji5": [
+   {
+    "lvl": 43,
+    "moves": null,
+    "species": "SPECIES_HARIYAMA"
+   },
+   {
+    "lvl": 43,
+    "moves": null,
+    "species": "SPECIES_MACHAMP"
+   },
+   {
+    "lvl": 43,
+    "moves": null,
+    "species": "SPECIES_MACHAMP"
+   }
+  ],
+  "sParty_Laurel": [
+   {
+    "lvl": 33,
+    "moves": null,
+    "species": "SPECIES_LUVDISC"
+   },
+   {
+    "lvl": 33,
+    "moves": null,
+    "species": "SPECIES_LUVDISC"
+   }
+  ],
+  "sParty_LeaAndJed": [
+   {
+    "lvl": 45,
+    "moves": null,
+    "species": "SPECIES_LUVDISC"
+   },
+   {
+    "lvl": 45,
+    "moves": null,
+    "species": "SPECIES_LUVDISC"
+   }
+  ],
+  "sParty_Leah": [
+   {
+    "lvl": 31,
+    "moves": null,
+    "species": "SPECIES_SPOINK"
+   }
+  ],
+  "sParty_Leonard": [
+   {
+    "lvl": 43,
+    "moves": null,
+    "species": "SPECIES_MACHOP"
+   },
+   {
+    "lvl": 43,
+    "moves": null,
+    "species": "SPECIES_PELIPPER"
+   },
+   {
+    "lvl": 43,
+    "moves": null,
+    "species": "SPECIES_MACHOKE"
+   }
+  ],
+  "sParty_Leonardo": [
+   {
+    "lvl": 34,
+    "moves": null,
+    "species": "SPECIES_CARVANHA"
+   }
+  ],
+  "sParty_Leonel": [
+   {
+    "lvl": 30,
+    "moves": [
+     "MOVE_THUNDER",
+     "MOVE_QUICK_ATTACK",
+     "MOVE_THUNDER_WAVE",
+     "MOVE_NONE"
+    ],
+    "species": "SPECIES_MANECTRIC"
+   }
+  ],
+  "sParty_Leroy": [
+   {
+    "lvl": 46,
+    "moves": null,
+    "species": "SPECIES_MAWILE"
+   },
+   {
+    "lvl": 46,
+    "moves": null,
+    "species": "SPECIES_STARMIE"
+   }
+  ],
+  "sParty_LilaAndRoy1": [
+   {
+    "lvl": 34,
+    "moves": null,
+    "species": "SPECIES_CHINCHOU"
+   },
+   {
+    "lvl": 33,
+    "moves": null,
+    "species": "SPECIES_CARVANHA"
+   }
+  ],
+  "sParty_LilaAndRoy2": [
+   {
+    "lvl": 42,
+    "moves": null,
+    "species": "SPECIES_CHINCHOU"
+   },
+   {
+    "lvl": 40,
+    "moves": null,
+    "species": "SPECIES_CARVANHA"
+   }
+  ],
+  "sParty_LilaAndRoy3": [
+   {
+    "lvl": 45,
+    "moves": null,
+    "species": "SPECIES_LANTURN"
+   },
+   {
+    "lvl": 43,
+    "moves": null,
+    "species": "SPECIES_CARVANHA"
+   }
+  ],
+  "sParty_LilaAndRoy4": [
+   {
+    "lvl": 48,
+    "moves": null,
+    "species": "SPECIES_LANTURN"
+   },
+   {
+    "lvl": 46,
+    "moves": null,
+    "species": "SPECIES_SHARPEDO"
+   }
+  ],
+  "sParty_LilaAndRoy5": [
+   {
+    "lvl": 51,
+    "moves": null,
+    "species": "SPECIES_LANTURN"
+   },
+   {
+    "lvl": 49,
+    "moves": null,
+    "species": "SPECIES_SHARPEDO"
+   }
+  ],
+  "sParty_Linda": [
+   {
+    "lvl": 33,
+    "moves": null,
+    "species": "SPECIES_HORSEA"
+   },
+   {
+    "lvl": 33,
+    "moves": null,
+    "species": "SPECIES_SEADRA"
+   }
+  ],
+  "sParty_Lorenzo": [
+   {
+    "lvl": 28,
+    "moves": null,
+    "species": "SPECIES_SEEDOT"
+   },
+   {
+    "lvl": 28,
+    "moves": null,
+    "species": "SPECIES_NUZLEAF"
+   },
+   {
+    "lvl": 28,
+    "moves": null,
+    "species": "SPECIES_LOMBRE"
+   }
+  ],
+  "sParty_Macey": [
+   {
+    "lvl": 36,
+    "moves": null,
+    "species": "SPECIES_NATU"
+   }
+  ],
+  "sParty_Makayla": [
+   {
+    "lvl": 33,
+    "moves": null,
+    "species": "SPECIES_ROSELIA"
+   },
+   {
+    "lvl": 33,
+    "moves": null,
+    "species": "SPECIES_MEDICHAM"
+   }
+  ],
+  "sParty_Marcel": [
+   {
+    "lvl": 29,
+    "moves": null,
+    "species": "SPECIES_MANECTRIC"
+   },
+   {
+    "lvl": 29,
+    "moves": null,
+    "species": "SPECIES_SHIFTRY"
+   }
+  ],
+  "sParty_Mariela": [
+   {
+    "lvl": 41,
+    "moves": null,
+    "species": "SPECIES_CHIMECHO"
+   }
+  ],
+  "sParty_Mark": [
+   {
+    "lvl": 31,
+    "moves": null,
+    "species": "SPECIES_RHYHORN"
+   }
+  ],
+  "sParty_Marley": [
+   {
+    "lvl": 34,
+    "moves": [
+     "MOVE_BITE",
+     "MOVE_ROAR",
+     "MOVE_THUNDER_WAVE",
+     "MOVE_THUNDERBOLT"
+    ],
+    "species": "SPECIES_MANECTRIC"
+   }
+  ],
+  "sParty_Matt": [
+   {
+    "lvl": 34,
+    "moves": null,
+    "species": "SPECIES_MIGHTYENA"
+   },
+   {
+    "lvl": 34,
+    "moves": null,
+    "species": "SPECIES_GOLBAT"
+   }
+  ],
+  "sParty_Maura": [
+   {
+    "lvl": 36,
+    "moves": null,
+    "species": "SPECIES_KADABRA"
+   }
+  ],
+  "sParty_MaxieMagmaHideout": [
+   {
+    "lvl": 37,
+    "moves": null,
+    "species": "SPECIES_MIGHTYENA"
+   },
+   {
+    "lvl": 38,
+    "moves": null,
+    "species": "SPECIES_CROBAT"
+   },
+   {
+    "lvl": 39,
+    "moves": null,
+    "species": "SPECIES_CAMERUPT"
+   }
+  ],
+  "sParty_MaxieMossdeep": [
+   {
+    "lvl": 42,
+    "moves": null,
+    "species": "SPECIES_MIGHTYENA"
+   },
+   {
+    "lvl": 43,
+    "moves": null,
+    "species": "SPECIES_CROBAT"
+   },
+   {
+    "lvl": 44,
+    "moves": null,
+    "species": "SPECIES_CAMERUPT"
+   }
+  ],
+  "sParty_MayLilycoveMudkip": [
+   {
+    "lvl": 31,
+    "moves": null,
+    "species": "SPECIES_TROPIUS"
+   },
+   {
+    "lvl": 32,
+    "moves": null,
+    "species": "SPECIES_SLUGMA"
+   },
+   {
+    "lvl": 32,
+    "moves": null,
+    "species": "SPECIES_PELIPPER"
+   },
+   {
+    "lvl": 34,
+    "moves": null,
+    "species": "SPECIES_GROVYLE"
+   }
+  ],
+  "sParty_MayLilycoveTorchic": [
+   {
+    "lvl": 31,
+    "moves": null,
+    "species": "SPECIES_TROPIUS"
+   },
+   {
+    "lvl": 32,
+    "moves": null,
+    "species": "SPECIES_LUDICOLO"
+   },
+   {
+    "lvl": 32,
+    "moves": null,
+    "species": "SPECIES_SLUGMA"
+   },
+   {
+    "lvl": 34,
+    "moves": null,
+    "species": "SPECIES_MARSHTOMP"
+   }
+  ],
+  "sParty_MayLilycoveTreecko": [
+   {
+    "lvl": 31,
+    "moves": null,
+    "species": "SPECIES_TROPIUS"
+   },
+   {
+    "lvl": 32,
+    "moves": null,
+    "species": "SPECIES_PELIPPER"
+   },
+   {
+    "lvl": 32,
+    "moves": null,
+    "species": "SPECIES_LUDICOLO"
+   },
+   {
+    "lvl": 34,
+    "moves": null,
+    "species": "SPECIES_COMBUSKEN"
+   }
+  ],
+  "sParty_MayRoute119Mudkip": [
+   {
+    "lvl": 29,
+    "moves": null,
+    "species": "SPECIES_SLUGMA"
+   },
+   {
+    "lvl": 29,
+    "moves": null,
+    "species": "SPECIES_LOMBRE"
+   },
+   {
+    "lvl": 31,
+    "moves": null,
+    "species": "SPECIES_GROVYLE"
+   }
+  ],
+  "sParty_MayRoute119Torchic": [
+   {
+    "lvl": 29,
+    "moves": null,
+    "species": "SPECIES_LOMBRE"
+   },
+   {
+    "lvl": 29,
+    "moves": null,
+    "species": "SPECIES_SLUGMA"
+   },
+   {
+    "lvl": 31,
+    "moves": null,
+    "species": "SPECIES_MARSHTOMP"
+   }
+  ],
+  "sParty_MayRoute119Treecko": [
+   {
+    "lvl": 29,
+    "moves": null,
+    "species": "SPECIES_PELIPPER"
+   },
+   {
+    "lvl": 29,
+    "moves": null,
+    "species": "SPECIES_LOMBRE"
+   },
+   {
+    "lvl": 31,
+    "moves": null,
+    "species": "SPECIES_COMBUSKEN"
+   }
+  ],
+  "sParty_Micah": [
+   {
+    "lvl": 44,
+    "moves": null,
+    "species": "SPECIES_MANECTRIC"
+   },
+   {
+    "lvl": 44,
+    "moves": null,
+    "species": "SPECIES_MANECTRIC"
+   }
+  ],
+  "sParty_Michelle": [
+   {
+    "lvl": 42,
+    "moves": null,
+    "species": "SPECIES_TORKOAL"
+   },
+   {
+    "lvl": 42,
+    "moves": null,
+    "species": "SPECIES_MEDICHAM"
+   },
+   {
+    "lvl": 42,
+    "moves": null,
+    "species": "SPECIES_LUDICOLO"
+   }
+  ],
+  "sParty_Mitchell": [
+   {
+    "lvl": 43,
+    "moves": [
+     "MOVE_EXPLOSION",
+     "MOVE_REFLECT",
+     "MOVE_LIGHT_SCREEN",
+     "MOVE_PSYCHIC"
+    ],
+    "species": "SPECIES_LUNATONE"
+   },
+   {
+    "lvl": 43,
+    "moves": [
+     "MOVE_EXPLOSION",
+     "MOVE_REFLECT",
+     "MOVE_LIGHT_SCREEN",
+     "MOVE_SHADOW_BALL"
+    ],
+    "species": "SPECIES_SOLROCK"
+   }
+  ],
+  "sParty_Mollie": [
+   {
+    "lvl": 33,
+    "moves": null,
+    "species": "SPECIES_WHISCASH"
+   },
+   {
+    "lvl": 33,
+    "moves": null,
+    "species": "SPECIES_MEDITITE"
+   }
+  ],
+  "sParty_Myles": [
+   {
+    "lvl": 25,
+    "moves": null,
+    "species": "SPECIES_MAKUHITA"
+   },
+   {
+    "lvl": 25,
+    "moves": null,
+    "species": "SPECIES_WINGULL"
+   },
+   {
+    "lvl": 25,
+    "moves": null,
+    "species": "SPECIES_TROPIUS"
+   },
+   {
+    "lvl": 25,
+    "moves": null,
+    "species": "SPECIES_ZIGZAGOON"
+   },
+   {
+    "lvl": 25,
+    "moves": null,
+    "species": "SPECIES_ELECTRIKE"
+   },
+   {
+    "lvl": 25,
+    "moves": null,
+    "species": "SPECIES_NUMEL"
+   }
+  ],
+  "sParty_Naomi": [
+   {
+    "lvl": 45,
+    "moves": null,
+    "species": "SPECIES_ROSELIA"
+   }
+  ],
+  "sParty_Nate": [
+   {
+    "lvl": 36,
+    "moves": null,
+    "species": "SPECIES_SPOINK"
+   }
+  ],
+  "sParty_Nicholas": [
+   {
+    "lvl": 36,
+    "moves": null,
+    "species": "SPECIES_WOBBUFFET"
+   }
+  ],
+  "sParty_Nikki": [
+   {
+    "lvl": 33,
+    "moves": null,
+    "species": "SPECIES_MARILL"
+   },
+   {
+    "lvl": 33,
+    "moves": null,
+    "species": "SPECIES_SPHEAL"
+   }
+  ],
+  "sParty_Nolen": [
+   {
+    "lvl": 34,
+    "moves": null,
+    "species": "SPECIES_TENTACRUEL"
+   }
+  ],
+  "sParty_Olivia": [
+   {
+    "lvl": 35,
+    "moves": [
+     "MOVE_IRON_DEFENSE",
+     "MOVE_WHIRLPOOL",
+     "MOVE_RAIN_DANCE",
+     "MOVE_WATER_PULSE"
+    ],
+    "species": "SPECIES_CLAMPERL"
+   },
+   {
+    "lvl": 37,
+    "moves": [
+     "MOVE_TAUNT",
+     "MOVE_CRABHAMMER",
+     "MOVE_WATER_PULSE",
+     "MOVE_NONE"
+    ],
+    "species": "SPECIES_CORPHISH"
+   },
+   {
+    "lvl": 39,
+    "moves": [
+     "MOVE_UPROAR",
+     "MOVE_FURY_SWIPES",
+     "MOVE_FAKE_OUT",
+     "MOVE_WATER_PULSE"
+    ],
+    "species": "SPECIES_LOMBRE"
+   }
+  ],
+  "sParty_Owen": [
+   {
+    "lvl": 42,
+    "moves": null,
+    "species": "SPECIES_KECLEON"
+   },
+   {
+    "lvl": 42,
+    "moves": null,
+    "species": "SPECIES_GRAVELER"
+   },
+   {
+    "lvl": 42,
+    "moves": null,
+    "species": "SPECIES_WAILORD"
+   }
+  ],
+  "sParty_Pablo1": [
+   {
+    "lvl": 33,
+    "moves": null,
+    "species": "SPECIES_STARYU"
+   },
+   {
+    "lvl": 33,
+    "moves": null,
+    "species": "SPECIES_STARYU"
+   }
+  ],
+  "sParty_Pablo2": [
+   {
+    "lvl": 37,
+    "moves": null,
+    "species": "SPECIES_STARYU"
+   },
+   {
+    "lvl": 37,
+    "moves": null,
+    "species": "SPECIES_STARYU"
+   }
+  ],
+  "sParty_Pablo3": [
+   {
+    "lvl": 39,
+    "moves": null,
+    "species": "SPECIES_WINGULL"
+   },
+   {
+    "lvl": 39,
+    "moves": null,
+    "species": "SPECIES_STARYU"
+   },
+   {
+    "lvl": 39,
+    "moves": null,
+    "species": "SPECIES_STARYU"
+   }
+  ],
+  "sParty_Pablo4": [
+   {
+    "lvl": 41,
+    "moves": null,
+    "species": "SPECIES_PELIPPER"
+   },
+   {
+    "lvl": 41,
+    "moves": null,
+    "species": "SPECIES_STARYU"
+   },
+   {
+    "lvl": 41,
+    "moves": null,
+    "species": "SPECIES_STARYU"
+   }
+  ],
+  "sParty_Pablo5": [
+   {
+    "lvl": 43,
+    "moves": null,
+    "species": "SPECIES_PELIPPER"
+   },
+   {
+    "lvl": 43,
+    "moves": null,
+    "species": "SPECIES_STARMIE"
+   },
+   {
+    "lvl": 43,
+    "moves": null,
+    "species": "SPECIES_STARMIE"
+   }
+  ],
+  "sParty_Pat": [
+   {
+    "lvl": 25,
+    "moves": null,
+    "species": "SPECIES_POOCHYENA"
+   },
+   {
+    "lvl": 25,
+    "moves": null,
+    "species": "SPECIES_SHROOMISH"
+   },
+   {
+    "lvl": 25,
+    "moves": null,
+    "species": "SPECIES_ELECTRIKE"
+   },
+   {
+    "lvl": 25,
+    "moves": null,
+    "species": "SPECIES_MARILL"
+   },
+   {
+    "lvl": 25,
+    "moves": null,
+    "species": "SPECIES_SANDSHREW"
+   },
+   {
+    "lvl": 25,
+    "moves": null,
+    "species": "SPECIES_GULPIN"
+   }
+  ],
+  "sParty_Patricia": [
+   {
+    "lvl": 41,
+    "moves": null,
+    "species": "SPECIES_BANETTE"
+   },
+   {
+    "lvl": 41,
+    "moves": null,
+    "species": "SPECIES_LUNATONE"
+   }
+  ],
+  "sParty_Paxton": [
+   {
+    "lvl": 33,
+    "moves": null,
+    "species": "SPECIES_SWELLOW"
+   },
+   {
+    "lvl": 33,
+    "moves": null,
+    "species": "SPECIES_BRELOOM"
+   }
+  ],
+  "sParty_Phil": [
+   {
+    "lvl": 26,
+    "moves": null,
+    "species": "SPECIES_SWELLOW"
+   }
+  ],
+  "sParty_Phillip": [
+   {
+    "lvl": 44,
+    "moves": null,
+    "species": "SPECIES_TENTACRUEL"
+   },
+   {
+    "lvl": 44,
+    "moves": null,
+    "species": "SPECIES_MACHOKE"
+   }
+  ],
+  "sParty_Phoebe": [
+   {
+    "lvl": 48,
+    "moves": [
+     "MOVE_SHADOW_PUNCH",
+     "MOVE_CONFUSE_RAY",
+     "MOVE_CURSE",
+     "MOVE_PROTECT"
+    ],
+    "species": "SPECIES_DUSCLOPS"
+   },
+   {
+    "lvl": 49,
+    "moves": [
+     "MOVE_SHADOW_BALL",
+     "MOVE_GRUDGE",
+     "MOVE_WILL_O_WISP",
+     "MOVE_FAINT_ATTACK"
+    ],
+    "species": "SPECIES_BANETTE"
+   },
+   {
+    "lvl": 50,
+    "moves": [
+     "MOVE_SHADOW_BALL",
+     "MOVE_DOUBLE_TEAM",
+     "MOVE_NIGHT_SHADE",
+     "MOVE_FAINT_ATTACK"
+    ],
+    "species": "SPECIES_SABLEYE"
+   },
+   {
+    "lvl": 49,
+    "moves": [
+     "MOVE_SHADOW_BALL",
+     "MOVE_PSYCHIC",
+     "MOVE_THUNDERBOLT",
+     "MOVE_FACADE"
+    ],
+    "species": "SPECIES_BANETTE"
+   },
+   {
+    "lvl": 51,
+    "moves": [
+     "MOVE_SHADOW_BALL",
+     "MOVE_ICE_BEAM",
+     "MOVE_ROCK_SLIDE",
+     "MOVE_EARTHQUAKE"
+    ],
+    "species": "SPECIES_DUSCLOPS"
+   }
+  ],
+  "sParty_Presley": [
+   {
+    "lvl": 33,
+    "moves": null,
+    "species": "SPECIES_TROPIUS"
+   },
+   {
+    "lvl": 33,
+    "moves": null,
+    "species": "SPECIES_XATU"
+   }
+  ],
+  "sParty_Preston": [
+   {
+    "lvl": 36,
+    "moves": null,
+    "species": "SPECIES_KIRLIA"
+   }
+  ],
+  "sParty_Quincy": [
+   {
+    "lvl": 43,
+    "moves": [
+     "MOVE_ATTRACT",
+     "MOVE_ICE_BEAM",
+     "MOVE_THUNDERBOLT",
+     "MOVE_FLAMETHROWER"
+    ],
+    "species": "SPECIES_SLAKING"
+   },
+   {
+    "lvl": 43,
+    "moves": [
+     "MOVE_SKILL_SWAP",
+     "MOVE_PROTECT",
+     "MOVE_WILL_O_WISP",
+     "MOVE_TOXIC"
+    ],
+    "species": "SPECIES_DUSCLOPS"
+   }
+  ],
+  "sParty_Rachel": [
+   {
+    "lvl": 26,
+    "moves": null,
+    "species": "SPECIES_GOLDEEN"
+   }
+  ],
+  "sParty_Reed": [
+   {
+    "lvl": 33,
+    "moves": null,
+    "species": "SPECIES_SPHEAL"
+   },
+   {
+    "lvl": 33,
+    "moves": null,
+    "species": "SPECIES_SHARPEDO"
+   }
+  ],
+  "sParty_ReliAndIan": [
+   {
+    "lvl": 35,
+    "moves": null,
+    "species": "SPECIES_AZUMARILL"
+   },
+   {
+    "lvl": 33,
+    "moves": null,
+    "species": "SPECIES_WINGULL"
+   }
+  ],
+  "sParty_Reyna": [
+   {
+    "lvl": 33,
+    "moves": null,
+    "species": "SPECIES_MEDITITE"
+   },
+   {
+    "lvl": 33,
+    "moves": null,
+    "species": "SPECIES_HARIYAMA"
+   }
+  ],
+  "sParty_Richard": [
+   {
+    "lvl": 34,
+    "moves": null,
+    "species": "SPECIES_PELIPPER"
+   }
+  ],
+  "sParty_Riley": [
+   {
+    "lvl": 28,
+    "moves": [
+     "MOVE_LEECH_LIFE",
+     "MOVE_FURY_SWIPES",
+     "MOVE_MIND_READER",
+     "MOVE_DIG"
+    ],
+    "species": "SPECIES_NINCADA"
+   },
+   {
+    "lvl": 28,
+    "moves": [
+     "MOVE_TACKLE",
+     "MOVE_SELF_DESTRUCT",
+     "MOVE_SLUDGE",
+     "MOVE_SMOKESCREEN"
+    ],
+    "species": "SPECIES_KOFFING"
+   }
+  ],
+  "sParty_Robert1": [
+   {
+    "lvl": 29,
+    "moves": null,
+    "species": "SPECIES_SWABLU"
+   }
+  ],
+  "sParty_Robert2": [
+   {
+    "lvl": 32,
+    "moves": null,
+    "species": "SPECIES_NATU"
+   },
+   {
+    "lvl": 32,
+    "moves": null,
+    "species": "SPECIES_SWABLU"
+   }
+  ],
+  "sParty_Robert3": [
+   {
+    "lvl": 35,
+    "moves": null,
+    "species": "SPECIES_NATU"
+   },
+   {
+    "lvl": 35,
+    "moves": null,
+    "species": "SPECIES_ALTARIA"
+   }
+  ],
+  "sParty_Robert4": [
+   {
+    "lvl": 38,
+    "moves": null,
+    "species": "SPECIES_NATU"
+   },
+   {
+    "lvl": 38,
+    "moves": null,
+    "species": "SPECIES_ALTARIA"
+   }
+  ],
+  "sParty_Robert5": [
+   {
+    "lvl": 41,
+    "moves": null,
+    "species": "SPECIES_ALTARIA"
+   },
+   {
+    "lvl": 41,
+    "moves": null,
+    "species": "SPECIES_XATU"
+   }
+  ],
+  "sParty_Rodney": [
+   {
+    "lvl": 34,
+    "moves": null,
+    "species": "SPECIES_GYARADOS"
+   }
+  ],
+  "sParty_Roger": [
+   {
+    "lvl": 15,
+    "moves": null,
+    "species": "SPECIES_MAGIKARP"
+   },
+   {
+    "lvl": 25,
+    "moves": null,
+    "species": "SPECIES_MAGIKARP"
+   },
+   {
+    "lvl": 35,
+    "moves": null,
+    "species": "SPECIES_GYARADOS"
+   }
+  ],
+  "sParty_Roland": [
+   {
+    "lvl": 34,
+    "moves": null,
+    "species": "SPECIES_CARVANHA"
+   }
+  ],
+  "sParty_Ronald": [
+   {
+    "lvl": 19,
+    "moves": null,
+    "species": "SPECIES_MAGIKARP"
+   },
+   {
+    "lvl": 21,
+    "moves": null,
+    "species": "SPECIES_GYARADOS"
+   },
+   {
+    "lvl": 23,
+    "moves": null,
+    "species": "SPECIES_GYARADOS"
+   },
+   {
+    "lvl": 26,
+    "moves": null,
+    "species": "SPECIES_GYARADOS"
+   },
+   {
+    "lvl": 30,
+    "moves": null,
+    "species": "SPECIES_GYARADOS"
+   },
+   {
+    "lvl": 35,
+    "moves": null,
+    "species": "SPECIES_GYARADOS"
+   }
+  ],
+  "sParty_Ruben": [
+   {
+    "lvl": 34,
+    "moves": null,
+    "species": "SPECIES_SHIFTRY"
+   },
+   {
+    "lvl": 34,
+    "moves": null,
+    "species": "SPECIES_NOSEPASS"
+   }
+  ],
+  "sParty_Samantha": [
+   {
+    "lvl": 36,
+    "moves": null,
+    "species": "SPECIES_XATU"
+   }
+  ],
+  "sParty_Samuel": [
+   {
+    "lvl": 42,
+    "moves": null,
+    "species": "SPECIES_SWELLOW"
+   },
+   {
+    "lvl": 42,
+    "moves": null,
+    "species": "SPECIES_MAWILE"
+   },
+   {
+    "lvl": 42,
+    "moves": null,
+    "species": "SPECIES_KADABRA"
+   }
+  ],
+  "sParty_Santiago": [
+   {
+    "lvl": 33,
+    "moves": null,
+    "species": "SPECIES_TENTACRUEL"
+   },
+   {
+    "lvl": 33,
+    "moves": null,
+    "species": "SPECIES_WAILMER"
+   }
+  ],
+  "sParty_Sebastian": [
+   {
+    "lvl": 39,
+    "moves": null,
+    "species": "SPECIES_CACTURNE"
+   }
+  ],
+  "sParty_Shannon": [
+   {
+    "lvl": 45,
+    "moves": null,
+    "species": "SPECIES_CLAYDOL"
+   }
+  ],
+  "sParty_Sharon": [
+   {
+    "lvl": 34,
+    "moves": null,
+    "species": "SPECIES_SEAKING"
+   }
+  ],
+  "sParty_ShellySeafloorCavern": [
+   {
+    "lvl": 37,
+    "moves": null,
+    "species": "SPECIES_SHARPEDO"
+   },
+   {
+    "lvl": 37,
+    "moves": null,
+    "species": "SPECIES_MIGHTYENA"
+   }
+  ],
+  "sParty_ShellyWeatherInstitute": [
+   {
+    "lvl": 28,
+    "moves": null,
+    "species": "SPECIES_CARVANHA"
+   },
+   {
+    "lvl": 28,
+    "moves": null,
+    "species": "SPECIES_MIGHTYENA"
+   }
+  ],
+  "sParty_Sidney": [
+   {
+    "lvl": 46,
+    "moves": [
+     "MOVE_ROAR",
+     "MOVE_DOUBLE_EDGE",
+     "MOVE_SAND_ATTACK",
+     "MOVE_CRUNCH"
+    ],
+    "species": "SPECIES_MIGHTYENA"
+   },
+   {
+    "lvl": 48,
+    "moves": [
+     "MOVE_TORMENT",
+     "MOVE_DOUBLE_TEAM",
+     "MOVE_SWAGGER",
+     "MOVE_EXTRASENSORY"
+    ],
+    "species": "SPECIES_SHIFTRY"
+   },
+   {
+    "lvl": 46,
+    "moves": [
+     "MOVE_LEECH_SEED",
+     "MOVE_FAINT_ATTACK",
+     "MOVE_NEEDLE_ARM",
+     "MOVE_COTTON_SPORE"
+    ],
+    "species": "SPECIES_CACTURNE"
+   },
+   {
+    "lvl": 48,
+    "moves": [
+     "MOVE_SURF",
+     "MOVE_SWORDS_DANCE",
+     "MOVE_STRENGTH",
+     "MOVE_FACADE"
+    ],
+    "species": "SPECIES_CRAWDAUNT"
+   },
+   {
+    "lvl": 49,
+    "moves": [
+     "MOVE_AERIAL_ACE",
+     "MOVE_ROCK_SLIDE",
+     "MOVE_SWORDS_DANCE",
+     "MOVE_SLASH"
+    ],
+    "species": "SPECIES_ABSOL"
+   }
+  ],
+  "sParty_Sienna": [
+   {
+    "lvl": 33,
+    "moves": null,
+    "species": "SPECIES_LUVDISC"
+   },
+   {
+    "lvl": 33,
+    "moves": null,
+    "species": "SPECIES_LUVDISC"
+   }
+  ],
+  "sParty_Sophia": [
+   {
+    "lvl": 38,
+    "moves": null,
+    "species": "SPECIES_SWABLU"
+   },
+   {
+    "lvl": 38,
+    "moves": null,
+    "species": "SPECIES_ROSELIA"
+   }
+  ],
+  "sParty_Spencer": [
+   {
+    "lvl": 33,
+    "moves": null,
+    "species": "SPECIES_TENTACOOL"
+   },
+   {
+    "lvl": 33,
+    "moves": null,
+    "species": "SPECIES_WINGULL"
+   }
+  ],
+  "sParty_Stan": [
+   {
+    "lvl": 34,
+    "moves": null,
+    "species": "SPECIES_HORSEA"
+   }
+  ],
+  "sParty_Steven": [
+   {
+    "lvl": 77,
+    "moves": [
+     "MOVE_TOXIC",
+     "MOVE_AERIAL_ACE",
+     "MOVE_SPIKES",
+     "MOVE_STEEL_WING"
+    ],
+    "species": "SPECIES_SKARMORY"
+   },
+   {
+    "lvl": 75,
+    "moves": [
+     "MOVE_REFLECT",
+     "MOVE_LIGHT_SCREEN",
+     "MOVE_ANCIENT_POWER",
+     "MOVE_EARTHQUAKE"
+    ],
+    "species": "SPECIES_CLAYDOL"
+   },
+   {
+    "lvl": 76,
+    "moves": [
+     "MOVE_THUNDER",
+     "MOVE_EARTHQUAKE",
+     "MOVE_SOLAR_BEAM",
+     "MOVE_DRAGON_CLAW"
+    ],
+    "species": "SPECIES_AGGRON"
+   },
+   {
+    "lvl": 76,
+    "moves": [
+     "MOVE_GIGA_DRAIN",
+     "MOVE_ANCIENT_POWER",
+     "MOVE_INGRAIN",
+     "MOVE_CONFUSE_RAY"
+    ],
+    "species": "SPECIES_CRADILY"
+   },
+   {
+    "lvl": 76,
+    "moves": [
+     "MOVE_WATER_PULSE",
+     "MOVE_ANCIENT_POWER",
+     "MOVE_AERIAL_ACE",
+     "MOVE_SLASH"
+    ],
+    "species": "SPECIES_ARMALDO"
+   },
+   {
+    "lvl": 78,
+    "moves": [
+     "MOVE_EARTHQUAKE",
+     "MOVE_PSYCHIC",
+     "MOVE_METEOR_MASH",
+     "MOVE_SHADOW_BALL"
+    ],
+    "species": "SPECIES_METAGROSS"
+   }
+  ],
+  "sParty_Susie": [
+   {
+    "lvl": 34,
+    "moves": null,
+    "species": "SPECIES_LUVDISC"
+   }
+  ],
+  "sParty_Sylvia": [
+   {
+    "lvl": 36,
+    "moves": null,
+    "species": "SPECIES_MEDITITE"
+   }
+  ],
+  "sParty_TabithaMagmaHideout": [
+   {
+    "lvl": 26,
+    "moves": null,
+    "species": "SPECIES_NUMEL"
+   },
+   {
+    "lvl": 28,
+    "moves": null,
+    "species": "SPECIES_MIGHTYENA"
+   },
+   {
+    "lvl": 30,
+    "moves": null,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "lvl": 33,
+    "moves": null,
+    "species": "SPECIES_CAMERUPT"
+   }
+  ],
+  "sParty_TabithaMossdeep": [
+   {
+    "lvl": 36,
+    "moves": null,
+    "species": "SPECIES_CAMERUPT"
+   },
+   {
+    "lvl": 38,
+    "moves": null,
+    "species": "SPECIES_MIGHTYENA"
+   },
+   {
+    "lvl": 40,
+    "moves": null,
+    "species": "SPECIES_GOLBAT"
+   }
+  ],
+  "sParty_Takashi": [
+   {
+    "lvl": 25,
+    "moves": null,
+    "species": "SPECIES_NINJASK"
+   },
+   {
+    "lvl": 25,
+    "moves": null,
+    "species": "SPECIES_KOFFING"
+   }
+  ],
+  "sParty_Talia": [
+   {
+    "lvl": 34,
+    "moves": null,
+    "species": "SPECIES_STARYU"
+   }
+  ],
+  "sParty_Tammy": [
+   {
+    "lvl": 29,
+    "moves": null,
+    "species": "SPECIES_DUSKULL"
+   },
+   {
+    "lvl": 29,
+    "moves": null,
+    "species": "SPECIES_SHUPPET"
+   }
+  ],
+  "sParty_Tanya": [
+   {
+    "lvl": 34,
+    "moves": null,
+    "species": "SPECIES_LUVDISC"
+   }
+  ],
+  "sParty_Tasha": [
+   {
+    "lvl": 32,
+    "moves": null,
+    "species": "SPECIES_SHUPPET"
+   }
+  ],
+  "sParty_TateAndLiza1": [
+   {
+    "lvl": 41,
+    "moves": [
+     "MOVE_EARTHQUAKE",
+     "MOVE_ANCIENT_POWER",
+     "MOVE_PSYCHIC",
+     "MOVE_LIGHT_SCREEN"
+    ],
+    "species": "SPECIES_CLAYDOL"
+   },
+   {
+    "lvl": 41,
+    "moves": [
+     "MOVE_PSYCHIC",
+     "MOVE_SUNNY_DAY",
+     "MOVE_CONFUSE_RAY",
+     "MOVE_CALM_MIND"
+    ],
+    "species": "SPECIES_XATU"
+   },
+   {
+    "lvl": 42,
+    "moves": [
+     "MOVE_LIGHT_SCREEN",
+     "MOVE_PSYCHIC",
+     "MOVE_HYPNOSIS",
+     "MOVE_CALM_MIND"
+    ],
+    "species": "SPECIES_LUNATONE"
+   },
+   {
+    "lvl": 42,
+    "moves": [
+     "MOVE_SUNNY_DAY",
+     "MOVE_SOLAR_BEAM",
+     "MOVE_PSYCHIC",
+     "MOVE_FLAMETHROWER"
+    ],
+    "species": "SPECIES_SOLROCK"
+   }
+  ],
+  "sParty_TateAndLiza2": [
+   {
+    "lvl": 48,
+    "moves": [
+     "MOVE_YAWN",
+     "MOVE_PSYCHIC",
+     "MOVE_CALM_MIND",
+     "MOVE_PROTECT"
+    ],
+    "species": "SPECIES_SLOWPOKE"
+   },
+   {
+    "lvl": 49,
+    "moves": [
+     "MOVE_EARTHQUAKE",
+     "MOVE_ANCIENT_POWER",
+     "MOVE_PSYCHIC",
+     "MOVE_LIGHT_SCREEN"
+    ],
+    "species": "SPECIES_CLAYDOL"
+   },
+   {
+    "lvl": 49,
+    "moves": [
+     "MOVE_PSYCHIC",
+     "MOVE_REST",
+     "MOVE_CONFUSE_RAY",
+     "MOVE_CALM_MIND"
+    ],
+    "species": "SPECIES_XATU"
+   },
+   {
+    "lvl": 50,
+    "moves": [
+     "MOVE_EARTHQUAKE",
+     "MOVE_PSYCHIC",
+     "MOVE_REST",
+     "MOVE_CALM_MIND"
+    ],
+    "species": "SPECIES_LUNATONE"
+   },
+   {
+    "lvl": 50,
+    "moves": [
+     "MOVE_SUNNY_DAY",
+     "MOVE_SOLAR_BEAM",
+     "MOVE_PSYCHIC",
+     "MOVE_FLAMETHROWER"
+    ],
+    "species": "SPECIES_SOLROCK"
+   }
+  ],
+  "sParty_TateAndLiza3": [
+   {
+    "lvl": 53,
+    "moves": [
+     "MOVE_HYPNOSIS",
+     "MOVE_DREAM_EATER",
+     "MOVE_HEADBUTT",
+     "MOVE_PROTECT"
+    ],
+    "species": "SPECIES_DROWZEE"
+   },
+   {
+    "lvl": 53,
+    "moves": [
+     "MOVE_YAWN",
+     "MOVE_PSYCHIC",
+     "MOVE_CALM_MIND",
+     "MOVE_PROTECT"
+    ],
+    "species": "SPECIES_SLOWPOKE"
+   },
+   {
+    "lvl": 54,
+    "moves": [
+     "MOVE_EARTHQUAKE",
+     "MOVE_EXPLOSION",
+     "MOVE_PSYCHIC",
+     "MOVE_LIGHT_SCREEN"
+    ],
+    "species": "SPECIES_CLAYDOL"
+   },
+   {
+    "lvl": 54,
+    "moves": [
+     "MOVE_PSYCHIC",
+     "MOVE_REST",
+     "MOVE_CONFUSE_RAY",
+     "MOVE_CALM_MIND"
+    ],
+    "species": "SPECIES_XATU"
+   },
+   {
+    "lvl": 55,
+    "moves": [
+     "MOVE_EARTHQUAKE",
+     "MOVE_PSYCHIC",
+     "MOVE_REST",
+     "MOVE_CALM_MIND"
+    ],
+    "species": "SPECIES_LUNATONE"
+   },
+   {
+    "lvl": 55,
+    "moves": [
+     "MOVE_SUNNY_DAY",
+     "MOVE_SOLAR_BEAM",
+     "MOVE_PSYCHIC",
+     "MOVE_FLAMETHROWER"
+    ],
+    "species": "SPECIES_SOLROCK"
+   }
+  ],
+  "sParty_TateAndLiza4": [
+   {
+    "lvl": 58,
+    "moves": [
+     "MOVE_HYPNOSIS",
+     "MOVE_DREAM_EATER",
+     "MOVE_HEADBUTT",
+     "MOVE_PROTECT"
+    ],
+    "species": "SPECIES_HYPNO"
+   },
+   {
+    "lvl": 59,
+    "moves": [
+     "MOVE_EARTHQUAKE",
+     "MOVE_EXPLOSION",
+     "MOVE_PSYCHIC",
+     "MOVE_LIGHT_SCREEN"
+    ],
+    "species": "SPECIES_CLAYDOL"
+   },
+   {
+    "lvl": 58,
+    "moves": [
+     "MOVE_YAWN",
+     "MOVE_PSYCHIC",
+     "MOVE_CALM_MIND",
+     "MOVE_PROTECT"
+    ],
+    "species": "SPECIES_SLOWPOKE"
+   },
+   {
+    "lvl": 59,
+    "moves": [
+     "MOVE_PSYCHIC",
+     "MOVE_REST",
+     "MOVE_CONFUSE_RAY",
+     "MOVE_CALM_MIND"
+    ],
+    "species": "SPECIES_XATU"
+   },
+   {
+    "lvl": 60,
+    "moves": [
+     "MOVE_EARTHQUAKE",
+     "MOVE_PSYCHIC",
+     "MOVE_REST",
+     "MOVE_CALM_MIND"
+    ],
+    "species": "SPECIES_LUNATONE"
+   },
+   {
+    "lvl": 60,
+    "moves": [
+     "MOVE_SUNNY_DAY",
+     "MOVE_SOLAR_BEAM",
+     "MOVE_PSYCHIC",
+     "MOVE_FLAMETHROWER"
+    ],
+    "species": "SPECIES_SOLROCK"
+   }
+  ],
+  "sParty_TateAndLiza5": [
+   {
+    "lvl": 63,
+    "moves": [
+     "MOVE_HYPNOSIS",
+     "MOVE_DREAM_EATER",
+     "MOVE_HEADBUTT",
+     "MOVE_PROTECT"
+    ],
+    "species": "SPECIES_HYPNO"
+   },
+   {
+    "lvl": 64,
+    "moves": [
+     "MOVE_EARTHQUAKE",
+     "MOVE_EXPLOSION",
+     "MOVE_PSYCHIC",
+     "MOVE_LIGHT_SCREEN"
+    ],
+    "species": "SPECIES_CLAYDOL"
+   },
+   {
+    "lvl": 63,
+    "moves": [
+     "MOVE_YAWN",
+     "MOVE_PSYCHIC",
+     "MOVE_CALM_MIND",
+     "MOVE_PROTECT"
+    ],
+    "species": "SPECIES_SLOWKING"
+   },
+   {
+    "lvl": 64,
+    "moves": [
+     "MOVE_PSYCHIC",
+     "MOVE_REST",
+     "MOVE_CONFUSE_RAY",
+     "MOVE_CALM_MIND"
+    ],
+    "species": "SPECIES_XATU"
+   },
+   {
+    "lvl": 65,
+    "moves": [
+     "MOVE_EARTHQUAKE",
+     "MOVE_PSYCHIC",
+     "MOVE_REST",
+     "MOVE_CALM_MIND"
+    ],
+    "species": "SPECIES_LUNATONE"
+   },
+   {
+    "lvl": 65,
+    "moves": [
+     "MOVE_SUNNY_DAY",
+     "MOVE_SOLAR_BEAM",
+     "MOVE_PSYCHIC",
+     "MOVE_FLAMETHROWER"
+    ],
+    "species": "SPECIES_SOLROCK"
+   }
+  ],
+  "sParty_Taylor": [
+   {
+    "lvl": 27,
+    "moves": null,
+    "species": "SPECIES_WURMPLE"
+   },
+   {
+    "lvl": 27,
+    "moves": null,
+    "species": "SPECIES_CASCOON"
+   },
+   {
+    "lvl": 27,
+    "moves": null,
+    "species": "SPECIES_DUSTOX"
+   }
+  ],
+  "sParty_Thomas": [
+   {
+    "lvl": 45,
+    "moves": null,
+    "species": "SPECIES_ZANGOOSE"
+   }
+  ],
+  "sParty_Tiffany": [
+   {
+    "lvl": 39,
+    "moves": null,
+    "species": "SPECIES_CARVANHA"
+   },
+   {
+    "lvl": 39,
+    "moves": null,
+    "species": "SPECIES_SHARPEDO"
+   }
+  ],
+  "sParty_Tisha": [
+   {
+    "lvl": 34,
+    "moves": null,
+    "species": "SPECIES_CHINCHOU"
+   }
+  ],
+  "sParty_Valerie1": [
+   {
+    "lvl": 32,
+    "moves": null,
+    "species": "SPECIES_SABLEYE"
+   }
+  ],
+  "sParty_Valerie2": [
+   {
+    "lvl": 31,
+    "moves": null,
+    "species": "SPECIES_SABLEYE"
+   },
+   {
+    "lvl": 31,
+    "moves": null,
+    "species": "SPECIES_SPOINK"
+   }
+  ],
+  "sParty_Valerie3": [
+   {
+    "lvl": 35,
+    "moves": null,
+    "species": "SPECIES_SPOINK"
+   },
+   {
+    "lvl": 35,
+    "moves": null,
+    "species": "SPECIES_SABLEYE"
+   }
+  ],
+  "sParty_Valerie4": [
+   {
+    "lvl": 40,
+    "moves": null,
+    "species": "SPECIES_SPOINK"
+   },
+   {
+    "lvl": 40,
+    "moves": null,
+    "species": "SPECIES_SABLEYE"
+   }
+  ],
+  "sParty_Valerie5": [
+   {
+    "lvl": 42,
+    "moves": null,
+    "species": "SPECIES_DUSKULL"
+   },
+   {
+    "lvl": 42,
+    "moves": null,
+    "species": "SPECIES_SABLEYE"
+   },
+   {
+    "lvl": 42,
+    "moves": null,
+    "species": "SPECIES_GRUMPIG"
+   }
+  ],
+  "sParty_Vanessa": [
+   {
+    "lvl": 30,
+    "moves": null,
+    "species": "SPECIES_PIKACHU"
+   }
+  ],
+  "sParty_Vincent": [
+   {
+    "lvl": 44,
+    "moves": null,
+    "species": "SPECIES_SABLEYE"
+   },
+   {
+    "lvl": 44,
+    "moves": null,
+    "species": "SPECIES_MEDICHAM"
+   },
+   {
+    "lvl": 44,
+    "moves": null,
+    "species": "SPECIES_SHARPEDO"
+   }
+  ],
+  "sParty_Virgil": [
+   {
+    "lvl": 36,
+    "moves": null,
+    "species": "SPECIES_RALTS"
+   }
+  ],
+  "sParty_Vito": [
+   {
+    "lvl": 42,
+    "moves": null,
+    "species": "SPECIES_DODRIO"
+   },
+   {
+    "lvl": 42,
+    "moves": null,
+    "species": "SPECIES_KADABRA"
+   },
+   {
+    "lvl": 42,
+    "moves": null,
+    "species": "SPECIES_ELECTRODE"
+   },
+   {
+    "lvl": 42,
+    "moves": null,
+    "species": "SPECIES_SHIFTRY"
+   }
+  ],
+  "sParty_Wallace": [
+   {
+    "lvl": 57,
+    "moves": [
+     "MOVE_RAIN_DANCE",
+     "MOVE_WATER_SPOUT",
+     "MOVE_DOUBLE_EDGE",
+     "MOVE_BLIZZARD"
+    ],
+    "species": "SPECIES_WAILORD"
+   },
+   {
+    "lvl": 55,
+    "moves": [
+     "MOVE_TOXIC",
+     "MOVE_HYDRO_PUMP",
+     "MOVE_SLUDGE_BOMB",
+     "MOVE_ICE_BEAM"
+    ],
+    "species": "SPECIES_TENTACRUEL"
+   },
+   {
+    "lvl": 56,
+    "moves": [
+     "MOVE_GIGA_DRAIN",
+     "MOVE_SURF",
+     "MOVE_LEECH_SEED",
+     "MOVE_DOUBLE_TEAM"
+    ],
+    "species": "SPECIES_LUDICOLO"
+   },
+   {
+    "lvl": 56,
+    "moves": [
+     "MOVE_EARTHQUAKE",
+     "MOVE_SURF",
+     "MOVE_AMNESIA",
+     "MOVE_HYPER_BEAM"
+    ],
+    "species": "SPECIES_WHISCASH"
+   },
+   {
+    "lvl": 56,
+    "moves": [
+     "MOVE_DRAGON_DANCE",
+     "MOVE_EARTHQUAKE",
+     "MOVE_HYPER_BEAM",
+     "MOVE_SURF"
+    ],
+    "species": "SPECIES_GYARADOS"
+   },
+   {
+    "lvl": 58,
+    "moves": [
+     "MOVE_RECOVER",
+     "MOVE_SURF",
+     "MOVE_ICE_BEAM",
+     "MOVE_TOXIC"
+    ],
+    "species": "SPECIES_MILOTIC"
+   }
+  ],
+  "sParty_WallyVR1": [
+   {
+    "lvl": 44,
+    "moves": [
+     "MOVE_AERIAL_ACE",
+     "MOVE_SAFEGUARD",
+     "MOVE_DRAGON_BREATH",
+     "MOVE_DRAGON_DANCE"
+    ],
+    "species": "SPECIES_ALTARIA"
+   },
+   {
+    "lvl": 43,
+    "moves": [
+     "MOVE_SING",
+     "MOVE_ASSIST",
+     "MOVE_CHARM",
+     "MOVE_FAINT_ATTACK"
+    ],
+    "species": "SPECIES_DELCATTY"
+   },
+   {
+    "lvl": 44,
+    "moves": [
+     "MOVE_MAGICAL_LEAF",
+     "MOVE_LEECH_SEED",
+     "MOVE_GIGA_DRAIN",
+     "MOVE_TOXIC"
+    ],
+    "species": "SPECIES_ROSELIA"
+   },
+   {
+    "lvl": 41,
+    "moves": [
+     "MOVE_SUPERSONIC",
+     "MOVE_THUNDERBOLT",
+     "MOVE_TRI_ATTACK",
+     "MOVE_SCREECH"
+    ],
+    "species": "SPECIES_MAGNETON"
+   },
+   {
+    "lvl": 45,
+    "moves": [
+     "MOVE_DOUBLE_TEAM",
+     "MOVE_CALM_MIND",
+     "MOVE_PSYCHIC",
+     "MOVE_FUTURE_SIGHT"
+    ],
+    "species": "SPECIES_GARDEVOIR"
+   }
+  ],
+  "sParty_WallyVR2": [
+   {
+    "lvl": 47,
+    "moves": [
+     "MOVE_AERIAL_ACE",
+     "MOVE_SAFEGUARD",
+     "MOVE_DRAGON_BREATH",
+     "MOVE_DRAGON_DANCE"
+    ],
+    "species": "SPECIES_ALTARIA"
+   },
+   {
+    "lvl": 46,
+    "moves": [
+     "MOVE_SING",
+     "MOVE_ASSIST",
+     "MOVE_CHARM",
+     "MOVE_FAINT_ATTACK"
+    ],
+    "species": "SPECIES_DELCATTY"
+   },
+   {
+    "lvl": 47,
+    "moves": [
+     "MOVE_MAGICAL_LEAF",
+     "MOVE_LEECH_SEED",
+     "MOVE_GIGA_DRAIN",
+     "MOVE_TOXIC"
+    ],
+    "species": "SPECIES_ROSELIA"
+   },
+   {
+    "lvl": 44,
+    "moves": [
+     "MOVE_SUPERSONIC",
+     "MOVE_THUNDERBOLT",
+     "MOVE_TRI_ATTACK",
+     "MOVE_SCREECH"
+    ],
+    "species": "SPECIES_MAGNETON"
+   },
+   {
+    "lvl": 48,
+    "moves": [
+     "MOVE_DOUBLE_TEAM",
+     "MOVE_CALM_MIND",
+     "MOVE_PSYCHIC",
+     "MOVE_FUTURE_SIGHT"
+    ],
+    "species": "SPECIES_GARDEVOIR"
+   }
+  ],
+  "sParty_WallyVR3": [
+   {
+    "lvl": 50,
+    "moves": [
+     "MOVE_AERIAL_ACE",
+     "MOVE_SAFEGUARD",
+     "MOVE_DRAGON_BREATH",
+     "MOVE_DRAGON_DANCE"
+    ],
+    "species": "SPECIES_ALTARIA"
+   },
+   {
+    "lvl": 49,
+    "moves": [
+     "MOVE_SING",
+     "MOVE_ASSIST",
+     "MOVE_CHARM",
+     "MOVE_FAINT_ATTACK"
+    ],
+    "species": "SPECIES_DELCATTY"
+   },
+   {
+    "lvl": 50,
+    "moves": [
+     "MOVE_MAGICAL_LEAF",
+     "MOVE_LEECH_SEED",
+     "MOVE_GIGA_DRAIN",
+     "MOVE_TOXIC"
+    ],
+    "species": "SPECIES_ROSELIA"
+   },
+   {
+    "lvl": 47,
+    "moves": [
+     "MOVE_SUPERSONIC",
+     "MOVE_THUNDERBOLT",
+     "MOVE_TRI_ATTACK",
+     "MOVE_SCREECH"
+    ],
+    "species": "SPECIES_MAGNETON"
+   },
+   {
+    "lvl": 51,
+    "moves": [
+     "MOVE_DOUBLE_TEAM",
+     "MOVE_CALM_MIND",
+     "MOVE_PSYCHIC",
+     "MOVE_FUTURE_SIGHT"
+    ],
+    "species": "SPECIES_GARDEVOIR"
+   }
+  ],
+  "sParty_WallyVR4": [
+   {
+    "lvl": 53,
+    "moves": [
+     "MOVE_AERIAL_ACE",
+     "MOVE_SAFEGUARD",
+     "MOVE_DRAGON_BREATH",
+     "MOVE_DRAGON_DANCE"
+    ],
+    "species": "SPECIES_ALTARIA"
+   },
+   {
+    "lvl": 52,
+    "moves": [
+     "MOVE_SING",
+     "MOVE_ASSIST",
+     "MOVE_CHARM",
+     "MOVE_FAINT_ATTACK"
+    ],
+    "species": "SPECIES_DELCATTY"
+   },
+   {
+    "lvl": 53,
+    "moves": [
+     "MOVE_MAGICAL_LEAF",
+     "MOVE_LEECH_SEED",
+     "MOVE_GIGA_DRAIN",
+     "MOVE_TOXIC"
+    ],
+    "species": "SPECIES_ROSELIA"
+   },
+   {
+    "lvl": 50,
+    "moves": [
+     "MOVE_SUPERSONIC",
+     "MOVE_THUNDERBOLT",
+     "MOVE_TRI_ATTACK",
+     "MOVE_SCREECH"
+    ],
+    "species": "SPECIES_MAGNETON"
+   },
+   {
+    "lvl": 54,
+    "moves": [
+     "MOVE_DOUBLE_TEAM",
+     "MOVE_CALM_MIND",
+     "MOVE_PSYCHIC",
+     "MOVE_FUTURE_SIGHT"
+    ],
+    "species": "SPECIES_GARDEVOIR"
+   }
+  ],
+  "sParty_WallyVR5": [
+   {
+    "lvl": 56,
+    "moves": [
+     "MOVE_AERIAL_ACE",
+     "MOVE_SAFEGUARD",
+     "MOVE_DRAGON_BREATH",
+     "MOVE_DRAGON_DANCE"
+    ],
+    "species": "SPECIES_ALTARIA"
+   },
+   {
+    "lvl": 55,
+    "moves": [
+     "MOVE_SING",
+     "MOVE_ASSIST",
+     "MOVE_CHARM",
+     "MOVE_FAINT_ATTACK"
+    ],
+    "species": "SPECIES_DELCATTY"
+   },
+   {
+    "lvl": 56,
+    "moves": [
+     "MOVE_MAGICAL_LEAF",
+     "MOVE_LEECH_SEED",
+     "MOVE_GIGA_DRAIN",
+     "MOVE_TOXIC"
+    ],
+    "species": "SPECIES_ROSELIA"
+   },
+   {
+    "lvl": 53,
+    "moves": [
+     "MOVE_SUPERSONIC",
+     "MOVE_THUNDERBOLT",
+     "MOVE_TRI_ATTACK",
+     "MOVE_SCREECH"
+    ],
+    "species": "SPECIES_MAGNETON"
+   },
+   {
+    "lvl": 57,
+    "moves": [
+     "MOVE_DOUBLE_TEAM",
+     "MOVE_CALM_MIND",
+     "MOVE_PSYCHIC",
+     "MOVE_FUTURE_SIGHT"
+    ],
+    "species": "SPECIES_GARDEVOIR"
+   }
+  ],
+  "sParty_Walter1": [
+   {
+    "lvl": 29,
+    "moves": null,
+    "species": "SPECIES_MANECTRIC"
+   }
+  ],
+  "sParty_Walter2": [
+   {
+    "lvl": 34,
+    "moves": null,
+    "species": "SPECIES_MANECTRIC"
+   }
+  ],
+  "sParty_Walter3": [
+   {
+    "lvl": 36,
+    "moves": [
+     "MOVE_HEADBUTT",
+     "MOVE_SAND_ATTACK",
+     "MOVE_ODOR_SLEUTH",
+     "MOVE_FURY_SWIPES"
+    ],
+    "species": "SPECIES_LINOONE"
+   },
+   {
+    "lvl": 36,
+    "moves": [
+     "MOVE_QUICK_ATTACK",
+     "MOVE_SPARK",
+     "MOVE_ODOR_SLEUTH",
+     "MOVE_ROAR"
+    ],
+    "species": "SPECIES_MANECTRIC"
+   }
+  ],
+  "sParty_Walter4": [
+   {
+    "lvl": 39,
+    "moves": [
+     "MOVE_HEADBUTT",
+     "MOVE_SAND_ATTACK",
+     "MOVE_ODOR_SLEUTH",
+     "MOVE_FURY_SWIPES"
+    ],
+    "species": "SPECIES_LINOONE"
+   },
+   {
+    "lvl": 39,
+    "moves": [
+     "MOVE_QUICK_ATTACK",
+     "MOVE_SPARK",
+     "MOVE_ODOR_SLEUTH",
+     "MOVE_NONE"
+    ],
+    "species": "SPECIES_MANECTRIC"
+   }
+  ],
+  "sParty_Walter5": [
+   {
+    "lvl": 41,
+    "moves": [
+     "MOVE_HEADBUTT",
+     "MOVE_SAND_ATTACK",
+     "MOVE_ODOR_SLEUTH",
+     "MOVE_FURY_SWIPES"
+    ],
+    "species": "SPECIES_LINOONE"
+   },
+   {
+    "lvl": 41,
+    "moves": [
+     "MOVE_FURY_SWIPES",
+     "MOVE_DISABLE",
+     "MOVE_CONFUSION",
+     "MOVE_PSYCH_UP"
+    ],
+    "species": "SPECIES_GOLDUCK"
+   },
+   {
+    "lvl": 41,
+    "moves": [
+     "MOVE_QUICK_ATTACK",
+     "MOVE_SPARK",
+     "MOVE_ODOR_SLEUTH",
+     "MOVE_ROAR"
+    ],
+    "species": "SPECIES_MANECTRIC"
+   }
+  ],
+  "sParty_Warren": [
+   {
+    "lvl": 33,
+    "moves": null,
+    "species": "SPECIES_GRAVELER"
+   },
+   {
+    "lvl": 33,
+    "moves": null,
+    "species": "SPECIES_LUDICOLO"
+   }
+  ],
+  "sParty_Wayne": [
+   {
+    "lvl": 31,
+    "moves": null,
+    "species": "SPECIES_TENTACOOL"
+   },
+   {
+    "lvl": 31,
+    "moves": null,
+    "species": "SPECIES_TENTACOOL"
+   },
+   {
+    "lvl": 36,
+    "moves": null,
+    "species": "SPECIES_WAILMER"
+   }
+  ],
+  "sParty_Wendy": [
+   {
+    "lvl": 29,
+    "moves": [
+     "MOVE_BATON_PASS",
+     "MOVE_FAINT_ATTACK",
+     "MOVE_FAKE_TEARS",
+     "MOVE_BITE"
+    ],
+    "species": "SPECIES_MAWILE"
+   },
+   {
+    "lvl": 29,
+    "moves": [
+     "MOVE_MEGA_DRAIN",
+     "MOVE_MAGICAL_LEAF",
+     "MOVE_GRASS_WHISTLE",
+     "MOVE_LEECH_SEED"
+    ],
+    "species": "SPECIES_ROSELIA"
+   },
+   {
+    "lvl": 29,
+    "moves": [
+     "MOVE_FLY",
+     "MOVE_WATER_GUN",
+     "MOVE_MIST",
+     "MOVE_PROTECT"
+    ],
+    "species": "SPECIES_PELIPPER"
+   }
+  ],
+  "sParty_William": [
+   {
+    "lvl": 26,
+    "moves": null,
+    "species": "SPECIES_RALTS"
+   },
+   {
+    "lvl": 26,
+    "moves": null,
+    "species": "SPECIES_RALTS"
+   },
+   {
+    "lvl": 26,
+    "moves": null,
+    "species": "SPECIES_KIRLIA"
+   }
+  ],
+  "sParty_Winona1": [
+   {
+    "lvl": 29,
+    "moves": [
+     "MOVE_PERISH_SONG",
+     "MOVE_MIRROR_MOVE",
+     "MOVE_SAFEGUARD",
+     "MOVE_AERIAL_ACE"
+    ],
+    "species": "SPECIES_SWABLU"
+   },
+   {
+    "lvl": 29,
+    "moves": [
+     "MOVE_SUNNY_DAY",
+     "MOVE_AERIAL_ACE",
+     "MOVE_SOLAR_BEAM",
+     "MOVE_SYNTHESIS"
+    ],
+    "species": "SPECIES_TROPIUS"
+   },
+   {
+    "lvl": 30,
+    "moves": [
+     "MOVE_WATER_GUN",
+     "MOVE_SUPERSONIC",
+     "MOVE_PROTECT",
+     "MOVE_AERIAL_ACE"
+    ],
+    "species": "SPECIES_PELIPPER"
+   },
+   {
+    "lvl": 31,
+    "moves": [
+     "MOVE_SAND_ATTACK",
+     "MOVE_FURY_ATTACK",
+     "MOVE_STEEL_WING",
+     "MOVE_AERIAL_ACE"
+    ],
+    "species": "SPECIES_SKARMORY"
+   },
+   {
+    "lvl": 33,
+    "moves": [
+     "MOVE_EARTHQUAKE",
+     "MOVE_DRAGON_BREATH",
+     "MOVE_DRAGON_DANCE",
+     "MOVE_AERIAL_ACE"
+    ],
+    "species": "SPECIES_ALTARIA"
+   }
+  ],
+  "sParty_Winona2": [
+   {
+    "lvl": 40,
+    "moves": [
+     "MOVE_THUNDER_WAVE",
+     "MOVE_THUNDERBOLT",
+     "MOVE_PROTECT",
+     "MOVE_ICE_BEAM"
+    ],
+    "species": "SPECIES_DRATINI"
+   },
+   {
+    "lvl": 38,
+    "moves": [
+     "MOVE_SUNNY_DAY",
+     "MOVE_AERIAL_ACE",
+     "MOVE_SOLAR_BEAM",
+     "MOVE_EARTHQUAKE"
+    ],
+    "species": "SPECIES_TROPIUS"
+   },
+   {
+    "lvl": 41,
+    "moves": [
+     "MOVE_SURF",
+     "MOVE_SUPERSONIC",
+     "MOVE_PROTECT",
+     "MOVE_AERIAL_ACE"
+    ],
+    "species": "SPECIES_PELIPPER"
+   },
+   {
+    "lvl": 43,
+    "moves": [
+     "MOVE_WHIRLWIND",
+     "MOVE_SPIKES",
+     "MOVE_STEEL_WING",
+     "MOVE_AERIAL_ACE"
+    ],
+    "species": "SPECIES_SKARMORY"
+   },
+   {
+    "lvl": 45,
+    "moves": [
+     "MOVE_AERIAL_ACE",
+     "MOVE_REST",
+     "MOVE_DRAGON_DANCE",
+     "MOVE_EARTHQUAKE"
+    ],
+    "species": "SPECIES_ALTARIA"
+   }
+  ],
+  "sParty_Winona3": [
+   {
+    "lvl": 43,
+    "moves": [
+     "MOVE_HYPNOSIS",
+     "MOVE_PSYCHIC",
+     "MOVE_REFLECT",
+     "MOVE_DREAM_EATER"
+    ],
+    "species": "SPECIES_HOOTHOOT"
+   },
+   {
+    "lvl": 43,
+    "moves": [
+     "MOVE_SUNNY_DAY",
+     "MOVE_AERIAL_ACE",
+     "MOVE_SOLAR_BEAM",
+     "MOVE_EARTHQUAKE"
+    ],
+    "species": "SPECIES_TROPIUS"
+   },
+   {
+    "lvl": 45,
+    "moves": [
+     "MOVE_THUNDER_WAVE",
+     "MOVE_THUNDERBOLT",
+     "MOVE_PROTECT",
+     "MOVE_ICE_BEAM"
+    ],
+    "species": "SPECIES_DRAGONAIR"
+   },
+   {
+    "lvl": 46,
+    "moves": [
+     "MOVE_SURF",
+     "MOVE_SUPERSONIC",
+     "MOVE_PROTECT",
+     "MOVE_AERIAL_ACE"
+    ],
+    "species": "SPECIES_PELIPPER"
+   },
+   {
+    "lvl": 48,
+    "moves": [
+     "MOVE_WHIRLWIND",
+     "MOVE_SPIKES",
+     "MOVE_STEEL_WING",
+     "MOVE_AERIAL_ACE"
+    ],
+    "species": "SPECIES_SKARMORY"
+   },
+   {
+    "lvl": 50,
+    "moves": [
+     "MOVE_AERIAL_ACE",
+     "MOVE_REST",
+     "MOVE_DRAGON_DANCE",
+     "MOVE_EARTHQUAKE"
+    ],
+    "species": "SPECIES_ALTARIA"
+   }
+  ],
+  "sParty_Winona4": [
+   {
+    "lvl": 48,
+    "moves": [
+     "MOVE_HYPNOSIS",
+     "MOVE_PSYCHIC",
+     "MOVE_REFLECT",
+     "MOVE_DREAM_EATER"
+    ],
+    "species": "SPECIES_NOCTOWL"
+   },
+   {
+    "lvl": 49,
+    "moves": [
+     "MOVE_SUNNY_DAY",
+     "MOVE_AERIAL_ACE",
+     "MOVE_SOLAR_BEAM",
+     "MOVE_EARTHQUAKE"
+    ],
+    "species": "SPECIES_TROPIUS"
+   },
+   {
+    "lvl": 50,
+    "moves": [
+     "MOVE_THUNDER_WAVE",
+     "MOVE_THUNDERBOLT",
+     "MOVE_PROTECT",
+     "MOVE_ICE_BEAM"
+    ],
+    "species": "SPECIES_DRAGONAIR"
+   },
+   {
+    "lvl": 51,
+    "moves": [
+     "MOVE_SURF",
+     "MOVE_SUPERSONIC",
+     "MOVE_PROTECT",
+     "MOVE_AERIAL_ACE"
+    ],
+    "species": "SPECIES_PELIPPER"
+   },
+   {
+    "lvl": 53,
+    "moves": [
+     "MOVE_WHIRLWIND",
+     "MOVE_SPIKES",
+     "MOVE_STEEL_WING",
+     "MOVE_AERIAL_ACE"
+    ],
+    "species": "SPECIES_SKARMORY"
+   },
+   {
+    "lvl": 55,
+    "moves": [
+     "MOVE_AERIAL_ACE",
+     "MOVE_REST",
+     "MOVE_DRAGON_DANCE",
+     "MOVE_EARTHQUAKE"
+    ],
+    "species": "SPECIES_ALTARIA"
+   }
+  ],
+  "sParty_Winona5": [
+   {
+    "lvl": 53,
+    "moves": [
+     "MOVE_HYPNOSIS",
+     "MOVE_PSYCHIC",
+     "MOVE_REFLECT",
+     "MOVE_DREAM_EATER"
+    ],
+    "species": "SPECIES_NOCTOWL"
+   },
+   {
+    "lvl": 54,
+    "moves": [
+     "MOVE_SUNNY_DAY",
+     "MOVE_AERIAL_ACE",
+     "MOVE_SOLAR_BEAM",
+     "MOVE_EARTHQUAKE"
+    ],
+    "species": "SPECIES_TROPIUS"
+   },
+   {
+    "lvl": 55,
+    "moves": [
+     "MOVE_SURF",
+     "MOVE_SUPERSONIC",
+     "MOVE_PROTECT",
+     "MOVE_AERIAL_ACE"
+    ],
+    "species": "SPECIES_PELIPPER"
+   },
+   {
+    "lvl": 55,
+    "moves": [
+     "MOVE_HYPER_BEAM",
+     "MOVE_THUNDERBOLT",
+     "MOVE_EARTHQUAKE",
+     "MOVE_ICE_BEAM"
+    ],
+    "species": "SPECIES_DRAGONITE"
+   },
+   {
+    "lvl": 58,
+    "moves": [
+     "MOVE_WHIRLWIND",
+     "MOVE_SPIKES",
+     "MOVE_STEEL_WING",
+     "MOVE_AERIAL_ACE"
+    ],
+    "species": "SPECIES_SKARMORY"
+   },
+   {
+    "lvl": 60,
+    "moves": [
+     "MOVE_SKY_ATTACK",
+     "MOVE_REST",
+     "MOVE_DRAGON_DANCE",
+     "MOVE_EARTHQUAKE"
+    ],
+    "species": "SPECIES_ALTARIA"
+   }
+  ],
+  "sParty_Yasu": [
+   {
+    "lvl": 26,
+    "moves": null,
+    "species": "SPECIES_NINJASK"
+   }
+  ],
+  "sParty_Zander": [
+   {
+    "lvl": 31,
+    "moves": null,
+    "species": "SPECIES_HARIYAMA"
+   }
+  ]
+ },
+ "wild": {
+  "gAbandonedShip_HiddenFloorCorridors.fishing_mons": [
+   {
+    "max_level": 10,
+    "min_level": 5,
+    "species": "SPECIES_MAGIKARP"
+   },
+   {
+    "max_level": 10,
+    "min_level": 5,
+    "species": "SPECIES_TENTACOOL"
+   },
+   {
+    "max_level": 30,
+    "min_level": 10,
+    "species": "SPECIES_MAGIKARP"
+   },
+   {
+    "max_level": 30,
+    "min_level": 10,
+    "species": "SPECIES_TENTACOOL"
+   },
+   {
+    "max_level": 30,
+    "min_level": 10,
+    "species": "SPECIES_TENTACOOL"
+   },
+   {
+    "max_level": 30,
+    "min_level": 25,
+    "species": "SPECIES_TENTACOOL"
+   },
+   {
+    "max_level": 35,
+    "min_level": 30,
+    "species": "SPECIES_TENTACOOL"
+   },
+   {
+    "max_level": 35,
+    "min_level": 30,
+    "species": "SPECIES_TENTACRUEL"
+   },
+   {
+    "max_level": 30,
+    "min_level": 25,
+    "species": "SPECIES_TENTACRUEL"
+   },
+   {
+    "max_level": 25,
+    "min_level": 20,
+    "species": "SPECIES_TENTACRUEL"
+   }
+  ],
+  "gAbandonedShip_HiddenFloorCorridors.water_mons": [
+   {
+    "max_level": 35,
+    "min_level": 5,
+    "species": "SPECIES_TENTACOOL"
+   },
+   {
+    "max_level": 35,
+    "min_level": 5,
+    "species": "SPECIES_TENTACOOL"
+   },
+   {
+    "max_level": 35,
+    "min_level": 5,
+    "species": "SPECIES_TENTACOOL"
+   },
+   {
+    "max_level": 35,
+    "min_level": 5,
+    "species": "SPECIES_TENTACOOL"
+   },
+   {
+    "max_level": 35,
+    "min_level": 30,
+    "species": "SPECIES_TENTACRUEL"
+   }
+  ],
+  "gArtisanCave_1F.land_mons": [
+   {
+    "max_level": 40,
+    "min_level": 40,
+    "species": "SPECIES_SMEARGLE"
+   },
+   {
+    "max_level": 41,
+    "min_level": 41,
+    "species": "SPECIES_SMEARGLE"
+   },
+   {
+    "max_level": 42,
+    "min_level": 42,
+    "species": "SPECIES_SMEARGLE"
+   },
+   {
+    "max_level": 43,
+    "min_level": 43,
+    "species": "SPECIES_SMEARGLE"
+   },
+   {
+    "max_level": 44,
+    "min_level": 44,
+    "species": "SPECIES_SMEARGLE"
+   },
+   {
+    "max_level": 45,
+    "min_level": 45,
+    "species": "SPECIES_SMEARGLE"
+   },
+   {
+    "max_level": 46,
+    "min_level": 46,
+    "species": "SPECIES_SMEARGLE"
+   },
+   {
+    "max_level": 47,
+    "min_level": 47,
+    "species": "SPECIES_SMEARGLE"
+   },
+   {
+    "max_level": 48,
+    "min_level": 48,
+    "species": "SPECIES_SMEARGLE"
+   },
+   {
+    "max_level": 49,
+    "min_level": 49,
+    "species": "SPECIES_SMEARGLE"
+   },
+   {
+    "max_level": 50,
+    "min_level": 50,
+    "species": "SPECIES_SMEARGLE"
+   },
+   {
+    "max_level": 50,
+    "min_level": 50,
+    "species": "SPECIES_SMEARGLE"
+   }
+  ],
+  "gArtisanCave_B1F.land_mons": [
+   {
+    "max_level": 40,
+    "min_level": 40,
+    "species": "SPECIES_SMEARGLE"
+   },
+   {
+    "max_level": 41,
+    "min_level": 41,
+    "species": "SPECIES_SMEARGLE"
+   },
+   {
+    "max_level": 42,
+    "min_level": 42,
+    "species": "SPECIES_SMEARGLE"
+   },
+   {
+    "max_level": 43,
+    "min_level": 43,
+    "species": "SPECIES_SMEARGLE"
+   },
+   {
+    "max_level": 44,
+    "min_level": 44,
+    "species": "SPECIES_SMEARGLE"
+   },
+   {
+    "max_level": 45,
+    "min_level": 45,
+    "species": "SPECIES_SMEARGLE"
+   },
+   {
+    "max_level": 46,
+    "min_level": 46,
+    "species": "SPECIES_SMEARGLE"
+   },
+   {
+    "max_level": 47,
+    "min_level": 47,
+    "species": "SPECIES_SMEARGLE"
+   },
+   {
+    "max_level": 48,
+    "min_level": 48,
+    "species": "SPECIES_SMEARGLE"
+   },
+   {
+    "max_level": 49,
+    "min_level": 49,
+    "species": "SPECIES_SMEARGLE"
+   },
+   {
+    "max_level": 50,
+    "min_level": 50,
+    "species": "SPECIES_SMEARGLE"
+   },
+   {
+    "max_level": 50,
+    "min_level": 50,
+    "species": "SPECIES_SMEARGLE"
+   }
+  ],
+  "gCaveOfOrigin_1F.land_mons": [
+   {
+    "max_level": 30,
+    "min_level": 30,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 31,
+    "min_level": 31,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 32,
+    "min_level": 32,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 30,
+    "min_level": 30,
+    "species": "SPECIES_SABLEYE"
+   },
+   {
+    "max_level": 32,
+    "min_level": 32,
+    "species": "SPECIES_SABLEYE"
+   },
+   {
+    "max_level": 34,
+    "min_level": 34,
+    "species": "SPECIES_SABLEYE"
+   },
+   {
+    "max_level": 33,
+    "min_level": 33,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 34,
+    "min_level": 34,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 34,
+    "min_level": 34,
+    "species": "SPECIES_GOLBAT"
+   },
+   {
+    "max_level": 35,
+    "min_level": 35,
+    "species": "SPECIES_GOLBAT"
+   },
+   {
+    "max_level": 33,
+    "min_level": 33,
+    "species": "SPECIES_GOLBAT"
+   },
+   {
+    "max_level": 36,
+    "min_level": 36,
+    "species": "SPECIES_GOLBAT"
+   }
+  ],
+  "gCaveOfOrigin_Entrance.land_mons": [
+   {
+    "max_level": 30,
+    "min_level": 30,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 31,
+    "min_level": 31,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 32,
+    "min_level": 32,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 33,
+    "min_level": 33,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 28,
+    "min_level": 28,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 29,
+    "min_level": 29,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 34,
+    "min_level": 34,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 35,
+    "min_level": 35,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 34,
+    "min_level": 34,
+    "species": "SPECIES_GOLBAT"
+   },
+   {
+    "max_level": 35,
+    "min_level": 35,
+    "species": "SPECIES_GOLBAT"
+   },
+   {
+    "max_level": 33,
+    "min_level": 33,
+    "species": "SPECIES_GOLBAT"
+   },
+   {
+    "max_level": 36,
+    "min_level": 36,
+    "species": "SPECIES_GOLBAT"
+   }
+  ],
+  "gCaveOfOrigin_UnusedRubySapphireMap1.land_mons": [
+   {
+    "max_level": 30,
+    "min_level": 30,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 31,
+    "min_level": 31,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 32,
+    "min_level": 32,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 30,
+    "min_level": 30,
+    "species": "SPECIES_SABLEYE"
+   },
+   {
+    "max_level": 32,
+    "min_level": 32,
+    "species": "SPECIES_SABLEYE"
+   },
+   {
+    "max_level": 34,
+    "min_level": 34,
+    "species": "SPECIES_SABLEYE"
+   },
+   {
+    "max_level": 33,
+    "min_level": 33,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 34,
+    "min_level": 34,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 34,
+    "min_level": 34,
+    "species": "SPECIES_GOLBAT"
+   },
+   {
+    "max_level": 35,
+    "min_level": 35,
+    "species": "SPECIES_GOLBAT"
+   },
+   {
+    "max_level": 33,
+    "min_level": 33,
+    "species": "SPECIES_GOLBAT"
+   },
+   {
+    "max_level": 36,
+    "min_level": 36,
+    "species": "SPECIES_GOLBAT"
+   }
+  ],
+  "gCaveOfOrigin_UnusedRubySapphireMap2.land_mons": [
+   {
+    "max_level": 30,
+    "min_level": 30,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 31,
+    "min_level": 31,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 32,
+    "min_level": 32,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 30,
+    "min_level": 30,
+    "species": "SPECIES_SABLEYE"
+   },
+   {
+    "max_level": 32,
+    "min_level": 32,
+    "species": "SPECIES_SABLEYE"
+   },
+   {
+    "max_level": 34,
+    "min_level": 34,
+    "species": "SPECIES_SABLEYE"
+   },
+   {
+    "max_level": 33,
+    "min_level": 33,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 34,
+    "min_level": 34,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 34,
+    "min_level": 34,
+    "species": "SPECIES_GOLBAT"
+   },
+   {
+    "max_level": 35,
+    "min_level": 35,
+    "species": "SPECIES_GOLBAT"
+   },
+   {
+    "max_level": 33,
+    "min_level": 33,
+    "species": "SPECIES_GOLBAT"
+   },
+   {
+    "max_level": 36,
+    "min_level": 36,
+    "species": "SPECIES_GOLBAT"
+   }
+  ],
+  "gCaveOfOrigin_UnusedRubySapphireMap3.land_mons": [
+   {
+    "max_level": 30,
+    "min_level": 30,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 31,
+    "min_level": 31,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 32,
+    "min_level": 32,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 30,
+    "min_level": 30,
+    "species": "SPECIES_SABLEYE"
+   },
+   {
+    "max_level": 32,
+    "min_level": 32,
+    "species": "SPECIES_SABLEYE"
+   },
+   {
+    "max_level": 34,
+    "min_level": 34,
+    "species": "SPECIES_SABLEYE"
+   },
+   {
+    "max_level": 33,
+    "min_level": 33,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 34,
+    "min_level": 34,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 34,
+    "min_level": 34,
+    "species": "SPECIES_GOLBAT"
+   },
+   {
+    "max_level": 35,
+    "min_level": 35,
+    "species": "SPECIES_GOLBAT"
+   },
+   {
+    "max_level": 33,
+    "min_level": 33,
+    "species": "SPECIES_GOLBAT"
+   },
+   {
+    "max_level": 36,
+    "min_level": 36,
+    "species": "SPECIES_GOLBAT"
+   }
+  ],
+  "gEverGrandeCity.fishing_mons": [
+   {
+    "max_level": 10,
+    "min_level": 5,
+    "species": "SPECIES_MAGIKARP"
+   },
+   {
+    "max_level": 10,
+    "min_level": 5,
+    "species": "SPECIES_TENTACOOL"
+   },
+   {
+    "max_level": 30,
+    "min_level": 10,
+    "species": "SPECIES_MAGIKARP"
+   },
+   {
+    "max_level": 30,
+    "min_level": 10,
+    "species": "SPECIES_LUVDISC"
+   },
+   {
+    "max_level": 30,
+    "min_level": 10,
+    "species": "SPECIES_WAILMER"
+   },
+   {
+    "max_level": 35,
+    "min_level": 30,
+    "species": "SPECIES_LUVDISC"
+   },
+   {
+    "max_level": 35,
+    "min_level": 30,
+    "species": "SPECIES_WAILMER"
+   },
+   {
+    "max_level": 35,
+    "min_level": 30,
+    "species": "SPECIES_CORSOLA"
+   },
+   {
+    "max_level": 40,
+    "min_level": 35,
+    "species": "SPECIES_WAILMER"
+   },
+   {
+    "max_level": 45,
+    "min_level": 40,
+    "species": "SPECIES_WAILMER"
+   }
+  ],
+  "gEverGrandeCity.water_mons": [
+   {
+    "max_level": 35,
+    "min_level": 5,
+    "species": "SPECIES_TENTACOOL"
+   },
+   {
+    "max_level": 30,
+    "min_level": 10,
+    "species": "SPECIES_WINGULL"
+   },
+   {
+    "max_level": 25,
+    "min_level": 15,
+    "species": "SPECIES_WINGULL"
+   },
+   {
+    "max_level": 30,
+    "min_level": 25,
+    "species": "SPECIES_PELIPPER"
+   },
+   {
+    "max_level": 30,
+    "min_level": 25,
+    "species": "SPECIES_PELIPPER"
+   }
+  ],
+  "gLilycoveCity.fishing_mons": [
+   {
+    "max_level": 10,
+    "min_level": 5,
+    "species": "SPECIES_MAGIKARP"
+   },
+   {
+    "max_level": 10,
+    "min_level": 5,
+    "species": "SPECIES_TENTACOOL"
+   },
+   {
+    "max_level": 30,
+    "min_level": 10,
+    "species": "SPECIES_MAGIKARP"
+   },
+   {
+    "max_level": 30,
+    "min_level": 10,
+    "species": "SPECIES_TENTACOOL"
+   },
+   {
+    "max_level": 30,
+    "min_level": 10,
+    "species": "SPECIES_WAILMER"
+   },
+   {
+    "max_level": 30,
+    "min_level": 25,
+    "species": "SPECIES_WAILMER"
+   },
+   {
+    "max_level": 35,
+    "min_level": 30,
+    "species": "SPECIES_WAILMER"
+   },
+   {
+    "max_level": 30,
+    "min_level": 25,
+    "species": "SPECIES_STARYU"
+   },
+   {
+    "max_level": 40,
+    "min_level": 35,
+    "species": "SPECIES_WAILMER"
+   },
+   {
+    "max_level": 45,
+    "min_level": 40,
+    "species": "SPECIES_WAILMER"
+   }
+  ],
+  "gLilycoveCity.water_mons": [
+   {
+    "max_level": 35,
+    "min_level": 5,
+    "species": "SPECIES_TENTACOOL"
+   },
+   {
+    "max_level": 30,
+    "min_level": 10,
+    "species": "SPECIES_WINGULL"
+   },
+   {
+    "max_level": 25,
+    "min_level": 15,
+    "species": "SPECIES_WINGULL"
+   },
+   {
+    "max_level": 30,
+    "min_level": 25,
+    "species": "SPECIES_PELIPPER"
+   },
+   {
+    "max_level": 30,
+    "min_level": 25,
+    "species": "SPECIES_PELIPPER"
+   }
+  ],
+  "gMagmaHideout_1F.land_mons": [
+   {
+    "max_level": 27,
+    "min_level": 27,
+    "species": "SPECIES_GEODUDE"
+   },
+   {
+    "max_level": 28,
+    "min_level": 28,
+    "species": "SPECIES_TORKOAL"
+   },
+   {
+    "max_level": 28,
+    "min_level": 28,
+    "species": "SPECIES_GEODUDE"
+   },
+   {
+    "max_level": 30,
+    "min_level": 30,
+    "species": "SPECIES_TORKOAL"
+   },
+   {
+    "max_level": 29,
+    "min_level": 29,
+    "species": "SPECIES_GEODUDE"
+   },
+   {
+    "max_level": 30,
+    "min_level": 30,
+    "species": "SPECIES_GEODUDE"
+   },
+   {
+    "max_level": 30,
+    "min_level": 30,
+    "species": "SPECIES_GEODUDE"
+   },
+   {
+    "max_level": 30,
+    "min_level": 30,
+    "species": "SPECIES_GRAVELER"
+   },
+   {
+    "max_level": 30,
+    "min_level": 30,
+    "species": "SPECIES_GRAVELER"
+   },
+   {
+    "max_level": 31,
+    "min_level": 31,
+    "species": "SPECIES_GRAVELER"
+   },
+   {
+    "max_level": 32,
+    "min_level": 32,
+    "species": "SPECIES_GRAVELER"
+   },
+   {
+    "max_level": 33,
+    "min_level": 33,
+    "species": "SPECIES_GRAVELER"
+   }
+  ],
+  "gMagmaHideout_2F_1R.land_mons": [
+   {
+    "max_level": 27,
+    "min_level": 27,
+    "species": "SPECIES_GEODUDE"
+   },
+   {
+    "max_level": 28,
+    "min_level": 28,
+    "species": "SPECIES_TORKOAL"
+   },
+   {
+    "max_level": 28,
+    "min_level": 28,
+    "species": "SPECIES_GEODUDE"
+   },
+   {
+    "max_level": 30,
+    "min_level": 30,
+    "species": "SPECIES_TORKOAL"
+   },
+   {
+    "max_level": 29,
+    "min_level": 29,
+    "species": "SPECIES_GEODUDE"
+   },
+   {
+    "max_level": 30,
+    "min_level": 30,
+    "species": "SPECIES_GEODUDE"
+   },
+   {
+    "max_level": 30,
+    "min_level": 30,
+    "species": "SPECIES_GEODUDE"
+   },
+   {
+    "max_level": 30,
+    "min_level": 30,
+    "species": "SPECIES_GRAVELER"
+   },
+   {
+    "max_level": 30,
+    "min_level": 30,
+    "species": "SPECIES_GRAVELER"
+   },
+   {
+    "max_level": 31,
+    "min_level": 31,
+    "species": "SPECIES_GRAVELER"
+   },
+   {
+    "max_level": 32,
+    "min_level": 32,
+    "species": "SPECIES_GRAVELER"
+   },
+   {
+    "max_level": 33,
+    "min_level": 33,
+    "species": "SPECIES_GRAVELER"
+   }
+  ],
+  "gMagmaHideout_2F_2R.land_mons": [
+   {
+    "max_level": 27,
+    "min_level": 27,
+    "species": "SPECIES_GEODUDE"
+   },
+   {
+    "max_level": 28,
+    "min_level": 28,
+    "species": "SPECIES_TORKOAL"
+   },
+   {
+    "max_level": 28,
+    "min_level": 28,
+    "species": "SPECIES_GEODUDE"
+   },
+   {
+    "max_level": 30,
+    "min_level": 30,
+    "species": "SPECIES_TORKOAL"
+   },
+   {
+    "max_level": 29,
+    "min_level": 29,
+    "species": "SPECIES_GEODUDE"
+   },
+   {
+    "max_level": 30,
+    "min_level": 30,
+    "species": "SPECIES_GEODUDE"
+   },
+   {
+    "max_level": 30,
+    "min_level": 30,
+    "species": "SPECIES_GEODUDE"
+   },
+   {
+    "max_level": 30,
+    "min_level": 30,
+    "species": "SPECIES_GRAVELER"
+   },
+   {
+    "max_level": 30,
+    "min_level": 30,
+    "species": "SPECIES_GRAVELER"
+   },
+   {
+    "max_level": 31,
+    "min_level": 31,
+    "species": "SPECIES_GRAVELER"
+   },
+   {
+    "max_level": 32,
+    "min_level": 32,
+    "species": "SPECIES_GRAVELER"
+   },
+   {
+    "max_level": 33,
+    "min_level": 33,
+    "species": "SPECIES_GRAVELER"
+   }
+  ],
+  "gMagmaHideout_2F_3R.land_mons": [
+   {
+    "max_level": 27,
+    "min_level": 27,
+    "species": "SPECIES_GEODUDE"
+   },
+   {
+    "max_level": 28,
+    "min_level": 28,
+    "species": "SPECIES_TORKOAL"
+   },
+   {
+    "max_level": 28,
+    "min_level": 28,
+    "species": "SPECIES_GEODUDE"
+   },
+   {
+    "max_level": 30,
+    "min_level": 30,
+    "species": "SPECIES_TORKOAL"
+   },
+   {
+    "max_level": 29,
+    "min_level": 29,
+    "species": "SPECIES_GEODUDE"
+   },
+   {
+    "max_level": 30,
+    "min_level": 30,
+    "species": "SPECIES_GEODUDE"
+   },
+   {
+    "max_level": 30,
+    "min_level": 30,
+    "species": "SPECIES_GEODUDE"
+   },
+   {
+    "max_level": 30,
+    "min_level": 30,
+    "species": "SPECIES_GRAVELER"
+   },
+   {
+    "max_level": 30,
+    "min_level": 30,
+    "species": "SPECIES_GRAVELER"
+   },
+   {
+    "max_level": 31,
+    "min_level": 31,
+    "species": "SPECIES_GRAVELER"
+   },
+   {
+    "max_level": 32,
+    "min_level": 32,
+    "species": "SPECIES_GRAVELER"
+   },
+   {
+    "max_level": 33,
+    "min_level": 33,
+    "species": "SPECIES_GRAVELER"
+   }
+  ],
+  "gMagmaHideout_3F_1R.land_mons": [
+   {
+    "max_level": 27,
+    "min_level": 27,
+    "species": "SPECIES_GEODUDE"
+   },
+   {
+    "max_level": 28,
+    "min_level": 28,
+    "species": "SPECIES_TORKOAL"
+   },
+   {
+    "max_level": 28,
+    "min_level": 28,
+    "species": "SPECIES_GEODUDE"
+   },
+   {
+    "max_level": 30,
+    "min_level": 30,
+    "species": "SPECIES_TORKOAL"
+   },
+   {
+    "max_level": 29,
+    "min_level": 29,
+    "species": "SPECIES_GEODUDE"
+   },
+   {
+    "max_level": 30,
+    "min_level": 30,
+    "species": "SPECIES_GEODUDE"
+   },
+   {
+    "max_level": 30,
+    "min_level": 30,
+    "species": "SPECIES_GEODUDE"
+   },
+   {
+    "max_level": 30,
+    "min_level": 30,
+    "species": "SPECIES_GRAVELER"
+   },
+   {
+    "max_level": 30,
+    "min_level": 30,
+    "species": "SPECIES_GRAVELER"
+   },
+   {
+    "max_level": 31,
+    "min_level": 31,
+    "species": "SPECIES_GRAVELER"
+   },
+   {
+    "max_level": 32,
+    "min_level": 32,
+    "species": "SPECIES_GRAVELER"
+   },
+   {
+    "max_level": 33,
+    "min_level": 33,
+    "species": "SPECIES_GRAVELER"
+   }
+  ],
+  "gMagmaHideout_3F_2R.land_mons": [
+   {
+    "max_level": 27,
+    "min_level": 27,
+    "species": "SPECIES_GEODUDE"
+   },
+   {
+    "max_level": 28,
+    "min_level": 28,
+    "species": "SPECIES_TORKOAL"
+   },
+   {
+    "max_level": 28,
+    "min_level": 28,
+    "species": "SPECIES_GEODUDE"
+   },
+   {
+    "max_level": 30,
+    "min_level": 30,
+    "species": "SPECIES_TORKOAL"
+   },
+   {
+    "max_level": 29,
+    "min_level": 29,
+    "species": "SPECIES_GEODUDE"
+   },
+   {
+    "max_level": 30,
+    "min_level": 30,
+    "species": "SPECIES_GEODUDE"
+   },
+   {
+    "max_level": 30,
+    "min_level": 30,
+    "species": "SPECIES_GEODUDE"
+   },
+   {
+    "max_level": 30,
+    "min_level": 30,
+    "species": "SPECIES_GRAVELER"
+   },
+   {
+    "max_level": 30,
+    "min_level": 30,
+    "species": "SPECIES_GRAVELER"
+   },
+   {
+    "max_level": 31,
+    "min_level": 31,
+    "species": "SPECIES_GRAVELER"
+   },
+   {
+    "max_level": 32,
+    "min_level": 32,
+    "species": "SPECIES_GRAVELER"
+   },
+   {
+    "max_level": 33,
+    "min_level": 33,
+    "species": "SPECIES_GRAVELER"
+   }
+  ],
+  "gMagmaHideout_3F_3R.land_mons": [
+   {
+    "max_level": 27,
+    "min_level": 27,
+    "species": "SPECIES_GEODUDE"
+   },
+   {
+    "max_level": 28,
+    "min_level": 28,
+    "species": "SPECIES_TORKOAL"
+   },
+   {
+    "max_level": 28,
+    "min_level": 28,
+    "species": "SPECIES_GEODUDE"
+   },
+   {
+    "max_level": 30,
+    "min_level": 30,
+    "species": "SPECIES_TORKOAL"
+   },
+   {
+    "max_level": 29,
+    "min_level": 29,
+    "species": "SPECIES_GEODUDE"
+   },
+   {
+    "max_level": 30,
+    "min_level": 30,
+    "species": "SPECIES_GEODUDE"
+   },
+   {
+    "max_level": 30,
+    "min_level": 30,
+    "species": "SPECIES_GEODUDE"
+   },
+   {
+    "max_level": 30,
+    "min_level": 30,
+    "species": "SPECIES_GRAVELER"
+   },
+   {
+    "max_level": 30,
+    "min_level": 30,
+    "species": "SPECIES_GRAVELER"
+   },
+   {
+    "max_level": 31,
+    "min_level": 31,
+    "species": "SPECIES_GRAVELER"
+   },
+   {
+    "max_level": 32,
+    "min_level": 32,
+    "species": "SPECIES_GRAVELER"
+   },
+   {
+    "max_level": 33,
+    "min_level": 33,
+    "species": "SPECIES_GRAVELER"
+   }
+  ],
+  "gMagmaHideout_4F.land_mons": [
+   {
+    "max_level": 27,
+    "min_level": 27,
+    "species": "SPECIES_GEODUDE"
+   },
+   {
+    "max_level": 28,
+    "min_level": 28,
+    "species": "SPECIES_TORKOAL"
+   },
+   {
+    "max_level": 28,
+    "min_level": 28,
+    "species": "SPECIES_GEODUDE"
+   },
+   {
+    "max_level": 30,
+    "min_level": 30,
+    "species": "SPECIES_TORKOAL"
+   },
+   {
+    "max_level": 29,
+    "min_level": 29,
+    "species": "SPECIES_GEODUDE"
+   },
+   {
+    "max_level": 30,
+    "min_level": 30,
+    "species": "SPECIES_GEODUDE"
+   },
+   {
+    "max_level": 30,
+    "min_level": 30,
+    "species": "SPECIES_GEODUDE"
+   },
+   {
+    "max_level": 30,
+    "min_level": 30,
+    "species": "SPECIES_GRAVELER"
+   },
+   {
+    "max_level": 30,
+    "min_level": 30,
+    "species": "SPECIES_GRAVELER"
+   },
+   {
+    "max_level": 31,
+    "min_level": 31,
+    "species": "SPECIES_GRAVELER"
+   },
+   {
+    "max_level": 32,
+    "min_level": 32,
+    "species": "SPECIES_GRAVELER"
+   },
+   {
+    "max_level": 33,
+    "min_level": 33,
+    "species": "SPECIES_GRAVELER"
+   }
+  ],
+  "gMeteorFalls_StevensCave.land_mons": [
+   {
+    "max_level": 33,
+    "min_level": 33,
+    "species": "SPECIES_GOLBAT"
+   },
+   {
+    "max_level": 35,
+    "min_level": 35,
+    "species": "SPECIES_GOLBAT"
+   },
+   {
+    "max_level": 33,
+    "min_level": 33,
+    "species": "SPECIES_GOLBAT"
+   },
+   {
+    "max_level": 35,
+    "min_level": 35,
+    "species": "SPECIES_SOLROCK"
+   },
+   {
+    "max_level": 33,
+    "min_level": 33,
+    "species": "SPECIES_SOLROCK"
+   },
+   {
+    "max_level": 37,
+    "min_level": 37,
+    "species": "SPECIES_SOLROCK"
+   },
+   {
+    "max_level": 35,
+    "min_level": 35,
+    "species": "SPECIES_GOLBAT"
+   },
+   {
+    "max_level": 39,
+    "min_level": 39,
+    "species": "SPECIES_SOLROCK"
+   },
+   {
+    "max_level": 38,
+    "min_level": 38,
+    "species": "SPECIES_GOLBAT"
+   },
+   {
+    "max_level": 40,
+    "min_level": 40,
+    "species": "SPECIES_GOLBAT"
+   },
+   {
+    "max_level": 38,
+    "min_level": 38,
+    "species": "SPECIES_GOLBAT"
+   },
+   {
+    "max_level": 40,
+    "min_level": 40,
+    "species": "SPECIES_GOLBAT"
+   }
+  ],
+  "gMossdeepCity.fishing_mons": [
+   {
+    "max_level": 10,
+    "min_level": 5,
+    "species": "SPECIES_MAGIKARP"
+   },
+   {
+    "max_level": 10,
+    "min_level": 5,
+    "species": "SPECIES_TENTACOOL"
+   },
+   {
+    "max_level": 30,
+    "min_level": 10,
+    "species": "SPECIES_MAGIKARP"
+   },
+   {
+    "max_level": 30,
+    "min_level": 10,
+    "species": "SPECIES_TENTACOOL"
+   },
+   {
+    "max_level": 30,
+    "min_level": 10,
+    "species": "SPECIES_WAILMER"
+   },
+   {
+    "max_level": 35,
+    "min_level": 30,
+    "species": "SPECIES_SHARPEDO"
+   },
+   {
+    "max_level": 35,
+    "min_level": 30,
+    "species": "SPECIES_WAILMER"
+   },
+   {
+    "max_level": 30,
+    "min_level": 25,
+    "species": "SPECIES_WAILMER"
+   },
+   {
+    "max_level": 40,
+    "min_level": 35,
+    "species": "SPECIES_WAILMER"
+   },
+   {
+    "max_level": 45,
+    "min_level": 40,
+    "species": "SPECIES_WAILMER"
+   }
+  ],
+  "gMossdeepCity.water_mons": [
+   {
+    "max_level": 35,
+    "min_level": 5,
+    "species": "SPECIES_TENTACOOL"
+   },
+   {
+    "max_level": 30,
+    "min_level": 10,
+    "species": "SPECIES_WINGULL"
+   },
+   {
+    "max_level": 25,
+    "min_level": 15,
+    "species": "SPECIES_WINGULL"
+   },
+   {
+    "max_level": 30,
+    "min_level": 25,
+    "species": "SPECIES_PELIPPER"
+   },
+   {
+    "max_level": 30,
+    "min_level": 25,
+    "species": "SPECIES_PELIPPER"
+   }
+  ],
+  "gMtPyre_1F.land_mons": [
+   {
+    "max_level": 27,
+    "min_level": 27,
+    "species": "SPECIES_SHUPPET"
+   },
+   {
+    "max_level": 28,
+    "min_level": 28,
+    "species": "SPECIES_SHUPPET"
+   },
+   {
+    "max_level": 26,
+    "min_level": 26,
+    "species": "SPECIES_SHUPPET"
+   },
+   {
+    "max_level": 25,
+    "min_level": 25,
+    "species": "SPECIES_SHUPPET"
+   },
+   {
+    "max_level": 29,
+    "min_level": 29,
+    "species": "SPECIES_SHUPPET"
+   },
+   {
+    "max_level": 24,
+    "min_level": 24,
+    "species": "SPECIES_SHUPPET"
+   },
+   {
+    "max_level": 23,
+    "min_level": 23,
+    "species": "SPECIES_SHUPPET"
+   },
+   {
+    "max_level": 22,
+    "min_level": 22,
+    "species": "SPECIES_SHUPPET"
+   },
+   {
+    "max_level": 29,
+    "min_level": 29,
+    "species": "SPECIES_SHUPPET"
+   },
+   {
+    "max_level": 24,
+    "min_level": 24,
+    "species": "SPECIES_SHUPPET"
+   },
+   {
+    "max_level": 29,
+    "min_level": 29,
+    "species": "SPECIES_SHUPPET"
+   },
+   {
+    "max_level": 24,
+    "min_level": 24,
+    "species": "SPECIES_SHUPPET"
+   }
+  ],
+  "gMtPyre_2F.land_mons": [
+   {
+    "max_level": 27,
+    "min_level": 27,
+    "species": "SPECIES_SHUPPET"
+   },
+   {
+    "max_level": 28,
+    "min_level": 28,
+    "species": "SPECIES_SHUPPET"
+   },
+   {
+    "max_level": 26,
+    "min_level": 26,
+    "species": "SPECIES_SHUPPET"
+   },
+   {
+    "max_level": 25,
+    "min_level": 25,
+    "species": "SPECIES_SHUPPET"
+   },
+   {
+    "max_level": 29,
+    "min_level": 29,
+    "species": "SPECIES_SHUPPET"
+   },
+   {
+    "max_level": 24,
+    "min_level": 24,
+    "species": "SPECIES_SHUPPET"
+   },
+   {
+    "max_level": 23,
+    "min_level": 23,
+    "species": "SPECIES_SHUPPET"
+   },
+   {
+    "max_level": 22,
+    "min_level": 22,
+    "species": "SPECIES_SHUPPET"
+   },
+   {
+    "max_level": 29,
+    "min_level": 29,
+    "species": "SPECIES_SHUPPET"
+   },
+   {
+    "max_level": 24,
+    "min_level": 24,
+    "species": "SPECIES_SHUPPET"
+   },
+   {
+    "max_level": 29,
+    "min_level": 29,
+    "species": "SPECIES_SHUPPET"
+   },
+   {
+    "max_level": 24,
+    "min_level": 24,
+    "species": "SPECIES_SHUPPET"
+   }
+  ],
+  "gMtPyre_3F.land_mons": [
+   {
+    "max_level": 27,
+    "min_level": 27,
+    "species": "SPECIES_SHUPPET"
+   },
+   {
+    "max_level": 28,
+    "min_level": 28,
+    "species": "SPECIES_SHUPPET"
+   },
+   {
+    "max_level": 26,
+    "min_level": 26,
+    "species": "SPECIES_SHUPPET"
+   },
+   {
+    "max_level": 25,
+    "min_level": 25,
+    "species": "SPECIES_SHUPPET"
+   },
+   {
+    "max_level": 29,
+    "min_level": 29,
+    "species": "SPECIES_SHUPPET"
+   },
+   {
+    "max_level": 24,
+    "min_level": 24,
+    "species": "SPECIES_SHUPPET"
+   },
+   {
+    "max_level": 23,
+    "min_level": 23,
+    "species": "SPECIES_SHUPPET"
+   },
+   {
+    "max_level": 22,
+    "min_level": 22,
+    "species": "SPECIES_SHUPPET"
+   },
+   {
+    "max_level": 29,
+    "min_level": 29,
+    "species": "SPECIES_SHUPPET"
+   },
+   {
+    "max_level": 24,
+    "min_level": 24,
+    "species": "SPECIES_SHUPPET"
+   },
+   {
+    "max_level": 29,
+    "min_level": 29,
+    "species": "SPECIES_SHUPPET"
+   },
+   {
+    "max_level": 24,
+    "min_level": 24,
+    "species": "SPECIES_SHUPPET"
+   }
+  ],
+  "gMtPyre_4F.land_mons": [
+   {
+    "max_level": 27,
+    "min_level": 27,
+    "species": "SPECIES_SHUPPET"
+   },
+   {
+    "max_level": 28,
+    "min_level": 28,
+    "species": "SPECIES_SHUPPET"
+   },
+   {
+    "max_level": 26,
+    "min_level": 26,
+    "species": "SPECIES_SHUPPET"
+   },
+   {
+    "max_level": 25,
+    "min_level": 25,
+    "species": "SPECIES_SHUPPET"
+   },
+   {
+    "max_level": 29,
+    "min_level": 29,
+    "species": "SPECIES_SHUPPET"
+   },
+   {
+    "max_level": 24,
+    "min_level": 24,
+    "species": "SPECIES_SHUPPET"
+   },
+   {
+    "max_level": 23,
+    "min_level": 23,
+    "species": "SPECIES_SHUPPET"
+   },
+   {
+    "max_level": 22,
+    "min_level": 22,
+    "species": "SPECIES_SHUPPET"
+   },
+   {
+    "max_level": 27,
+    "min_level": 27,
+    "species": "SPECIES_DUSKULL"
+   },
+   {
+    "max_level": 27,
+    "min_level": 27,
+    "species": "SPECIES_DUSKULL"
+   },
+   {
+    "max_level": 25,
+    "min_level": 25,
+    "species": "SPECIES_DUSKULL"
+   },
+   {
+    "max_level": 29,
+    "min_level": 29,
+    "species": "SPECIES_DUSKULL"
+   }
+  ],
+  "gMtPyre_5F.land_mons": [
+   {
+    "max_level": 27,
+    "min_level": 27,
+    "species": "SPECIES_SHUPPET"
+   },
+   {
+    "max_level": 28,
+    "min_level": 28,
+    "species": "SPECIES_SHUPPET"
+   },
+   {
+    "max_level": 26,
+    "min_level": 26,
+    "species": "SPECIES_SHUPPET"
+   },
+   {
+    "max_level": 25,
+    "min_level": 25,
+    "species": "SPECIES_SHUPPET"
+   },
+   {
+    "max_level": 29,
+    "min_level": 29,
+    "species": "SPECIES_SHUPPET"
+   },
+   {
+    "max_level": 24,
+    "min_level": 24,
+    "species": "SPECIES_SHUPPET"
+   },
+   {
+    "max_level": 23,
+    "min_level": 23,
+    "species": "SPECIES_SHUPPET"
+   },
+   {
+    "max_level": 22,
+    "min_level": 22,
+    "species": "SPECIES_SHUPPET"
+   },
+   {
+    "max_level": 27,
+    "min_level": 27,
+    "species": "SPECIES_DUSKULL"
+   },
+   {
+    "max_level": 27,
+    "min_level": 27,
+    "species": "SPECIES_DUSKULL"
+   },
+   {
+    "max_level": 25,
+    "min_level": 25,
+    "species": "SPECIES_DUSKULL"
+   },
+   {
+    "max_level": 29,
+    "min_level": 29,
+    "species": "SPECIES_DUSKULL"
+   }
+  ],
+  "gMtPyre_6F.land_mons": [
+   {
+    "max_level": 27,
+    "min_level": 27,
+    "species": "SPECIES_SHUPPET"
+   },
+   {
+    "max_level": 28,
+    "min_level": 28,
+    "species": "SPECIES_SHUPPET"
+   },
+   {
+    "max_level": 26,
+    "min_level": 26,
+    "species": "SPECIES_SHUPPET"
+   },
+   {
+    "max_level": 25,
+    "min_level": 25,
+    "species": "SPECIES_SHUPPET"
+   },
+   {
+    "max_level": 29,
+    "min_level": 29,
+    "species": "SPECIES_SHUPPET"
+   },
+   {
+    "max_level": 24,
+    "min_level": 24,
+    "species": "SPECIES_SHUPPET"
+   },
+   {
+    "max_level": 23,
+    "min_level": 23,
+    "species": "SPECIES_SHUPPET"
+   },
+   {
+    "max_level": 22,
+    "min_level": 22,
+    "species": "SPECIES_SHUPPET"
+   },
+   {
+    "max_level": 27,
+    "min_level": 27,
+    "species": "SPECIES_DUSKULL"
+   },
+   {
+    "max_level": 27,
+    "min_level": 27,
+    "species": "SPECIES_DUSKULL"
+   },
+   {
+    "max_level": 25,
+    "min_level": 25,
+    "species": "SPECIES_DUSKULL"
+   },
+   {
+    "max_level": 29,
+    "min_level": 29,
+    "species": "SPECIES_DUSKULL"
+   }
+  ],
+  "gMtPyre_Exterior.land_mons": [
+   {
+    "max_level": 27,
+    "min_level": 27,
+    "species": "SPECIES_SHUPPET"
+   },
+   {
+    "max_level": 27,
+    "min_level": 27,
+    "species": "SPECIES_SHUPPET"
+   },
+   {
+    "max_level": 28,
+    "min_level": 28,
+    "species": "SPECIES_SHUPPET"
+   },
+   {
+    "max_level": 29,
+    "min_level": 29,
+    "species": "SPECIES_SHUPPET"
+   },
+   {
+    "max_level": 29,
+    "min_level": 29,
+    "species": "SPECIES_VULPIX"
+   },
+   {
+    "max_level": 27,
+    "min_level": 27,
+    "species": "SPECIES_VULPIX"
+   },
+   {
+    "max_level": 29,
+    "min_level": 29,
+    "species": "SPECIES_VULPIX"
+   },
+   {
+    "max_level": 25,
+    "min_level": 25,
+    "species": "SPECIES_VULPIX"
+   },
+   {
+    "max_level": 27,
+    "min_level": 27,
+    "species": "SPECIES_WINGULL"
+   },
+   {
+    "max_level": 27,
+    "min_level": 27,
+    "species": "SPECIES_WINGULL"
+   },
+   {
+    "max_level": 26,
+    "min_level": 26,
+    "species": "SPECIES_WINGULL"
+   },
+   {
+    "max_level": 28,
+    "min_level": 28,
+    "species": "SPECIES_WINGULL"
+   }
+  ],
+  "gMtPyre_Summit.land_mons": [
+   {
+    "max_level": 28,
+    "min_level": 28,
+    "species": "SPECIES_SHUPPET"
+   },
+   {
+    "max_level": 29,
+    "min_level": 29,
+    "species": "SPECIES_SHUPPET"
+   },
+   {
+    "max_level": 27,
+    "min_level": 27,
+    "species": "SPECIES_SHUPPET"
+   },
+   {
+    "max_level": 26,
+    "min_level": 26,
+    "species": "SPECIES_SHUPPET"
+   },
+   {
+    "max_level": 30,
+    "min_level": 30,
+    "species": "SPECIES_SHUPPET"
+   },
+   {
+    "max_level": 25,
+    "min_level": 25,
+    "species": "SPECIES_SHUPPET"
+   },
+   {
+    "max_level": 24,
+    "min_level": 24,
+    "species": "SPECIES_SHUPPET"
+   },
+   {
+    "max_level": 28,
+    "min_level": 28,
+    "species": "SPECIES_DUSKULL"
+   },
+   {
+    "max_level": 26,
+    "min_level": 26,
+    "species": "SPECIES_DUSKULL"
+   },
+   {
+    "max_level": 30,
+    "min_level": 30,
+    "species": "SPECIES_DUSKULL"
+   },
+   {
+    "max_level": 28,
+    "min_level": 28,
+    "species": "SPECIES_CHIMECHO"
+   },
+   {
+    "max_level": 28,
+    "min_level": 28,
+    "species": "SPECIES_CHIMECHO"
+   }
+  ],
+  "gPacifidlogTown.fishing_mons": [
+   {
+    "max_level": 10,
+    "min_level": 5,
+    "species": "SPECIES_MAGIKARP"
+   },
+   {
+    "max_level": 10,
+    "min_level": 5,
+    "species": "SPECIES_TENTACOOL"
+   },
+   {
+    "max_level": 30,
+    "min_level": 10,
+    "species": "SPECIES_MAGIKARP"
+   },
+   {
+    "max_level": 30,
+    "min_level": 10,
+    "species": "SPECIES_TENTACOOL"
+   },
+   {
+    "max_level": 30,
+    "min_level": 10,
+    "species": "SPECIES_WAILMER"
+   },
+   {
+    "max_level": 35,
+    "min_level": 30,
+    "species": "SPECIES_SHARPEDO"
+   },
+   {
+    "max_level": 35,
+    "min_level": 30,
+    "species": "SPECIES_WAILMER"
+   },
+   {
+    "max_level": 30,
+    "min_level": 25,
+    "species": "SPECIES_WAILMER"
+   },
+   {
+    "max_level": 40,
+    "min_level": 35,
+    "species": "SPECIES_WAILMER"
+   },
+   {
+    "max_level": 45,
+    "min_level": 40,
+    "species": "SPECIES_WAILMER"
+   }
+  ],
+  "gPacifidlogTown.water_mons": [
+   {
+    "max_level": 35,
+    "min_level": 5,
+    "species": "SPECIES_TENTACOOL"
+   },
+   {
+    "max_level": 30,
+    "min_level": 10,
+    "species": "SPECIES_WINGULL"
+   },
+   {
+    "max_level": 25,
+    "min_level": 15,
+    "species": "SPECIES_WINGULL"
+   },
+   {
+    "max_level": 30,
+    "min_level": 25,
+    "species": "SPECIES_PELIPPER"
+   },
+   {
+    "max_level": 30,
+    "min_level": 25,
+    "species": "SPECIES_PELIPPER"
+   }
+  ],
+  "gRoute119.fishing_mons": [
+   {
+    "max_level": 10,
+    "min_level": 5,
+    "species": "SPECIES_MAGIKARP"
+   },
+   {
+    "max_level": 10,
+    "min_level": 5,
+    "species": "SPECIES_TENTACOOL"
+   },
+   {
+    "max_level": 30,
+    "min_level": 10,
+    "species": "SPECIES_MAGIKARP"
+   },
+   {
+    "max_level": 30,
+    "min_level": 10,
+    "species": "SPECIES_TENTACOOL"
+   },
+   {
+    "max_level": 30,
+    "min_level": 10,
+    "species": "SPECIES_CARVANHA"
+   },
+   {
+    "max_level": 30,
+    "min_level": 25,
+    "species": "SPECIES_CARVANHA"
+   },
+   {
+    "max_level": 35,
+    "min_level": 30,
+    "species": "SPECIES_CARVANHA"
+   },
+   {
+    "max_level": 25,
+    "min_level": 20,
+    "species": "SPECIES_CARVANHA"
+   },
+   {
+    "max_level": 40,
+    "min_level": 35,
+    "species": "SPECIES_CARVANHA"
+   },
+   {
+    "max_level": 45,
+    "min_level": 40,
+    "species": "SPECIES_CARVANHA"
+   }
+  ],
+  "gRoute119.land_mons": [
+   {
+    "max_level": 25,
+    "min_level": 25,
+    "species": "SPECIES_ZIGZAGOON"
+   },
+   {
+    "max_level": 25,
+    "min_level": 25,
+    "species": "SPECIES_LINOONE"
+   },
+   {
+    "max_level": 27,
+    "min_level": 27,
+    "species": "SPECIES_ZIGZAGOON"
+   },
+   {
+    "max_level": 25,
+    "min_level": 25,
+    "species": "SPECIES_ODDISH"
+   },
+   {
+    "max_level": 27,
+    "min_level": 27,
+    "species": "SPECIES_LINOONE"
+   },
+   {
+    "max_level": 26,
+    "min_level": 26,
+    "species": "SPECIES_ODDISH"
+   },
+   {
+    "max_level": 27,
+    "min_level": 27,
+    "species": "SPECIES_ODDISH"
+   },
+   {
+    "max_level": 24,
+    "min_level": 24,
+    "species": "SPECIES_ODDISH"
+   },
+   {
+    "max_level": 25,
+    "min_level": 25,
+    "species": "SPECIES_TROPIUS"
+   },
+   {
+    "max_level": 26,
+    "min_level": 26,
+    "species": "SPECIES_TROPIUS"
+   },
+   {
+    "max_level": 27,
+    "min_level": 27,
+    "species": "SPECIES_TROPIUS"
+   },
+   {
+    "max_level": 25,
+    "min_level": 25,
+    "species": "SPECIES_KECLEON"
+   }
+  ],
+  "gRoute119.water_mons": [
+   {
+    "max_level": 35,
+    "min_level": 5,
+    "species": "SPECIES_TENTACOOL"
+   },
+   {
+    "max_level": 30,
+    "min_level": 10,
+    "species": "SPECIES_WINGULL"
+   },
+   {
+    "max_level": 25,
+    "min_level": 15,
+    "species": "SPECIES_WINGULL"
+   },
+   {
+    "max_level": 30,
+    "min_level": 25,
+    "species": "SPECIES_PELIPPER"
+   },
+   {
+    "max_level": 30,
+    "min_level": 25,
+    "species": "SPECIES_PELIPPER"
+   }
+  ],
+  "gRoute120.fishing_mons": [
+   {
+    "max_level": 10,
+    "min_level": 5,
+    "species": "SPECIES_MAGIKARP"
+   },
+   {
+    "max_level": 10,
+    "min_level": 5,
+    "species": "SPECIES_GOLDEEN"
+   },
+   {
+    "max_level": 30,
+    "min_level": 10,
+    "species": "SPECIES_MAGIKARP"
+   },
+   {
+    "max_level": 30,
+    "min_level": 10,
+    "species": "SPECIES_GOLDEEN"
+   },
+   {
+    "max_level": 30,
+    "min_level": 10,
+    "species": "SPECIES_BARBOACH"
+   },
+   {
+    "max_level": 30,
+    "min_level": 25,
+    "species": "SPECIES_BARBOACH"
+   },
+   {
+    "max_level": 35,
+    "min_level": 30,
+    "species": "SPECIES_BARBOACH"
+   },
+   {
+    "max_level": 25,
+    "min_level": 20,
+    "species": "SPECIES_BARBOACH"
+   },
+   {
+    "max_level": 40,
+    "min_level": 35,
+    "species": "SPECIES_BARBOACH"
+   },
+   {
+    "max_level": 45,
+    "min_level": 40,
+    "species": "SPECIES_BARBOACH"
+   }
+  ],
+  "gRoute120.land_mons": [
+   {
+    "max_level": 25,
+    "min_level": 25,
+    "species": "SPECIES_POOCHYENA"
+   },
+   {
+    "max_level": 25,
+    "min_level": 25,
+    "species": "SPECIES_MIGHTYENA"
+   },
+   {
+    "max_level": 27,
+    "min_level": 27,
+    "species": "SPECIES_MIGHTYENA"
+   },
+   {
+    "max_level": 25,
+    "min_level": 25,
+    "species": "SPECIES_ODDISH"
+   },
+   {
+    "max_level": 25,
+    "min_level": 25,
+    "species": "SPECIES_MARILL"
+   },
+   {
+    "max_level": 26,
+    "min_level": 26,
+    "species": "SPECIES_ODDISH"
+   },
+   {
+    "max_level": 27,
+    "min_level": 27,
+    "species": "SPECIES_ODDISH"
+   },
+   {
+    "max_level": 27,
+    "min_level": 27,
+    "species": "SPECIES_MARILL"
+   },
+   {
+    "max_level": 25,
+    "min_level": 25,
+    "species": "SPECIES_ABSOL"
+   },
+   {
+    "max_level": 27,
+    "min_level": 27,
+    "species": "SPECIES_ABSOL"
+   },
+   {
+    "max_level": 25,
+    "min_level": 25,
+    "species": "SPECIES_KECLEON"
+   },
+   {
+    "max_level": 25,
+    "min_level": 25,
+    "species": "SPECIES_SEEDOT"
+   }
+  ],
+  "gRoute120.water_mons": [
+   {
+    "max_level": 30,
+    "min_level": 20,
+    "species": "SPECIES_MARILL"
+   },
+   {
+    "max_level": 20,
+    "min_level": 10,
+    "species": "SPECIES_MARILL"
+   },
+   {
+    "max_level": 35,
+    "min_level": 30,
+    "species": "SPECIES_MARILL"
+   },
+   {
+    "max_level": 10,
+    "min_level": 5,
+    "species": "SPECIES_MARILL"
+   },
+   {
+    "max_level": 30,
+    "min_level": 20,
+    "species": "SPECIES_GOLDEEN"
+   }
+  ],
+  "gRoute121.fishing_mons": [
+   {
+    "max_level": 10,
+    "min_level": 5,
+    "species": "SPECIES_MAGIKARP"
+   },
+   {
+    "max_level": 10,
+    "min_level": 5,
+    "species": "SPECIES_TENTACOOL"
+   },
+   {
+    "max_level": 30,
+    "min_level": 10,
+    "species": "SPECIES_MAGIKARP"
+   },
+   {
+    "max_level": 30,
+    "min_level": 10,
+    "species": "SPECIES_TENTACOOL"
+   },
+   {
+    "max_level": 30,
+    "min_level": 10,
+    "species": "SPECIES_WAILMER"
+   },
+   {
+    "max_level": 30,
+    "min_level": 25,
+    "species": "SPECIES_WAILMER"
+   },
+   {
+    "max_level": 35,
+    "min_level": 30,
+    "species": "SPECIES_WAILMER"
+   },
+   {
+    "max_level": 25,
+    "min_level": 20,
+    "species": "SPECIES_WAILMER"
+   },
+   {
+    "max_level": 40,
+    "min_level": 35,
+    "species": "SPECIES_WAILMER"
+   },
+   {
+    "max_level": 45,
+    "min_level": 40,
+    "species": "SPECIES_WAILMER"
+   }
+  ],
+  "gRoute121.land_mons": [
+   {
+    "max_level": 26,
+    "min_level": 26,
+    "species": "SPECIES_POOCHYENA"
+   },
+   {
+    "max_level": 26,
+    "min_level": 26,
+    "species": "SPECIES_SHUPPET"
+   },
+   {
+    "max_level": 26,
+    "min_level": 26,
+    "species": "SPECIES_MIGHTYENA"
+   },
+   {
+    "max_level": 28,
+    "min_level": 28,
+    "species": "SPECIES_SHUPPET"
+   },
+   {
+    "max_level": 28,
+    "min_level": 28,
+    "species": "SPECIES_MIGHTYENA"
+   },
+   {
+    "max_level": 26,
+    "min_level": 26,
+    "species": "SPECIES_ODDISH"
+   },
+   {
+    "max_level": 28,
+    "min_level": 28,
+    "species": "SPECIES_ODDISH"
+   },
+   {
+    "max_level": 28,
+    "min_level": 28,
+    "species": "SPECIES_GLOOM"
+   },
+   {
+    "max_level": 26,
+    "min_level": 26,
+    "species": "SPECIES_WINGULL"
+   },
+   {
+    "max_level": 27,
+    "min_level": 27,
+    "species": "SPECIES_WINGULL"
+   },
+   {
+    "max_level": 28,
+    "min_level": 28,
+    "species": "SPECIES_WINGULL"
+   },
+   {
+    "max_level": 25,
+    "min_level": 25,
+    "species": "SPECIES_KECLEON"
+   }
+  ],
+  "gRoute121.water_mons": [
+   {
+    "max_level": 35,
+    "min_level": 5,
+    "species": "SPECIES_TENTACOOL"
+   },
+   {
+    "max_level": 30,
+    "min_level": 10,
+    "species": "SPECIES_WINGULL"
+   },
+   {
+    "max_level": 25,
+    "min_level": 15,
+    "species": "SPECIES_WINGULL"
+   },
+   {
+    "max_level": 30,
+    "min_level": 25,
+    "species": "SPECIES_PELIPPER"
+   },
+   {
+    "max_level": 30,
+    "min_level": 25,
+    "species": "SPECIES_PELIPPER"
+   }
+  ],
+  "gRoute122.fishing_mons": [
+   {
+    "max_level": 10,
+    "min_level": 5,
+    "species": "SPECIES_MAGIKARP"
+   },
+   {
+    "max_level": 10,
+    "min_level": 5,
+    "species": "SPECIES_TENTACOOL"
+   },
+   {
+    "max_level": 30,
+    "min_level": 10,
+    "species": "SPECIES_MAGIKARP"
+   },
+   {
+    "max_level": 30,
+    "min_level": 10,
+    "species": "SPECIES_TENTACOOL"
+   },
+   {
+    "max_level": 30,
+    "min_level": 10,
+    "species": "SPECIES_WAILMER"
+   },
+   {
+    "max_level": 35,
+    "min_level": 30,
+    "species": "SPECIES_SHARPEDO"
+   },
+   {
+    "max_level": 35,
+    "min_level": 30,
+    "species": "SPECIES_WAILMER"
+   },
+   {
+    "max_level": 30,
+    "min_level": 25,
+    "species": "SPECIES_WAILMER"
+   },
+   {
+    "max_level": 40,
+    "min_level": 35,
+    "species": "SPECIES_WAILMER"
+   },
+   {
+    "max_level": 45,
+    "min_level": 40,
+    "species": "SPECIES_WAILMER"
+   }
+  ],
+  "gRoute122.water_mons": [
+   {
+    "max_level": 35,
+    "min_level": 5,
+    "species": "SPECIES_TENTACOOL"
+   },
+   {
+    "max_level": 30,
+    "min_level": 10,
+    "species": "SPECIES_WINGULL"
+   },
+   {
+    "max_level": 25,
+    "min_level": 15,
+    "species": "SPECIES_WINGULL"
+   },
+   {
+    "max_level": 30,
+    "min_level": 25,
+    "species": "SPECIES_PELIPPER"
+   },
+   {
+    "max_level": 30,
+    "min_level": 25,
+    "species": "SPECIES_PELIPPER"
+   }
+  ],
+  "gRoute124.fishing_mons": [
+   {
+    "max_level": 10,
+    "min_level": 5,
+    "species": "SPECIES_MAGIKARP"
+   },
+   {
+    "max_level": 10,
+    "min_level": 5,
+    "species": "SPECIES_TENTACOOL"
+   },
+   {
+    "max_level": 30,
+    "min_level": 10,
+    "species": "SPECIES_MAGIKARP"
+   },
+   {
+    "max_level": 30,
+    "min_level": 10,
+    "species": "SPECIES_TENTACOOL"
+   },
+   {
+    "max_level": 30,
+    "min_level": 10,
+    "species": "SPECIES_WAILMER"
+   },
+   {
+    "max_level": 35,
+    "min_level": 30,
+    "species": "SPECIES_SHARPEDO"
+   },
+   {
+    "max_level": 35,
+    "min_level": 30,
+    "species": "SPECIES_WAILMER"
+   },
+   {
+    "max_level": 30,
+    "min_level": 25,
+    "species": "SPECIES_WAILMER"
+   },
+   {
+    "max_level": 40,
+    "min_level": 35,
+    "species": "SPECIES_WAILMER"
+   },
+   {
+    "max_level": 45,
+    "min_level": 40,
+    "species": "SPECIES_WAILMER"
+   }
+  ],
+  "gRoute124.water_mons": [
+   {
+    "max_level": 35,
+    "min_level": 5,
+    "species": "SPECIES_TENTACOOL"
+   },
+   {
+    "max_level": 30,
+    "min_level": 10,
+    "species": "SPECIES_WINGULL"
+   },
+   {
+    "max_level": 25,
+    "min_level": 15,
+    "species": "SPECIES_WINGULL"
+   },
+   {
+    "max_level": 30,
+    "min_level": 25,
+    "species": "SPECIES_PELIPPER"
+   },
+   {
+    "max_level": 30,
+    "min_level": 25,
+    "species": "SPECIES_PELIPPER"
+   }
+  ],
+  "gRoute125.fishing_mons": [
+   {
+    "max_level": 10,
+    "min_level": 5,
+    "species": "SPECIES_MAGIKARP"
+   },
+   {
+    "max_level": 10,
+    "min_level": 5,
+    "species": "SPECIES_TENTACOOL"
+   },
+   {
+    "max_level": 30,
+    "min_level": 10,
+    "species": "SPECIES_MAGIKARP"
+   },
+   {
+    "max_level": 30,
+    "min_level": 10,
+    "species": "SPECIES_TENTACOOL"
+   },
+   {
+    "max_level": 30,
+    "min_level": 10,
+    "species": "SPECIES_WAILMER"
+   },
+   {
+    "max_level": 35,
+    "min_level": 30,
+    "species": "SPECIES_SHARPEDO"
+   },
+   {
+    "max_level": 35,
+    "min_level": 30,
+    "species": "SPECIES_WAILMER"
+   },
+   {
+    "max_level": 30,
+    "min_level": 25,
+    "species": "SPECIES_WAILMER"
+   },
+   {
+    "max_level": 40,
+    "min_level": 35,
+    "species": "SPECIES_WAILMER"
+   },
+   {
+    "max_level": 45,
+    "min_level": 40,
+    "species": "SPECIES_WAILMER"
+   }
+  ],
+  "gRoute125.water_mons": [
+   {
+    "max_level": 35,
+    "min_level": 5,
+    "species": "SPECIES_TENTACOOL"
+   },
+   {
+    "max_level": 30,
+    "min_level": 10,
+    "species": "SPECIES_WINGULL"
+   },
+   {
+    "max_level": 25,
+    "min_level": 15,
+    "species": "SPECIES_WINGULL"
+   },
+   {
+    "max_level": 30,
+    "min_level": 25,
+    "species": "SPECIES_PELIPPER"
+   },
+   {
+    "max_level": 30,
+    "min_level": 25,
+    "species": "SPECIES_PELIPPER"
+   }
+  ],
+  "gRoute126.fishing_mons": [
+   {
+    "max_level": 10,
+    "min_level": 5,
+    "species": "SPECIES_MAGIKARP"
+   },
+   {
+    "max_level": 10,
+    "min_level": 5,
+    "species": "SPECIES_TENTACOOL"
+   },
+   {
+    "max_level": 30,
+    "min_level": 10,
+    "species": "SPECIES_MAGIKARP"
+   },
+   {
+    "max_level": 30,
+    "min_level": 10,
+    "species": "SPECIES_TENTACOOL"
+   },
+   {
+    "max_level": 30,
+    "min_level": 10,
+    "species": "SPECIES_WAILMER"
+   },
+   {
+    "max_level": 35,
+    "min_level": 30,
+    "species": "SPECIES_SHARPEDO"
+   },
+   {
+    "max_level": 35,
+    "min_level": 30,
+    "species": "SPECIES_WAILMER"
+   },
+   {
+    "max_level": 30,
+    "min_level": 25,
+    "species": "SPECIES_WAILMER"
+   },
+   {
+    "max_level": 40,
+    "min_level": 35,
+    "species": "SPECIES_WAILMER"
+   },
+   {
+    "max_level": 45,
+    "min_level": 40,
+    "species": "SPECIES_WAILMER"
+   }
+  ],
+  "gRoute126.water_mons": [
+   {
+    "max_level": 35,
+    "min_level": 5,
+    "species": "SPECIES_TENTACOOL"
+   },
+   {
+    "max_level": 30,
+    "min_level": 10,
+    "species": "SPECIES_WINGULL"
+   },
+   {
+    "max_level": 25,
+    "min_level": 15,
+    "species": "SPECIES_WINGULL"
+   },
+   {
+    "max_level": 30,
+    "min_level": 25,
+    "species": "SPECIES_PELIPPER"
+   },
+   {
+    "max_level": 30,
+    "min_level": 25,
+    "species": "SPECIES_PELIPPER"
+   }
+  ],
+  "gRoute127.fishing_mons": [
+   {
+    "max_level": 10,
+    "min_level": 5,
+    "species": "SPECIES_MAGIKARP"
+   },
+   {
+    "max_level": 10,
+    "min_level": 5,
+    "species": "SPECIES_TENTACOOL"
+   },
+   {
+    "max_level": 30,
+    "min_level": 10,
+    "species": "SPECIES_MAGIKARP"
+   },
+   {
+    "max_level": 30,
+    "min_level": 10,
+    "species": "SPECIES_TENTACOOL"
+   },
+   {
+    "max_level": 30,
+    "min_level": 10,
+    "species": "SPECIES_WAILMER"
+   },
+   {
+    "max_level": 35,
+    "min_level": 30,
+    "species": "SPECIES_SHARPEDO"
+   },
+   {
+    "max_level": 35,
+    "min_level": 30,
+    "species": "SPECIES_WAILMER"
+   },
+   {
+    "max_level": 30,
+    "min_level": 25,
+    "species": "SPECIES_WAILMER"
+   },
+   {
+    "max_level": 40,
+    "min_level": 35,
+    "species": "SPECIES_WAILMER"
+   },
+   {
+    "max_level": 45,
+    "min_level": 40,
+    "species": "SPECIES_WAILMER"
+   }
+  ],
+  "gRoute127.water_mons": [
+   {
+    "max_level": 35,
+    "min_level": 5,
+    "species": "SPECIES_TENTACOOL"
+   },
+   {
+    "max_level": 30,
+    "min_level": 10,
+    "species": "SPECIES_WINGULL"
+   },
+   {
+    "max_level": 25,
+    "min_level": 15,
+    "species": "SPECIES_WINGULL"
+   },
+   {
+    "max_level": 30,
+    "min_level": 25,
+    "species": "SPECIES_PELIPPER"
+   },
+   {
+    "max_level": 30,
+    "min_level": 25,
+    "species": "SPECIES_PELIPPER"
+   }
+  ],
+  "gRoute128.fishing_mons": [
+   {
+    "max_level": 10,
+    "min_level": 5,
+    "species": "SPECIES_MAGIKARP"
+   },
+   {
+    "max_level": 10,
+    "min_level": 5,
+    "species": "SPECIES_TENTACOOL"
+   },
+   {
+    "max_level": 30,
+    "min_level": 10,
+    "species": "SPECIES_MAGIKARP"
+   },
+   {
+    "max_level": 30,
+    "min_level": 10,
+    "species": "SPECIES_LUVDISC"
+   },
+   {
+    "max_level": 30,
+    "min_level": 10,
+    "species": "SPECIES_WAILMER"
+   },
+   {
+    "max_level": 35,
+    "min_level": 30,
+    "species": "SPECIES_LUVDISC"
+   },
+   {
+    "max_level": 35,
+    "min_level": 30,
+    "species": "SPECIES_WAILMER"
+   },
+   {
+    "max_level": 35,
+    "min_level": 30,
+    "species": "SPECIES_CORSOLA"
+   },
+   {
+    "max_level": 40,
+    "min_level": 35,
+    "species": "SPECIES_WAILMER"
+   },
+   {
+    "max_level": 45,
+    "min_level": 40,
+    "species": "SPECIES_WAILMER"
+   }
+  ],
+  "gRoute128.water_mons": [
+   {
+    "max_level": 35,
+    "min_level": 5,
+    "species": "SPECIES_TENTACOOL"
+   },
+   {
+    "max_level": 30,
+    "min_level": 10,
+    "species": "SPECIES_WINGULL"
+   },
+   {
+    "max_level": 25,
+    "min_level": 15,
+    "species": "SPECIES_WINGULL"
+   },
+   {
+    "max_level": 30,
+    "min_level": 25,
+    "species": "SPECIES_PELIPPER"
+   },
+   {
+    "max_level": 30,
+    "min_level": 25,
+    "species": "SPECIES_PELIPPER"
+   }
+  ],
+  "gRoute129.fishing_mons": [
+   {
+    "max_level": 10,
+    "min_level": 5,
+    "species": "SPECIES_MAGIKARP"
+   },
+   {
+    "max_level": 10,
+    "min_level": 5,
+    "species": "SPECIES_TENTACOOL"
+   },
+   {
+    "max_level": 30,
+    "min_level": 10,
+    "species": "SPECIES_MAGIKARP"
+   },
+   {
+    "max_level": 30,
+    "min_level": 10,
+    "species": "SPECIES_TENTACOOL"
+   },
+   {
+    "max_level": 30,
+    "min_level": 10,
+    "species": "SPECIES_WAILMER"
+   },
+   {
+    "max_level": 35,
+    "min_level": 30,
+    "species": "SPECIES_SHARPEDO"
+   },
+   {
+    "max_level": 35,
+    "min_level": 30,
+    "species": "SPECIES_WAILMER"
+   },
+   {
+    "max_level": 30,
+    "min_level": 25,
+    "species": "SPECIES_WAILMER"
+   },
+   {
+    "max_level": 40,
+    "min_level": 35,
+    "species": "SPECIES_WAILMER"
+   },
+   {
+    "max_level": 45,
+    "min_level": 40,
+    "species": "SPECIES_WAILMER"
+   }
+  ],
+  "gRoute129.water_mons": [
+   {
+    "max_level": 35,
+    "min_level": 5,
+    "species": "SPECIES_TENTACOOL"
+   },
+   {
+    "max_level": 30,
+    "min_level": 10,
+    "species": "SPECIES_WINGULL"
+   },
+   {
+    "max_level": 25,
+    "min_level": 15,
+    "species": "SPECIES_WINGULL"
+   },
+   {
+    "max_level": 30,
+    "min_level": 25,
+    "species": "SPECIES_PELIPPER"
+   },
+   {
+    "max_level": 30,
+    "min_level": 25,
+    "species": "SPECIES_WAILORD"
+   }
+  ],
+  "gRoute130.fishing_mons": [
+   {
+    "max_level": 10,
+    "min_level": 5,
+    "species": "SPECIES_MAGIKARP"
+   },
+   {
+    "max_level": 10,
+    "min_level": 5,
+    "species": "SPECIES_TENTACOOL"
+   },
+   {
+    "max_level": 30,
+    "min_level": 10,
+    "species": "SPECIES_MAGIKARP"
+   },
+   {
+    "max_level": 30,
+    "min_level": 10,
+    "species": "SPECIES_TENTACOOL"
+   },
+   {
+    "max_level": 30,
+    "min_level": 10,
+    "species": "SPECIES_WAILMER"
+   },
+   {
+    "max_level": 35,
+    "min_level": 30,
+    "species": "SPECIES_SHARPEDO"
+   },
+   {
+    "max_level": 35,
+    "min_level": 30,
+    "species": "SPECIES_WAILMER"
+   },
+   {
+    "max_level": 30,
+    "min_level": 25,
+    "species": "SPECIES_WAILMER"
+   },
+   {
+    "max_level": 40,
+    "min_level": 35,
+    "species": "SPECIES_WAILMER"
+   },
+   {
+    "max_level": 45,
+    "min_level": 40,
+    "species": "SPECIES_WAILMER"
+   }
+  ],
+  "gRoute130.land_mons": [
+   {
+    "max_level": 30,
+    "min_level": 30,
+    "species": "SPECIES_WYNAUT"
+   },
+   {
+    "max_level": 35,
+    "min_level": 35,
+    "species": "SPECIES_WYNAUT"
+   },
+   {
+    "max_level": 25,
+    "min_level": 25,
+    "species": "SPECIES_WYNAUT"
+   },
+   {
+    "max_level": 40,
+    "min_level": 40,
+    "species": "SPECIES_WYNAUT"
+   },
+   {
+    "max_level": 20,
+    "min_level": 20,
+    "species": "SPECIES_WYNAUT"
+   },
+   {
+    "max_level": 45,
+    "min_level": 45,
+    "species": "SPECIES_WYNAUT"
+   },
+   {
+    "max_level": 15,
+    "min_level": 15,
+    "species": "SPECIES_WYNAUT"
+   },
+   {
+    "max_level": 50,
+    "min_level": 50,
+    "species": "SPECIES_WYNAUT"
+   },
+   {
+    "max_level": 10,
+    "min_level": 10,
+    "species": "SPECIES_WYNAUT"
+   },
+   {
+    "max_level": 5,
+    "min_level": 5,
+    "species": "SPECIES_WYNAUT"
+   },
+   {
+    "max_level": 10,
+    "min_level": 10,
+    "species": "SPECIES_WYNAUT"
+   },
+   {
+    "max_level": 5,
+    "min_level": 5,
+    "species": "SPECIES_WYNAUT"
+   }
+  ],
+  "gRoute130.water_mons": [
+   {
+    "max_level": 35,
+    "min_level": 5,
+    "species": "SPECIES_TENTACOOL"
+   },
+   {
+    "max_level": 30,
+    "min_level": 10,
+    "species": "SPECIES_WINGULL"
+   },
+   {
+    "max_level": 25,
+    "min_level": 15,
+    "species": "SPECIES_WINGULL"
+   },
+   {
+    "max_level": 30,
+    "min_level": 25,
+    "species": "SPECIES_PELIPPER"
+   },
+   {
+    "max_level": 30,
+    "min_level": 25,
+    "species": "SPECIES_PELIPPER"
+   }
+  ],
+  "gRoute131.fishing_mons": [
+   {
+    "max_level": 10,
+    "min_level": 5,
+    "species": "SPECIES_MAGIKARP"
+   },
+   {
+    "max_level": 10,
+    "min_level": 5,
+    "species": "SPECIES_TENTACOOL"
+   },
+   {
+    "max_level": 30,
+    "min_level": 10,
+    "species": "SPECIES_MAGIKARP"
+   },
+   {
+    "max_level": 30,
+    "min_level": 10,
+    "species": "SPECIES_TENTACOOL"
+   },
+   {
+    "max_level": 30,
+    "min_level": 10,
+    "species": "SPECIES_WAILMER"
+   },
+   {
+    "max_level": 35,
+    "min_level": 30,
+    "species": "SPECIES_SHARPEDO"
+   },
+   {
+    "max_level": 35,
+    "min_level": 30,
+    "species": "SPECIES_WAILMER"
+   },
+   {
+    "max_level": 30,
+    "min_level": 25,
+    "species": "SPECIES_WAILMER"
+   },
+   {
+    "max_level": 40,
+    "min_level": 35,
+    "species": "SPECIES_WAILMER"
+   },
+   {
+    "max_level": 45,
+    "min_level": 40,
+    "species": "SPECIES_WAILMER"
+   }
+  ],
+  "gRoute131.water_mons": [
+   {
+    "max_level": 35,
+    "min_level": 5,
+    "species": "SPECIES_TENTACOOL"
+   },
+   {
+    "max_level": 30,
+    "min_level": 10,
+    "species": "SPECIES_WINGULL"
+   },
+   {
+    "max_level": 25,
+    "min_level": 15,
+    "species": "SPECIES_WINGULL"
+   },
+   {
+    "max_level": 30,
+    "min_level": 25,
+    "species": "SPECIES_PELIPPER"
+   },
+   {
+    "max_level": 30,
+    "min_level": 25,
+    "species": "SPECIES_PELIPPER"
+   }
+  ],
+  "gRoute132.fishing_mons": [
+   {
+    "max_level": 10,
+    "min_level": 5,
+    "species": "SPECIES_MAGIKARP"
+   },
+   {
+    "max_level": 10,
+    "min_level": 5,
+    "species": "SPECIES_TENTACOOL"
+   },
+   {
+    "max_level": 30,
+    "min_level": 10,
+    "species": "SPECIES_MAGIKARP"
+   },
+   {
+    "max_level": 30,
+    "min_level": 10,
+    "species": "SPECIES_TENTACOOL"
+   },
+   {
+    "max_level": 30,
+    "min_level": 10,
+    "species": "SPECIES_WAILMER"
+   },
+   {
+    "max_level": 35,
+    "min_level": 30,
+    "species": "SPECIES_SHARPEDO"
+   },
+   {
+    "max_level": 35,
+    "min_level": 30,
+    "species": "SPECIES_WAILMER"
+   },
+   {
+    "max_level": 30,
+    "min_level": 25,
+    "species": "SPECIES_HORSEA"
+   },
+   {
+    "max_level": 40,
+    "min_level": 35,
+    "species": "SPECIES_WAILMER"
+   },
+   {
+    "max_level": 45,
+    "min_level": 40,
+    "species": "SPECIES_WAILMER"
+   }
+  ],
+  "gRoute132.water_mons": [
+   {
+    "max_level": 35,
+    "min_level": 5,
+    "species": "SPECIES_TENTACOOL"
+   },
+   {
+    "max_level": 30,
+    "min_level": 10,
+    "species": "SPECIES_WINGULL"
+   },
+   {
+    "max_level": 25,
+    "min_level": 15,
+    "species": "SPECIES_WINGULL"
+   },
+   {
+    "max_level": 30,
+    "min_level": 25,
+    "species": "SPECIES_PELIPPER"
+   },
+   {
+    "max_level": 30,
+    "min_level": 25,
+    "species": "SPECIES_PELIPPER"
+   }
+  ],
+  "gRoute133.fishing_mons": [
+   {
+    "max_level": 10,
+    "min_level": 5,
+    "species": "SPECIES_MAGIKARP"
+   },
+   {
+    "max_level": 10,
+    "min_level": 5,
+    "species": "SPECIES_TENTACOOL"
+   },
+   {
+    "max_level": 30,
+    "min_level": 10,
+    "species": "SPECIES_MAGIKARP"
+   },
+   {
+    "max_level": 30,
+    "min_level": 10,
+    "species": "SPECIES_TENTACOOL"
+   },
+   {
+    "max_level": 30,
+    "min_level": 10,
+    "species": "SPECIES_WAILMER"
+   },
+   {
+    "max_level": 35,
+    "min_level": 30,
+    "species": "SPECIES_SHARPEDO"
+   },
+   {
+    "max_level": 35,
+    "min_level": 30,
+    "species": "SPECIES_WAILMER"
+   },
+   {
+    "max_level": 30,
+    "min_level": 25,
+    "species": "SPECIES_HORSEA"
+   },
+   {
+    "max_level": 40,
+    "min_level": 35,
+    "species": "SPECIES_WAILMER"
+   },
+   {
+    "max_level": 45,
+    "min_level": 40,
+    "species": "SPECIES_WAILMER"
+   }
+  ],
+  "gRoute133.water_mons": [
+   {
+    "max_level": 35,
+    "min_level": 5,
+    "species": "SPECIES_TENTACOOL"
+   },
+   {
+    "max_level": 30,
+    "min_level": 10,
+    "species": "SPECIES_WINGULL"
+   },
+   {
+    "max_level": 25,
+    "min_level": 15,
+    "species": "SPECIES_WINGULL"
+   },
+   {
+    "max_level": 30,
+    "min_level": 25,
+    "species": "SPECIES_PELIPPER"
+   },
+   {
+    "max_level": 30,
+    "min_level": 25,
+    "species": "SPECIES_PELIPPER"
+   }
+  ],
+  "gSeafloorCavern_Entrance.fishing_mons": [
+   {
+    "max_level": 10,
+    "min_level": 5,
+    "species": "SPECIES_MAGIKARP"
+   },
+   {
+    "max_level": 10,
+    "min_level": 5,
+    "species": "SPECIES_TENTACOOL"
+   },
+   {
+    "max_level": 30,
+    "min_level": 10,
+    "species": "SPECIES_MAGIKARP"
+   },
+   {
+    "max_level": 30,
+    "min_level": 10,
+    "species": "SPECIES_TENTACOOL"
+   },
+   {
+    "max_level": 30,
+    "min_level": 10,
+    "species": "SPECIES_WAILMER"
+   },
+   {
+    "max_level": 30,
+    "min_level": 25,
+    "species": "SPECIES_WAILMER"
+   },
+   {
+    "max_level": 35,
+    "min_level": 30,
+    "species": "SPECIES_WAILMER"
+   },
+   {
+    "max_level": 25,
+    "min_level": 20,
+    "species": "SPECIES_WAILMER"
+   },
+   {
+    "max_level": 40,
+    "min_level": 35,
+    "species": "SPECIES_WAILMER"
+   },
+   {
+    "max_level": 45,
+    "min_level": 40,
+    "species": "SPECIES_WAILMER"
+   }
+  ],
+  "gSeafloorCavern_Entrance.water_mons": [
+   {
+    "max_level": 35,
+    "min_level": 5,
+    "species": "SPECIES_TENTACOOL"
+   },
+   {
+    "max_level": 35,
+    "min_level": 5,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 35,
+    "min_level": 30,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 35,
+    "min_level": 30,
+    "species": "SPECIES_GOLBAT"
+   },
+   {
+    "max_level": 35,
+    "min_level": 30,
+    "species": "SPECIES_GOLBAT"
+   }
+  ],
+  "gSeafloorCavern_Room1.land_mons": [
+   {
+    "max_level": 30,
+    "min_level": 30,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 31,
+    "min_level": 31,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 32,
+    "min_level": 32,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 33,
+    "min_level": 33,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 28,
+    "min_level": 28,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 29,
+    "min_level": 29,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 34,
+    "min_level": 34,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 35,
+    "min_level": 35,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 34,
+    "min_level": 34,
+    "species": "SPECIES_GOLBAT"
+   },
+   {
+    "max_level": 35,
+    "min_level": 35,
+    "species": "SPECIES_GOLBAT"
+   },
+   {
+    "max_level": 33,
+    "min_level": 33,
+    "species": "SPECIES_GOLBAT"
+   },
+   {
+    "max_level": 36,
+    "min_level": 36,
+    "species": "SPECIES_GOLBAT"
+   }
+  ],
+  "gSeafloorCavern_Room2.land_mons": [
+   {
+    "max_level": 30,
+    "min_level": 30,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 31,
+    "min_level": 31,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 32,
+    "min_level": 32,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 33,
+    "min_level": 33,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 28,
+    "min_level": 28,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 29,
+    "min_level": 29,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 34,
+    "min_level": 34,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 35,
+    "min_level": 35,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 34,
+    "min_level": 34,
+    "species": "SPECIES_GOLBAT"
+   },
+   {
+    "max_level": 35,
+    "min_level": 35,
+    "species": "SPECIES_GOLBAT"
+   },
+   {
+    "max_level": 33,
+    "min_level": 33,
+    "species": "SPECIES_GOLBAT"
+   },
+   {
+    "max_level": 36,
+    "min_level": 36,
+    "species": "SPECIES_GOLBAT"
+   }
+  ],
+  "gSeafloorCavern_Room3.land_mons": [
+   {
+    "max_level": 30,
+    "min_level": 30,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 31,
+    "min_level": 31,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 32,
+    "min_level": 32,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 33,
+    "min_level": 33,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 28,
+    "min_level": 28,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 29,
+    "min_level": 29,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 34,
+    "min_level": 34,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 35,
+    "min_level": 35,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 34,
+    "min_level": 34,
+    "species": "SPECIES_GOLBAT"
+   },
+   {
+    "max_level": 35,
+    "min_level": 35,
+    "species": "SPECIES_GOLBAT"
+   },
+   {
+    "max_level": 33,
+    "min_level": 33,
+    "species": "SPECIES_GOLBAT"
+   },
+   {
+    "max_level": 36,
+    "min_level": 36,
+    "species": "SPECIES_GOLBAT"
+   }
+  ],
+  "gSeafloorCavern_Room4.land_mons": [
+   {
+    "max_level": 30,
+    "min_level": 30,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 31,
+    "min_level": 31,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 32,
+    "min_level": 32,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 33,
+    "min_level": 33,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 28,
+    "min_level": 28,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 29,
+    "min_level": 29,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 34,
+    "min_level": 34,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 35,
+    "min_level": 35,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 34,
+    "min_level": 34,
+    "species": "SPECIES_GOLBAT"
+   },
+   {
+    "max_level": 35,
+    "min_level": 35,
+    "species": "SPECIES_GOLBAT"
+   },
+   {
+    "max_level": 33,
+    "min_level": 33,
+    "species": "SPECIES_GOLBAT"
+   },
+   {
+    "max_level": 36,
+    "min_level": 36,
+    "species": "SPECIES_GOLBAT"
+   }
+  ],
+  "gSeafloorCavern_Room5.land_mons": [
+   {
+    "max_level": 30,
+    "min_level": 30,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 31,
+    "min_level": 31,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 32,
+    "min_level": 32,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 33,
+    "min_level": 33,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 28,
+    "min_level": 28,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 29,
+    "min_level": 29,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 34,
+    "min_level": 34,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 35,
+    "min_level": 35,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 34,
+    "min_level": 34,
+    "species": "SPECIES_GOLBAT"
+   },
+   {
+    "max_level": 35,
+    "min_level": 35,
+    "species": "SPECIES_GOLBAT"
+   },
+   {
+    "max_level": 33,
+    "min_level": 33,
+    "species": "SPECIES_GOLBAT"
+   },
+   {
+    "max_level": 36,
+    "min_level": 36,
+    "species": "SPECIES_GOLBAT"
+   }
+  ],
+  "gSeafloorCavern_Room6.fishing_mons": [
+   {
+    "max_level": 10,
+    "min_level": 5,
+    "species": "SPECIES_MAGIKARP"
+   },
+   {
+    "max_level": 10,
+    "min_level": 5,
+    "species": "SPECIES_TENTACOOL"
+   },
+   {
+    "max_level": 30,
+    "min_level": 10,
+    "species": "SPECIES_MAGIKARP"
+   },
+   {
+    "max_level": 30,
+    "min_level": 10,
+    "species": "SPECIES_TENTACOOL"
+   },
+   {
+    "max_level": 30,
+    "min_level": 10,
+    "species": "SPECIES_WAILMER"
+   },
+   {
+    "max_level": 30,
+    "min_level": 25,
+    "species": "SPECIES_WAILMER"
+   },
+   {
+    "max_level": 35,
+    "min_level": 30,
+    "species": "SPECIES_WAILMER"
+   },
+   {
+    "max_level": 25,
+    "min_level": 20,
+    "species": "SPECIES_WAILMER"
+   },
+   {
+    "max_level": 40,
+    "min_level": 35,
+    "species": "SPECIES_WAILMER"
+   },
+   {
+    "max_level": 45,
+    "min_level": 40,
+    "species": "SPECIES_WAILMER"
+   }
+  ],
+  "gSeafloorCavern_Room6.land_mons": [
+   {
+    "max_level": 30,
+    "min_level": 30,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 31,
+    "min_level": 31,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 32,
+    "min_level": 32,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 33,
+    "min_level": 33,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 28,
+    "min_level": 28,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 29,
+    "min_level": 29,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 34,
+    "min_level": 34,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 35,
+    "min_level": 35,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 34,
+    "min_level": 34,
+    "species": "SPECIES_GOLBAT"
+   },
+   {
+    "max_level": 35,
+    "min_level": 35,
+    "species": "SPECIES_GOLBAT"
+   },
+   {
+    "max_level": 33,
+    "min_level": 33,
+    "species": "SPECIES_GOLBAT"
+   },
+   {
+    "max_level": 36,
+    "min_level": 36,
+    "species": "SPECIES_GOLBAT"
+   }
+  ],
+  "gSeafloorCavern_Room6.water_mons": [
+   {
+    "max_level": 35,
+    "min_level": 5,
+    "species": "SPECIES_TENTACOOL"
+   },
+   {
+    "max_level": 35,
+    "min_level": 5,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 35,
+    "min_level": 30,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 35,
+    "min_level": 30,
+    "species": "SPECIES_GOLBAT"
+   },
+   {
+    "max_level": 35,
+    "min_level": 30,
+    "species": "SPECIES_GOLBAT"
+   }
+  ],
+  "gSeafloorCavern_Room7.fishing_mons": [
+   {
+    "max_level": 10,
+    "min_level": 5,
+    "species": "SPECIES_MAGIKARP"
+   },
+   {
+    "max_level": 10,
+    "min_level": 5,
+    "species": "SPECIES_TENTACOOL"
+   },
+   {
+    "max_level": 30,
+    "min_level": 10,
+    "species": "SPECIES_MAGIKARP"
+   },
+   {
+    "max_level": 30,
+    "min_level": 10,
+    "species": "SPECIES_TENTACOOL"
+   },
+   {
+    "max_level": 30,
+    "min_level": 10,
+    "species": "SPECIES_WAILMER"
+   },
+   {
+    "max_level": 30,
+    "min_level": 25,
+    "species": "SPECIES_WAILMER"
+   },
+   {
+    "max_level": 35,
+    "min_level": 30,
+    "species": "SPECIES_WAILMER"
+   },
+   {
+    "max_level": 25,
+    "min_level": 20,
+    "species": "SPECIES_WAILMER"
+   },
+   {
+    "max_level": 40,
+    "min_level": 35,
+    "species": "SPECIES_WAILMER"
+   },
+   {
+    "max_level": 45,
+    "min_level": 40,
+    "species": "SPECIES_WAILMER"
+   }
+  ],
+  "gSeafloorCavern_Room7.land_mons": [
+   {
+    "max_level": 30,
+    "min_level": 30,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 31,
+    "min_level": 31,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 32,
+    "min_level": 32,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 33,
+    "min_level": 33,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 28,
+    "min_level": 28,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 29,
+    "min_level": 29,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 34,
+    "min_level": 34,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 35,
+    "min_level": 35,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 34,
+    "min_level": 34,
+    "species": "SPECIES_GOLBAT"
+   },
+   {
+    "max_level": 35,
+    "min_level": 35,
+    "species": "SPECIES_GOLBAT"
+   },
+   {
+    "max_level": 33,
+    "min_level": 33,
+    "species": "SPECIES_GOLBAT"
+   },
+   {
+    "max_level": 36,
+    "min_level": 36,
+    "species": "SPECIES_GOLBAT"
+   }
+  ],
+  "gSeafloorCavern_Room7.water_mons": [
+   {
+    "max_level": 35,
+    "min_level": 5,
+    "species": "SPECIES_TENTACOOL"
+   },
+   {
+    "max_level": 35,
+    "min_level": 5,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 35,
+    "min_level": 30,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 35,
+    "min_level": 30,
+    "species": "SPECIES_GOLBAT"
+   },
+   {
+    "max_level": 35,
+    "min_level": 30,
+    "species": "SPECIES_GOLBAT"
+   }
+  ],
+  "gSeafloorCavern_Room8.land_mons": [
+   {
+    "max_level": 30,
+    "min_level": 30,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 31,
+    "min_level": 31,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 32,
+    "min_level": 32,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 33,
+    "min_level": 33,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 28,
+    "min_level": 28,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 29,
+    "min_level": 29,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 34,
+    "min_level": 34,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 35,
+    "min_level": 35,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 34,
+    "min_level": 34,
+    "species": "SPECIES_GOLBAT"
+   },
+   {
+    "max_level": 35,
+    "min_level": 35,
+    "species": "SPECIES_GOLBAT"
+   },
+   {
+    "max_level": 33,
+    "min_level": 33,
+    "species": "SPECIES_GOLBAT"
+   },
+   {
+    "max_level": 36,
+    "min_level": 36,
+    "species": "SPECIES_GOLBAT"
+   }
+  ],
+  "gShoalCave_LowTideEntranceRoom.fishing_mons": [
+   {
+    "max_level": 10,
+    "min_level": 5,
+    "species": "SPECIES_MAGIKARP"
+   },
+   {
+    "max_level": 10,
+    "min_level": 5,
+    "species": "SPECIES_TENTACOOL"
+   },
+   {
+    "max_level": 30,
+    "min_level": 10,
+    "species": "SPECIES_MAGIKARP"
+   },
+   {
+    "max_level": 30,
+    "min_level": 10,
+    "species": "SPECIES_TENTACOOL"
+   },
+   {
+    "max_level": 30,
+    "min_level": 10,
+    "species": "SPECIES_WAILMER"
+   },
+   {
+    "max_level": 30,
+    "min_level": 25,
+    "species": "SPECIES_WAILMER"
+   },
+   {
+    "max_level": 35,
+    "min_level": 30,
+    "species": "SPECIES_WAILMER"
+   },
+   {
+    "max_level": 25,
+    "min_level": 20,
+    "species": "SPECIES_WAILMER"
+   },
+   {
+    "max_level": 40,
+    "min_level": 35,
+    "species": "SPECIES_WAILMER"
+   },
+   {
+    "max_level": 45,
+    "min_level": 40,
+    "species": "SPECIES_WAILMER"
+   }
+  ],
+  "gShoalCave_LowTideEntranceRoom.land_mons": [
+   {
+    "max_level": 26,
+    "min_level": 26,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 26,
+    "min_level": 26,
+    "species": "SPECIES_SPHEAL"
+   },
+   {
+    "max_level": 28,
+    "min_level": 28,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 28,
+    "min_level": 28,
+    "species": "SPECIES_SPHEAL"
+   },
+   {
+    "max_level": 30,
+    "min_level": 30,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 30,
+    "min_level": 30,
+    "species": "SPECIES_SPHEAL"
+   },
+   {
+    "max_level": 32,
+    "min_level": 32,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 32,
+    "min_level": 32,
+    "species": "SPECIES_SPHEAL"
+   },
+   {
+    "max_level": 32,
+    "min_level": 32,
+    "species": "SPECIES_GOLBAT"
+   },
+   {
+    "max_level": 32,
+    "min_level": 32,
+    "species": "SPECIES_SPHEAL"
+   },
+   {
+    "max_level": 32,
+    "min_level": 32,
+    "species": "SPECIES_GOLBAT"
+   },
+   {
+    "max_level": 32,
+    "min_level": 32,
+    "species": "SPECIES_SPHEAL"
+   }
+  ],
+  "gShoalCave_LowTideEntranceRoom.water_mons": [
+   {
+    "max_level": 35,
+    "min_level": 5,
+    "species": "SPECIES_TENTACOOL"
+   },
+   {
+    "max_level": 35,
+    "min_level": 5,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 30,
+    "min_level": 25,
+    "species": "SPECIES_SPHEAL"
+   },
+   {
+    "max_level": 30,
+    "min_level": 25,
+    "species": "SPECIES_SPHEAL"
+   },
+   {
+    "max_level": 35,
+    "min_level": 25,
+    "species": "SPECIES_SPHEAL"
+   }
+  ],
+  "gShoalCave_LowTideIceRoom.land_mons": [
+   {
+    "max_level": 26,
+    "min_level": 26,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 26,
+    "min_level": 26,
+    "species": "SPECIES_SPHEAL"
+   },
+   {
+    "max_level": 28,
+    "min_level": 28,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 28,
+    "min_level": 28,
+    "species": "SPECIES_SPHEAL"
+   },
+   {
+    "max_level": 30,
+    "min_level": 30,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 30,
+    "min_level": 30,
+    "species": "SPECIES_SPHEAL"
+   },
+   {
+    "max_level": 26,
+    "min_level": 26,
+    "species": "SPECIES_SNORUNT"
+   },
+   {
+    "max_level": 32,
+    "min_level": 32,
+    "species": "SPECIES_SPHEAL"
+   },
+   {
+    "max_level": 30,
+    "min_level": 30,
+    "species": "SPECIES_GOLBAT"
+   },
+   {
+    "max_level": 28,
+    "min_level": 28,
+    "species": "SPECIES_SNORUNT"
+   },
+   {
+    "max_level": 32,
+    "min_level": 32,
+    "species": "SPECIES_GOLBAT"
+   },
+   {
+    "max_level": 30,
+    "min_level": 30,
+    "species": "SPECIES_SNORUNT"
+   }
+  ],
+  "gShoalCave_LowTideInnerRoom.fishing_mons": [
+   {
+    "max_level": 10,
+    "min_level": 5,
+    "species": "SPECIES_MAGIKARP"
+   },
+   {
+    "max_level": 10,
+    "min_level": 5,
+    "species": "SPECIES_TENTACOOL"
+   },
+   {
+    "max_level": 30,
+    "min_level": 10,
+    "species": "SPECIES_MAGIKARP"
+   },
+   {
+    "max_level": 30,
+    "min_level": 10,
+    "species": "SPECIES_TENTACOOL"
+   },
+   {
+    "max_level": 30,
+    "min_level": 10,
+    "species": "SPECIES_WAILMER"
+   },
+   {
+    "max_level": 30,
+    "min_level": 25,
+    "species": "SPECIES_WAILMER"
+   },
+   {
+    "max_level": 35,
+    "min_level": 30,
+    "species": "SPECIES_WAILMER"
+   },
+   {
+    "max_level": 25,
+    "min_level": 20,
+    "species": "SPECIES_WAILMER"
+   },
+   {
+    "max_level": 40,
+    "min_level": 35,
+    "species": "SPECIES_WAILMER"
+   },
+   {
+    "max_level": 45,
+    "min_level": 40,
+    "species": "SPECIES_WAILMER"
+   }
+  ],
+  "gShoalCave_LowTideInnerRoom.land_mons": [
+   {
+    "max_level": 26,
+    "min_level": 26,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 26,
+    "min_level": 26,
+    "species": "SPECIES_SPHEAL"
+   },
+   {
+    "max_level": 28,
+    "min_level": 28,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 28,
+    "min_level": 28,
+    "species": "SPECIES_SPHEAL"
+   },
+   {
+    "max_level": 30,
+    "min_level": 30,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 30,
+    "min_level": 30,
+    "species": "SPECIES_SPHEAL"
+   },
+   {
+    "max_level": 32,
+    "min_level": 32,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 32,
+    "min_level": 32,
+    "species": "SPECIES_SPHEAL"
+   },
+   {
+    "max_level": 32,
+    "min_level": 32,
+    "species": "SPECIES_GOLBAT"
+   },
+   {
+    "max_level": 32,
+    "min_level": 32,
+    "species": "SPECIES_SPHEAL"
+   },
+   {
+    "max_level": 32,
+    "min_level": 32,
+    "species": "SPECIES_GOLBAT"
+   },
+   {
+    "max_level": 32,
+    "min_level": 32,
+    "species": "SPECIES_SPHEAL"
+   }
+  ],
+  "gShoalCave_LowTideInnerRoom.water_mons": [
+   {
+    "max_level": 35,
+    "min_level": 5,
+    "species": "SPECIES_TENTACOOL"
+   },
+   {
+    "max_level": 35,
+    "min_level": 5,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 30,
+    "min_level": 25,
+    "species": "SPECIES_SPHEAL"
+   },
+   {
+    "max_level": 30,
+    "min_level": 25,
+    "species": "SPECIES_SPHEAL"
+   },
+   {
+    "max_level": 35,
+    "min_level": 25,
+    "species": "SPECIES_SPHEAL"
+   }
+  ],
+  "gShoalCave_LowTideLowerRoom.land_mons": [
+   {
+    "max_level": 26,
+    "min_level": 26,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 26,
+    "min_level": 26,
+    "species": "SPECIES_SPHEAL"
+   },
+   {
+    "max_level": 28,
+    "min_level": 28,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 28,
+    "min_level": 28,
+    "species": "SPECIES_SPHEAL"
+   },
+   {
+    "max_level": 30,
+    "min_level": 30,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 30,
+    "min_level": 30,
+    "species": "SPECIES_SPHEAL"
+   },
+   {
+    "max_level": 32,
+    "min_level": 32,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 32,
+    "min_level": 32,
+    "species": "SPECIES_SPHEAL"
+   },
+   {
+    "max_level": 32,
+    "min_level": 32,
+    "species": "SPECIES_GOLBAT"
+   },
+   {
+    "max_level": 32,
+    "min_level": 32,
+    "species": "SPECIES_SPHEAL"
+   },
+   {
+    "max_level": 32,
+    "min_level": 32,
+    "species": "SPECIES_GOLBAT"
+   },
+   {
+    "max_level": 32,
+    "min_level": 32,
+    "species": "SPECIES_SPHEAL"
+   }
+  ],
+  "gShoalCave_LowTideStairsRoom.land_mons": [
+   {
+    "max_level": 26,
+    "min_level": 26,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 26,
+    "min_level": 26,
+    "species": "SPECIES_SPHEAL"
+   },
+   {
+    "max_level": 28,
+    "min_level": 28,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 28,
+    "min_level": 28,
+    "species": "SPECIES_SPHEAL"
+   },
+   {
+    "max_level": 30,
+    "min_level": 30,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 30,
+    "min_level": 30,
+    "species": "SPECIES_SPHEAL"
+   },
+   {
+    "max_level": 32,
+    "min_level": 32,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 32,
+    "min_level": 32,
+    "species": "SPECIES_SPHEAL"
+   },
+   {
+    "max_level": 32,
+    "min_level": 32,
+    "species": "SPECIES_GOLBAT"
+   },
+   {
+    "max_level": 32,
+    "min_level": 32,
+    "species": "SPECIES_SPHEAL"
+   },
+   {
+    "max_level": 32,
+    "min_level": 32,
+    "species": "SPECIES_GOLBAT"
+   },
+   {
+    "max_level": 32,
+    "min_level": 32,
+    "species": "SPECIES_SPHEAL"
+   }
+  ],
+  "gSkyPillar_1F.land_mons": [
+   {
+    "max_level": 33,
+    "min_level": 33,
+    "species": "SPECIES_SABLEYE"
+   },
+   {
+    "max_level": 34,
+    "min_level": 34,
+    "species": "SPECIES_GOLBAT"
+   },
+   {
+    "max_level": 35,
+    "min_level": 35,
+    "species": "SPECIES_GOLBAT"
+   },
+   {
+    "max_level": 34,
+    "min_level": 34,
+    "species": "SPECIES_SABLEYE"
+   },
+   {
+    "max_level": 36,
+    "min_level": 36,
+    "species": "SPECIES_CLAYDOL"
+   },
+   {
+    "max_level": 37,
+    "min_level": 37,
+    "species": "SPECIES_BANETTE"
+   },
+   {
+    "max_level": 38,
+    "min_level": 38,
+    "species": "SPECIES_BANETTE"
+   },
+   {
+    "max_level": 36,
+    "min_level": 36,
+    "species": "SPECIES_CLAYDOL"
+   },
+   {
+    "max_level": 37,
+    "min_level": 37,
+    "species": "SPECIES_CLAYDOL"
+   },
+   {
+    "max_level": 38,
+    "min_level": 38,
+    "species": "SPECIES_CLAYDOL"
+   },
+   {
+    "max_level": 37,
+    "min_level": 37,
+    "species": "SPECIES_CLAYDOL"
+   },
+   {
+    "max_level": 38,
+    "min_level": 38,
+    "species": "SPECIES_CLAYDOL"
+   }
+  ],
+  "gSkyPillar_3F.land_mons": [
+   {
+    "max_level": 33,
+    "min_level": 33,
+    "species": "SPECIES_SABLEYE"
+   },
+   {
+    "max_level": 34,
+    "min_level": 34,
+    "species": "SPECIES_GOLBAT"
+   },
+   {
+    "max_level": 35,
+    "min_level": 35,
+    "species": "SPECIES_GOLBAT"
+   },
+   {
+    "max_level": 34,
+    "min_level": 34,
+    "species": "SPECIES_SABLEYE"
+   },
+   {
+    "max_level": 36,
+    "min_level": 36,
+    "species": "SPECIES_CLAYDOL"
+   },
+   {
+    "max_level": 37,
+    "min_level": 37,
+    "species": "SPECIES_BANETTE"
+   },
+   {
+    "max_level": 38,
+    "min_level": 38,
+    "species": "SPECIES_BANETTE"
+   },
+   {
+    "max_level": 36,
+    "min_level": 36,
+    "species": "SPECIES_CLAYDOL"
+   },
+   {
+    "max_level": 37,
+    "min_level": 37,
+    "species": "SPECIES_CLAYDOL"
+   },
+   {
+    "max_level": 38,
+    "min_level": 38,
+    "species": "SPECIES_CLAYDOL"
+   },
+   {
+    "max_level": 37,
+    "min_level": 37,
+    "species": "SPECIES_CLAYDOL"
+   },
+   {
+    "max_level": 38,
+    "min_level": 38,
+    "species": "SPECIES_CLAYDOL"
+   }
+  ],
+  "gSkyPillar_5F.land_mons": [
+   {
+    "max_level": 33,
+    "min_level": 33,
+    "species": "SPECIES_SABLEYE"
+   },
+   {
+    "max_level": 34,
+    "min_level": 34,
+    "species": "SPECIES_GOLBAT"
+   },
+   {
+    "max_level": 35,
+    "min_level": 35,
+    "species": "SPECIES_GOLBAT"
+   },
+   {
+    "max_level": 34,
+    "min_level": 34,
+    "species": "SPECIES_SABLEYE"
+   },
+   {
+    "max_level": 36,
+    "min_level": 36,
+    "species": "SPECIES_CLAYDOL"
+   },
+   {
+    "max_level": 37,
+    "min_level": 37,
+    "species": "SPECIES_BANETTE"
+   },
+   {
+    "max_level": 38,
+    "min_level": 38,
+    "species": "SPECIES_BANETTE"
+   },
+   {
+    "max_level": 36,
+    "min_level": 36,
+    "species": "SPECIES_CLAYDOL"
+   },
+   {
+    "max_level": 37,
+    "min_level": 37,
+    "species": "SPECIES_CLAYDOL"
+   },
+   {
+    "max_level": 38,
+    "min_level": 38,
+    "species": "SPECIES_ALTARIA"
+   },
+   {
+    "max_level": 39,
+    "min_level": 39,
+    "species": "SPECIES_ALTARIA"
+   },
+   {
+    "max_level": 39,
+    "min_level": 39,
+    "species": "SPECIES_ALTARIA"
+   }
+  ],
+  "gSootopolisCity.fishing_mons": [
+   {
+    "max_level": 10,
+    "min_level": 5,
+    "species": "SPECIES_MAGIKARP"
+   },
+   {
+    "max_level": 10,
+    "min_level": 5,
+    "species": "SPECIES_TENTACOOL"
+   },
+   {
+    "max_level": 30,
+    "min_level": 10,
+    "species": "SPECIES_MAGIKARP"
+   },
+   {
+    "max_level": 30,
+    "min_level": 10,
+    "species": "SPECIES_MAGIKARP"
+   },
+   {
+    "max_level": 30,
+    "min_level": 10,
+    "species": "SPECIES_MAGIKARP"
+   },
+   {
+    "max_level": 35,
+    "min_level": 30,
+    "species": "SPECIES_MAGIKARP"
+   },
+   {
+    "max_level": 35,
+    "min_level": 30,
+    "species": "SPECIES_MAGIKARP"
+   },
+   {
+    "max_level": 40,
+    "min_level": 35,
+    "species": "SPECIES_GYARADOS"
+   },
+   {
+    "max_level": 45,
+    "min_level": 35,
+    "species": "SPECIES_GYARADOS"
+   },
+   {
+    "max_level": 45,
+    "min_level": 5,
+    "species": "SPECIES_GYARADOS"
+   }
+  ],
+  "gSootopolisCity.water_mons": [
+   {
+    "max_level": 35,
+    "min_level": 5,
+    "species": "SPECIES_MAGIKARP"
+   },
+   {
+    "max_level": 30,
+    "min_level": 10,
+    "species": "SPECIES_MAGIKARP"
+   },
+   {
+    "max_level": 25,
+    "min_level": 15,
+    "species": "SPECIES_MAGIKARP"
+   },
+   {
+    "max_level": 30,
+    "min_level": 25,
+    "species": "SPECIES_MAGIKARP"
+   },
+   {
+    "max_level": 30,
+    "min_level": 25,
+    "species": "SPECIES_MAGIKARP"
+   }
+  ],
+  "gUnderwater_Route124.water_mons": [
+   {
+    "max_level": 30,
+    "min_level": 20,
+    "species": "SPECIES_CLAMPERL"
+   },
+   {
+    "max_level": 30,
+    "min_level": 20,
+    "species": "SPECIES_CHINCHOU"
+   },
+   {
+    "max_level": 35,
+    "min_level": 30,
+    "species": "SPECIES_CLAMPERL"
+   },
+   {
+    "max_level": 35,
+    "min_level": 30,
+    "species": "SPECIES_RELICANTH"
+   },
+   {
+    "max_level": 35,
+    "min_level": 30,
+    "species": "SPECIES_RELICANTH"
+   }
+  ],
+  "gUnderwater_Route126.water_mons": [
+   {
+    "max_level": 30,
+    "min_level": 20,
+    "species": "SPECIES_CLAMPERL"
+   },
+   {
+    "max_level": 30,
+    "min_level": 20,
+    "species": "SPECIES_CHINCHOU"
+   },
+   {
+    "max_level": 35,
+    "min_level": 30,
+    "species": "SPECIES_CLAMPERL"
+   },
+   {
+    "max_level": 35,
+    "min_level": 30,
+    "species": "SPECIES_RELICANTH"
+   },
+   {
+    "max_level": 35,
+    "min_level": 30,
+    "species": "SPECIES_RELICANTH"
+   }
+  ],
+  "gVictoryRoad_1F.land_mons": [
+   {
+    "max_level": 40,
+    "min_level": 40,
+    "species": "SPECIES_GOLBAT"
+   },
+   {
+    "max_level": 40,
+    "min_level": 40,
+    "species": "SPECIES_HARIYAMA"
+   },
+   {
+    "max_level": 40,
+    "min_level": 40,
+    "species": "SPECIES_LAIRON"
+   },
+   {
+    "max_level": 40,
+    "min_level": 40,
+    "species": "SPECIES_LOUDRED"
+   },
+   {
+    "max_level": 36,
+    "min_level": 36,
+    "species": "SPECIES_ZUBAT"
+   },
+   {
+    "max_level": 36,
+    "min_level": 36,
+    "species": "SPECIES_MAKUHITA"
+   },
+   {
+    "max_level": 38,
+    "min_level": 38,
+    "species": "SPECIES_MEDITITE"
+   },
+   {
+    "max_level": 38,
+    "min_level": 38,
+    "species": "SPECIES_MEDITITE"
+   },
+   {
+    "max_level": 36,
+    "min_level": 36,
+    "species": "SPECIES_ARON"
+   },
+   {
+    "max_level": 36,
+    "min_level": 36,
+    "species": "SPECIES_WHISMUR"
+   },
+   {
+    "max_level": 36,
+    "min_level": 36,
+    "species": "SPECIES_ARON"
+   },
+   {
+    "max_level": 36,
+    "min_level": 36,
+    "species": "SPECIES_WHISMUR"
+   }
+  ],
+  "gVictoryRoad_B1F.land_mons": [
+   {
+    "max_level": 40,
+    "min_level": 40,
+    "species": "SPECIES_GOLBAT"
+   },
+   {
+    "max_level": 40,
+    "min_level": 40,
+    "species": "SPECIES_HARIYAMA"
+   },
+   {
+    "max_level": 40,
+    "min_level": 40,
+    "species": "SPECIES_LAIRON"
+   },
+   {
+    "max_level": 40,
+    "min_level": 40,
+    "species": "SPECIES_LAIRON"
+   },
+   {
+    "max_level": 38,
+    "min_level": 38,
+    "species": "SPECIES_GOLBAT"
+   },
+   {
+    "max_level": 38,
+    "min_level": 38,
+    "species": "SPECIES_HARIYAMA"
+   },
+   {
+    "max_level": 42,
+    "min_level": 42,
+    "species": "SPECIES_MEDITITE"
+   },
+   {
+    "max_level": 42,
+    "min_level": 42,
+    "species": "SPECIES_MEDITITE"
+   },
+   {
+    "max_level": 42,
+    "min_level": 42,
+    "species": "SPECIES_LAIRON"
+   },
+   {
+    "max_level": 38,
+    "min_level": 38,
+    "species": "SPECIES_MAWILE"
+   },
+   {
+    "max_level": 42,
+    "min_level": 42,
+    "species": "SPECIES_LAIRON"
+   },
+   {
+    "max_level": 38,
+    "min_level": 38,
+    "species": "SPECIES_MAWILE"
+   }
+  ],
+  "gVictoryRoad_B1F.rock_smash_mons": [
+   {
+    "max_level": 40,
+    "min_level": 30,
+    "species": "SPECIES_GRAVELER"
+   },
+   {
+    "max_level": 40,
+    "min_level": 30,
+    "species": "SPECIES_GEODUDE"
+   },
+   {
+    "max_level": 40,
+    "min_level": 35,
+    "species": "SPECIES_GRAVELER"
+   },
+   {
+    "max_level": 40,
+    "min_level": 35,
+    "species": "SPECIES_GRAVELER"
+   },
+   {
+    "max_level": 40,
+    "min_level": 35,
+    "species": "SPECIES_GRAVELER"
+   }
+  ],
+  "gVictoryRoad_B2F.fishing_mons": [
+   {
+    "max_level": 10,
+    "min_level": 5,
+    "species": "SPECIES_MAGIKARP"
+   },
+   {
+    "max_level": 10,
+    "min_level": 5,
+    "species": "SPECIES_GOLDEEN"
+   },
+   {
+    "max_level": 30,
+    "min_level": 10,
+    "species": "SPECIES_MAGIKARP"
+   },
+   {
+    "max_level": 30,
+    "min_level": 10,
+    "species": "SPECIES_GOLDEEN"
+   },
+   {
+    "max_level": 30,
+    "min_level": 10,
+    "species": "SPECIES_BARBOACH"
+   },
+   {
+    "max_level": 30,
+    "min_level": 25,
+    "species": "SPECIES_BARBOACH"
+   },
+   {
+    "max_level": 35,
+    "min_level": 30,
+    "species": "SPECIES_BARBOACH"
+   },
+   {
+    "max_level": 35,
+    "min_level": 30,
+    "species": "SPECIES_WHISCASH"
+   },
+   {
+    "max_level": 40,
+    "min_level": 35,
+    "species": "SPECIES_WHISCASH"
+   },
+   {
+    "max_level": 45,
+    "min_level": 40,
+    "species": "SPECIES_WHISCASH"
+   }
+  ],
+  "gVictoryRoad_B2F.land_mons": [
+   {
+    "max_level": 40,
+    "min_level": 40,
+    "species": "SPECIES_GOLBAT"
+   },
+   {
+    "max_level": 40,
+    "min_level": 40,
+    "species": "SPECIES_SABLEYE"
+   },
+   {
+    "max_level": 40,
+    "min_level": 40,
+    "species": "SPECIES_LAIRON"
+   },
+   {
+    "max_level": 40,
+    "min_level": 40,
+    "species": "SPECIES_LAIRON"
+   },
+   {
+    "max_level": 42,
+    "min_level": 42,
+    "species": "SPECIES_GOLBAT"
+   },
+   {
+    "max_level": 42,
+    "min_level": 42,
+    "species": "SPECIES_SABLEYE"
+   },
+   {
+    "max_level": 44,
+    "min_level": 44,
+    "species": "SPECIES_GOLBAT"
+   },
+   {
+    "max_level": 44,
+    "min_level": 44,
+    "species": "SPECIES_SABLEYE"
+   },
+   {
+    "max_level": 42,
+    "min_level": 42,
+    "species": "SPECIES_LAIRON"
+   },
+   {
+    "max_level": 42,
+    "min_level": 42,
+    "species": "SPECIES_MAWILE"
+   },
+   {
+    "max_level": 44,
+    "min_level": 44,
+    "species": "SPECIES_LAIRON"
+   },
+   {
+    "max_level": 44,
+    "min_level": 44,
+    "species": "SPECIES_MAWILE"
+   }
+  ],
+  "gVictoryRoad_B2F.water_mons": [
+   {
+    "max_level": 35,
+    "min_level": 30,
+    "species": "SPECIES_GOLBAT"
+   },
+   {
+    "max_level": 30,
+    "min_level": 25,
+    "species": "SPECIES_GOLBAT"
+   },
+   {
+    "max_level": 40,
+    "min_level": 35,
+    "species": "SPECIES_GOLBAT"
+   },
+   {
+    "max_level": 40,
+    "min_level": 35,
+    "species": "SPECIES_GOLBAT"
+   },
+   {
+    "max_level": 40,
+    "min_level": 35,
+    "species": "SPECIES_GOLBAT"
+   }
+  ]
+ }
+}

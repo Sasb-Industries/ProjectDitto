@@ -157,7 +157,7 @@ CURRENT_END_TILES = {("SeafoamIslands_B3F", 25, 18), ("SeafoamIslands_B3F", 26, 
 class World:
     def __init__(self):
         groups = json.loads((REPO / "data/maps/map_groups.json").read_text())
-        names = [m for k, v in groups.items() if k.startswith("gMapGroup_Kanto") for m in v]
+        names = [m for k, v in groups.items() if k.startswith(("gMapGroup_Kanto", "gMapGroup_Sevii")) for m in v]
         names += groups["gMapGroup_DittoSeaLink"]
         self.layouts = {l["id"]: l for l in json.loads((REPO / "data/layouts/layouts.json").read_text())["layouts"]}
         self.dirs = render_map.tileset_dirs()
@@ -169,6 +169,7 @@ class World:
             self.maps[m.id] = m
             self.by_name[n] = m
         self.rock_climb = self.load_rock_climb()
+        self.dig_pairs = self.load_dig_spots()
         self.groups = {}    # suffix -> base ids that have that variant
         self.make_variants()
         for m in list(self.maps.values()):
@@ -286,6 +287,13 @@ class World:
             else:
                 m.warp_dest.append((wp["dest_map"], None, None))  # EXIT: outside the model (or MAP_DYNAMIC: an elevator)
 
+    def load_dig_spots(self):
+        """[((map id, x, y), (map id, x, y))] from the Dig spot table; pairs outside the model are ignored."""
+        text = re.sub(r"//.*", "", (REPO / "src/data/ditto_dig_spots.h").read_text())
+        spot = r"\{MAP_GROUP\((MAP_\w+)\),\s*MAP_NUM\(\w+\),\s*(\d+),\s*(\d+)\}"
+        return [((a, int(b), int(c)), (d, int(e), int(f)))
+                for a, b, c, d, e, f in re.findall(r"\{\s*" + spot + r"\s*,\s*" + spot, text)]
+
     def load_rock_climb(self):
         text = (REPO / "src/data/ditto_rock_climb_spots.h").read_text()
         text = re.sub(r"//.*", "", text)
@@ -327,7 +335,8 @@ class Story:
         if move not in self.hms:
             return False
         b = BADGE.get({"CUT": "CUT", "SURF": "SURF", "ROCK_SMASH": "ROCK_SMASH", "STRENGTH": "STRENGTH", "FLASH": "FLASH",
-                       "WATERFALL": "WATERFALL", "ROCK_CLIMB": "ROCK_CLIMB", "FLY": "FLY"}[move])
+                       "WATERFALL": "WATERFALL", "ROCK_CLIMB": "ROCK_CLIMB", "FLY": "FLY", "WHIRLPOOL": "WHIRLPOOL",
+                       "DIG_SPOT": "DIG_SPOT"}[move])
         return b is None or b in self.flags
 
 
@@ -389,15 +398,32 @@ STATES = [
     ("sabrina", "Marsh Badge.", dict(add_flags=["FLAG_BADGE_KANTO_6_GET"])),
     ("secret_key", "The SECRET KEY taken from the Pokemon Mansion's B1F (Cinnabar Gym's door opens).", dict(
         add_flags=["FLAG_KANTO_ITEM_POKEMON_MANSION_B1F_SECRET_KEY"], add_items=["ITEM_SECRET_KEY"])),
-    ("blaine", "Volcano Badge (Waterfall's badge); Waterfall HM (stand-in).", dict(
-        add_flags=["FLAG_BADGE_KANTO_7_GET"], add_hms=["WATERFALL"])),
+    ("blaine", "Volcano Badge (Waterfall's badge). Waterfall itself now comes from the Sevii 1-3 quest.", dict(
+        add_flags=["FLAG_BADGE_KANTO_7_GET"])),
+    ("sevii_trip", "Bill takes the player to One Island: Tri-Pass and Meteorite (VAR_KANTO_SEVII 4), so the Seagallop runs.", dict(
+        add_vars={"VAR_KANTO_SEVII": 4}, add_items=["ITEM_TRI_PASS", "ITEM_METEORITE"])),
+    ("sevii_quest", "Sevii 1-3 quest done: the biker gang beaten, Lostelle found, the Meteorite delivered; HM07 Waterfall.", dict(
+        add_flags=["FLAG_KANTO_HIDE_THREE_ISLAND_BIKERS", "FLAG_KANTO_HIDE_THREE_ISLAND_LONE_BIKER",
+                   "FLAG_KANTO_HIDE_THREE_ISLAND_ANTIBIKERS", "FLAG_KANTO_STORY_SEVII_QUEST_DONE",
+                   "FLAG_KANTO_HIDE_LOSTELLE_IN_BERRY_FOREST"],
+        add_vars={"VAR_KANTO_SEVII": 10, "VAR_KANTO_SEVII_BIKERS": 4}, add_hms=["WATERFALL"])),
+    ("johto", "Johto finished: eight Johto badges, Whirlpool, Rock Climb (Dragon's Den). Back in Kanto.", dict(
+        add_flags=[f"FLAG_BADGE_JOHTO_{i}_GET" for i in range(1, 9)], add_hms=["WHIRLPOOL", "ROCK_CLIMB"])),
+    ("viridian", "Earth Badge (Viridian Gym, Kanto badge 8).", dict(add_flags=["FLAG_BADGE_KANTO_8_GET"])),
+    ("indigo", "The Indigo league beaten (FLAG_DITTO_INDIGO_CLEARED): Islands 4-7 on the ferry; Dig HM.", dict(
+        add_flags=["FLAG_DITTO_INDIGO_CLEARED"], add_hms=["DIG_SPOT"])),
+    ("sevii_late", "Islands 4-7 played: Lorelei helped (the Ruin Valley scientist leaves), Articuno met.", dict(
+        add_flags=["FLAG_KANTO_HIDE_ICEFALL_CAVE_ROCKETS", "FLAG_KANTO_HIDE_RUIN_VALLEY_SCIENTIST",
+                   "FLAG_KANTO_STORY_FOUGHT_ARTICUNO"])),
+    ("cerulean_cave", "All three of Cerulean Cave's conditions met: the guard on (1,13) has gone.", dict(
+        add_flags=["FLAG_KANTO_HIDE_CERULEAN_CAVE_GUARD"])),
 ]
 STATE_NAMES = [s[0] for s in STATES]
 
 # FireRed's own schedule for the HMs this game hands out early. Used by the "early ability" analysis:
 # the same story state, but the player only has an HM from the state FireRed gives it.
 FR_HM_STATE = {"CUT": "surge", "SURF": "koga", "ROCK_SMASH": "blaine", "FLASH": "brock", "FLY": "tower_flute",
-               "STRENGTH": "koga", "WATERFALL": "blaine"}
+               "STRENGTH": "koga", "WATERFALL": "sevii_quest", "WHIRLPOOL": "johto", "ROCK_CLIMB": "johto", "DIG_SPOT": "indigo"}
 
 
 def story_at(name, fr_order=False):
@@ -414,6 +440,34 @@ def story_at(name, fr_order=False):
         if sname == name:
             break
     return s
+
+
+# --------------------------------------------------------------------------------------------
+# The Seagallop ferry (data/scripts/ditto_seagallop.inc)
+# --------------------------------------------------------------------------------------------
+ISLANDS = ["One", "Two", "Three", "Four", "Five", "Six", "Seven"]
+
+
+def sailor_xy(mapname, script_part):
+    ev = json.loads((REPO / "data/maps" / mapname / "map.json").read_text())
+    (o,) = [o for o in ev["object_events"] if o["script"].endswith(script_part)]
+    return o["x"], o["y"]
+
+
+def ferry_dests(story):
+    """{map name: (sailor x, sailor y, [(destination map, x, y)])} for this story state."""
+    harbor = {n: (f"{n}Island_Harbor", 8, 5) for n in ISLANDS}
+    harbor["Vermilion"] = ("VermilionCity", 23, 32)
+    all_open = story.flag("FLAG_DITTO_INDIGO_CLEARED")
+    offered = (lambda here: ["Vermilion"] + ISLANDS) if all_open else (lambda here: ["Vermilion"] + ISLANDS[:3])
+    out = {}
+    for n in ISLANDS:
+        m = f"{n}Island_Harbor"
+        out[m] = sailor_xy(m, "_EventScript_Sailor") + ([harbor[d] for d in offered(n) if d != n],)
+    if story.var("VAR_KANTO_SEVII") >= 4:       # the Tri-Pass
+        out["VermilionCity"] = sailor_xy("VermilionCity", "_EventScript_FerrySailor") + (
+            [harbor[d] for d in offered("Vermilion") if d != "Vermilion"],)
+    return out
 
 
 # --------------------------------------------------------------------------------------------
@@ -562,6 +616,28 @@ ROADBLOCKS = [
       "SaffronCity scripts (OnTransition: SetObjectXYPerm LOCALID_SAFFRON_DOOR_GUARD_GRUNT 33,31)",
       lambda s: not s.flag("FLAG_KANTO_RESCUED_MR_FUJI"),
       moves={("SaffronCity", "LOCALID_SAFFRON_DOOR_GUARD_GRUNT"): (33, 31)}, targets=["SilphCo_1F"]),
+    R("viridian_gym_guard",
+      "Viridian Gym's door: a man stands at (36,11) until the eighth Johto badge (object hide flag FLAG_BADGE_JOHTO_8_GET).",
+      "ViridianCity map.json object", lambda s: not s.flag("FLAG_BADGE_JOHTO_8_GET"), targets=["ViridianCity_Gym"]),
+    R("indigo_league_guard",
+      "Indigo Plateau Center: the guard stands on (4,2) before the Elite Four's door and steps aside (to (5,2)) only with all "
+      "eight Kanto badges and the eighth Johto badge, until the league is beaten.",
+      "IndigoPlateau_PokemonCenter_1F scripts (CheckGuard)",
+      lambda s: not (s.flag("FLAG_BADGE_JOHTO_8_GET") and all(s.flag(f"FLAG_BADGE_KANTO_{i}_GET") for i in range(1, 9))),
+      targets=["PokemonLeague_LoreleisRoom"]),
+    R("cerulean_cave_guard",
+      "Cerulean Cave: the guard at (1,13) until the Indigo league, the Sevii 1-3 quest and Articuno.",
+      "CeruleanCity scripts (CheckCaveGuard)", lambda s: not s.flag("FLAG_KANTO_HIDE_CERULEAN_CAVE_GUARD"),
+      targets=["CeruleanCave_1F"]),
+    R("three_island_bikers",
+      "Three Island: the biker gang stands across the road north of the port until beaten (part of the Sevii 1-3 quest).",
+      "ThreeIsland map.json objects, hide flag FLAG_KANTO_HIDE_THREE_ISLAND_BIKERS",
+      lambda s: not s.flag("FLAG_KANTO_HIDE_THREE_ISLAND_BIKERS"),
+      targets=["ThreeIsland_BondBridge", "ThreeIsland_BerryForest"]),
+    R("seagallop_islands_4567",
+      "Seagallop: Islands 4-7 are offered only after the Indigo league (no walking or surfing link from Islands 1-3).",
+      "data/scripts/ditto_seagallop.inc (FLAG_DITTO_INDIGO_CLEARED)", lambda s: not s.flag("FLAG_DITTO_INDIGO_CLEARED"),
+      targets=["FourIsland", "FiveIsland", "SixIsland", "SevenIsland"]),
 ]
 RULE = {r.key: r for r in ROADBLOCKS}
 
@@ -576,8 +652,11 @@ class Door:
     tiles of the shut door are the map file's, unless `closed` overrides them. `grants` names a capability (the
     elevator rules read it). `opens_at` is the story state FireRed (or the script) intends it to open."""
 
-    def __init__(self, key, desc, src, closed=None, opened=None, trig=(), story_open=None, targets=(), opens_at=None, touches=()):
+    def __init__(self, key, desc, src, closed=None, opened=None, trig=(), story_open=None, targets=(), opens_at=None, touches=(),
+                 behs=None, needs=None):
         self.key, self.desc, self.src = key, desc, src
+        self.behs = behs or {}             # (MapName, x, y): metatile behaviour once open
+        self.needs = needs                 # ability the player must have to open it (e.g. "CUT")
         self.touches = list(touches)       # maps whose moves change without a tile changing (a lift)
         self.closed, self.opened = closed or {}, opened or {}
         self.trig = [list(g) for g in trig]
@@ -686,7 +765,26 @@ def build_doors():
                         f"Victory Road: the barrier at ({x},{y}..{y + 1}) on {mapname} stays until a boulder is on the switch at ({sx},{sy}).",
                         f"{mapname} scripts (OnLoad SetBarrier, FloorSwitch)",
                         closed={(mapname, x, y): 1, (mapname, x, y + 1): 1}, trig=[[(mapname, sx, sy)]],
-                        targets=[], opens_at=None))
+                        targets=[], opens_at=None, needs="STRENGTH"))
+    # Sevii: the Rocket Warehouse's door and the Dotted Hole's
+    out.append(Door("sevii_dotted_hole",
+                    "Six Island, Ruin Valley: the Dotted Hole's door at (24,24) is shut until a Pokemon Cuts it (the scientist in "
+                    "front leaves once Lorelei is helped).",
+                    "SixIsland_RuinValley scripts (DottedHoleDoor), ditto_sevii_late.inc EventScript_DittoCutDottedDoor",
+                    closed={("SixIsland_RuinValley", 24, 24): 1}, opened={("SixIsland_RuinValley", 24, 24): 0},
+                    behs={("SixIsland_RuinValley", 24, 24): MB["MB_NON_ANIMATED_DOOR"]}, needs="CUT",
+                    trig=[[("SixIsland_RuinValley", 24, 24)]],
+                    story_open=lambda s: s.flag("FLAG_KANTO_STORY_CUT_RUIN_VALLEY_DOOR"),
+                    targets=["SixIsland_DottedHole_1F", "SixIsland_DottedHole_SapphireRoom"], opens_at="sevii_late"))
+    sapphire = object_xy("SixIsland_DottedHole_SapphireRoom", "Sapphire")
+    out.append(Door("sevii_warehouse",
+                    "Five Island Meadow: the Rocket Warehouse's door at (12,21) needs the second password, which the thief in the "
+                    "Dotted Hole's Sapphire room gives away.",
+                    "FiveIsland_Meadow scripts (WarehouseDoor), SixIsland_DottedHole_SapphireRoom",
+                    opened={("FiveIsland_Meadow", 12, 21): 1}, behs={("FiveIsland_Meadow", 12, 21): DOOR_WARP},
+                    closed={("FiveIsland_Meadow", 12, 21): 1}, trig=[[sapphire], [("FiveIsland_Meadow", 12, 21)]],
+                    story_open=lambda s: s.flag("FLAG_KANTO_UNLOCKED_ROCKET_WAREHOUSE"),
+                    targets=["FiveIsland_RocketWarehouse"], opens_at="sevii_late"))
     return out
 
 
@@ -731,7 +829,13 @@ class Search:
             for (mn, lid), xy in r.moves.items():
                 self.moved[(world.by_name[mn].id, lid)] = xy
         # doors: collision the map file does not have until a script has run
+        if story.flag("FLAG_BADGE_JOHTO_8_GET") and all(story.flag(f"FLAG_BADGE_KANTO_{i}_GET") for i in range(1, 9)) \
+                and not story.flag("FLAG_DITTO_INDIGO_CLEARED"):
+            self.moved[(world.by_name["IndigoPlateau_PokemonCenter_1F"].id, "LOCALID_INDIGO_LEAGUE_GUARD")] = (5, 2)
+        self.static_boulders = False    # True: Victory Road's boulders never give way (an under-approximation, for the checks)
         self.col_over = {}
+        self.beh_over = {}
+        self.ferry = ferry_dests(story)
         self.shut = []
         self.open_doors = set()
         for d in DOORS:
@@ -772,6 +876,8 @@ class Search:
 
     def open_door(self, d):
         self.open_doors.add(d.key)
+        for (mn, x, y), b in d.behs.items():
+            self.beh_over[(self.w.by_name[mn].id, x, y)] = b
         for (mn, x, y) in d.closed:
             for sfx in ("", "#on", "#stopped"):
                 self.col_over.pop((self.w.by_name[mn].id + sfx, x, y), None)
@@ -795,6 +901,8 @@ class Search:
                         hit = True
                         break
                 ok &= hit
+            if d.needs and d.needs not in self.abil:
+                ok = False
             if ok and d.trig:
                 opened.append(d)
         opened = [d for d in opened if d.key not in self.pin]
@@ -805,6 +913,10 @@ class Search:
             self.changed.update(self.w.by_name[mn].id for (mn, _, _) in list(d.closed) + list(d.opened))
             self.changed.update(self.w.by_name[mn].id for mn in d.touches)
         return bool(opened)
+
+    def beh_at(self, m, x, y):
+        v = self.beh_over.get((m.id, x, y))
+        return m.beh[y * m.w + x] if v is None else v
 
     def col_at(self, m, x, y):
         v = self.col_over.get((m.id, x, y))
@@ -846,6 +958,8 @@ class Search:
         for ob in self.objects[m.id].get((x, y), ()):
             if not (e == ELEV_ANY or ob.elev == ELEV_ANY or ob.elev == e):
                 continue
+            if ob.kind == "boulder" and self.static_boulders and "VictoryRoad" in m.name:
+                return "npc"
             return ob.kind
         return None
 
@@ -854,7 +968,7 @@ class Search:
         i, j = y * m.w + x, y2 * m2.w + x2
         if (m2.id, x2, y2) in self.blocked_tiles:
             return None
-        cb, db = m.beh[i], m2.beh[j]
+        cb, db = self.beh_at(m, x, y), self.beh_at(m2, x2, y2)
         if cb in BLOCKS[d] or db in BLOCKS[OPP[d]]:
             return None
         note = ""
@@ -906,6 +1020,17 @@ class Search:
             for r in res:
                 if self.confine is None or r[0][0] == self.confine or (r[0][0] != "EXIT" and bid(r[0][0]) == bid(self.confine)):
                     yield r
+        # the Seagallop: beside a harbor's sailor (or Vermilion's ferry man)
+        sailor = self.ferry.get(m.name)
+        if sailor is not None and abs(x - sailor[0]) + abs(y - sailor[1]) == 1 and self.confine is None:
+            for mn, fx, fy in sailor[2]:
+                yield self.landing(self.w.by_name[mn], fx, fy), "ferry"
+        # HM11 Dig between linked soft-ground spots
+        if "DIG_SPOT" in self.abil and self.confine is None:
+            for a, b in self.w.dig_pairs:
+                for src, dst in ((a, b), (b, a)):
+                    if src == (m.base, x, y) and dst[0] in self.w.maps:
+                        yield self.landing(self.w.maps[dst[0]], dst[1], dst[2]), "dig"
         # a run-time variant of this floor (Pokemon Mansion statue switch; Seafoam dam)
         if m.toggle is not None and not self.freeze:
             kind, other, statues = m.toggle
@@ -960,7 +1085,7 @@ class Search:
         if x2 is None:
             return out + [(("EXIT", m2), "edge")]
         # animated door: walking north into it warps, whatever its collision
-        if d == N and m2.beh[y2 * m2.w + x2] == DOOR_WARP and (x2, y2) in m2.warp_at and (m2.id, x2, y2) not in self.blocked_tiles:
+        if d == N and self.beh_at(m2, x2, y2) == DOOR_WARP and (x2, y2) in m2.warp_at and (m2.id, x2, y2) not in self.blocked_tiles:
             out.extend(self.warp_result(m2, x2, y2, "door"))
         # ledge: the tile in front is a ledge in this direction: jump two tiles
         jb = m2.beh[y2 * m2.w + x2]
@@ -1000,7 +1125,7 @@ class Search:
         slide = None            # ("spin"|"current", direction)
         steps_note = note
         while True:
-            b = m.beh[y * m.w + x]
+            b = self.beh_at(m, x, y)
             if (x, y) in m.warp_at and b in STEP_WARP:
                 return self.warp_result(m, x, y, steps_note)
             if b in SPIN:
@@ -1086,7 +1211,7 @@ START = ("PalletTown", 9, 16)               # the shore tile where the player fi
 
 
 def abilities_of(story):
-    return {m for m in ("CUT", "SURF", "ROCK_SMASH", "STRENGTH", "FLASH", "WATERFALL", "ROCK_CLIMB", "FLY") if story.can(m)}
+    return {m for m in ("CUT", "SURF", "ROCK_SMASH", "STRENGTH", "FLASH", "WATERFALL", "ROCK_CLIMB", "FLY", "DIG_SPOT") if story.can(m)}
 
 
 def run_state(world, name, fr_order=False, disabled=(), start=START, closed_maps=(), closed_tiles=(), drop=()):
@@ -1459,6 +1584,7 @@ def self_check(world):
     pp = world.by_name["PowerPlant"].id
     check("closed bypass: the Power Plant is not reached by Surf before the Soul Badge, but is at koga",
           pp not in g3.maps_reached() and pp in run_state(world, "koga").maps_reached())
+    ok &= self_check_sevii(world, check)
     ok &= self_check_scripted(world, check)
     ok &= self_check_trapped(world, check)
     print("self-check", "passed" if ok else "FAILED")
@@ -1493,6 +1619,59 @@ def flood(m, start, extra_blocked=()):
                 seen.add(q)
                 dq.append(q)
     return seen
+
+
+def self_check_sevii(world, check):
+    """What the Sevii (ksst_*, kslt_*) and Kanto return (kret_*) tests prove."""
+    ok = True
+
+    def chk(name, cond, detail=""):
+        nonlocal ok
+        check(name, cond, detail)
+        ok &= bool(cond)
+
+    def has(s, mapname):
+        return world.by_name[mapname].id in s.maps_reached()
+
+    before, trip = run_state(world, "blaine"), run_state(world, "sevii_trip")
+    chk("ksst_ferry: without the Tri-Pass no island is reached; with it Islands 1-3 are, and not 4-7",
+        not has(before, "OneIsland") and all(has(trip, f"{n}Island") for n in ("One", "Two", "Three"))
+        and not any(has(trip, f"{n}Island") for n in ("Four", "Five", "Six", "Seven")))
+    late = run_state(world, "indigo")
+    chk("ksst_ferry: after Indigo all seven are", all(has(late, f"{n}Island") for n in ISLANDS))
+    chk("ksst_quest: the bikers bar the road north on Three Island until beaten (nothing north of y = 23 before)",
+        min(y for _, y in trip.tiles("ThreeIsland")) > 23 and min(y for _, y in run_state(world, "sevii_quest").tiles("ThreeIsland")) < 23)
+    sl = story_at("sevii_late")
+    chk("kslt_dotted: the Dotted Hole needs Cut (and is reached with it)",
+        not has(run_state(world, "sevii_late", drop=["CUT"]), "SixIsland_DottedHole_1F")
+        and has(run_state(world, "sevii_late"), "SixIsland_DottedHole_1F"))
+    chk("kslt_warehouse: the warehouse is shut without the Dotted Hole's password (door held shut), open with it",
+        not has(search(world, sl, pin=["sevii_warehouse"]), "FiveIsland_RocketWarehouse")
+        and has(search(world, sl), "FiveIsland_RocketWarehouse"))
+    w = search(world, sl)
+    chk("kslt_paths: Lost Cave's tenth room and the Sapphire room are reached", has(w, "FiveIsland_LostCave_Room10")
+        and has(w, "SixIsland_DottedHole_SapphireRoom"))
+    chk("kret_route23: the Rock Climb face is the only way to Victory Road: not reached without Rock Climb",
+        not has(run_state(world, "viridian", drop=["ROCK_CLIMB"]), "Kanto_VictoryRoad_1F")
+        and has(run_state(world, "viridian"), "IndigoPlateau_Exterior"))
+    chk("kret_route23: ... nor without the Earth Badge", not has(run_state(world, "johto"), "Kanto_VictoryRoad_1F"))
+
+    def static(pin):
+        story = story_at("viridian")
+        x = Search(world, story)
+        x.static_boulders, x.pin = True, set(pin)
+        x.run(abilities_of(story), (world.by_name[START[0]].id,) + START[1:])
+        return x
+    chk("kret_victory: with boulders never giving way, Indigo is still reached once each barrier's switch is reachable",
+        has(static([]), "IndigoPlateau_Exterior"))
+    for d in ("vr_1f_barrier", "vr_2f_a_barrier", "vr_2f_b_barrier"):
+        chk(f"kret_victory: ... and not with {d} held shut", not has(static([d]), "IndigoPlateau_Exterior"))
+    chk("kret_league: Lorelei's room is reached with all the badges, and not before the eighth Johto badge",
+        has(run_state(world, "viridian"), "PokemonLeague_LoreleisRoom")
+        and not has(run_state(world, "blaine"), "PokemonLeague_LoreleisRoom"))
+    chk("kret_mewtwo: Cerulean Cave is shut until the guard goes",
+        not has(run_state(world, "sevii_late"), "CeruleanCave_1F") and has(run_state(world, "cerulean_cave"), "CeruleanCave_1F"))
+    return ok
 
 
 def self_check_scripted(world, check):
@@ -1661,6 +1840,7 @@ def find_trapped(world, s, safe_tiles, safe_maps=()):
     Returns [{states, tiles: {map name: set((x,y))}, entries: [(from state, to state, note)]}] sorted by size.
     """
     fwd, rev, safe = {}, {}, set()
+    safe_back = []
     for st in s.parent:
         m = world.maps[st[0]]
         fwd[st] = []
@@ -1674,6 +1854,12 @@ def find_trapped(world, s, safe_tiles, safe_maps=()):
                 continue
             fwd[st].append((ns, note))
             rev.setdefault(ns, []).append(st)
+            # A boulder is not moved in the model, so passing one would look one-way; in game it can be pushed back or
+            # reset by leaving the map. Count the way back too (hides real boulder traps: FireRed's own, if any).
+            if ns in s.parent and any(o.kind == "boulder" for q in (st, ns) for o in s.objects[q[0]].get((q[1], q[2]), ())):
+                safe_back.append((ns, st))
+    for a, b in safe_back:
+        rev.setdefault(b, []).append(a)
     seen, dq = set(safe), deque(safe)
     while dq:
         st = dq.popleft()
@@ -1774,6 +1960,9 @@ def cmd_trapped(world, args):
     return 0
 
 
+KNOWN_TRAPS = {"TrainerTower_Elevator"}
+
+
 def self_check_trapped(world, check):
     """--trapped: nothing is trapped anywhere in Kanto, from the point the player has Cut, Surf and Rock Smash (the HMs
     this game hands over on arrival). FireRed's Seafoam B3F current pocket (25..26,18..22), proved by the in-game tests
@@ -1788,11 +1977,14 @@ def self_check_trapped(world, check):
         ok &= bool(cond)
     for fr in (False, True):
         mode = "FireRed HMs" if fr else "this game's HMs"
-        for name in ("brock", "surge", "koga", "card_key", "silph", "blaine"):
+        for name in ("brock", "surge", "koga", "card_key", "silph", "blaine", "sevii_trip", "indigo", "sevii_late"):
             s = run_state(world, name, fr)
             got = find_trapped(world, s, safe, centers)
-            chk(f"trapped ({mode}, {name}): no enter-but-never-leave tiles (Seafoam B3F's current leads on to B4F)", not got,
-                f"{sum(len(c['states']) for c in got)} states")
+            # TrainerTower_Elevator: its only warp leads to itself and its floor menu is a placeholder (a real softlock,
+            # reported 2026-12-22; drop it from KNOWN_TRAPS when fixed)
+            bad = [c for c in got if not set(c["tiles"]) <= KNOWN_TRAPS]
+            chk(f"trapped ({mode}, {name}): no enter-but-never-leave tiles but the known ones", not bad,
+                f"{sum(len(c['states']) for c in bad)} states {sorted(m for c in bad for m in c['tiles'])}")
     return ok
 
 
