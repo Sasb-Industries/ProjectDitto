@@ -433,7 +433,6 @@ BattleFrontier_BattleDomeBattleRoom_EventScript_TuckerDraw::
 	goto BattleFrontier_BattleDomeBattleRoom_EventScript_Draw
 
 BattleFrontier_BattleDomeBattleRoom_EventScript_DoDomeBattle::
-	frontier_set FRONTIER_DATA_RECORD_DISABLED, FALSE
 	special HealPlayerParty
 	setvar VAR_0x8004, SPECIAL_BATTLE_DOME
 	setvar VAR_0x8005, 0

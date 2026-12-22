@@ -88,7 +88,6 @@ BattleFrontier_BattleTowerMultiPartnerRoom_EventScript_Attendant::
 	end
 
 BattleFrontier_BattleTowerMultiPartnerRoom_EventScript_QuitChallenge::
-	frontier_set FRONTIER_DATA_RECORD_DISABLED, TRUE
 	goto BattleFrontier_BattleTower_EventScript_WarpToLobbyLost
 	end
 

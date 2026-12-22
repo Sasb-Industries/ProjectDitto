@@ -77,7 +77,6 @@ BattleFrontier_BattleFactoryBattleRoom_EventScript_BattleOpponent::
 	msgbox gStringVar4, MSGBOX_DEFAULT
 	waitmessage
 	closemessage
-	frontier_set FRONTIER_DATA_RECORD_DISABLED, FALSE
 	special HealPlayerParty
 	setvar VAR_0x8004, SPECIAL_BATTLE_FACTORY
 	setvar VAR_0x8005, 0
@@ -165,7 +164,6 @@ BattleFrontier_BattleFactoryBattleRoom_EventScript_DefeatedNolandGold::
 
 BattleFrontier_BattleFactoryBattleRoom_EventScript_DoNolandBattle::
 	closemessage
-	frontier_set FRONTIER_DATA_RECORD_DISABLED, FALSE
 	special HealPlayerParty
 	setvar VAR_0x8004, SPECIAL_BATTLE_FACTORY
 	setvar VAR_0x8005, 0
