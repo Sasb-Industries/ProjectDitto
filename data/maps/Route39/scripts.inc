@@ -1,3 +1,43 @@
+@ Project Ditto: area 4. POKEFAN JAIME battles only at night (as Crystal).
+Route39_TrainerPokefanfJaime::
+	lock
+	faceplayer
+	goto_if_defeated TRAINER_JOHTO_POKEFANF_JAIME, Route39_JaimeAfter
+	gettimeofday
+	goto_if_ne VAR_RESULT, TIME_NIGHT, Route39_JaimeNotNight
+	msgbox Route39_Text_JaimeSeen, MSGBOX_DEFAULT
+	trainerbattle_no_intro TRAINER_JOHTO_POKEFANF_JAIME, Route39_Text_JaimeBeaten
+	release
+	end
+
+Route39_JaimeAfter:
+	msgbox Route39_Text_JaimeAfter, MSGBOX_DEFAULT
+	release
+	end
+
+Route39_JaimeNotNight:
+	msgbox Route39_Text_JaimeHope, MSGBOX_DEFAULT
+	release
+	end
+
+Route39_Text_JaimeSeen:
+	.string "You came at just the right time.\p"
+	.string "Let's battle.$"
+
+Route39_Text_JaimeBeaten:
+	.string "Oh, how disappointing…$"
+
+Route39_Text_JaimeAfter:
+	.string "I met my MEOWTH at night, right here\n"
+	.string "on ROUTE 39.\p"
+	.string "I'm not sure why, but it seems to like\n"
+	.string "it when I train here.\p"
+	.string "It seems to become friendlier by\n"
+	.string "training here than anywhere else.$"
+
+Route39_Text_JaimeHope:
+	.string "Ufufufu… I hope it gets dark soon.$"
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for Route39, translated by tools/ditto/import_crystal_events.py.
 
@@ -50,11 +90,6 @@ Route39_FruitTree_Picked::
 Route39_FruitTree_PickedToday::
 	setvar VAR_0x8009, TRUE
 	return
-
-@ Project Ditto placeholder: needs hand script (static encounter: startbattle; Crystal TrainerPokefanfJaime)
-Route39_TrainerPokefanfJaime::
-	msgbox Route39_PokefanfJaimeSeenText_Placeholder, MSGBOX_NPC
-	end
 
 Route39_TrainerTips::
 	msgbox Route39_TrainerTipsText, MSGBOX_SIGN
@@ -120,9 +155,6 @@ Route39_PsychicNormanAfterBattleText:
 	.string "abilities?\p"
 	.string "People are like that too. Everyone has\n"
 	.string "different potential.$"
-
-Route39_PokefanfJaimeSeenText_Placeholder:
-	.string "You came at just the right time.$"
 
 Route39_TrainerTipsText:
 	.string "TRAINER TIPS Use HEADBUTT on trees to\n"
