@@ -1,3 +1,8 @@
+@ Project Ditto: NEW LINE for Sasha's review (a received TM or HM names its move)
+gText_ObtainedTheTMHM::
+	.string "Obtained the {STR_VAR_2}\n"
+	.string "{STR_VAR_1}!$"
+
 gText_ObtainedTheItem::
 	.string "Obtained the {STR_VAR_2}!$"
 

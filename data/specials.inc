@@ -599,3 +599,7 @@ gSpecials::
 	def_special TakePokemonFromRoute5Daycare
 	def_special DittoCapeBrinkMoveForLead
 	def_special DittoCaughtRoamerLatiInParty @ Project Ditto
+	def_special DittoFindRepel @ Project Ditto
+	def_special DittoUseRepel
+	def_special DittoBufferObtainedTMMove
+	def_special DittoHasObtainedTMMove

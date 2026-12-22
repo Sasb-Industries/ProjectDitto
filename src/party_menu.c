@@ -14,6 +14,7 @@
 #include "data.h"
 #include "decompress.h"
 #include "ditto_field_moves.h"
+#include "ditto_qol.h"
 #include "easy_chat.h"
 #include "event_data.h"
 #include "evolution_scene.h"
@@ -4529,10 +4530,28 @@ static void Task_DisplayHPRestoredMessage(u8 taskId)
     gTasks[taskId].func = Task_ClosePartyMenuAfterText;
 }
 
+// Project Ditto: after a healing item used from the field bag, choose the next Pokemon
+// without going back to the bag, while there are more of the item.
+static bool32 ShouldStayToUseItemAgain(void)
+{
+    return !gMain.inBattle && gPartyMenu.menuType == PARTY_MENU_TYPE_FIELD
+        && gPartyMenu.action == PARTY_ACTION_USE_ITEM
+        && DittoIsHealingItem(gSpecialVar_ItemId) && CheckBagHasItem(gSpecialVar_ItemId, 1);
+}
+
 static void Task_ClosePartyMenuAfterText(u8 taskId)
 {
     if (IsPartyMenuTextPrinterActive() != TRUE)
     {
+        if (ShouldStayToUseItemAgain())
+        {
+            ClearStdWindowAndFrameToTransparent(WIN_MSG, FALSE);
+            ClearWindowTilemap(WIN_MSG);
+            gPartyMenuUseExitCallback = FALSE;
+            DisplayPartyMenuStdMessage(PARTY_MSG_USE_ON_WHICH_MON);
+            gTasks[taskId].func = Task_HandleChooseMonInput;
+            return;
+        }
         if (gPartyMenuUseExitCallback == FALSE)
             sPartyMenuInternal->exitCallback = NULL;
         Task_ClosePartyMenu(taskId);
