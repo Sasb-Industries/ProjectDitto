@@ -1,42 +1,182 @@
 
-@ Project Ditto placeholder: GIOVANNI hands over the badge with no battle.
-@ Replace with the real gym battle (trainerbattle_single + defeated script).
+@ Project Ditto: GIOVANNI's last stand, hand-scripted from FireRed (the Kanto return).
+@ The gym door stays shut until the eighth Johto badge (ViridianCity's door guard). Beating him gives
+@ the EARTHBADGE and TM26, arms the rival's late battle on Route 22 and, on re-entry, he is gone.
+ViridianCity_Gym_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, ViridianCity_Gym_OnTransition
+	.byte 0
+
+ViridianCity_Gym_OnTransition::
+	call_if_unset FLAG_BADGE_KANTO_8_GET, ViridianCity_Gym_EventScript_ShowGiovanni
+	call_if_set FLAG_BADGE_KANTO_8_GET, ViridianCity_Gym_EventScript_HideGiovanni
+	end
+
+ViridianCity_Gym_EventScript_ShowGiovanni::
+	clearflag FLAG_KANTO_HIDE_VIRIDIAN_GIOVANNI
+	return
+
+ViridianCity_Gym_EventScript_HideGiovanni::
+	setflag FLAG_KANTO_HIDE_VIRIDIAN_GIOVANNI
+	return
+
 ViridianCity_Gym_EventScript_Giovanni::
-	lock
-	faceplayer
-	goto_if_set FLAG_BADGE_KANTO_8_GET, ViridianCity_Gym_EventScript_Giovanni_HaveBadge
-	msgbox ViridianCity_Gym_Text_Giovanni_Placeholder, MSGBOX_DEFAULT
-	message ViridianCity_Gym_Text_Giovanni_ReceivedBadge
+	trainerbattle_single TRAINER_KANTO_LEADER_GIOVANNI, ViridianCity_Gym_Text_GiovanniIntro, ViridianCity_Gym_Text_GiovanniDefeat, ViridianCity_Gym_EventScript_DefeatedGiovanni, NO_MUSIC
+	goto_if_unset FLAG_KANTO_STORY_GOT_TM26, ViridianCity_Gym_EventScript_GiveTM26
+	goto ViridianCity_Gym_EventScript_GiovanniLeaves
+
+ViridianCity_Gym_EventScript_DefeatedGiovanni::
+	message ViridianCity_Gym_Text_ReceivedBadge
 	waitmessage
 	call Common_EventScript_PlayGymBadgeFanfare
 	setflag FLAG_BADGE_KANTO_8_GET
-	waitbuttonpress
+	setflag FLAG_KANTO_HIDE_MISC_KANTO_ROCKETS
+	setvar VAR_KANTO_ROUTE22_LATE, 1
+	call_if_eq VAR_KANTO_OAKS_LAB_SCENE, 6, ViridianCity_Gym_EventScript_SkipEarlyRival
+	settrainerflag TRAINER_KANTO_BLACK_BELT_ATSUSHI
+	settrainerflag TRAINER_KANTO_BLACK_BELT_KIYO
+	settrainerflag TRAINER_KANTO_BLACK_BELT_TAKASHI
+	settrainerflag TRAINER_KANTO_COOLTRAINER_SAMUEL
+	settrainerflag TRAINER_KANTO_COOLTRAINER_WARREN
+	settrainerflag TRAINER_KANTO_COOLTRAINER_YUJI
+	settrainerflag TRAINER_KANTO_TAMER_COLE
+	settrainerflag TRAINER_KANTO_TAMER_JASON
+	goto ViridianCity_Gym_EventScript_GiveTM26
+
+@ A player who never walked into the early Route 22 ambush skips it: the late one replaces it.
+ViridianCity_Gym_EventScript_SkipEarlyRival::
+	setvar VAR_KANTO_OAKS_LAB_SCENE, 7
+	return
+
+ViridianCity_Gym_EventScript_GiveTM26::
+	msgbox ViridianCity_Gym_Text_ExplainEarthBadgeTakeThis
+	checkitemspace ITEM_TM26
+	goto_if_eq VAR_RESULT, FALSE, ViridianCity_Gym_EventScript_NoRoomForTM26
+	giveitem ITEM_TM26
+	setflag FLAG_KANTO_STORY_GOT_TM26
+	msgbox ViridianCity_Gym_Text_ExplainTM26
+ViridianCity_Gym_EventScript_GiovanniLeaves::
+	msgbox ViridianCity_Gym_Text_GiovanniPostBattle
+	closemessage
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_VIRIDIAN_GIOVANNI
+	setflag FLAG_KANTO_HIDE_VIRIDIAN_GIOVANNI
+	fadescreen FADE_FROM_BLACK
 	release
 	end
 
-ViridianCity_Gym_EventScript_Giovanni_HaveBadge::
-	msgbox ViridianCity_Gym_Text_Giovanni_HaveBadge, MSGBOX_DEFAULT
+ViridianCity_Gym_EventScript_NoRoomForTM26::
+	msgbox ViridianCity_Gym_Text_YouDoNotHaveSpace
 	release
 	end
 
-ViridianCity_Gym_Text_Giovanni_Placeholder:
-	.string "GIOVANNI: There's no battle here\n"
-	.string "yet. This GYM is a placeholder.\p"
-	.string "Here, take the EARTHBADGE.$"
+ViridianCity_Gym_EventScript_GymGuy::
+	lock
+	faceplayer
+	goto_if_set FLAG_BADGE_KANTO_8_GET, ViridianCity_Gym_EventScript_GymGuyPostVictory
+	msgbox ViridianCity_Gym_Text_GymGuyAdvice
+	release
+	end
 
-ViridianCity_Gym_Text_Giovanni_ReceivedBadge:
+ViridianCity_Gym_EventScript_GymGuyPostVictory::
+	msgbox ViridianCity_Gym_Text_GymGuyPostVictory
+	release
+	end
+
+ViridianCity_Gym_EventScript_GymStatue::
+	lockall
+	goto_if_set FLAG_BADGE_KANTO_8_GET, ViridianCity_Gym_EventScript_GymStatuePostVictory
+	msgbox ViridianCity_Gym_Text_GymStatue
+	releaseall
+	end
+
+ViridianCity_Gym_EventScript_GymStatuePostVictory::
+	msgbox ViridianCity_Gym_Text_GymStatuePlayerWon
+	releaseall
+	end
+
+ViridianCity_Gym_Text_GiovanniIntro:
+	.string "Fwahahaha!\n"
+	.string "Welcome to my hideout!\p"
+	.string "It shall be so until I can restore\n"
+	.string "TEAM ROCKET to its former glory.\p"
+	.string "But, you have found me again.\n"
+	.string "So be it.\l"
+	.string "This time, I'm not holding back!\p"
+	.string "Once more, you shall face\n"
+	.string "GIOVANNI, the greatest TRAINER!$"
+
+ViridianCity_Gym_Text_GiovanniDefeat:
+	.string "Ha!\n"
+	.string "That was a truly intense fight.\l"
+	.string "You have won!\p"
+	.string "As proof, here is the EARTHBADGE!\n"
+	.string "{PAUSE 0xFE}{PAUSE 0x56}$"
+
+ViridianCity_Gym_Text_ReceivedBadge:
 	.string "{PLAYER} received the EARTHBADGE\n"
 	.string "from GIOVANNI.$"
 
-ViridianCity_Gym_Text_Giovanni_HaveBadge:
-	.string "GIOVANNI: You already have the\n"
-	.string "EARTHBADGE.$"
+ViridianCity_Gym_Text_GiovanniPostBattle:
+	.string "Having lost in this fashion, \n"
+	.string "I can't face my followers.\l"
+	.string "I have betrayed their trust.\p"
+	.string "As of today, TEAM ROCKET is\n"
+	.string "finished forever!\p"
+	.string "As for myself, I shall dedicate\n"
+	.string "my life to training again.\p"
+	.string "Let us meet again someday!\n"
+	.string "Farewell!$"
+
+ViridianCity_Gym_Text_ExplainEarthBadgeTakeThis:
+	.string "The EARTHBADGE makes POKéMON of\n"
+	.string "any level obey without question.\p"
+	.string "It is evidence of your mastery as\n"
+	.string "a POKéMON TRAINER.\p"
+	.string "With it, you can challenge the\n"
+	.string "POKéMON LEAGUE.\p"
+	.string "Also, take this TM.\p"
+	.string "Consider it a gift for your POKéMON\n"
+	.string "LEAGUE challenge.$"
+
+ViridianCity_Gym_Text_ExplainTM26:
+	.string "TM26 contains EARTHQUAKE.\p"
+	.string "It is a powerful attack that causes\n"
+	.string "a massive tremor.\p"
+	.string "I made it when I ran the GYM here,\n"
+	.string "far too long ago… $"
+
+ViridianCity_Gym_Text_YouDoNotHaveSpace:
+	.string "You do not have space for this!$"
+
+ViridianCity_Gym_Text_GymGuyAdvice:
+	.string "Yo!\n"
+	.string "Champ in the making!\p"
+	.string "Even I don't know the VIRIDIAN\n"
+	.string "LEADER's identity.\p"
+	.string "But one thing's certain.\n"
+	.string "This will be the toughest of all\l"
+	.string "the GYM LEADERS.\p"
+	.string "Also, I heard that the TRAINERS\n"
+	.string "here like GROUND-type POKéMON.$"
+
+ViridianCity_Gym_Text_GymGuyPostVictory:
+	.string "Blow me away! GIOVANNI was the\n"
+	.string "GYM LEADER of VIRIDIAN?$"
+
+ViridianCity_Gym_Text_GymStatue:
+	.string "VIRIDIAN POKéMON GYM\n"
+	.string "LEADER: ?\p"
+	.string "WINNING TRAINERS:\n"
+	.string "{KANTO_RIVAL}$"
+
+ViridianCity_Gym_Text_GymStatuePlayerWon:
+	.string "VIRIDIAN POKéMON GYM\n"
+	.string "LEADER: GIOVANNI\p"
+	.string "WINNING TRAINERS:\n"
+	.string "{KANTO_RIVAL}, {PLAYER}$"
 
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for ViridianCity_Gym, translated by tools/ditto/import_frlg_events.py.
-
-ViridianCity_Gym_MapScripts::
-	.byte 0
 
 ViridianCity_Gym_EventScript_Takashi::
 	trainerbattle_single TRAINER_KANTO_BLACK_BELT_TAKASHI, ViridianCity_Gym_Text_TakashiIntro, ViridianCity_Gym_Text_TakashiDefeat
@@ -76,31 +216,6 @@ ViridianCity_Gym_EventScript_Samuel::
 ViridianCity_Gym_EventScript_Warren::
 	trainerbattle_single TRAINER_KANTO_COOLTRAINER_WARREN, ViridianCity_Gym_Text_WarrenIntro, ViridianCity_Gym_Text_WarrenDefeat
 	msgbox ViridianCity_Gym_Text_WarrenPostBattle, MSGBOX_AUTOCLOSE
-	end
-
-ViridianCity_Gym_EventScript_GymGuy::
-	lock
-	faceplayer
-	goto_if_set FLAG_BADGE_KANTO_8_GET, ViridianCity_Gym_EventScript_GymGuyPostVictory
-	msgbox ViridianCity_Gym_Text_GymGuyAdvice
-	release
-	end
-
-ViridianCity_Gym_EventScript_GymGuyPostVictory::
-	msgbox ViridianCity_Gym_Text_GymGuyPostVictory
-	release
-	end
-
-ViridianCity_Gym_EventScript_GymStatue::
-	lockall
-	goto_if_set FLAG_BADGE_KANTO_8_GET, ViridianCity_Gym_EventScript_GymStatuePostVictory
-	msgbox ViridianCity_Gym_Text_GymStatue
-	releaseall
-	end
-
-ViridianCity_Gym_EventScript_GymStatuePostVictory::
-	msgbox ViridianCity_Gym_Text_GymStatuePlayerWon
-	releaseall
 	end
 
 ViridianCity_Gym_Text_TakashiIntro:
@@ -192,31 +307,4 @@ ViridianCity_Gym_Text_WarrenDefeat:
 ViridianCity_Gym_Text_WarrenPostBattle:
 	.string "The LEADER will scold me for\n"
 	.string "losing this way…$"
-
-ViridianCity_Gym_Text_GymGuyAdvice:
-	.string "Yo!\n"
-	.string "Champ in the making!\p"
-	.string "Even I don't know the VIRIDIAN\n"
-	.string "LEADER's identity.\p"
-	.string "But one thing's certain.\n"
-	.string "This will be the toughest of all\l"
-	.string "the GYM LEADERS.\p"
-	.string "Also, I heard that the TRAINERS\n"
-	.string "here like GROUND-type POKéMON.$"
-
-ViridianCity_Gym_Text_GymGuyPostVictory:
-	.string "Blow me away! GIOVANNI was the\n"
-	.string "GYM LEADER of VIRIDIAN?$"
-
-ViridianCity_Gym_Text_GymStatue:
-	.string "VIRIDIAN POKéMON GYM\n"
-	.string "LEADER: ?\p"
-	.string "WINNING TRAINERS:\n"
-	.string "{KANTO_RIVAL}$"
-
-ViridianCity_Gym_Text_GymStatuePlayerWon:
-	.string "VIRIDIAN POKéMON GYM\n"
-	.string "LEADER: GIOVANNI\p"
-	.string "WINNING TRAINERS:\n"
-	.string "{KANTO_RIVAL}, {PLAYER}$"
 @ END ditto:import_frlg_events

@@ -90,6 +90,33 @@
       "var": "VAR_KANTO_OAKS_LAB_SCENE",
       "var_value": "6",
       "script": "Route22_EventScript_EarlyRivalTriggerBottom"
+    },
+    {
+      "type": "trigger",
+      "x": 33,
+      "y": 4,
+      "elevation": 3,
+      "var": "VAR_KANTO_ROUTE22_LATE",
+      "var_value": "1",
+      "script": "Route22_EventScript_LateRivalTriggerTop"
+    },
+    {
+      "type": "trigger",
+      "x": 33,
+      "y": 5,
+      "elevation": 3,
+      "var": "VAR_KANTO_ROUTE22_LATE",
+      "var_value": "1",
+      "script": "Route22_EventScript_LateRivalTriggerMid"
+    },
+    {
+      "type": "trigger",
+      "x": 33,
+      "y": 6,
+      "elevation": 3,
+      "var": "VAR_KANTO_ROUTE22_LATE",
+      "var_value": "1",
+      "script": "Route22_EventScript_LateRivalTriggerBottom"
     }
   ],
   "bg_events": [

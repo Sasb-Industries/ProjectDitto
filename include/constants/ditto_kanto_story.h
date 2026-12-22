@@ -130,6 +130,23 @@
 #define FLAG_KANTO_VISITED_ROUTE4_POKECENTER    KANTO_STORY_FLAG(307)
 #define FLAG_KANTO_VISITED_ROUTE10_POKECENTER   KANTO_STORY_FLAG(308)
 
+// ---- Kanto return: Viridian Gym, Route 22/23, Victory Road, the Indigo League, legendaries (326-365) ----
+#define FLAG_KANTO_STORY_DEFEATED_LORELEI       KANTO_STORY_FLAG(326) // cleared on entering the Indigo building
+#define FLAG_KANTO_STORY_DEFEATED_BRUNO         KANTO_STORY_FLAG(327)
+#define FLAG_KANTO_STORY_DEFEATED_AGATHA        KANTO_STORY_FLAG(328)
+#define FLAG_KANTO_STORY_DEFEATED_LANCE         KANTO_STORY_FLAG(329)
+#define FLAG_KANTO_STORY_SEVII_QUEST_DONE       KANTO_STORY_FLAG(330) // set nowhere yet: the SEVII quest must set it
+#define FLAG_KANTO_STORY_FOUGHT_ARTICUNO        KANTO_STORY_FLAG(331) // beaten or caught
+#define FLAG_KANTO_STORY_FOUGHT_MEWTWO          KANTO_STORY_FLAG(332) // beaten or caught
+#define FLAG_KANTO_STORY_VR_SWITCH_1F           KANTO_STORY_FLAG(333) // VICTORY ROAD barriers lifted (reset by Route 23)
+#define FLAG_KANTO_STORY_VR_SWITCH_2F_A         KANTO_STORY_FLAG(334)
+#define FLAG_KANTO_STORY_VR_SWITCH_2F_B         KANTO_STORY_FLAG(335)
+#define FLAG_KANTO_STORY_VR_SWITCH_3F           KANTO_STORY_FLAG(336)
+#define FLAG_KANTO_STORY_GOT_TM26               KANTO_STORY_FLAG(337) // GIOVANNI's TM26
+#define VAR_KANTO_LEAGUE_ROOM                   (DITTO_VARS_START + 16) // rooms entered this league run (0-4)
+#define VAR_KANTO_ROUTE22_LATE                  (DITTO_VARS_START + 17) // 1 GIOVANNI beaten: the rival waits, 2 beaten
+#define VAR_KANTO_ROUTE23                       (DITTO_VARS_START + 18) // highest badge number a Route 23 guard has seen
+
 // Saved vars, from the 64 at DITTO_VARS_START. Kanto's hand scripts own the first 32.
 // ---- Shared (0-3) ----
 #define VAR_KANTO_STARTER                       (DITTO_VARS_START + 0)  // 0 none, 1 Bulbasaur, 2 Squirtle, 3 Charmander

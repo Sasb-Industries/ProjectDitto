@@ -53,4 +53,8 @@ static const struct RockClimbSpot sRockClimbSpots[] =
     // it, from (13, 65)/(14, 65) up to (13, 61)/(14, 61).
     {MAP_GROUP(MAP_ROUTE23), MAP_NUM(MAP_ROUTE23), 13, 64, DIR_NORTH, 3},
     {MAP_GROUP(MAP_ROUTE23), MAP_NUM(MAP_ROUTE23), 14, 64, DIR_NORTH, 3},
+
+    // Seafoam Islands B4F: the face below ARTICUNO's ledge, from the ice shelf in the water.
+    {MAP_GROUP(MAP_SEAFOAM_ISLANDS_B4F), MAP_NUM(MAP_SEAFOAM_ISLANDS_B4F), 10, 4, DIR_NORTH, 1},
+    {MAP_GROUP(MAP_SEAFOAM_ISLANDS_B4F), MAP_NUM(MAP_SEAFOAM_ISLANDS_B4F), 11, 4, DIR_NORTH, 1},
 };

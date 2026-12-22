@@ -117,8 +117,6 @@ HAND_OVERRIDES = {
     "CinnabarIsland_PokemonLab_Entrance": {
         "CinnabarIsland_PokemonLab_Entrance_EventScript_Scientist": {
             "label": "CinnabarIsland_PokemonLab_Entrance_EventScript_WaterfallScientist"}},
-    # Giovanni is always in his gym here: FireRed hides him until the gym is open.
-    "ViridianCity_Gym": {"ViridianCity_Gym_EventScript_Giovanni": {"keep_flag": False}},
     # The adult in the player's Kanto home is the player's aunt (design.md): keep the sprite, hand-written lines.
     "PalletTown_PlayersHouse_1F": {"PalletTown_PlayersHouse_1F_EventScript_Mom": {"graphics_id": "OBJ_EVENT_GFX_KANTO_WOMAN_1"}},
 }

@@ -8,7 +8,7 @@
 
 #define DITTO_KANTO_FLAGS_START DITTO_FLAGS_START
 #define DITTO_KANTO_FLAGS_BUDGET 1024
-#define DITTO_KANTO_FLAGS_USED 375
+#define DITTO_KANTO_FLAGS_USED 376
 
 #define FLAG_KANTO_HIDE_CELADON_ROCKETS                                          (DITTO_KANTO_FLAGS_START + 0)
 #define FLAG_KANTO_TUTOR_SOFT_BOILED                                             (DITTO_KANTO_FLAGS_START + 1)
@@ -385,6 +385,7 @@
 #define FLAG_KANTO_GOT_TM16_FROM_THIRSTY_GIRL                                    (DITTO_KANTO_FLAGS_START + 372)
 #define FLAG_KANTO_GOT_TM20_FROM_THIRSTY_GIRL                                    (DITTO_KANTO_FLAGS_START + 373)
 #define FLAG_KANTO_GOT_TM33_FROM_THIRSTY_GIRL                                    (DITTO_KANTO_FLAGS_START + 374)
+#define FLAG_KANTO_HIDE_VIRIDIAN_GIOVANNI                                        (DITTO_KANTO_FLAGS_START + 375)
 
 #if DITTO_KANTO_FLAGS_USED > DITTO_KANTO_FLAGS_BUDGET
 #error "Kanto uses more flags than it has room for"

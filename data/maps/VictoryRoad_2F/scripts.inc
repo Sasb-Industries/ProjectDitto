@@ -1,11 +1,58 @@
+@ Project Ditto: FireRed's boulder switches. A Strength boulder pushed onto a switch (the coord
+@ events with value 99, run by DittoBoulderCheckSwitch) lifts a rock barrier until Route 23 is entered
+@ again. FireRed's state vars are flags here.
+VictoryRoad_2F_MapScripts::
+	map_script MAP_SCRIPT_ON_LOAD, VictoryRoad_2F_OnLoad
+	.byte 0
+
+VictoryRoad_2F_OnLoad::
+	call_if_unset FLAG_KANTO_STORY_VR_SWITCH_2F_A, VictoryRoad_2F_EventScript_SetBarrier1
+	call_if_unset FLAG_KANTO_STORY_VR_SWITCH_2F_B, VictoryRoad_2F_EventScript_SetBarrier2
+	end
+
+VictoryRoad_2F_EventScript_FloorSwitch1::
+	lockall
+	goto_if_set FLAG_KANTO_STORY_VR_SWITCH_2F_A, VictoryRoad_2F_EventScript_SwitchPressed1
+	setmetatile 13, 10, 0x2D1, 0 @ FireRed's METATILE_Cave_Floor_Ledge_Top
+	setmetatile 13, 11, 0x2E1, 0 @ ..._Bottom
+	playse SE_ICE_BREAK
+	special DrawWholeMapView
+	waitse
+	copyobjectxytoperm LOCALID_VICTORY_ROAD_2F_BOULDER1
+	setflag FLAG_KANTO_STORY_VR_SWITCH_2F_A
+VictoryRoad_2F_EventScript_SwitchPressed1::
+	releaseall
+	end
+
+VictoryRoad_2F_EventScript_SetBarrier1::
+	setmetatile 13, 10, 0x307, 1 @ FireRed's METATILE_Cave_RockBarrier_Top
+	setmetatile 13, 11, 0x317, 1 @ ..._Bottom
+	return
+
+VictoryRoad_2F_EventScript_FloorSwitch2::
+	lockall
+	goto_if_set FLAG_KANTO_STORY_VR_SWITCH_2F_B, VictoryRoad_2F_EventScript_SwitchPressed2
+	setmetatile 33, 16, 0x2D1, 0 @ FireRed's METATILE_Cave_Floor_Ledge_Top
+	setmetatile 33, 17, 0x2E1, 0 @ ..._Bottom
+	playse SE_ICE_BREAK
+	special DrawWholeMapView
+	waitse
+	copyobjectxytoperm LOCALID_VICTORY_ROAD_2F_BOULDER2
+	setflag FLAG_KANTO_STORY_VR_SWITCH_2F_B
+VictoryRoad_2F_EventScript_SwitchPressed2::
+	releaseall
+	end
+
+VictoryRoad_2F_EventScript_SetBarrier2::
+	setmetatile 33, 16, 0x307, 1 @ FireRed's METATILE_Cave_RockBarrier_Top
+	setmetatile 33, 17, 0x317, 1 @ ..._Bottom
+	return
+
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for VictoryRoad_2F, translated by tools/ditto/import_frlg_events.py.
 @ FireRed map scripts not ported (story state): MAP_SCRIPT_ON_LOAD VictoryRoad_2F_OnLoad
 @ FireRed trigger not placed: (2, 19) VAR_MAP_SCENE_VICTORY_ROAD_2F_BOULDER1 == 99 -> VictoryRoad_2F_EventScript_FloorSwitch1
 @ FireRed trigger not placed: (14, 19) VAR_MAP_SCENE_VICTORY_ROAD_2F_BOULDER2 == 99 -> VictoryRoad_2F_EventScript_FloorSwitch2
-
-VictoryRoad_2F_MapScripts::
-	.byte 0
 
 VictoryRoad_2F_EventScript_Dawson::
 	trainerbattle_single TRAINER_KANTO_POKEMANIAC_DAWSON, VictoryRoad_2F_Text_DawsonIntro, VictoryRoad_2F_Text_DawsonDefeat

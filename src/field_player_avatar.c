@@ -1612,6 +1612,7 @@ static bool8 PushBoulder_End(struct Task *task, struct ObjectEvent *player, stru
         gPlayerAvatar.preventStep = FALSE;
         UnlockPlayerFieldControls();
         DittoBoulderCheckFall(boulder);
+        DittoBoulderCheckSwitch(boulder);
         DestroyTask(FindTaskIdByFunc(Task_PushBoulder));
     }
     return FALSE;
