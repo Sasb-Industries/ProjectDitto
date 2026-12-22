@@ -1,10 +1,12 @@
--- With the Items pocket full, the Apricorn tree says the PACK is full and keeps its fruit: the
--- flag stays clear, and once there is room the tree still gives it.
+-- With the Items pocket and the item PC full, the Apricorn tree says the PACK is full and keeps
+-- its fruit: the flag stays clear, and once there is room the tree still gives it. (With room in
+-- the PC the fruit goes there instead; see kbag_overflow.)
 test(function()
     kfruitStart(KFRUIT_ROUTE37)
     local t = KFRUIT_ROUTE37
     kfruitFillItems()
     expect(#kitmSlots("items") == 30, "the Items pocket is full")
+    kbagFillPC(C.ITEM_NUGGET)
     kfruitTalk("kfruit_full")
     expect(kfruitCount(t) == 0, "no Apricorn was taken")
     expect(not flag(t.flag), "the tree was not marked as picked")
