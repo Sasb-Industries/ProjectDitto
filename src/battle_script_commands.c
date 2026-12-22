@@ -7199,6 +7199,13 @@ static void Cmd_forcerandomswitch(void)
     s32 validMons = 0;
     s32 minNeeded;
 
+    // Project Ditto: ROAR and WHIRLWIND fail in the Tin Tower Suicune battle (Crystal).
+    if (gDittoNoEscapeBattle)
+    {
+        gBattlescriptCurrInstr = T1_READ_PTR(gBattlescriptCurrInstr + 1);
+        return;
+    }
+
     if ((gBattleTypeFlags & BATTLE_TYPE_TRAINER))
     {
         if (GetBattlerSide(gBattlerTarget) == B_SIDE_PLAYER)
