@@ -99,8 +99,54 @@ function ke2e2Soko(keys, name)
             local nx, ny = pos()
             if ok or nx ~= x or ny ~= y then ok = true; break end
         end
-        if not ok then log("soko " .. name .. " failed at key " .. i .. " " .. where()); return false end
+        if not ok then
+            local nx, ny = x + d[2], y + d[3]
+            log("soko " .. name .. " failed at key " .. i .. " " .. where() .. " next obj " .. tostring(objat(nx, ny)) .. " tile " .. tostring(keTile(nx, ny)) .. " here " .. tostring(keTile(x, y)))
+            shot("ke2e_soko_fail")
+            return false
+        end
         if map() ~= m0 then return true end
     end
     return true
+end
+
+-- Walks to (tx, ty) planning over the live grid with the game's elevation rule (a tile of
+-- elevation 0 or 15 keeps the player's own), around people, boulders and other warps. Unlike go()
+-- it manages the stairs and ledge-like steps of Victory Road. True on arrival.
+function ke2e2Walk(tx, ty)
+    local DIR = {{"U", 0, -1}, {"D", 0, 1}, {"L", -1, 0}, {"R", 1, 0}}
+    for _ = 1, 6 do
+        local sx, sy = pos()
+        if sx == tx and sy == ty then return true end
+        local warps = {}
+        for _, w in ipairs(ke2eMapData(ke2eHere()).warp_events or {}) do warps[w.x .. "," .. w.y] = true end
+        local e0 = keTile(sx, sy) >> 12
+        local start = sx .. "," .. sy .. "," .. e0
+        local prev, queue, head, found = {[start] = false}, {{sx, sy, e0, start}}, 1, nil
+        while queue[head] and not found do
+            local x, y, e, k = table.unpack(queue[head]); head = head + 1
+            for _, d in ipairs(DIR) do
+                local nx, ny = x + d[2], y + d[3]
+                local v = keTile(nx, ny)
+                if v and (v >> 10) & 3 == 0 and ((nx == tx and ny == ty) or (not warps[nx .. "," .. ny] and objat(nx, ny) == nil)) then
+                    local f = v >> 12
+                    if e == 0 or f == 0 or f == 15 or e == f then
+                        local ne = (f == 15) and e or f
+                        local nk = nx .. "," .. ny .. "," .. ne
+                        if prev[nk] == nil then
+                            prev[nk] = {k, d[1]}
+                            queue[#queue + 1] = {nx, ny, ne, nk}
+                            if nx == tx and ny == ty then found = nk; break end
+                        end
+                    end
+                end
+            end
+        end
+        if not found then log("no walk to " .. tx .. "," .. ty .. " from " .. where()); return false end
+        local keys, k = "", found
+        while prev[k] do keys = prev[k][2] .. keys; k = prev[k][1] end
+        ke2e2Soko(keys, "walk")
+    end
+    local x, y = pos()
+    return x == tx and y == ty
 end
