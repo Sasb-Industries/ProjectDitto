@@ -1,9 +1,17 @@
+
+@ Hand script (Project Ditto, Johto area 6). Crystal's Route43CheckIfRocketsScene: while the Rockets
+@ hold the gate, every visit to Route 43 means the toll is due again on the way through.
+Route43_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, Route43_OnTransition
+	.byte 0
+
+Route43_OnTransition::
+	setvar VAR_JOHTO_A6_ROUTE43_TOLL, 0
+	end
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for Route43, translated by tools/ditto/import_crystal_events.py.
 @ Crystal map callback not ported: MAPCALLBACK_NEWMAP, Route43CheckIfRocketsScene
-
-Route43_MapScripts::
-	.byte 0
 
 Route43_TrainerPokemaniacBen::
 	trainerbattle_single TRAINER_JOHTO_POKEMANIAC_BEN, Route43_PokemaniacBenSeenText, Route43_PokemaniacBenBeatenText

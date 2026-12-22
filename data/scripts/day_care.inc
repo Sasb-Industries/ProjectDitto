@@ -184,7 +184,7 @@ Route117_PokemonDayCare_EventScript_CheckEnoughMoney::
 	end
 
 Route117_PokemonDayCare_EventScript_RetrieveMon::
-	applywaitmovement LOCALID_DAYCARE_LADY, Route117_PokemonDayCare_Movement_RetrieveDaycareMon
+	applywaitmovement VAR_LAST_TALKED, Route117_PokemonDayCare_Movement_RetrieveDaycareMon @ Project Ditto: VAR_LAST_TALKED so Johto's DayCare lady can share this script
 	specialvar VAR_RESULT, TakePokemonFromDaycare
 	special SubtractMoneyFromVar0x8005
 	playse SE_SHOP

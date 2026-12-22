@@ -36,7 +36,8 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "Route30_YoungsterJoey_ImportantBattleScript",
-      "flag": "FLAG_JOHTO_HIDE_ROUTE_30_BATTLE"
+      "flag": "FLAG_JOHTO_HIDE_ROUTE_30_BATTLE",
+      "local_id": "LOCALID_ROUTE30_JOEY_BATTLE"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_YOUNGSTER",
@@ -167,6 +168,19 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "Route30_Antidote",
       "flag": "FLAG_JOHTO_ITEM_ROUTE_30_ANTIDOTE"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_HIKER",
+      "x": 9,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Route30_BlockerScript",
+      "flag": "FLAG_JOHTO_HIDE_ROUTE_30_BATTLE"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_CUTTABLE_TREE",

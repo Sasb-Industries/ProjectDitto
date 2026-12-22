@@ -10,6 +10,8 @@
 #define INGAME_TRADE_HORSEA 2
 #define INGAME_TRADE_MEOWTH 3
 #define INGAME_TRADE_VOLTORB 4 // Project Ditto: Tim in Olivine City (Crystal NPC_TRADE_TIM)
+#define INGAME_TRADE_KYLE 5 // Project Ditto: Kyle in Violet City (Crystal NPC_TRADE_KYLE). Later trades append after this.
+#define INGAME_TRADE_MIKE 6 // Project Ditto: Goldenrod Dept. Store 5F (Crystal's Mike, Abra for Machop)
 
 // Return values for CanTradeSelectedMon and CanSpinTradeMon
 #define CAN_TRADE_MON              0

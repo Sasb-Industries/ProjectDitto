@@ -1,21 +1,25 @@
--- HM09 Whirlpool: the Mahogany giver hands it over once; a whirlpool only hints without the
+-- HM09 Whirlpool: Lance hands it over in the Team Rocket base, once; a whirlpool only hints without the
 -- GLACIERBADGE, clears with it, lets the player surf through, and is back after reloading.
 test(function()
     newgame()
+
+    -- Lance gives HM09 in the Rocket base (B2F), when the third Electrode falls. Set the scene up
+    -- as ja6_base_b2f leaves it: the first two Electrodes gone, the third one to fight.
+    ja6Army()
+    setvar(C.VAR_JOHTO_A6_B2F_SCENE, 2)
+    setflag(C.FLAG_JOHTO_HIDE_TEAM_ROCKET_BASE_B2F_ELECTRODE_1)
+    setflag(C.FLAG_JOHTO_HIDE_TEAM_ROCKET_BASE_B2F_ELECTRODE_2)
+    warp(C.MAP_TEAM_ROCKET_BASE_B2F, 6, 9)
+    face(KEY.RIGHT)
+    hold(KEY.A, 4); wait(60)
+    ja6Mash(260)
+    shot("johto_whirlpool_giver")
+    expect(flag(C.FLAG_DITTO_RECEIVED_HM09) and hmcount(C.ITEM_HM09) == 1, "Lance gives HM09 in the Rocket base")
+    expect(hmcount(C.ITEM_HM09) == 1, "exactly one copy")
+
+    -- Then a Gyarados that surfs (it can learn Whirlpool without knowing it), and the badge.
     givemon(C.SPECIES_GYARADOS, 50, C.MOVE_SURF, C.MOVE_WATERFALL)
     setflag(C.FLAG_BADGE05_GET)
-
-    -- The giver, beside Mahogany's souvenir shop.
-    warp(C.MAP_MAHOGANY_TOWN, 13, 9)
-    face(KEY.UP); interact()
-    shot("johto_whirlpool_giver")
-    dismiss()
-    expect(flag(C.FLAG_DITTO_RECEIVED_HM09), "the Mahogany giver gives HM09")
-    interact(); local n = dismiss()
-    shot("johto_whirlpool_giver_again")
-    expect(n > 0 and n < 14, "a second talk only explains it (" .. n .. " presses)")
-    -- Only one HM09: the giver's check uses checkitem, so a second copy would show as 2.
-    -- (No helper reads bag quantities; the flag above plus the short second talk are the check.)
 
     -- Route 27's whirlpool at (66,14), between rocks. Surf from (61,12).
     warp(C.MAP_ROUTE_27, 61, 12)

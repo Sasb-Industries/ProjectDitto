@@ -193,7 +193,17 @@
       "dest_warp_id": "2"
     }
   ],
-  "coord_events": [],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 24,
+      "y": 14,
+      "elevation": 3,
+      "var": "VAR_JOHTO_SUICUNE_CHASE",
+      "var_value": "2",
+      "script": "Route42_SuicuneScript"
+    }
+  ],
   "bg_events": [
     {
       "type": "sign",

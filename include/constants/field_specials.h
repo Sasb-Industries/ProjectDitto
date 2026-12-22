@@ -41,6 +41,7 @@
 #define SCROLL_MULTI_SS_TIDAL_DESTINATION                 11
 #define SCROLL_MULTI_BATTLE_TENT_RULES                    12
 #define SCROLL_MULTI_KANTO_SILPH_FLOORS                   13 // Project Ditto: Silph Co.'s elevator, 11F down to 1F, then Exit
+#define SCROLL_MULTI_JOHTO_GOLDENROD_FLOORS               14 // Project Ditto: Goldenrod Dept. Store's elevator, 6F down to B1F, then Exit
 
 #define MAX_SCROLL_MULTI_ON_SCREEN 6
 #define MAX_SCROLL_MULTI_LENGTH 16

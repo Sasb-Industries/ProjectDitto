@@ -62,7 +62,8 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "NewBarkTown_RivalScript",
-      "flag": "FLAG_JOHTO_HIDE_RIVAL_NEW_BARK_TOWN"
+      "flag": "FLAG_JOHTO_HIDE_RIVAL_NEW_BARK_TOWN",
+      "local_id": "LOCALID_NEW_BARK_TOWN_RIVAL"
     }
   ],
   "warp_events": [

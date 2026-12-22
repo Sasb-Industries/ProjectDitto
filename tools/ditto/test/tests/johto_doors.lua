@@ -2,6 +2,7 @@
 -- through the real doors, arriving in control and coming back out at the same door.
 test(function()
     newgame()
+    setvar(C.VAR_JOHTO_A1_PROGRESS, 7) -- Elm's lab greets a player who has not met him (area 1)
     doortrip("newbark_lab", C.MAP_NEW_BARK_TOWN, 6, 3, C.MAP_ELMS_LAB)
     doortrip("newbark_house", C.MAP_NEW_BARK_TOWN, 13, 5, C.MAP_PLAYERS_HOUSE_1F, true)
     doortrip("violet_gym", C.MAP_VIOLET_CITY, 18, 17, C.MAP_VIOLET_GYM)
