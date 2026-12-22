@@ -24,7 +24,7 @@ test(function()
     expect(ja3bBalls() < 20, "a ball was used")
     local first = var(C.VAR_JOHTO_BUG_CONTEST_SCORE)
     log("first score " .. first)
-    expect(first > 180 and first < 460, "score on Crystal's scale: " .. first)
+    expect(first > 150 and first < 460, "score on Crystal's scale: " .. first) -- a weak Weedle is about 170
 
     expect(ja3bGrass(), "a second wild battle")
     expect(kitmWaitBattleMenu(), "battle menu 2")

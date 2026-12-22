@@ -155,6 +155,8 @@ function ke2eAdvance(limit)
         end
         if ktrInBattle() and not inb then inb = true; ke2eBattles = (ke2eBattles or 0) + 1; if ke2eVerbose then local sp, lv = ktrEnemy(1); log("battle begins: " .. keMessage():sub(1, 80) .. " enemy species " .. tostring(sp) .. " lv " .. tostring(lv)) end end
         if ke2eVerbose and n % 10 == 0 then log("msg: " .. keMessage():sub(1, 100)) end
+        -- only A is pressed, so a disabled first move would be picked for ever
+        if ktrInBattle() then emu:write16(sym("gDisableStructs") + 4, 0) end
         hold(KEY.A, 4); wait(16)
         n = n + 1
         if n % 100 == 0 then shot("ke2e_progress") end
@@ -653,7 +655,7 @@ function ke2eShot(name) shot("ke2e_" .. name) end
 function ke2eTeam()
     givemon(C.SPECIES_MEWTWO, 100, C.MOVE_PSYCHIC, C.MOVE_SURF, C.MOVE_CUT, C.MOVE_STRENGTH)
     givemon(C.SPECIES_BLISSEY, 100, C.MOVE_FLASH, C.MOVE_ROCK_SMASH, C.MOVE_FLY, C.MOVE_SOFT_BOILED)
-    giveitem(C.ITEM_HM01); giveitem(C.ITEM_HM02); giveitem(C.ITEM_HM03); giveitem(C.ITEM_HM04); giveitem(C.ITEM_HM05); giveitem(C.ITEM_HM06) -- a field move needs its HM in the bag
+    giveitem(C.ITEM_HM01); giveitem(C.ITEM_HM02); giveitem(C.ITEM_HM03); giveitem(C.ITEM_HM04); giveitem(C.ITEM_HM06) -- a field move needs its HM in the bag
 end
 
 -- Is the object with local id `lid` active and visible on the current map? Returns x, y.

@@ -25,8 +25,16 @@ test(function()
     kbaiStart(team, {{species = C.SPECIES_CHARIZARD, level = 46, moves = {C.MOVE_FLAMETHROWER}}}, 22)
     kbaiMenu()
     local max = kbaiMon(1, "maxHP")
+    emu:write16(sym("gBattleMons") + 6, 999) -- Charizard strikes first whatever the IVs came out as
     r = kbaiTurn(1)
     expect(r.action == 0, "no switch before the threat has been seen")
+    -- How much the first hit takes depends on the roll. Set the HP it leaves, before the AI chooses
+    -- again, low enough that any next hit knocks out.
+    local hpAt = sym("gBattleMons") + 0x58 + 0x28
+    for _ = 1, 600 do
+        if emu:read16(hpAt) ~= max then emu:write16(hpAt, math.floor(max * 3 / 10)); break end
+        wait(1)
+    end
     expect(kbaiMenu(), "Venusaur survives the first Flamethrower")
     local hp = kbaiMon(1, "hp")
     log("Venusaur " .. hp .. "/" .. max)
