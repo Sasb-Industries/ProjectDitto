@@ -607,6 +607,7 @@ gSpecials::
 	def_special DittoIncubatorEggCount @ Project Ditto
 	def_special DittoIncubatorAnyReady
 	def_special DittoHasRoomForEgg
+	def_special DittoEggWentToPC
 	def_special DittoEggWentToIncubator
 	def_special DittoPartyHasEgg
 	def_special DittoIncubatorPutIn

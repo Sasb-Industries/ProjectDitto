@@ -96,13 +96,7 @@ u8 ScriptGiveEgg(u16 species)
     SetMonData(&mon, MON_DATA_IS_EGG, &isEgg);
 
     // Project Ditto: a full party sends the egg to the incubator, and only then to the PC
-    {
-        u8 given = DittoGiveEggMon(&mon);
-
-        if (given != MON_CANT_GIVE)
-            return given;
-    }
-    return GiveMonToPlayer(&mon);
+    return DittoGiveEggMon(&mon);
 }
 
 void HasEnoughMonsForDoubleBattle(void)

@@ -24,7 +24,7 @@ FiveIsland_WaterLabyrinth_EventScript_TryGiveEgg::
 	waitfanfare
 	waitmessage
 	waitbuttonpress
-	call DittoIncubator_EventScript_TellIfSent
+	call DittoIncubator_EventScript_TellWhereSent
 FiveIsland_WaterLabyrinth_EventScript_PostEggComment::
 	bufferspeciesname STR_VAR_2, SPECIES_TOGEPI
 	setvar VAR_0x8004, SPECIES_TOGEPI
