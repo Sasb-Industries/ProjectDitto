@@ -143,7 +143,7 @@ Sonnet did 5 of the 7 areas plus every engine follow-up. The two Opus areas cost
 
 - **Did Sonnet pay off?** The first night put Sonnet at 55 to 60% of Opus's cost for the same content. By that ratio Opus agents would have cost about $600 to $650 for what Sonnet did for $359: some $240 to $290 saved, more than the lead's whole cost ($158), most of which any set-up needs. The ratio rests on two Opus areas and a judgement of how much content each held, so treat this as an estimate.
 - **The lead is not the cheap part.** On the day of low-effort Sonnet (2026-12-22) it was still 22% of the total.
-- **Long agents cost most:** the three chained playthroughs with over 200 calls cost $8 to $14 each; the median Sonnet task about $3.
+- **Long agents cost most:** the three chained playthroughs with over 200 calls cost $8 to $14 each; the median Sonnet task $3.62.
 
 ## Findings
 
