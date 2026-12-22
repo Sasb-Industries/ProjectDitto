@@ -143,6 +143,13 @@
 #define MULTI_KANTO_GAME_CORNER_TM_PRIZES                      149
 #define MULTI_KANTO_GAME_CORNER_ITEM_PRIZES                    150
 #define MULTI_KANTO_ROCKET_HIDEOUT_ELEVATOR                    151
+// Project Ditto: the Seagallop ferry (data/scripts/ditto_seagallop.inc)
+#define MULTI_DITTO_SEA_123                                    152
+#define MULTI_DITTO_SEA_V23                                    153
+#define MULTI_DITTO_SEA_V13                                    154
+#define MULTI_DITTO_SEA_V12                                    155
+#define MULTI_DITTO_SEA_ALL_MORE                               156
+#define MULTI_DITTO_SEA_4567                                   157
 
 // Lilycove SS Tidal Multichoice Selections
 #define SSTIDAL_SELECTION_SLATEPORT        0

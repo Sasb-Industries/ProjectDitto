@@ -130,6 +130,23 @@
 #define FLAG_KANTO_VISITED_ROUTE4_POKECENTER    KANTO_STORY_FLAG(307)
 #define FLAG_KANTO_VISITED_ROUTE10_POKECENTER   KANTO_STORY_FLAG(308)
 
+// ---- Sevii Islands 1-3 (406-445) ----
+#define FLAG_KANTO_STORY_GOT_SEVII_FULL_RESTORE KANTO_STORY_FLAG(406) // Three Island: the islander's Full Restore
+#define FLAG_KANTO_STORY_GOT_SEVII_MOON_STONE   KANTO_STORY_FLAG(407) // Two Island: Lostelle's daddy's Moon Stone
+#define FLAG_KANTO_STORY_FOUGHT_MOLTRES         KANTO_STORY_FLAG(408) // beaten or caught
+#define FLAG_KANTO_STORY_GOT_EMBER_SPA_GIFT     KANTO_STORY_FLAG(409) // Ember Spa: Hard Stone (FireRed: HM06)
+#define FLAG_KANTO_STORY_GOT_DUNSPARCE_NUGGET   KANTO_STORY_FLAG(410) // Three Island's Dunsparce Tunnel prospector
+// Set at the end of the quest, when the player is home at Cinnabar. The same line as in the Kanto return's
+// slice (330), which reads it.
+#define FLAG_KANTO_STORY_SEVII_QUEST_DONE       KANTO_STORY_FLAG(330)
+// VAR_KANTO_SEVII: 0 not invited, 1 Bill waits in Cinnabar's Pokemon Center, 2 sailing to One Island,
+// 3 Celio not yet met, 4 Meteorite and Tri-Pass, 5 asked to find Lostelle, 6 Lostelle found (thanks
+// scene), 7 her daddy waits for the Meteorite, 8 delivered, Bill ready to leave, 9 sailing home, 10 done.
+#define VAR_KANTO_SEVII                         (DITTO_VARS_START + 22)
+// VAR_KANTO_SEVII_BIKERS (FireRed's VAR_MAP_SCENE_THREE_ISLAND): 0 quiet, 2 the biker boss arrives,
+// 3 the gang can be fought, 4 gone.
+#define VAR_KANTO_SEVII_BIKERS                  (DITTO_VARS_START + 23)
+
 // Saved vars, from the 64 at DITTO_VARS_START. Kanto's hand scripts own the first 32.
 // ---- Shared (0-3) ----
 #define VAR_KANTO_STARTER                       (DITTO_VARS_START + 0)  // 0 none, 1 Bulbasaur, 2 Squirtle, 3 Charmander

@@ -596,6 +596,7 @@ gStdScripts_End::
 	.include "data/scripts/ditto_johto_events.inc"
 	.include "data/scripts/ditto_johto_fruit_trees.inc"
 	.include "data/scripts/ditto_silph.inc"
+	.include "data/scripts/ditto_seagallop.inc"
 	.include "data/scripts/hall_of_fame.inc"
 
 EventScript_WhiteOut::
