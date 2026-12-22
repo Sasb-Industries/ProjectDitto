@@ -74,6 +74,14 @@ One row per task. "First pass" means merged without the lead changing the worker
 | JA1 | Sonnet | S4 | Johto area 1: home, Elm's lab, theft and errand, Route 30 gate, Falkner, egg, trade, Sprout Tower | 256 | n/m | yes | merge only: same trade id and the same importer rule as JA5, written independently; a missing comma at the join | merged; 183/183; **refuted the brief** (Crystal opens Route 30 at the egg hand-in, not the starter) and followed the source; did not re-run the full suite after its last test edits (the lead did) |
 | JA3 | Sonnet | S4 | Johto area 3: Whitney, SquirtBottle and Sudowoodo, Day-Care and Odd Egg, Department Store and lift, Game Corner with slots, raters, takeover swap | 288 | n/m | yes | trade id clash again (third area to take id 5) | merged; found an existing test passing on a stale buffer and replaced its assertion; passed two mis-assigned pieces back instead of building them |
 | JA6 | Sonnet | S4 | Johto area 6: Lake of Rage, Rocket base (cameras, traps, passwords), Pryce, Suicune, toll gate | n/m | n/m | yes | none | merged 2026-12-21; 203/203; cut off by the usage limit before it could report, so the lead reviewed it from the commits |
+| JA2 | Sonnet, low | S4 | Johto area 2: Ruins of Alph puzzles, Azalea, Bugsy, Ilex Forest; then cave encounters for all of Johto | 105 (second half) | n/m | yes | merge only | merged 2026-12-21; first blamed another area for a change its own importer rule made; its general encounter rule agreed with Crystal's list on all 230 maps |
+| JA3b | Sonnet, low | S4 | Bug-Catching Contest | n/m | n/m | after one fix | Park Ball rate was 1.0x, Crystal's is 1.5x | merged |
+| JA4 | Sonnet, low | S4 | Ecruteak, Burned Tower, Morty, Moomoo Farm | n/m | n/m | yes | none | merged |
+| JA7 | Sonnet, low | S4 | Radio Tower takeover, Goldenrod Underground, Giovanni | 88 | n/m | yes | none | merged; searched all 101 switch-room states for a lock-in |
+| JA8 | Sonnet, low | S4 | Ice Path, Blackthorn, Clair, Dragon Shrine | 140 | n/m | yes | Elm's last starter ball stayed on the table | merged |
+| JA9a | Sonnet, low | S3 | Suicune, Ho-Oh, Lugia | n/m | n/m | yes | a flag defined twice at the merge | merged |
+| JE1 | Sonnet, low | S3 | Johto playthrough parts 1–2 | n/m | n/m | yes | SILVER's name after the first battle | merged; the six areas and this together: 262/262 |
+| DX | Sonnet, low | S2 | Checker that all 386 are obtainable | 24 | n/m | yes | none | merged; found that the trade evolutions decided earlier were never built |
 
 Costs marked n/m were not measured (2026-12-20 onward, Johto: the lead is Fable 5.2).
 
