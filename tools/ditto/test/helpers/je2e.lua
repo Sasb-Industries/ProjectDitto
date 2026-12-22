@@ -22,15 +22,49 @@ function je2eLoad(n)
 end
 
 -- A route trainer the walk is not about: every Johto trainer is marked beaten except the
--- story ones the playthrough fights.
-je2eFought = {"TRAINER_JOHTO_RIVAL1_1_CHIKORITA", "TRAINER_JOHTO_RIVAL1_1_CYNDAQUIL",
-              "TRAINER_JOHTO_RIVAL1_1_TOTODILE", "TRAINER_JOHTO_SAGE_LI", "TRAINER_JOHTO_FALKNER1"}
+-- story ones below (leaders, SILVER, Rockets, SAGE LI, the Kimono Girls, EUSINE).
+je2eFought = {"TRAINER_JOHTO_FALKNER1", "TRAINER_JOHTO_WHITNEY1", "TRAINER_JOHTO_BUGSY1",
+              "TRAINER_JOHTO_MORTY1", "TRAINER_JOHTO_PRYCE1", "TRAINER_JOHTO_JASMINE1",
+              "TRAINER_JOHTO_CHUCK1", "TRAINER_JOHTO_CLAIR1", "TRAINER_JOHTO_RIVAL1_1_CHIKORITA",
+              "TRAINER_JOHTO_RIVAL1_1_CYNDAQUIL", "TRAINER_JOHTO_RIVAL1_1_TOTODILE", "TRAINER_JOHTO_RIVAL1_2_CHIKORITA",
+              "TRAINER_JOHTO_RIVAL1_2_CYNDAQUIL", "TRAINER_JOHTO_RIVAL1_2_TOTODILE", "TRAINER_JOHTO_RIVAL1_3_CHIKORITA",
+              "TRAINER_JOHTO_RIVAL1_3_CYNDAQUIL", "TRAINER_JOHTO_RIVAL1_3_TOTODILE", "TRAINER_JOHTO_RIVAL1_4_CHIKORITA",
+              "TRAINER_JOHTO_RIVAL1_4_CYNDAQUIL", "TRAINER_JOHTO_RIVAL1_4_TOTODILE", "TRAINER_JOHTO_GRUNTM_1",
+              "TRAINER_JOHTO_GRUNTM_2", "TRAINER_JOHTO_GRUNTM_3", "TRAINER_JOHTO_GRUNTM_4",
+              "TRAINER_JOHTO_GRUNTM_5", "TRAINER_JOHTO_GRUNTM_6", "TRAINER_JOHTO_GRUNTM_7",
+              "TRAINER_JOHTO_GRUNTM_8", "TRAINER_JOHTO_GRUNTM_9", "TRAINER_JOHTO_GRUNTM_10",
+              "TRAINER_JOHTO_GRUNTM_11", "TRAINER_JOHTO_GRUNTM_13", "TRAINER_JOHTO_GRUNTM_14",
+              "TRAINER_JOHTO_GRUNTM_15", "TRAINER_JOHTO_GRUNTM_16", "TRAINER_JOHTO_GRUNTM_17",
+              "TRAINER_JOHTO_GRUNTM_18", "TRAINER_JOHTO_GRUNTM_19", "TRAINER_JOHTO_GRUNTM_20",
+              "TRAINER_JOHTO_GRUNTM_21", "TRAINER_JOHTO_GRUNTM_24", "TRAINER_JOHTO_GRUNTM_25",
+              "TRAINER_JOHTO_GRUNTM_28", "TRAINER_JOHTO_GRUNTM_29", "TRAINER_JOHTO_EXECUTIVEM_1",
+              "TRAINER_JOHTO_EXECUTIVEM_2", "TRAINER_JOHTO_EXECUTIVEM_3", "TRAINER_JOHTO_EXECUTIVEM_4",
+              "TRAINER_JOHTO_EXECUTIVEF_1", "TRAINER_JOHTO_EXECUTIVEF_2", "TRAINER_JOHTO_SAGE_LI",
+              "TRAINER_JOHTO_KIMONO_GIRL_NAOKO", "TRAINER_JOHTO_KIMONO_GIRL_SAYO", "TRAINER_JOHTO_KIMONO_GIRL_ZUKI",
+              "TRAINER_JOHTO_KIMONO_GIRL_KUNI", "TRAINER_JOHTO_KIMONO_GIRL_MIKI", "TRAINER_JOHTO_GRUNTF_1",
+              "TRAINER_JOHTO_GRUNTF_2", "TRAINER_JOHTO_GRUNTF_3", "TRAINER_JOHTO_GRUNTF_4",
+              "TRAINER_JOHTO_GRUNTF_5", "TRAINER_JOHTO_MYSTICALMAN_EUSINE"}
 
--- The state a player brings through the League gate (jbStart), with the story battles left
--- unbeaten and the clock pinned to a Tuesday noon.
+-- The state a player brings through the League gate: as jbStart (Hoenn badges 1-5, Kanto
+-- badges 1-7, the HMs, every Kanto trainer beaten), with the clock pinned to a Tuesday noon.
+-- SHORTCUT: the strong party's move sets are chosen so every story battle can be won with the
+-- lead's first move (ICE BEAM: nothing is immune to it).
 function je2eArrive()
     ke2eActive = true
-    jbStart()
+    newgame()
+    setflag(C.FLAG_SYS_POKEMON_GET)
+    givemon(C.SPECIES_MEWTWO, 100, C.MOVE_ICE_BEAM, C.MOVE_CUT, C.MOVE_FLASH, C.MOVE_PSYCHIC)
+    givemon(C.SPECIES_MEW, 100, C.MOVE_SURF, C.MOVE_STRENGTH, C.MOVE_WATERFALL, C.MOVE_ROCK_SMASH)
+    ktrSetBattleStyle()
+    repel()
+    for _, f in ipairs({C.FLAG_BADGE01_GET, C.FLAG_BADGE02_GET, C.FLAG_BADGE03_GET, C.FLAG_BADGE04_GET, C.FLAG_BADGE05_GET}) do
+        setflag(f)
+    end
+    kantobadges(7)
+    giveitem(C.ITEM_HM01); giveitem(C.ITEM_HM02); giveitem(C.ITEM_HM03); giveitem(C.ITEM_HM04)
+    giveitem(C.ITEM_HM05); giveitem(C.ITEM_HM06); giveitem(C.ITEM_HM07)
+    kjtBeatAll()
+    keBeatKantoTrainers()
     for _, name in ipairs(je2eFought) do clearflag(ktrFlag(kjtId(name))) end
     kclkSet(2, 12)
 end
