@@ -87,6 +87,7 @@ One row per task. "First pass" means merged without the lead changing the worker
 | KX | Sonnet, low | S3 | Kanto extras: 9 trades, slots, 10 tutors, talkers | 78 | n/m | yes | none | merged; stopped at the Day-Care because it needed save space, as told |
 | TE | Sonnet, low | S2 | Trade evolutions without trading | 34 | n/m | yes | none | merged; measured the side effect on wild tables instead of deciding it |
 | LC | Sonnet, low | S3 | Badge level cap | 32 | n/m | yes | contest exemption and two Johto badge texts added at the merge; its tool did not know the hand-made party file | merged |
+| HE | Sonnet, low | S4 | Chained Hoenn playthrough, truck to credits | 298 | 194k tokens | yes | none so far; warps past gym puzzles and late travel, said so | on merge15 |
 | SV2 | Sonnet, low | S4 | Sevii 1–3: ferry, quest, Moltres, Sevii map and Fly | 98 | n/m | yes | menu numbers clashed with Johto's at the merge | merged; found why map scripts sometimes did not rebuild; raised the Waterfall lock-in |
 | SV3 | Sonnet, low | S4 | Sevii 4–7: Lorelei, warehouse, sapphire, Tanoby, Unown letters | 119 | n/m | yes | one of SV2's tests met its rival scene | merged; both together 308/308 |
 | KR | Sonnet, low | S5 | Kanto return: Giovanni's gym, Route 23, Victory Road, Indigo, Articuno, Mewtwo | 144 | n/m | yes | none | merged; its league test took 25 minutes and is being split |
