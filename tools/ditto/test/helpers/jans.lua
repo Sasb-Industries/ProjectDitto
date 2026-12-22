@@ -17,3 +17,4 @@ function jansMeet(species, level, name)
     expect(sp == species and lvl == level, name .. " Lv " .. level .. " (" .. tostring(sp) .. " " .. tostring(lvl) .. ")")
     shot("jans_" .. name .. "_battle")
 end
+
