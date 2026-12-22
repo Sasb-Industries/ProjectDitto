@@ -44,7 +44,7 @@ open -a mGBA pokeemerald_modern.gba  # play it
 
 ## Save-file space
 
-The build prints memory usage. `SaveBlock1` is 89% used (14104 of 15872 bytes, 1768 free), `SaveBlock2` 98% and `PokemonStorage` 94%. Every new flag, variable or saved struct costs save space, so report the new usage figures from the build output with any change to them. ROM space is not a concern (44% of 32 MB used).
+The build prints memory usage. `SaveBlock1` is 89% used (14120 of 15872 bytes), `SaveBlock2` 98% and `PokemonStorage` 97% (16 boxes; 15 sectors per save copy, the Hall of Fame in sectors 30 and 31, recorded battles removed). Every new flag, variable or saved struct costs save space, so report the new usage figures from the build output with any change to them. ROM space is not a concern (44% of 32 MB used).
 
 - Mystery Gift, Wonder Cards/News, Mystery Events, ram scripts, the e-Reader (its Enigma Berry falls back to the default), external Colosseum/Box event data and the duplicate Pokédex seen flags were cut to make room, so saves from before the cut are invalid. Do not bring them back.
 - Kanto's half of the Project Ditto flag block is nearly full (generated flags count up to 534, story slots down to about 487 are the limit): put new story flags in Johto's story block.
@@ -54,7 +54,7 @@ The build prints memory usage. `SaveBlock1` is 89% used (14104 of 15872 bytes, 1
 
 ## Johto items (TMs, key items, Apricorns, Kurt's balls)
 
-- Item ids for all of these are appended before `ITEMS_COUNT` in `include/constants/items.h`; no earlier id moved. Pockets: TM/HM 68 slots, balls 19, key items 49 (the worst case a player can hold is 47 kept for good plus hand-in items), items 30. Together they cost 100 bytes of SaveBlock1.
+- Item ids for all of these are appended before `ITEMS_COUNT` in `include/constants/items.h`; no earlier id moved. Pockets: TM/HM 72 slots, balls 19, key items 49 (the worst case a player can hold is 47 kept for good plus hand-in items), items 30. Together they cost 100 bytes of SaveBlock1.
 - TM51–TM57 (`ITEM_TM51`..`ITEM_TM57`: Mud-Slap, Fury Cutter, DynamicPunch, Icy Wind, DragonBreath, Headbutt, Nightmare) have ids after HM11. Never write `ITEM_TM01 + n`; use `ITEM_TO_TMHM_INDEX(item)` / `TMHM_INDEX_TO_ITEM(i)`, `IS_TM_ITEM` / `IS_HM_ITEM` / `IS_TMHM_ITEM` (items.h). Learnset bit and move-table order is TM01–57 then HM01–11 (`NUM_TECHNICAL_MACHINES` is 57); the bag sorts the same way. Their learnsets come from `tools/ditto/gen_johto_tm_learnsets.py <pokecrystal>` (rule in its docstring; Headbutt and DragonBreath are a first draft to check). The Johto trainer importer reads these learnsets, so re-run it after changing them.
 - Key items: `ITEM_SQUIRT_BOTTLE`, `ITEM_SECRET_POTION`, `ITEM_CLEAR_BELL`, `ITEM_SILVER_WING`, `ITEM_RAINBOW_WING`, `ITEM_GS_BALL`, `ITEM_MYSTERY_EGG`, `ITEM_RED_SCALE`, `ITEM_LOST_ITEM`, `ITEM_MACHINE_PART`, `ITEM_BLUE_CARD`, `ITEM_PASS`. No use function; scripts check them with `checkitem`. The Pokégear and its cards do not exist.
 - Apricorns: `ITEM_RED_APRICORN` … `ITEM_PINK_APRICORN` (Items pocket; shown as BLU, YLW, GRN, WHT, BLK, PNK APRICORN).

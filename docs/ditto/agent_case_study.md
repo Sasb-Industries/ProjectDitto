@@ -91,10 +91,10 @@ One row per task. "First pass" means merged without the lead changing the worker
 | BC | Sonnet, low | S4 | Bag sorting, overflow to the PC, 16-box study | 59 | 285k tokens | yes | an older contest test expected the old rule | merged |
 | MT | Sonnet, low | S4 | Move sources, TM Nightmare, one shop per TM | 56 | 267k tokens | yes | missed one hardcoded save offset in a test it did not run | merged |
 | A3b | Sonnet, low | S4 | Sasha's answers, levels, Red, Articuno's ledge | 184 | 236k tokens | yes | empty column in the level report | merged |
-| QL | Sonnet, low | S4 | Quality-of-life features across the engine | 291 | 286k tokens | yes | one test elsewhere needed the HM in the bag | on merge16 |
-| T2 | Sonnet, low | S4 | Four TMs, shops moved, tutors three times | 88 | 341k tokens | yes | none | on merge16 |
-| B16 | Sonnet, low | S4 | 16 boxes, save layout, recorded battles removed | 175 | 347k tokens | yes | none; proved recovery from a damaged save | on merge16 |
-| JE | Sonnet, low | S4 | Chained Johto playthrough, Route 32 to Clair | 506 | 190k tokens | yes | none; found four real bugs, three of them traps, that no area test had caught | on merge16 |
+| QL | Sonnet, low | S4 | Quality-of-life features across the engine | 291 | 286k tokens | yes | one test elsewhere needed the HM in the bag | merged |
+| T2 | Sonnet, low | S4 | Four TMs, shops moved, tutors three times | 88 | 341k tokens | yes | none | merged |
+| B16 | Sonnet, low | S4 | 16 boxes, save layout, recorded battles removed | 175 | 347k tokens | yes | none; proved recovery from a damaged save | merged |
+| JE | Sonnet, low | S4 | Chained Johto playthrough, Route 32 to Clair | 506 | 190k tokens | yes | none; found four real bugs, three of them traps, that no area test had caught | merged |
 | PS | Sonnet, low | S4 | Physical/special split, engine, AI, screens | 152 | 309k tokens | yes | none; checked all 354 moves against two sources | on merge17 |
 | PD | Sonnet, low | S4 | Pokédex pages and type chart | 75 | 344k tokens | yes | none | on merge17 |
 | TS | Sonnet, low | S4 | Script trap checker (part 1 of 2) | 54 | 262k tokens | yes | none; found two more real freezes; Fast Ship not started | on merge17 |
