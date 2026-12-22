@@ -40,3 +40,241 @@ static const struct TrainerMonItemCustomMoves sParty_DittoGiovanniTower[] = {
     .moves = {MOVE_EARTHQUAKE, MOVE_ROCK_SLIDE, MOVE_MEGAHORN, MOVE_TAKE_DOWN},
     },
 };
+
+// SILVER's rematches in the Dragon's Den. FIRST DRAFT for Sasha: the team of Crystal's later
+// fights (Sneasel, Golbat, Magneton, Haunter, Kadabra and his starter), fully evolved. The
+// first set is at the clair stage (johto_levels.py: its best trainer 70, the rival one above);
+// the second, after the player is back in Hoenn, at the postgame stage (84, the rival 85).
+static const struct TrainerMonNoItemCustomMoves sParty_DittoSilverDenChikorita[] = {
+    {
+    .iv = 221,
+    .lvl = 70,
+    .species = SPECIES_SNEASEL,
+    .moves = {MOVE_SLASH, MOVE_FAINT_ATTACK, MOVE_ICY_WIND, MOVE_SCREECH},
+    },
+    {
+    .iv = 221,
+    .lvl = 70,
+    .species = SPECIES_CROBAT,
+    .moves = {MOVE_WING_ATTACK, MOVE_SLUDGE_BOMB, MOVE_BITE, MOVE_CONFUSE_RAY},
+    },
+    {
+    .iv = 221,
+    .lvl = 69,
+    .species = SPECIES_MAGNETON,
+    .moves = {MOVE_THUNDERBOLT, MOVE_TRI_ATTACK, MOVE_THUNDER_WAVE, MOVE_SUPERSONIC},
+    },
+    {
+    .iv = 221,
+    .lvl = 70,
+    .species = SPECIES_GENGAR,
+    .moves = {MOVE_SHADOW_BALL, MOVE_THUNDERBOLT, MOVE_CONFUSE_RAY, MOVE_HYPNOSIS},
+    },
+    {
+    .iv = 221,
+    .lvl = 70,
+    .species = SPECIES_ALAKAZAM,
+    .moves = {MOVE_PSYCHIC, MOVE_RECOVER, MOVE_CALM_MIND, MOVE_REFLECT},
+    },
+    {
+    .iv = 221,
+    .lvl = 71,
+    .species = SPECIES_MEGANIUM,
+    .moves = {MOVE_BODY_SLAM, MOVE_RAZOR_LEAF, MOVE_REFLECT, MOVE_SYNTHESIS},
+    },
+};
+
+static const struct TrainerMonNoItemCustomMoves sParty_DittoSilverDenCyndaquil[] = {
+    {
+    .iv = 221,
+    .lvl = 70,
+    .species = SPECIES_SNEASEL,
+    .moves = {MOVE_SLASH, MOVE_FAINT_ATTACK, MOVE_ICY_WIND, MOVE_SCREECH},
+    },
+    {
+    .iv = 221,
+    .lvl = 70,
+    .species = SPECIES_CROBAT,
+    .moves = {MOVE_WING_ATTACK, MOVE_SLUDGE_BOMB, MOVE_BITE, MOVE_CONFUSE_RAY},
+    },
+    {
+    .iv = 221,
+    .lvl = 69,
+    .species = SPECIES_MAGNETON,
+    .moves = {MOVE_THUNDERBOLT, MOVE_TRI_ATTACK, MOVE_THUNDER_WAVE, MOVE_SUPERSONIC},
+    },
+    {
+    .iv = 221,
+    .lvl = 70,
+    .species = SPECIES_GENGAR,
+    .moves = {MOVE_SHADOW_BALL, MOVE_THUNDERBOLT, MOVE_CONFUSE_RAY, MOVE_HYPNOSIS},
+    },
+    {
+    .iv = 221,
+    .lvl = 70,
+    .species = SPECIES_ALAKAZAM,
+    .moves = {MOVE_PSYCHIC, MOVE_RECOVER, MOVE_CALM_MIND, MOVE_REFLECT},
+    },
+    {
+    .iv = 221,
+    .lvl = 71,
+    .species = SPECIES_TYPHLOSION,
+    .moves = {MOVE_FLAMETHROWER, MOVE_SWIFT, MOVE_SMOKESCREEN, MOVE_FLAME_WHEEL},
+    },
+};
+
+static const struct TrainerMonNoItemCustomMoves sParty_DittoSilverDenTotodile[] = {
+    {
+    .iv = 221,
+    .lvl = 70,
+    .species = SPECIES_SNEASEL,
+    .moves = {MOVE_SLASH, MOVE_FAINT_ATTACK, MOVE_ICY_WIND, MOVE_SCREECH},
+    },
+    {
+    .iv = 221,
+    .lvl = 70,
+    .species = SPECIES_CROBAT,
+    .moves = {MOVE_WING_ATTACK, MOVE_SLUDGE_BOMB, MOVE_BITE, MOVE_CONFUSE_RAY},
+    },
+    {
+    .iv = 221,
+    .lvl = 69,
+    .species = SPECIES_MAGNETON,
+    .moves = {MOVE_THUNDERBOLT, MOVE_TRI_ATTACK, MOVE_THUNDER_WAVE, MOVE_SUPERSONIC},
+    },
+    {
+    .iv = 221,
+    .lvl = 70,
+    .species = SPECIES_GENGAR,
+    .moves = {MOVE_SHADOW_BALL, MOVE_THUNDERBOLT, MOVE_CONFUSE_RAY, MOVE_HYPNOSIS},
+    },
+    {
+    .iv = 221,
+    .lvl = 70,
+    .species = SPECIES_ALAKAZAM,
+    .moves = {MOVE_PSYCHIC, MOVE_RECOVER, MOVE_CALM_MIND, MOVE_REFLECT},
+    },
+    {
+    .iv = 221,
+    .lvl = 71,
+    .species = SPECIES_FERALIGATR,
+    .moves = {MOVE_SURF, MOVE_SLASH, MOVE_BITE, MOVE_SCARY_FACE},
+    },
+};
+
+static const struct TrainerMonNoItemCustomMoves sParty_DittoSilverDenLateChikorita[] = {
+    {
+    .iv = 255,
+    .lvl = 84,
+    .species = SPECIES_SNEASEL,
+    .moves = {MOVE_SLASH, MOVE_FAINT_ATTACK, MOVE_ICY_WIND, MOVE_SCREECH},
+    },
+    {
+    .iv = 255,
+    .lvl = 84,
+    .species = SPECIES_CROBAT,
+    .moves = {MOVE_WING_ATTACK, MOVE_SLUDGE_BOMB, MOVE_BITE, MOVE_CONFUSE_RAY},
+    },
+    {
+    .iv = 255,
+    .lvl = 83,
+    .species = SPECIES_MAGNETON,
+    .moves = {MOVE_THUNDERBOLT, MOVE_TRI_ATTACK, MOVE_THUNDER_WAVE, MOVE_SUPERSONIC},
+    },
+    {
+    .iv = 255,
+    .lvl = 84,
+    .species = SPECIES_GENGAR,
+    .moves = {MOVE_SHADOW_BALL, MOVE_THUNDERBOLT, MOVE_CONFUSE_RAY, MOVE_HYPNOSIS},
+    },
+    {
+    .iv = 255,
+    .lvl = 84,
+    .species = SPECIES_ALAKAZAM,
+    .moves = {MOVE_PSYCHIC, MOVE_RECOVER, MOVE_CALM_MIND, MOVE_REFLECT},
+    },
+    {
+    .iv = 255,
+    .lvl = 85,
+    .species = SPECIES_MEGANIUM,
+    .moves = {MOVE_BODY_SLAM, MOVE_RAZOR_LEAF, MOVE_REFLECT, MOVE_SYNTHESIS},
+    },
+};
+
+static const struct TrainerMonNoItemCustomMoves sParty_DittoSilverDenLateCyndaquil[] = {
+    {
+    .iv = 255,
+    .lvl = 84,
+    .species = SPECIES_SNEASEL,
+    .moves = {MOVE_SLASH, MOVE_FAINT_ATTACK, MOVE_ICY_WIND, MOVE_SCREECH},
+    },
+    {
+    .iv = 255,
+    .lvl = 84,
+    .species = SPECIES_CROBAT,
+    .moves = {MOVE_WING_ATTACK, MOVE_SLUDGE_BOMB, MOVE_BITE, MOVE_CONFUSE_RAY},
+    },
+    {
+    .iv = 255,
+    .lvl = 83,
+    .species = SPECIES_MAGNETON,
+    .moves = {MOVE_THUNDERBOLT, MOVE_TRI_ATTACK, MOVE_THUNDER_WAVE, MOVE_SUPERSONIC},
+    },
+    {
+    .iv = 255,
+    .lvl = 84,
+    .species = SPECIES_GENGAR,
+    .moves = {MOVE_SHADOW_BALL, MOVE_THUNDERBOLT, MOVE_CONFUSE_RAY, MOVE_HYPNOSIS},
+    },
+    {
+    .iv = 255,
+    .lvl = 84,
+    .species = SPECIES_ALAKAZAM,
+    .moves = {MOVE_PSYCHIC, MOVE_RECOVER, MOVE_CALM_MIND, MOVE_REFLECT},
+    },
+    {
+    .iv = 255,
+    .lvl = 85,
+    .species = SPECIES_TYPHLOSION,
+    .moves = {MOVE_FLAMETHROWER, MOVE_SWIFT, MOVE_SMOKESCREEN, MOVE_FLAME_WHEEL},
+    },
+};
+
+static const struct TrainerMonNoItemCustomMoves sParty_DittoSilverDenLateTotodile[] = {
+    {
+    .iv = 255,
+    .lvl = 84,
+    .species = SPECIES_SNEASEL,
+    .moves = {MOVE_SLASH, MOVE_FAINT_ATTACK, MOVE_ICY_WIND, MOVE_SCREECH},
+    },
+    {
+    .iv = 255,
+    .lvl = 84,
+    .species = SPECIES_CROBAT,
+    .moves = {MOVE_WING_ATTACK, MOVE_SLUDGE_BOMB, MOVE_BITE, MOVE_CONFUSE_RAY},
+    },
+    {
+    .iv = 255,
+    .lvl = 83,
+    .species = SPECIES_MAGNETON,
+    .moves = {MOVE_THUNDERBOLT, MOVE_TRI_ATTACK, MOVE_THUNDER_WAVE, MOVE_SUPERSONIC},
+    },
+    {
+    .iv = 255,
+    .lvl = 84,
+    .species = SPECIES_GENGAR,
+    .moves = {MOVE_SHADOW_BALL, MOVE_THUNDERBOLT, MOVE_CONFUSE_RAY, MOVE_HYPNOSIS},
+    },
+    {
+    .iv = 255,
+    .lvl = 84,
+    .species = SPECIES_ALAKAZAM,
+    .moves = {MOVE_PSYCHIC, MOVE_RECOVER, MOVE_CALM_MIND, MOVE_REFLECT},
+    },
+    {
+    .iv = 255,
+    .lvl = 85,
+    .species = SPECIES_FERALIGATR,
+    .moves = {MOVE_SURF, MOVE_SLASH, MOVE_BITE, MOVE_SCARY_FACE},
+    },
+};

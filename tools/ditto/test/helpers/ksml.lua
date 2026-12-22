@@ -45,3 +45,18 @@ function ksmlBedLine(shotName)
     if shotName then shot(shotName) end
     return dismiss()
 end
+
+-- Wins the battle in progress with the lead's first move, keeping its HP and PP full.
+function ksmlWin(limit)
+    local mons = sym("gBattleMons")
+    for _ = 1, (limit or 600) do
+        if not ktrInBattle() and hascontrol() then return true end
+        if ktrInBattle() then
+            emu:write8(mons + 0x24, 30)
+            emu:write16(mons + 0x28, emu:read16(mons + 0x2C))
+            emu:write16(sym("gDisableStructs") + 4, 0)
+        end
+        hold(KEY.A, 4); wait(16)
+    end
+    return false
+end
