@@ -63,7 +63,7 @@ VictoryRoadGate_Text_JohtoGuardNeedBadges:
 @ Project Ditto: NEW LINE for Sasha's review
 VictoryRoadGate_Text_JohtoGuardNeedWaterfall:
 	.string "Seven KANTO BADGES! But the way\n"
-	.string "home from JOHTO is up a falls.\p"
+	.string "home from JOHTO is up a waterfall.\p"
 	.string "Come back once you carry\n"
 	.string "HM07 WATERFALL.$"
 

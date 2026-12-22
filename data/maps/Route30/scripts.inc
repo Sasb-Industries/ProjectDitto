@@ -40,10 +40,10 @@ Route30_BlockerScript::
 	end
 
 Route30_Text_Blocker:
-	.string "Sorry, the road on to VIOLET CITY is\n"
+	.string "Hold on! The road to VIOLET CITY is\n"
 	.string "closed for now.\p"
-	.string "PROF.ELM's errand to MR.POKéMON comes\n"
-	.string "first. Come back once it is done.$"
+	.string "You're running an errand for PROF.ELM,\n"
+	.string "aren't you? MR.POKéMON is waiting!$"
 
 Route30_UseTackle:
 	.string "Go, RATTATA!\p"

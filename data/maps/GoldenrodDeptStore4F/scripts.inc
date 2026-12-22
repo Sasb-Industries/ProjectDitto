@@ -13,11 +13,11 @@ GoldenrodDeptStore4F_GameboyKidScript::
 
 @ Project Ditto: NEW LINE for Sasha's review (Crystal's "Game Link cable" reworded for the Game Boy Advance)
 GoldenrodDeptStore4F_Text_GameboyKid:
-	.string "Some POKéMON evolve only by being\n"
-	.string "traded with a friend's Game Boy Advance.\p"
-	.string "I know of four: MACHOKE, KADABRA,\n"
-	.string "HAUNTER and, um, GRAVELER.\p"
-	.string "I heard there are others too.$"
+	.string "MACHOKE, KADABRA, HAUNTER and, um,\n"
+	.string "GRAVELER used to need a trade before\l"
+	.string "they'd evolve.\p"
+	.string "But mine did it all by itself!\n"
+	.string "I didn't even get to use my cable.$"
 
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for GoldenrodDeptStore4F, translated by tools/ditto/import_crystal_events.py.
