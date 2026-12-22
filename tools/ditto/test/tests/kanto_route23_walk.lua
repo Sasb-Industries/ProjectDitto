@@ -4,6 +4,7 @@ test(function()
     newgame()
     setvar(C.VAR_KANTO_ROUTE23, 8) -- the badge guards have been passed (tested in kret_route23.lua)
     -- level 100 so the Repel keeps Route 23's wild Pokemon (levels 70-74) away
+    giveitem(C.ITEM_HM03); giveitem(C.ITEM_HM07)
     givemon(C.SPECIES_GYARADOS, 100, C.MOVE_SURF, C.MOVE_WATERFALL)
     repel()
     setflag(C.FLAG_BADGE05_GET)

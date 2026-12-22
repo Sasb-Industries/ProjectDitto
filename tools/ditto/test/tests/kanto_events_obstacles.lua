@@ -4,6 +4,7 @@
 test(function()
     newgame()
     setflag(C.FLAG_SYS_POKEMON_GET)
+    giveitem(C.ITEM_HM01); giveitem(C.ITEM_HM04)
     givemon(C.SPECIES_TROPIUS, 50, C.MOVE_CUT, C.MOVE_STRENGTH)
     setflag(C.FLAG_BADGE01_GET); setflag(C.FLAG_BADGE_KANTO_5_GET)
 
