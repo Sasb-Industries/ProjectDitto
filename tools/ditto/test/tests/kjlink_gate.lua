@@ -1,5 +1,5 @@
 -- The Kanto-Johto link at the League gate: Route 22's gatehouse doorway into
--- VictoryRoadGate, the Johto guard (seven Kanto badges), the Mt. Silver guard, the sealed
+-- VictoryRoadGate, the Johto guard (seven Kanto badges and HM07), the Mt. Silver guard, the sealed
 -- north door, the south door to Route 26 and the east exit back to Route 22.
 test(function()
     newgame()
@@ -36,14 +36,23 @@ test(function()
         expect(dismiss() > 0, "its sign reads")
     end
 
-    -- With seven badges the guard steps aside for good.
+    -- Seven badges but no HM07: still refused.
     setflag(C.FLAG_BADGE_KANTO_7_GET)
+    expect(go(10, 10), "back at the Johto guard (" .. where() .. ")")
+    face(KEY.DOWN); interact()
+    wait(90)
+    shot("kjlink_johto_guard_wants_waterfall")
+    expect(dismiss() > 0 and not flag(C.FLAG_DITTO_JOHTO_GATE_OPEN), "seven badges, no HM07: the guard refuses")
+    expect(not go(10, 15, {replans = 6}), "and the way south is still blocked (" .. where() .. ")")
+
+    -- With HM07 in the bag (no Pokemon knows it) the guard steps aside for good.
+    giveitem(C.ITEM_HM07, 1)
     expect(go(10, 10), "back at the Johto guard (" .. where() .. ")")
     face(KEY.DOWN); interact()
     dismiss()
     wait(60)
     shot("kjlink_johto_guard_gone")
-    expect(flag(C.FLAG_DITTO_JOHTO_GATE_OPEN), "seven badges: FLAG_DITTO_JOHTO_GATE_OPEN is set")
+    expect(flag(C.FLAG_DITTO_JOHTO_GATE_OPEN), "seven badges and HM07: FLAG_DITTO_JOHTO_GATE_OPEN is set")
     expect(go(10, 16), "and the corridor south is open (" .. where() .. ")")
 
     -- The south door leads to Route 26 and back.

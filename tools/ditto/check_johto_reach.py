@@ -158,7 +158,7 @@ def johto_rules():
             "BlackthornCity map.json object", unless("FLAG_JOHTO_A8_BEAT_CLAIR"), targets=["DragonsDen1F"]),
         C.R("mt_silver", "Victory Road Gate (3,5): the guard to Route 28 until the Hoenn league is beaten.",
             "VictoryRoadGate map.json object", unless("FLAG_SYS_GAME_CLEAR"), targets=["Route28"]),
-        C.R("league_gate", "Victory Road Gate (10,11): the guard to Route 26 needs seven Kanto badges.",
+        C.R("league_gate", "Victory Road Gate (10,11): the guard to Route 26 needs seven Kanto badges and HM07 Waterfall in the bag.",
             "VictoryRoadGate map.json object", unless("FLAG_DITTO_JOHTO_GATE_OPEN"), targets=["Route26"]),
     ]
 
@@ -546,6 +546,13 @@ def self_check(w):
     check("kjlink_gate (search only): with the Hoenn league beaten as well, Route 28 opens", "Route28" in maps(gc))
     r26 = reach(("Route26", 7, 5), A, arrive=True)
     check("kjlink_gate: Route 26's arrival tile is the step below the door, (7,6)", has(r26, "Route26", 7, 6) and not has(r26, "Route26", 7, 5))
+    # -- the guard also asks for HM07, so no one enters Johto without Waterfall --------------------------
+    guard = (REPO / "data/maps/VictoryRoadGate/scripts.inc").read_text()
+    body = guard.split("VictoryRoadGate_EventScript_JohtoGuard::")[1].split("VictoryRoadGate_EventScript_JohtoGuardNeedBadges::")[0]
+    check("kjlink_gate: the guard's script checks ITEM_HM07 before FLAG_DITTO_JOHTO_GATE_OPEN is set",
+          0 < body.find("checkitem ITEM_HM07") < body.find("setflag FLAG_DITTO_JOHTO_GATE_OPEN"))
+    check("kjlink_gate: so a player without Waterfall (gate shut) reaches no Johto map past the gate",
+          maps(reach(("VictoryRoadGate", 17, 7), [a for a in A if a != "WATERFALL"], arrive=True)) == {"VictoryRoadGate"})
     # -- the numbers the doc quotes (docs/ditto/johto_scripting.md) --------------------------------------
     def count(start, abil, flags=(), arrive=False):
         return len(maps(reach(start, abil, flags, arrive)))
@@ -563,7 +570,7 @@ def self_check(w):
             s = run_johto(w, n, wf, start=("NewBarkTown", 12, 10), arrive=False)
             back = "MAP_ROUTE22" in kanto_exits(s)
             check(f"states: {'with' if wf else 'WITHOUT'} Waterfall at {n}, from New Bark Town Kanto is "
-                  f"{'reachable' if wf else 'not reachable'} on foot (kgat_johto_stuck)", back == wf)
+                  f"{'reachable' if wf else 'not reachable'} on foot (only with the guard's flag forced; see kgat_johto_stuck)", back == wf)
         check(f"states: {'with' if wf else 'WITHOUT'} Waterfall, {'no' if wf else 'some'} tile reached from the League gate is stuck",
               bool(stuck_states(w, run_johto(w, "arrival", wf))) != wf)
     got = run_johto(w, "arrival")
