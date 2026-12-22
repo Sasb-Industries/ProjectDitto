@@ -1,7 +1,7 @@
 // Project Ditto: places where MOONLIGHT brings something out at night.
 //
 // An entry is the tile the player faces, where the marker stands (an object event with a
-// METEORITE sprite whose script goes to DittoMoonlight_EventScript_Spot):
+// SAPPHIRE sprite whose script goes to DittoMoonlight_EventScript_Spot):
 //
 //     {MAP_GROUP(MAP_x), MAP_NUM(MAP_x), x, y, item},
 //
