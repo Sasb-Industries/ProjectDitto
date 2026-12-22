@@ -17,8 +17,8 @@ LakeOfRage_WesleyAppears::
 	end
 
 @ The Red Gyarados is the first thing the player meets here. Crystal: Lv 30, always shiny, the Red
-@ Scale is given even if it runs, and Lance shows up afterwards. Here: Lv 72 (the stage's wild
-@ band 64-67, top + 5). It is a normal static encounter; the Red Scale is given when the battle ends
+@ Scale is given even if it runs, and Lance shows up afterwards. Here: Lv 70 (a multiple of 5; the stage's wild
+@ band 64-67). It is a normal static encounter; the Red Scale is given when the battle ends
 @ unless the player blacks out.
 LakeOfRage_RedGyarados::
 	lock
@@ -27,7 +27,7 @@ LakeOfRage_RedGyarados::
 	delay 15
 	playmoncry SPECIES_GYARADOS, CRY_MODE_ENCOUNTER
 	waitmoncry
-	setwildbattle SPECIES_GYARADOS, 72
+	setwildbattle SPECIES_GYARADOS, 70
 	special DittoMakeScriptedWildMonShiny
 	setflag FLAG_SYS_CTRL_OBJ_DELETE
 	dowildbattle

@@ -1,5 +1,5 @@
 -- Rocket base B2F end to end: Lance heals the party, the executive and her Dragonite-fearing grunt
--- are beaten, the three Electrodes (Lv 67) are beaten, Lance gives HM09 and the base is cleared.
+-- are beaten, the three Electrodes (Lv 65) are beaten, Lance gives HM09 and the base is cleared.
 test(function()
     newgame()
     kjtBeatAll()

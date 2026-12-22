@@ -1,5 +1,5 @@
 @ Hand script (Project Ditto, Johto area 6). Crystal's MountMortarB1FKiyoScript: the Karate King's fight,
-@ then a Tyrogue. Crystal's is Lv 10; here Lv 64, the bottom of the Pryce stage's wild band (64-67).
+@ then a Tyrogue. Crystal's is Lv 10; here Lv 65: gift levels are multiples of 5 (Pryce stage, wild band 64-67).
 @ A full party sends the Tyrogue to the PC, as every gift Pokemon in this game does.
 MountMortarB1F_KiyoScript::
 	lock
@@ -14,7 +14,7 @@ MountMortarB1F_KiyoScript::
 MountMortarB1F_KiyoBeaten::
 	msgbox MountMortarB1F_Text_TyrogueReward, MSGBOX_DEFAULT
 	setvar VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_TYROGUE
-	givemon SPECIES_TYROGUE, 64
+	givemon SPECIES_TYROGUE, 65
 	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PARTY, MountMortarB1F_KiyoTyrogueParty
 	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PC, MountMortarB1F_KiyoTyroguePC
 	msgbox MountMortarB1F_Text_KiyoFullParty, MSGBOX_DEFAULT

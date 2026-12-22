@@ -1,4 +1,4 @@
--- Mania's Shuckle: given once (Lv 63, OT MANIA), kept for the day, taken back on a later day if the
+-- Mania's Shuckle: given once (Lv 65, OT MANIA), kept for the day, taken back on a later day if the
 -- player offers the right Pokemon, refused for a wrong one.
 test(function()
     ja5Ready()
@@ -24,7 +24,7 @@ test(function()
     pressUntilControl()
     wait(30); shot("ja5_mania_given")
     local sp, lv = ka4PartyMon(2)
-    expect(sp == C.SPECIES_SHUCKLE and lv == 63, "SHUCKLE Lv 63 joined the party (" .. tostring(sp) .. " Lv " .. tostring(lv) .. ")")
+    expect(sp == C.SPECIES_SHUCKLE and lv == 65, "SHUCKLE Lv 65 joined the party (" .. tostring(sp) .. " Lv " .. tostring(lv) .. ")")
     expect(flag(C.FLAG_JOHTO_STORY_GOT_SHUCKLE) and flag(C.FLAG_DITTO_GOT_SHUCKIE_TODAY), "the given flags are set")
 
     -- the same day: he only says to take care of it

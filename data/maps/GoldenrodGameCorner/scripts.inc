@@ -118,7 +118,7 @@ GoldenrodGameCorner_PrizeMonVendorScript::
 	call GoldenrodGameCorner_Prize_OfferMon
 	goto GoldenrodGameCorner_Prize_Done
 
-@ Offers the Pokémon in VAR_0x8004 for VAR_0x8006 coins (a gift at the Whitney-stage top wild level).
+@ Offers the Pokémon in VAR_0x8004 for VAR_0x8006 coins (Lv 60: gift levels are multiples of 5).
 GoldenrodGameCorner_Prize_OfferMon::
 	bufferspeciesname STR_VAR_1, VAR_0x8004
 	msgbox GoldenrodGameCorner_Text_PrizeOfferMon, MSGBOX_YESNO
@@ -128,7 +128,7 @@ GoldenrodGameCorner_Prize_OfferMon::
 	specialvar VAR_RESULT, CalculatePlayerPartyCount
 	goto_if_eq VAR_RESULT, PARTY_SIZE, GoldenrodGameCorner_Prize_NoRoom
 	copyvar VAR_0x8005, VAR_0x8004
-	givemon VAR_0x8005, 59
+	givemon VAR_0x8005, 60
 	removecoins VAR_0x8006
 	playse SE_SHOP
 	msgbox GoldenrodGameCorner_Text_PrizeHereYouGo, MSGBOX_DEFAULT

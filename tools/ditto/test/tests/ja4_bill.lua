@@ -27,7 +27,7 @@ test(function()
     t = ja4Talk("ja4_bill_give")
     expect(flag(C.FLAG_JOHTO_STORY_GOT_EEVEE) and ja1PartyCount() == n + 1, "EEVEE joins")
     local p = sym("gPlayerParty") + n * 100
-    expect(emu:read8(p + 84) == 59, "EEVEE at level 59 (" .. emu:read8(p + 84) .. ")")
+    expect(emu:read8(p + 84) == 60, "EEVEE at level 60 (" .. emu:read8(p + 84) .. ")")
     t = ja4Talk("ja4_bill_after")
     expect(ja4Has(t, "goof off") and ja1PartyCount() == n + 1, "only once (" .. t .. ")")
 

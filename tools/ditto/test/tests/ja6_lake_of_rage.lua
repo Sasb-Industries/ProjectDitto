@@ -1,4 +1,4 @@
--- Lake of Rage: the Red Gyarados (Lv 72, shiny, Red Scale), then Lance, who asks for help and,
+-- Lake of Rage: the Red Gyarados (Lv 70, shiny, Red Scale), then Lance, who asks for help and,
 -- on YES, is gone from the lake and standing in Mahogany's Mart. Asking twice after a NO works.
 test(function()
     newgame()
@@ -13,7 +13,7 @@ test(function()
     local began = ja6PressUntil(ktrInBattle, 40)
     expect(ktrInBattle(), "a wild battle began (" .. began .. " presses)")
     local sp, lvl = ktrEnemy(1)
-    expect(sp == C.SPECIES_GYARADOS and lvl == 72, "it is Gyarados Lv 72 (" .. tostring(sp) .. " Lv" .. tostring(lvl) .. ")")
+    expect(sp == C.SPECIES_GYARADOS and lvl == 70, "it is Gyarados Lv 70 (" .. tostring(sp) .. " Lv" .. tostring(lvl) .. ")")
     expect(ja6EnemyShiny(), "and it is shiny")
     wait(120); shot("ja6_lake_gyarados_battle")
     expect(ktrWinBattle(900), "won the battle")
