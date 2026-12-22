@@ -8,7 +8,7 @@
 // The fingerprint changes by itself when the battle engine or the Pokemon,
 // move and item data change. Raise DITTO_LINK_VERSION by hand for a change
 // that matters to a link but lives in a file the fingerprint does not read.
-#define DITTO_LINK_VERSION      1
+#define DITTO_LINK_VERSION      2
 #define DITTO_LINK_MAGIC        0x54544944 // "DITT"
 
 // Set in the link type this game sends, so an original game reads it as

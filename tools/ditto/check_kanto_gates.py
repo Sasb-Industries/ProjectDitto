@@ -473,6 +473,17 @@ def ferry_dests(story):
     return out
 
 
+# The Fast Ship S.S. AQUA (data/maps/VermilionCity/scripts.inc, VermilionCity_EventScript_FastShip): once
+# the HOENN LEAGUE is beaten, Vermilion's ferry man also lets the player sail to Johto's Olivine Port,
+# which is outside this search, so it is only ever a way out. The ship lands back at (23,32).
+SHIP_FLAG = "FLAG_SYS_GAME_CLEAR"
+SHIP_LANDING = ("VermilionCity", 23, 32)
+
+
+def ship_sailor(story):
+    return sailor_xy("VermilionCity", "_EventScript_FerrySailor") if story.flag(SHIP_FLAG) else None
+
+
 # --------------------------------------------------------------------------------------------
 # Hand-modelled roadblocks (found by reading the scripts; `src` names the script that does it)
 # --------------------------------------------------------------------------------------------
@@ -851,6 +862,7 @@ class Search:
         self.col_over = {}
         self.beh_over = {}
         self.ferry = ferry_dests(story)
+        self.ship = ship_sailor(story)
         self.shut = []
         self.open_doors = set()
         for d in DOORS:
@@ -1040,6 +1052,9 @@ class Search:
         if sailor is not None and abs(x - sailor[0]) + abs(y - sailor[1]) == 1 and self.confine is None:
             for mn, fx, fy in sailor[2]:
                 yield self.landing(self.w.by_name[mn], fx, fy), "ferry"
+        if (self.ship is not None and m.name == "VermilionCity" and self.confine is None
+                and abs(x - self.ship[0]) + abs(y - self.ship[1]) == 1):
+            yield ("EXIT", "MAP_OLIVINE_PORT"), "fast ship"
         # HM11 Dig between linked soft-ground spots
         if "DIG_SPOT" in self.abil and self.confine is None:
             for a, b in self.w.dig_pairs:
@@ -1509,6 +1524,27 @@ def cmd_list():
 # --------------------------------------------------------------------------------------------
 # Self-check against results the in-game tests prove
 # --------------------------------------------------------------------------------------------
+def self_check_ship(world, check):
+    """kship_*: the S.S. AQUA opens nothing in Kanto and nobody is stranded by it."""
+    ok = True
+
+    def chk(name, cond, detail=""):
+        nonlocal ok
+        check(name, cond, detail)
+        ok &= bool(cond)
+    chk("kship_shut: no story state before the Hoenn league sails the Fast Ship",
+        not any(run_state(world, n).ship or "MAP_OLIVINE_PORT" in run_state(world, n).exits for n in STATE_NAMES))
+    base = run_state(world, "sevii_late")
+    story = Story(base.story.flags | {SHIP_FLAG}, base.story.vars, base.story.items, base.story.hms)
+    after = search(world, story)
+    chk("kship_voyage: after the league the ship is a way out of Vermilion to Olivine", "MAP_OLIVINE_PORT" in after.exits)
+    chk("kship_voyage: and it adds no Kanto or Sevii map", set(after.maps_reached()) == set(base.maps_reached()))
+    landed = search(world, story, start=SHIP_LANDING)
+    chk("kship_voyage: from the ship's landing place the player can walk on to Vermilion's Pokemon Center",
+        world.by_name["VermilionCity_PokemonCenter_1F"].id in landed.maps_reached())
+    return ok
+
+
 def self_check(world):
     ok = True
 
@@ -1599,6 +1635,7 @@ def self_check(world):
     pp = world.by_name["PowerPlant"].id
     check("closed bypass: the Power Plant is not reached by Surf before the Soul Badge, but is at koga",
           pp not in g3.maps_reached() and pp in run_state(world, "koga").maps_reached())
+    ok &= self_check_ship(world, check)
     ok &= self_check_sevii(world, check)
     ok &= self_check_scripted(world, check)
     ok &= self_check_trapped(world, check)

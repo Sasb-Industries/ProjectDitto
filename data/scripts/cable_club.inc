@@ -298,26 +298,6 @@ CableClub_EventScript_MultiBattleMode::
 	end
 
 CableClub_EventScript_TryEnterColosseum::
-	@ Project Ditto: Lv. 50 or open level
-	message DittoLink_Text_WhichLevel
-	waitmessage
-	multichoice 0, 0, MULTI_LEVEL_MODE, FALSE
-	switch VAR_RESULT
-	case 0, CableClub_EventScript_Level50
-	case 1, CableClub_EventScript_OpenLevel
-	case 2, CableClub_EventScript_AbortLink
-	case MULTI_B_PRESSED, CableClub_EventScript_AbortLink
-	end
-
-CableClub_EventScript_Level50::
-	setvar VAR_0x8008, TRUE
-	goto CableClub_EventScript_ConnectColosseum
-	end
-
-CableClub_EventScript_OpenLevel::
-	setvar VAR_0x8008, FALSE
-CableClub_EventScript_ConnectColosseum::
-	special DittoSetLinkLevelRule
 	call Common_EventScript_SaveGame
 	goto_if_eq VAR_RESULT, 0, CableClub_EventScript_AbortLink
 	message gText_PleaseWaitForLink

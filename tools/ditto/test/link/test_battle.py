@@ -1,5 +1,6 @@
-"""A single battle to the end, Lv. 50, from a Hoenn counter and a Sevii one;
-then an open-level double battle. Level caps are on, with no badges."""
+"""A single battle to the end from a Hoenn counter and a Sevii one, then a double
+battle. No level rule: each Pokemon fights at its own level. Level caps are on,
+with no badges."""
 from linklib import *
 
 L = start("battle")
@@ -16,14 +17,14 @@ def cap(p, value):
     return [L.u(p, mb + 10 + 2 * i, 2) for i in range(3)]
 
 
-def battle(tag, centers, parties, level50, double):
+def battle(tag, centers, parties, double):
     setup(L, centers, parties)
     before = [L.party(p) for p in (0, 1)]
     for p in (0, 1):
         cap(p, 1)
     L.hold("UP", frames=2, gap=20)
     talk(L, tag)
-    choose_colosseum(L, tag, level50, double)
+    choose_colosseum(L, tag, double)
     save_and_wait(L, tag)
     confirm(L, tag)
     enter_battle(L, tag)
@@ -49,8 +50,8 @@ def battle(tag, centers, parties, level50, double):
 
 
 before, levels, outcome = battle("s", [(oldale, UPSTAIRS), (one_island, UPSTAIRS)],
-                                 [[(mewtwo, 80, psychic)], [(magikarp, 40, splash)]], level50=True, double=False)
-L.expect(levels == [50, 50], f"the Lv. 80 Pokemon fought as Lv. 50 on both consoles {levels}")
+                                 [[(mewtwo, 80, psychic)], [(magikarp, 40, splash)]], double=False)
+L.expect(levels == [80, 80], f"the Lv. 80 Pokemon fought as Lv. 80 on both consoles {levels}")
 L.expect(outcome == [1, 2], f"one console won and the other lost {outcome}")
 for p in (0, 1):
     checks = cap(p, 2)
@@ -63,7 +64,7 @@ again = start("battle_double")
 again.failures, L = L.failures, again
 before, levels, outcome = battle("d", [(one_island, UPSTAIRS), (oldale, UPSTAIRS)],
                                  [[(mewtwo, 80, surf), (latios, 80, surf)], [(magikarp, 40, splash), (wurmple, 40, splash)]],
-                                 level50=False, double=True)
-L.expect(levels == [80, 80], f"open level keeps Lv. 80 {levels}")
+                                 double=True)
+L.expect(levels == [80, 80], f"the double battle is at Lv. 80 too {levels}")
 L.expect(outcome == [1, 2], f"the double battle was fought to the end {outcome}")
 finish(L)

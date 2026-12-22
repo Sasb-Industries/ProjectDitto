@@ -494,6 +494,14 @@ def build(crystal_root):
                 stats["Pokemon on default moves (Crystal had none)"] += 1
             if boss and boss.get("all_level"):
                 mon["lvl"] = lvl = target
+            if boss and sp in boss.get("swap", {}) and mon["moves"]:
+                for old, new in boss["swap"][sp].items():
+                    old, new = "MOVE_" + old, "MOVE_" + new
+                    if old not in mon["moves"]:
+                        continue
+                    if new not in dex.legal_moves(sp, lvl) or new in mon["moves"]:
+                        die(f"{c}: {sp} cannot swap {old} for {new}")
+                    mon["moves"] = [new if mv == old else mv for mv in mon["moves"]]
             if boss and "sets" in boss:
                 item, moves = boss["sets"][sp]
                 moves = ["MOVE_" + mv for mv in moves]

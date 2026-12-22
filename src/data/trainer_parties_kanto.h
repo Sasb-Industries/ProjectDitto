@@ -5023,7 +5023,7 @@ static const struct TrainerMonItemCustomMoves sParty_KantoEliteFourAgatha[] = {
     .lvl = 74,
     .species = SPECIES_BANETTE,
     .heldItem = ITEM_LUM_BERRY,
-    .moves = {MOVE_SHADOW_BALL, MOVE_WILL_O_WISP, MOVE_THUNDERBOLT, MOVE_KNOCK_OFF},
+    .moves = {MOVE_SHADOW_BALL, MOVE_WILL_O_WISP, MOVE_BODY_SLAM, MOVE_KNOCK_OFF},
     },
     {
     .iv = 255,
@@ -5048,14 +5048,14 @@ static const struct TrainerMonItemCustomMoves sParty_KantoEliteFourLance[] = {
     .lvl = 74,
     .species = SPECIES_GYARADOS,
     .heldItem = ITEM_NONE,
-    .moves = {MOVE_HYDRO_PUMP, MOVE_DRAGON_DANCE, MOVE_EARTHQUAKE, MOVE_HYPER_BEAM},
+    .moves = {MOVE_HYDRO_PUMP, MOVE_DRAGON_DANCE, MOVE_EARTHQUAKE, MOVE_WATERFALL},
     },
     {
     .iv = 255,
     .lvl = 74,
     .species = SPECIES_AERODACTYL,
     .heldItem = ITEM_NONE,
-    .moves = {MOVE_ROCK_SLIDE, MOVE_EARTHQUAKE, MOVE_AERIAL_ACE, MOVE_HYPER_BEAM},
+    .moves = {MOVE_ROCK_SLIDE, MOVE_EARTHQUAKE, MOVE_AERIAL_ACE, MOVE_STRENGTH},
     },
     {
     .iv = 255,
@@ -5117,7 +5117,7 @@ static const struct TrainerMonItemCustomMoves sParty_KantoLeaderMisty[] = {
     .lvl = 33,
     .species = SPECIES_SEAKING,
     .heldItem = ITEM_LUM_BERRY,
-    .moves = {MOVE_WATER_PULSE, MOVE_HORN_ATTACK, MOVE_FURY_ATTACK, MOVE_SUPERSONIC},
+    .moves = {MOVE_WATERFALL, MOVE_HORN_ATTACK, MOVE_FURY_ATTACK, MOVE_SUPERSONIC},
     },
     {
     .iv = 100,
@@ -5148,7 +5148,7 @@ static const struct TrainerMonItemCustomMoves sParty_KantoLeaderLtSurge[] = {
     .lvl = 39,
     .species = SPECIES_ELECTRODE,
     .heldItem = ITEM_NONE,
-    .moves = {MOVE_SHOCK_WAVE, MOVE_SCREECH, MOVE_ROLLOUT, MOVE_SELF_DESTRUCT},
+    .moves = {MOVE_SHOCK_WAVE, MOVE_SCREECH, MOVE_ROLLOUT, MOVE_THUNDERBOLT},
     },
     {
     .iv = 150,
@@ -5162,7 +5162,7 @@ static const struct TrainerMonItemCustomMoves sParty_KantoLeaderLtSurge[] = {
     .lvl = 40,
     .species = SPECIES_AMPHAROS,
     .heldItem = ITEM_LUM_BERRY,
-    .moves = {MOVE_THUNDER_PUNCH, MOVE_FIRE_PUNCH, MOVE_THUNDER_WAVE, MOVE_COTTON_SPORE},
+    .moves = {MOVE_THUNDERBOLT, MOVE_FIRE_PUNCH, MOVE_THUNDER_WAVE, MOVE_COTTON_SPORE},
     },
     {
     .iv = 150,
@@ -5238,14 +5238,14 @@ static const struct TrainerMonItemCustomMoves sParty_KantoLeaderKoga[] = {
     .lvl = 46,
     .species = SPECIES_MUK,
     .heldItem = ITEM_QUICK_CLAW,
-    .moves = {MOVE_SLUDGE_BOMB, MOVE_TOXIC, MOVE_MINIMIZE, MOVE_THUNDERBOLT},
+    .moves = {MOVE_SLUDGE_BOMB, MOVE_TOXIC, MOVE_MINIMIZE, MOVE_THUNDER_PUNCH},
     },
     {
     .iv = 200,
     .lvl = 47,
     .species = SPECIES_CROBAT,
     .heldItem = ITEM_LUM_BERRY,
-    .moves = {MOVE_AIR_CUTTER, MOVE_BITE, MOVE_CONFUSE_RAY, MOVE_TOXIC},
+    .moves = {MOVE_WING_ATTACK, MOVE_BITE, MOVE_CONFUSE_RAY, MOVE_TOXIC},
     },
     {
     .iv = 200,
@@ -5483,7 +5483,7 @@ static const struct TrainerMonItemCustomMoves sParty_KantoRivalSsAnneCharmander[
     .lvl = 37,
     .species = SPECIES_EXEGGUTOR,
     .heldItem = ITEM_NONE,
-    .moves = {MOVE_EGG_BOMB, MOVE_CONFUSION, MOVE_HYPNOSIS, MOVE_LEECH_SEED},
+    .moves = {MOVE_PSYCHIC, MOVE_CONFUSION, MOVE_HYPNOSIS, MOVE_LEECH_SEED},
     },
     {
     .iv = 150,
@@ -5521,7 +5521,7 @@ static const struct TrainerMonItemCustomMoves sParty_KantoRivalPokemonTowerSquir
     .lvl = 41,
     .species = SPECIES_EXEGGUTOR,
     .heldItem = ITEM_NONE,
-    .moves = {MOVE_EGG_BOMB, MOVE_CONFUSION, MOVE_HYPNOSIS, MOVE_LEECH_SEED},
+    .moves = {MOVE_PSYCHIC, MOVE_CONFUSION, MOVE_HYPNOSIS, MOVE_LEECH_SEED},
     },
     {
     .iv = 170,
@@ -5590,7 +5590,7 @@ static const struct TrainerMonItemCustomMoves sParty_KantoRivalPokemonTowerCharm
     .lvl = 42,
     .species = SPECIES_EXEGGUTOR,
     .heldItem = ITEM_NONE,
-    .moves = {MOVE_EGG_BOMB, MOVE_CONFUSION, MOVE_HYPNOSIS, MOVE_LEECH_SEED},
+    .moves = {MOVE_PSYCHIC, MOVE_CONFUSION, MOVE_HYPNOSIS, MOVE_LEECH_SEED},
     },
     {
     .iv = 170,
@@ -8219,7 +8219,7 @@ static const struct TrainerMonItemCustomMoves sParty_KantoEliteFourAgatha2[] = {
     .lvl = 74,
     .species = SPECIES_BANETTE,
     .heldItem = ITEM_LUM_BERRY,
-    .moves = {MOVE_SHADOW_BALL, MOVE_WILL_O_WISP, MOVE_THUNDERBOLT, MOVE_KNOCK_OFF},
+    .moves = {MOVE_SHADOW_BALL, MOVE_WILL_O_WISP, MOVE_BODY_SLAM, MOVE_KNOCK_OFF},
     },
     {
     .iv = 255,
@@ -8244,14 +8244,14 @@ static const struct TrainerMonItemCustomMoves sParty_KantoEliteFourLance2[] = {
     .lvl = 74,
     .species = SPECIES_GYARADOS,
     .heldItem = ITEM_NONE,
-    .moves = {MOVE_HYDRO_PUMP, MOVE_DRAGON_DANCE, MOVE_EARTHQUAKE, MOVE_HYPER_BEAM},
+    .moves = {MOVE_HYDRO_PUMP, MOVE_DRAGON_DANCE, MOVE_EARTHQUAKE, MOVE_WATERFALL},
     },
     {
     .iv = 255,
     .lvl = 74,
     .species = SPECIES_AERODACTYL,
     .heldItem = ITEM_NONE,
-    .moves = {MOVE_ROCK_SLIDE, MOVE_EARTHQUAKE, MOVE_AERIAL_ACE, MOVE_HYPER_BEAM},
+    .moves = {MOVE_ROCK_SLIDE, MOVE_EARTHQUAKE, MOVE_AERIAL_ACE, MOVE_STRENGTH},
     },
     {
     .iv = 255,

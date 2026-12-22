@@ -1,0 +1,24 @@
+-- The bosses' new moves, read from the enemy party in a real battle: one from each importer.
+MAX_FRAMES = 60 * 60 * 20
+
+test(function()
+    newgame()
+    local S = C.MOVE_SPLASH
+    kbosParty("misty", C.TRAINER_KANTO_LEADER_MISTY, {
+        [1] = {C.SPECIES_SEAKING, {C.MOVE_WATERFALL, C.MOVE_HORN_ATTACK, C.MOVE_FURY_ATTACK, C.MOVE_SUPERSONIC}},
+    })
+    kbosParty("surge", C.TRAINER_KANTO_LEADER_LT_SURGE, {
+        [1] = {C.SPECIES_ELECTRODE, {C.MOVE_SHOCK_WAVE, C.MOVE_SCREECH, C.MOVE_ROLLOUT, C.MOVE_THUNDERBOLT}},
+        [3] = {C.SPECIES_AMPHAROS, {C.MOVE_THUNDERBOLT, C.MOVE_FIRE_PUNCH, C.MOVE_THUNDER_WAVE, C.MOVE_COTTON_SPORE}},
+    })
+    kbosParty("clair", kjtId("TRAINER_JOHTO_CLAIR1"), {
+        [1] = {C.SPECIES_DRAGONITE, {C.MOVE_THUNDER_WAVE, C.MOVE_DRAGON_CLAW, C.MOVE_SLAM, C.MOVE_DRAGON_BREATH}},
+    })
+    kbosParty("tate_liza", C.TRAINER_TATE_AND_LIZA_1, {
+        [4] = {C.SPECIES_SOLROCK, {C.MOVE_SUNNY_DAY, C.MOVE_ROCK_SLIDE, C.MOVE_PSYCHIC, C.MOVE_FLAMETHROWER}},
+    })
+    kbosParty("steven", C.TRAINER_STEVEN, {
+        [3] = {C.SPECIES_AGGRON, {C.MOVE_IRON_TAIL, C.MOVE_EARTHQUAKE, C.MOVE_SOLAR_BEAM, C.MOVE_DRAGON_CLAW}},
+        [5] = {C.SPECIES_ARMALDO, {C.MOVE_ROCK_SLIDE, C.MOVE_ANCIENT_POWER, C.MOVE_AERIAL_ACE, C.MOVE_SLASH}},
+    })
+end)

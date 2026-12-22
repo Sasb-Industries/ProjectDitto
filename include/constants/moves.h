@@ -357,8 +357,13 @@
 #define MOVE_DOOM_DESIRE 353
 #define MOVE_PSYCHO_BOOST 354
 #define MOVE_ROCK_CLIMB 355 // Project Ditto: HM10, a Gen 4 move (a decided exception to the Gen 1-3 rule)
+#define MOVE_MOONBLAST 356 // Project Ditto: Fairy move (Gen 6 numbers)
+#define MOVE_DAZZLING_GLEAM 357 // Project Ditto: Fairy move (Gen 6 numbers)
+#define MOVE_PLAY_ROUGH 358 // Project Ditto: Fairy move (Gen 6 numbers)
+#define MOVE_FAIRY_WIND 359 // Project Ditto: Fairy move (Gen 6 numbers)
+#define MOVE_DRAINING_KISS 360 // Project Ditto: Fairy move (Gen 6 numbers)
 
-#define MOVES_COUNT 356
+#define MOVES_COUNT 361
 
 // Used for checks for moves affected by Disable, Mimic, etc.
 #define MOVE_UNAVAILABLE 0xFFFF

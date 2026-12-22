@@ -77,7 +77,8 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "FastShipCabins_NNW_NNE_NE_FastShipLazySailorScript",
-      "flag": "FLAG_JOHTO_HIDE_FAST_SHIP_CABINS_NNW_NNE_NE_SAILOR"
+      "flag": "FLAG_JOHTO_HIDE_FAST_SHIP_CABINS_NNW_NNE_NE_SAILOR",
+      "local_id": "LOCALID_SHIP_LAZY_SAILOR"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_GENTLEMAN",

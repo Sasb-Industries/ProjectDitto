@@ -21,13 +21,14 @@ DayCare_ManScript_Inside::
 	faceplayer
 	goto_if_set FLAG_JOHTO_STORY_GOT_ODD_EGG, DayCare_EventScript_ManAlreadyGaveOddEgg
 	msgbox DayCare_Text_GiveOddEgg, MSGBOX_DEFAULT
-	specialvar VAR_RESULT, CalculatePlayerPartyCount
-	goto_if_eq VAR_RESULT, PARTY_SIZE, DayCare_EventScript_PartyFull
+	specialvar VAR_RESULT, DittoHasRoomForEgg
+	goto_if_eq VAR_RESULT, FALSE, DayCare_EventScript_PartyFull
 	special GiveOddEgg
 	message DayCare_Text_GotOddEgg
 	playfanfare MUS_OBTAIN_ITEM
 	waitfanfare
 	waitbuttonpress
+	call DittoIncubator_EventScript_TellWhereSent
 	msgbox DayCare_Text_DescribeOddEgg, MSGBOX_DEFAULT
 	setflag FLAG_JOHTO_STORY_GOT_ODD_EGG
 	release

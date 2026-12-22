@@ -68,7 +68,9 @@
     F(CURSE) \
     F(ZAP_CANNON) \
     F(SWEET_SCENT) \
-    F(DETECT)
+    F(DETECT) \
+    F(DAZZLING_GLEAM) \
+    F(PLAY_ROUGH)
 
 #define FOREACH_HM(F) \
     F(CUT) \

@@ -129,3 +129,5 @@ Every TM is sold in exactly one shop (checked by `--shops`). Prices are Emerald'
 | 59 | ZAP CANNON | 5500 | BlackthornMart |  |
 | 60 | SWEET SCENT | 2000 | VioletMart |  |
 | 61 | DETECT | 3000 | SaffronCity_Mart |  |
+| 62 | DAZZLING GLEAM | 3000 | EcruteakMart |  |
+| 63 | PLAY ROUGH | 3000 | FuchsiaCity_Mart |  |

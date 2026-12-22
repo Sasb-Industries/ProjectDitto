@@ -441,5 +441,7 @@ const u32 *const gItemIconTable[ITEMS_COUNT + 1][2] =
     [ITEM_TM59] = {gItemIcon_TM, gItemIconPalette_ElectricTMHM},
     [ITEM_TM60] = {gItemIcon_TM, gItemIconPalette_NormalTMHM},
     [ITEM_TM61] = {gItemIcon_TM, gItemIconPalette_FightingTMHM},
+    [ITEM_TM62] = {gItemIcon_TM, gItemIconPalette_FairyTMHM},
+    [ITEM_TM63] = {gItemIcon_TM, gItemIconPalette_FairyTMHM},
     [ITEMS_COUNT] = {gItemIcon_ReturnToFieldArrow, gItemIconPalette_ReturnToFieldArrow},
 };

@@ -73,12 +73,31 @@ def search(w, storm=True):
     return s
 
 
+def self_check(w):
+    """kship_*: the Fast Ship (Johto to Kanto, after the HOENN LEAGUE) cannot be a way round the storm."""
+    ship = [m.name for m in w.maps.values() if m.name.startswith("FastShip")]
+    into = [(m.name, wp["dest_map"]) for m in w.maps.values() for wp in m.warps
+            if "FAST_SHIP" in str(wp.get("dest_map", "")) or "OLIVINE" in str(wp.get("dest_map", ""))]
+    scripts = [(REPO / "data/maps" / n / "scripts.inc").read_text() for n in ("OlivinePort", "VermilionCity")]
+    checks = [
+        ("kship_shut: no Hoenn map is the ship or leads to it", not ship and not into),
+        ("kship_shut: both ports ask for the beaten Hoenn league, which comes after the return",
+         all("FLAG_SYS_GAME_CLEAR" in s for s in scripts)),
+    ]
+    for name, cond in checks:
+        print(("ok   " if cond else "FAIL ") + name)
+    return all(c for _, c in checks)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--open", action="store_true")
     ap.add_argument("--reach")
+    ap.add_argument("--self-check", action="store_true")
     args = ap.parse_args()
     w = HoennWorld()
+    if args.self_check:
+        sys.exit(0 if self_check(w) else 1)
     s = search(w, storm=not args.open)
     reached = {w.maps[i].name for i in s.maps_reached()}
     if args.reach:

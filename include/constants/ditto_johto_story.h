@@ -407,4 +407,15 @@
 // Sasha's answers of 2026-12-21 use 426 of this range (the Kanto story block is full).
 #define FLAG_DITTO_SECOND_FOSSIL        JOHTO_STORY_FLAG(426) // Pewter's scientist gave the other Mt. Moon fossil
 
+// ---- The Fast Ship S.S. AQUA (flags 590-604, var 86); src Crystal maps/FastShip*.asm ----
+#define FLAG_JOHTO_SHIP_FIRST_TIME               JOHTO_STORY_FLAG(590) // the first voyage is over
+#define FLAG_JOHTO_SHIP_HAS_ARRIVED              JOHTO_STORY_FLAG(591)
+#define FLAG_JOHTO_SHIP_DESTINATION_OLIVINE      JOHTO_STORY_FLAG(592)
+#define FLAG_JOHTO_SHIP_FOUND_GIRL               JOHTO_STORY_FLAG(593)
+#define FLAG_JOHTO_SHIP_LAZY_SAILOR              JOHTO_STORY_FLAG(594) // SAILOR STANLY is beaten
+#define FLAG_JOHTO_SHIP_INFORMED_LAZY_SAILOR     JOHTO_STORY_FLAG(595)
+#define FLAG_JOHTO_SHIP_GOT_METAL_COAT           JOHTO_STORY_FLAG(596)
+// 1: just boarded; 2: the grandfather will run into the player; 3, 4: leaving the ship at Olivine, Vermilion
+#define VAR_JOHTO_SHIP_SCENE                     JOHTO_STORY_VAR(86)
+
 #endif // GUARD_CONSTANTS_DITTO_JOHTO_STORY_H
