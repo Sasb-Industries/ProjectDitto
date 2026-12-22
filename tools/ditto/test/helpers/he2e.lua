@@ -170,3 +170,34 @@ function he2eSwap(a, b)
         emu:write32(p + a * 100 + i, y); emu:write32(p + b * 100 + i, x)
     end
 end
+
+-- khrRun for double and multi battles: keeps both of the player's side (battlers 0 and 2, 0x58 bytes
+-- each) alive and in PP, so no switch screen comes up. Test aid.
+function he2eDouble(limit, yes)
+    local battles, inb, calm = 0, false, 0
+    for _ = 1, limit or 3000 do
+        if (emu:read32(SYM.gMain + 4) & ~1) == (sym("CB2_UpdatePartyMenu") & ~1) and inb then
+            -- a Pokemon fainted: pick the next one down
+            hold(KEY.DOWN, 4); wait(16); hold(KEY.A, 4); wait(24); hold(KEY.A, 4); wait(60)
+        elseif ktrInBattle() then
+            if not inb then inb = true; battles = battles + 1 end
+            for _, k in ipairs({0, 2}) do
+                local m = sym("gBattleMons") + k * 0x58
+                emu:write8(m + 0x24, 30)
+                if emu:read16(m + 0x28) > 0 then emu:write16(m + 0x28, emu:read16(m + 0x2C)) end
+            end
+            hold(KEY.A, 4); wait(14); calm = 0
+        else
+            inb = false
+            if hascontrol() then
+                calm = calm + 1
+                if calm >= 3 then return battles end
+                wait(20)
+            else
+                calm = 0; hold(yes and KEY.A or KEY.B, 4); wait(14)
+            end
+        end
+    end
+    shot("he2e_double_stuck")
+    error("never got control back")
+end
