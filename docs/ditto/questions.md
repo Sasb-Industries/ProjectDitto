@@ -16,7 +16,7 @@ Questions 29-88 are answered or tabled; the answers are in design.md. Read as ag
 **Bring up again BEFORE Sasha starts the real playthrough:**
 
 79. Navel Rock: who or what is there. Sasha will say when ready to discuss it.
-80. Moves after the physical/special split. Sasha wants Mudkip's, Totodile's and Bulbasaur's families to keep moves as good as the originals meant them to have: their Water moves and Razor Leaf now use the weaker attack stat. To discuss, not decided. Bring a list of every family with this problem and options (their level-up moves, their stats, or the moves themselves).
+80. Moves after the physical/special split. Sasha wants Mudkip's, Totodile's and Bulbasaur's families to keep moves as good as the originals meant them to have: their Water moves and Razor Leaf now use the weaker attack stat. To discuss, not decided. The list and options are in [split_moves.md](split_moves.md); note that the Water starters lost nothing, because Water moves already used Special Attack in Gen 3.
 
 **Tabled, no hurry:** 76, the game's name at 1.0 (none yet).
 
