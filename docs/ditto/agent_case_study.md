@@ -130,7 +130,11 @@ One row per task. "First pass" means merged without the lead changing the worker
 | BT | Sonnet, low | S3 | Johto's Battle Tower leads to Emerald's | 38 | $1.79 | yes | none | merged |
 | MM | Sonnet, low | S4 | Moonlight field move and Mew's trail | 75 | $3.42 | yes | two list conflicts at the merge | merged |
 | AU | Sonnet, low | S2 | Audit of the story between regions | 12 | $0.60 | yes | none | the lead wrote the 21 lines from it |
-| TT | Sonnet, low | S4 | Trainer Tower | 83 so far | $4.30 so far | yes | sent back once: three of four modes had not been climbed | merged; the tests prove the flow, not the difficulty |
+| TT | Sonnet, low | S4 | Trainer Tower | 99 | $4.67 | yes | sent back once: three of four modes had not been climbed | merged; the tests prove the flow, not the difficulty |
+| TH | Sonnet, low | S4 | The story thread's 21 lines, placed and tested | 69 | $4.79 | yes | one older station test; the lead added a 22nd line | merged; moved DIG to the badge that gates it |
+| SG | Sonnet, low | S4 | Kanto's Safari Game, BAIT and ROCK | 58 | $2.73 | yes | none; it committed conflict markers once and fixed them itself | merged |
+| RB | Sonnet, low | S4 | `make release`, pocket count, save-layout checker | 57 | $3.27 | yes | lead added spare TM and ball slots | merged; found a contest crash |
+| MF | Sonnet, low | S3 | Learnsets against a source, trainer move checker | 36 | $1.23 | yes | none | merged; 47 of the Rock Climb entries written from memory were wrong |
 
 Costs from 2026-12-21 on were filled in on 2026-12-22 from the transcripts with `tools/ditto/lead/agent_cost.py`, which reproduces the first night's figures exactly; for those rows Calls counts model calls, for the earlier ones tool calls. Every agent, the lead and the totals per day are in [agent_costs.md](agent_costs.md). The lead stopped measuring on 2026-12-20 and wrote "n/m", later token counts, without saying so to Sasha; nothing had prevented it.
 

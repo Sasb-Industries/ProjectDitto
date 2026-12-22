@@ -7,8 +7,8 @@ Written by `tools/ditto/lead/agent_cost.py`; re-run it after every batch, do not
 | 2026-12-19 | $21.81 | $73.67 | 23% |
 | 2026-12-20 | $49.62 | $189.74 | 21% |
 | 2026-12-21 | $37.42 | $84.76 | 31% |
-| 2026-12-22 | $58.40 | $203.49 | 22% |
-| **All** | $167.25 | $551.66 | 23% |
+| 2026-12-22 | $62.33 | $210.77 | 23% |
+| **All** | $171.18 | $558.94 | 23% |
 
 | Who | Model | Calls | Cost |
 |---|---|---|---|
@@ -16,10 +16,10 @@ Written by `tools/ditto/lead/agent_cost.py`; re-run it after every batch, do not
 | Agents | haiku-5-5 | 5 | $0.01 |
 | Agents | opus-5-5 | 2112 | $143.95 |
 | Agents | sonnet-5-5 | 4824 | $187.54 |
-| Agents | sonnet-5-6 | 4246 | $203.49 |
+| Agents | sonnet-5-6 | 4385 | $210.77 |
 | Lead | fable-5-2 | 538 | $101.53 |
 | Lead | opus-5-5 | 167 | $13.61 |
-| Lead | opus-5-6 | 419 | $52.11 |
+| Lead | opus-5-6 | 462 | $56.04 |
 
 | Started | Agent | Model | Calls | Cost | Id |
 |---|---|---|---|---|---|
@@ -138,12 +138,13 @@ Written by `tools/ditto/lead/agent_cost.py`; re-run it after every batch, do not
 | 2026-12-22 15:13 | Jirachi and the seven wishes | sonnet-5-6 | 85 | $4.65 | a79048d77 |
 | 2026-12-22 15:13 | Latios and Latias on the Hoenn return | sonnet-5-6 | 31 | $1.42 | a9243c9eb |
 | 2026-12-22 15:13 | The Fast Ship, Olivine to Vermilion | sonnet-5-6 | 43 | $2.53 | a03854d76 |
-| 2026-12-22 15:29 | Trainer Tower timed challenge | sonnet-5-6 | 83 | $4.30 | a52e0eb06 |
+| 2026-12-22 15:29 | Trainer Tower timed challenge | sonnet-5-6 | 99 | $4.67 | a52e0eb06 |
 | 2026-12-22 15:30 | Evolve by level instead of friendship | sonnet-5-6 | 29 | $1.07 | a8346321e |
 | 2026-12-22 15:36 | Johto's Battle Tower leads to Emerald's | sonnet-5-6 | 38 | $1.79 | a87c6db74 |
 | 2026-12-22 15:38 | Moonlight field move and Mew's trail | sonnet-5-6 | 75 | $3.42 | a0ae81240 |
 | 2026-12-22 15:39 | Leftover quality-of-life items | sonnet-5-6 | 57 | $2.31 | ab8feb156 |
 | 2026-12-22 15:53 | Audit the story thread between regions | sonnet-5-6 | 12 | $0.60 | a3964e723 |
-| 2026-12-22 15:56 | Place the story thread's lines | sonnet-5-6 | 39 | $2.06 | a3d8d58b8 |
-| 2026-12-22 15:58 | Kanto's Safari Game | sonnet-5-6 | 32 | $1.70 | a54204c82 |
-| 2026-12-22 15:58 | Playable build without test aids | sonnet-5-6 | 26 | $1.35 | aedeb11ff |
+| 2026-12-22 15:56 | Place the story thread's lines | sonnet-5-6 | 69 | $4.79 | a3d8d58b8 |
+| 2026-12-22 15:58 | Kanto's Safari Game | sonnet-5-6 | 58 | $2.73 | a54204c82 |
+| 2026-12-22 15:58 | Playable build without test aids | sonnet-5-6 | 57 | $3.27 | aedeb11ff |
+| 2026-12-22 16:41 | Check learnsets and trainer moves | sonnet-5-6 | 36 | $1.23 | ad945860a |
