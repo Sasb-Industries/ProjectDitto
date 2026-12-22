@@ -65,12 +65,10 @@ test(function()
             if cb2() == (sym("CB2_Overworld") & ~1) then was = false end
             if stop() then return true end
             if not ktrInBattle() and was == false then boost() end
+            -- no move ever runs out of PP (gBattleMons[0].pp): the tower's upkeep is under test, not the fights
+            if ktrInBattle() then for m = 0, 3 do emu:write8(sym("gBattleMons") + 0x24 + m, 10) end end
             if cb2() == (sym("CB2_UpdatePartyMenu") & ~1) then
                 press(KEY.DOWN, 1, 30); tap(KEY.A, 40)    -- the next one, SEND OUT
-            end
-            -- A move out of PP: now and then back out and pick the second move instead.
-            if ktrInBattle() and i % 120 == 0 then
-                tap(KEY.B, 40); tap(KEY.A, 40); press(KEY.DOWN, 1, 30); tap(KEY.A, 40)
             end
             tap(KEY.A, 24)
         end
