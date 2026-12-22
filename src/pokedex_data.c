@@ -139,9 +139,9 @@ static const u8 sText_FirstStage[] = _("First stage");
 static const u8 sText_EvoLv[] = _("Lv ");
 static const u8 sText_EvoUse[] = _("Use ");
 static const u8 sText_EvoFriend[] = _("Level up with high friendship");
-// EVO_FRIENDSHIP_DAY and _NIGHT split the clock at noon (src/pokemon.c)
-static const u8 sText_EvoFriendDay[] = _("High friendship, noon to midnight");
-static const u8 sText_EvoFriendNight[] = _("High friendship, midnight to noon");
+// EVO_FRIENDSHIP_DAY and _NIGHT follow GetTimeOfDay (src/day_night.c)
+static const u8 sText_EvoFriendDay[] = _("High friendship, 4 AM to 6 PM");
+static const u8 sText_EvoFriendNight[] = _("High friendship, 6 PM to 4 AM");
 static const u8 sText_EvoAtkHigher[] = _(", ATTACK above DEFENSE");
 static const u8 sText_EvoAtkEqual[] = _(", ATTACK equal to DEFENSE");
 static const u8 sText_EvoAtkLower[] = _(", ATTACK below DEFENSE");
