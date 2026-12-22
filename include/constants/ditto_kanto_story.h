@@ -167,6 +167,19 @@
 #define FLAG_KANTO_VISITED_FIVE_ISLAND      KANTO_STORY_FLAG(415)
 #define FLAG_KANTO_VISITED_SIX_ISLAND       KANTO_STORY_FLAG(416)
 #define FLAG_KANTO_VISITED_SEVEN_ISLAND     KANTO_STORY_FLAG(417)
+// ---- Sevii Islands 4-7 (446-475) ----
+#define FLAG_KANTO_STORY_FOUR_ISLAND_RIVAL         KANTO_STORY_FLAG(446) // the rival's Four Island scene is over
+#define FLAG_KANTO_STORY_SIX_ISLAND_RIVAL          KANTO_STORY_FLAG(447) // the rival's Six Island scene is over
+#define FLAG_KANTO_STORY_LEARNED_YES_NAH_CHANSEY   KANTO_STORY_FLAG(448) // the thief gave away the warehouse's second password
+#define FLAG_KANTO_STORY_CUT_RUIN_VALLEY_DOOR      KANTO_STORY_FLAG(449) // Dotted Hole is open
+#define FLAG_KANTO_STORY_RECOVERED_SAPPHIRE        KANTO_STORY_FLAG(450) // GIDEON handed over the SAPPHIRE (CELIO reads it)
+#define FLAG_KANTO_STORY_UNLOCKED_TANOBY           KANTO_STORY_FLAG(451) // the Tanoby Key is solved (FireRed's FLAG_SYS_UNLOCKED_TANOBY_RUINS)
+// Set by the Sevii 1-3 side when CELIO's machine is finished (FireRed's FLAG_SYS_CAN_LINK_WITH_RS).
+#ifndef FLAG_KANTO_STORY_SEVII_QUEST_DONE
+#define FLAG_KANTO_STORY_SEVII_QUEST_DONE KANTO_STORY_FLAG(330)
+#endif
+// SELPHY's requested species: an Emerald var nothing else uses.
+#define VAR_RESORT_GORGEOUS_REQUEST                VAR_UNUSED_0x40F7
 
 // Saved vars, from the 64 at DITTO_VARS_START. Kanto's hand scripts own the first 32.
 // ---- Shared (0-3) ----

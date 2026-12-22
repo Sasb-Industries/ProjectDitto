@@ -56,6 +56,8 @@ static void SootopolisGymIcePerStepCallback(u8);
 static void CrackedFloorPerStepCallback(u8);
 static void Task_MuddySlope(u8);
 
+static void DittoIcefallPerStepCallback(u8);
+
 static const TaskFunc sPerStepCallbacks[] =
 {
     [STEP_CB_DUMMY]             = DummyPerStepCallback,
@@ -65,7 +67,8 @@ static const TaskFunc sPerStepCallbacks[] =
     [STEP_CB_SOOTOPOLIS_ICE]    = SootopolisGymIcePerStepCallback,
     [STEP_CB_TRUCK]             = EndTruckSequence,
     [STEP_CB_SECRET_BASE]       = SecretBasePerStepCallback,
-    [STEP_CB_CRACKED_FLOOR]     = CrackedFloorPerStepCallback
+    [STEP_CB_CRACKED_FLOOR]     = CrackedFloorPerStepCallback,
+    [STEP_CB_DITTO_ICEFALL]     = DittoIcefallPerStepCallback
 };
 
 // Each array has 4 pairs of data, each pair representing two metatiles of a log and their relative position.
@@ -953,5 +956,80 @@ static void Task_MuddySlope(u8 taskId)
             data[i + SLOPE_Y] -= cameraOffsetY;
             SetMuddySlopeMetatile(&data[i + SLOPE_TIME], data[i + SLOPE_X], data[i + SLOPE_Y]);
         }
+    }
+}
+
+// Project Ditto: FireRed's Icefall Cave ice. Thin ice cracks when stepped on and cracked ice breaks,
+// which sets VAR_TEMP_1 so the map's frame script drops the player to B1F. Temporary flags 1-9 remember
+// what has cracked until the map is left (FireRed's metatile ids carry over to the Kanto tileset).
+#define METATILE_DittoIcefall_Cracked 0x35A
+#define METATILE_DittoIcefall_Hole    0x35B
+
+static const u8 sDittoIcefallCoords[][2] =
+{
+    {8, 3}, {10, 5}, {15, 5}, {8, 9}, {9, 9}, {16, 9}, {8, 10}, {9, 10}, {8, 14},
+};
+
+void DittoSetIcefallCrackedIce(void)
+{
+    u32 i;
+
+    for (i = 0; i < ARRAY_COUNT(sDittoIcefallCoords); i++)
+    {
+        if (FlagGet(i + 1))
+            MapGridSetMetatileIdAt(sDittoIcefallCoords[i][0] + MAP_OFFSET, sDittoIcefallCoords[i][1] + MAP_OFFSET,
+                                   METATILE_DittoIcefall_Cracked);
+    }
+}
+
+static void DittoIcefallPerStepCallback(u8 taskId)
+{
+    s16 x, y;
+    u32 i;
+    s16 *data = gTasks[taskId].data;
+    // data: [1] state, [2..3] previous position, [4..5] ice tile, [6] delay
+
+    PlayerGetDestCoords(&x, &y);
+    switch (data[1])
+    {
+    case 0:
+        data[2] = x;
+        data[3] = y;
+        data[1] = 1;
+        break;
+    case 1:
+        if (x == data[2] && y == data[3])
+            return;
+        data[2] = data[4] = x;
+        data[3] = data[5] = y;
+        data[6] = 4;
+        if (MetatileBehavior_IsThinIce(MapGridGetMetatileBehaviorAt(x, y)))
+        {
+            for (i = 0; i < ARRAY_COUNT(sDittoIcefallCoords); i++)
+            {
+                if (sDittoIcefallCoords[i][0] + MAP_OFFSET == x && sDittoIcefallCoords[i][1] + MAP_OFFSET == y)
+                    FlagSet(i + 1);
+            }
+            data[1] = 2;
+        }
+        else if (MetatileBehavior_IsCrackedIce(MapGridGetMetatileBehaviorAt(x, y)))
+        {
+            data[1] = 3;
+        }
+        break;
+    case 2:
+    case 3:
+        if (data[6] != 0)
+        {
+            data[6]--;
+            return;
+        }
+        PlaySE(data[1] == 2 ? SE_ICE_CRACK : SE_ICE_BREAK);
+        MapGridSetMetatileIdAt(data[4], data[5], data[1] == 2 ? METATILE_DittoIcefall_Cracked : METATILE_DittoIcefall_Hole);
+        CurrentMapDrawMetatileAt(data[4], data[5]);
+        if (data[1] == 3)
+            VarSet(VAR_TEMP_1, 1);
+        data[1] = 1;
+        break;
     }
 }

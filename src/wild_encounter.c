@@ -21,6 +21,7 @@
 #include "tv.h"
 #include "wild_encounter.h"
 #include "ditto_bug_contest.h"
+#include "ditto_sevii_late.h"
 #include "constants/abilities.h"
 #include "constants/game_stat.h"
 #include "constants/items.h"
@@ -505,6 +506,16 @@ static bool8 TryGenerateWildMon(const struct WildPokemonInfo *wildMonInfo, u8 ar
     if (gMapHeader.mapLayoutId != LAYOUT_BATTLE_FRONTIER_BATTLE_PIKE_ROOM_WILD_MONS && flags & WILD_CHECK_KEEN_EYE && !IsAbilityAllowingEncounter(level))
         return FALSE;
 
+    // Project Ditto: the Tanoby chambers give their own Unown letters, as in FireRed.
+    if (area == WILD_AREA_LAND && wildMonInfo->wildPokemon[wildMonIndex].species == SPECIES_UNOWN
+     && DittoUnownLetterForSlot(wildMonIndex) != 0)
+    {
+        ZeroEnemyPartyMons();
+        CreateMonWithGenderNatureLetter(&gEnemyParty[0], SPECIES_UNOWN, level, USE_RANDOM_IVS, MON_GENDERLESS,
+                                        PickWildMonNature(), DittoUnownLetterForSlot(wildMonIndex));
+        return TRUE;
+    }
+
     CreateWildMon(wildMonInfo->wildPokemon[wildMonIndex].species, level);
     return TRUE;
 }
@@ -611,7 +622,7 @@ bool8 StandardWildEncounter(u16 curMetatileBehavior, u16 prevMetatileBehavior)
     if (DittoUnownEncountersBlocked())
         return FALSE;
 
-    if (sWildEncountersDisabled == TRUE)
+    if (sWildEncountersDisabled == TRUE || DittoTanobyLocked())
         return FALSE;
 
     // Project Ditto: in the Bug-Catching Contest the grass has Crystal's contest table.
@@ -778,6 +789,8 @@ bool8 SweetScentWildEncounter(void)
         return FALSE;
 
     PlayerGetDestCoords(&x, &y);
+    if (DittoTanobyLocked())
+        return FALSE;
     if (DittoBugContestActive()) // Project Ditto: Sweet Scent draws a contest Pokemon
     {
         u16 species;
