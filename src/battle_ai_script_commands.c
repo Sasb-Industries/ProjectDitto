@@ -1,4 +1,5 @@
 #include "global.h"
+#include "ditto_safari.h"
 #include "battle.h"
 #include "battle_anim.h"
 #include "battle_ai_script_commands.h"
@@ -2025,7 +2026,17 @@ static void Cmd_flee(void)
 
 static void Cmd_if_random_safari_flee(void)
 {
-    u8 safariFleeRate = gBattleStruct->safariEscapeFactor * 5; // Safari flee rate, from 0-20.
+    u8 safariFleeRate = gBattleStruct->safariEscapeFactor; // Safari flee rate, from 0-20.
+
+    if (IsDittoKantoSafari())
+    {
+        // FireRed: ROCK doubles the chance to flee, BAIT quarters it.
+        if (gBattleStruct->safariGoNearCounter != 0)
+            safariFleeRate = min(safariFleeRate * 2, 20);
+        else if (gBattleStruct->safariPkblThrowCounter != 0)
+            safariFleeRate = max(safariFleeRate / 4, 1);
+    }
+    safariFleeRate *= 5;
 
     if ((u8)(Random() % 100) < safariFleeRate)
         gAIScriptPtr = T1_READ_PTR(gAIScriptPtr + 1);

@@ -383,7 +383,12 @@
 #define STRINGID_SILPHSCOPEUNVEILED         383
 #define STRINGID_GHOSTWASMAROWAK            384
 
-#define BATTLESTRINGS_COUNT                 385
+#define STRINGID_THREWBAIT                    385
+#define STRINGID_THREWROCK                    386
+#define STRINGID_PKMNANGRY                    387
+#define STRINGID_PKMNEATING                   388
+
+#define BATTLESTRINGS_COUNT                 389
 
 // This is the string id that gBattleStringsTable starts with.
 // String ids before this (e.g. STRINGID_INTROMSG) are not in the table,
@@ -602,6 +607,11 @@
 #define B_MSG_REF_OPPONENT_WON       6
 #define B_MSG_REF_DRAW               7
 #define B_MSG_REF_COMMENCE_BATTLE    8
+
+// gSafariReactionStringIds
+#define B_MSG_MON_WATCHING 0
+#define B_MSG_MON_ANGRY    1
+#define B_MSG_MON_EATING   2
 
 #define NUM_TRAPPING_MOVES 6
 
