@@ -318,6 +318,8 @@
 // The GS BALL and CELEBI chain. 0 no GS BALL yet, 1 the BALL was handed out at Goldenrod, 2 KURT is checking it,
 // 3 KURT ran out to AZALEA to give it back, 4 returned: the forest is restless, 5 the shrine took it.
 #define VAR_JOHTO_CELEBI_CHAIN                   JOHTO_STORY_VAR(59)
+// Set only by catching CELEBI. Lost, it waits at the shrine again after the Hoenn league (decided by Sasha).
+#define FLAG_JOHTO_STORY_CAUGHT_CELEBI           JOHTO_STORY_FLAG(360)
 // Set when KURT takes the BALL; ClearDailyFlags clears it when the in-game day changes (no save space).
 #define FLAG_DITTO_KURT_CHECKING_GS_BALL         FLAG_UNUSED_0x953
 

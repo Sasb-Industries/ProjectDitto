@@ -749,13 +749,14 @@ IlexForest_Text_Text_HeadbuttOutro:
 	.string "sleeping POKéMON fall out.$"
 
 @ ---- Area 9: the shrine takes the GS BALL (Crystal's IlexForestShrineScript). A short scene from the past (new,
-@ route.md), then CELEBI, Lv 74. Everything is settled before the battle, so however it ends CELEBI is gone,
-@ as HO-OH and LUGIA are.
+@ route.md), then CELEBI, Lv 75 (static levels are multiples of 5). The GS BALL is spent whatever happens.
+@ If CELEBI was not caught, the shrine brings it back once the Hoenn league is beaten.
 .set IlexForest_Obj_Kurt, 6
 .set IlexForest_Obj_Lass, 7
 
 IlexForest_ShrineScript::
 	lockall
+	goto_if_eq VAR_JOHTO_CELEBI_CHAIN, 5, IlexForest_Shrine_Again
 	goto_if_ne VAR_JOHTO_CELEBI_CHAIN, 4, IlexForest_Shrine_Quiet
 	checkitem ITEM_GS_BALL
 	goto_if_eq VAR_RESULT, FALSE, IlexForest_Shrine_Quiet
@@ -786,10 +787,11 @@ IlexForest_ShrineScript::
 	playmoncry SPECIES_CELEBI, CRY_MODE_ENCOUNTER
 	delay 15
 	waitmoncry
-	setwildbattle SPECIES_CELEBI, 74
+	setwildbattle SPECIES_CELEBI, 75
 	dowildbattle
 	specialvar VAR_RESULT, GetBattleOutcome
 	goto_if_ne VAR_RESULT, B_OUTCOME_CAUGHT, IlexForest_Shrine_Leave
+	setflag FLAG_JOHTO_STORY_CAUGHT_CELEBI
 	clearflag FLAG_JOHTO_HIDE_ILEX_FOREST_KURT
 	addobject IlexForest_Obj_Kurt
 	applymovement IlexForest_Obj_Kurt, IlexForest_Movement_KurtUp
@@ -800,6 +802,22 @@ IlexForest_ShrineScript::
 	waitmovement 0
 	removeobject IlexForest_Obj_Kurt
 	setflag FLAG_JOHTO_HIDE_ILEX_FOREST_KURT
+	releaseall
+	end
+
+IlexForest_Shrine_Again::
+	goto_if_set FLAG_JOHTO_STORY_CAUGHT_CELEBI, IlexForest_Shrine_Quiet
+	goto_if_unset FLAG_SYS_GAME_CLEAR, IlexForest_Shrine_Quiet
+	msgbox IlexForest_Text_ShrineStirs, MSGBOX_DEFAULT
+	closemessage
+	playmoncry SPECIES_CELEBI, CRY_MODE_ENCOUNTER
+	delay 15
+	waitmoncry
+	setwildbattle SPECIES_CELEBI, 75
+	dowildbattle
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_ne VAR_RESULT, B_OUTCOME_CAUGHT, IlexForest_Shrine_Leave
+	setflag FLAG_JOHTO_STORY_CAUGHT_CELEBI
 	releaseall
 	end
 
@@ -843,6 +861,11 @@ IlexForest_Text_ShrineHole:
 	.string "It's a hole. It looks like the GS BALL\n"
 	.string "would fit inside it.\p"
 	.string "Want to put the GS BALL here?$"
+
+@ Project Ditto: NEW LINE for Sasha's review
+IlexForest_Text_ShrineStirs:
+	.string "ILEX FOREST SHRINE…\p"
+	.string "The SHRINE is stirring again!$"
 
 IlexForest_Text_InsertGsBall:
 	.string "{PLAYER} put in the GS BALL.$"
