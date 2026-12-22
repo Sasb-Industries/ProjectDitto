@@ -20,6 +20,9 @@ function kretStart(kbadges, noJohto8)
     giveitem(C.ITEM_HM10)
     setvar(C.VAR_KANTO_STARTER, C.KANTO_STARTER_BULBASAUR)
     ktrSetBattleStyle()
+    local sb2 = emu:read32(SYM.gSaveBlock2Ptr) -- battle scene off and fast text, to keep tests short
+    emu:write8(sb2 + 0x15, emu:read8(sb2 + 0x15) | 4)
+    emu:write8(sb2 + 0x14, (emu:read8(sb2 + 0x14) & 0xF8) | 2)
     repel()
 end
 
@@ -92,3 +95,18 @@ end
 
 -- The boulder graphics id at a tile.
 function kretBoulder(x, y) return objat(x, y) == kseaBoulderGfx() end
+
+-- Runs from a wild battle: the action menu's RUN is down-right. True once back on the field.
+function kretRun()
+    for _ = 1, 200 do
+        if ktrInBattle() then break end
+        hold(KEY.A, 4); wait(16)
+    end
+    if not ktrInBattle() then return false end
+    wait(600)
+    for _ = 1, 30 do
+        if not ktrInBattle() then break end
+        hold(KEY.B, 4); wait(20); hold(KEY.DOWN, 4); wait(10); hold(KEY.RIGHT, 4); wait(10); hold(KEY.A, 4); wait(90)
+    end
+    return kretAdvance(100)
+end
