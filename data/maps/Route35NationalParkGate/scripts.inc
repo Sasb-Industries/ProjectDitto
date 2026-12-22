@@ -98,6 +98,10 @@ Route35NationalParkGate_Text_OkGoFinish:
 	.string "OK. Please get back outside and finish\n"
 	.string "up.$"
 
+Route35NationalParkGate_Text_WeHoldContests:
+	.string "We hold Contests regularly in the PARK.\n"
+	.string "You should give it a shot.$"
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for Route35NationalParkGate, translated by tools/ditto/import_crystal_events.py.
 @ Crystal scene script not ported (story state): Route35NationalParkGateNoop1Scene, SCENE_ROUTE35NATIONALPARKGATE_NOOP
@@ -114,6 +118,3 @@ Route35NationalParkGate_YoungsterText:
 	.string "When is the next Bug-Catching Contest\n"
 	.string "going to be?$"
 @ END ditto:import_crystal_events
-Route35NationalParkGate_Text_WeHoldContests:
-	.string "We hold Contests regularly in the PARK.\n"
-	.string "You should give it a shot.$"
