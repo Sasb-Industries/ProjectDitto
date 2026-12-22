@@ -24,6 +24,7 @@ BLAST BURN, HYDRO CANNON, FRENZY PLANT
 - ROLLOUT (level-up (14 species), egg move): MauvilleCity
 - SWAGGER (level-up (10 species), egg move): SlateportCity_PokemonFanClub
 - SLEEP TALK (level-up (3 species), egg move): FortreeCity_House2
+- MOONLIGHT (level-up (7 species), egg move): MtMoon_1F
 - BLAST BURN (nothing else): Cape Brink
 - HYDRO CANNON (nothing else): Cape Brink
 - FRENZY PLANT (nothing else): Cape Brink

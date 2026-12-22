@@ -1,6 +1,5 @@
 -- Helpers for the gift-egg tests (tests/kinc_6_gifts.lua, kinc_7_gifts_pc.lua). Names start with "kinc".
 
-local DAYCARE = 13044        -- offsetof(struct SaveBlock1, daycare)
 local DAYCARE_MON = 140      -- sizeof(struct DaycareMon)
 local OFFSPRING = 280        -- offsetof(struct DayCare, offspringPersonality)
 
@@ -16,7 +15,7 @@ function kincDaycareEgg()
     clearparty()
     givemon(C.SPECIES_DITTO, 20, C.MOVE_TRANSFORM)
     givemon(C.SPECIES_PIDGEY, 20, C.MOVE_TACKLE)
-    local base = emu:read32(SYM.gSaveBlock1Ptr) + DAYCARE
+    local base = emu:read32(SYM.gSaveBlock1Ptr) + emu:read32(sym("gDittoTestDaycareOffset"))
     for n = 0, 1 do
         for i = 0, 76, 4 do emu:write32(base + n * DAYCARE_MON + i, emu:read32(kincMon(n + 1) + i)) end
     end

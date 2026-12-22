@@ -1,21 +1,21 @@
-@ Project Ditto: Trainer Tower's challenge is not built yet, so the lobby only says so.
-TrainerTower_Lobby_EventScript_Receptionist::
-TrainerTower_Lobby_EventScript_ShowRecords::
-	msgbox TrainerTower_Lobby_Text_Closed, MSGBOX_NPC
-	end
+@ Project Ditto: the tower's reception (data/scripts/ditto_trainer_tower.inc). The nurse, the mart and
+@ the two visitors are the importer's.
+TrainerTower_Lobby_MapScripts::
+	map_script MAP_SCRIPT_ON_RESUME, DittoTower_Lobby_OnResume
+	map_script MAP_SCRIPT_ON_TRANSITION, DittoTower_Lobby_OnTransition
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, DittoTower_Lobby_OnFrame
+	.byte 0
 
-@ Project Ditto: NEW LINE for Sasha's review
-TrainerTower_Lobby_Text_Closed:
-	.string "Sorry, the TRAINER TOWER\n"
-	.string "challenge isn't open yet.$"
+TrainerTower_Lobby_EventScript_Receptionist::
+	goto DittoTower_Lobby_EventScript_Receptionist
+
+TrainerTower_Lobby_EventScript_ShowRecords::
+	goto DittoTower_Lobby_EventScript_Records
 
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for TrainerTower_Lobby, translated by tools/ditto/import_frlg_events.py.
 @ FireRed map scripts not ported (story state): MAP_SCRIPT_ON_RESUME TrainerTower_Lobby_OnResume; MAP_SCRIPT_ON_RETURN_TO_FIELD TrainerTower_Lobby_OnReturnToField; MAP_SCRIPT_ON_TRANSITION TrainerTower_Lobby_OnTransition; MAP_SCRIPT_ON_LOAD TrainerTower_Lobby_OnLoad; MAP_SCRIPT_ON_FRAME_TABLE TrainerTower_Lobby_OnFrame
 @ FireRed trigger not placed: (9, 7) VAR_MAP_SCENE_TRAINER_TOWER == 0 -> TrainerTower_Lobby_EventScript_EntryTrigger
-
-TrainerTower_Lobby_MapScripts::
-	.byte 0
 
 TrainerTower_Lobby_EventScript_Nurse::
 	setvar VAR_0x800B, LOCALID_TOWER_NURSE

@@ -452,3 +452,8 @@ PetalburgWoods_Text_TrainerTipsPP:
 	.string "If a POKéMON runs out of PP, it must be\n"
 	.string "taken to a POKéMON CENTER.$"
 
+
+@ Project Ditto: a MOONLIGHT spot (src/data/ditto_moonlight_spots.h).
+PetalburgWoods_EventScript_Moonstone::
+	goto DittoMoonlight_EventScript_Spot
+	end

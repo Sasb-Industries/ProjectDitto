@@ -626,3 +626,5 @@ gSpecials::
 	def_special DittoMakeEnemyMonPerfectLapras
 	def_special DittoBufferRoamingLatiColor @ Project Ditto: Lati sightings
 	def_special DittoShowWishList, waitstate=1 @ Project Ditto: the STAR CHART
+	def_special DittoTrainerTower @ Project Ditto: FireRed's Trainer Tower (VAR_0x8004 picks)
+	def_special DittoFindMoonlightSpot @ Project Ditto: MOONLIGHT

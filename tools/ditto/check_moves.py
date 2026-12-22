@@ -134,6 +134,10 @@ class Game:
                 if mv in self.tmhm[s]:
                     self.tutor.setdefault(s, set()).add(mv)
 
+        moon = read("src/party_menu.c").split("sMoonlightTutorSpecies[] =", 1)[1].split("};", 1)[0]
+        for sp in re.findall(r"SPECIES_(\w+)", moon):
+            self.tutor.setdefault(sp, set()).add("MOVE_MOONLIGHT")
+
     def load_eggs(self):
         self.egg = {}
         t = read("src/data/pokemon/egg_moves.h")

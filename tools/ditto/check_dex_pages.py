@@ -47,6 +47,7 @@ def tables():
     tutor_order = sorted(defines("include/constants/party_menu.h", "TUTOR_MOVE_").items(), key=lambda kv: kv[1])
     learns = {s: set(re.findall(r"TUTOR\((MOVE_\w+)\)", b)) for s, b in blocks(text.split("sTutorLearnsets")[1]).items()}
     cape = {"SPECIES_VENUSAUR": "FRENZY_PLANT", "SPECIES_CHARIZARD": "BLAST_BURN", "SPECIES_BLASTOISE": "HYDRO_CANNON"}
+    moon = set(re.findall(r"SPECIES_\w+", read("src/party_menu.c").split("sMoonlightTutorSpecies[] =", 1)[1].split("};", 1)[0]))
     tutors = {}
     for s in SPECIES:
         out = []
@@ -59,6 +60,8 @@ def tables():
                 short = short[5:]
             elif short in ("FRENZY_PLANT", "BLAST_BURN", "HYDRO_CANNON"):
                 ok = cape.get(s) == short
+            elif short == "MOONLIGHT":
+                ok = s in moon or "SPECIES_" + s in moon
             else:
                 ok = "MOVE_" + short in learns.get(s, ())
             if ok and MOVES["MOVE_" + short] not in out:

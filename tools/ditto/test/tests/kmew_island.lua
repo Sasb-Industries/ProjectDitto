@@ -1,0 +1,55 @@
+-- Mirage Island: it needs all three glimpses, night and MOONLIGHT; then it stays, leads to FARAWAY
+-- ISLAND without ticket or ship, and can always be left. Screenshots: kmew_island_*.png.
+local function spot()
+    warp(C.MAP_ROUTE130, 62, 17); face(KEY.LEFT); wait(10)
+    kmewTalk()
+end
+
+test(function()
+    kmewReady(true, 23)
+    spot(); shot("kmew_island_ask0")
+    kmewThrough("kmew_island_slip")
+    expect(not flag(C.FLAG_DITTO_MIRAGE_SOLID), "nothing without the glimpses")
+    setflag(C.FLAG_DITTO_MEW_SEEN_KANTO); setflag(C.FLAG_DITTO_MEW_SEEN_JOHTO)
+    spot(); kmewThrough()
+    expect(not flag(C.FLAG_DITTO_MIRAGE_SOLID), "nothing with only two")
+    setflag(C.FLAG_DITTO_MEW_SEEN_HOENN)
+    kclkSet(3, 12)
+    spot(); shot("kmew_island_day"); dismiss()
+    expect(not flag(C.FLAG_DITTO_MIRAGE_SOLID), "nothing by day")
+    warp(C.MAP_ROUTE130, 45, 3); step(KEY.LEFT); wait(60)
+    expect(hascontrol(), "open sea where the island will be")
+    kclkSet(3, 23)
+    spot()
+    kmewThrough("kmew_island_rise")
+    wait(200)
+    expect(flag(C.FLAG_DITTO_MIRAGE_SOLID), "solid")
+    expect(at(C.MAP_ROUTE130, 60, 19) and surfing(), "still surfing, beside it; " .. where())
+    shot("kmew_island_there")
+    face(KEY.UP); warp(C.MAP_ROUTE130, 62, 18)
+    shot("kmew_island_still")
+
+    warp(C.MAP_ROUTE130, 60, 19)
+    expect(goany(42, 4), "ashore and up the steps; " .. where())
+    shot("kmew_island_top")
+    step(KEY.UP); wait(120); shot("kmew_island_offer")
+    dismiss(20); wait(60)
+    expect(at(C.MAP_ROUTE130, 42, 4), "NO stays; " .. where())
+    local function yes(tag)
+        local m0 = map()
+        for i = 1, 6 do
+            wait(120); if map() ~= m0 then break end
+            shot(tag .. i); hold(KEY.A, 4)
+        end
+        wait(120)
+    end
+    step(KEY.UP); yes("kmew_island_go")
+    expect(at(C.MAP_FARAWAY_ISLAND_ENTRANCE, 13, 37), "across; " .. where())
+    shot("kmew_island_faraway")
+    step(KEY.DOWN); yes("kmew_island_home")
+    expect(at(C.MAP_ROUTE130, 42, 4), "and back; " .. where())
+    -- off the island by Surf
+    expect(goany(62, 22), "back to sea; " .. where())
+    expect(surfing(), "surfing away")
+    shot("kmew_island_left")
+end)
