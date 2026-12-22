@@ -403,6 +403,12 @@
 // ---- Story pieces of 2026-12-22 (flags 524-) ----
 #define FLAG_DITTO_BEAT_RIVAL_VICTORY_ROAD       JOHTO_STORY_FLAG(524) // the Hoenn rival's last battle
 
+// ---- Trainer Tower (flags 525-539): each challenge's prize is given once, as in FireRed ----
+#define FLAG_DITTO_TOWER_PRIZE_SINGLE            JOHTO_STORY_FLAG(525)
+#define FLAG_DITTO_TOWER_PRIZE_DOUBLE            JOHTO_STORY_FLAG(526)
+#define FLAG_DITTO_TOWER_PRIZE_KNOCKOUT          JOHTO_STORY_FLAG(527)
+#define FLAG_DITTO_TOWER_PRIZE_MIXED             JOHTO_STORY_FLAG(528)
+
 // ---- Postgame: Mt. Silver and Red (flags 425-440; none used) ----
 // Sasha's answers of 2026-12-21 use 426 of this range (the Kanto story block is full).
 #define FLAG_DITTO_SECOND_FOSSIL        JOHTO_STORY_FLAG(426) // Pewter's scientist gave the other Mt. Moon fossil
@@ -452,5 +458,18 @@
 // Kanto's Safari Zone (slots 471-480): set on the way out, read and cleared by the entrance's scene.
 #define FLAG_KANTO_SAFARI_GAME_OVER              JOHTO_STORY_FLAG(471)
 #define FLAG_KANTO_SAFARI_OUT_OF_BALLS           JOHTO_STORY_FLAG(472)
+
+// ---- Mew and Moonlight (flags 452-470) ----
+#define FLAG_DITTO_MEW_SEEN_KANTO                JOHTO_STORY_FLAG(452) // by the truck at Vermilion's harbor
+#define FLAG_DITTO_MEW_SEEN_JOHTO                JOHTO_STORY_FLAG(453) // Lake of Rage
+#define FLAG_DITTO_MEW_SEEN_HOENN                JOHTO_STORY_FLAG(454) // Mt. Pyre's summit
+#define FLAG_DITTO_MIRAGE_SOLID                  JOHTO_STORY_FLAG(455) // MOONLIGHT made MIRAGE ISLAND solid
+#define FLAG_DITTO_HIDE_MEW_GLIMPSE              JOHTO_STORY_FLAG(456) // the glimpse's Mew; set except while it shows
+#define FLAG_DITTO_HIDE_FARAWAY_SHIP             JOHTO_STORY_FLAG(457) // no ship or sailor at FARAWAY ISLAND
+#define FLAG_DITTO_TUTOR_MOONLIGHT               JOHTO_STORY_FLAG(458) // lesson count, low bit
+#define FLAG_DITTO_TUTOR2_MOONLIGHT              JOHTO_STORY_FLAG(459) // lesson count, high bit
+#define FLAG_DITTO_MOON_SECRET_KANTO             JOHTO_STORY_FLAG(460) // Mt. Moon
+#define FLAG_DITTO_MOON_SECRET_JOHTO             JOHTO_STORY_FLAG(461) // Ilex Forest
+#define FLAG_DITTO_MOON_SECRET_HOENN             JOHTO_STORY_FLAG(462) // Petalburg Woods
 
 #endif // GUARD_CONSTANTS_DITTO_JOHTO_STORY_H

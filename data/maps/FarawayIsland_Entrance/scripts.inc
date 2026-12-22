@@ -4,6 +4,7 @@ FarawayIsland_Entrance_MapScripts::
 
 FarawayIsland_Entrance_OnTransition:
 	setflag FLAG_ARRIVED_ON_FARAWAY_ISLAND
+	setflag FLAG_DITTO_HIDE_FARAWAY_SHIP @ Project Ditto: no ticket, no ship
 	end
 
 FarawayIsland_Entrance_EventScript_SetCloudsWeather::

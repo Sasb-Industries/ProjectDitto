@@ -1,6 +1,7 @@
 #include "global.h"
 #include "time_events.h"
 #include "event_data.h"
+#include "constants/ditto_johto_story.h"
 #include "field_weather.h"
 #include "pokemon.h"
 #include "random.h"
@@ -41,14 +42,8 @@ void UpdateMirageRnd(u16 days)
 
 bool8 IsMirageIslandPresent(void)
 {
-    u16 rnd = GetMirageRnd() >> 16;
-    int i;
-
-    for (i = 0; i < PARTY_SIZE; i++)
-        if (GetMonData(&gPlayerParty[i], MON_DATA_SPECIES) && (GetMonData(&gPlayerParty[i], MON_DATA_PERSONALITY) & 0xFFFF) == rnd)
-            return TRUE;
-
-    return FALSE;
+    // Project Ditto: MOONLIGHT makes it solid for good (Mew's trail); personality no longer matters.
+    return FlagGet(FLAG_DITTO_MIRAGE_SOLID);
 }
 
 void UpdateShoalTideFlag(void)

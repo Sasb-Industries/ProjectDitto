@@ -1,5 +1,6 @@
 #include "global.h"
 #include "battle.h"
+#include "ditto_trainer_tower.h"
 #include "battle_anim.h"
 #include "battle_controllers.h"
 #include "malloc.h"
@@ -21,6 +22,8 @@ void AllocateBattleResources(void)
 
     if (gBattleTypeFlags & BATTLE_TYPE_TRAINER_HILL)
         InitTrainerHillBattleStruct();
+
+    DittoTowerResumeBattleTimer(); // Project Ditto
 
     gBattleStruct = AllocZeroed(sizeof(*gBattleStruct));
 

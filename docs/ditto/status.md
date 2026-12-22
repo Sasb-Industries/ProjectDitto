@@ -32,16 +32,15 @@ Sasha's usage was running out, so the running work was closed out. How to go on:
 
    | Branch | State |
    |---|---|
-   | `merge19` | Holds `fairy-moves`, `small-fixes`, `fast-ship`, `boss-moves`, finished and looked at; the full test run is going |
-   | `merge20` | `merge19` plus `latis`, finished; the next pieces join here |
-   | `jirachi` | The seven wishes (flags 540-579, vars 87-88), running |
+   | `merge19` | `fairy-moves`, `small-fixes`, `fast-ship`, `boss-moves`, finished and looked at; the full test run is going |
+   | `merge20` | `merge19` plus `latis`, `jirachi`, `evo-level`, `qol-2`, `johto-tower`, `writing-pass`, all finished and looked at; full test run still to do |
    | `trainer-tower` | The timed challenge (flags 525-539), running |
-   | `evo-level` | Level instead of friendship evolutions, running |
-   | `johto-tower` | Johto's Battle Tower leads to Emerald's (flags 605-614), running |
    | `mew-moonlight` | Moonlight and Mew's trail (flags 452-470), running |
-   | `qol-2` | Both bikes, fast text, field-move menu, quality-of-life audit (flags 487-492), running |
+   | `story-thread` | The lines that tie the regions together, `docs/ditto/story_thread.md` on `merge20` (flags 493-499), running |
+   | `safari` | Fuchsia's Safari Game (flags 471-480), running |
+   | `release-build` | A build without test aids, key-item pocket count, save-layout check, running |
 
-   **Then:** the writing pass, question 80 with Sasha ([split_moves.md](split_moves.md)), question 79. Johto's generated flags leave story slots up to about 624.
+   **Then:** question 80 with Sasha ([split_moves.md](split_moves.md)), question 79. Johto's generated flags leave story slots up to about 624.
 6. **How the lead works:** one agent per piece, each in its own worktree and branch, Sonnet at low effort, at most six; rules for them in [agent_rules.md](agent_rules.md). Merge each into a new `mergeN`, build, run its tests, look at the screenshots (`tools/ditto/lead/shots.py <dir> <out.png> <prefix>`), run the full suite, merge into `kanto-first-visit`, update docs, push. Ask Sasha before merging into `main`. **After every batch** run `python3 tools/ditto/lead/agent_cost.py --markdown > docs/ditto/agent_costs.md` and put each agent's cost in its case-study row: Sasha wants costs tracked, the lead's included. If it cannot be measured, tell Sasha.
 7. **Sasha's first real playthrough has to wait** until `fairy-moves` and every other piece that changes the save is merged, and questions 79 and 80 have been discussed. Tell Sasha when it is safe.
 
