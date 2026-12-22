@@ -1,6 +1,7 @@
--- The Safari Zone stays walkable with no Safari game: from the entrance counter through
+-- A paid Safari game, walked within its 600 steps: from the entrance counter through
 -- the Center, East, North and West areas (FireRed's ledges only let you go from one area
--- to the next by those doors) to the Secret House door, and into the house.
+-- to the next by those doors) to the GOLD TEETH and the Secret House door, and into the house.
+-- The log gives the steps used.
 local function hop(tx, ty, dir, dest, name)
     local ok = go(tx, ty, {replans = 80})
     expect(ok, name .. ": walked to the door at (" .. tx .. "," .. ty .. ") (" .. where() .. ")")
@@ -10,17 +11,27 @@ end
 
 test(function()
     newgame()
+    setflag(C.FLAG_SYS_POKEMON_GET)
     repel()
     keBeatKantoTrainers()
+    givemon(C.SPECIES_MEWTWO, 100, C.MOVE_PSYCHIC) -- so REPEL holds
+    ksafSetMoney(500)
     warp(C.MAP_FUCHSIA_CITY_SAFARI_ZONE_ENTRANCE, 4, 4)
-    setvar(C.VAR_TEMP_1, 1) -- skip the welcome stub here (ka5_fuchsia covers it)
-    expect(pushwarp(KEY.UP) and at(C.MAP_SAFARI_ZONE_CENTER), "entrance: through the north door into the Center (" .. where() .. ")")
+    expect(ksafEnter(), "entrance: paid and in (" .. where() .. ")")
     shot("ka5_safari_walk_center")
     if not hop(42, 16, KEY.RIGHT, C.MAP_SAFARI_ZONE_EAST, "center to east") then return end
     shot("ka5_safari_walk_east")
     if not hop(9, 10, KEY.LEFT, C.MAP_KANTO_SAFARI_ZONE_NORTH, "east to north") then return end
     if not hop(11, 33, KEY.DOWN, C.MAP_SAFARI_ZONE_WEST, "north to west") then return end
     shot("ka5_safari_walk_west")
+    local x0 = ksafSteps()
+    expect(go(28, 15, {replans = 80}), "walked to the GOLD TEETH (" .. where() .. ")")
+    local teeth = 600 - ksafSteps()
+    log("steps to the GOLD TEETH: " .. teeth)
+    face(KEY.UP); interact(); dismiss(100)
     if not hop(12, 8, KEY.UP, C.MAP_SAFARI_ZONE_SECRET_HOUSE, "west to the secret house") then return end
+    log("steps to the SECRET HOUSE by way of the GOLD TEETH: " .. 600 - ksafSteps())
+    expect(ksafInGame() and ksafSteps() > 0, "both within one game, " .. ksafSteps() .. " steps to spare")
+    expect(ka1BagCount(C.ITEM_GOLD_TEETH) == 1, "has the GOLD TEETH")
     shot("ka5_safari_walk_secret_house")
 end)

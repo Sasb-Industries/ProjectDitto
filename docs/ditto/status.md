@@ -34,8 +34,9 @@ Sasha's usage was running out, so the running work was closed out. How to go on:
    | Branch | State |
    |---|---|
    | `story-thread` | The lines that tie the regions together, `story_thread.md` (flags 493-499) |
-   | `safari` | Fuchsia's Safari Game (flags 471-480) |
-   | `release-build` | A build without test aids, key-item pocket count, save-layout check |
+   | `safari` | Fuchsia's Safari Game: finished, merged into `merge20`, waits for the next full test run |
+   | `move-facts` | Learnsets written from memory checked against a source, impossible trainer moves |
+   | `release-build` | `make release`, bigger pockets, save-layout check: finished, merged into `merge20`, waits for the next full test run |
 
 6. **How the lead works:** one agent per piece, each in its own worktree and branch, Sonnet at low effort, at most six; rules for them in [agent_rules.md](agent_rules.md). Merge each into a new `mergeN`, build, run its tests, look at the screenshots (`tools/ditto/lead/shots.py <dir> <out.png> <prefix>`), run the full suite, merge into `kanto-first-visit`, update docs, push. Ask Sasha before merging into `main`. **After every batch** run `python3 tools/ditto/lead/agent_cost.py --markdown > docs/ditto/agent_costs.md` and put each agent's cost in its case-study row: Sasha wants costs tracked, the lead's included. If it cannot be measured, tell Sasha.
 7. **Sasha's first real playthrough has to wait** until every piece that changes the save is merged, and questions 79 and 80 have been discussed. Tell Sasha when it is safe.
@@ -60,11 +61,11 @@ What stands between here and Sasha's first real playthrough:
 - DIANNE's Lanturn knows Earthquake, which it cannot learn.
 - Test helper: `beaten()` in `helpers/hoenn.lua` sets the wrong flag for trainer ids from 864 up; use `ktrFlag()`.
 
-To leave out of a player's build: the ROUTE TESTER in Littleroot Town and `DITTO_TEST_HOOKS` in `include/config.h`.
+A player's build is `make release`: it leaves out the ROUTE TESTER in Littleroot Town and the test hooks.
 
 ## Playing on real hardware
 
-Asked 2026-12-20; nothing bought or tested. The game fits a normal GBA cartridge (32 MB ROM, 128 KB flash save, real-time clock for day and night). For a Game Boy Advance SP the suggestion was an EverDrive GBA Mini with a microSD card, which holds the game file and its saves and can hold several builds. Before any cartridge build: comment out `DITTO_TEST_HOOKS` and remove the Littleroot route tester. It has never run on real hardware.
+Asked 2026-12-20; nothing bought or tested. The game fits a normal GBA cartridge (32 MB ROM, 128 KB flash save, real-time clock for day and night). For a Game Boy Advance SP the suggestion was an EverDrive GBA Mini with a microSD card, which holds the game file and its saves and can hold several builds. Use `make release` for a cartridge. It has never run on real hardware.
 
 ## Things outside the repo
 

@@ -1,0 +1,17 @@
+-- The 600th step: "Time's up", back to the entrance, clean.
+test(function()
+    ksafReady(1000)
+    expect(ksafEnter(), "entered")
+    repel()
+    expect(walk(KEY.UP, 3) == 3 and ksafSteps() == 597, "steps count down (" .. ksafSteps() .. ")")
+    ksafSetSteps(2)
+    walk(KEY.UP, 2)
+    wait(100); shot("ksaf_timeup")
+    expect(ksafFinishAtEntrance("ksaf_timeup_exit"), "at the entrance (" .. where() .. ")")
+    expect(at(C.MAP_FUCHSIA_CITY_SAFARI_ZONE_ENTRANCE, 4, 4), "walked out (" .. where() .. ")")
+    expect(not ksafInGame() and ksafBalls() == 0, "game over")
+    -- no counter in other maps
+    warp(C.MAP_PALLET_TOWN, 10, 10)
+    local n = walk(KEY.DOWN, 2) + walk(KEY.LEFT, 2)
+    expect(n > 0 and hascontrol() and not ksafInGame(), "outside: nothing counts")
+end)

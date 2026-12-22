@@ -1,19 +1,21 @@
 -- Helpers for the Johto item tests (tests/kitm_*.lua): the bag pockets and the START menu.
 
--- SaveBlock1 offsets and sizes of the bag pockets (include/global.h).
-KITM_POCKET = {
-    items = {0x560, 30}, key = {0x5D8, 49}, balls = {0x69C, 19}, tmhm = {0x6E8, 74}, berries = {0x810, 46},
-}
+-- The bag pockets, by their place in gBagPockets (src/item.c): each entry is a pointer to the slots
+-- and their number, so a change of pocket size needs no change here.
+KITM_POCKET = {items = 0, balls = 1, tmhm = 2, berries = 3, key = 4}
+function kitmPocket(name)
+    local e = sym("gBagPockets") + KITM_POCKET[name] * 8
+    return emu:read32(e), emu:read8(e + 4)
+end
 
 -- The item ids in a pocket, in slot order, with their quantities: { {id, qty}, ... }.
 -- Quantities are XORed with the low half of SaveBlock2's encryption key at 0xAC.
 function kitmSlots(name)
-    local p = KITM_POCKET[name]
-    local sb1 = emu:read32(SYM.gSaveBlock1Ptr)
+    local slots, size = kitmPocket(name)
     local key = emu:read32(emu:read32(SYM.gSaveBlock2Ptr) + 0xAC) & 0xFFFF
     local out = {}
-    for i = 0, p[2] - 1 do
-        local a = sb1 + p[1] + i * 4
+    for i = 0, size - 1 do
+        local a = slots + i * 4
         local id = emu:read16(a)
         if id ~= 0 then out[#out + 1] = {id, emu:read16(a + 2) ~ key} end
     end

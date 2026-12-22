@@ -22,6 +22,10 @@ ifeq (compare,$(MAKECMDGOALS))
   COMPARE := 1
 endif
 
+# Project Ditto: a player's build (`make release`): no test hooks, no development aids,
+# its own ROM name and object folder. See `release` below.
+RELEASE ?= 0
+
 # Default make rule
 all: rom
 
@@ -76,6 +80,10 @@ ROM_NAME := $(FILE_NAME).gba
 OBJ_DIR_NAME := $(BUILD_DIR)/emerald
 MODERN_ROM_NAME := $(FILE_NAME)_modern.gba
 MODERN_OBJ_DIR_NAME := $(BUILD_DIR)/modern
+ifeq ($(RELEASE),1)
+  MODERN_ROM_NAME := $(FILE_NAME)_release.gba
+  MODERN_OBJ_DIR_NAME := $(BUILD_DIR)/release
+endif
 ASSETS_DIR_NAME := $(BUILD_DIR)/assets
 
 ELF_NAME := $(ROM_NAME:.gba=.elf)
@@ -135,6 +143,10 @@ else
   LIBPATH := -L "$(dir $(shell $(PATH_MODERNCC) -mthumb -print-file-name=libgcc.a))" -L "$(dir $(shell $(PATH_MODERNCC) -mthumb -print-file-name=libnosys.a))" -L "$(dir $(shell $(PATH_MODERNCC) -mthumb -print-file-name=libc.a))"
   LIB := $(LIBPATH) -lc -lnosys -lgcc -L../../libagbsyscall -lagbsyscall
 endif
+ifeq ($(RELEASE),1)
+  CPPFLAGS += -DDITTO_RELEASE
+  ASFLAGS += --defsym DITTO_RELEASE=1
+endif
 # Enable debug info if set
 ifeq ($(DINFO),1)
   override CFLAGS += -g
@@ -166,7 +178,7 @@ MAKEFLAGS += --no-print-directory
 # Delete files that weren't built properly
 .DELETE_ON_ERROR:
 
-RULES_NO_SCAN += libagbsyscall clean clean-assets tidy tidymodern tidynonmodern generated clean-generated
+RULES_NO_SCAN += libagbsyscall clean clean-assets tidy tidymodern tidynonmodern tidyrelease release generated clean-generated
 .PHONY: all rom modern compare
 .PHONY: $(RULES_NO_SCAN)
 
@@ -231,6 +243,9 @@ $(shell mkdir -p $(SUBDIRS))
 modern: all
 compare: all
 
+release:
+	@$(MAKE) modern RELEASE=1
+
 # Other rules
 rom: $(ROM)
 ifeq ($(COMPARE),1)
@@ -251,7 +266,7 @@ clean-assets:
 	find . \( -iname '*.1bpp' -o -iname '*.4bpp' -o -iname '*.8bpp' -o -iname '*.gbapal' -o -iname '*.lz' -o -iname '*.rl' -o -iname '*.latfont' -o -iname '*.hwjpnfont' -o -iname '*.fwjpnfont' \) -exec rm {} +
 	find $(DATA_ASM_SUBDIR)/maps \( -iname 'connections.inc' -o -iname 'events.inc' -o -iname 'header.inc' \) -exec rm {} +
 
-tidy: tidynonmodern tidymodern
+tidy: tidynonmodern tidymodern tidyrelease
 
 tidynonmodern:
 	rm -f $(ROM_NAME) $(ELF_NAME) $(MAP_NAME)
@@ -260,6 +275,10 @@ tidynonmodern:
 tidymodern:
 	rm -f $(MODERN_ROM_NAME) $(MODERN_ELF_NAME) $(MODERN_MAP_NAME)
 	rm -rf $(MODERN_OBJ_DIR_NAME)
+
+tidyrelease:
+	rm -f $(FILE_NAME)_release.gba $(FILE_NAME)_release.elf $(FILE_NAME)_release.map
+	rm -rf $(BUILD_DIR)/release
 
 # Other rules
 include graphics_file_rules.mk

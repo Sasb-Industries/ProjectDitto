@@ -22,7 +22,7 @@ Questions 29-88 are answered or tabled; the answers are in design.md. Read as ag
 - Rydel gives the second bike on the next visit; R switches bikes while riding.
 - The way from the Battle Frontier back to Johto's Battle Tower appears once the player has come up from Johto.
 - Jirachi is level 85 and stays until caught; the two stargazing peaks are Mt. Ember and the heights of Route 45; HANA has the five Eevee evolutions of Johto and Kanto at 66 to 68.
-- Fuchsia's Safari Game comes back with its fee, balls and step limit (Faithfulness row); it had been a free walk-in.
+- Fuchsia's Safari Game comes back with its fee, balls and step limit (Faithfulness row); it had been a free walk-in. A player short of the fee pays what they have, even nothing (FireRed turns them away), because the Gold Teeth and the Secret House are inside.
 - The story now explains the Devon research: ROCKET had SILPH CO. build two machines that stir ancient POKéMON and sold them to AQUA and MAGMA; testing them caused the storms. Every line is in story_thread.md.
 
 - Mew: glimpsed at Vermilion's truck, the Lake of Rage and Mt. Pyre's summit, in any order; met on Faraway Island at level 85; it comes back if it flees or faints. The pale stones hide a MOON STONE (Mt. Moon), LEFTOVERS (Ilex Forest) and a PP MAX (Petalburg Woods). The Mt. Moon tutor teaches MOONLIGHT to moon-like Pokémon only (the Clefairy, Jigglypuff, Nidoran, Oddish, Exeggcute and Skitty families, Umbreon, Dustox, Volbeat, Illumise, Sableye, Lunatone).

@@ -577,6 +577,11 @@ void DittoBugContestLoadPlace(void)
 {
     u8 i = gSpecialVar_0x8004 - 1;
 
+    if (sPlaces[i].who == 0xFF) // nobody placed (only when a test leaves fewer than three in)
+    {
+        gStringVar1[0] = gStringVar2[0] = gStringVar3[0] = EOS;
+        return;
+    }
     if (sPlaces[i].who == 0)
         StringCopy(gStringVar1, gSaveBlock2Ptr->playerName);
     else

@@ -455,6 +455,10 @@
 #define DITTO_TOWER_ARRIVED_DOWN                 0x3C03
 #define DITTO_TOWER_ARRIVED_UP                   0x3C04
 
+// Kanto's Safari Zone (slots 471-480): set on the way out, read and cleared by the entrance's scene.
+#define FLAG_KANTO_SAFARI_GAME_OVER              JOHTO_STORY_FLAG(471)
+#define FLAG_KANTO_SAFARI_OUT_OF_BALLS           JOHTO_STORY_FLAG(472)
+
 // ---- Mew and Moonlight (flags 452-470) ----
 #define FLAG_DITTO_MEW_SEEN_KANTO                JOHTO_STORY_FLAG(452) // by the truck at Vermilion's harbor
 #define FLAG_DITTO_MEW_SEEN_JOHTO                JOHTO_STORY_FLAG(453) // Lake of Rage
