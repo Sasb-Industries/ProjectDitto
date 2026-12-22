@@ -12,7 +12,7 @@ import run as runner  # noqa: E402  (constants and symbols, as the other tests g
 REPO = runner.REPO
 MGBA_SRC = runner.MGBA.parent.parent  # .../mgba/build/mgba-headless -> .../mgba
 MAGIC = 0xD1770E57
-CMD = {"SET_FLAG": 1, "SET_VAR": 3, "GIVE_ITEM": 4, "GIVE_MON": 5, "WARP": 6, "GET_FLAG": 8, "NEW_GAME": 0xFF}
+CMD = {"SET_FLAG": 1, "SET_VAR": 3, "GIVE_ITEM": 4, "GIVE_MON": 5, "WARP": 6, "GET_FLAG": 8, "LEVEL_CAP": 18, "NEW_GAME": 0xFF}
 KEY = {"A": 1, "B": 2, "SELECT": 4, "START": 8, "RIGHT": 16, "LEFT": 32, "UP": 64, "DOWN": 128}
 EXTRA_SYMBOLS = ["gPlayerParty", "gEnemyParty", "gBattleTypeFlags", "gBattleOutcome", "gLinkPlayers", "gSaveBlock2Ptr",
                  "gSpecialVar_Result", "gLinkType", "gBattleMons"]
@@ -353,3 +353,27 @@ def finish(L):
     L.close()
     print(f"{L.failures} failures; screenshots in {L.shots}")
     sys.exit(1 if L.failures else 0)
+
+
+def choose_colosseum(L, tag, level50=True, double=False, players=(0, 1)):
+    """From the first menu: COLOSSEUM, the battle mode, the level rule."""
+    L.press("DOWN", players=players, gap=30)
+    L.press("A", players=players, gap=200)
+    if double:
+        L.press("DOWN", players=players, gap=30)
+    L.press("A", players=players, gap=200)
+    L.shot(f"{tag}_level")
+    if not level50:
+        L.press("DOWN", players=players, gap=30)
+    L.press("A", players=players, gap=100)
+
+
+def enter_battle(L, tag):
+    """From the Colosseum floor onto the two spots."""
+    L.run(900)
+    for direction0, direction1, a, b in (("UP", "UP", (6, 7), (7, 7)), ("LEFT", "RIGHT", (3, 7), (10, 7)),
+                                         ("UP", "UP", (3, 5), (10, 5))):
+        walk(L, 0, direction0, a)
+        walk(L, 1, direction1, b)
+    L.shot(f"{tag}_spots")
+    L.press("A", gap=300)
