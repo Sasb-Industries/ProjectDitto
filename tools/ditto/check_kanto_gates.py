@@ -436,6 +436,15 @@ def R(*a, **k):
 
 
 ROADBLOCKS = [
+    # --- the Kanto return ---
+    *[R(f"route23_{badge.lower()}_guard",
+        f"Route 23: the {badge.title()} Badge guard's trigger tiles walk the player back without that badge.",
+        f"Route23 scripts ({badge.title()}BadgeGuardTrigger)",
+        (lambda n: lambda s: not s.flag(f"FLAG_BADGE_KANTO_{n}_GET"))(n),
+        block=[("Route23", c["x"], c["y"]) for c in json.loads((REPO / "data/maps/Route23/map.json").read_text())["coord_events"]
+               if c.get("script") == f"Route23_EventScript_{badge.title()}BadgeGuardTrigger"],
+        targets=["Kanto_VictoryRoad_1F", "IndigoPlateau_Exterior"])
+      for n, badge in enumerate(["CASCADE", "THUNDER", "RAINBOW", "SOUL", "MARSH", "VOLCANO", "EARTH"], 2)],
     R("viridian_old_man",
       "Viridian north road: the tutorial old man lies across it at (21,11) and a trigger at (22,11) walks the player back, "
       "until Oak's Parcel is delivered.",
@@ -670,6 +679,14 @@ def build_doors():
                         "CinnabarIsland_Gym scripts (OpenDoor%d, Quiz%dComplete)" % (n, n),
                         opened=opened, trig=[machines], story_open=lambda s: s.flag("FLAG_BADGE_KANTO_7_GET"),
                         targets=[], opens_at="silph"))
+    # Victory Road: rock barriers opened by a Strength boulder on a floor switch
+    for key, mapname, x, y, sx, sy in [("vr_1f", "Kanto_VictoryRoad_1F", 12, 14, 20, 16), ("vr_2f_a", "VictoryRoad_2F", 13, 10, 2, 19),
+                                       ("vr_2f_b", "VictoryRoad_2F", 33, 16, 14, 19), ("vr_3f", "VictoryRoad_3F", 12, 12, 7, 7)]:
+        out.append(Door(f"{key}_barrier",
+                        f"Victory Road: the barrier at ({x},{y}..{y + 1}) on {mapname} stays until a boulder is on the switch at ({sx},{sy}).",
+                        f"{mapname} scripts (OnLoad SetBarrier, FloorSwitch)",
+                        closed={(mapname, x, y): 1, (mapname, x, y + 1): 1}, trig=[[(mapname, sx, sy)]],
+                        targets=[], opens_at=None))
     return out
 
 
@@ -696,10 +713,6 @@ ELEVATOR_FLOORS = elevator_floors()
 # gates so that a bypass of them is reported as "unscripted" and not as a bug of the model.
 # (key, description, target maps, state at which FireRed opens it)
 UNSCRIPTED = [
-    ("route23_badge_guards", "Route 23's seven badge guards (FireRed's coordinate triggers are not placed; the guard objects "
-                             "stand at the side of the road).", ["Route23"], "blaine"),
-    ("cerulean_cave_guard", "Cerulean Cave: the guard at (1,13) until the Elite Four are beaten.", ["CeruleanCave_1F"], None),
-    ("indigo_league_guard", "Indigo Plateau: the League guard.", ["IndigoPlateau_PokemonCenter_1F"], None),
 ]
 
 
