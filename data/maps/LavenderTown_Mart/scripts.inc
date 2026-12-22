@@ -1,18 +1,34 @@
-@ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
-@ FireRed's events for LavenderTown_Mart, translated by tools/ditto/import_frlg_events.py.
-
-LavenderTown_Mart_MapScripts::
-	.byte 0
-
+@ Project Ditto: one shop sells each TM (design.md, "TMs"): SHADOW BALL and NIGHTMARE are sold here.
 LavenderTown_Mart_EventScript_Clerk::
 	lock
 	faceplayer
 	message gText_HowMayIServeYou
 	waitmessage
-	pokemart LavenderTown_Mart_Items
+	pokemart LavenderTown_Mart_DittoItems
 	msgbox gText_PleaseComeAgain, MSGBOX_DEFAULT
 	release
 	end
+
+	.align 2
+LavenderTown_Mart_DittoItems:
+	.2byte ITEM_GREAT_BALL
+	.2byte ITEM_SUPER_POTION
+	.2byte ITEM_REVIVE
+	.2byte ITEM_ANTIDOTE
+	.2byte ITEM_PARALYZE_HEAL
+	.2byte ITEM_BURN_HEAL
+	.2byte ITEM_ICE_HEAL
+	.2byte ITEM_ESCAPE_ROPE
+	.2byte ITEM_SUPER_REPEL
+	.2byte ITEM_TM30
+	.2byte ITEM_TM57
+	pokemartlistend
+
+@ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
+@ FireRed's events for LavenderTown_Mart, translated by tools/ditto/import_frlg_events.py.
+
+LavenderTown_Mart_MapScripts::
+	.byte 0
 
 LavenderTown_Mart_EventScript_BaldingMan::
 	msgbox LavenderTown_Mart_Text_SearchingForStatRaiseItems, MSGBOX_NPC
@@ -25,19 +41,6 @@ LavenderTown_Mart_EventScript_Rocker::
 LavenderTown_Mart_EventScript_Youngster::
 	msgbox LavenderTown_Mart_Text_TrainerDuosCanChallengeYou, MSGBOX_NPC
 	end
-
-	.align 2
-LavenderTown_Mart_Items:
-	.2byte ITEM_GREAT_BALL
-	.2byte ITEM_SUPER_POTION
-	.2byte ITEM_REVIVE
-	.2byte ITEM_ANTIDOTE
-	.2byte ITEM_PARALYZE_HEAL
-	.2byte ITEM_BURN_HEAL
-	.2byte ITEM_ICE_HEAL
-	.2byte ITEM_ESCAPE_ROPE
-	.2byte ITEM_SUPER_REPEL
-	pokemartlistend
 
 LavenderTown_Mart_Text_SearchingForStatRaiseItems:
 	.string "I'm searching for items that raise\n"

@@ -1,30 +1,16 @@
-@ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
-@ Crystal's events for OlivineMart, translated by tools/ditto/import_crystal_events.py.
-
-OlivineMart_MapScripts::
-	.byte 0
-
-@ Crystal's stock also had SURF_MAIL, which this game does not have.
+@ Project Ditto: one shop sells each TM (design.md, "TMs"): IRON TAIL is sold here.
 OlivineMart_ClerkScript::
 	lock
 	faceplayer
 	message gText_HowMayIServeYou
 	waitmessage
-	pokemart OlivineMart_Items_Olivine
+	pokemart OlivineMart_DittoItems
 	msgbox gText_PleaseComeAgain, MSGBOX_DEFAULT
 	release
 	end
 
-OlivineMart_CooltrainerFScript::
-	msgbox OlivineMart_CooltrainerFText, MSGBOX_NPC
-	end
-
-OlivineMart_LassScript::
-	msgbox OlivineMart_LassText, MSGBOX_NPC
-	end
-
-OlivineMart_Items_Olivine:
 	.align 2
+OlivineMart_DittoItems:
 	.2byte ITEM_GREAT_BALL
 	.2byte ITEM_SUPER_POTION
 	.2byte ITEM_HYPER_POTION
@@ -33,7 +19,22 @@ OlivineMart_Items_Olivine:
 	.2byte ITEM_AWAKENING
 	.2byte ITEM_ICE_HEAL
 	.2byte ITEM_SUPER_REPEL
+	.2byte ITEM_TM23
 	pokemartlistend
+
+@ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
+@ Crystal's events for OlivineMart, translated by tools/ditto/import_crystal_events.py.
+
+OlivineMart_MapScripts::
+	.byte 0
+
+OlivineMart_CooltrainerFScript::
+	msgbox OlivineMart_CooltrainerFText, MSGBOX_NPC
+	end
+
+OlivineMart_LassScript::
+	msgbox OlivineMart_LassText, MSGBOX_NPC
+	end
 
 OlivineMart_CooltrainerFText:
 	.string "Do your POKéMON already know the move\n"
