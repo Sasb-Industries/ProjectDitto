@@ -603,3 +603,4 @@ gSpecials::
 	def_special DittoUseRepel
 	def_special DittoBufferObtainedTMMove
 	def_special DittoHasObtainedTMMove
+	def_special DittoRememberClearedObstacle
