@@ -1,3 +1,20 @@
+@ Project Ditto: hand-scripted from FireRed: JIGGLYPUFF sings.
+PewterCity_PokemonCenter_1F_EventScript_Jigglypuff::
+	lock
+	faceplayer
+	fadeoutbgm 0
+	playbgm MUS_RG_JIGGLYPUFF, FALSE
+	message PewterCity_PokemonCenter_1F_Text_Jigglypuff
+	waitmessage
+	delay 455
+	fadedefaultbgm
+	waitbuttonpress
+	release
+	end
+
+PewterCity_PokemonCenter_1F_Text_Jigglypuff:
+	.string "JIGGLYPUFF: Puu pupuu!$"
+
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for PewterCity_PokemonCenter_1F, translated by tools/ditto/import_frlg_events.py.
 
@@ -7,11 +24,6 @@ PewterCity_PokemonCenter_1F_MapScripts::
 
 PewterCity_PokemonCenter_1F_OnTransition_Respawn:
 	setrespawn HEAL_LOCATION_KANTO_PEWTER_CITY
-	end
-
-@ Project Ditto placeholder: needs hand script (presentation: playbgm; FireRed PewterCity_PokemonCenter_1F_EventScript_Jigglypuff)
-PewterCity_PokemonCenter_1F_EventScript_Jigglypuff::
-	msgbox PewterCity_PokemonCenter_1F_Text_Jigglypuff_Placeholder, MSGBOX_NPC
 	end
 
 PewterCity_PokemonCenter_1F_EventScript_Gentleman::
@@ -44,9 +56,6 @@ PewterCity_PokemonCenter_1F_EventScript_GBAKid1::
 PewterCity_PokemonCenter_1F_EventScript_GBAKid2::
 	msgbox PewterCity_PokemonCenter_1F_Text_TradingPikachuWithKid, MSGBOX_NPC
 	end
-
-PewterCity_PokemonCenter_1F_Text_Jigglypuff_Placeholder:
-	.string "JIGGLYPUFF: Puu pupuu!$"
 
 PewterCity_PokemonCenter_1F_Text_TeamRocketMtMoonImOnPhone:
 	.string "What!?\p"

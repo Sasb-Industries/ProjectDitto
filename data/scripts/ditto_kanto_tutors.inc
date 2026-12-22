@@ -396,3 +396,25 @@ DittoKanto_Tutor_Text_DoubleEdgeTaught:
 	.string "POKéMON LEAGUE!\p"
 	.string "Take a run at them and knock 'em\n"
 	.string "out!$"
+
+DittoKanto_Tutor_Text_DreamEaterTeach:
+	.string "Yawn!\n"
+	.string "I must have dozed off in the sun.\p"
+	.string "I had this weird dream about\n"
+	.string "a DROWZEE eating my dream.\p"
+	.string "And…\n"
+	.string "I learned how to eat dreams…\p"
+	.string "Oogh, this is too spooky!\p"
+	.string "Let me teach it to a POKéMON so\n"
+	.string "I can forget about it!$"
+
+DittoKanto_Tutor_Text_DreamEaterDeclined:
+	.string "…Snore…$"
+
+DittoKanto_Tutor_Text_DreamEaterWhichMon:
+	.string "Which POKéMON wants to learn\n"
+	.string "DREAM EATER?$"
+
+DittoKanto_Tutor_Text_DreamEaterTaught:
+	.string "…ZZZ…\n"
+	.string "I…can't eat…anymore…$"
