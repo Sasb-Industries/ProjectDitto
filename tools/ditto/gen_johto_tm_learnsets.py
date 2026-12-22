@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
-"""Adds the six Johto TMs (TM51-TM56) to src/data/pokemon/tmhm_learnsets.h.
+"""Adds the Johto TMs (TM51-TM56) and TM57 Nightmare to src/data/pokemon/tmhm_learnsets.h.
 
     python3 tools/ditto/gen_johto_tm_learnsets.py <pokecrystal checkout>
 
 Rule per move (a first draft for Sasha to check, like the Rock Climb list):
   Mud-Slap, Fury Cutter, DynamicPunch, Icy Wind
       exactly Emerald's move-tutor compatibility (src/data/pokemon/tutor_learnsets.h), all 386 species.
-  Headbutt, DragonBreath
+  Headbutt, DragonBreath, Nightmare
       Gen 1-2 species (ids 1-251): Crystal's TM compatibility (data/pokemon/base_stats/*.asm).
       Gen 3 species (ids 277-411): species that learn the move by level-up or as an egg move in
       this repo's learnsets, plus every evolution of a species that can (an evolution inherits
       from its pre-evolution; a pre-evolution does not inherit from its evolution).
-Each species block gets the six fields at its end. The script first removes any it wrote earlier,
+Each species block gets these fields at its end. The script first removes any it wrote earlier,
 so running it twice leaves the file unchanged. Old Unown placeholder ids (252-276) are skipped.
 """
 import re, sys, os
@@ -33,6 +33,7 @@ MOVES = [
     ("ICY_WIND", "MOVE_ICY_WIND", None, True),
     ("DRAGON_BREATH", "MOVE_DRAGON_BREATH", "DRAGONBREATH", False),
     ("HEADBUTT", "MOVE_HEADBUTT", "HEADBUTT", False),
+    ("NIGHTMARE", "MOVE_NIGHTMARE", "NIGHTMARE", False),
 ]
 FIELDS = [m[0] for m in MOVES]
 
@@ -69,7 +70,8 @@ def main():
     for m in re.finditer(r"static const u16 (\w+)\[\] = \{(.*?)LEVEL_UP_END", open(LVL).read(), re.S):
         lv[m.group(1)] = set(re.findall(r"(MOVE_\w+)\)", m.group(2)))
     egg = {}
-    for m in re.finditer(r"egg_moves\((\w+),(.*?)\),?\n\s*(?:egg_moves|\};)", open(EGG).read() + "\n};", re.S):
+    eggs = open(EGG).read()
+    for m in re.finditer(r"egg_moves\((\w+),(.*?)\),?\s*(?=egg_moves\(|EGG_MOVES_TERMINATOR)", eggs[eggs.index("gEggMoves[]"):], re.S):
         egg[m.group(1)] = set(re.findall(r"MOVE_\w+", m.group(2)))
     # --- evolutions: pre-evo -> targets
     evo = {}

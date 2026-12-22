@@ -7,6 +7,39 @@ CeladonCity_DepartmentStore_2F_OnTransition::
 	setvar VAR_DEPT_STORE_FLOOR, DEPT_STORE_FLOORNUM_2F
 	end
 
+@ Project Ditto: one shop sells each TM (design.md, "TMs"): Celadon's list.
+CeladonCity_DepartmentStore_2F_EventScript_ClerkTMs::
+	lock
+	faceplayer
+	message gText_HowMayIServeYou
+	waitmessage
+	pokemart CeladonCity_DepartmentStore_2F_DittoTMs
+	msgbox gText_PleaseComeAgain, MSGBOX_DEFAULT
+	release
+	end
+
+	.align 2
+CeladonCity_DepartmentStore_2F_DittoTMs:
+	.2byte ITEM_TM03
+	.2byte ITEM_TM04
+	.2byte ITEM_TM05
+	.2byte ITEM_TM06
+	.2byte ITEM_TM08
+	.2byte ITEM_TM09
+	.2byte ITEM_TM12
+	.2byte ITEM_TM28
+	.2byte ITEM_TM31
+	.2byte ITEM_TM34
+	.2byte ITEM_TM39
+	.2byte ITEM_TM41
+	.2byte ITEM_TM42
+	.2byte ITEM_TM44
+	.2byte ITEM_TM45
+	.2byte ITEM_TM46
+	.2byte ITEM_TM48
+	.2byte ITEM_TM49
+	pokemartlistend
+
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for CeladonCity_DepartmentStore_2F, translated by tools/ditto/import_frlg_events.py.
 
@@ -20,16 +53,6 @@ CeladonCity_DepartmentStore_2F_EventScript_ClerkItems::
 	message gText_HowMayIServeYou
 	waitmessage
 	pokemart CeladonCity_DepartmentStore_2F_Items
-	msgbox gText_PleaseComeAgain, MSGBOX_DEFAULT
-	release
-	end
-
-CeladonCity_DepartmentStore_2F_EventScript_ClerkTMs::
-	lock
-	faceplayer
-	message gText_HowMayIServeYou
-	waitmessage
-	pokemart CeladonCity_DepartmentStore_2F_TMs
 	msgbox gText_PleaseComeAgain, MSGBOX_DEFAULT
 	release
 	end
@@ -56,16 +79,6 @@ CeladonCity_DepartmentStore_2F_Items:
 	.2byte ITEM_BURN_HEAL
 	.2byte ITEM_ICE_HEAL
 	.2byte ITEM_SUPER_REPEL
-	pokemartlistend
-
-	.align 2
-CeladonCity_DepartmentStore_2F_TMs:
-	.2byte ITEM_TM05
-	.2byte ITEM_TM15
-	.2byte ITEM_TM28
-	.2byte ITEM_TM31
-	.2byte ITEM_TM43
-	.2byte ITEM_TM45
 	pokemartlistend
 
 CeladonCity_DepartmentStore_2F_Text_BuyReviveForLongOutings:

@@ -1,5 +1,5 @@
 -- Goldenrod Dept. Store: 5F's Sunday lady (TM21 Frustration for a lead with no friendship, once a day,
--- gone on other days), Mike's Abra-for-Machop trade, the 5F clerk's closed TM shop, the roof sale clerk on
+-- gone on other days), Mike's Abra-for-Machop trade, the 5F clerk's TM shop, the roof sale clerk on
 -- Sundays only, and the bike shop (lends the MACH BIKE once to a player with none). The Return branch needs a friendly lead: not driven here.
 test(function()
     ja3Ready()
@@ -16,10 +16,20 @@ test(function()
     expect(hmcount(C.ITEM_TM21) == 1 and flag(C.FLAG_JOHTO_STORY_GOT_TM27_RETURN), "TM21 Frustration for an unloved lead (" .. hmcount(C.ITEM_TM21) .. ")")
     go(7, 3); face(KEY.DOWN); interact(); wait(60); advance(80)
     expect(hmcount(C.ITEM_TM21) == 1, "only one a day")
-    -- the clerk without TM56
+    -- the clerk sells his TMs: buy the first (TM13 Ice Beam, 3000)
     expect(go(8, 3), "to the clerk"); face(KEY.DOWN); interact()
-    wait(60); shot("ja3_5f_clerk"); advance(80)
-    expect(hascontrol(), "no shop without the Headbutt TM")
+    wait(100); hold(KEY.A, 4); wait(100)
+    shot("ja3_5f_clerk")                                -- BUY / SELL / QUIT
+    hold(KEY.A, 4); wait(150); shot("ja3_5f_stock")     -- the stock
+    local had = hmcount(C.ITEM_TM13)
+    hold(KEY.A, 4); wait(200); hold(KEY.A, 4); wait(300) -- TM13, one of it
+    hold(KEY.A, 4); wait(200); shot("ja3_5f_bought")    -- YES
+    expect(hmcount(C.ITEM_TM13) == had + 1, "TM13 bought at Goldenrod (" .. hmcount(C.ITEM_TM13) .. ")")
+    hold(KEY.A, 4); wait(100)
+    for _ = 1, 3 do hold(KEY.B, 4); wait(200) end
+    shot("ja3_5f_leaving")
+    advance(60)
+    expect(hascontrol(), "out of the shop")
     -- Mike
     givemon(C.SPECIES_ABRA, 20, C.MOVE_TELEPORT)
     expect(talkto(6, 3), "talked to Mike")

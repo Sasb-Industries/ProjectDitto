@@ -4620,6 +4620,17 @@ const struct Item gItems[] =
         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
+    [ITEM_TM57] =
+    {
+        .name = _("TM57"),
+        .itemId = ITEM_TM57,
+        .price = 2000,
+        .description = sTM57Desc,
+        .pocket = POCKET_TM_HM,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_TMHM,
+    },
+
     [ITEM_SQUIRT_BOTTLE] =
     {
         .name = _("SQUIRTBOTTLE"),
