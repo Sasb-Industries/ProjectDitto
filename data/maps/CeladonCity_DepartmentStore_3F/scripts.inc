@@ -7,13 +7,33 @@ CeladonCity_DepartmentStore_3F_OnTransition::
 	setvar VAR_DEPT_STORE_FLOOR, DEPT_STORE_FLOORNUM_3F
 	end
 
+
+@ FireRed's one-time Counter tutor (Emerald's tutor system; texts in data/scripts/ditto_kanto_tutors.inc).
+CeladonCity_DepartmentStore_3F_EventScript_CounterTutor::
+	lock
+	faceplayer
+	goto_if_set FLAG_KANTO_TUTOR_COUNTER, CeladonCity_DepartmentStore_3F_EventScript_CounterTutor_Taught
+	msgbox DittoKanto_Tutor_Text_CounterTeach, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, CeladonCity_DepartmentStore_3F_EventScript_CounterTutor_Declined
+	call MoveTutor_EventScript_CanOnlyBeLearnedOnce
+	goto_if_eq VAR_RESULT, NO, CeladonCity_DepartmentStore_3F_EventScript_CounterTutor_Declined
+	msgbox DittoKanto_Tutor_Text_CounterWhichMon, MSGBOX_DEFAULT
+	setvar VAR_0x8005, TUTOR_MOVE_COUNTER
+	call MoveTutor_EventScript_OpenPartyMenu
+	goto_if_eq VAR_RESULT, 0, CeladonCity_DepartmentStore_3F_EventScript_CounterTutor_Declined
+	setflag FLAG_KANTO_TUTOR_COUNTER
+CeladonCity_DepartmentStore_3F_EventScript_CounterTutor_Taught::
+	msgbox DittoKanto_Tutor_Text_CounterTaught, MSGBOX_DEFAULT
+	release
+	end
+
+CeladonCity_DepartmentStore_3F_EventScript_CounterTutor_Declined::
+	msgbox DittoKanto_Tutor_Text_CounterDeclined, MSGBOX_DEFAULT
+	release
+	end
+
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for CeladonCity_DepartmentStore_3F, translated by tools/ditto/import_frlg_events.py.
-
-@ Project Ditto placeholder: needs hand script (move tutor: special ChooseMonForMoveTutor; FireRed CeladonCity_DepartmentStore_3F_EventScript_CounterTutor)
-CeladonCity_DepartmentStore_3F_EventScript_CounterTutor::
-	msgbox CeladonCity_DepartmentStore_3F_Text_CounterTeach_Placeholder, MSGBOX_NPC
-	end
 
 CeladonCity_DepartmentStore_3F_EventScript_GBAKid1::
 	msgbox CeladonCity_DepartmentStore_3F_Text_OTStandsForOriginalTrainer, MSGBOX_NPC
@@ -58,10 +78,6 @@ CeladonCity_DepartmentStore_3F_EventScript_SuperNES::
 CeladonCity_DepartmentStore_3F_EventScript_Poster::
 	msgbox CeladonCity_DepartmentStore_3F_Text_RedGreenBothArePokemon, MSGBOX_SIGN
 	end
-
-CeladonCity_DepartmentStore_3F_Text_CounterTeach_Placeholder:
-	.string "Oh, hi!\n"
-	.string "I finally finished POKéMON.$"
 
 CeladonCity_DepartmentStore_3F_Text_OTStandsForOriginalTrainer:
 	.string "Captured POKéMON are registered\n"

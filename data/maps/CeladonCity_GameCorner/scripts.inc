@@ -1,8 +1,8 @@
 @ Project Ditto: hand-scripted from FireRed (kanto_scripting.md, area 4).
 @ The coin clerk sells COINS for money (FireRed's prices), so the prize room next door has
 @ a coin source. The gamblers' gifts and the clerk check for a COIN CASE in the bag, not
-@ FireRed's flag, because a player may bring Emerald's from Mauville. The slot machines
-@ and the photo printer stay stubs. The Rocket behind the poster battles; the poster's
+@ FireRed's flag, because a player may bring Emerald's from Mauville. The photo
+@ printer stays a stub (no trainer card photos in this game). The Rocket behind the poster battles; the poster's
 @ switch opens the stairs to the hideout (FLAG_KANTO_OPENED_ROCKET_HIDEOUT). Metatile ids
 @ are FireRed's (the Kanto tilesets keep them).
 CeladonCity_GameCorner_MapScripts::
@@ -418,6 +418,127 @@ CeladonCity_GameCorner_Text_YouveGotPlentyCoins:
 	.string "You've got plenty of your own\n"
 	.string "COINS!$"
 
+@ Slot machines (FireRed's 19 working ones): Emerald's slot machine, as in Goldenrod's Game
+@ Corner (design.md). Each spot keeps its own entry in Emerald's machine table.
+CeladonCity_GameCorner_EventScript_SlotMachine0::
+	setvar VAR_0x8004, 0
+	goto CeladonCity_GameCorner_EventScript_SlotMachine
+	end
+
+CeladonCity_GameCorner_EventScript_SlotMachine1::
+	setvar VAR_0x8004, 1
+	goto CeladonCity_GameCorner_EventScript_SlotMachine
+	end
+
+CeladonCity_GameCorner_EventScript_SlotMachine2::
+	setvar VAR_0x8004, 2
+	goto CeladonCity_GameCorner_EventScript_SlotMachine
+	end
+
+CeladonCity_GameCorner_EventScript_SlotMachine3::
+	setvar VAR_0x8004, 3
+	goto CeladonCity_GameCorner_EventScript_SlotMachine
+	end
+
+CeladonCity_GameCorner_EventScript_SlotMachine5::
+	setvar VAR_0x8004, 4
+	goto CeladonCity_GameCorner_EventScript_SlotMachine
+	end
+
+CeladonCity_GameCorner_EventScript_SlotMachine6::
+	setvar VAR_0x8004, 5
+	goto CeladonCity_GameCorner_EventScript_SlotMachine
+	end
+
+CeladonCity_GameCorner_EventScript_SlotMachine7::
+	setvar VAR_0x8004, 6
+	goto CeladonCity_GameCorner_EventScript_SlotMachine
+	end
+
+CeladonCity_GameCorner_EventScript_SlotMachine8::
+	setvar VAR_0x8004, 7
+	goto CeladonCity_GameCorner_EventScript_SlotMachine
+	end
+
+CeladonCity_GameCorner_EventScript_SlotMachine9::
+	setvar VAR_0x8004, 8
+	goto CeladonCity_GameCorner_EventScript_SlotMachine
+	end
+
+CeladonCity_GameCorner_EventScript_SlotMachine10::
+	setvar VAR_0x8004, 9
+	goto CeladonCity_GameCorner_EventScript_SlotMachine
+	end
+
+CeladonCity_GameCorner_EventScript_SlotMachine11::
+	setvar VAR_0x8004, 10
+	goto CeladonCity_GameCorner_EventScript_SlotMachine
+	end
+
+CeladonCity_GameCorner_EventScript_SlotMachine12::
+	setvar VAR_0x8004, 11
+	goto CeladonCity_GameCorner_EventScript_SlotMachine
+	end
+
+CeladonCity_GameCorner_EventScript_SlotMachine13::
+	setvar VAR_0x8004, 0
+	goto CeladonCity_GameCorner_EventScript_SlotMachine
+	end
+
+CeladonCity_GameCorner_EventScript_SlotMachine14::
+	setvar VAR_0x8004, 1
+	goto CeladonCity_GameCorner_EventScript_SlotMachine
+	end
+
+CeladonCity_GameCorner_EventScript_SlotMachine16::
+	setvar VAR_0x8004, 2
+	goto CeladonCity_GameCorner_EventScript_SlotMachine
+	end
+
+CeladonCity_GameCorner_EventScript_SlotMachine17::
+	setvar VAR_0x8004, 3
+	goto CeladonCity_GameCorner_EventScript_SlotMachine
+	end
+
+CeladonCity_GameCorner_EventScript_SlotMachine19::
+	setvar VAR_0x8004, 4
+	goto CeladonCity_GameCorner_EventScript_SlotMachine
+	end
+
+CeladonCity_GameCorner_EventScript_SlotMachine20::
+	setvar VAR_0x8004, 5
+	goto CeladonCity_GameCorner_EventScript_SlotMachine
+	end
+
+CeladonCity_GameCorner_EventScript_SlotMachine21::
+	setvar VAR_0x8004, 6
+	goto CeladonCity_GameCorner_EventScript_SlotMachine
+	end
+
+CeladonCity_GameCorner_EventScript_SlotMachine::
+	lockall
+	checkitem ITEM_COIN_CASE
+	goto_if_eq VAR_RESULT, FALSE, CeladonCity_GameCorner_EventScript_SlotNoCoinCase
+	msgbox CeladonCity_GameCorner_Text_SlotWantToPlay, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, CeladonCity_GameCorner_EventScript_SlotDecline
+	specialvar VAR_RESULT, GetSlotMachineId
+	playslotmachine VAR_RESULT
+	releaseall
+	end
+
+CeladonCity_GameCorner_EventScript_SlotNoCoinCase::
+	msgbox CeladonCity_GameCorner_Text_SlotCoinCaseRequired, MSGBOX_DEFAULT
+CeladonCity_GameCorner_EventScript_SlotDecline::
+	releaseall
+	end
+
+CeladonCity_GameCorner_Text_SlotWantToPlay:
+	.string "A slot machine!\n"
+	.string "Want to play?$"
+
+CeladonCity_GameCorner_Text_SlotCoinCaseRequired:
+	.string "A COIN CASE is required…$"
+
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for CeladonCity_GameCorner, translated by tools/ditto/import_frlg_events.py.
 @ FireRed map scripts not ported (story state): MAP_SCRIPT_ON_LOAD CeladonCity_GameCorner_OnLoad
@@ -426,111 +547,16 @@ CeladonCity_GameCorner_EventScript_InfoClerk::
 	msgbox CeladonCity_GameCorner_Text_CanExchangeCoinsNextDoor, MSGBOX_NPC
 	end
 
-@ Project Ditto placeholder: needs hand script (Game Corner slots: specialvar GetRandomSlotMachineId; FireRed CeladonCity_GameCorner_EventScript_SlotMachine0)
-CeladonCity_GameCorner_EventScript_SlotMachine0::
-	msgbox CeladonCity_GameCorner_Text_SlotMachineWantToPlay_Placeholder, MSGBOX_SIGN
-	end
-
-@ Project Ditto placeholder: needs hand script (Game Corner slots: specialvar GetRandomSlotMachineId; FireRed CeladonCity_GameCorner_EventScript_SlotMachine1)
-CeladonCity_GameCorner_EventScript_SlotMachine1::
-	msgbox CeladonCity_GameCorner_Text_SlotMachineWantToPlay_Placeholder, MSGBOX_SIGN
-	end
-
-@ Project Ditto placeholder: needs hand script (Game Corner slots: specialvar GetRandomSlotMachineId; FireRed CeladonCity_GameCorner_EventScript_SlotMachine2)
-CeladonCity_GameCorner_EventScript_SlotMachine2::
-	msgbox CeladonCity_GameCorner_Text_SlotMachineWantToPlay_Placeholder, MSGBOX_SIGN
-	end
-
-@ Project Ditto placeholder: needs hand script (Game Corner slots: specialvar GetRandomSlotMachineId; FireRed CeladonCity_GameCorner_EventScript_SlotMachine3)
-CeladonCity_GameCorner_EventScript_SlotMachine3::
-	msgbox CeladonCity_GameCorner_Text_SlotMachineWantToPlay_Placeholder, MSGBOX_SIGN
-	end
-
 CeladonCity_GameCorner_EventScript_UnusableSlotMachine1::
 	msgbox CeladonCity_GameCorner_Text_OutOfOrder, MSGBOX_SIGN
-	end
-
-@ Project Ditto placeholder: needs hand script (Game Corner slots: specialvar GetRandomSlotMachineId; FireRed CeladonCity_GameCorner_EventScript_SlotMachine5)
-CeladonCity_GameCorner_EventScript_SlotMachine5::
-	msgbox CeladonCity_GameCorner_Text_SlotMachineWantToPlay_Placeholder, MSGBOX_SIGN
-	end
-
-@ Project Ditto placeholder: needs hand script (Game Corner slots: specialvar GetRandomSlotMachineId; FireRed CeladonCity_GameCorner_EventScript_SlotMachine6)
-CeladonCity_GameCorner_EventScript_SlotMachine6::
-	msgbox CeladonCity_GameCorner_Text_SlotMachineWantToPlay_Placeholder, MSGBOX_SIGN
-	end
-
-@ Project Ditto placeholder: needs hand script (Game Corner slots: specialvar GetRandomSlotMachineId; FireRed CeladonCity_GameCorner_EventScript_SlotMachine7)
-CeladonCity_GameCorner_EventScript_SlotMachine7::
-	msgbox CeladonCity_GameCorner_Text_SlotMachineWantToPlay_Placeholder, MSGBOX_SIGN
-	end
-
-@ Project Ditto placeholder: needs hand script (Game Corner slots: specialvar GetRandomSlotMachineId; FireRed CeladonCity_GameCorner_EventScript_SlotMachine8)
-CeladonCity_GameCorner_EventScript_SlotMachine8::
-	msgbox CeladonCity_GameCorner_Text_SlotMachineWantToPlay_Placeholder, MSGBOX_SIGN
-	end
-
-@ Project Ditto placeholder: needs hand script (Game Corner slots: specialvar GetRandomSlotMachineId; FireRed CeladonCity_GameCorner_EventScript_SlotMachine9)
-CeladonCity_GameCorner_EventScript_SlotMachine9::
-	msgbox CeladonCity_GameCorner_Text_SlotMachineWantToPlay_Placeholder, MSGBOX_SIGN
-	end
-
-@ Project Ditto placeholder: needs hand script (Game Corner slots: specialvar GetRandomSlotMachineId; FireRed CeladonCity_GameCorner_EventScript_SlotMachine10)
-CeladonCity_GameCorner_EventScript_SlotMachine10::
-	msgbox CeladonCity_GameCorner_Text_SlotMachineWantToPlay_Placeholder, MSGBOX_SIGN
-	end
-
-@ Project Ditto placeholder: needs hand script (Game Corner slots: specialvar GetRandomSlotMachineId; FireRed CeladonCity_GameCorner_EventScript_SlotMachine11)
-CeladonCity_GameCorner_EventScript_SlotMachine11::
-	msgbox CeladonCity_GameCorner_Text_SlotMachineWantToPlay_Placeholder, MSGBOX_SIGN
-	end
-
-@ Project Ditto placeholder: needs hand script (Game Corner slots: specialvar GetRandomSlotMachineId; FireRed CeladonCity_GameCorner_EventScript_SlotMachine12)
-CeladonCity_GameCorner_EventScript_SlotMachine12::
-	msgbox CeladonCity_GameCorner_Text_SlotMachineWantToPlay_Placeholder, MSGBOX_SIGN
-	end
-
-@ Project Ditto placeholder: needs hand script (Game Corner slots: specialvar GetRandomSlotMachineId; FireRed CeladonCity_GameCorner_EventScript_SlotMachine13)
-CeladonCity_GameCorner_EventScript_SlotMachine13::
-	msgbox CeladonCity_GameCorner_Text_SlotMachineWantToPlay_Placeholder, MSGBOX_SIGN
-	end
-
-@ Project Ditto placeholder: needs hand script (Game Corner slots: specialvar GetRandomSlotMachineId; FireRed CeladonCity_GameCorner_EventScript_SlotMachine14)
-CeladonCity_GameCorner_EventScript_SlotMachine14::
-	msgbox CeladonCity_GameCorner_Text_SlotMachineWantToPlay_Placeholder, MSGBOX_SIGN
 	end
 
 CeladonCity_GameCorner_EventScript_UnusableSlotMachine2::
 	msgbox CeladonCity_GameCorner_Text_OutToLunch, MSGBOX_SIGN
 	end
 
-@ Project Ditto placeholder: needs hand script (Game Corner slots: specialvar GetRandomSlotMachineId; FireRed CeladonCity_GameCorner_EventScript_SlotMachine16)
-CeladonCity_GameCorner_EventScript_SlotMachine16::
-	msgbox CeladonCity_GameCorner_Text_SlotMachineWantToPlay_Placeholder, MSGBOX_SIGN
-	end
-
-@ Project Ditto placeholder: needs hand script (Game Corner slots: specialvar GetRandomSlotMachineId; FireRed CeladonCity_GameCorner_EventScript_SlotMachine17)
-CeladonCity_GameCorner_EventScript_SlotMachine17::
-	msgbox CeladonCity_GameCorner_Text_SlotMachineWantToPlay_Placeholder, MSGBOX_SIGN
-	end
-
 CeladonCity_GameCorner_EventScript_UnusableSlotMachine3::
 	msgbox CeladonCity_GameCorner_Text_SomeonesKeys, MSGBOX_SIGN
-	end
-
-@ Project Ditto placeholder: needs hand script (Game Corner slots: specialvar GetRandomSlotMachineId; FireRed CeladonCity_GameCorner_EventScript_SlotMachine19)
-CeladonCity_GameCorner_EventScript_SlotMachine19::
-	msgbox CeladonCity_GameCorner_Text_SlotMachineWantToPlay_Placeholder, MSGBOX_SIGN
-	end
-
-@ Project Ditto placeholder: needs hand script (Game Corner slots: specialvar GetRandomSlotMachineId; FireRed CeladonCity_GameCorner_EventScript_SlotMachine20)
-CeladonCity_GameCorner_EventScript_SlotMachine20::
-	msgbox CeladonCity_GameCorner_Text_SlotMachineWantToPlay_Placeholder, MSGBOX_SIGN
-	end
-
-@ Project Ditto placeholder: needs hand script (Game Corner slots: specialvar GetRandomSlotMachineId; FireRed CeladonCity_GameCorner_EventScript_SlotMachine21)
-CeladonCity_GameCorner_EventScript_SlotMachine21::
-	msgbox CeladonCity_GameCorner_Text_SlotMachineWantToPlay_Placeholder, MSGBOX_SIGN
 	end
 
 @ Project Ditto placeholder: needs hand script (FireRed special: special UpdateTrainerCardPhotoIcons; FireRed CeladonCity_GameCorner_EventScript_PhotoPrinter)
@@ -542,10 +568,6 @@ CeladonCity_GameCorner_Text_CanExchangeCoinsNextDoor:
 	.string "Welcome!\p"
 	.string "You can exchange your COINS for\n"
 	.string "fabulous prizes next door.$"
-
-CeladonCity_GameCorner_Text_SlotMachineWantToPlay_Placeholder:
-	.string "A slot machine!\n"
-	.string "Want to play?$"
 
 CeladonCity_GameCorner_Text_OutOfOrder:
 	.string "OUT OF ORDER\n"

@@ -585,3 +585,4 @@ gSpecials::
 	def_special DittoStartUnownPuzzle, waitstate=1 @ Project Ditto: area 2, Ruins of Alph
 	def_special DittoShowUnownWord, waitstate=1
 	def_special DittoUnownWallCheck
+	def_special DittoHasAllKantoMons @ Project Ditto: Celadon game designer

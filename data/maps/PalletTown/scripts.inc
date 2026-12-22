@@ -1,3 +1,36 @@
+
+@ The sign lady: FireRed's scene assumed a new TRAINER and a move aside; she now says her
+@ lines where she is. The TRAINER TIPS sign is FireRed's.
+PalletTown_EventScript_SignLady::
+	lock
+	faceplayer
+	msgbox PalletTown_Text_SignHmm, MSGBOX_DEFAULT
+	applymovement VAR_LAST_TALKED, Common_Movement_ExclamationMark
+	waitmovement 0
+	msgbox PalletTown_Text_SignOhLook, MSGBOX_DEFAULT
+	msgbox PalletTown_Text_SignsAreUseful, MSGBOX_DEFAULT
+	release
+	end
+
+PalletTown_EventScript_TrainerTips::
+	msgbox PalletTown_Text_TrainerTips, MSGBOX_SIGN
+	end
+
+PalletTown_Text_SignHmm:
+	.string "Hmm…\n"
+	.string "Is that right…$"
+
+PalletTown_Text_SignOhLook:
+	.string "Oh!\n"
+	.string "Look, look!$"
+
+PalletTown_Text_SignsAreUseful:
+	.string "Signs are useful, aren't they?$"
+
+PalletTown_Text_TrainerTips:
+	.string "TRAINER TIPS\p"
+	.string "Press START to open the MENU!$"
+
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for PalletTown, translated by tools/ditto/import_frlg_events.py.
 @ FireRed map scripts not ported (story state): MAP_SCRIPT_ON_TRANSITION PalletTown_OnTransition; MAP_SCRIPT_ON_FRAME_TABLE PalletTown_OnFrame
@@ -7,11 +40,6 @@
 
 PalletTown_MapScripts::
 	.byte 0
-
-@ Project Ditto placeholder: needs hand script (FireRed special: special SetWalkingIntoSignVars; FireRed PalletTown_EventScript_SignLady)
-PalletTown_EventScript_SignLady::
-	msgbox PalletTown_Text_HmmIsThatRight_Placeholder, MSGBOX_NPC
-	end
 
 PalletTown_EventScript_FatMan::
 	msgbox PalletTown_Text_CanStoreItemsAndMonsInPC, MSGBOX_NPC
@@ -35,15 +63,6 @@ PalletTown_EventScript_TownSign::
 	msgbox PalletTown_Text_TownSign, MSGBOX_SIGN
 	end
 
-@ Project Ditto placeholder: needs hand script (sets story state: setvar; FireRed PalletTown_EventScript_TrainerTips)
-PalletTown_EventScript_TrainerTips::
-	msgbox PalletTown_Text_PressStartToOpenMenu_Placeholder, MSGBOX_SIGN
-	end
-
-PalletTown_Text_HmmIsThatRight_Placeholder:
-	.string "Hmm…\n"
-	.string "Is that right…$"
-
 PalletTown_Text_CanStoreItemsAndMonsInPC:
 	.string "Technology is incredible!\p"
 	.string "You can now store and recall items\n"
@@ -61,7 +80,4 @@ PalletTown_Text_RivalsHouse:
 PalletTown_Text_TownSign:
 	.string "PALLET TOWN\n"
 	.string "Shades of your journey await!$"
-
-PalletTown_Text_PressStartToOpenMenu_Placeholder:
-	.string "TRAINER TIPS$"
 @ END ditto:import_frlg_events

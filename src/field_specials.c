@@ -4321,3 +4321,17 @@ void DittoSetSeenMon(void)
 {
     GetSetPokedexFlag(SpeciesToNationalPokedexNum(gSpecialVar_0x8004), FLAG_SET_SEEN);
 }
+
+// Project Ditto: VAR_RESULT = TRUE once every Kanto species but Mew is caught (FireRed's
+// HasAllKantoMons, for Celadon's game designer).
+u16 DittoHasAllKantoMons(void)
+{
+    u16 i;
+
+    for (i = 1; i < NATIONAL_DEX_MEW; i++)
+    {
+        if (!GetSetPokedexFlag(i, FLAG_GET_CAUGHT))
+            return FALSE;
+    }
+    return TRUE;
+}
