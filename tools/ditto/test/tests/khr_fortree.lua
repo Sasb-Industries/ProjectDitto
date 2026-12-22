@@ -1,0 +1,27 @@
+-- Hoenn return: Steven and the Devon Scope on Route 120, the Kecleon at Fortree Gym, Winona.
+test(function()
+    khrStart()
+    beaten("TRAINER_JEFFREY_1", "TRAINER_JENNIFER", "TRAINER_CHIP", "TRAINER_CLARISSA", "TRAINER_ANGELICA",
+           "TRAINER_KEIGO", "TRAINER_RILEY", "TRAINER_LEONEL", "TRAINER_CALLIE", "TRAINER_ROBERT_1")
+    warp(C.MAP_ROUTE120, 14, 15)
+    face(KEY.LEFT)
+    interact()
+    khrRun(900, true)
+    expect(hmcount(C.ITEM_DEVON_SCOPE) == 0 and flag(C.FLAG_RECEIVED_DEVON_SCOPE), "Steven gave the Devon Scope")
+    shot("khr_scope")
+
+    warp(C.MAP_FORTREE_CITY, 24, 8)
+    face(KEY.RIGHT)
+    interact()
+    khrRun(900, true)
+    expect(flag(C.FLAG_KECLEON_FLED_FORTREE), "the gym's Kecleon fled")
+    shot("khr_fortree_kecleon")
+
+    warp(C.MAP_FORTREE_CITY_GYM, 15, 3)
+    face(KEY.UP)
+    interact()
+    local b = khrRun(1500)
+    expect(b >= 1 and flag(C.FLAG_BADGE06_GET), "Winona beaten: Feather Badge")
+    expect(flag(C.FLAG_DEFEATED_FORTREE_GYM), "gym flag")
+    shot("khr_winona_done")
+end)
