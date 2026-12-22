@@ -9,6 +9,9 @@ test(function()
     for _, f in ipairs({C.FLAG_SYS_POKEMON_GET, C.FLAG_BADGE01_GET, C.FLAG_BADGE02_GET, C.FLAG_BADGE03_GET,
             C.FLAG_BADGE05_GET, C.FLAG_BADGE06_GET, C.FLAG_DITTO_JOHTO_GATE_OPEN}) do setflag(f) end
     giveitem(C.ITEM_HM03)
+    giveitem(C.ITEM_HM01)
+    giveitem(C.ITEM_HM04)
+    giveitem(C.ITEM_HM07)
     repel()
     expect(not flag(C.FLAG_SYS_GAME_CLEAR), "not champion yet")
     expect(kredHallOfFame(), "Hall of Fame, credits and Continue wake the player at home (" .. where() .. ")")

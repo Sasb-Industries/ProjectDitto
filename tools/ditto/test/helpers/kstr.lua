@@ -20,7 +20,7 @@ function kstrFillBoxes(empty)
     local p = sym("gPlayerParty")
     for w = 0, 19 do
         local v = empty and 0 or emu:read32(p + w * 4)
-        for i = 1, 420 do emu:write32(box(i) + w * 4, v) end
+        for i = 1, 480 do emu:write32(box(i) + w * 4, v) end
     end
 end
 

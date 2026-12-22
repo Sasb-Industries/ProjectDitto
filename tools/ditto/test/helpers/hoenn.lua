@@ -45,6 +45,9 @@ function repel() setvar(C.VAR_REPEL_STEP_COUNT, 9999) end
 -- A party that can use every Hoenn field move: Gyarados (Surf, Waterfall, Dive, Rock
 -- Smash) and Tropius (Cut, Fly, Strength, Flash), both level 50.
 function fieldparty()
+    -- The HM items too: a field move needs its HM in the bag (Project Ditto).
+    giveitem(C.ITEM_HM01); giveitem(C.ITEM_HM02); giveitem(C.ITEM_HM03); giveitem(C.ITEM_HM04)
+    giveitem(C.ITEM_HM05); giveitem(C.ITEM_HM06); giveitem(C.ITEM_HM07); giveitem(C.ITEM_HM08)
     givemon(C.SPECIES_GYARADOS, 50, C.MOVE_SURF, C.MOVE_WATERFALL, C.MOVE_DIVE, C.MOVE_ROCK_SMASH)
     givemon(C.SPECIES_TROPIUS, 50, C.MOVE_CUT, C.MOVE_FLY, C.MOVE_STRENGTH, C.MOVE_FLASH)
 end

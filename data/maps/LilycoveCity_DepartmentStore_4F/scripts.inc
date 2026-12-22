@@ -25,17 +25,8 @@ LilycoveCity_DepartmentStore_4F_EventScript_ClerkLeft::
 
 	.align 2
 LilycoveCity_DepartmentStore_4F_Pokemart_AttackTMs:
-	.2byte ITEM_TM_FOCUS_PUNCH
-	.2byte ITEM_TM_DRAGON_CLAW
-	.2byte ITEM_TM_BLIZZARD
 	.2byte ITEM_TM_HYPER_BEAM
-	.2byte ITEM_TM_GIGA_DRAIN
-	.2byte ITEM_TM_SOLAR_BEAM
-	.2byte ITEM_TM_THUNDER
 	.2byte ITEM_TM_EARTHQUAKE
-	.2byte ITEM_TM_SLUDGE_BOMB
-	.2byte ITEM_TM_FIRE_BLAST
-	.2byte ITEM_TM_AERIAL_ACE
 	.2byte ITEM_TM_OVERHEAT
 	pokemartlistend
 
@@ -51,20 +42,17 @@ LilycoveCity_DepartmentStore_4F_EventScript_ClerkRight::
 
 	.align 2
 LilycoveCity_DepartmentStore_4F_Pokemart_DefenseTMs:
-	.2byte ITEM_TM_HAIL
-	.2byte ITEM_TM_SUNNY_DAY
-	.2byte ITEM_TM_LIGHT_SCREEN
-	.2byte ITEM_TM_PROTECT
-	.2byte ITEM_TM_RAIN_DANCE
-	.2byte ITEM_TM_SAFEGUARD
-	.2byte ITEM_TM_REFLECT
-	.2byte ITEM_TM_SANDSTORM
+	.2byte ITEM_TM_BLIZZARD
+	.2byte ITEM_TM_THUNDER
+	.2byte ITEM_TM_FIRE_BLAST
 	pokemartlistend
 
 LilycoveCity_DepartmentStore_4F_Text_AttackOrDefenseTM:
+	@ Project Ditto: NEW LINE for Sasha's review (most TMs moved to other regions; both counters sell
+	@ strong attacks now)
 	.string "Hmm…\p"
-	.string "An attacking move…\n"
-	.string "Or a defensive move…\p"
+	.string "This counter…\n"
+	.string "Or that one…\p"
 	.string "It's no easy matter to decide which TM\n"
 	.string "moves should be taught to POKéMON…$"
 

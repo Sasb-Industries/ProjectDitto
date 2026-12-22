@@ -7,6 +7,7 @@ test(function()
     kjtBeatAll() -- Johto's trainers are real now: this walk is not about them
     givemon(C.SPECIES_LAPRAS, 100) -- a strong lead, so the repel holds against Johto's wild levels
     givemon(C.SPECIES_GYARADOS, 50, C.MOVE_SURF)
+    giveitem(C.ITEM_HM03) -- a field move needs its HM in the bag
     setflag(C.FLAG_BADGE05_GET)
     setflag(C.FLAG_BADGE_JOHTO_7_GET)
     giveitem(C.ITEM_HM09)

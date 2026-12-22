@@ -4,7 +4,6 @@
 #include "trainer_card.h"
 #include "battle_anim.h"
 #include "event_data.h"
-#include "recorded_battle.h"
 #include "malloc.h"
 #include "sprite.h"
 #include "scanline_effect.h"
@@ -45,7 +44,6 @@
 enum
 {
     WINDOW_EARNED_SYMBOLS,
-    WINDOW_BATTLE_RECORD,
     WINDOW_BATTLE_POINTS,
     WINDOW_DESCRIPTION,
     WINDOW_DUMMY,
@@ -66,7 +64,6 @@ enum
     CURSOR_AREA_NOTHING,
     CURSOR_AREA_MAP,
     CURSOR_AREA_CARD,
-    CURSOR_AREA_RECORD,
     CURSOR_AREA_CANCEL,
     CURSOR_AREA_POINTS,
     CURSOR_AREA_EARNED_SYMBOLS, // The window containing the symbols
@@ -113,7 +110,6 @@ struct FrontierPassData
     s16 cursorY;
     u8 cursorArea;
     u8 previousCursorArea;
-    bool8 hasBattleRecord:1;
     u8 areaToShow:3;
     u8 trainerStars:4;
     u8 facilitySymbols[NUM_FRONTIER_FACILITIES]; // 0: no symbol, 1: silver, 2: gold
@@ -123,23 +119,15 @@ struct FrontierPassGfx
 {
     struct Sprite *cursorSprite;
     struct Sprite *symbolSprites[NUM_FRONTIER_FACILITIES];
-    // These 3 tilemaps are used to overwrite the respective area when highlighted
+    // These 2 tilemaps are used to overwrite the respective area when highlighted
     u8 *mapAndCardZoomTilemap;
     u8 *mapAndCardTilemap;
-    u8 *battleRecordTilemap;
     bool8 zooming;
     s16 scaleX;
     s16 scaleY;
     u8 tilemapBuff1[BG_SCREEN_SIZE * 2];
     u8 tilemapBuff2[BG_SCREEN_SIZE * 2];
     u8 tilemapBuff3[BG_SCREEN_SIZE / 2];
-};
-
-struct FrontierPassSaved
-{
-    MainCallback callback;
-    s16 cursorX;
-    s16 cursorY;
 };
 
 struct FrontierMapData
@@ -158,7 +146,6 @@ struct FrontierMapData
 static EWRAM_DATA struct FrontierPassData *sPassData = NULL;
 static EWRAM_DATA struct FrontierPassGfx *sPassGfx = NULL;
 static EWRAM_DATA struct FrontierMapData *sMapData = NULL;
-static EWRAM_DATA struct FrontierPassSaved sSavedPassData = {0};
 
 static u32 AllocateFrontierPassData(MainCallback callback);
 static void ShowFrontierMap(MainCallback callback);
@@ -185,7 +172,6 @@ static const u32 sMapCursor_Gfx[]                = INCGFX_U32("graphics/frontier
 static const u32 sMapScreen_Tilemap[]            = INCGFX_U32("graphics/frontier_pass/map_screen.bin", ".lz");
 static const u32 sMapAndCard_ZoomedOut_Tilemap[] = INCGFX_U32("graphics/frontier_pass/small_map_and_card.bin", ".lz");
 static const u32 sCardBall_Filled_Tilemap[]      = INCBIN_U32("graphics/frontier_pass/card_ball_filled.bin"); // Unused
-static const u32 sBattleRecord_Tilemap[]         = INCGFX_U32("graphics/frontier_pass/record_frame.bin", ".lz");
 static const u32 sMapAndCard_Zooming_Tilemap[]   = INCGFX_U32("graphics/frontier_pass/small_map_and_card_affine.bin", ".lz");
 
 static const s16 sBgAffineCoords[][2] =
@@ -267,15 +253,6 @@ static const struct WindowTemplate sPassWindowTemplates[WINDOW_COUNT] =
         .paletteNum = 15,
         .baseBlock = 0x1,
     },
-    [WINDOW_BATTLE_RECORD] = {
-        .bg = 0,
-        .tilemapLeft = 2,
-        .tilemapTop = 10,
-        .width = 12,
-        .height = 3,
-        .paletteNum = 15,
-        .baseBlock = 0x26,
-    },
     [WINDOW_BATTLE_POINTS] = {
         .bg = 0,
         .tilemapLeft = 2,
@@ -347,7 +324,6 @@ static const sPassAreasLayout[CURSOR_AREA_COUNT - 1] =
 {
     [CURSOR_AREA_MAP - 1]            = { 28,  76, 132, 220},
     [CURSOR_AREA_CARD - 1]           = { 84, 132, 132, 220},
-    [CURSOR_AREA_RECORD - 1]         = { 80, 102,  20, 108},
     [CURSOR_AREA_CANCEL - 1]         = {  0,  16, 152, 240},
     [CURSOR_AREA_POINTS - 1]         = {108, 134,  20, 108},
     [CURSOR_AREA_EARNED_SYMBOLS - 1] = { 24,  48,  20, 108},
@@ -529,10 +505,8 @@ static const struct SpriteTemplate sSpriteTemplate_PlayerHead =
 
 static const u8 *const sPassAreaDescriptions[CURSOR_AREA_COUNT + 1] =
 {
-    [CURSOR_AREA_NOTHING]        = gText_ThereIsNoBattleRecord, // NOTHING is re-used for CURSOR_AREA_RECORD when no Record is present
     [CURSOR_AREA_MAP]            = gText_CheckFrontierMap,
     [CURSOR_AREA_CARD]           = gText_CheckTrainerCard,
-    [CURSOR_AREA_RECORD]         = gText_ViewRecordedBattle,
     [CURSOR_AREA_CANCEL]         = gText_PutAwayFrontierPass,
     [CURSOR_AREA_POINTS]         = gText_CurrentBattlePoints,
     [CURSOR_AREA_EARNED_SYMBOLS] = gText_CollectedSymbols,
@@ -635,7 +609,6 @@ static u32 AllocateFrontierPassData(MainCallback callback)
     }
 
     sPassData->battlePoints = gSaveBlock2Ptr->frontier.battlePoints;
-    sPassData->hasBattleRecord = CanCopyRecordedBattleSaveData();
     sPassData->areaToShow = CURSOR_AREA_NOTHING;
     sPassData->trainerStars = CountPlayerTrainerStars();
     for (i = 0; i < NUM_FRONTIER_FACILITIES; i++)
@@ -677,7 +650,6 @@ static u32 FreeFrontierPassGfx(void)
     if (sPassGfx == NULL)
         return ERR_ALREADY_DONE;
 
-    TRY_FREE_AND_SET_NULL(sPassGfx->battleRecordTilemap);
     TRY_FREE_AND_SET_NULL(sPassGfx->mapAndCardTilemap);
     TRY_FREE_AND_SET_NULL(sPassGfx->mapAndCardZoomTilemap);
 
@@ -766,7 +738,6 @@ static bool32 InitFrontierPass(void)
     case 6:
         sPassGfx->mapAndCardZoomTilemap = malloc_and_decompress(sMapAndCard_Zooming_Tilemap, &sizeOut);
         sPassGfx->mapAndCardTilemap = malloc_and_decompress(sMapAndCard_ZoomedOut_Tilemap, &sizeOut);
-        sPassGfx->battleRecordTilemap = malloc_and_decompress(sBattleRecord_Tilemap, &sizeOut);
         DecompressAndCopyTileDataToVram(1, gFrontierPassBg_Gfx, 0, 0, 0);
         DecompressAndCopyTileDataToVram(2, gFrontierPassMapAndCard_Gfx, 0, 0, 0);
         break;
@@ -903,7 +874,6 @@ void CB2_ReshowFrontierPass(void)
         taskId = CreateTask(Task_PassAreaZoom, 0);
         gTasks[taskId].tZoomOut = TRUE;
         break;
-    case CURSOR_AREA_RECORD:
     default:
         sPassData->areaToShow = CURSOR_AREA_NOTHING;
         taskId = CreateTask(Task_HandleFrontierPassInput, 0);
@@ -911,28 +881,6 @@ void CB2_ReshowFrontierPass(void)
     }
 
     SetMainCallback2(CB2_FrontierPass);
-}
-
-static void CB2_ReturnFromRecord(void)
-{
-    AllocateFrontierPassData(sSavedPassData.callback);
-    sPassData->cursorX = sSavedPassData.cursorX;
-    sPassData->cursorY = sSavedPassData.cursorY;
-    memset(&sSavedPassData, 0, sizeof(sSavedPassData));
-    switch (CurrentBattlePyramidLocation())
-    {
-    case PYRAMID_LOCATION_FLOOR:
-        PlayBGM(MUS_B_PYRAMID);
-        break;
-    case PYRAMID_LOCATION_TOP:
-        PlayBGM(MUS_B_PYRAMID_TOP);
-        break;
-    default:
-        Overworld_PlaySpecialMapMusic();
-        break;
-    }
-
-    SetMainCallback2(CB2_ReshowFrontierPass);
 }
 
 static void CB2_ShowFrontierPassFeature(void)
@@ -945,13 +893,6 @@ static void CB2_ShowFrontierPassFeature(void)
     case CURSOR_AREA_MAP:
         ShowFrontierMap(CB2_ReshowFrontierPass);
         break;
-    case CURSOR_AREA_RECORD:
-        sSavedPassData.callback = sPassData->callback;
-        sSavedPassData.cursorX = sPassData->cursorX;
-        sSavedPassData.cursorY = sPassData->cursorY;
-        FreeFrontierPassData();
-        PlayRecordedBattle(CB2_ReturnFromRecord);
-        break;
     case CURSOR_AREA_CARD:
         ShowPlayerTrainerCard(CB2_ReshowFrontierPass);
         break;
@@ -962,13 +903,6 @@ static bool32 TryCallPassAreaFunction(u8 taskId, u8 cursorArea)
 {
     switch (cursorArea)
     {
-    case CURSOR_AREA_RECORD:
-        if (!sPassData->hasBattleRecord)
-            return FALSE;
-        sPassData->areaToShow = CURSOR_AREA_RECORD;
-        DestroyTask(taskId);
-        SetMainCallback2(CB2_ShowFrontierPassFeature);
-        break;
     case CURSOR_AREA_MAP:
     case CURSOR_AREA_CARD:
         sPassData->areaToShow = cursorArea;
@@ -1022,7 +956,7 @@ static void Task_HandleFrontierPassInput(u8 taskId)
     {
         if (sPassData->cursorArea != CURSOR_AREA_NOTHING && JOY_NEW(A_BUTTON))
         {
-            if (sPassData->cursorArea <= CURSOR_AREA_RECORD) // Map, Card, Record
+            if (sPassData->cursorArea <= CURSOR_AREA_CARD) // Map, Card
             {
                 PlaySE(SE_SELECT);
                 if (TryCallPassAreaFunction(taskId, sPassData->cursorArea))
@@ -1165,9 +1099,6 @@ static void ShowAndPrintWindows(void)
     x = GetStringCenterAlignXOffset(FONT_NORMAL, gText_SymbolsEarned, 96);
     AddTextPrinterParameterized3(WINDOW_EARNED_SYMBOLS, FONT_NORMAL, x, 5, sTextColors[0], 0, gText_SymbolsEarned);
 
-    x = GetStringCenterAlignXOffset(FONT_NORMAL, gText_BattleRecord, 96);
-    AddTextPrinterParameterized3(WINDOW_BATTLE_RECORD, FONT_NORMAL, x, 5, sTextColors[0], 0, gText_BattleRecord);
-
     AddTextPrinterParameterized3(WINDOW_BATTLE_POINTS, FONT_SMALL_NARROW, 5, 4, sTextColors[0], 0, gText_BattlePoints);
     ConvertIntToDecimalStringN(gStringVar4, sPassData->battlePoints, STR_CONV_MODE_LEFT_ALIGN, 5);
     x = GetStringRightAlignXOffset(FONT_SMALL_NARROW, gStringVar4, 91);
@@ -1187,9 +1118,7 @@ static void PrintAreaDescription(u8 cursorArea)
 {
     FillWindowPixelBuffer(WINDOW_DESCRIPTION, PIXEL_FILL(0));
 
-    if (cursorArea == CURSOR_AREA_RECORD && !sPassData->hasBattleRecord)
-        AddTextPrinterParameterized3(WINDOW_DESCRIPTION, FONT_NORMAL, 2, 0, sTextColors[1], 0, sPassAreaDescriptions[CURSOR_AREA_NOTHING]);
-    else if (cursorArea != CURSOR_AREA_NOTHING)
+    if (cursorArea != CURSOR_AREA_NOTHING)
         AddTextPrinterParameterized3(WINDOW_DESCRIPTION, FONT_NORMAL, 2, 0, sTextColors[1], 0, sPassAreaDescriptions[cursorArea]);
 
     CopyWindowToVram(WINDOW_DESCRIPTION, COPYWIN_FULL);
@@ -1254,12 +1183,6 @@ static void UpdateAreaHighlight(u8 cursorArea, u8 previousCursorArea)
     case CURSOR_AREA_CARD:
         CopyToBgTilemapBufferRect_ChangePalette(1, sPassGfx->mapAndCardTilemap + 336, 16, 10, 12, 7, 17);
         break;
-    case CURSOR_AREA_RECORD:
-        if (sPassData->hasBattleRecord)
-            CopyToBgTilemapBufferRect_ChangePalette(1, sPassGfx->battleRecordTilemap, 2, 10, 12, 3, 17);
-        else if (NON_HIGHLIGHT_AREA(cursorArea))
-            return;
-        break;
     case CURSOR_AREA_CANCEL:
         CopyToBgTilemapBufferRect_ChangePalette(1, gFrontierPassCancelButton_Tilemap, 21, 0, 9, 2, 17);
         break;
@@ -1277,12 +1200,6 @@ static void UpdateAreaHighlight(u8 cursorArea, u8 previousCursorArea)
         break;
     case CURSOR_AREA_CARD:
         CopyToBgTilemapBufferRect_ChangePalette(1, sPassGfx->mapAndCardTilemap + 504, 16, 10, 12, 7, 17);
-        break;
-    case CURSOR_AREA_RECORD:
-        if (sPassData->hasBattleRecord)
-            CopyToBgTilemapBufferRect_ChangePalette(1, sPassGfx->battleRecordTilemap + 72, 2, 10, 12, 3, 17);
-        else
-            return;
         break;
     case CURSOR_AREA_CANCEL:
         CopyToBgTilemapBufferRect_ChangePalette(1, gFrontierPassCancelButtonHighlighted_Tilemap, 21, 0, 9, 2, 17);

@@ -396,10 +396,8 @@ void CopyTrainerHillTrainerText(u8 which, u16 localId)
 static void TrainerHillStartChallenge(void)
 {
     TrainerHillDummy();
-    if (!ReadTrainerHillAndValidate())
-        gSaveBlock1Ptr->trainerHill.field_3D6E_0f = 1;
-    else
-        gSaveBlock1Ptr->trainerHill.field_3D6E_0f = 0;
+    // Project Ditto: there is no e-Reader data in the save any more.
+    gSaveBlock1Ptr->trainerHill.field_3D6E_0f = 1;
 
     gSaveBlock1Ptr->trainerHill.unk_3D6C = 0;
     SetTrainerHillVBlankCounter(&gSaveBlock1Ptr->trainerHill.timer);

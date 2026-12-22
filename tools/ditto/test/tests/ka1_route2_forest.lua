@@ -11,10 +11,10 @@ test(function()
 
     -- on the way: Route 1's Poke Mart clerk gives one free Potion
     warp(C.MAP_ROUTE1, 6, 29)
-    face(KEY.UP); interact(); ka1Advance()
+    kqolTalkWanderer(6, 28); ka1Advance()
     local potions = ka1BagCount(C.ITEM_POTION)
     expect(potions >= 1 and flag(C.FLAG_KANTO_STORY_GOT_ROUTE1_POTION), "Route 1 clerk's free POTION")
-    face(KEY.UP); interact(); ka1Advance()
+    kqolTalkWanderer(6, 28); ka1Advance()
     expect(ka1BagCount(C.ITEM_POTION) == potions, "only one sample")
 
     warp(C.MAP_VIRIDIAN_CITY, 22, 8)

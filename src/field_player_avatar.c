@@ -2,6 +2,7 @@
 #include "ditto_boulders.h"
 #include "main.h"
 #include "bike.h"
+#include "ditto_field_moves.h"
 #include "event_data.h"
 #include "event_object_movement.h"
 #include "field_camera.h"
@@ -1372,21 +1373,11 @@ u8 GetPlayerAvatarGenderByGraphicsId(u16 gfxId)
     }
 }
 
+// Project Ditto: TRUE if Surf can be used now (HM, badge and a Pokemon that knows or could
+// learn it) and the player is not already surfing.
 bool8 PartyHasMonWithSurf(void)
 {
-    u8 i;
-
-    if (!TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_SURFING))
-    {
-        for (i = 0; i < PARTY_SIZE; i++)
-        {
-            if (GetMonData(&gPlayerParty[i], MON_DATA_SPECIES) == SPECIES_NONE)
-                break;
-            if (MonKnowsMove(&gPlayerParty[i], MOVE_SURF))
-                return TRUE;
-        }
-    }
-    return FALSE;
+    return !TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_SURFING) && DittoFindHmUser(MOVE_SURF) != PARTY_SIZE;
 }
 
 bool8 IsPlayerSurfingNorth(void)

@@ -132,6 +132,8 @@ end
 function ktrWinBattle(limit)
     for _ = 1, (limit or 200) do
         if not ktrInBattle() and hascontrol() then return true end
+        -- only A is pressed, so a disabled first move would be picked for ever
+        if ktrInBattle() then emu:write16(sym("gDisableStructs") + 4, 0) end
         hold(KEY.A, 4); wait(16)
     end
     return false

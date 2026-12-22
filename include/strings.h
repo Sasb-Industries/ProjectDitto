@@ -1215,7 +1215,6 @@ extern const u8 gText_GreenShard[];
 extern const u8 gText_Opponent[];
 extern const u8 gText_Tourney_Tree[];
 extern const u8 gText_ReadyToStart[];
-extern const u8 gText_Record2[];
 extern const u8 gText_Rest[];
 extern const u8 gText_Retire[];
 extern const u8 gText_RedTent[];
@@ -1255,7 +1254,6 @@ extern const u8 gText_OpenLevel2[];
 extern const u8 gText_MonTypeAndNo[];
 extern const u8 gText_HoldItems[];
 extern const u8 gText_Symbols2[];
-extern const u8 gText_Record3[];
 extern const u8 gText_BattlePts[];
 extern const u8 gText_BattleRules[];
 extern const u8 gText_JudgeMind[];
@@ -2055,7 +2053,6 @@ extern const u8 gText_JustOnePkmn[];
 
 // battle main
 extern const u8 gText_LinkStandby3[];
-extern const u8 BattleFrontier_BattleTowerBattleRoom_Text_RecordCouldntBeSaved[];
 extern const u8 gText_Poison[];
 extern const u8 gText_Sleep[];
 extern const u8 gText_Paralysis[];
@@ -2553,12 +2550,9 @@ extern const u8 gText_BattlePtsWon[];
 
 // Frontier Pass
 extern const u8 gText_SymbolsEarned[];
-extern const u8 gText_BattleRecord[];
 extern const u8 gText_BattlePoints[];
-extern const u8 gText_ThereIsNoBattleRecord[];
 extern const u8 gText_CheckFrontierMap[];
 extern const u8 gText_CheckTrainerCard[];
-extern const u8 gText_ViewRecordedBattle[];
 extern const u8 gText_PutAwayFrontierPass[];
 extern const u8 gText_CurrentBattlePoints[];
 extern const u8 gText_CollectedSymbols[];

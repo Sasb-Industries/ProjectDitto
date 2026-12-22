@@ -38,6 +38,7 @@ end
 function ka1Start()
     newgame()
     givemon(C.SPECIES_MEWTWO, 100, C.MOVE_PSYCHIC, C.MOVE_SURF, C.MOVE_CUT)
+    giveitem(C.ITEM_HM01); giveitem(C.ITEM_HM03) -- a field move needs its HM in the bag
     setflag(C.FLAG_SYS_POKEMON_GET)
     setflag(C.FLAG_SYS_POKEDEX_GET)
     for _, f in ipairs({C.FLAG_BADGE01_GET, C.FLAG_BADGE02_GET, C.FLAG_BADGE03_GET, C.FLAG_BADGE04_GET, C.FLAG_BADGE05_GET}) do

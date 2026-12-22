@@ -45,6 +45,7 @@ function kredWinBattle()
     for _ = 1, 3000 do
         if not ktrInBattle() then return true end
         emu:write8(mon + 0x24, 10)
+        for o = 2, 10, 2 do emu:write16(mon + o, 999) end   -- one hit must not end it between top-ups
         if emu:read16(mon + 0x28) > 0 then emu:write16(mon + 0x28, emu:read16(mon + 0x2C)) end
         -- the foe to 1 HP: RED at level 100 can knock out any Pokemon between two top-ups
         if emu:read16(mon + 0x58 + 0x28) > 1 then emu:write16(mon + 0x58 + 0x28, 1) end

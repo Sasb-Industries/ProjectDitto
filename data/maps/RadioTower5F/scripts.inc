@@ -96,6 +96,9 @@ RadioTower5F_EventScript_Giovanni::
 	waitmovement 0
 	playse SE_EXIT
 	removeobject LOCALID_RADIO_TOWER_5F_DIRECTOR
+	@ he has no hide flag, so he comes back when the screen next moves: at his desk, not on the stairs,
+	@ which are the only way out of this half of the floor
+	setobjectxyperm LOCALID_RADIO_TOWER_5F_DIRECTOR, 3, 6
 	releaseall
 	end
 

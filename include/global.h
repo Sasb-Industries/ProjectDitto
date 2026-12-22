@@ -384,7 +384,7 @@ struct BattleFrontier
     /*0xCA8*/ u8 challengeStatus;
     /*0xCA9*/ u8 lvlMode:2;
               u8 challengePaused:1;
-              u8 disableRecordBattle:1;
+              u8 unused_disableRecordBattle:1; // Project Ditto: recorded battles removed
               //u8 padding1:4;
     /*0xCAA*/ u16 selectedPartyMons[MAX_FRONTIER_PARTY_SIZE];
     /*0xCB2*/ u16 curChallengeBattleNum; // Battle number / room number (Pike) / floor number (Pyramid)
@@ -904,7 +904,7 @@ struct SaveBlock1
     /*0x6E8*/ struct ItemSlot bagPocket_TMHM[BAG_TMHM_COUNT];
     /*0x7F8*/ struct ItemSlot bagPocket_Berries[BAG_BERRIES_COUNT];
     // Project Ditto: the key item, ball and TM/HM pockets grew by 100 bytes in all, so the offset
-    // comments after this line are 0x68 too low (they are comments only; the compiler lays it out).
+    // comments after this line are 0x78 too low (they are comments only; the compiler lays it out).
     /*0x848*/ struct Pokeblock pokeblocks[POKEBLOCKS_COUNT];
     /*0x9BC*/ u16 berryBlenderRecords[3];
     /*0x9C8*/ u16 trainerRematchStepCounter;

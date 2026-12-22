@@ -3,6 +3,7 @@ test(function()
     ksstStart(7)
     clearparty()
     givemon(C.SPECIES_MEWTWO, 100, C.MOVE_PSYCHIC, C.MOVE_STRENGTH, C.MOVE_PSYCHIC, C.MOVE_PSYCHIC)
+    giveitem(C.ITEM_HM04) -- a field move needs its HM in the bag
     warp(C.MAP_MT_EMBER_SUMMIT, 9, 14)
     shot("ksst_summit")
     local keys = {U = KEY.UP, D = KEY.DOWN, L = KEY.LEFT, R = KEY.RIGHT}

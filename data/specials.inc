@@ -604,3 +604,10 @@ gSpecials::
 	def_special GetHeracrossSizeRecordInfo
 	def_special CompareHeracrossSize
 	def_special DittoRedCredits, waitstate=1 @ Project Ditto: after Red on Mt. Silver
+	def_special DittoFindRepel @ Project Ditto
+	def_special DittoUseRepel
+	def_special DittoBufferObtainedTMMove
+	def_special DittoHasObtainedTMMove
+	def_special DittoRememberClearedObstacle
+	def_special DittoTutorLessonsLeft
+	def_special DittoTutorCountLesson

@@ -21,6 +21,7 @@ extern const u8 DittoTest_EventScript_WildBattle[];
 #include "cable_club.h"
 #include "clock.h"
 #include "day_night.h"
+#include "ditto_cleared_obstacles.h"
 #include "ditto_clock.h"
 #include "event_data.h"
 #include "event_object_movement.h"
@@ -817,6 +818,7 @@ void LoadMapFromCameraTransition(u8 mapGroup, u8 mapNum)
     LoadObjEventTemplatesFromHeader();
     TrySetMapSaveWarpStatus();
     ClearTempFieldEventData();
+    DittoHideClearedObstacles(); // Project Ditto
     ResetCyclingRoadChallengeData();
     RestartWildEncounterImmunitySteps();
     TryUpdateRandomTrainerRematches(mapGroup, mapNum);
@@ -877,6 +879,7 @@ static void LoadMapFromWarp(bool32 a1)
     CheckLeftFriendsSecretBase();
     TrySetMapSaveWarpStatus();
     ClearTempFieldEventData();
+    DittoHideClearedObstacles(); // Project Ditto
     ResetCyclingRoadChallengeData();
     RestartWildEncounterImmunitySteps();
     TryUpdateRandomTrainerRematches(gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum);

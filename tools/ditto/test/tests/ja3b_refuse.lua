@@ -16,9 +16,9 @@ test(function()
     local base = emu:read32(box) + 4
     local mon = {}
     for k = 0, 79 do mon[k] = emu:read8(ja3bMon(0) + k) end
-    for s = 0, 419 do for k = 0, 79 do emu:write8(base + s * 80 + k, mon[k]) end end
+    for s = 0, 479 do for k = 0, 79 do emu:write8(base + s * 80 + k, mon[k]) end end
     refused("ja3b_ref_boxes", "BOXES are full")
-    for s = 0, 419 do for k = 0, 79 do emu:write8(base + s * 80 + k, 0) end end
+    for s = 0, 479 do for k = 0, 79 do emu:write8(base + s * 80 + k, 0) end end
 
     ja3bSetEgg(0)
     refused("ja3b_ref_egg", "EGG")

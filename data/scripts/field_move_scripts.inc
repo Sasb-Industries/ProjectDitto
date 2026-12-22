@@ -29,6 +29,7 @@ EventScript_UseCut::
 
 EventScript_CutTreeDown::
 	applywaitmovement VAR_LAST_TALKED, Movement_CutTreeDown
+	special DittoRememberClearedObstacle @ Project Ditto
 	removeobject VAR_LAST_TALKED
 	releaseall
 	end
@@ -87,6 +88,7 @@ EventScript_UseRockSmash::
 
 EventScript_SmashRock::
 	applywaitmovement VAR_LAST_TALKED, Movement_SmashRock
+	special DittoRememberClearedObstacle @ Project Ditto
 	removeobject VAR_LAST_TALKED
 	specialvar VAR_RESULT, TryUpdateRusturfTunnelState
 	goto_if_eq VAR_RESULT, TRUE, EventScript_EndSmash

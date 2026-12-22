@@ -34,18 +34,24 @@ SilphCo_2F_EventScript_Door2::
 SilphCo_2F_EventScript_ThunderWaveTutor::
 	lock
 	faceplayer
-	goto_if_set FLAG_KANTO_TUTOR_THUNDER_WAVE, SilphCo_2F_EventScript_ThunderWaveTutor_Taught
+	setvar VAR_0x8005, TUTOR_MOVE_THUNDER_WAVE
+	specialvar VAR_RESULT, DittoTutorLessonsLeft
+	goto_if_eq VAR_RESULT, 0, SilphCo_2F_EventScript_ThunderWaveTutor_Taught
 	msgbox DittoKanto_Tutor_Text_ThunderWaveTeach, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, SilphCo_2F_EventScript_ThunderWaveTutor_Declined
-	call MoveTutor_EventScript_CanOnlyBeLearnedOnce
+	setvar VAR_0x8005, TUTOR_MOVE_THUNDER_WAVE
+	call MoveTutor_EventScript_ConfirmLesson
 	goto_if_eq VAR_RESULT, NO, SilphCo_2F_EventScript_ThunderWaveTutor_Declined
 	msgbox DittoKanto_Tutor_Text_ThunderWaveWhichMon, MSGBOX_DEFAULT
 	setvar VAR_0x8005, TUTOR_MOVE_THUNDER_WAVE
 	call MoveTutor_EventScript_OpenPartyMenu
 	goto_if_eq VAR_RESULT, 0, SilphCo_2F_EventScript_ThunderWaveTutor_Declined
-	setflag FLAG_KANTO_TUTOR_THUNDER_WAVE
+	setvar VAR_0x8005, TUTOR_MOVE_THUNDER_WAVE
+	special DittoTutorCountLesson
 SilphCo_2F_EventScript_ThunderWaveTutor_Taught::
 	msgbox DittoKanto_Tutor_Text_ThunderWaveTaught, MSGBOX_DEFAULT
+	setvar VAR_0x8005, TUTOR_MOVE_THUNDER_WAVE
+	call MoveTutor_EventScript_SayIfSpent
 	release
 	end
 

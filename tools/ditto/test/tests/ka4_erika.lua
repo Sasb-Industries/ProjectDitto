@@ -5,6 +5,7 @@ test(function()
     keBeatKantoTrainers()
     clearflag(ka4Flag("TRAINER_KANTO_LEADER_ERIKA"))
     ka4Lead(C.SPECIES_CHARIZARD, C.MOVE_FLAMETHROWER, C.MOVE_CUT)
+    giveitem(C.ITEM_HM01) -- a field move needs its HM in the bag
     setflag(C.FLAG_BADGE01_GET)
     expect(enterdoor(C.MAP_CELADON_CITY, 11, 30, C.MAP_CELADON_CITY_GYM), "entered the gym (" .. where() .. ")")
     expect(go(6, 9), "walked to the cut tree (" .. where() .. ")")

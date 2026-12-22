@@ -13,6 +13,7 @@ function khrStart()
     ktrSetBattleStyle()
     givemon(C.SPECIES_KYOGRE, 100, C.MOVE_SURF, C.MOVE_WATERFALL, C.MOVE_DIVE, C.MOVE_STRENGTH)
     givemon(C.SPECIES_RAYQUAZA, 100, C.MOVE_DRAGON_CLAW, C.MOVE_FLY, C.MOVE_CUT, C.MOVE_ROCK_SMASH)
+    giveitem(C.ITEM_HM01); giveitem(C.ITEM_HM02); giveitem(C.ITEM_HM03); giveitem(C.ITEM_HM04); giveitem(C.ITEM_HM06); giveitem(C.ITEM_HM07) -- a field move needs its HM in the bag (Steven gives HM08)
     repel()
 end
 

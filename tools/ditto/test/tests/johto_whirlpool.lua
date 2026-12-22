@@ -19,7 +19,9 @@ test(function()
 
     -- Then a Gyarados that surfs (it can learn Whirlpool without knowing it), and the badge.
     givemon(C.SPECIES_GYARADOS, 50, C.MOVE_SURF, C.MOVE_WATERFALL)
+    giveitem(C.ITEM_HM03); giveitem(C.ITEM_HM07) -- a field move needs its HM in the bag
     setflag(C.FLAG_BADGE05_GET)
+    repel()
 
     -- Route 27's whirlpool at (66,14), between rocks. Surf from (61,12).
     warp(C.MAP_ROUTE_27, 61, 12)

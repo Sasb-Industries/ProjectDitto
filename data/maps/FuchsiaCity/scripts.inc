@@ -3,18 +3,24 @@
 FuchsiaCity_EventScript_SubstituteTutor::
 	lock
 	faceplayer
-	goto_if_set FLAG_KANTO_TUTOR_SUBSTITUTE, FuchsiaCity_EventScript_SubstituteTutor_Taught
+	setvar VAR_0x8005, TUTOR_MOVE_SUBSTITUTE
+	specialvar VAR_RESULT, DittoTutorLessonsLeft
+	goto_if_eq VAR_RESULT, 0, FuchsiaCity_EventScript_SubstituteTutor_Taught
 	msgbox DittoKanto_Tutor_Text_SubstituteTeach, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, FuchsiaCity_EventScript_SubstituteTutor_Declined
-	call MoveTutor_EventScript_CanOnlyBeLearnedOnce
+	setvar VAR_0x8005, TUTOR_MOVE_SUBSTITUTE
+	call MoveTutor_EventScript_ConfirmLesson
 	goto_if_eq VAR_RESULT, NO, FuchsiaCity_EventScript_SubstituteTutor_Declined
 	msgbox DittoKanto_Tutor_Text_SubstituteWhichMon, MSGBOX_DEFAULT
 	setvar VAR_0x8005, TUTOR_MOVE_SUBSTITUTE
 	call MoveTutor_EventScript_OpenPartyMenu
 	goto_if_eq VAR_RESULT, 0, FuchsiaCity_EventScript_SubstituteTutor_Declined
-	setflag FLAG_KANTO_TUTOR_SUBSTITUTE
+	setvar VAR_0x8005, TUTOR_MOVE_SUBSTITUTE
+	special DittoTutorCountLesson
 FuchsiaCity_EventScript_SubstituteTutor_Taught::
 	msgbox DittoKanto_Tutor_Text_SubstituteTaught, MSGBOX_DEFAULT
+	setvar VAR_0x8005, TUTOR_MOVE_SUBSTITUTE
+	call MoveTutor_EventScript_SayIfSpent
 	release
 	end
 

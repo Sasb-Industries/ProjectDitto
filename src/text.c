@@ -316,6 +316,9 @@ bool16 AddTextPrinter(struct TextPrinterTemplate *printerTemplate, u8 speed, Tex
     return TRUE;
 }
 
+// Project Ditto: how many characters a frame dialogue prints on the FAST text speed (Gen 3: 1).
+#define DITTO_FAST_TEXT_CHARS_PER_FRAME 3
+
 void RunTextPrinters(void)
 {
     int i;
@@ -324,7 +327,13 @@ void RunTextPrinters(void)
     {
         for (i = 0; i < WINDOWS_MAX; ++i)
         {
-            if (sTextPrinters[i].active)
+            // Project Ditto: with TEXT SPEED on FAST, dialogue prints several characters a frame.
+            u32 chars = 1;
+
+            if (gTextFlags.canABSpeedUpPrint && sTextPrinters[i].textSpeed == 0
+             && gSaveBlock2Ptr->optionsTextSpeed == OPTIONS_TEXT_SPEED_FAST)
+                chars = DITTO_FAST_TEXT_CHARS_PER_FRAME;
+            while (chars-- != 0 && sTextPrinters[i].active)
             {
                 u16 renderCmd = RenderFont(&sTextPrinters[i]);
                 switch (renderCmd)
@@ -339,6 +348,8 @@ void RunTextPrinters(void)
                     sTextPrinters[i].active = FALSE;
                     break;
                 }
+                if (renderCmd != RENDER_PRINT)
+                    break; // waiting, scrolling or finished
             }
         }
     }

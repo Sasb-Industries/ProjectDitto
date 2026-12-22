@@ -8,7 +8,7 @@
 
 #define DITTO_JOHTO_FLAGS_START (DITTO_FLAGS_START + 1024)
 #define DITTO_JOHTO_FLAGS_BUDGET 1024
-#define DITTO_JOHTO_FLAGS_USED 398
+#define DITTO_JOHTO_FLAGS_USED 399
 
 #define FLAG_JOHTO_HIDE_AZALEA_TOWN_SLOWPOKETAIL_ROCKET                               (DITTO_JOHTO_FLAGS_START + 0)
 #define FLAG_JOHTO_HIDE_AZALEA_TOWN_SLOWPOKES                                         (DITTO_JOHTO_FLAGS_START + 1)
@@ -408,6 +408,7 @@
 #define FLAG_JOHTO_HIDE_BOULDER_IN_ICE_PATH_2                                         (DITTO_JOHTO_FLAGS_START + 395)
 #define FLAG_JOHTO_HIDE_BOULDER_IN_ICE_PATH_3                                         (DITTO_JOHTO_FLAGS_START + 396)
 #define FLAG_JOHTO_HIDE_BOULDER_IN_ICE_PATH_4                                         (DITTO_JOHTO_FLAGS_START + 397)
+#define FLAG_JOHTO_ITEM_LAKE_OF_RAGE_TM_DETECT                                        (DITTO_JOHTO_FLAGS_START + 398)
 
 #if DITTO_JOHTO_FLAGS_USED > DITTO_JOHTO_FLAGS_BUDGET
 #error "Johto uses more flags than it has room for"

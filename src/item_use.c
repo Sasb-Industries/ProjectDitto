@@ -9,6 +9,7 @@
 #include "bike.h"
 #include "ditto_unown_puzzle.h"
 #include "coins.h"
+#include "ditto_qol.h"
 #include "data.h"
 #include "ditto_field_moves.h"
 #include "event_data.h"
@@ -891,6 +892,7 @@ static void Task_UseRepel(u8 taskId)
     if (!IsSEPlaying())
     {
         VarSet(VAR_REPEL_STEP_COUNT, GetItemHoldEffectParam(gSpecialVar_ItemId));
+        DittoRememberRepel(gSpecialVar_ItemId); // Project Ditto
         RemoveUsedItem();
         if (CurrentBattlePyramidLocation() == PYRAMID_LOCATION_NONE)
             DisplayItemMessage(taskId, FONT_NORMAL, gStringVar4, CloseItemMessage);

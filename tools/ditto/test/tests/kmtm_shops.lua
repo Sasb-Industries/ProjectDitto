@@ -7,8 +7,8 @@ local SHOPS = { -- name, map, clerk x, y, items above the TM in the list, the TM
     {"lavender", C.MAP_LAVENDER_TOWN_MART, 2, 3, 10, C.ITEM_TM57},
     {"fuchsia", C.MAP_FUCHSIA_CITY_MART, 2, 3, 6, C.ITEM_TM32},
     {"olivine", C.MAP_OLIVINE_MART, 1, 3, 8, C.ITEM_TM23},
-    {"lilycove_attack", C.MAP_LILYCOVE_CITY_DEPARTMENT_STORE_4F, 7, 6, 0, C.ITEM_TM01},
-    {"lilycove_defense", C.MAP_LILYCOVE_CITY_DEPARTMENT_STORE_4F, 9, 6, 0, C.ITEM_TM07},
+    {"lilycove_attack", C.MAP_LILYCOVE_CITY_DEPARTMENT_STORE_4F, 7, 6, 0, C.ITEM_TM15},
+    {"lilycove_defense", C.MAP_LILYCOVE_CITY_DEPARTMENT_STORE_4F, 9, 6, 0, C.ITEM_TM14},
 }
 
 test(function()

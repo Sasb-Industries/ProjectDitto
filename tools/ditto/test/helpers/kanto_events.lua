@@ -146,7 +146,7 @@ function keBagCount(item)
     local sb1 = emu:read32(SYM.gSaveBlock1Ptr)
     local key = emu:read32(emu:read32(SYM.gSaveBlock2Ptr) + 0xAC) & 0xFFFF
     local n = 0
-    for _, p in ipairs({{0x560, 30}, {0x69C, 19}, {0x7F8, 46}}) do
+    for _, p in ipairs({{0x560, 30}, {0x69C, 19}, {0x808, 46}}) do
         for i = 0, p[2] - 1 do
             local a = sb1 + p[1] + i * 4
             if emu:read16(a) == item then n = n + (emu:read16(a + 2) ~ key) end
