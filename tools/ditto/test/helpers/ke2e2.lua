@@ -1,0 +1,68 @@
+-- Helpers for parts 9 to 13 of the end-to-end playthrough (tests/ke2e_9*.lua). Names start with
+-- "ke2e2".
+
+-- The party slot (0-based) of the first Pokemon that knows `move`, or nil.
+function ke2e2SlotWith(move)
+    local orders = {"GAEM","GAME","GEAM","GEMA","GMAE","GMEA","AGEM","AGME","AEGM","AEMG","AMGE","AMEG",
+                    "EGAM","EGMA","EAGM","EAMG","EMGA","EMAG","MGAE","MGEA","MAGE","MAEG","MEGA","MEAG"}
+    for i = 0, emu:read8(sym("gPlayerPartyCount")) - 1 do
+        local p = sym("gPlayerParty") + i * 100
+        local pid, key = emu:read32(p), emu:read32(p) ~ emu:read32(p + 4)
+        local a = p + 0x20 + (orders[pid % 24 + 1]:find("A", 1, true) - 1) * 12
+        local w0, w1 = emu:read32(a) ~ key, emu:read32(a + 4) ~ key
+        for _, m in ipairs({w0 & 0xFFFF, w0 >> 16, w1 & 0xFFFF, w1 >> 16}) do
+            if m == move then return i end
+        end
+    end
+end
+
+-- Swaps two whole party slots (a test-side reorder, as part 8 does).
+function ke2e2Swap(i, j)
+    local a, b = sym("gPlayerParty") + i * 100, sym("gPlayerParty") + j * 100
+    for k = 0, 99 do
+        local x, y = emu:read8(a + k), emu:read8(b + k)
+        emu:write8(a + k, y); emu:write8(b + k, x)
+    end
+end
+
+-- Cursor cells of the Kanto Fly map.
+KE2E2_FLY = {pallet = {8, 12}, viridian = {8, 9}, vermilion = {18, 10}}
+
+-- Flies from the party menu with the Pokemon that knows Fly (its second Pokemon is Blissey:
+-- Flash, Rock Smash, Fly), to the destination cell {x, y} and map. True on landing.
+function ke2e2Fly(cell, mapConst)
+    local slot = ke2e2SlotWith(C.MOVE_FLY)
+    emu:write8(sym("sStartMenuCursorPos"), 1) -- POKeMON, below POKeDEX
+    partymove(slot, 2)
+    wait(60)
+    shot("ke2e_fly_map")
+    local x, y = kmapCursor()
+    if not x then return false end
+    if not cell then -- the lit marker to pick: the first, leftmost, other than where we are
+        local lit = kmapFlyMarkers()
+        table.sort(lit, function(a, b) return a[1] < b[1] end)
+        cell = lit[1]
+    end
+    if not kmapMoveTo(cell[1], cell[2]) then return false end
+    press(KEY.A, 1, 60)
+    return kmapWaitFlight(mapConst)
+end
+
+-- The lit markers of the Fly map (opens and closes it), sorted left to right.
+function ke2e2FlyLit(name)
+    emu:write8(sym("sStartMenuCursorPos"), 1)
+    partymove(ke2e2SlotWith(C.MOVE_FLY), 2)
+    wait(60)
+    if name then shot(name) end
+    local lit = kmapFlyMarkers()
+    table.sort(lit, function(a, b) return a[1] < b[1] end)
+    kmapCloseFly()
+    return lit
+end
+
+-- Walks onto an island harbor's sailor spot and sails to menu entry n (0-based). Asserts arrival.
+function ke2e2Sail(harbor, n, dest, name)
+    expect(ke2eTo(harbor, 8, 5), "walked to the sailor in " .. harbor .. " (" .. where() .. ")")
+    ksstSail(n, name)
+    expect(ke2eHere() == dest, "sailed to " .. dest .. " (" .. where() .. ")")
+end
