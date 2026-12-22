@@ -39,6 +39,16 @@ function kstrAnswer(yes, tag)
     wait(60)
 end
 
+-- Stands below SILVER (local id 3, who wanders) and talks to him until he answers.
+function kstrFindSilver()
+    for _ = 1, 8 do
+        local x, y = ka1Object(3)
+        warp(C.MAP_DRAGONS_DEN_B1F, x, y + 1)
+        local nx, ny = ka1Object(3)
+        if nx == x and ny == y then face(KEY.UP); return end
+    end
+end
+
 -- Clears the rest of a gift: every later YES/NO (the nickname) is answered NO.
 function kstrFinish(tag)
     wait(120)
@@ -85,4 +95,60 @@ function kstrKantoStart(choice)
     for _, f in ipairs(gone[choice]) do setflag(f) end
     setflag(C.FLAG_DITTO_INDIGO_CLEARED)
     repel()
+end
+
+-- Johto after Clair: the player's ball and SILVER's are gone from Elm's table.
+function kstrJohtoStart(choice, weekday)
+    ja8Ready(weekday or 2, 12)
+    setflag(C.FLAG_BADGE_JOHTO_8_GET)
+    setvar(C.VAR_JOHTO_STARTER, choice)
+    setvar(C.VAR_JOHTO_A1_PROGRESS, 6)
+    local balls = {
+        [C.SPECIES_CHIKORITA] = {C.FLAG_JOHTO_HIDE_CHIKORITA_POKEBALL_IN_ELMS_LAB, C.FLAG_JOHTO_HIDE_CYNDAQUIL_POKEBALL_IN_ELMS_LAB},
+        [C.SPECIES_CYNDAQUIL] = {C.FLAG_JOHTO_HIDE_CYNDAQUIL_POKEBALL_IN_ELMS_LAB, C.FLAG_JOHTO_HIDE_TOTODILE_POKEBALL_IN_ELMS_LAB},
+        [C.SPECIES_TOTODILE] = {C.FLAG_JOHTO_HIDE_TOTODILE_POKEBALL_IN_ELMS_LAB, C.FLAG_JOHTO_HIDE_CHIKORITA_POKEBALL_IN_ELMS_LAB},
+    }
+    for _, f in ipairs(balls[choice]) do setflag(f) end
+end
+
+-- One Johto playthrough's end: SILVER's egg (NO, then later YES) and Elm's third starter.
+-- full: nil, "party" (to the PC) or "boxes" (no room at all the first time).
+function kstrJohtoRun(tag, choice, eggSpecies, thirdSpecies, full)
+    kstrJohtoStart(choice, full == "party" and 4 or 2)
+    if full then kstrFillParty() end
+    if full == "boxes" then kstrFillBoxes() end
+    local n = kstrCount()
+    local function den(talk)
+        warp(C.MAP_DRAGONS_DEN_B1F, 20, 25); wait(30)
+        expect(ka1Object(3) ~= nil, tag .. ": SILVER is in the Den")
+    end
+    den(); kstrFindSilver()
+    kstrAnswer(false, tag .. "_egg_offer"); kstrFinish()
+    expect(kstrCount() == n and not flag(C.FLAG_JOHTO_STORY_GOT_RIVAL_EGG), tag .. ": NO keeps the offer")
+    den(); kstrFindSilver()
+    kstrAnswer(true); kstrFinish(tag .. "_egg_yes")
+    if full == "boxes" then
+        expect(not flag(C.FLAG_JOHTO_STORY_GOT_RIVAL_EGG), tag .. ": no room, offer open")
+        kstrFillBoxes(true)
+        den(); kstrFindSilver()
+        kstrAnswer(true); kstrFinish(tag .. "_egg_room")
+    end
+    local egg = full and kstrBox(1) or kstrMon(n + 1)
+    expect(egg and egg.egg and egg.species == eggSpecies, tag .. ": the right egg (" .. tostring(egg and egg.species) .. ")")
+    expect(flag(C.FLAG_JOHTO_STORY_GOT_RIVAL_EGG), tag .. ": egg flag")
+    den(); kstrFindSilver(); interact(); wait(120); shot(tag .. "_den_after"); dismiss()
+    if full == "boxes" then kstrFillBoxes() end
+    warp(C.MAP_ELMS_LAB, 5, 3); wait(30)
+    face(KEY.UP); interact(); wait(60); shot(tag .. "_elm_offer"); dismiss()
+    if full == "boxes" then
+        expect(not flag(C.FLAG_JOHTO_A8_GOT_THIRD_STARTER), tag .. ": no room, Elm keeps it")
+        kstrFillBoxes(true)
+        face(KEY.UP); interact(); dismiss()
+    end
+    local third = full and kstrBox(full == "boxes" and 1 or 2) or kstrMon(n + 2)
+    expect(third and third.species == thirdSpecies and not third.egg, tag .. ": Elm's third (" .. tostring(third and third.species) .. ")")
+    expect(flag(C.FLAG_JOHTO_A8_GOT_THIRD_STARTER), tag .. ": third flag")
+    face(KEY.UP); interact(); wait(60); shot(tag .. "_elm_after"); dismiss()
+    expect(full or kstrCount() == n + 2, tag .. ": each once")
+    shot(tag .. "_lab")
 end

@@ -337,6 +337,9 @@
 // Set when KURT takes the BALL; ClearDailyFlags clears it when the in-game day changes (no save space).
 #define FLAG_DITTO_KURT_CHECKING_GS_BALL         FLAG_UNUSED_0x953
 
+// ---- Starters (flags 381-395) ----
+#define FLAG_JOHTO_STORY_GOT_RIVAL_EGG           JOHTO_STORY_FLAG(381) // SILVER's starter EGG, in the Dragon's Den
+
 // ---- Postgame, reserved (flags 396-440) ----
 
 // ---- Groundwork: town map and Fly (flags 441-470), other systems (471-480) ----
