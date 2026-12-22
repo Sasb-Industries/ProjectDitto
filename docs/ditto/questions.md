@@ -23,5 +23,10 @@ The 28 questions listed on 2026-12-21 are answered; the answers are in design.md
 46. Where does the Mt. Moon fossil you did not take come from? Pick: the scientist in Pewter's museum gives it after Indigo.
 47. Kanto in Emerald's tiles, trial pictures (branch `retile`, `docs/ditto/overview/retile_trial_*.png`: Pallet, Viridian, Route 1). (a) Should Kanto's buildings become Emerald's own buildings, as in the trial, or keep their Kanto shapes redrawn in Emerald's colours? Pick: keep Kanto's shapes for the houses, lab and gyms, Emerald's for Center and Mart. (b) Keep Pallet's two-tone lawn? Pick: yes. (c) Cliffs as Emerald's own? Pick: yes, more handwork. (d) Emerald's darker water? Pick: yes.
 48. Mewtwo's cave opens after Indigo, Sevii 1–3 and Articuno. In FireRed it opens only after Celio's Ruby and Sapphire (Islands 4–7). Pick: keep it as it is.
+49. Smarter trainers: they now switch out when they cannot do anything, or when a move you have already shown would surely knock them out and something clearly better is waiting; never twice running, at most 3 times a battle. They never peek at the move you picked. OK?
+50. Six early or minor boss fights (Tabitha twice, the rival on Route 103 and in Rustboro) still think as simply as ordinary trainers. Pick: make Tabitha smart, leave the first rival fights easy.
+51. In a sandstorm Rock types get +50% Sp. Def; in hail Ice types get +50% Defense and Blizzard never misses (as Emerald Legacy). Legacy's own page is unclear whether Ground and Steel share the sandstorm boost. Pick: Rock only.
+52. Weather in the other regions. Rain: Lake of Rage, Route 33. Sandstorm: Sevault Canyon. Snow: outside Silver Cave, the entrance of Icefall Cave. Ash: Mt. Ember. Should snow on the map also start hail in battle? Pick: yes to all.
+53. Emerald Legacy also makes Dark moves physical and Ghost moves special, and strengthens some weak abilities and berries. Any of those? Pick: not for 1.0.
 
 **To read, not a yes or no:** every new line of dialogue is marked `NEW LINE for Sasha's review` in the map scripts and item descriptions.
