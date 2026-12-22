@@ -116,6 +116,7 @@ static void SetAreaHasMon(u16, u16);
 static bool32 SetSpecialMapHasMon(u16, u16);
 static bool32 AddMapWithMon(u8, u8);
 static bool32 GetAreaBox(mapsec_u16_t, u16 *, u16 *, u16 *, u16 *);
+static bool32 GetSectionBox(u8, mapsec_u16_t, u16 *, u16 *, u16 *, u16 *);
 static mapsec_u16_t GetRegionMapSectionId(u8, u8);
 static u8 MapSpeciesTimes(const struct WildPokemonHeader *, u16);
 static u8 GetRegionOfMap(u8, u8);
@@ -153,6 +154,24 @@ static const struct { mapsec_u16_t mapSecId; u8 x, y; } sKantoDungeonCells[] =
     {MAPSEC_SEAFOAM_ISLANDS,   8, 14},
     {MAPSEC_POKEMON_TOWER,    18,  6},
     {MAPSEC_POWER_PLANT,      18,  4},
+};
+
+// The Sevii dungeons' squares, from the dungeon layer of FireRed's three Sevii maps.
+static const struct { mapsec_u16_t mapSecId; u8 page, x, y; } sSeviiDungeonCells[] =
+{
+    {MAPSEC_MT_EMBER,        0,  2,  3},
+    {MAPSEC_BERRY_FOREST,    0, 14, 12},
+    {MAPSEC_ICEFALL_CAVE,    1,  3,  4},
+    {MAPSEC_LOST_CAVE,       1, 18,  9},
+    {MAPSEC_ALTERING_CAVE,   2, 15,  0},
+    {MAPSEC_PATTERN_BUSH,    2, 17,  3},
+    {MAPSEC_MONEAN_CHAMBER,  2,  9, 12},
+    {MAPSEC_LIPTOO_CHAMBER,  2,  9, 12},
+    {MAPSEC_WEEPTH_CHAMBER,  2,  9, 12},
+    {MAPSEC_DILFORD_CHAMBER, 2,  9, 12},
+    {MAPSEC_SCUFIB_CHAMBER,  2,  9, 12},
+    {MAPSEC_RIXY_CHAMBER,    2,  9, 12},
+    {MAPSEC_VIAPOIS_CHAMBER, 2,  9, 12},
 };
 
 static const u16 sSpeciesHiddenFromAreaScreen[] = { SPECIES_WYNAUT };
@@ -364,7 +383,7 @@ static u8 GetRegionOfMap(u8 group, u8 num)
         // The Sevii Islands: whichever of their map pages has this section, if there are any.
         for (region = AREA_REGION_SEVII; region < DittoGetNumRegionMaps(); region++)
         {
-            if (DittoGetRegionMapBox(region, GetRegionMapSectionId(group, num), &x, &y, &width, &height))
+            if (GetSectionBox(region, GetRegionMapSectionId(group, num), &x, &y, &width, &height))
                 return region;
         }
         return 0xFF;
@@ -372,12 +391,33 @@ static u8 GetRegionOfMap(u8 group, u8 num)
     return AREA_REGION_HOENN;
 }
 
+// A section's square on one region's picture, in screen tiles: from the map itself, or for the
+// Sevii dungeons (which the map picture does not draw) from the table above.
+static bool32 GetSectionBox(u8 region, mapsec_u16_t mapSecId, u16 *x, u16 *y, u16 *width, u16 *height)
+{
+    u32 i;
+
+    if (DittoGetRegionMapBox(region, mapSecId, x, y, width, height))
+        return TRUE;
+    for (i = 0; i < ARRAY_COUNT(sSeviiDungeonCells); i++)
+    {
+        if (sSeviiDungeonCells[i].mapSecId == mapSecId
+         && region == AREA_REGION_SEVII + sSeviiDungeonCells[i].page)
+        {
+            DittoGetRegionMapCell(region, sSeviiDungeonCells[i].x, sSeviiDungeonCells[i].y, x, y);
+            *width = *height = 1;
+            return TRUE;
+        }
+    }
+    return FALSE;
+}
+
 // Where a map section's marker or glow goes on the shown region's picture, in screen tiles.
 static bool32 GetAreaBox(mapsec_u16_t mapSecId, u16 *x, u16 *y, u16 *width, u16 *height)
 {
     u32 i;
 
-    if (DittoGetRegionMapBox(sPokedexAreaScreen->region, mapSecId, x, y, width, height))
+    if (GetSectionBox(sPokedexAreaScreen->region, mapSecId, x, y, width, height))
         return TRUE;
     if (sPokedexAreaScreen->region == AREA_REGION_KANTO)
     {
@@ -717,7 +757,7 @@ void ShowPokedexAreaScreen(u16 species, u8 *screenSwitchState)
     // Open on the player's own region.
     sPokedexAreaScreen->region = GetRegionOfMap(gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum);
     if (sPokedexAreaScreen->region >= DittoGetNumRegionMaps())
-        sPokedexAreaScreen->region = AREA_REGION_KANTO; // Sevii, while it has no map
+        sPokedexAreaScreen->region = AREA_REGION_KANTO; // a Sevii map with no square (indoors)
     sPokedexAreaScreen->playerRegion = sPokedexAreaScreen->region;
     taskId = CreateTask(Task_ShowPokedexAreaScreen, 0);
     gTasks[taskId].tState = 0;

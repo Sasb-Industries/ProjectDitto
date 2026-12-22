@@ -345,6 +345,8 @@
 #define FLAG_JOHTO_STORY_HOENN_THIRD_STARTER     JOHTO_STORY_FLAG(383) // Birch's last starter
 
 // ---- Postgame, reserved (flags 396-440) ----
+// Deoxys: Mossdeep's Space Center has read the signal; the sea beyond Seven Island lets the player through.
+#define FLAG_DITTO_DEOXYS_SIGNAL                 JOHTO_STORY_FLAG(396)
 
 // ---- Groundwork: town map and Fly (flags 441-470), other systems (471-480) ----
 // Fly: set on entering the town's map (DittoSetVisitedFlagForCurrentMap in region_map.c, called on every

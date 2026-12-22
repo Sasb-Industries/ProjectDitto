@@ -1291,7 +1291,8 @@
     "SevenIsland_TrainerTower",
     "SevenIsland_SevaultCanyon_Entrance",
     "SevenIsland_SevaultCanyon",
-    "SevenIsland_TanobyRuins"
+    "SevenIsland_TanobyRuins",
+    "SevenIsland_BirthSea"
   ],
   "gMapGroup_SeviiDungeons": [
     "MtEmber_RubyPath_B4F",
@@ -1618,6 +1619,7 @@
     "SevenIsland_TrainerTower",
     "SevenIsland_SevaultCanyon_Entrance",
     "SevenIsland_SevaultCanyon",
-    "SevenIsland_TanobyRuins"
+    "SevenIsland_TanobyRuins",
+    "SevenIsland_BirthSea"
   ]
 }

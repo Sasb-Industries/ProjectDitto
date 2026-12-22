@@ -9160,6 +9160,16 @@
       "secondary_tileset": "gTileset_KantoGameCorner",
       "border_filepath": "data/layouts/TwoIsland_JoyfulGameCorner/border.bin",
       "blockdata_filepath": "data/layouts/TwoIsland_JoyfulGameCorner/map.bin"
+    },
+    {
+      "id": "LAYOUT_SEVEN_ISLAND_BIRTH_SEA",
+      "name": "SevenIsland_BirthSea_Layout",
+      "width": 40,
+      "height": 40,
+      "primary_tileset": "gTileset_KantoGeneral",
+      "secondary_tileset": "gTileset_KantoSeviiIslands67",
+      "border_filepath": "data/layouts/SevenIsland_BirthSea/border.bin",
+      "blockdata_filepath": "data/layouts/SevenIsland_BirthSea/map.bin"
     }
   ]
 }

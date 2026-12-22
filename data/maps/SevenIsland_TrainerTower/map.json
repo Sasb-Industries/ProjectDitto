@@ -17,6 +17,11 @@
       "map": "MAP_SEVEN_ISLAND",
       "offset": 48,
       "direction": "down"
+    },
+    {
+      "map": "MAP_SEVEN_ISLAND_BIRTH_SEA",
+      "offset": 0,
+      "direction": "right"
     }
   ],
   "object_events": [

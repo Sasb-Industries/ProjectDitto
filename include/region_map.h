@@ -116,6 +116,7 @@ u8 DittoGetNumRegionMaps(void);
 void DittoGetRegionMapPicture(u8 regionType, const u32 **gfx, const u32 **tilemap, const u16 **pal);
 // Where a map section lies on the shown region's picture, in screen tiles. FALSE: not on it.
 bool32 DittoGetRegionMapBox(u8 regionType, mapsec_u16_t mapSecId, u16 *x, u16 *y, u16 *width, u16 *height);
+void DittoGetRegionMapCell(u8 regionType, u16 cellX, u16 cellY, u16 *x, u16 *y);
 void PokedexAreaScreen_UpdateRegionMapVariablesAndVideoRegs(s16 x, s16 y);
 void CB2_OpenFlyMap(void);
 bool8 IsRegionMapZoomed(void);
