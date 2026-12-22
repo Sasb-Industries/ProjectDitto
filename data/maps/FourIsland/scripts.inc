@@ -1,19 +1,121 @@
+@ Project Ditto: hand-scripted from FireRed (Sevii Islands 4-7). The rival's visit plays once, the
+@ first time the player arrives; the Day-Care is Emerald's (shared with Route 117 and Johto's Route 34).
+FourIsland_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, FourIsland_OnTransition
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, FourIsland_OnFrame
+	.byte 0
+
+FourIsland_OnTransition::
+	setvar VAR_TEMP_1, 1
+	goto_if_set FLAG_KANTO_STORY_FOUR_ISLAND_RIVAL, FourIsland_EventScript_TransitionEnd
+	clearflag FLAG_KANTO_HIDE_FOUR_ISLAND_RIVAL
+	setvar VAR_TEMP_1, 0
+FourIsland_EventScript_TransitionEnd::
+	end
+
+FourIsland_OnFrame::
+	map_script_2 VAR_TEMP_1, 0, FourIsland_EventScript_RivalScene
+	.2byte 0
+
+FourIsland_EventScript_RivalScene::
+	lockall
+	applymovement LOCALID_FOUR_ISLAND_RIVAL, Common_Movement_WalkInPlaceFasterDown
+	waitmovement 0
+	playbgm MUS_RG_ENCOUNTER_RIVAL, FALSE
+	applymovement LOCALID_FOUR_ISLAND_RIVAL, Common_Movement_ExclamationMark
+	waitmovement 0
+	applymovement LOCALID_FOUR_ISLAND_RIVAL, Common_Movement_Delay48
+	waitmovement 0
+	delay 25
+	applymovement LOCALID_FOUR_ISLAND_RIVAL, FourIsland_Movement_RivalApproach
+	waitmovement 0
+	msgbox FourIsland_Text_RivalAlreadyGotEggBeSmellingYa
+	closemessage
+	applymovement LOCALID_PLAYER, FourIsland_Movement_PlayerWatchRivalExit
+	applymovement LOCALID_FOUR_ISLAND_RIVAL, FourIsland_Movement_RivalExit
+	waitmovement 0
+	fadedefaultbgm
+	playse SE_EXIT
+	delay 35
+	removeobject LOCALID_FOUR_ISLAND_RIVAL
+	setflag FLAG_KANTO_STORY_FOUR_ISLAND_RIVAL
+	setvar VAR_TEMP_1, 1
+	releaseall
+	end
+
+FourIsland_EventScript_DaycareMan::
+	goto Route117_EventScript_DaycareMan
+	end
+
+FourIsland_EventScript_OldWoman::
+	lock
+	faceplayer
+	goto_if_set FLAG_KANTO_STORY_SEVII_QUEST_DONE, FourIsland_EventScript_OldWomanLoreleiLeft
+	msgbox FourIsland_Text_LoreleiHasReturned
+	release
+	end
+
+FourIsland_EventScript_OldWomanLoreleiLeft::
+	msgbox FourIsland_Text_LoreleiMetLaprasAsChild
+	release
+	end
+
+FourIsland_Movement_RivalApproach:
+	walk_right
+	walk_right
+	walk_down
+	walk_down
+	step_end
+
+FourIsland_Text_RivalAlreadyGotEggBeSmellingYa:
+    .string "{KANTO_RIVAL}: Hey!\n"
+    .string "{PLAYER}!\p"
+    .string "What are you doing here in the\n"
+    .string "SEVII ISLANDS?\p"
+    .string "You should quit copying me,\n"
+    .string "you know?\p"
+    .string "Anyways, I already got my POKéMON\n"
+    .string "EGG, so I'm done with this island.\p"
+    .string "Heh, I bet you don't even know\n"
+    .string "about POKéMON EGGS.\p"
+    .string "You'll never fill your NATIONAL\n"
+    .string "POKéDEX that way.\p"
+    .string "By the way, I saw someone we both\n"
+    .string "know on this island.\p"
+    .string "Why don't you go look around if\n"
+    .string "it makes you curious?\p"
+    .string "Me, I don't have the time to\n"
+    .string "waste.\p"
+    .string "Be smelling ya!$"
+
+FourIsland_Movement_PlayerWatchRivalExit:
+	walk_left
+	walk_in_place_faster_right
+	step_end
+
+FourIsland_Movement_RivalExit:
+	delay_16
+	delay_4
+	walk_down
+	step_end
+
+FourIsland_Text_LoreleiHasReturned:
+    .string "LORELEI has returned.\p"
+    .string "Did she find the city life too\n"
+    .string "stressful, I wonder?$"
+
+FourIsland_Text_LoreleiMetLaprasAsChild:
+    .string "LORELEI has gone back.\p"
+    .string "The LAPRAS she has, I imagine it\n"
+    .string "to be the one she met as a child.\p"
+    .string "I believe it was in ICEFALL CAVE\n"
+    .string "that she caught it.\p"
+    .string "Perhaps that POKéMON has been with\n"
+    .string "her ever since.$"
+
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for FourIsland, translated by tools/ditto/import_frlg_events.py.
 @ FireRed map scripts not ported (story state): MAP_SCRIPT_ON_TRANSITION FourIsland_OnTransition; MAP_SCRIPT_ON_FRAME_TABLE FourIsland_OnFrame
-
-FourIsland_MapScripts::
-	.byte 0
-
-@ Project Ditto placeholder: needs hand script (FireRed special: special GetDaycareMonNicknames; FireRed FourIsland_EventScript_DaycareMan)
-FourIsland_EventScript_DaycareMan::
-	msgbox FourIsland_DayCare_Text_ImDaycareManSpeakToMyWife_Placeholder, MSGBOX_NPC
-	end
-
-@ Project Ditto placeholder: needs hand script (depends on FLAG_SYS_CAN_LINK_WITH_RS; FireRed FourIsland_EventScript_OldWoman)
-FourIsland_EventScript_OldWoman::
-	msgbox FourIsland_Text_LoreleiHasReturned_Placeholder, MSGBOX_NPC
-	end
 
 FourIsland_EventScript_ItemStarPiece::
 	finditem ITEM_STAR_PIECE
@@ -41,12 +143,6 @@ FourIsland_EventScript_IslandSign::
 FourIsland_EventScript_LoreleisHouseSign::
 	msgbox FourIsland_Text_LoreleisHouse, MSGBOX_SIGN
 	end
-
-FourIsland_DayCare_Text_ImDaycareManSpeakToMyWife_Placeholder:
-	.string "I'm the DAY-CARE MAN.$"
-
-FourIsland_Text_LoreleiHasReturned_Placeholder:
-	.string "LORELEI has returned.$"
 
 FourIsland_Text_MadeSlushieUsingIcefallCaveIce:
 	.string "Ooh, chilly!\p"

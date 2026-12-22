@@ -268,7 +268,98 @@
       "dest_warp_id": "0"
     }
   ],
-  "coord_events": [],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 7,
+      "y": 27,
+      "elevation": 3,
+      "var": "VAR_KANTO_SEVII_BIKERS",
+      "var_value": "2",
+      "script": "ThreeIsland_EventScript_BikerBossIntro"
+    },
+    {
+      "type": "trigger",
+      "x": 8,
+      "y": 27,
+      "elevation": 3,
+      "var": "VAR_KANTO_SEVII_BIKERS",
+      "var_value": "2",
+      "script": "ThreeIsland_EventScript_BikerBossIntro"
+    },
+    {
+      "type": "trigger",
+      "x": 9,
+      "y": 27,
+      "elevation": 3,
+      "var": "VAR_KANTO_SEVII_BIKERS",
+      "var_value": "2",
+      "script": "ThreeIsland_EventScript_BikerBossIntro"
+    },
+    {
+      "type": "trigger",
+      "x": 10,
+      "y": 27,
+      "elevation": 3,
+      "var": "VAR_KANTO_SEVII_BIKERS",
+      "var_value": "2",
+      "script": "ThreeIsland_EventScript_BikerBossIntro"
+    },
+    {
+      "type": "trigger",
+      "x": 11,
+      "y": 27,
+      "elevation": 3,
+      "var": "VAR_KANTO_SEVII_BIKERS",
+      "var_value": "2",
+      "script": "ThreeIsland_EventScript_BikerBossIntro"
+    },
+    {
+      "type": "trigger",
+      "x": 7,
+      "y": 26,
+      "elevation": 3,
+      "var": "VAR_KANTO_SEVII_BIKERS",
+      "var_value": "3",
+      "script": "ThreeIsland_EventScript_BattleLeft"
+    },
+    {
+      "type": "trigger",
+      "x": 8,
+      "y": 26,
+      "elevation": 3,
+      "var": "VAR_KANTO_SEVII_BIKERS",
+      "var_value": "3",
+      "script": "ThreeIsland_EventScript_BattleMidLeft"
+    },
+    {
+      "type": "trigger",
+      "x": 9,
+      "y": 26,
+      "elevation": 3,
+      "var": "VAR_KANTO_SEVII_BIKERS",
+      "var_value": "3",
+      "script": "ThreeIsland_EventScript_BattleMid"
+    },
+    {
+      "type": "trigger",
+      "x": 10,
+      "y": 26,
+      "elevation": 3,
+      "var": "VAR_KANTO_SEVII_BIKERS",
+      "var_value": "3",
+      "script": "ThreeIsland_EventScript_BattleMidRight"
+    },
+    {
+      "type": "trigger",
+      "x": 11,
+      "y": 26,
+      "elevation": 3,
+      "var": "VAR_KANTO_SEVII_BIKERS",
+      "var_value": "3",
+      "script": "ThreeIsland_EventScript_BattleRight"
+    }
+  ],
   "bg_events": [
     {
       "type": "sign",

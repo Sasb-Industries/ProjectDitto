@@ -142,6 +142,44 @@
 #define FLAG_KANTO_STORY_TRADE_SEELOR                   KANTO_STORY_FLAG(374)  // FireRed's FLAG_DID_SEELOR_TRADE
 #define FLAG_KANTO_STORY_TUTOR_MIMIC            KANTO_STORY_FLAG(375)  // FireRed's FLAG_TUTOR_MIMIC (not in the generated flags)
 #define FLAG_KANTO_STORY_GOT_DAISY_GIFT         KANTO_STORY_FLAG(376)  // Daisy's Soothe Bell (for FireRed's Town Map)
+// ---- Sevii Islands 1-3 (406-445) ----
+#define FLAG_KANTO_STORY_GOT_SEVII_FULL_RESTORE KANTO_STORY_FLAG(406) // Three Island: the islander's Full Restore
+#define FLAG_KANTO_STORY_GOT_SEVII_MOON_STONE   KANTO_STORY_FLAG(407) // Two Island: Lostelle's daddy's Moon Stone
+#define FLAG_KANTO_STORY_FOUGHT_MOLTRES         KANTO_STORY_FLAG(408) // beaten or caught
+#define FLAG_KANTO_STORY_GOT_EMBER_SPA_GIFT     KANTO_STORY_FLAG(409) // Ember Spa: Hard Stone (FireRed: HM06)
+#define FLAG_KANTO_STORY_GOT_DUNSPARCE_NUGGET   KANTO_STORY_FLAG(410) // Three Island's Dunsparce Tunnel prospector
+// Set at the end of the quest, when the player is home at Cinnabar. The same line as in the Kanto return's
+// slice (330), which reads it.
+#define FLAG_KANTO_STORY_SEVII_QUEST_DONE       KANTO_STORY_FLAG(330)
+// VAR_KANTO_SEVII: 0 not invited, 1 Bill waits in Cinnabar's Pokemon Center, 2 sailing to One Island,
+// 3 Celio not yet met, 4 Meteorite and Tri-Pass, 5 asked to find Lostelle, 6 Lostelle found (thanks
+// scene), 7 her daddy waits for the Meteorite, 8 delivered, Bill ready to leave, 9 sailing home, 10 done.
+#define VAR_KANTO_SEVII                         (DITTO_VARS_START + 22)
+// VAR_KANTO_SEVII_BIKERS (FireRed's VAR_MAP_SCENE_THREE_ISLAND): 0 quiet, 2 the biker boss arrives,
+// 3 the gang can be fought, 4 gone.
+#define VAR_KANTO_SEVII_BIKERS                  (DITTO_VARS_START + 23)
+
+// Fly: the Sevii towns seen (set on map load, src/region_map.c).
+#define FLAG_KANTO_VISITED_ONE_ISLAND       KANTO_STORY_FLAG(411)
+#define FLAG_KANTO_VISITED_TWO_ISLAND       KANTO_STORY_FLAG(412)
+#define FLAG_KANTO_VISITED_THREE_ISLAND     KANTO_STORY_FLAG(413)
+#define FLAG_KANTO_VISITED_FOUR_ISLAND      KANTO_STORY_FLAG(414)
+#define FLAG_KANTO_VISITED_FIVE_ISLAND      KANTO_STORY_FLAG(415)
+#define FLAG_KANTO_VISITED_SIX_ISLAND       KANTO_STORY_FLAG(416)
+#define FLAG_KANTO_VISITED_SEVEN_ISLAND     KANTO_STORY_FLAG(417)
+// ---- Sevii Islands 4-7 (446-475) ----
+#define FLAG_KANTO_STORY_FOUR_ISLAND_RIVAL         KANTO_STORY_FLAG(446) // the rival's Four Island scene is over
+#define FLAG_KANTO_STORY_SIX_ISLAND_RIVAL          KANTO_STORY_FLAG(447) // the rival's Six Island scene is over
+#define FLAG_KANTO_STORY_LEARNED_YES_NAH_CHANSEY   KANTO_STORY_FLAG(448) // the thief gave away the warehouse's second password
+#define FLAG_KANTO_STORY_CUT_RUIN_VALLEY_DOOR      KANTO_STORY_FLAG(449) // Dotted Hole is open
+#define FLAG_KANTO_STORY_RECOVERED_SAPPHIRE        KANTO_STORY_FLAG(450) // GIDEON handed over the SAPPHIRE (CELIO reads it)
+#define FLAG_KANTO_STORY_UNLOCKED_TANOBY           KANTO_STORY_FLAG(451) // the Tanoby Key is solved (FireRed's FLAG_SYS_UNLOCKED_TANOBY_RUINS)
+// Set by the Sevii 1-3 side when CELIO's machine is finished (FireRed's FLAG_SYS_CAN_LINK_WITH_RS).
+#ifndef FLAG_KANTO_STORY_SEVII_QUEST_DONE
+#define FLAG_KANTO_STORY_SEVII_QUEST_DONE KANTO_STORY_FLAG(330)
+#endif
+// SELPHY's requested species: an Emerald var nothing else uses.
+#define VAR_RESORT_GORGEOUS_REQUEST                VAR_UNUSED_0x40F7
 
 // Saved vars, from the 64 at DITTO_VARS_START. Kanto's hand scripts own the first 32.
 // ---- Shared (0-3) ----

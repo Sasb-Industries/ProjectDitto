@@ -7,5 +7,6 @@ struct ObjectEvent;
 
 bool8 DittoBoulderCanEnterHole(struct ObjectEvent *boulder, s16 x, s16 y);
 void DittoBoulderCheckFall(struct ObjectEvent *boulder);
+void DittoBoulderCheckSwitch(struct ObjectEvent *boulder);
 
 #endif // GUARD_DITTO_BOULDERS_H

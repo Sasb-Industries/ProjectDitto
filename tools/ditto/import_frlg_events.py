@@ -114,9 +114,6 @@ TEXT_WIDTH = 208  # pixels of text on one line of the field message box
 HAND_OVERRIDES = {
     "Route16_House": {"Route16_House_EventScript_Woman": {"label": "Route16_House_EventScript_FlyWoman"}},
     "Route2_EastBuilding": {"Route2_EastBuilding_EventScript_Aide": {"label": "Route2_EastBuilding_EventScript_FlashAide"}},
-    "CinnabarIsland_PokemonLab_Entrance": {
-        "CinnabarIsland_PokemonLab_Entrance_EventScript_Scientist": {
-            "label": "CinnabarIsland_PokemonLab_Entrance_EventScript_WaterfallScientist"}},
     # Giovanni is always in his gym here: FireRed hides him until the gym is open.
     "ViridianCity_Gym": {"ViridianCity_Gym_EventScript_Giovanni": {"keep_flag": False}},
     # The adult in the player's Kanto home is the player's aunt (design.md): keep the sprite, hand-written lines.

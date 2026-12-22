@@ -1,4 +1,5 @@
 #include "global.h"
+#include "ditto_sevii_late.h"
 #include "event_object_lock.h"
 #include "event_object_movement.h"
 #include "event_scripts.h"
@@ -143,6 +144,14 @@ bool8 SetUpFieldMove_Cut(void)
     u8 userAbility;
     bool8 cutTiles[CUT_NORMAL_AREA];
     bool8 ret;
+
+    // Project Ditto: FireRed's Cut on the dotted door of Ruin Valley.
+    if (DittoCanCutDottedDoor())
+    {
+        gFieldCallback2 = FieldCallback_PrepareFadeInFromMenu;
+        gPostMenuFieldCallback = FieldCallback_DittoCutDottedDoor;
+        return TRUE;
+    }
 
     if (CheckObjectGraphicsInFrontOfPlayer(OBJ_EVENT_GFX_CUTTABLE_TREE) == TRUE)
     {
