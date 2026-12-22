@@ -194,7 +194,7 @@ Already defined in the file (shared, do not rename; all are new): flags `FLAG_JO
 ### Ground rules
 
 - You own only the maps listed for your area. Do not edit another area's maps, `tools/ditto/test/lib.lua` or `run.py`, `johto_levels.py`, `johto_trainer_teams.py`, trainer or wild data, or engine files outside what a small helper needs (if you must touch a shared engine file, keep the change tiny and describe it). One agent edits a given map at a time (`map.json` and `map.bin` merge badly). Area 9 and area 2 share one shrine: see the notes there. When working as one of several parallel agents, leave CLAUDE.md and docs/ditto/status.md to whoever is coordinating and put what future sessions must know in your report.
-- At most five agents work at once (Sasha's machine). Merge each area as it finishes: build, run all tests, look at its screenshots.
+- At most six agents work at once, Sonnet only (Sasha, 2026-12-21). Merge each area as it finishes: build, run all tests, look at its screenshots.
 - Never commit .gba files or screenshots. Commit in logical commits on your worktree branch (one per set piece or town is ideal), each message ending with a Co-Authored-By line naming the model you actually are. Do not push or merge.
 - Before your final report: merge the branch you started from (other work may have landed), rebuild, re-run `import_crystal_events.py` (must be a no-op) and the full test suite.
 
@@ -358,7 +358,7 @@ Out of this brief: Route 28, Mt. Silver, the Fast Ship and the Battle Tower (see
 
 - **Groundwork first (the lead):** the town map and Fly, the time and weekday specials with the morning and night wild tables, the new TMs and key items, and Apricorns, balls and fruit trees. The Groundwork section is filled in as each merges.
 - **Step 1:** area 1 alone, or alongside areas 2, 3, 4 (they do not read area 1's flags except the starter var, which exists).
-- **Step 2 (parallel, up to five at once):** areas 2, 3, 3b, 4, 5, 6. Area 3b is parallel with 2 to 6; it starts only when told its maps, which are the four listed above.
+- **Step 2 (parallel, up to six at once):** areas 2, 3, 3b, 4, 5, 6. Area 3b is parallel with 2 to 6; it starts only when told its maps, which are the four listed above.
 - **Step 3:** area 7 (needs area 6's base flag and area 3's maps merged).
 - **Step 4:** area 8 (needs area 7's tower flag).
 - **Step 5:** area 9 (needs every earlier flag; edits shared labels in areas 2, 3 and 4).

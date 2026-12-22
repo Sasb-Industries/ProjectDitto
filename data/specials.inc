@@ -582,3 +582,6 @@ gSpecials::
 	def_special DittoHaircut @ Project Ditto: area 7, the Underground's haircut brothers
 	def_special DittoLuckyNumber @ Project Ditto: area 7, the Radio Tower's Lucky Number Show
 	def_special DittoIsChosenMonFemale
+	def_special DittoStartUnownPuzzle, waitstate=1 @ Project Ditto: area 2, Ruins of Alph
+	def_special DittoShowUnownWord, waitstate=1
+	def_special DittoUnownWallCheck

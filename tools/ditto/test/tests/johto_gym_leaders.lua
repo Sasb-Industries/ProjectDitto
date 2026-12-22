@@ -45,8 +45,7 @@ test(function()
     newgame()
     kjtBeatAll()
     -- Falkner is a real battle now: kjt_gym_trainer and ja1_violet_falkner play it
-    simple("bugsy", C.MAP_AZALEA_TOWN, 10, 15, C.MAP_AZALEA_GYM, 5, 7, C.FLAG_BADGE_JOHTO_2_GET)
-    -- Whitney, Chuck, Jasmine, Pryce and Clair are real battles now: see ja3_whitney.lua, ja5_cianwood.lua and ja5_spine.lua
+    -- The other leaders are real battles now: ja2_3_bugsy, ja3_whitney, ja4_*, ja5_cianwood, ja5_spine, ja6_*, ja8_clair_shrine
 
     -- Ecruteak: invisible floor; the pits drop the player back at the entrance.
     -- area 4: Ecruteak Gym throws the player out until the Burned Tower beasts are released

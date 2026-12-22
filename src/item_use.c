@@ -7,6 +7,7 @@
 #include "berry.h"
 #include "berry_powder.h"
 #include "bike.h"
+#include "ditto_unown_puzzle.h"
 #include "coins.h"
 #include "data.h"
 #include "ditto_field_moves.h"
@@ -905,6 +906,7 @@ void Task_UseDigEscapeRopeOnField(u8 taskId)
 static void ItemUseOnFieldCB_EscapeRope(u8 taskId)
 {
     DittoCancelDigSpotWarp();
+    DittoUnownOnEscape();
     Overworld_ResetStateAfterDigEscRope();
     RemoveUsedItem();
     gTasks[taskId].data[0] = 0;
