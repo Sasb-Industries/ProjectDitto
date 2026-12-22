@@ -8,6 +8,7 @@ FastShipB1F_EventScript_BlocksLeft::
 	waitmovement 0
 	setobjectxyperm LOCALID_SHIP_SAILOR_LEFT, 30, 6
 	removeobject LOCALID_SHIP_SAILOR_RIGHT
+	clearflag FLAG_JOHTO_HIDE_FAST_SHIP_B1F_SAILOR_LEFT
 	addobject LOCALID_SHIP_SAILOR_LEFT
 	releaseall
 	end
@@ -20,6 +21,7 @@ FastShipB1F_EventScript_BlocksRight::
 	waitmovement 0
 	setobjectxyperm LOCALID_SHIP_SAILOR_RIGHT, 31, 6
 	removeobject LOCALID_SHIP_SAILOR_LEFT
+	clearflag FLAG_JOHTO_HIDE_FAST_SHIP_B1F_SAILOR_RIGHT
 	addobject LOCALID_SHIP_SAILOR_RIGHT
 	releaseall
 	end
