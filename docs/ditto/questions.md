@@ -16,5 +16,7 @@ The 28 questions listed on 2026-12-21 are answered; the answers are in design.md
 39. Steven after the credits is level 90, the same as Wallace. Pick: 95.
 40. Routes 123 and 134 can be partly reached early but are mostly visited on the return, and still have Emerald's low wild levels. Pick: raise them to the late levels.
 41. Late Hoenn's levels are a first draft: Winona 84, Tate and Liza 86, Juan 88, the Elite Four 87–89, Wallace 90. Deep Sea Scale on 5% of wild Clamperl (Tooth more often). OK?
+42. Deoxys is level 80 and both Lati are 90. Deoxys, once knocked out, comes back only after the Hoenn League, like the other legendaries. OK?
+43. Jirachi's seven wishes, a draft to edit. Quest-giver: an old stargazer in Rustboro. Nothing is used up and nothing can be missed. (1) Route 104's flower shop owner: show a Bellossom. (2) A treehouse child in Fortree: show a Swablu. (3) Mr. Fuji in Lavender: bring a Pokémon that is very fond of you. (4) Pewter's museum scientist: show a revived fossil. (5) DJ Mary in Goldenrod: lead with a Pokémon that knows Sing. (6) A Kimono Girl in Ecruteak: beat her in a rematch. (7) The stargazer's twin in Mossdeep: show Lunatone and Solrock.
 
 **To read, not a yes or no:** every new line of dialogue is marked `NEW LINE for Sasha's review` in the map scripts and item descriptions.
