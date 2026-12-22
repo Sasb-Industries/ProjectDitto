@@ -45,3 +45,30 @@ function kmenSendOut(tag)
     hold(KEY.A, 4); wait(60)           -- RUN
     dismiss(200); wait(120)
 end
+
+-- Turns the National Dex on, so the Pokedex lists every species by national number.
+function kmenNationalDex()
+    emu:write8(emu:read32(SYM.gSaveBlock2Ptr) + 0x19, 1)    -- pokedex.mode = national
+    emu:write8(emu:read32(SYM.gSaveBlock2Ptr) + 0x1A, 0xDA) -- pokedex.nationalMagic
+    cmd(3, C.VAR_NATIONAL_DEX, 0x302)
+    setflag(C.FLAG_SYS_NATIONAL_DEX)
+    setflag(C.FLAG_SYS_POKEDEX_GET)
+end
+
+-- From the field: opens the Pokedex on national number `num` and goes to its AREA screen.
+-- `first` is the lowest national number seen: the list starts there.
+function kmenDexArea(num, first)
+    emu:write16(sym("sLastSelectedPokemon"), 0)
+    hold(KEY.START, 4); wait(40)
+    hold(KEY.A, 4); wait(150)          -- POKEDEX (the first entry)
+    local n = num - first
+    for _ = 1, n // 7 do press(KEY.RIGHT, 1, 30) end
+    for _ = 1, n % 7 do press(KEY.DOWN, 1, 30) end
+    wait(60)
+    hold(KEY.A, 4); wait(300)          -- the entry
+    hold(KEY.A, 4); wait(150)          -- AREA
+end
+
+function kmenDexClose()
+    for _ = 1, 6 do hold(KEY.B, 4); wait(80) end
+end

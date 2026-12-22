@@ -109,7 +109,13 @@ u8 *GetMapNameHandleAquaHideout(u8 *dest, mapsec_u16_t mapSecId);
 mapsec_u16_t CorrectSpecialMapSecId(mapsec_u16_t mapSecId);
 const u8 *GetRegionMapTitle(void);
 void DittoSetVisitedFlagForCurrentMap(void);
-void ShowRegionMapForPokedexAreaScreen(struct RegionMap *regionMap);
+// Project Ditto: the Pokedex area screen can show any region's map. A region type is
+// 0 Hoenn, 1 Kanto, 2 Johto, then any further pages (the Sevii Islands).
+void ShowRegionMapForPokedexAreaScreen(struct RegionMap *regionMap, u8 regionType, bool8 playerIsThere);
+u8 DittoGetNumRegionMaps(void);
+void DittoGetRegionMapPicture(u8 regionType, const u32 **gfx, const u32 **tilemap, const u16 **pal);
+// Where a map section lies on the shown region's picture, in screen tiles. FALSE: not on it.
+bool32 DittoGetRegionMapBox(u8 regionType, mapsec_u16_t mapSecId, u16 *x, u16 *y, u16 *width, u16 *height);
 void PokedexAreaScreen_UpdateRegionMapVariablesAndVideoRegs(s16 x, s16 y);
 void CB2_OpenFlyMap(void);
 bool8 IsRegionMapZoomed(void);
