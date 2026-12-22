@@ -1,16 +1,21 @@
 -- Helpers for parts 9 to 13 of the end-to-end playthrough (tests/ke2e_9*.lua). Names start with
 -- "ke2e2".
 
--- The party slot (0-based) of the first Pokemon that knows `move`, or nil.
-function ke2e2SlotWith(move)
+-- The four moves of party slot i (0-based).
+function ke2e2MovesOf(i)
     local orders = {"GAEM","GAME","GEAM","GEMA","GMAE","GMEA","AGEM","AGME","AEGM","AEMG","AMGE","AMEG",
                     "EGAM","EGMA","EAGM","EAMG","EMGA","EMAG","MGAE","MGEA","MAGE","MAEG","MEGA","MEAG"}
+    local p = sym("gPlayerParty") + i * 100
+    local pid, key = emu:read32(p), emu:read32(p) ~ emu:read32(p + 4)
+    local a = p + 0x20 + (orders[pid % 24 + 1]:find("A", 1, true) - 1) * 12
+    local w0, w1 = emu:read32(a) ~ key, emu:read32(a + 4) ~ key
+    return {w0 & 0xFFFF, w0 >> 16, w1 & 0xFFFF, w1 >> 16}
+end
+
+-- The party slot (0-based) of the first Pokemon that knows `move`, or nil.
+function ke2e2SlotWith(move)
     for i = 0, emu:read8(sym("gPlayerPartyCount")) - 1 do
-        local p = sym("gPlayerParty") + i * 100
-        local pid, key = emu:read32(p), emu:read32(p) ~ emu:read32(p + 4)
-        local a = p + 0x20 + (orders[pid % 24 + 1]:find("A", 1, true) - 1) * 12
-        local w0, w1 = emu:read32(a) ~ key, emu:read32(a + 4) ~ key
-        for _, m in ipairs({w0 & 0xFFFF, w0 >> 16, w1 & 0xFFFF, w1 >> 16}) do
+        for _, m in ipairs(ke2e2MovesOf(i)) do
             if m == move then return i end
         end
     end
@@ -26,7 +31,7 @@ function ke2e2Swap(i, j)
 end
 
 -- Cursor cells of the Kanto Fly map.
-KE2E2_FLY = {pallet = {8, 12}, viridian = {8, 9}, vermilion = {18, 10}}
+KE2E2_FLY = {pallet = {8, 12}, viridian = {8, 9}, vermilion = {18, 10}, cinnabar = {8, 15}, cerulean = {18, 4}, indigo = {6, 4}}
 
 -- Flies from the party menu with the Pokemon that knows Fly (its second Pokemon is Blissey:
 -- Flash, Rock Smash, Fly), to the destination cell {x, y} and map. True on landing.
@@ -78,6 +83,16 @@ function ke2e2Soko(keys, name)
     for i = 1, #keys do
         local d = DIR[keys:sub(i, i)]
         local x, y = pos()
+        if objat(x + d[2], y + d[3]) == 86 then -- a Rock Smash rock: smash it first
+            face(d[1]); interact()
+            ksstRun("e2e_smash_" .. name, 3)
+            expect(objat(x + d[2], y + d[3]) == nil, name .. ": smashed the rock at " .. (x + d[2]) .. "," .. (y + d[3]))
+        end
+        local nv = keTile(x + d[2], y + d[3])
+        if name == "walk" and nv and (nv >> 12) == 1 and not surfing() and (keTile(x, y) >> 12) == 3 then
+            face(d[1]); interact()
+            ksstRun("e2e_surf", 3)
+        end
         local ahead = objat(x + d[2], y + d[3]) == kseaBoulderGfx()
         if ahead and not flag(C.FLAG_SYS_USE_STRENGTH) then
             face(d[1]); interact()
@@ -130,7 +145,7 @@ function ke2e2Walk(tx, ty)
                 local v = keTile(nx, ny)
                 if v and (v >> 10) & 3 == 0 and ((nx == tx and ny == ty) or (not warps[nx .. "," .. ny] and objat(nx, ny) == nil)) then
                     local f = v >> 12
-                    if e == 0 or f == 0 or f == 15 or e == f then
+                    if e == 0 or f == 0 or f == 15 or e == f or (e == 3 and f == 1) or (e == 1 and f == 3) then
                         local ne = (f == 15) and e or f
                         local nk = nx .. "," .. ny .. "," .. ne
                         if prev[nk] == nil then
@@ -149,4 +164,18 @@ function ke2e2Walk(tx, ty)
     end
     local x, y = pos()
     return x == tx and y == ty
+end
+
+-- The field moves party slot `slot` (0-based) offers in its menu, in move order.
+function ke2e2FieldMovesOf(slot)
+    local field = {}
+    for _, m in ipairs({"CUT", "FLASH", "ROCK_SMASH", "STRENGTH", "SURF", "FLY", "DIVE", "WATERFALL", "TELEPORT",
+                        "DIG", "SECRET_POWER", "MILK_DRINK", "SOFT_BOILED", "SWEET_SCENT", "ROCK_CLIMB"}) do
+        field[hconst("constants/moves.h", "MOVE_" .. m)] = true
+    end
+    local out = {}
+    for _, m in ipairs(ke2e2MovesOf(slot)) do
+        if field[m] then out[#out + 1] = m end
+    end
+    return out
 end
