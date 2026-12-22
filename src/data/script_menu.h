@@ -776,6 +776,57 @@ static const struct MenuAction MultichoiceList_Exit[] =
     {gText_Exit},
 };
 
+// Project Ditto: Dragon Shrine quiz answers (data/maps/DragonShrine/scripts.inc)
+static const u8 sText_DittoQuiz1_0[] = _("Pal");
+static const u8 sText_DittoQuiz1_1[] = _("Underling");
+static const u8 sText_DittoQuiz1_2[] = _("Friend");
+static const struct MenuAction MultichoiceList_DittoQuiz1[] =
+{
+    {sText_DittoQuiz1_0},
+    {sText_DittoQuiz1_1},
+    {sText_DittoQuiz1_2},
+};
+
+static const u8 sText_DittoQuiz2_0[] = _("Strategy");
+static const u8 sText_DittoQuiz2_1[] = _("Raising");
+static const u8 sText_DittoQuiz2_2[] = _("Cheating");
+static const struct MenuAction MultichoiceList_DittoQuiz2[] =
+{
+    {sText_DittoQuiz2_0},
+    {sText_DittoQuiz2_1},
+    {sText_DittoQuiz2_2},
+};
+
+static const u8 sText_DittoQuiz3_0[] = _("Weak person");
+static const u8 sText_DittoQuiz3_1[] = _("Tough person");
+static const u8 sText_DittoQuiz3_2[] = _("Anybody");
+static const struct MenuAction MultichoiceList_DittoQuiz3[] =
+{
+    {sText_DittoQuiz3_0},
+    {sText_DittoQuiz3_1},
+    {sText_DittoQuiz3_2},
+};
+
+static const u8 sText_DittoQuiz4_0[] = _("Love");
+static const u8 sText_DittoQuiz4_1[] = _("Violence");
+static const u8 sText_DittoQuiz4_2[] = _("Knowledge");
+static const struct MenuAction MultichoiceList_DittoQuiz4[] =
+{
+    {sText_DittoQuiz4_0},
+    {sText_DittoQuiz4_1},
+    {sText_DittoQuiz4_2},
+};
+
+static const u8 sText_DittoQuiz5_0[] = _("Tough");
+static const u8 sText_DittoQuiz5_1[] = _("Both");
+static const u8 sText_DittoQuiz5_2[] = _("Weak");
+static const struct MenuAction MultichoiceList_DittoQuiz5[] =
+{
+    {sText_DittoQuiz5_0},
+    {sText_DittoQuiz5_1},
+    {sText_DittoQuiz5_2},
+};
+
 // Project Ditto: railway destinations (data/scripts/ditto_railway.inc)
 static const u8 sText_DittoRailway_Goldenrod[] = _("GOLDENROD");
 static const u8 sText_DittoRailway_Saffron[] = _("SAFFRON");
@@ -873,6 +924,11 @@ static const struct MenuAction MultichoiceList_KantoRocketHideoutElevator[] = {{
 
 static const struct MultichoiceListStruct sMultichoiceLists[] =
 {
+    [MULTI_JOHTO_DRAGON_QUIZ_1] = MULTICHOICE(MultichoiceList_DittoQuiz1),
+    [MULTI_JOHTO_DRAGON_QUIZ_2] = MULTICHOICE(MultichoiceList_DittoQuiz2),
+    [MULTI_JOHTO_DRAGON_QUIZ_3] = MULTICHOICE(MultichoiceList_DittoQuiz3),
+    [MULTI_JOHTO_DRAGON_QUIZ_4] = MULTICHOICE(MultichoiceList_DittoQuiz4),
+    [MULTI_JOHTO_DRAGON_QUIZ_5] = MULTICHOICE(MultichoiceList_DittoQuiz5),
     [MULTI_BRINEY_ON_DEWFORD]          = MULTICHOICE(MultichoiceList_BrineyOnDewford),
     [MULTI_PC]                         = MULTICHOICE(MultichoiceList_Exit),
     [MULTI_ENTERINFO]                  = MULTICHOICE(MultichoiceList_EnterInfo),

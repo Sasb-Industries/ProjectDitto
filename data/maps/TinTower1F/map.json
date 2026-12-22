@@ -25,7 +25,8 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "TinTower1F_ObjectEvent",
-      "flag": "FLAG_JOHTO_HIDE_TIN_TOWER_1F_SUICUNE"
+      "flag": "FLAG_JOHTO_HIDE_TIN_TOWER_1F_SUICUNE",
+      "local_id": "LOCALID_TIN_TOWER_1F_SUICUNE"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_KANTO_RAIKOU",
@@ -64,7 +65,8 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "TinTower1F_Eusine",
-      "flag": "FLAG_JOHTO_HIDE_TIN_TOWER_1F_EUSINE"
+      "flag": "FLAG_JOHTO_HIDE_TIN_TOWER_1F_EUSINE",
+      "local_id": "LOCALID_TIN_TOWER_1F_EUSINE"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_EXPERT_M",
@@ -77,7 +79,8 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "TinTower1F_Sage1Script",
-      "flag": "FLAG_JOHTO_HIDE_TIN_TOWER_1F_WISE_TRIO_1"
+      "flag": "FLAG_JOHTO_HIDE_TIN_TOWER_1F_WISE_TRIO_1",
+      "local_id": "LOCALID_TIN_TOWER_1F_SAGE1"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_EXPERT_M",
@@ -90,7 +93,8 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "TinTower1F_Sage2Script",
-      "flag": "FLAG_JOHTO_HIDE_TIN_TOWER_1F_WISE_TRIO_1"
+      "flag": "FLAG_JOHTO_HIDE_TIN_TOWER_1F_WISE_TRIO_1",
+      "local_id": "LOCALID_TIN_TOWER_1F_SAGE2"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_EXPERT_M",
@@ -103,7 +107,8 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "TinTower1F_Sage3Script",
-      "flag": "FLAG_JOHTO_HIDE_TIN_TOWER_1F_WISE_TRIO_1"
+      "flag": "FLAG_JOHTO_HIDE_TIN_TOWER_1F_WISE_TRIO_1",
+      "local_id": "LOCALID_TIN_TOWER_1F_SAGE3"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_EXPERT_M",

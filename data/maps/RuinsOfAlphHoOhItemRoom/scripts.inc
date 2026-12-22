@@ -5,11 +5,11 @@ RuinsOfAlphHoOhItemRoom_MapScripts::
 	.byte 0
 
 RuinsOfAlphHoOhItemRoom_GoldBerry::
-	finditem ITEM_NONE
+	finditem ITEM_SITRUS_BERRY
 	end
 
 RuinsOfAlphHoOhItemRoom_Mysteryberry::
-	finditem ITEM_NONE
+	finditem ITEM_LEPPA_BERRY
 	end
 
 RuinsOfAlphHoOhItemRoom_RevivalHerb::

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "ditto_bug_contest.h"
 #include "item_use.h"
 #include "battle.h"
 #include "battle_pyramid.h"
@@ -6,6 +7,7 @@
 #include "berry.h"
 #include "berry_powder.h"
 #include "bike.h"
+#include "ditto_unown_puzzle.h"
 #include "coins.h"
 #include "data.h"
 #include "ditto_field_moves.h"
@@ -904,6 +906,7 @@ void Task_UseDigEscapeRopeOnField(u8 taskId)
 static void ItemUseOnFieldCB_EscapeRope(u8 taskId)
 {
     DittoCancelDigSpotWarp();
+    DittoUnownOnEscape();
     Overworld_ResetStateAfterDigEscRope();
     RemoveUsedItem();
     gTasks[taskId].data[0] = 0;
@@ -912,6 +915,8 @@ static void ItemUseOnFieldCB_EscapeRope(u8 taskId)
 
 bool8 CanUseDigOrEscapeRopeOnCurMap(void)
 {
+    if (DittoBugContestActive())
+        return FALSE;
     if (gMapHeader.allowEscaping)
         return TRUE;
     else

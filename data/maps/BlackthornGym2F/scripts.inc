@@ -1,3 +1,7 @@
+@ Project Ditto: the gym's boulders (the three with a hole fill the floor below).
+BlackthornGym2F_BlackthornGymBoulder::
+	goto EventScript_StrengthBoulder
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for BlackthornGym2F, translated by tools/ditto/import_crystal_events.py.
 @ Crystal map callback not ported: MAPCALLBACK_CMDQUEUE, BlackthornGym2FSetUpStoneTableCallback

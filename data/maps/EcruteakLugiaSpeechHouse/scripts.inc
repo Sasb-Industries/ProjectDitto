@@ -1,3 +1,12 @@
+@ Project Ditto: area 4. The radio is flavour text (no radio in this game).
+EcruteakLugiaSpeechHouse_LugiaSpeechHouseRadio::
+	msgbox EcruteakLugiaSpeechHouse_Text_Radio, MSGBOX_SIGN
+	end
+
+@ Project Ditto: NEW LINE for Sasha's review (no radio shows in this game)
+EcruteakLugiaSpeechHouse_Text_Radio:
+	.string "It's a radio. It's only playing static.$"
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for EcruteakLugiaSpeechHouse, translated by tools/ditto/import_crystal_events.py.
 
@@ -10,10 +19,6 @@ EcruteakLugiaSpeechHouse_GrampsScript::
 
 EcruteakLugiaSpeechHouse_YoungsterScript::
 	msgbox EcruteakLugiaSpeechHouse_YoungsterText, MSGBOX_NPC
-	end
-
-@ Project Ditto placeholder: needs hand script (standard script Radio2Script; Crystal LugiaSpeechHouseRadio)
-EcruteakLugiaSpeechHouse_LugiaSpeechHouseRadio::
 	end
 
 EcruteakLugiaSpeechHouse_GrampsText:

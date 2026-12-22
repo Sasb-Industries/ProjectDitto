@@ -571,3 +571,22 @@ gSpecials::
 	def_special DittoSelphyReward
 	def_special DittoPartyHasOwnSpecies
 	def_special DittoSetIcefallCrackedIce
+	def_special DittoStartSuicuneBattle, waitstate=1 @ Project Ditto: area 9, no escape
+	def_special DittoBugContestCheckEntry @ Project Ditto: area 3b, the Bug-Catching Contest
+	def_special DittoBugContestWeekdayName
+	def_special DittoBugContestBegin
+	def_special DittoBugContestAfterBattle
+	def_special DittoBugContestKeepNew
+	def_special DittoBugContestFinish
+	def_special DittoBugContestGateSetup
+	def_special DittoBugContestJudge
+	def_special DittoBugContestLoadPlace
+	def_special DittoBugContestDeliver
+	def_special DittoBugContestCleanup
+	def_special DittoBugContestPrize
+	def_special DittoHaircut @ Project Ditto: area 7, the Underground's haircut brothers
+	def_special DittoLuckyNumber @ Project Ditto: area 7, the Radio Tower's Lucky Number Show
+	def_special DittoIsChosenMonFemale
+	def_special DittoStartUnownPuzzle, waitstate=1 @ Project Ditto: area 2, Ruins of Alph
+	def_special DittoShowUnownWord, waitstate=1
+	def_special DittoUnownWallCheck

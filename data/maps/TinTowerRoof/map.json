@@ -25,7 +25,8 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "TinTowerRoof_TinTowerHoOh",
-      "flag": "FLAG_JOHTO_HIDE_TIN_TOWER_ROOF_HO_OH"
+      "flag": "FLAG_JOHTO_HIDE_TIN_TOWER_ROOF_HO_OH",
+      "local_id": "LOCALID_TIN_TOWER_ROOF_HO_OH"
     }
   ],
   "warp_events": [

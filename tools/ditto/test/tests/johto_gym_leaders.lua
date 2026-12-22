@@ -45,10 +45,11 @@ test(function()
     newgame()
     kjtBeatAll()
     -- Falkner is a real battle now: kjt_gym_trainer and ja1_violet_falkner play it
-    simple("bugsy", C.MAP_AZALEA_TOWN, 10, 15, C.MAP_AZALEA_GYM, 5, 7, C.FLAG_BADGE_JOHTO_2_GET)
-    -- Whitney, Chuck and Jasmine are real battles now: see ja3_whitney.lua, ja5_cianwood.lua and ja5_spine.lua
+    -- The other leaders are real battles now: ja2_3_bugsy, ja3_whitney, ja4_*, ja5_cianwood, ja5_spine, ja6_*, ja8_clair_shrine
 
     -- Ecruteak: invisible floor; the pits drop the player back at the entrance.
+    -- area 4: Ecruteak Gym throws the player out until the Burned Tower beasts are released
+    setflag(C.FLAG_JOHTO_STORY_BEASTS_RELEASED)
     enter(C.MAP_ECRUTEAK_CITY, 6, 27, C.MAP_ECRUTEAK_GYM)
     local ex, ey = pos()
     -- First fall into a pit on purpose.
@@ -61,7 +62,8 @@ test(function()
     expect(at(C.MAP_ECRUTEAK_GYM) and py >= 13 and incontrol(), "morty: a pit sends the player back near the entrance, in control (" .. where() .. ")")
     local ok = goavoid(5, 2, ECRUTEAK_PITS)
     expect(ok, "morty: walked the safe path to below MORTY (" .. where() .. ")")
-    if ok then face(KEY.UP); badgetalk("morty", C.FLAG_BADGE_JOHTO_4_GET) else shot("johto_leader_morty_stuck") end
+    if not ok then shot("johto_leader_morty_stuck") end
+    -- MORTY is a real battle now: see ja4_morty.lua
 
     -- Mahogany: ice. From the mat: up, up, right, up (slide to (5,10)), up (slide to (5,4), stopped by PRYCE).
     enter(C.MAP_MAHOGANY_TOWN, 6, 13, C.MAP_MAHOGANY_GYM)
@@ -90,8 +92,6 @@ test(function()
         ok = ok or waitmap(C.MAP_BLACKTHORN_GYM_1F, 200)
         waitmap(C.MAP_BLACKTHORN_GYM_1F, 200); wait(100)
         expect(at(C.MAP_BLACKTHORN_GYM_1F, 7, 9), "clair: 2F ladder (7,9) leads back to 1F (7,9) (" .. where() .. ")")
-        ok = go(6, 7)
-        expect(ok, "clair: walked to below CLAIR (" .. where() .. ")")
-        if ok then face(KEY.UP); badgetalk("clair", C.FLAG_BADGE_JOHTO_8_GET) else shot("johto_leader_clair_stuck") end
+        -- CLAIR is a real battle behind the boulder puzzle now: see ja8_gym_puzzle and ja8_clair_shrine
     end
 end)

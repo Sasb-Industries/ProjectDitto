@@ -196,12 +196,71 @@ ElmsLab_EventScript_StepAfterChikorita::
 ElmsLab_ProfElmScript::
 	lock
 	faceplayer
+@ Project Ditto (area 8): after Clair, Elm gives the last of the three, by the first starter's
+@ rule (the middle form, level 40). SILVER took the one strong against the player's.
+	goto_if_unset FLAG_BADGE_JOHTO_8_GET, ElmsLab_EventScript_ElmNoThird
+	goto_if_set FLAG_JOHTO_A8_GOT_THIRD_STARTER, ElmsLab_EventScript_ElmNoThird
+	goto_if_eq VAR_JOHTO_STARTER, SPECIES_CHIKORITA, ElmsLab_EventScript_ThirdTotodile
+	goto_if_eq VAR_JOHTO_STARTER, SPECIES_CYNDAQUIL, ElmsLab_EventScript_ThirdChikorita
+	goto_if_eq VAR_JOHTO_STARTER, SPECIES_TOTODILE, ElmsLab_EventScript_ThirdCyndaquil
+ElmsLab_EventScript_ElmNoThird::
 	goto_if_ge VAR_JOHTO_A1_PROGRESS, 6, ElmsLab_EventScript_ElmAfterEgg
 	goto_if_eq VAR_JOHTO_A1_PROGRESS, 5, ElmsLab_EventScript_ElmAfterTheft
 	goto_if_eq VAR_JOHTO_A1_PROGRESS, 4, ElmsLab_EventScript_ElmAfterTheft
 	goto_if_eq VAR_JOHTO_A1_PROGRESS, 3, ElmsLab_EventScript_ElmDescribesMrPokemon
 	goto_if_eq VAR_JOHTO_A1_PROGRESS, 2, ElmsLab_EventScript_ElmDescribesMrPokemon
 	msgbox ElmsLab_Text_LetYourMonBattle, MSGBOX_DEFAULT
+	release
+	end
+
+ElmsLab_EventScript_ThirdTotodile::
+	setvar VAR_0x8005, SPECIES_CROCONAW
+	goto ElmsLab_EventScript_GiveThird
+
+ElmsLab_EventScript_ThirdChikorita::
+	setvar VAR_0x8005, SPECIES_BAYLEEF
+	goto ElmsLab_EventScript_GiveThird
+
+ElmsLab_EventScript_ThirdCyndaquil::
+	setvar VAR_0x8005, SPECIES_QUILAVA
+
+ElmsLab_EventScript_GiveThird::
+@ Project Ditto: NEW LINE for Sasha's review
+	msgbox ElmsLab_Text_ThirdStarterOffer, MSGBOX_DEFAULT
+	bufferspeciesname STR_VAR_1, VAR_0x8005
+	givemon VAR_0x8005, 40, ITEM_ORAN_BERRY
+	goto_if_eq VAR_RESULT, MON_CANT_GIVE, ElmsLab_EventScript_ThirdNoRoom
+	setflag FLAG_JOHTO_A8_GOT_THIRD_STARTER
+	call_if_eq VAR_JOHTO_STARTER, SPECIES_CHIKORITA, ElmsLab_EventScript_TakeTotodileBall
+	call_if_eq VAR_JOHTO_STARTER, SPECIES_CYNDAQUIL, ElmsLab_EventScript_TakeChikoritaBall
+	call_if_eq VAR_JOHTO_STARTER, SPECIES_TOTODILE, ElmsLab_EventScript_TakeCyndaquilBall
+	playfanfare MUS_OBTAIN_ITEM
+	message ElmsLab_Text_ReceivedStarter
+	waitmessage
+	waitfanfare
+@ Project Ditto: NEW LINE for Sasha's review
+	msgbox ElmsLab_Text_ThirdStarterAfter, MSGBOX_DEFAULT
+	release
+	end
+
+ElmsLab_EventScript_TakeTotodileBall::
+	removeobject LOCALID_ELMS_LAB_BALL_TOTODILE
+	setflag FLAG_JOHTO_HIDE_TOTODILE_POKEBALL_IN_ELMS_LAB
+	return
+
+ElmsLab_EventScript_TakeChikoritaBall::
+	removeobject LOCALID_ELMS_LAB_BALL_CHIKORITA
+	setflag FLAG_JOHTO_HIDE_CHIKORITA_POKEBALL_IN_ELMS_LAB
+	return
+
+ElmsLab_EventScript_TakeCyndaquilBall::
+	removeobject LOCALID_ELMS_LAB_BALL_CYNDAQUIL
+	setflag FLAG_JOHTO_HIDE_CYNDAQUIL_POKEBALL_IN_ELMS_LAB
+	return
+
+ElmsLab_EventScript_ThirdNoRoom::
+@ Project Ditto: NEW LINE for Sasha's review
+	msgbox ElmsLab_Text_ThirdStarterNoRoom, MSGBOX_DEFAULT
 	release
 	end
 
@@ -776,6 +835,20 @@ ElmsLab_Text_Window1:
 
 ElmsLab_Text_Window2:
 	.string "He broke in through here!$"
+
+ElmsLab_Text_ThirdStarterOffer:
+	.string "ELM: {PLAYER}! I heard you beat\n"
+	.string "CLAIR. All eight BADGES of JOHTO!\p"
+	.string "The last of my three POKéMON has been\n"
+	.string "waiting for a trainer like you.\p"
+	.string "Please take it with you.$"
+
+ElmsLab_Text_ThirdStarterAfter:
+	.string "ELM: Take good care of it!$"
+
+ElmsLab_Text_ThirdStarterNoRoom:
+	.string "ELM: You have no room for it.\n"
+	.string "Make some and talk to me again.$"
 
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for ElmsLab, translated by tools/ditto/import_crystal_events.py.

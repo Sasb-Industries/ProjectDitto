@@ -289,9 +289,14 @@ def self_check(w):
     check("jbypass_3: the forest's cut tree at (8,25) is an object (Cut)", bool(tree) and tree[0].kind == "cut")
     check("jbypass_3: the quest NPCs at (14,31), (7,28), (5,28), (8,29), (3,24) are hidden by the new-game flags",
           all((x, y) not in af.objects[forest.id] for x, y in ((14, 31), (7, 28), (5, 28), (8, 29), (3, 24))))
-    check("jbypass_3: with Cut Azalea reaches (8,24), Route 34 (9,1) and Goldenrod City",
-          has(af, "IlexForest", 8, 24) and has(af, "Route34", 9, 1) and "GoldenrodCity" in maps(af))
-    check("jbypass_3: without Cut it reaches neither Goldenrod nor the forest's north half",
+    hf = reach(("AzaleaTown", 5, 10), A, ["FLAG_JOHTO_A2_HERDED_FARFETCHD"])
+    blk = [o for o in forest.objs if (o.x, o.y) == (8, 26)]
+    check("jbypass_3 (area 2): a woodcutter stands at (8,26) below the cut tree until the Farfetch'd is herded home", bool(blk))
+    check("jbypass_3 (area 2): with Cut Azalea no longer reaches (8,24), Route 34 or Goldenrod City while the woodcutter stands",
+          not has(af, "IlexForest", 8, 24) and not has(af, "Route34", 9, 1) and "GoldenrodCity" not in maps(af))
+    check("jbypass_3 (area 2): with the quest flag set and Cut, Azalea reaches (8,24), Route 34 (9,1) and Goldenrod City",
+          has(hf, "IlexForest", 8, 24) and has(hf, "Route34", 9, 1) and "GoldenrodCity" in maps(hf))
+    check("jbypass_3: without Cut it reaches neither Goldenrod nor the forest's north half, quest or not",
           "GoldenrodCity" not in maps(an) and not has(an, "IlexForest", 8, 24))
 
     # -- jbypass_4: Sudowoodo --------------------------------------------------------------------------
@@ -387,7 +392,7 @@ def self_check(w):
     got = [count(nb, []), count(r26, [], arrive=True), count(nb, A, rf), count(r26, A, rf, arrive=True),
            count(nb, A + ["WHIRLPOOL", "ROCK_CLIMB"], rf), count(nb, A, sudo_flag + rf), count(nb, A + ["WHIRLPOOL", "ROCK_CLIMB"], sudo_flag + rf)]
     check("doc numbers: maps reached (New Bark none / Route 26 none / New Bark six / Route 26 six / + Whirlpool, Rock Climb / Sudowoodo cleared / and + both)"
-          " = 18 / 5 / 103 / 103 / 103 / 187 / 195", got == [18, 5, 103, 103, 103, 187, 195], str(got))
+          " = 18 / 5 / 71 / 71 / 71 / 187 / 195 (the Ilex woodcutter shuts the forest, so Goldenrod is no longer reached from New Bark)", got == [18, 5, 71, 71, 71, 187, 195], str(got))
     print(f"{ok[0]} passed, {ok[1]} failed")
     return ok[1] == 0
 
