@@ -76,18 +76,6 @@ BattleFrontier_BattlePalaceLobby_EventScript_SaveAfterChallenge::
 	palace_save 0
 	playse SE_SAVE
 	waitse
-	call BattleFrontier_EventScript_GetCantRecordBattle
-	goto_if_eq VAR_RESULT, TRUE, BattleFrontier_BattlePalaceLobby_EventScript_EndSaveAfterChallenge
-	message BattleFrontier_BattlePalaceLobby_Text_LikeToRecordMatch
-	waitmessage
-	multichoicedefault 20, 8, MULTI_YESNO, 1, FALSE
-	switch VAR_RESULT
-	case 1, BattleFrontier_BattlePalaceLobby_EventScript_EndSaveAfterChallenge
-	case 0, BattleFrontier_BattlePalaceLobby_EventScript_RecordMatch
-	case MULTI_B_PRESSED, BattleFrontier_BattlePalaceLobby_EventScript_EndSaveAfterChallenge
-
-BattleFrontier_BattlePalaceLobby_EventScript_RecordMatch::
-	call BattleFrontier_EventScript_SaveBattle
 BattleFrontier_BattlePalaceLobby_EventScript_EndSaveAfterChallenge::
 	return
 
@@ -582,11 +570,6 @@ BattleFrontier_BattlePalaceLobby_Text_PresentYouWithBattlePoints:
 	.string "In honor of the bond you share with\n"
 	.string "your POKéMON, we present you with\l"
 	.string "these Battle Point(s).$"
-
-BattleFrontier_BattlePalaceLobby_Text_LikeToRecordMatch:
-	.string "Would you like to record your latest\n"
-	.string "BATTLE PALACE match on your\l"
-	.string "FRONTIER PASS?$"
 
 BattleFrontier_BattlePalaceLobby_Text_RulesAreListed:
 	.string "The BATTLE HALL rules are listed.$"

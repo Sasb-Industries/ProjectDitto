@@ -5,6 +5,7 @@ test(function()
     newgame()
     repel()
     givemon(C.SPECIES_GYARADOS, 100, C.MOVE_SURF)
+    giveitem(C.ITEM_HM03) -- a field move needs its HM in the bag
     setflag(C.FLAG_BADGE05_GET)
     kantobadges(7)
 

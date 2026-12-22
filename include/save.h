@@ -14,19 +14,17 @@
 // If the sector's signature field is not this value then the sector is either invalid or empty.
 #define SECTOR_SIGNATURE 0x8012025
 
-#define SPECIAL_SECTOR_SENTINEL 0xB39D
-
 #define SECTOR_ID_SAVEBLOCK2          0
 #define SECTOR_ID_SAVEBLOCK1_START    1
 #define SECTOR_ID_SAVEBLOCK1_END      4
 #define SECTOR_ID_PKMN_STORAGE_START  5
-#define SECTOR_ID_PKMN_STORAGE_END   13
-#define NUM_SECTORS_PER_SLOT         14
-// Save Slot 1: 0-13;  Save Slot 2: 14-27
-#define SECTOR_ID_HOF_1              28
-#define SECTOR_ID_HOF_2              29
-#define SECTOR_ID_TRAINER_HILL       30
-#define SECTOR_ID_RECORDED_BATTLE    31
+#define SECTOR_ID_PKMN_STORAGE_END   14
+#define NUM_SECTORS_PER_SLOT         15
+// Save Slot 1: 0-14;  Save Slot 2: 15-29
+// Project Ditto: 15 sectors a slot for 16 PC boxes. The Trainer Hill (e-Reader)
+// and recorded battle sectors are gone, and the Hall of Fame moved to the end.
+#define SECTOR_ID_HOF_1              30
+#define SECTOR_ID_HOF_2              31
 #define SECTORS_COUNT                32
 
 #define NUM_SAVEBLOCK1_SECTORS (SECTOR_ID_SAVEBLOCK1_END - SECTOR_ID_SAVEBLOCK1_START + 1)
@@ -109,8 +107,6 @@ bool8 WriteSaveBlock2(void);
 bool8 WriteSaveBlock1Sector(void);
 u8 LoadGameSave(u8 saveType);
 u16 GetSaveBlocksPointersBaseOffset(void);
-u32 TryReadSpecialSaveSector(u8 sector, u8 *dst);
-u32 TryWriteSpecialSaveSector(u8 sector, u8 *src);
 void Task_LinkFullSave(u8 taskId);
 
 // save_failed_screen.c

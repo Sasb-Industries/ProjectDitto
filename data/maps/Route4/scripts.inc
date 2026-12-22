@@ -3,18 +3,24 @@
 Route4_EventScript_MegaPunchTutor::
 	lock
 	faceplayer
-	goto_if_set FLAG_KANTO_TUTOR_MEGA_PUNCH, Route4_EventScript_MegaPunchTutor_Taught
+	setvar VAR_0x8005, TUTOR_MOVE_MEGA_PUNCH
+	specialvar VAR_RESULT, DittoTutorLessonsLeft
+	goto_if_eq VAR_RESULT, 0, Route4_EventScript_MegaPunchTutor_Taught
 	msgbox DittoKanto_Tutor_Text_MegaPunchTeach, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, Route4_EventScript_MegaPunchTutor_Declined
-	call MoveTutor_EventScript_CanOnlyBeLearnedOnce
+	setvar VAR_0x8005, TUTOR_MOVE_MEGA_PUNCH
+	call MoveTutor_EventScript_ConfirmLesson
 	goto_if_eq VAR_RESULT, NO, Route4_EventScript_MegaPunchTutor_Declined
 	msgbox DittoKanto_Tutor_Text_MegaPunchWhichMon, MSGBOX_DEFAULT
 	setvar VAR_0x8005, TUTOR_MOVE_MEGA_PUNCH
 	call MoveTutor_EventScript_OpenPartyMenu
 	goto_if_eq VAR_RESULT, 0, Route4_EventScript_MegaPunchTutor_Declined
-	setflag FLAG_KANTO_TUTOR_MEGA_PUNCH
+	setvar VAR_0x8005, TUTOR_MOVE_MEGA_PUNCH
+	special DittoTutorCountLesson
 Route4_EventScript_MegaPunchTutor_Taught::
 	msgbox DittoKanto_Tutor_Text_MegaPunchTaught, MSGBOX_DEFAULT
+	setvar VAR_0x8005, TUTOR_MOVE_MEGA_PUNCH
+	call MoveTutor_EventScript_SayIfSpent
 	release
 	end
 
@@ -27,18 +33,24 @@ Route4_EventScript_MegaPunchTutor_Declined::
 Route4_EventScript_MegaKickTutor::
 	lock
 	faceplayer
-	goto_if_set FLAG_KANTO_TUTOR_MEGA_KICK, Route4_EventScript_MegaKickTutor_Taught
+	setvar VAR_0x8005, TUTOR_MOVE_MEGA_KICK
+	specialvar VAR_RESULT, DittoTutorLessonsLeft
+	goto_if_eq VAR_RESULT, 0, Route4_EventScript_MegaKickTutor_Taught
 	msgbox DittoKanto_Tutor_Text_MegaKickTeach, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, Route4_EventScript_MegaKickTutor_Declined
-	call MoveTutor_EventScript_CanOnlyBeLearnedOnce
+	setvar VAR_0x8005, TUTOR_MOVE_MEGA_KICK
+	call MoveTutor_EventScript_ConfirmLesson
 	goto_if_eq VAR_RESULT, NO, Route4_EventScript_MegaKickTutor_Declined
 	msgbox DittoKanto_Tutor_Text_MegaKickWhichMon, MSGBOX_DEFAULT
 	setvar VAR_0x8005, TUTOR_MOVE_MEGA_KICK
 	call MoveTutor_EventScript_OpenPartyMenu
 	goto_if_eq VAR_RESULT, 0, Route4_EventScript_MegaKickTutor_Declined
-	setflag FLAG_KANTO_TUTOR_MEGA_KICK
+	setvar VAR_0x8005, TUTOR_MOVE_MEGA_KICK
+	special DittoTutorCountLesson
 Route4_EventScript_MegaKickTutor_Taught::
 	msgbox DittoKanto_Tutor_Text_MegaKickTaught, MSGBOX_DEFAULT
+	setvar VAR_0x8005, TUTOR_MOVE_MEGA_KICK
+	call MoveTutor_EventScript_SayIfSpent
 	release
 	end
 

@@ -18,6 +18,7 @@ FuchsiaCity_Mart_DittoItems:
 	.2byte ITEM_FULL_HEAL
 	.2byte ITEM_MAX_REPEL
 	.2byte ITEM_TM32
+	.2byte ITEM_TM20
 	pokemartlistend
 
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)

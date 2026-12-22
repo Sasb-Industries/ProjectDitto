@@ -437,5 +437,9 @@ const u32 *const gItemIconTable[ITEMS_COUNT + 1][2] =
     [ITEM_LOVE_BALL] = {gItemIcon_LoveBall, gItemIconPalette_LoveBall},
     // Return to field arrow
     [ITEM_TM57] = {gItemIcon_TM, gItemIconPalette_GhostTMHM},
+    [ITEM_TM58] = {gItemIcon_TM, gItemIconPalette_GhostTMHM},
+    [ITEM_TM59] = {gItemIcon_TM, gItemIconPalette_ElectricTMHM},
+    [ITEM_TM60] = {gItemIcon_TM, gItemIconPalette_NormalTMHM},
+    [ITEM_TM61] = {gItemIcon_TM, gItemIconPalette_FightingTMHM},
     [ITEMS_COUNT] = {gItemIcon_ReturnToFieldArrow, gItemIconPalette_ReturnToFieldArrow},
 };

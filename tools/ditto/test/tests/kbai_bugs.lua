@@ -60,7 +60,7 @@ test(function()
 
     kbaiStart({{species = C.SPECIES_NINETALES, level = 50, moves = {C.MOVE_WILL_O_WISP}}},
         {{species = C.SPECIES_BLASTOISE, level = 60, moves = SPLASH}}, 16)
-    m = moves(12, 1, 600)
+    m = moves(30, 1, 600) -- the AI picks it only now and then
     expect(count(m, C.MOVE_WILL_O_WISP) >= 1, "Will-O-Wisp used on a Water type (" .. count(m, C.MOVE_WILL_O_WISP) .. ")")
     expect(count(m, C.MOVE_WILL_O_WISP) <= 2, "and not again once it is burned")
     kbaiEnd()

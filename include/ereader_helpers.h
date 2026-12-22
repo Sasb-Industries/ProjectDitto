@@ -50,8 +50,6 @@ struct EReaderTrainerHillSet
 }; // size = 0xf00
 
 bool8 ValidateTrainerHillData(struct EReaderTrainerHillSet *hillSet);
-bool32 TryWriteTrainerHill(struct EReaderTrainerHillSet *hillSet);
-bool32 ReadTrainerHillAndValidate(void);
 int EReaderHandleTransfer(u8 mode, size_t size, const void *data, void *recvBuffer);
 void EReaderHelper_Timer3Callback(void);
 void EReaderHelper_SerialCallback(void);

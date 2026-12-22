@@ -1,4 +1,4 @@
--- Cape Brink: a lead starter at full friendship learns its ultimate move, once.
+-- Cape Brink: a lead starter at full friendship learns its ultimate move; no second lesson straight away.
 test(function()
     newgame()
     setflag(C.FLAG_SYS_POKEMON_GET)

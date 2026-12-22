@@ -103,7 +103,7 @@ enum
     FOREACH_TM_JOHTO(ENUM_TM_JOHTO)
 };
 
-// Project Ditto: ITEM_TM_NIGHTMARE (TM57)
+// Project Ditto: ITEM_TM_NIGHTMARE (TM57) and the TMs after it
 enum
 {
     ENUM_TM_LATE_START_ = ITEM_TM57 - 1,

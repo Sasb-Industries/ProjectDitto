@@ -130,11 +130,9 @@ test(function()
     expect(ka1BagCount(C.ITEM_OLD_AMBER) == 1 and flag(C.FLAG_KANTO_GOT_OLD_AMBER), "got the OLD AMBER")
     ke2eShot("1_14_amber")
 
-    -- (Cut trees grow back whenever the map reloads, as in Emerald, so the garden outside the east door
-    -- shuts again behind the player: cut the tree once more to get out.)
+    -- A cut tree stays gone (Project Ditto), so the garden outside the east door stays open.
     expect(ke2eTo("PewterCity"), "back out of the wing (" .. where() .. ")")
-    expect(keObjectAt(30, 5) ~= nil, "the cut tree has grown back after the visit")
-    expect(ke2eCut(30, 5), "cut the tree again to leave the garden (" .. where() .. ")")
+    expect(keObjectAt(30, 5) == nil, "the cut tree is still gone after the visit")
 
     -- Beat: Brock. In by the gym door, past Camper Liam's gaze (a real fight), to the leader.
     expect(ke2eTo("PewterCity_Gym"), "into Pewter Gym (" .. where() .. ")")

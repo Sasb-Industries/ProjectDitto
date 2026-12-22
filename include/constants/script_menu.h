@@ -81,7 +81,6 @@
 #define MULTI_SHARDS_RBG                   70
 #define MULTI_SHARDS_YBG                   71
 #define MULTI_SHARDS_RYBG                  72
-#define MULTI_TOURNEY_WITH_RECORD          73
 #define MULTI_CABLE_CLUB_NO_RECORD_MIX     74
 #define MULTI_WIRELESS_NO_RECORD_BERRY     75
 #define MULTI_CABLE_CLUB_WITH_RECORD_MIX   76
@@ -111,9 +110,7 @@
 #define MULTI_BATTLE_PALACE_RULES          100
 #define MULTI_BATTLE_PYRAMID_RULES         101
 #define MULTI_BATTLE_PIKE_RULES            102
-#define MULTI_GO_ON_RECORD_REST_RETIRE     103
 #define MULTI_GO_ON_REST_RETIRE            104
-#define MULTI_GO_ON_RECORD_RETIRE          105
 #define MULTI_GO_ON_RETIRE                 106
 #define MULTI_TOURNEY_NO_RECORD            107
 #define MULTI_TV_LATI                      108

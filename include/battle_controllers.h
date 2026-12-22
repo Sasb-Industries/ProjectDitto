@@ -294,7 +294,7 @@ void BtlController_EmitHidePartyStatusSummary(u8 bufferId);
 void BtlController_EmitEndBounceEffect(u8 bufferId);
 void BtlController_EmitSpriteInvisibility(u8 bufferId, bool8 isInvisible);
 void BtlController_EmitBattleAnimation(u8 bufferId, u8 animationId, u16 argument);
-void BtlController_EmitLinkStandbyMsg(u8 bufferId, u8 mode, bool32 record);
+void BtlController_EmitLinkStandbyMsg(u8 bufferId, u8 mode);
 void BtlController_EmitResetActionMoveSelection(u8 bufferId, u8 caseId);
 void BtlController_EmitEndLinkBattle(u8 bufferId, u8 battleOutcome);
 
@@ -312,7 +312,6 @@ void ActionSelectionDestroyCursorAt(u8 cursorPosition);
 void InitMoveSelectionsVarsAndStrings(void);
 
 // recorded player controller
-void SetControllerToRecordedPlayer(void);
 
 // opponent controller
 void SetControllerToOpponent(void);
@@ -327,12 +326,16 @@ void SetControllerToSafari(void);
 void SetControllerToWally(void);
 
 // recorded opponent controller
-void SetControllerToRecordedOpponent(void);
 
 // link opponent
 void SetControllerToLinkOpponent(void);
 
 // link partner
 void SetControllerToLinkPartner(void);
+
+// Sent between link players at the start of a battle.
+extern u32 gLinkBattleRngSeed;
+extern u32 gBattlePalaceMoveSelectionRngValue;
+u8 GetActiveBattlerLinkPlayerGender(void);
 
 #endif // GUARD_BATTLE_CONTROLLERS_H

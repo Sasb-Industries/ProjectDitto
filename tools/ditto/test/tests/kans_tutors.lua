@@ -1,4 +1,4 @@
--- The Sevii tutors: Body Slam, Swords Dance, Explosion, once each.
+-- The Sevii tutors: Body Slam, Swords Dance, Explosion, one lesson each (the three lessons: ktm2_tutors).
 test(function()
     kansReady()
     givemon(C.SPECIES_SNORLAX, 10, C.MOVE_TACKLE)
@@ -11,9 +11,9 @@ test(function()
         expect(kitmHasMove(slot - 1, move), tag .. ": knows the move")
         expect(flag(flagid), tag .. ": flag")
         talkto(x, y); wait(120); shot(tag .. "_again")
-        expect(kansPlay() and not kansInParty(), tag .. ": only once")
+        dismiss()
     end
     run(C.MAP_FOUR_ISLAND_HOUSE1, 8, 3, 8, 6, C.FLAG_KANTO_TUTOR_BODY_SLAM, C.MOVE_BODY_SLAM, 2, "kans_bodyslam")
     run(C.MAP_SEVEN_ISLAND, 7, 18, 7, 20, C.FLAG_KANTO_TUTOR_SWORDS_DANCE, C.MOVE_SWORDS_DANCE, 4, "kans_swords")
-    run(C.MAP_MT_EMBER_EXTERIOR, 29, 45, 29, 47, C.FLAG_KANTO_TUTOR_EXPLOSION, C.MOVE_EXPLOSION, 3, "kans_explosion")
+    run(C.MAP_MT_EMBER_EXTERIOR, 29, 45, 29, 47, C.FLAG_MOVE_TUTOR_TAUGHT_EXPLOSION, C.MOVE_EXPLOSION, 3, "kans_explosion")
 end)

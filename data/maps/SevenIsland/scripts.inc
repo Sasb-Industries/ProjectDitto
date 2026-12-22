@@ -2,18 +2,24 @@
 SevenIsland_EventScript_SwordsDanceTutor::
 	lock
 	faceplayer
-	goto_if_set FLAG_KANTO_TUTOR_SWORDS_DANCE, SevenIsland_EventScript_SwordsDanceTutor_Taught
+	setvar VAR_0x8005, TUTOR_MOVE_SWORDS_DANCE
+	specialvar VAR_RESULT, DittoTutorLessonsLeft
+	goto_if_eq VAR_RESULT, 0, SevenIsland_EventScript_SwordsDanceTutor_Taught
 	msgbox DittoKanto_Tutor_Text_SwordsDanceTeach, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, SevenIsland_EventScript_SwordsDanceTutor_Declined
-	call MoveTutor_EventScript_CanOnlyBeLearnedOnce
+	setvar VAR_0x8005, TUTOR_MOVE_SWORDS_DANCE
+	call MoveTutor_EventScript_ConfirmLesson
 	goto_if_eq VAR_RESULT, NO, SevenIsland_EventScript_SwordsDanceTutor_Declined
 	msgbox DittoKanto_Tutor_Text_SwordsDanceWhichMon, MSGBOX_DEFAULT
 	setvar VAR_0x8005, TUTOR_MOVE_SWORDS_DANCE
 	call MoveTutor_EventScript_OpenPartyMenu
 	goto_if_eq VAR_RESULT, 0, SevenIsland_EventScript_SwordsDanceTutor_Declined
-	setflag FLAG_KANTO_TUTOR_SWORDS_DANCE
+	setvar VAR_0x8005, TUTOR_MOVE_SWORDS_DANCE
+	special DittoTutorCountLesson
 SevenIsland_EventScript_SwordsDanceTutor_Taught::
 	msgbox DittoKanto_Tutor_Text_SwordsDanceTaught, MSGBOX_DEFAULT
+	setvar VAR_0x8005, TUTOR_MOVE_SWORDS_DANCE
+	call MoveTutor_EventScript_SayIfSpent
 	release
 	end
 

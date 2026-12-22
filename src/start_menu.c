@@ -928,7 +928,7 @@ static void ShowSaveMessage(const u8 *message, u8 (*saveCallback)(void))
 {
     StringExpandPlaceholders(gStringVar4, message);
     LoadMessageBoxAndFrameGfx(0, TRUE);
-    AddTextPrinterForMessage_2(TRUE);
+    AddTextPrinterWithCustomSpeedForMessage(TRUE, 1); // Project Ditto: faster saving
     sSavingComplete = TRUE;
     sSaveDialogCallback = saveCallback;
 }
@@ -966,7 +966,7 @@ static void HideSaveInfoWindow(void)
 
 static void SaveStartTimer(void)
 {
-    sSaveDialogTimer = 60;
+    sSaveDialogTimer = 20; // Project Ditto: was 60
 }
 
 static bool8 SaveSuccesTimer(void)

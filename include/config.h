@@ -44,13 +44,13 @@
 #define CHAR_DEC_SEPARATOR CHAR_COMMA
 #endif
 
-// Uncomment to fix some identified minor bugs
 // Project Ditto: hooks that let tools/ditto/test/ drive the game from a headless emulator
 // (start a game instantly, set flags, give items and Pokemon, warp). They do nothing
 // unless an emulator script writes a magic value into gDittoTest. Comment out for release.
 #define DITTO_TEST_HOOKS
 
-//#define BUGFIX
+// Fix the minor bugs pokeemerald identified (on: decided in docs/ditto/design.md).
+#define BUGFIX
 
 // Various undefined behavior bugs may or may not prevent compilation with
 // newer compilers. So always fix them when using a modern compiler.

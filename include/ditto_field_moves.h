@@ -7,6 +7,9 @@
 #include "constants/ditto_field_moves.h" // FIELD_MOVE_BADGE_*
 
 u8 DittoFindFieldMoveUser(u16 hmItem, u16 move, u16 badgeFlag);
+bool32 DittoIsHmFieldMove(u16 move);
+u8 DittoFindHmUser(u16 move);
+bool32 DittoCanMonUseHm(struct Pokemon *mon, u16 move);
 
 // HM10 Rock Climb
 bool32 DittoIsRockClimbWallInFront(s16 x, s16 y, u8 direction);

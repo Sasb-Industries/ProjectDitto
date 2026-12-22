@@ -21,21 +21,27 @@ SaffronCity_CopycatsHouse_2F_EventScript_Copycat_HobbyFemale::
 	return
 
 SaffronCity_CopycatsHouse_2F_EventScript_Copycat_Tutor::
-	goto_if_set FLAG_KANTO_STORY_TUTOR_MIMIC, SaffronCity_CopycatsHouse_2F_EventScript_Copycat_Taught
+	setvar VAR_0x8005, TUTOR_MOVE_MIMIC
+	specialvar VAR_RESULT, DittoTutorLessonsLeft
+	goto_if_eq VAR_RESULT, 0, SaffronCity_CopycatsHouse_2F_EventScript_Copycat_Taught
 	msgbox DittoKanto_Tutor_Text_MimicTeach, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, SaffronCity_CopycatsHouse_2F_EventScript_Copycat_Declined
-	call MoveTutor_EventScript_CanOnlyBeLearnedOnce
+	setvar VAR_0x8005, TUTOR_MOVE_MIMIC
+	call MoveTutor_EventScript_ConfirmLesson
 	goto_if_eq VAR_RESULT, NO, SaffronCity_CopycatsHouse_2F_EventScript_Copycat_Declined
 	msgbox DittoKanto_Tutor_Text_MimicWhichMon, MSGBOX_DEFAULT
 	setvar VAR_0x8005, TUTOR_MOVE_MIMIC
 	call MoveTutor_EventScript_OpenPartyMenu
 	goto_if_eq VAR_RESULT, 0, SaffronCity_CopycatsHouse_2F_EventScript_Copycat_Declined
 	removeitem ITEM_POKE_DOLL
-	setflag FLAG_KANTO_STORY_TUTOR_MIMIC
+	setvar VAR_0x8005, TUTOR_MOVE_MIMIC
+	special DittoTutorCountLesson
 SaffronCity_CopycatsHouse_2F_EventScript_Copycat_Taught::
 	checkplayergender
 	call_if_eq VAR_RESULT, MALE, SaffronCity_CopycatsHouse_2F_EventScript_Copycat_TaughtMale
 	call_if_eq VAR_RESULT, FEMALE, SaffronCity_CopycatsHouse_2F_EventScript_Copycat_TaughtFemale
+	setvar VAR_0x8005, TUTOR_MOVE_MIMIC
+	call MoveTutor_EventScript_SayIfSpent
 	release
 	end
 

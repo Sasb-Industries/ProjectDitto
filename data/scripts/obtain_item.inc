@@ -9,6 +9,7 @@ Std_ObtainItem::
 
 EventScript_ObtainItemMessage::
 	bufferitemnameplural STR_VAR_2, ITEMID, AMOUNT
+	special DittoBufferObtainedTMMove @ Project Ditto
 	checkitemtype ITEMID
 	call EventScript_BufferPocketNameAndTryFanfare
 	call_if_eq VAR_0x8007, TRUE, EventScript_ObtainedItem
@@ -50,10 +51,21 @@ EventScript_BufferBerriesPocket::
 	return
 
 EventScript_ObtainedItem::
-	message gText_ObtainedTheItem
+	@ Project Ditto: a TM or HM received names its move.
+	special DittoHasObtainedTMMove
+	call_if_eq VAR_RESULT, FALSE, EventScript_ObtainedItemText
+	call_if_eq VAR_RESULT, TRUE, EventScript_ObtainedTMHMText
 	waitfanfare
 	call EventScript_DittoPutAway
 	setvar VAR_RESULT, TRUE
+	return
+
+EventScript_ObtainedItemText::
+	message gText_ObtainedTheItem
+	return
+
+EventScript_ObtainedTMHMText::
+	message gText_ObtainedTheTMHM
 	return
 
 EventScript_NoRoomForItem::

@@ -1,10 +1,24 @@
+@ Hand-written (Project Ditto): Crystal's GoldenRodDeptStoreB1FClearBoxesCallback, without the shuffling
+@ of the boxes. Without it the shutter and a stack of boxes cut the warehouse stairs off from the elevator.
+GoldenrodDeptStoreB1F_MapScripts::
+	map_script MAP_SCRIPT_ON_LOAD, GoldenrodDeptStoreB1F_OnLoad
+	.byte 0
+
+GoldenrodDeptStoreB1F_OnLoad::
+	setmetatile 10, 8, 0x001, FALSE
+	setmetatile 11, 8, 0x001, FALSE
+	setmetatile 10, 9, 0x001, FALSE
+	setmetatile 11, 9, 0x001, FALSE
+	goto_if_unset FLAG_JOHTO_A7_GOT_CARD_KEY, GoldenrodDeptStoreB1F_OnLoadEnd
+	setmetatile 16, 4, 0x001, FALSE
+	setmetatile 17, 4, 0x001, FALSE
+GoldenrodDeptStoreB1F_OnLoadEnd::
+	end
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for GoldenrodDeptStoreB1F, translated by tools/ditto/import_crystal_events.py.
 @ Crystal map callback not ported: MAPCALLBACK_TILES, GoldenRodDeptStoreB1FClearBoxesCallback
 @ Crystal map callback not ported: MAPCALLBACK_NEWMAP, GoldenRodDeptStoreUnblockCallback
-
-GoldenrodDeptStoreB1F_MapScripts::
-	.byte 0
 
 GoldenrodDeptStoreB1F_Ether::
 	finditem ITEM_ETHER

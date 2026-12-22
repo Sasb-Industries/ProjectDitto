@@ -52,18 +52,24 @@ VictoryRoad_2F_EventScript_SetBarrier2::
 VictoryRoad_2F_EventScript_DoubleEdgeTutor::
 	lock
 	faceplayer
-	goto_if_set FLAG_KANTO_TUTOR_DOUBLE_EDGE, VictoryRoad_2F_EventScript_DoubleEdgeTutor_Taught
+	setvar VAR_0x8005, TUTOR_MOVE_DOUBLE_EDGE
+	specialvar VAR_RESULT, DittoTutorLessonsLeft
+	goto_if_eq VAR_RESULT, 0, VictoryRoad_2F_EventScript_DoubleEdgeTutor_Taught
 	msgbox DittoKanto_Tutor_Text_DoubleEdgeTeach, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, VictoryRoad_2F_EventScript_DoubleEdgeTutor_Declined
-	call MoveTutor_EventScript_CanOnlyBeLearnedOnce
+	setvar VAR_0x8005, TUTOR_MOVE_DOUBLE_EDGE
+	call MoveTutor_EventScript_ConfirmLesson
 	goto_if_eq VAR_RESULT, NO, VictoryRoad_2F_EventScript_DoubleEdgeTutor_Declined
 	msgbox DittoKanto_Tutor_Text_DoubleEdgeWhichMon, MSGBOX_DEFAULT
 	setvar VAR_0x8005, TUTOR_MOVE_DOUBLE_EDGE
 	call MoveTutor_EventScript_OpenPartyMenu
 	goto_if_eq VAR_RESULT, 0, VictoryRoad_2F_EventScript_DoubleEdgeTutor_Declined
-	setflag FLAG_KANTO_TUTOR_DOUBLE_EDGE
+	setvar VAR_0x8005, TUTOR_MOVE_DOUBLE_EDGE
+	special DittoTutorCountLesson
 VictoryRoad_2F_EventScript_DoubleEdgeTutor_Taught::
 	msgbox DittoKanto_Tutor_Text_DoubleEdgeTaught, MSGBOX_DEFAULT
+	setvar VAR_0x8005, TUTOR_MOVE_DOUBLE_EDGE
+	call MoveTutor_EventScript_SayIfSpent
 	release
 	end
 
