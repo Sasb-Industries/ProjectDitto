@@ -372,5 +372,6 @@
 // ---- Leftovers (flags 501-520) ----
 #define FLAG_JOHTO_LEFTOVER_GOT_EVERSTONE        JOHTO_STORY_FLAG(501) // Elm, for showing the hatched Togepi
 #define FLAG_JOHTO_LEFTOVER_GOT_STEEL_WING       JOHTO_STORY_FLAG(502) // Route 28's Celebrity
+#define FLAG_JOHTO_LEFTOVER_GOT_HERACROSS_BALL   JOHTO_STORY_FLAG(503) // Six Island's measurer gave the NEST BALL
 
 #endif // GUARD_CONSTANTS_DITTO_JOHTO_STORY_H

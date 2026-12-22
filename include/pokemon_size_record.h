@@ -5,6 +5,9 @@ void InitSeedotSizeRecord(void);
 void GetSeedotSizeRecordInfo(void);
 void CompareSeedotSize(void);
 
+void GetHeracrossSizeRecordInfo(void);
+void CompareHeracrossSize(void);
+
 void InitLotadSizeRecord(void);
 void GetLotadSizeRecordInfo(void);
 void CompareLotadSize(void);

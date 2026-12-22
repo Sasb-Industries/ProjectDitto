@@ -600,3 +600,5 @@ gSpecials::
 	def_special DittoCapeBrinkMoveForLead
 	def_special DittoCaughtRoamerLatiInParty @ Project Ditto
 	def_special DittoHandOverSelectedMon
+	def_special GetHeracrossSizeRecordInfo
+	def_special CompareHeracrossSize

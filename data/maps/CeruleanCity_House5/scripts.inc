@@ -1,15 +1,23 @@
+@ Project Ditto: NEW LINE for Sasha's review
+CeruleanCity_House5_EventScript_BerryPowderMan::
+	msgbox CeruleanCity_House5_BerryPowderMan_Line, MSGBOX_NPC
+	end
+
+CeruleanCity_House5_BerryPowderMan_Line:
+	.string "BERRY POWDER is good stuff, but I'm not\n"
+	.string "taking any orders.$"
+
+@ Project Ditto: NEW LINE for Sasha's review
+CeruleanCity_House5_EventScript_BerryCrushRankings::
+	msgbox CeruleanCity_House5_BerryCrushRankings_Line, MSGBOX_SIGN
+	end
+
+CeruleanCity_House5_BerryCrushRankings_Line:
+	.string "The BERRY CRUSH rankings are blank.$"
+
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for CeruleanCity_House5, translated by tools/ditto/import_frlg_events.py.
 
 CeruleanCity_House5_MapScripts::
 	.byte 0
-
-@ Project Ditto placeholder: needs hand script (FireRed special: special DisplayBerryPowderVendorMenu; FireRed CeruleanCity_House5_EventScript_BerryPowderMan)
-CeruleanCity_House5_EventScript_BerryPowderMan::
-	msgbox CeruleanCity_House1_Text_AnyInterestInBerries_Placeholder, MSGBOX_NPC
-	end
-
-@ Project Ditto placeholder: needs hand script (FireRed special: special ShowBerryCrushRankings; FireRed CeruleanCity_House5_EventScript_BerryCrushRankings)
-CeruleanCity_House5_EventScript_BerryCrushRankings::
-	end
 @ END ditto:import_frlg_events

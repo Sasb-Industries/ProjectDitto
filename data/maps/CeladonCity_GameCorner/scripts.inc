@@ -539,6 +539,14 @@ CeladonCity_GameCorner_Text_SlotWantToPlay:
 CeladonCity_GameCorner_Text_SlotCoinCaseRequired:
 	.string "A COIN CASE is required…$"
 
+@ Project Ditto: NEW LINE for Sasha's review
+CeladonCity_GameCorner_EventScript_PhotoPrinter::
+	msgbox CeladonCity_GameCorner_PhotoPrinter_Line, MSGBOX_SIGN
+	end
+
+CeladonCity_GameCorner_PhotoPrinter_Line:
+	.string "The POKéMON PRINTER is switched off.$"
+
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for CeladonCity_GameCorner, translated by tools/ditto/import_frlg_events.py.
 @ FireRed map scripts not ported (story state): MAP_SCRIPT_ON_LOAD CeladonCity_GameCorner_OnLoad
@@ -559,11 +567,6 @@ CeladonCity_GameCorner_EventScript_UnusableSlotMachine3::
 	msgbox CeladonCity_GameCorner_Text_SomeonesKeys, MSGBOX_SIGN
 	end
 
-@ Project Ditto placeholder: needs hand script (FireRed special: special UpdateTrainerCardPhotoIcons; FireRed CeladonCity_GameCorner_EventScript_PhotoPrinter)
-CeladonCity_GameCorner_EventScript_PhotoPrinter::
-	msgbox CeladonCity_GameCorner_Text_TryPokemonPrinter_Placeholder, MSGBOX_SIGN
-	end
-
 CeladonCity_GameCorner_Text_CanExchangeCoinsNextDoor:
 	.string "Welcome!\p"
 	.string "You can exchange your COINS for\n"
@@ -580,7 +583,4 @@ CeladonCity_GameCorner_Text_OutToLunch:
 CeladonCity_GameCorner_Text_SomeonesKeys:
 	.string "Someone's keys!\n"
 	.string "They'll be back.$"
-
-CeladonCity_GameCorner_Text_TryPokemonPrinter_Placeholder:
-	.string "It's a POKéMON PRINTER!$"
 @ END ditto:import_frlg_events
