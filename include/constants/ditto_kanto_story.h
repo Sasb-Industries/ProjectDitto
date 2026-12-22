@@ -142,6 +142,9 @@
 #define FLAG_KANTO_STORY_TRADE_SEELOR                   KANTO_STORY_FLAG(374)  // FireRed's FLAG_DID_SEELOR_TRADE
 #define FLAG_KANTO_STORY_TUTOR_MIMIC            KANTO_STORY_FLAG(375)  // FireRed's FLAG_TUTOR_MIMIC (not in the generated flags)
 #define FLAG_KANTO_STORY_GOT_DAISY_GIFT         KANTO_STORY_FLAG(376)  // Daisy's Soothe Bell (for FireRed's Town Map)
+#define FLAG_KANTO_STORY_TUTOR_FRENZY_PLANT     KANTO_STORY_FLAG(377)  // Cape Brink taught FRENZY PLANT
+#define FLAG_KANTO_STORY_TUTOR_BLAST_BURN       KANTO_STORY_FLAG(378)  // Cape Brink taught BLAST BURN
+#define FLAG_KANTO_STORY_TUTOR_HYDRO_CANNON     KANTO_STORY_FLAG(379)  // Cape Brink taught HYDRO CANNON
 // ---- Sevii Islands 1-3 (406-445) ----
 #define FLAG_KANTO_STORY_GOT_SEVII_FULL_RESTORE KANTO_STORY_FLAG(406) // Three Island: the islander's Full Restore
 #define FLAG_KANTO_STORY_GOT_SEVII_MOON_STONE   KANTO_STORY_FLAG(407) // Two Island: Lostelle's daddy's Moon Stone

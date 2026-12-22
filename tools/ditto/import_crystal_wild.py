@@ -54,7 +54,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import johto_levels  # noqa: E402
-from trade_evolutions import original_method  # noqa: E402
+from trade_evolutions import LEVEL_SOURCES, may_evolve, original_method  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[2]
 WILD_JSON = REPO / "src/data/wild_encounters.json"
@@ -94,9 +94,10 @@ def load_level_evolutions():
     evos = {}
     for m in re.finditer(r"\[(SPECIES_\w+)\]\s*=\s*\{(.*?)\},?\s*$", text, re.M | re.S):
         entries = re.findall(r"\{(EVO_\w+),\s*(\w+),\s*(SPECIES_\w+)\}", m.group(2))
-        # Project Ditto: the four that now evolve by level still count as trade evolutions here
+        # Project Ditto: the four that now evolve by level are used only where may_evolve() allows
         level = [(int(p), t) for kind, p, t in entries
-                 if original_method(m.group(1), kind, p)[0] == "EVO_LEVEL"]
+                 if original_method(m.group(1), kind, p)[0] == "EVO_LEVEL"
+                 or (m.group(1) in LEVEL_SOURCES and kind == "EVO_LEVEL")]
         others = [kind for kind, _, _ in entries if kind.startswith("EVO_LEVEL_")]
         if len(level) == 1 and not others:
             evos[m.group(1)] = level[0]
@@ -267,12 +268,12 @@ def fish_slots(rows, rates):
     return [rows[i] for i in chosen]
 
 
-def evolve(mons, rates, groups, evos):
+def evolve(mons, rates, groups, evos, map_id):
     out = [dict(m) for m in mons]
 
     def line(species, level):
         chain = [species]
-        while chain[-1] in evos and evos[chain[-1]][0] <= level:
+        while chain[-1] in evos and evos[chain[-1]][0] <= level and may_evolve(chain[-1], map_id):
             chain.append(evos[chain[-1]][1])
         return chain
 
@@ -343,7 +344,7 @@ def build(root):
                 chosen = pick_slots(GRASS_CRYSTAL, LAND_RATES)
                 mons = [{"min_level": scale(slots[c][0])[0], "max_level": scale(slots[c][0])[1],
                          "species": sp(slots[c][1])} for c in chosen]
-                mons = evolve(mons, LAND_RATES, [list(range(12))], evos)
+                mons = evolve(mons, LAND_RATES, [list(range(12))], evos, mj["id"])
                 return {"encounter_rate": max(1, round(pct * CRYSTAL_TO_EMERALD_RATE)), "mons": mons}
 
             entry["land_mons"] = land_table(day, rate)
@@ -360,7 +361,7 @@ def build(root):
             chosen = pick_slots(WATER_CRYSTAL, WATER_RATES)
             mons = [{"min_level": scale(wm[c][0])[0], "max_level": scale(wm[c][0])[1], "species": sp(wm[c][1])}
                     for c in chosen]
-            mons = evolve(mons, WATER_RATES, [list(range(5))], evos)
+            mons = evolve(mons, WATER_RATES, [list(range(5))], evos, mj["id"])
             entry["water_mons"] = {"encounter_rate": max(1, round(rate * CRYSTAL_TO_EMERALD_RATE)), "mons": mons}
         group = fish_by_map.get(name) or fish_by_map.get(name.replace("Johto_", ""))
         if group and has_water(mj["layout"], layouts, heads, behaviors):
@@ -377,7 +378,7 @@ def build(root):
                 for (_, s, l), i in zip(rows, slots):
                     a, b = scale(l)
                     mons.append({"min_level": a, "max_level": b, "species": sp(s)})
-            mons = evolve(mons, FISH_RATES, list(FISH_GROUPS.values()), evos)
+            mons = evolve(mons, FISH_RATES, list(FISH_GROUPS.values()), evos, mj["id"])
             entry["fishing_mons"] = {"encounter_rate": 10, "mons": mons}
             rods_n = fish_groups_night[group]
             mons_n = []
@@ -386,7 +387,7 @@ def build(root):
                 for (_, s, l), i in zip(rows, slots):
                     a, b = scale(l)
                     mons_n.append({"min_level": a, "max_level": b, "species": sp(s)})
-            mons_n = evolve(mons_n, FISH_RATES, list(FISH_GROUPS.values()), evos)
+            mons_n = evolve(mons_n, FISH_RATES, list(FISH_GROUPS.values()), evos, mj["id"])
             if mons_n != mons:
                 entry["fishing_mons_night"] = {"encounter_rate": 10, "mons": mons_n}
                 time_diff.append((name, "fishing_mons_night"))

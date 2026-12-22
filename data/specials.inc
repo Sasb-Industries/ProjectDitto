@@ -591,3 +591,10 @@ gSpecials::
 	def_special DittoShowUnownWord, waitstate=1
 	def_special DittoUnownWallCheck
 	def_special DittoHasAllKantoMons @ Project Ditto: Celadon game designer
+	def_special IsSelectedMonHoldingMail
+	def_special IsThereMonInRoute5Daycare
+	def_special PutMonInRoute5Daycare
+	def_special GetNumLevelsGainedForRoute5DaycareMon
+	def_special GetCostToWithdrawRoute5DaycareMon
+	def_special TakePokemonFromRoute5Daycare
+	def_special DittoCapeBrinkMoveForLead

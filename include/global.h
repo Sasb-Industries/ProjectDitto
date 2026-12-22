@@ -778,6 +778,15 @@ struct DayCare
     //u8 padding[3];
 };
 
+// Project Ditto: Route 5's Day-Care man raises one Pokémon, apart from the shared Day-Care
+// (Routes 117 and 34, Four Island). He takes none that holds mail, so no mail is saved.
+struct Route5Daycare
+{
+    struct BoxPokemon mon;
+    u32 steps;
+};
+STATIC_ASSERT(sizeof(struct Route5Daycare) == 84, sRoute5DaycareSize);
+
 struct LilycoveLadyQuiz
 {
     /*0x000*/ u8 id;
@@ -955,6 +964,7 @@ struct SaveBlock1
     /*0x3D70*/ struct WaldaPhrase waldaPhrase;
     u16 questionnaireWords[NUM_QUESTIONNAIRE_WORDS]; // Lilycove questionnaire; was in mysteryGift
     u8 kantoRivalName[PLAYER_NAME_LENGTH + 1]; // Project Ditto: the Kanto rival's name, chosen by the player ({KANTO_RIVAL})
+    struct Route5Daycare route5Daycare; // Project Ditto
 };
 
 extern struct SaveBlock1 *gSaveBlock1Ptr;

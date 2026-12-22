@@ -345,6 +345,63 @@ u8 GetNumLevelsGainedFromDaycare(void)
     return 0;
 }
 
+// Project Ditto: Route 5's one-Pokémon Day-Care (FireRed's). It shares the shared Day-Care's
+// rules for experience, moves and the fee. The script refuses a Pokémon holding mail first.
+static void GetRoute5DaycareMon(struct DaycareMon *daycareMon)
+{
+    memset(daycareMon, 0, sizeof(*daycareMon));
+    daycareMon->mon = gSaveBlock1Ptr->route5Daycare.mon;
+    daycareMon->steps = gSaveBlock1Ptr->route5Daycare.steps;
+}
+
+bool8 IsSelectedMonHoldingMail(void)
+{
+    return MonHasMail(&gPlayerParty[gSpecialVar_0x8004]);
+}
+
+bool8 IsThereMonInRoute5Daycare(void)
+{
+    return GetBoxMonData(&gSaveBlock1Ptr->route5Daycare.mon, MON_DATA_SPECIES) != SPECIES_NONE;
+}
+
+void PutMonInRoute5Daycare(void)
+{
+    struct DaycareMon daycareMon;
+
+    memset(&daycareMon, 0, sizeof(daycareMon));
+    StorePokemonInDaycare(&gPlayerParty[gSpecialVar_0x8004], &daycareMon);
+    gSaveBlock1Ptr->route5Daycare.mon = daycareMon.mon;
+    gSaveBlock1Ptr->route5Daycare.steps = 0;
+}
+
+u8 GetNumLevelsGainedForRoute5DaycareMon(void)
+{
+    struct DaycareMon daycareMon;
+
+    GetRoute5DaycareMon(&daycareMon);
+    return GetNumLevelsGainedForDaycareMon(&daycareMon);
+}
+
+void GetCostToWithdrawRoute5DaycareMon(void)
+{
+    struct DaycareMon daycareMon;
+
+    GetRoute5DaycareMon(&daycareMon);
+    gSpecialVar_0x8005 = PrepareDaycareCostStringForSelectedMon(&daycareMon);
+}
+
+u16 TakePokemonFromRoute5Daycare(void)
+{
+    struct DaycareMon daycareMon;
+    u16 species;
+
+    GetRoute5DaycareMon(&daycareMon);
+    species = TakeSelectedPokemonFromDaycare(&daycareMon);
+    ZeroBoxMonData(&gSaveBlock1Ptr->route5Daycare.mon);
+    gSaveBlock1Ptr->route5Daycare.steps = 0;
+    return species;
+}
+
 static void ClearDaycareMonMail(struct DaycareMail *mail)
 {
     s32 i;
@@ -885,6 +942,10 @@ static bool8 TryProduceOrHatchEgg(struct DayCare *daycare)
         if (GetBoxMonData(&daycare->mons[i].mon, MON_DATA_SANITY_HAS_SPECIES))
             daycare->mons[i].steps++, validEggs++;
     }
+
+    // Project Ditto: Route 5's Day-Care counts the same steps
+    if (GetBoxMonData(&gSaveBlock1Ptr->route5Daycare.mon, MON_DATA_SANITY_HAS_SPECIES))
+        gSaveBlock1Ptr->route5Daycare.steps++;
 
     // Check if an egg should be produced
     if (daycare->offspringPersonality == 0 && validEggs == DAYCARE_MON_COUNT && (daycare->mons[1].steps & 0xFF) == 0xFF)
