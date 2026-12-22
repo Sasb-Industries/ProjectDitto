@@ -189,6 +189,34 @@
 #define VAR_JOHTO_MAGIKARP_RECORD             JOHTO_STORY_VAR(82) // longest Magikarp shown to the Lake of Rage guru (feet*100 + hundredths)
 
 // ---- Area 7: Radio Tower takeover, Goldenrod Underground (flags 276-315, vars 53-55) ----
+#define FLAG_JOHTO_A7_BEAT_FAKE_DIRECTOR              JOHTO_STORY_FLAG(276)  // the impostor is beaten and gave the BASEMENT KEY
+#define FLAG_JOHTO_A7_USED_BASEMENT_KEY               JOHTO_STORY_FLAG(277)  // the Underground's basement door is open
+#define FLAG_JOHTO_A7_GOT_CARD_KEY                    JOHTO_STORY_FLAG(278)  // the real Director gave the CARD KEY
+#define FLAG_JOHTO_A7_USED_CARD_KEY                   JOHTO_STORY_FLAG(279)  // the Radio Tower 3F shutter is open
+#define FLAG_JOHTO_A7_GOT_SUNNY_DAY                   JOHTO_STORY_FLAG(280)  // 3F woman's TM
+#define FLAG_JOHTO_A7_GOT_PINK_BOW                    JOHTO_STORY_FLAG(281)  // DJ Mary's gift (SILK SCARF)
+#define FLAG_JOHTO_A7_SWITCH_1                        JOHTO_STORY_FLAG(285)  // Underground switch is on
+#define FLAG_JOHTO_A7_SWITCH_2                        JOHTO_STORY_FLAG(286)  // Underground switch is on
+#define FLAG_JOHTO_A7_SWITCH_3                        JOHTO_STORY_FLAG(287)  // Underground switch is on
+#define FLAG_JOHTO_A7_EMERGENCY_SWITCH                JOHTO_STORY_FLAG(288)  // Underground switch is on
+#define FLAG_JOHTO_A7_SHUTTER_4                       JOHTO_STORY_FLAG(289)  // Crystal's EVENT_SWITCH_4: that pair of shutters is moved
+#define FLAG_JOHTO_A7_SHUTTER_5                       JOHTO_STORY_FLAG(290)  // Crystal's EVENT_SWITCH_5: that pair of shutters is moved
+#define FLAG_JOHTO_A7_SHUTTER_6                       JOHTO_STORY_FLAG(291)  // Crystal's EVENT_SWITCH_6: that pair of shutters is moved
+#define FLAG_JOHTO_A7_SHUTTER_7                       JOHTO_STORY_FLAG(292)  // Crystal's EVENT_SWITCH_7: that pair of shutters is moved
+#define FLAG_JOHTO_A7_SHUTTER_8                       JOHTO_STORY_FLAG(293)  // Crystal's EVENT_SWITCH_8: that pair of shutters is moved
+#define FLAG_JOHTO_A7_SHUTTER_9                       JOHTO_STORY_FLAG(294)  // Crystal's EVENT_SWITCH_9: that pair of shutters is moved
+#define FLAG_JOHTO_A7_SHUTTER_10                      JOHTO_STORY_FLAG(295)  // Crystal's EVENT_SWITCH_10: that pair of shutters is moved
+#define FLAG_JOHTO_A7_SHUTTER_11                      JOHTO_STORY_FLAG(296)  // Crystal's EVENT_SWITCH_11: that pair of shutters is moved
+#define FLAG_JOHTO_A7_SHUTTER_12                      JOHTO_STORY_FLAG(297)  // Crystal's EVENT_SWITCH_12: that pair of shutters is moved
+#define FLAG_JOHTO_A7_SHUTTER_13                      JOHTO_STORY_FLAG(298)  // Crystal's EVENT_SWITCH_13: that pair of shutters is moved
+#define FLAG_JOHTO_A7_SHUTTER_14                      JOHTO_STORY_FLAG(299)  // Crystal's EVENT_SWITCH_14: that pair of shutters is moved
+#define VAR_JOHTO_A7_SWITCH_POSITION                 JOHTO_STORY_VAR(53) // Crystal's wUndergroundSwitchPositions, 0-255
+#define VAR_JOHTO_A7_TOWER_SCENE                     JOHTO_STORY_VAR(54) // RadioTower5F: 0 fake director, 1 Rocket boss, 2 done
+#define VAR_JOHTO_A7_UNDERGROUND_RIVAL               JOHTO_STORY_VAR(55) // 0 SILVER waits in the switch room, 1 beaten
+#define VAR_JOHTO_A7_LUCKY_WEEK                      JOHTO_STORY_VAR(85) // week + 1 of the last Lucky Number prize
+// Daily flags (cleared by ClearDailyFlags), as area 5's Shuckle flag.
+#define FLAG_DITTO_GOT_HAIRCUT_TODAY                 FLAG_UNUSED_0x95C
+#define FLAG_DITTO_BARGAIN_SHOP_CLOSED               FLAG_UNUSED_0x95D
 
 // ---- Area 8: Ice Path, Blackthorn, Dragon's Den (flags 316-355, vars 56-58) ----
 

@@ -566,3 +566,5 @@ gSpecials::
 	def_special DittoGiveManiaShuckle @ Project Ditto: area 5, Mania's Shuckle
 	def_special DittoManiaCheckShuckle
 	def_special DittoPhotoStudio, waitstate=1 @ Project Ditto: area 5, Cianwood Photo Studio
+	def_special DittoHaircut @ Project Ditto: area 7, the Underground's haircut brothers
+	def_special DittoLuckyNumber @ Project Ditto: area 7, the Radio Tower's Lucky Number Show
