@@ -30,7 +30,7 @@ static const struct TrainerMonItemCustomMoves sParty_DittoGiovanniTower[] = {
     .lvl = 68,
     .species = SPECIES_NIDOKING,
     .heldItem = ITEM_NONE,
-    .moves = {MOVE_EARTHQUAKE, MOVE_SLUDGE_BOMB, MOVE_THUNDERBOLT, MOVE_MEGAHORN},
+    .moves = {MOVE_EARTHQUAKE, MOVE_SLUDGE_BOMB, MOVE_THUNDERBOLT, MOVE_IRON_TAIL},
     },
     {
     .iv = 200,

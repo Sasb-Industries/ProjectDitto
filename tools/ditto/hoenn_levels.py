@@ -112,6 +112,7 @@ EXTRA_REMATCHES = {f"WALLY_VR_{i}": ("WALLY_VR_1", i - 1) for i in range(2, 6)}
 # Boss moves that sit on the weak attack stat since the physical/special split:
 # trainer -> {(species, Emerald's move): ours}. Rematch teams follow their base trainer.
 BOSS_SWAPS = {
+    "DIANNE": {("LANTURN", "EARTHQUAKE"): "SURF"},       # not a boss: she had a move Lanturn cannot learn
     "TATE_AND_LIZA_1": {("SOLROCK", "SOLAR_BEAM"): "ROCK_SLIDE"},
     "SIDNEY": {("CRAWDAUNT", "SURF"): "WATERFALL", ("ABSOL", "RAZOR_WIND"): "BODY_SLAM"},
     "STEVEN": {("AGGRON", "THUNDER"): "IRON_TAIL", ("ARMALDO", "WATER_PULSE"): "ROCK_SLIDE"},

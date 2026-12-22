@@ -590,7 +590,8 @@ def build(frlg):
             sp = evolve(dex, m["species"], lvl, cap, info[t]["map"] or info[t]["evo_map"])
             mon = dict(iv=m["iv"], lvl=lvl, species=sp, item=m["item"])
             if m["moves"] is not None:
-                mon["moves"] = update_moves(dex, m["species"], m["lvl"], sp, lvl, m["moves"])
+                mon["moves"] = [UNLEARNABLE.get((sp, mv), mv)
+                                for mv in update_moves(dex, m["species"], m["lvl"], sp, lvl, m["moves"])]
             mons.append(mon)
         parties[t] = dict(mons=mons, kind=tr["party_kind"], ai=tr["ai"], items=tr["items"])
     if HAND_ERRORS:
@@ -608,6 +609,13 @@ def build(frlg):
 
 
 HAND_ERRORS = []
+# Moves FireRed's own teams have from FireRed's learnsets that the species cannot learn here
+# (check_trainer_moves.py lists them).
+UNLEARNABLE = {
+    ("SPECIES_NIDOQUEEN", "MOVE_SUPERPOWER"): "MOVE_EARTHQUAKE",
+    ("SPECIES_NIDOKING", "MOVE_MEGAHORN"): "MOVE_EARTHQUAKE",
+    ("SPECIES_ONIX", "MOVE_DRAGON_BREATH"): "MOVE_IRON_TAIL",
+}
 # Moves hand-made teams may not use even if the data allows them: Rock Climb is HM10 here
 # but a Gen 4 move.
 DISALLOWED_MOVES = {"MOVE_ROCK_CLIMB"}

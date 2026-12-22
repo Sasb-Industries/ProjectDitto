@@ -13,7 +13,7 @@ Questions 29-88 are answered or tabled; the answers are in design.md. Read as ag
 - 90: the Battle Frontier keeps its LV. 50 choice.
 - The two Fairy TMs are DAZZLING GLEAM (special) and PLAY ROUGH (physical), one shop in Johto and one in Kanto.
 
-- The Fairy moves DAZZLINGLEAM and DRAININGKISS are written without a space (12 letters at most). Who learns the five moves, and when, follows the later games from memory and was not checked against a source. Clefable and Wigglytuff have theirs only through the Move Relearner.
+- The Fairy moves DAZZLINGLEAM and DRAININGKISS are written without a space (12 letters at most). Who learns the five moves was compared with Pokémon Showdown and PokeAPI: the TM lists were corrected; level-up Fairy moves stay only on the Fairy species (several others, such as Oddish or Swablu, learn some by level in later games), and Igglybuff, Snubbull, Granbull and Azurill keep a FAIRY WIND no game gives them. Clefable and Wigglytuff have theirs only through the Move Relearner.
 - The Fast Ship's first voyage starts in Olivine, as in Crystal; a champion who reaches Vermilion first cannot board there yet. The grandfather keeps the METAL COAT until there is room for it.
 - Boss moves: the suggested change was not made for Koga's Ariados, Blaine's Rapidash, Lorelei's Piloswine, Agatha's Crobat and Arbok, the Rocket admins' Muk and Phoebe's Banette (weaker, or off the leader's theme). SILVER's Gengar in his third battle got Shadow Ball too.
 - Trainer Tower's opponents have a fixed level instead of FireRed's scaling, because levels here never scale.
@@ -27,6 +27,9 @@ Questions 29-88 are answered or tabled; the answers are in design.md. Read as ag
 
 - Mew: glimpsed at Vermilion's truck, the Lake of Rage and Mt. Pyre's summit, in any order; met on Faraway Island at level 85; it comes back if it flees or faints. The pale stones hide a MOON STONE (Mt. Moon), LEFTOVERS (Ilex Forest) and a PP MAX (Petalburg Woods). The Mt. Moon tutor teaches MOONLIGHT to moon-like Pokémon only (the Clefairy, Jigglypuff, Nidoran, Oddish, Exeggcute and Skitty families, Umbreon, Dustox, Volbeat, Illumise, Sableye, Lunatone).
 - Trainer Tower is level 74 throughout, with FireRed's four prizes, once each: Up-Grade, Dragon Scale, Metal Coat, King's Rock.
+
+- Who can learn ROCK CLIMB now follows Gen 4's own list (63 species; it had been written from memory). Charizard and Linoone can no longer learn it; the other fully grown starters can.
+- The bag has spare slots (key items 53, TMs 78, balls 24), because pocket sizes cannot change once a real playthrough has started.
 
 **Bring up again BEFORE Sasha starts the real playthrough:**
 
