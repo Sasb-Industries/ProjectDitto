@@ -1,5 +1,5 @@
 -- The ferry: Vermilion with and without a ticket, before and after the S.S. Anne has sailed, stops 4-7
--- only after Indigo, and the way home from an island.
+-- only once Celio has the RUBY, and the way home from an island.
 test(function()
     ksstStart(7)
     setvar(C.VAR_KANTO_SEVII, 5)
@@ -47,8 +47,9 @@ test(function()
     ksstRun("gsail", 4)
     expect(at(C.MAP_TWO_ISLAND_HARBOR), "sailed to Two Island with the S.S. Anne gone (" .. where() .. ")")
 
-    -- After Indigo: page one with MORE, then 4-7, and back from Four Island
+    -- With the RUBY handed over: page one with MORE, then 4-7, and back from Four Island
     setflag(C.FLAG_DITTO_INDIGO_CLEARED)
+    setflag(C.FLAG_DITTO_SEVII_4567_OPEN)
     face(KEY.DOWN); hold(KEY.A, 4); wait(240)
     shot("ksst_indigo_page1")
     for _ = 1, 4 do hold(KEY.DOWN, 4); wait(16) end

@@ -48,6 +48,30 @@ VictoryRoad_2F_EventScript_SetBarrier2::
 	setmetatile 33, 17, 0x317, 1 @ ..._Bottom
 	return
 
+@ Project Ditto: FireRed's one-time Double-Edge tutor (Emerald's tutor system, as Kanto's other tutors).
+VictoryRoad_2F_EventScript_DoubleEdgeTutor::
+	lock
+	faceplayer
+	goto_if_set FLAG_KANTO_TUTOR_DOUBLE_EDGE, VictoryRoad_2F_EventScript_DoubleEdgeTutor_Taught
+	msgbox DittoKanto_Tutor_Text_DoubleEdgeTeach, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, VictoryRoad_2F_EventScript_DoubleEdgeTutor_Declined
+	call MoveTutor_EventScript_CanOnlyBeLearnedOnce
+	goto_if_eq VAR_RESULT, NO, VictoryRoad_2F_EventScript_DoubleEdgeTutor_Declined
+	msgbox DittoKanto_Tutor_Text_DoubleEdgeWhichMon, MSGBOX_DEFAULT
+	setvar VAR_0x8005, TUTOR_MOVE_DOUBLE_EDGE
+	call MoveTutor_EventScript_OpenPartyMenu
+	goto_if_eq VAR_RESULT, 0, VictoryRoad_2F_EventScript_DoubleEdgeTutor_Declined
+	setflag FLAG_KANTO_TUTOR_DOUBLE_EDGE
+VictoryRoad_2F_EventScript_DoubleEdgeTutor_Taught::
+	msgbox DittoKanto_Tutor_Text_DoubleEdgeTaught, MSGBOX_DEFAULT
+	release
+	end
+
+VictoryRoad_2F_EventScript_DoubleEdgeTutor_Declined::
+	msgbox DittoKanto_Tutor_Text_DoubleEdgeDeclined, MSGBOX_DEFAULT
+	release
+	end
+
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for VictoryRoad_2F, translated by tools/ditto/import_frlg_events.py.
 @ FireRed map scripts not ported (story state): MAP_SCRIPT_ON_LOAD VictoryRoad_2F_OnLoad
@@ -93,11 +117,6 @@ VictoryRoad_2F_EventScript_ItemFullHeal::
 
 VictoryRoad_2F_EventScript_ItemTM37::
 	finditem ITEM_TM37
-	end
-
-@ Project Ditto placeholder: needs hand script (move tutor: special ChooseMonForMoveTutor; FireRed VictoryRoad_2F_EventScript_DoubleEdgeTutor)
-VictoryRoad_2F_EventScript_DoubleEdgeTutor::
-	msgbox VictoryRoad_2F_Text_DoubleEdgeTeach_Placeholder, MSGBOX_NPC
 	end
 
 VictoryRoad_2F_Text_DawsonIntro:
@@ -153,9 +172,4 @@ VictoryRoad_2F_Text_GregoryDefeat:
 VictoryRoad_2F_Text_GregoryPostBattle:
 	.string "Many TRAINERS give up their\n"
 	.string "challenge here and go home.$"
-
-VictoryRoad_2F_Text_DoubleEdgeTeach_Placeholder:
-	.string "You should be proud of yourself,\n"
-	.string "having battled your way through\l"
-	.string "VICTORY ROAD so courageously.$"
 @ END ditto:import_frlg_events

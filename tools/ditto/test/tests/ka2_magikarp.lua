@@ -1,4 +1,4 @@
--- Route 4's Magikarp salesman: pays 500, gives a Magikarp at level 32 (this stage's wild
+-- Route 4's Magikarp salesman: pays 500, gives a Magikarp at level 30 (this stage's wild
 -- level), once only; refuses without the money; does not take the money on NO.
 test(function()
     ka2Ready()
@@ -36,8 +36,8 @@ test(function()
     end
     advance()
     local sp, lv = ka2Mon(ka2PartyCount())
-    expect(ka2PartyCount() == n0 + 1 and sp == C.SPECIES_MAGIKARP and lv == 32,
-           "a level 32 Magikarp joined the party (" .. tostring(sp) .. " lv " .. tostring(lv) .. ")")
+    expect(ka2PartyCount() == n0 + 1 and sp == C.SPECIES_MAGIKARP and lv == 30,
+           "a level 30 Magikarp joined the party (" .. tostring(sp) .. " lv " .. tostring(lv) .. ")")
     expect(ka2Money() == 1500, "the money went from 2000 to 1500 (" .. ka2Money() .. ")")
     expect(flag(C.FLAG_KANTO_BOUGHT_MAGIKARP), "the bought flag is set")
 

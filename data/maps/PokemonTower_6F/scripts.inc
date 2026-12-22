@@ -1,7 +1,7 @@
 @ Project Ditto: hand-scripted from FireRed (kanto_scripting.md, area 4).
 @ The Marowak ghost blocks the stairs to 7F, as in FireRed. StartMarowakBattle (battle_setup.c)
 @ fights it as a GHOST battle: without the SILPH SCOPE it cannot be identified or hurt and the
-@ player can only run; with it the ghost is unmasked as MAROWAK Lv 41. It cannot be caught.
+@ player can only run; with it the ghost is unmasked as MAROWAK Lv 40. It cannot be caught.
 @ VAR_RESULT is FALSE once the spirit was calmed (the player won). The triggers fire while
 @ VAR_TEMP_2 is 0; the map script sets it once the spirit is calmed.
 PokemonTower_6F_MapScripts::
@@ -20,7 +20,7 @@ PokemonTower_6F_EventScript_MarowakGhost::
 	lockall
 	msgbox PokemonTower_6F_Text_BeGoneIntruders, MSGBOX_DEFAULT
 	closemessage
-	setwildbattle SPECIES_MAROWAK, 41
+	setwildbattle SPECIES_MAROWAK, 40
 	special StartMarowakBattle
 	goto_if_eq VAR_RESULT, FALSE, PokemonTower_6F_EventScript_DefeatedMarowakGhost
 	applymovement LOCALID_PLAYER, PokemonTower_6F_Movement_ForcePlayerUp

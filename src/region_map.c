@@ -2378,8 +2378,8 @@ static void CB_HandleFlyMapInput(void)
 {
     if (sFlyMap->state == 0)
     {
-        // Islands 4-7: after Indigo, R turns the Sevii pages.
-        if (JOY_NEW(R_BUTTON) && IsOnSeviiIslands() && FlagGet(FLAG_DITTO_INDIGO_CLEARED))
+        // Islands 4-7: once the ferry goes there, R turns the Sevii pages.
+        if (JOY_NEW(R_BUTTON) && IsOnSeviiIslands() && FlagGet(FLAG_DITTO_SEVII_4567_OPEN))
         {
             sSeviiPageRequest = sRegionMapType == REGIONMAP_SEVII67 ? REGIONMAP_SEVII123 : sRegionMapType + 1;
             m4aSongNumStart(SE_SELECT);

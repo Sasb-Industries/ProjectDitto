@@ -8646,12 +8646,12 @@ static const struct TrainerMonNoItemDefaultMoves sParty_KantoBikerGoon3[] = {
 static const struct TrainerMonNoItemDefaultMoves sParty_KantoTeamRocketGrunt43[] = {
     {
     .iv = 0,
-    .lvl = 53,
+    .lvl = 74,
     .species = SPECIES_MAROWAK,
     },
     {
     .iv = 0,
-    .lvl = 53,
+    .lvl = 74,
     .species = SPECIES_MAROWAK,
     },
 };
@@ -8659,22 +8659,22 @@ static const struct TrainerMonNoItemDefaultMoves sParty_KantoTeamRocketGrunt43[]
 static const struct TrainerMonNoItemDefaultMoves sParty_KantoTeamRocketGrunt44[] = {
     {
     .iv = 0,
-    .lvl = 51,
+    .lvl = 74,
     .species = SPECIES_RATICATE,
     },
     {
     .iv = 0,
-    .lvl = 51,
+    .lvl = 74,
     .species = SPECIES_RATICATE,
     },
     {
     .iv = 0,
-    .lvl = 51,
+    .lvl = 74,
     .species = SPECIES_SANDSLASH,
     },
     {
     .iv = 0,
-    .lvl = 51,
+    .lvl = 74,
     .species = SPECIES_SANDSLASH,
     },
 };

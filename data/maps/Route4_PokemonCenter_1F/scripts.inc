@@ -1,6 +1,6 @@
 @ Hand-written. The MAGIKARP salesman: FireRed's sale, at this stage's wild level.
 .equ ROUTE4_MAGIKARP_PRICE, 500
-.equ ROUTE4_MAGIKARP_LEVEL, 32
+.equ ROUTE4_MAGIKARP_LEVEL, 30
 
 Route4_PokemonCenter_1F_EventScript_MagikarpSalesman::
 	lock

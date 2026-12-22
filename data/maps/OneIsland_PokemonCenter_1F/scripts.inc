@@ -1,6 +1,7 @@
 
 OneIsland_PokemonCenter_1F_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, OneIsland_PokemonCenter_1F_OnTransition
+	map_script MAP_SCRIPT_ON_LOAD, OneIsland_PokemonCenter_1F_OnLoad
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, OneIsland_PokemonCenter_1F_OnFrame
 	.byte 0
 
@@ -9,6 +10,22 @@ OneIsland_PokemonCenter_1F_OnTransition:
 	call_if_eq VAR_KANTO_SEVII, 3, OneIsland_PokemonCenter_1F_EventScript_PosMeet
 	call_if_eq VAR_KANTO_SEVII, 8, OneIsland_PokemonCenter_1F_EventScript_PosLeave
 	end
+
+@ Project Ditto: the gemstones CELIO has been given sit in the Network Machine.
+OneIsland_PokemonCenter_1F_OnLoad:
+	call_if_set FLAG_DITTO_SEVII_4567_OPEN, OneIsland_PokemonCenter_1F_EventScript_SetRubyMetatile
+	call_if_set FLAG_DITTO_SAPPHIRE_DELIVERED, OneIsland_PokemonCenter_1F_EventScript_SetNetworkMachineOn
+	end
+
+OneIsland_PokemonCenter_1F_EventScript_SetRubyMetatile::
+	setmetatile 13, 4, 0x35D, TRUE  @ METATILE_PokemonCenter_NetworkMachine_Ruby
+	return
+
+OneIsland_PokemonCenter_1F_EventScript_SetNetworkMachineOn::
+	setmetatile 16, 4, 0x35F, TRUE  @ METATILE_PokemonCenter_NetworkMachine_Sapphire
+	setmetatile 14, 4, 0x35A, TRUE  @ METATILE_PokemonCenter_NetworkMachine_ScreenLeft_On
+	setmetatile 15, 4, 0x35B, TRUE  @ METATILE_PokemonCenter_NetworkMachine_ScreenRight_On
+	return
 
 OneIsland_PokemonCenter_1F_EventScript_PosMeet::
 	setobjectxyperm LOCALID_ONE_ISLAND_POKEMON_CENTER_BILL, 9, 8
@@ -118,10 +135,27 @@ OneIsland_PokemonCenter_1F_EventScript_BillStroll::
 	release
 	end
 
+@ Project Ditto: FireRed's second errand (after the Sevii 1-3 quest and INDIGO): the RUBY from Mt. Ember
+@ opens the ferry to Islands 4-7, and the SAPPHIRE brought from there ends it (no link trading).
 OneIsland_PokemonCenter_1F_EventScript_Celio::
 	lock
 	faceplayer
-	goto_if_ge VAR_KANTO_SEVII, 10, OneIsland_PokemonCenter_1F_EventScript_CelioAfter
+	goto_if_set FLAG_DITTO_SAPPHIRE_DELIVERED, OneIsland_PokemonCenter_1F_EventScript_CelioQuestOver
+	goto_if_unset FLAG_DITTO_SEVII_4567_OPEN, OneIsland_PokemonCenter_1F_EventScript_CelioNoPassYet
+	goto_if_set FLAG_KANTO_STORY_RECOVERED_SAPPHIRE, OneIsland_PokemonCenter_1F_EventScript_GiveCelioSapphire
+	goto OneIsland_PokemonCenter_1F_EventScript_ExplainRainbowPass
+	end
+
+OneIsland_PokemonCenter_1F_EventScript_CelioNoPassYet::
+	goto_if_set FLAG_KANTO_HIDE_RUBY, OneIsland_PokemonCenter_1F_EventScript_GiveCelioRuby
+	goto_if_set FLAG_DITTO_RUBY_ASKED, OneIsland_PokemonCenter_1F_EventScript_CelioWaitingForRuby
+	goto_if_lt VAR_KANTO_SEVII, 10, OneIsland_PokemonCenter_1F_EventScript_CelioPoorHost
+	goto_if_set FLAG_DITTO_INDIGO_CLEARED, OneIsland_PokemonCenter_1F_EventScript_CelioRequestRuby
+	msgbox OneIsland_PokemonCenter_1F_Text_CelioImModifyingMyNetworkMachine
+	release
+	end
+
+OneIsland_PokemonCenter_1F_EventScript_CelioPoorHost::
 	msgbox OneIsland_PokemonCenter_1F_Text_SorryForBeingPoorHost
 	closemessage
 	applymovement LOCALID_CELIO, Common_Movement_FaceOriginalDirection
@@ -129,10 +163,138 @@ OneIsland_PokemonCenter_1F_EventScript_Celio::
 	release
 	end
 
-OneIsland_PokemonCenter_1F_EventScript_CelioAfter::
-	msgbox OneIsland_PokemonCenter_1F_Text_CelioImModifyingMyNetworkMachine
+OneIsland_PokemonCenter_1F_EventScript_CelioRequestRuby::
+	msgbox OneIsland_PokemonCenter_1F_Text_CelioCaughtMoreMonMaybeICanBeUseful
+	applymovement LOCALID_CELIO, Common_Movement_WalkInPlaceFasterUp
+	waitmovement 0
+	msgbox OneIsland_PokemonCenter_1F_Text_YoullBeTradingFromTrainersFarAway
+	applymovement LOCALID_CELIO, Common_Movement_FacePlayer
+	waitmovement 0
+	msgbox OneIsland_PokemonCenter_1F_Text_NeedsSpecialGemstone
+	setflag FLAG_DITTO_RUBY_ASKED
 	release
 	end
+
+OneIsland_PokemonCenter_1F_EventScript_CelioWaitingForRuby::
+	msgbox OneIsland_PokemonCenter_1F_Text_TryingToFindGem
+	release
+	end
+
+OneIsland_PokemonCenter_1F_EventScript_GiveCelioRuby::
+	msgbox OneIsland_PokemonCenter_1F_Text_OhThats
+	playfanfare MUS_OBTAIN_TMHM
+	message OneIsland_PokemonCenter_1F_Text_HandedRubyToCelio
+	waitmessage
+	waitfanfare
+	closemessage
+	applymovement LOCALID_CELIO, OneIsland_PokemonCenter_1F_Movement_CelioPutGemInMachine
+	waitmovement 0
+	playse SE_CLICK
+	call OneIsland_PokemonCenter_1F_EventScript_SetRubyMetatile
+	special DrawWholeMapView
+	delay 30
+	applymovement LOCALID_CELIO, Common_Movement_FacePlayer
+	waitmovement 0
+	msgbox OneIsland_PokemonCenter_1F_Text_MayIAskOneMoreFavor, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, OneIsland_PokemonCenter_1F_EventScript_GiveRainbowPass
+OneIsland_PokemonCenter_1F_EventScript_DeclineHelpCelio::
+	msgbox OneIsland_PokemonCenter_1F_Text_PleaseINeedYourHelp, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, OneIsland_PokemonCenter_1F_EventScript_DeclineHelpCelio
+	goto OneIsland_PokemonCenter_1F_EventScript_GiveRainbowPass
+	end
+
+OneIsland_PokemonCenter_1F_EventScript_GiveRainbowPass::
+	msgbox OneIsland_PokemonCenter_1F_Text_AnotherGemstoneInSeviiIslands
+	removeitem ITEM_RUBY
+	removeitem ITEM_TRI_PASS
+	additem ITEM_RAINBOW_PASS
+	setflag FLAG_DITTO_SEVII_4567_OPEN
+	playfanfare MUS_OBTAIN_ITEM
+	message OneIsland_PokemonCenter_1F_Text_ReturnedTriPassForRainbowPass
+	waitmessage
+	waitfanfare
+	playfanfare MUS_OBTAIN_ITEM
+	message OneIsland_PokemonCenter_1F_Text_ObtainedExtraMapPage
+	waitmessage
+	waitfanfare
+OneIsland_PokemonCenter_1F_EventScript_ExplainRainbowPass::
+	msgbox OneIsland_PokemonCenter_1F_Text_PassLetYouGetToAllIslands
+	release
+	end
+
+OneIsland_PokemonCenter_1F_EventScript_GiveCelioSapphire::
+	playfanfare MUS_OBTAIN_TMHM
+	message OneIsland_PokemonCenter_1F_Text_HandedSapphireToCelio
+	waitmessage
+	waitfanfare
+	removeitem ITEM_SAPPHIRE
+	msgbox OneIsland_PokemonCenter_1F_Text_ThankYouGiveMeTime
+	closemessage
+	applymovement LOCALID_CELIO, OneIsland_PokemonCenter_1F_Movement_CelioPutGemInMachine
+	waitmovement 0
+	playse SE_CLICK
+	setmetatile 16, 4, 0x35F, TRUE  @ METATILE_PokemonCenter_NetworkMachine_Sapphire
+	special DrawWholeMapView
+	msgbox OneIsland_PokemonCenter_1F_Text_OkayThisIsGood
+	closemessage
+	delay 60
+	applymovement LOCALID_CELIO, OneIsland_PokemonCenter_1F_Movement_CelioCheckMachine
+	waitmovement 0
+	delay 30
+	applymovement LOCALID_CELIO, OneIsland_PokemonCenter_1F_Movement_CelioCheckMachine
+	waitmovement 0
+	delay 40
+	playse SE_PC_ON
+	call OneIsland_PokemonCenter_1F_EventScript_SetNetworkMachineOn
+	special DrawWholeMapView
+	msgbox OneIsland_PokemonCenter_1F_Text_LinkedUpWithLanette
+	applymovement LOCALID_CELIO, Common_Movement_FacePlayer
+	waitmovement 0
+	msgbox OneIsland_PokemonCenter_1F_Text_ManagedToLinkWithHoennThankYou
+	setflag FLAG_DITTO_SAPPHIRE_DELIVERED
+	setvar VAR_TEMP_1, 1
+	release
+	end
+
+@ FireRed: the good-bye until the player leaves the room, then a fact about BILL at random.
+OneIsland_PokemonCenter_1F_EventScript_CelioQuestOver::
+	goto_if_eq VAR_TEMP_1, 1, OneIsland_PokemonCenter_1F_EventScript_CelioBestOfLuck
+	msgbox OneIsland_PokemonCenter_1F_Text_CelioHearingRumorsAboutYou
+	random 3
+	goto_if_eq VAR_RESULT, 0, OneIsland_PokemonCenter_1F_EventScript_BillFact1
+	goto_if_eq VAR_RESULT, 1, OneIsland_PokemonCenter_1F_EventScript_BillFact2
+	msgbox OneIsland_PokemonCenter_1F_Text_BillCantStomachMilk
+	release
+	end
+
+OneIsland_PokemonCenter_1F_EventScript_BillFact1::
+	msgbox OneIsland_PokemonCenter_1F_Text_BillsFirstMonWasAbra
+	release
+	end
+
+OneIsland_PokemonCenter_1F_EventScript_BillFact2::
+	msgbox OneIsland_PokemonCenter_1F_Text_BillsHometownInGoldenrod
+	release
+	end
+
+OneIsland_PokemonCenter_1F_EventScript_CelioBestOfLuck::
+	msgbox OneIsland_PokemonCenter_1F_Text_WishYouBestOfLuck
+	release
+	end
+
+OneIsland_PokemonCenter_1F_Movement_CelioCheckMachine:
+	walk_in_place_up
+	delay_8
+	walk_in_place_up
+	step_end
+
+OneIsland_PokemonCenter_1F_Movement_CelioPutGemInMachine:
+	walk_in_place_faster_up
+	walk_in_place_up
+	delay_16
+	walk_in_place_up
+	walk_in_place_up
+	step_end
 
 OneIsland_PokemonCenter_1F_EventScript_CrushGirl::
 	msgbox OneIsland_PokemonCenter_1F_Text_WishICouldTradeWithBoyfriend, MSGBOX_NPC
@@ -140,8 +302,14 @@ OneIsland_PokemonCenter_1F_EventScript_CrushGirl::
 
 OneIsland_PokemonCenter_1F_EventScript_NetworkMachine::
 	lockall
+	goto_if_set FLAG_DITTO_SAPPHIRE_DELIVERED, OneIsland_PokemonCenter_1F_EventScript_NetworkHoenn
 	goto_if_ge VAR_KANTO_SEVII, 8, OneIsland_PokemonCenter_1F_EventScript_NetworkLinked
 	msgbox OneIsland_PokemonCenter_1F_Text_MachineUnderAdjustment
+	releaseall
+	end
+
+OneIsland_PokemonCenter_1F_EventScript_NetworkHoenn::
+	msgbox OneIsland_PokemonCenter_1F_Text_MachineLinkedWithKantoAndHoenn
 	releaseall
 	end
 
@@ -449,6 +617,164 @@ OneIsland_PokemonCenter_1F_Text_CelioPromiseIllShowYouAroundSometime:
 	.string "that we sent you off alone today.\p"
 	.string "I promise, I will show you around\n"
 	.string "these islands sometime.$"
+
+OneIsland_PokemonCenter_1F_Text_CelioCaughtMoreMonMaybeICanBeUseful:
+	.string "CELIO: {PLAYER}, how have things\n"
+	.string "been for you?\p"
+	.string "Oh, is that right?\n"
+	.string "You've caught more POKéMON.\p"
+	.string "Do you know what?\n"
+	.string "Maybe I can be useful to you.$"
+
+OneIsland_PokemonCenter_1F_Text_YoullBeTradingFromTrainersFarAway:
+	.string "I'm modifying the Network Machine\n"
+	.string "right now.\p"
+	.string "I'm changing it so it can handle\n"
+	.string "trades over long distances.\p"
+	.string "When I get finished, you'll be\n"
+	.string "trading for exotic POKéMON from\l"
+	.string "TRAINERS far away.$"
+
+OneIsland_PokemonCenter_1F_Text_NeedsSpecialGemstone:
+	.string "But, there is a slight catch.\p"
+	.string "For the link to work, the Machine\n"
+	.string "needs a special gemstone.\p"
+	.string "It's supposed to be on ONE ISLAND,\n"
+	.string "but I haven't found one yet.\p"
+	.string "Who knows where it could be.$"
+
+OneIsland_PokemonCenter_1F_Text_TryingToFindGem:
+	.string "I was trying to find the gem\n"
+	.string "even while I was studying.\p"
+	.string "As a result, I've made no headway\n"
+	.string "in both my search and studies…\p"
+	.string "If I relied on BILL, I'm sure my\n"
+	.string "research would progress.\p"
+	.string "But this time, I want to try to do\n"
+	.string "things by myself.$"
+
+OneIsland_PokemonCenter_1F_Text_OhThats:
+	.string "Oh!\n"
+	.string "Th-that's…$"
+
+OneIsland_PokemonCenter_1F_Text_HandedRubyToCelio:
+	.string "{PLAYER} handed the RUBY\n"
+	.string "to CELIO.$"
+
+OneIsland_PokemonCenter_1F_Text_MayIAskOneMoreFavor:
+	.string "Thank you!\n"
+	.string "{PLAYER}, you're simply amazing.\p"
+	.string "… … …  … … …\p"
+	.string "Um… May I ask one more giant favor\n"
+	.string "of you?$"
+
+OneIsland_PokemonCenter_1F_Text_PleaseINeedYourHelp:
+	.string "It… It's not anything weird.\n"
+	.string "Please, I need your help.$"
+
+OneIsland_PokemonCenter_1F_Text_AnotherGemstoneInSeviiIslands:
+	.string "While I was studying gemstones,\n"
+	.string "I discovered something important.\p"
+	.string "There is another gem that forms\n"
+	.string "a pair with this RUBY.\p"
+	.string "That other gemstone is supposed to\n"
+	.string "be in the SEVII ISLANDS.\p"
+	.string "{PLAYER}, please, I need you to go\n"
+	.string "find the other gem.\p"
+	.string "{PLAYER}, may I have your ferry\n"
+	.string "PASS and the TOWN MAP?$"
+
+OneIsland_PokemonCenter_1F_Text_ReturnedTriPassForRainbowPass:
+	.string "{PLAYER} returned the TRI-PASS and\n"
+	.string "received the RAINBOW PASS.$"
+
+OneIsland_PokemonCenter_1F_Text_ObtainedExtraMapPage:
+	.string "Obtained an extra page for the\n"
+	.string "TOWN MAP!$"
+
+OneIsland_PokemonCenter_1F_Text_PassLetYouGetToAllIslands:
+	.string "This is my own ferry PASS.\p"
+	.string "It will let you get to all the\n"
+	.string "SEVII ISLANDS.\p"
+	.string "{PLAYER}, please, I can't do\n"
+	.string "it without your help.$"
+
+OneIsland_PokemonCenter_1F_Text_HandedSapphireToCelio:
+	.string "{PLAYER} handed the SAPPHIRE\n"
+	.string "to CELIO.$"
+
+OneIsland_PokemonCenter_1F_Text_ThankYouGiveMeTime:
+	.string "CELIO: So this is the gem that\n"
+	.string "forms a pair with the RUBY…\p"
+	.string "{PLAYER}, you've gone through a lot\n"
+	.string "to get this, didn't you?\p"
+	.string "You don't have to tell me. I know\n"
+	.string "it wasn't easy.\p"
+	.string "Thank you so much!\p"
+	.string "Now it's my turn to work for you!\n"
+	.string "Please give me a little time.$"
+
+OneIsland_PokemonCenter_1F_Text_OkayThisIsGood:
+	.string "Okay, this is good…$"
+
+OneIsland_PokemonCenter_1F_Text_LinkedUpWithLanette:
+	.string "I did it!\n"
+	.string "I linked up with LANETTE!$"
+
+OneIsland_PokemonCenter_1F_Text_ManagedToLinkWithHoennThankYou:
+	.string "{PLAYER}…\n"
+	.string "{PLAYER}, I did it!\p"
+	.string "I've managed to link up with\n"
+	.string "TRAINERS in the HOENN region!\p"
+	.string "Finally, the Network Machine is\n"
+	.string "fully operational!\p"
+	.string "{PLAYER}, I owe it all to you!\p"
+	.string "Thanks to you, my dream came\n"
+	.string "true…$"
+
+OneIsland_PokemonCenter_1F_Text_WishYouBestOfLuck:
+	.string "I…\n"
+	.string "I'm not crying.\p"
+	.string "That's enough about me!\p"
+	.string "{PLAYER}, you're going to keep\n"
+	.string "looking for exotic POKéMON, right?\p"
+	.string "I wish you the best of luck!$"
+
+OneIsland_PokemonCenter_1F_Text_CelioHearingRumorsAboutYou:
+	.string "CELIO: Hello!\p"
+	.string "{PLAYER}, I've been hearing rumors\n"
+	.string "about you.$"
+
+OneIsland_PokemonCenter_1F_Text_BillsFirstMonWasAbra:
+	.string "{PLAYER}, what's your favorite kind\n"
+	.string "of POKéMON?\p"
+	.string "BILL is a POKéMANIAC, so he loves\n"
+	.string "every kind.\p"
+	.string "Apparently, the first one he caught\n"
+	.string "was an ABRA.$"
+
+OneIsland_PokemonCenter_1F_Text_BillsHometownInGoldenrod:
+	.string "By the way, {PLAYER}, you're from\n"
+	.string "PALLET TOWN, aren't you?\p"
+	.string "I've heard that it's a quiet and\n"
+	.string "pleasant place.\p"
+	.string "BILL's hometown is GOLDENROD CITY,\n"
+	.string "where his folks still live.\p"
+	.string "I've heard that it's quite the\n"
+	.string "festive, bustling city.\p"
+	.string "I'd like to go there one day.$"
+
+OneIsland_PokemonCenter_1F_Text_BillCantStomachMilk:
+	.string "{PLAYER}, is there anything that\n"
+	.string "you can't stand?\p"
+	.string "Apparently, BILL simply can't\n"
+	.string "stomach milk at all.$"
+
+OneIsland_PokemonCenter_1F_Text_MachineLinkedWithKantoAndHoenn:
+	.string "Network Machine\n"
+	.string "Link Level 2\p"
+	.string "Link established with the KANTO\n"
+	.string "and HOENN regions.$"
 
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for OneIsland_PokemonCenter_1F, translated by tools/ditto/import_frlg_events.py.

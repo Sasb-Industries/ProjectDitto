@@ -934,7 +934,11 @@ static const struct MenuAction MultichoiceList_KantoGameCornerItemPrizes[] = {
     {sText_KantoMysticWater}, {sText_KantoYellowFlute}, {sText_KantoNoThanks},
 };
 static const struct MenuAction MultichoiceList_KantoRocketHideoutElevator[] = {{sText_KantoB1F}, {sText_KantoB2F}, {sText_KantoB4F}, {gText_Exit}};
+static const u8 sText_KantoTowerRoof[] = _("ROOFTOP");
+static const u8 sText_KantoTowerLobby[] = _("LOBBY");
+static const struct MenuAction MultichoiceList_KantoTrainerTowerElevator[] = {{sText_KantoTowerRoof}, {sText_KantoTowerLobby}, {gText_Exit}};
 static const u8 sText_DittoSeaVermilion[] = _("VERMILION");
+static const struct MenuAction MultichoiceList_KantoSeaVermilion[] = {{sText_DittoSeaVermilion}, {gText_Exit}};
 static const u8 sText_DittoSeaOne[] = _("ONE ISLAND");
 static const u8 sText_DittoSeaTwo[] = _("TWO ISLAND");
 static const u8 sText_DittoSeaThree[] = _("THREE ISLAND");
@@ -1094,6 +1098,8 @@ static const struct MultichoiceListStruct sMultichoiceLists[] =
     [MULTI_KANTO_GAME_CORNER_TM_PRIZES]                      = MULTICHOICE(MultichoiceList_KantoGameCornerTmPrizes),
     [MULTI_KANTO_GAME_CORNER_ITEM_PRIZES]                    = MULTICHOICE(MultichoiceList_KantoGameCornerItemPrizes),
     [MULTI_KANTO_ROCKET_HIDEOUT_ELEVATOR]                    = MULTICHOICE(MultichoiceList_KantoRocketHideoutElevator),
+    [MULTI_KANTO_TRAINER_TOWER_ELEVATOR] = MULTICHOICE(MultichoiceList_KantoTrainerTowerElevator),
+    [MULTI_KANTO_SEA_VERMILION] = MULTICHOICE(MultichoiceList_KantoSeaVermilion),
     [MULTI_DITTO_SEA_123] = MULTICHOICE(MultichoiceList_DittoSea123),
     [MULTI_DITTO_SEA_V23] = MULTICHOICE(MultichoiceList_DittoSeaV23),
     [MULTI_DITTO_SEA_V13] = MULTICHOICE(MultichoiceList_DittoSeaV13),

@@ -1087,6 +1087,7 @@ LittlerootTown_EventScript_TesterSetLeg4::
 	call LittlerootTown_EventScript_TesterSetLeg3
 	setflag FLAG_BADGE_KANTO_8_GET
 	setflag FLAG_DITTO_INDIGO_CLEARED
+	setflag FLAG_DITTO_SEVII_4567_OPEN
 	additem ITEM_HM11
 	setflag FLAG_DITTO_RECEIVED_HM11
 	return

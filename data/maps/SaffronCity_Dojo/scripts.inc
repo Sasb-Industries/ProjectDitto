@@ -1,6 +1,6 @@
 @ Project Ditto: hand-scripted from FireRed (kanto_scripting.md, area 6).
 @ The KARATE MASTER's prize: HITMONLEE or HITMONCHAN, one only (FLAG_KANTO_GOT_HITMON_FROM_DOJO).
-@ The gift is at the top of this area's wild band (stage "sabrina", 44-47) instead of FireRed's level 25.
+@ The gift is at the top of this area's wild band (stage "sabrina", 44-47), rounded to a multiple of 5 (Sasha, 2026-12-21), instead of FireRed's level 25.
 @ DESIGN QUESTION (design.md, Completeness): the Hitmon not chosen has no second source yet.
 @ As in FireRed the KARATE MASTER is a trainer who sees two tiles ahead; the triggers turn him toward the
 @ only two tiles that lead past him, so the balls cannot be reached without his battle.
@@ -71,7 +71,7 @@ SaffronCity_Dojo_EventScript_HitmonchanBall::
 
 SaffronCity_Dojo_EventScript_GiveHitmon::
 	hidemonpic
-	givemon VAR_TEMP_1, 47
+	givemon VAR_TEMP_1, 45
 	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PARTY, SaffronCity_Dojo_EventScript_ReceivedHitmonParty
 	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PC, SaffronCity_Dojo_EventScript_ReceivedHitmonPC
 	goto Common_EventScript_NoMoreRoomForPokemon

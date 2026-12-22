@@ -1,7 +1,7 @@
 -- Pokemon Tower 6F: the MAROWAK ghost on the stairs, as in FireRed. Without the SILPH SCOPE
 -- it is an unidentified GHOST: it cannot be hurt or caught, the player can only run, and
 -- running pushes the player back from the stairs. With the scope it is unmasked as MAROWAK
--- (Lv 41). It still cannot be caught; beating it calms the spirit and sets the area's flag.
+-- (Lv 40). It still cannot be caught; beating it calms the spirit and sets the area's flag.
 test(function()
     newgame()
     ka4Lead(C.SPECIES_CHARIZARD, C.MOVE_FLAMETHROWER)
@@ -26,7 +26,7 @@ test(function()
     expect(ktgToMenu(), "6F without the scope: the intro ends at the action menu")
     shot("kt_ghost_marowak_noscope_menu")
     local species, level = ktrEnemy(1)
-    expect(species == C.SPECIES_MAROWAK and level == 41, "6F: the ghost is MAROWAK Lv 41 (" .. tostring(species) .. " Lv " .. tostring(level) .. ")")
+    expect(species == C.SPECIES_MAROWAK and level == 40, "6F: the ghost is MAROWAK Lv 40 (" .. tostring(species) .. " Lv " .. tostring(level) .. ")")
     local hp, maxhp = ktgEnemyHp()
 
     expect(ktgFightFirstMove("kt_ghost_marowak_scared", nil), "6F without the scope: back at the menu after the attack")
@@ -59,7 +59,7 @@ test(function()
     expect(ktgAtMenu(), "6F with the scope: the intro ends at the action menu")
     shot("kt_ghost_marowak_scope_menu")
     species, level = ktrEnemy(1)
-    expect(species == C.SPECIES_MAROWAK and level == 41, "6F with the scope: MAROWAK Lv 41 (" .. tostring(species) .. " Lv " .. tostring(level) .. ")")
+    expect(species == C.SPECIES_MAROWAK and level == 40, "6F with the scope: MAROWAK Lv 40 (" .. tostring(species) .. " Lv " .. tostring(level) .. ")")
     expect(ktgThrowBall(nil, "kt_ghost_marowak_scope_ball"), "6F with the scope: MAROWAK dodged the ball and the battle goes on")
     hp, maxhp = ktgEnemyHp()
     expect(hp == maxhp and ktrInBattle(), "6F with the scope: not caught, HP untouched (" .. hp .. "/" .. maxhp .. ")")

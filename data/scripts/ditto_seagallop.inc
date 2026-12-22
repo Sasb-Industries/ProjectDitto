@@ -1,8 +1,8 @@
 @ Project Ditto: the Seagallop ferry to the Sevii Islands. FireRed's ferry scene (src/seagallop.c) is
 @ not ported: the screen fades and the player steps off at the destination. Stops 4-7 are offered only
-@ once the Indigo league is beaten (FLAG_DITTO_INDIGO_CLEARED). Departures from FireRed: VERMILION is
-@ offered from the islands before the 1-3 quest is over (the way back must always work), and FireRed's
-@ Rainbow Pass is not needed for islands 4-7.
+@ once CELIO has the RUBY (FLAG_DITTO_SEVII_4567_OPEN, the RAINBOW PASS, after the Indigo league), as in
+@ FireRed. Departure from FireRed: VERMILION is offered from the islands before the 1-3 quest is over
+@ (the way back must always work).
 @
 @ DittoSeagallop_Choose: VAR_0x8004 = where the player is (SEAGALLOP_* below). Returns the chosen stop in
 @ VAR_0x8006, or DITTO_SEA_NONE when cancelled. DittoSeagallop_Go sails there.
@@ -20,7 +20,7 @@
 
 DittoSeagallop_Choose::
 	setvar VAR_0x8006, DITTO_SEA_NONE
-	goto_if_set FLAG_DITTO_INDIGO_CLEARED, DittoSeagallop_PageOne
+	goto_if_set FLAG_DITTO_SEVII_4567_OPEN, DittoSeagallop_PageOne
 	switch VAR_0x8004
 	case DITTO_SEA_VERMILION, DittoSeagallop_FromVermilion
 	case DITTO_SEA_ONE, DittoSeagallop_FromOne
