@@ -26,7 +26,7 @@ One Game Boy Advance game on the Emerald engine covering Hoenn, Kanto, the Sevii
 | Level curve and badges | One planned level curve across the whole route (starting estimate in route.md). Badges matter all game long: Pokémon above the level the player's badges allow sometimes disobey. The cap is generous, about ten levels above the next gym leader's strongest. |
 | Field moves | No HM slaves. If the player has the HM in the bag and the badge it needs, and a party Pokémon can learn the move, they can use it in the field (for example, Scyther cuts the tree, and it is Scyther the player sees doing it). HMs can still be taught as ordinary moves. |
 | Field move spread | Each leg of the route hands out something new: Cut, Rock Smash, Surf (Hoenn); Flash, Fly, Strength, Waterfall (Kanto); Headbutt, Whirlpool, Rock Climb (Johto); Dig (Kanto return); Dive (Hoenn return). Rock Climb is HM10 and Dig becomes HM11. New HMs are story gates, and every gate tells the player what it needs. |
-| Moonlight | A non-HM field move that reveals secrets at marked spots at night. In for now; Sasha will raise it with the group. |
+| Moonlight | A non-HM field move that reveals secrets at marked spots at night. (confirmed 2026-12-22) |
 | Through-line | One thread over the three regional plots, which keep their original beats: Team Rocket is behind both Aqua and Magma, and Giovanni's role grows. Working outline in route.md; the group can add to it. |
 | Starters | Pick one from each professor on arrival; the rival's comes as an egg after the last battle with them; the third comes from the professor when the region is closed. |
 | Legendaries and mythicals | Keep each original in-game method where one existed. Ticket-only ones (Mew, Jirachi, Deoxys, the second Lati) get new designs. Full table in route.md. |
@@ -154,6 +154,15 @@ One Game Boy Advance game on the Emerald engine covering Hoenn, Kanto, the Sevii
 | TMs sold in Lilycove | Most of its 20 move to Kanto and Johto shops, because Lilycove opens so late; still one shop per TM. (decided 2026-12-22) |
 | SILVER's rematches | In the Dragon's Den on his days (Tuesday, Thursday, Saturday), once a day, after the egg is taken. (decided 2026-12-22) |
 | Writing | Left to the team: match the originals' tone and voice, make sense on its own, and read as if it had always been part of the games. Sasha need not approve each line. (decided 2026-12-22) |
+| Egg incubator details | Six eggs, hatched by walking. (decided 2026-12-22) |
+| Fairy moves | Moonblast, Dazzling Gleam, Play Rough, Fairy Wind and Draining Kiss, and nothing else from later games. Every Pokémon that gains the Fairy type gets a way to learn some of them, by level or otherwise; a couple become TMs. (decided 2026-12-22) |
+| Gen 6 type changes | All, as in the later games: Clefairy, Jigglypuff, Togepi, Snubbull and Marill lines, Mr. Mime, Ralts line and Mawile become Fairy; Steel no longer resists Ghost and Dark. (decided 2026-12-22) |
+| Everything in the game | A player never has to look outside the game for what they need, without being spoon-fed. The Pokédex also shows what is effective against what. (decided 2026-12-22) |
+| Mew and Moonlight | As in route.md: Moonlight at night at the marked spot makes Mirage Island solid. (decided 2026-12-22) |
+| Natures and IVs | Cannot be changed. (decided 2026-12-22) |
+| Battles between players | In 1.0: two real Game Boy Advances (or SPs) with this game on cartridges, joined by the classic link cable. Both need the same version of this game; it does not link with the original games. All 386 stay obtainable without trading. (decided 2026-12-22) |
+| Trading between players | In 1.0, over the same cable as battles, as an optional extra. (decided 2026-12-22) |
+| Navel Rock | In 1.0, towards the end of the work; what is there is open: a Pokémon that needs a home, or a legendary whose current way of being caught is weak. (decided 2026-12-22) |
 | Weekday events | A reward for making the effort, never the only way to get a Pokémon. (decided 2026-12-22) |
 | Friday's Lapras | Perfect IVs in every stat and as many EVs as the game allows (510 in all: full HP and Sp. Atk). Ordinary Lapras stay available elsewhere (Silph Co.'s gift, rare in Icefall Cave). (decided 2026-12-22) |
 | Jirachi's seven wishes | The second draft with the reworded seventh is approved, each worded as "I wish...": (1) Route 104's flower shop owner: a Pink Apricorn from Johto grows into a tree by the shop. (2) A child in Fortree: carry a letter to a friend in Goldenrod and bring the answer. (3) Mr. Fuji: lay flowers at the top of Pokémon Tower at night. (4) A Kimono Girl in Ecruteak: one more real battle. (5) An old sailor in Slateport: find the ship's bell in the Abandoned Ship. (6) DJ Mary in Goldenrod: bring a Pokémon that knows Sing. (7) An old stargazer in Mossdeep who can no longer travel: fill in a star chart at night on a peak in Kanto and one in Johto. An old stargazer in Rustboro starts it; nothing can be missed. (decided 2026-12-22) |
@@ -179,20 +188,20 @@ Items marked "Resolved" were decided on 2026-12-19 and keep their numbers so old
 4. **Story.** The through-line is decided in outline (route.md). Still open: the scenes and dialogue, and the story gate for Strength.
 5. **Starters and mythicals.** Resolved; see route.md.
 6. **Legendaries and former version exclusives.** Legendaries resolved; see route.md. Still open: where former version exclusives live, what occupies Navel Rock, and which hidden Dig areas we add.
-7. **Link features.** Trading and link battles may not survive the changes. Do we care?
+7. ~~**Link features.**~~ Decided 2026-12-22: battles and trading over the cable.
 8. **First milestone.** Resolved: the route skeleton. See "Build order" in Decided.
 9. **Name.** What the game is called at 1.0.
 10. **Who does what.** Code, maps, art, writing, music.
 11. **Region order.** Resolved; see Decided. The player first leaves Hoenn after beating Norman.
-12. **Changing natures and IVs.** Whether, and how. Needs its own discussion. (Showing them is decided.)
+12. ~~**Changing natures and IVs.**~~ Decided 2026-12-22: no.
 13. **Physical/special details.** Moves that need a call, such as Hidden Power and Curse.
 14. **TM shops.** One shop per TM (decided); the exact list follows the check of missing moves.
 15. **Badge level cap.** Resolved: a generous disobedience cap. See Decided.
 16. ~~**Changing the clock.**~~ Decided 2026-12-20: set once, then fixed (see the Decided table).
-17. **Incubator details.** How many eggs it holds, and how they hatch (steps walked, time, or both).
-18. **Room for 16 boxes.** Free the two save blocks used by Trainer Hill and recorded battles (cuts those saves), store boxed Pokémon more compactly (more work, cuts nothing), or drop the backup save copy (last resort).
-19. **Fairy moves.** Gen 3 has only three moves that later became Fairy (Charm, Sweet Kiss, Moonlight), none of them attacks. Fairy Pokémon need attacking moves (Moonblast, Dazzling Gleam, Play Rough, Fairy Wind, Draining Kiss), which would be the first later-gen moves we add.
-20. **The rest of Gen 6's type changes.** Steel no longer resisting Ghost and Dark, and the Gen 6 retypings (Clefairy, Jigglypuff, Togepi, Snubbull and Marill lines, Mr. Mime, Ralts line, Mawile).
+17. ~~**Incubator details.**~~ Decided 2026-12-22: six eggs, by walking.
+18. ~~**Room for 16 boxes.**~~ Decided 2026-12-22 (see Decided).
+19. ~~**Fairy moves.**~~ Decided 2026-12-22 (see Decided).
+20. ~~**The rest of Gen 6's type changes.**~~ Decided 2026-12-22: all.
 
 ## To investigate (not decisions)
 
