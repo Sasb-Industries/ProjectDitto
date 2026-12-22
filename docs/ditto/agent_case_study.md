@@ -94,6 +94,7 @@ One row per task. "First pass" means merged without the lead changing the worker
 | QL | Sonnet, low | S4 | Quality-of-life features across the engine | 291 | 286k tokens | yes | one test elsewhere needed the HM in the bag | on merge16 |
 | T2 | Sonnet, low | S4 | Four TMs, shops moved, tutors three times | 88 | 341k tokens | yes | none | on merge16 |
 | B16 | Sonnet, low | S4 | 16 boxes, save layout, recorded battles removed | 175 | 347k tokens | yes | none; proved recovery from a damaged save | on merge16 |
+| JE | Sonnet, low | S4 | Chained Johto playthrough, Route 32 to Clair | 506 | 190k tokens | yes | none; found four real bugs, three of them traps, that no area test had caught | on merge16 |
 | SV2 | Sonnet, low | S4 | Sevii 1–3: ferry, quest, Moltres, Sevii map and Fly | 98 | n/m | yes | menu numbers clashed with Johto's at the merge | merged; found why map scripts sometimes did not rebuild; raised the Waterfall lock-in |
 | SV3 | Sonnet, low | S4 | Sevii 4–7: Lorelei, warehouse, sapphire, Tanoby, Unown letters | 119 | n/m | yes | one of SV2's tests met its rival scene | merged; both together 308/308 |
 | KR | Sonnet, low | S5 | Kanto return: Giovanni's gym, Route 23, Victory Road, Indigo, Articuno, Mewtwo | 144 | n/m | yes | none | merged; its league test took 25 minutes and is being split |
