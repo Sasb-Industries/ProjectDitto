@@ -3216,6 +3216,14 @@ s32 CalculateBaseDamage(struct BattlePokemon *attacker, struct BattlePokemon *de
         attack = (150 * attack) / 100;
     if (defender->ability == ABILITY_MARVEL_SCALE && defender->status1)
         defense = (150 * defense) / 100;
+    // Project Ditto (as in Emerald Legacy): hail hardens Ice types, sandstorm shields Rock types.
+    if (WEATHER_HAS_EFFECT2)
+    {
+        if ((gBattleWeather & B_WEATHER_HAIL) && (defender->types[0] == TYPE_ICE || defender->types[1] == TYPE_ICE))
+            defense = (150 * defense) / 100;
+        if ((gBattleWeather & B_WEATHER_SANDSTORM) && (defender->types[0] == TYPE_ROCK || defender->types[1] == TYPE_ROCK))
+            spDefense = (150 * spDefense) / 100;
+    }
     if (type == TYPE_ELECTRIC && AbilityBattleEffects(ABILITYEFFECT_FIELD_SPORT, 0, 0, ABILITYEFFECT_MUD_SPORT, 0))
         gBattleMovePower /= 2;
     if (type == TYPE_FIRE && AbilityBattleEffects(ABILITYEFFECT_FIELD_SPORT, 0, 0, ABILITYEFFECT_WATER_SPORT, 0))
