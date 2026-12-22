@@ -136,6 +136,7 @@ enum {
     FIELD_MOVE_SOFT_BOILED,
     FIELD_MOVE_SWEET_SCENT,
     FIELD_MOVE_ROCK_CLIMB,  // Project Ditto
+    FIELD_MOVE_WHIRLPOOL,   // Project Ditto
     FIELD_MOVES_COUNT
 };
 
@@ -2682,7 +2683,9 @@ static void SetPartyMonFieldSelectionActions(struct Pokemon *mons, u8 slotId)
     // it would work, while the list has room (summary, 4 field moves, switch, item, cancel).
     for (j = 0; j < FIELD_MOVES_COUNT && sPartyMenuInternal->numActions < 1 + MAX_MON_MOVES; j++)
     {
-        if (DittoCanMonUseHm(&mons[slotId], sFieldMoves[j]) && !MonKnowsMove(&mons[slotId], sFieldMoves[j])
+        if ((DittoCanMonUseHm(&mons[slotId], sFieldMoves[j])
+             || (j == FIELD_MOVE_DIG && DittoCanMonLearnUseDig(&mons[slotId])))
+            && !MonKnowsMove(&mons[slotId], sFieldMoves[j])
             && FieldMoveWorksHere(j))
             AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, j + MENU_FIELD_MOVES);
     }

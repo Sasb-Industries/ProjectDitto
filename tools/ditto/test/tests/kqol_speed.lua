@@ -37,6 +37,14 @@ local function battleFrames()
 end
 
 test(function()
+    -- newgame() sets MID afterwards, so read the game's own default from a raw start.
+    repeat
+        if emu:read32(MB) ~= MAGIC then emu:write32(MB, MAGIC); emu:write16(MB + 4, CMD.NEW_GAME) end
+        wait(1)
+    until emu:read32(MB) == MAGIC and emu:read16(MB + 4) == 0
+    wait(120)
+    local speed = emu:read16(emu:read32(SYM.gSaveBlock2Ptr) + 0x14) & 7
+    expect(speed == 2, "a new game starts on FAST text (" .. speed .. ")")
     newgame()
     givemon(C.SPECIES_GYARADOS, 50, C.MOVE_BITE)
 

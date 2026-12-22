@@ -1,5 +1,9 @@
 #include "global.h"
 #include "bike.h"
+#include "constants/items.h"
+#include "constants/flags.h"
+#include "item.h"
+#include "event_data.h"
 #include "event_object_movement.h"
 #include "field_player_avatar.h"
 #include "fieldmap.h"
@@ -987,6 +991,44 @@ void GetOnOffBike(u8 transitionFlags)
         Overworld_SetSavedMusic(MUS_CYCLING);
         Overworld_ChangeMusicTo(MUS_CYCLING);
     }
+}
+
+// Project Ditto: R, while riding, swaps the MACH BIKE and the ACRO BIKE if both are owned.
+// Refused (with a buzz) wherever getting off is, on tiles only one bike can stand on, and
+// during a wheelie. Does nothing if there is nothing to switch.
+void DittoTrySwitchBike(void)
+{
+    s16 x, y;
+    u8 behavior;
+    u16 from, to;
+    u8 newFlag;
+
+    if (!(gPlayerAvatar.flags & (PLAYER_AVATAR_FLAG_MACH_BIKE | PLAYER_AVATAR_FLAG_ACRO_BIKE))
+     || !CheckBagHasItem(ITEM_MACH_BIKE, 1) || !CheckBagHasItem(ITEM_ACRO_BIKE, 1))
+        return;
+
+    PlayerGetDestCoords(&x, &y);
+    behavior = MapGridGetMetatileBehaviorAt(x, y);
+    if (FlagGet(FLAG_SYS_CYCLING_ROAD)
+     || gPlayerAvatar.acroBikeState != ACRO_STATE_NORMAL
+     || IsBikingDisallowedByPlayer()
+     || MetatileBehavior_IsVerticalRail(behavior) || MetatileBehavior_IsHorizontalRail(behavior)
+     || MetatileBehavior_IsIsolatedVerticalRail(behavior) || MetatileBehavior_IsIsolatedHorizontalRail(behavior)
+     || MetatileBehavior_IsBumpySlope(behavior) || MetatileBehavior_IsMuddySlope(behavior)
+     || MetatileBehavior_IsCrackedFloor(behavior) || MetatileBehavior_IsCrackedFloorHole(behavior))
+    {
+        PlaySE(SE_FAILURE);
+        return;
+    }
+
+    if (gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_MACH_BIKE)
+        from = ITEM_MACH_BIKE, to = ITEM_ACRO_BIKE, newFlag = PLAYER_AVATAR_FLAG_ACRO_BIKE;
+    else
+        from = ITEM_ACRO_BIKE, to = ITEM_MACH_BIKE, newFlag = PLAYER_AVATAR_FLAG_MACH_BIKE;
+    SetPlayerAvatarTransitionFlags(newFlag);
+    if (gSaveBlock1Ptr->registeredItem == from)
+        gSaveBlock1Ptr->registeredItem = to; // SELECT gets the bike chosen last
+    PlaySE(SE_BIKE_BELL);
 }
 
 void BikeClearState(int newDirHistory, int newAbStartHistory)

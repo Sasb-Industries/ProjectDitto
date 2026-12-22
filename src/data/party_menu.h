@@ -691,6 +691,7 @@ struct
     [MENU_FIELD_MOVES + FIELD_MOVE_SOFT_BOILED] = {gMoveNames[MOVE_SOFT_BOILED], CursorCb_FieldMove},
     [MENU_FIELD_MOVES + FIELD_MOVE_SWEET_SCENT] = {gMoveNames[MOVE_SWEET_SCENT], CursorCb_FieldMove},
     [MENU_FIELD_MOVES + FIELD_MOVE_ROCK_CLIMB] = {gMoveNames[MOVE_ROCK_CLIMB], CursorCb_FieldMove},
+    [MENU_FIELD_MOVES + FIELD_MOVE_WHIRLPOOL] = {gMoveNames[MOVE_WHIRLPOOL], CursorCb_FieldMove},
 };
 
 static const u8 sPartyMenuAction_SummarySwitchCancel[] = {MENU_SUMMARY, MENU_SWITCH, MENU_CANCEL1};
@@ -760,6 +761,7 @@ static const u16 sFieldMoves[FIELD_MOVES_COUNT + 1] =
     [FIELD_MOVE_SOFT_BOILED]  = MOVE_SOFT_BOILED,
     [FIELD_MOVE_SWEET_SCENT]  = MOVE_SWEET_SCENT,
     [FIELD_MOVE_ROCK_CLIMB]   = MOVE_ROCK_CLIMB,
+    [FIELD_MOVE_WHIRLPOOL]    = MOVE_WHIRLPOOL,
     // Project Ditto: this terminal value is no longer read; SetPartyMonFieldSelectionActions stops at FIELD_MOVES_COUNT.
     [FIELD_MOVES_COUNT]       = MOVE_NONE
 };
@@ -778,6 +780,7 @@ static const u16 sFieldMoveBadges[FIELD_MOVES_COUNT] =
     [FIELD_MOVE_DIVE]       = FIELD_MOVE_BADGE_DIVE,
     [FIELD_MOVE_WATERFALL]  = FIELD_MOVE_BADGE_WATERFALL,
     [FIELD_MOVE_ROCK_CLIMB] = FIELD_MOVE_BADGE_ROCK_CLIMB,
+    [FIELD_MOVE_WHIRLPOOL]  = FIELD_MOVE_BADGE_WHIRLPOOL,
 };
 
 struct
@@ -801,6 +804,7 @@ struct
     [FIELD_MOVE_SOFT_BOILED]  = {SetUpFieldMove_SoftBoiled,  PARTY_MSG_NOT_ENOUGH_HP},
     [FIELD_MOVE_SWEET_SCENT]  = {SetUpFieldMove_SweetScent,  PARTY_MSG_CANT_USE_HERE},
     [FIELD_MOVE_ROCK_CLIMB]   = {SetUpFieldMove_RockClimb,   PARTY_MSG_CANT_USE_HERE},
+    [FIELD_MOVE_WHIRLPOOL]    = {SetUpFieldMove_Whirlpool,   PARTY_MSG_CANT_USE_HERE},
 };
 
 static const u8 *const sUnionRoomTradeMessages[] =
