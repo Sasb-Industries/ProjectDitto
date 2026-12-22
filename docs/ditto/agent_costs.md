@@ -7,8 +7,8 @@ Written by `tools/ditto/lead/agent_cost.py`; re-run it after every batch, do not
 | 2026-12-19 | $21.81 | $73.67 | 23% |
 | 2026-12-20 | $49.62 | $189.74 | 21% |
 | 2026-12-21 | $37.42 | $84.76 | 31% |
-| 2026-12-22 | $49.19 | $171.10 | 22% |
-| **All** | $158.04 | $519.26 | 23% |
+| 2026-12-22 | $58.40 | $203.49 | 22% |
+| **All** | $167.25 | $551.66 | 23% |
 
 | Who | Model | Calls | Cost |
 |---|---|---|---|
@@ -16,10 +16,10 @@ Written by `tools/ditto/lead/agent_cost.py`; re-run it after every batch, do not
 | Agents | haiku-5-5 | 5 | $0.01 |
 | Agents | opus-5-5 | 2112 | $143.95 |
 | Agents | sonnet-5-5 | 4824 | $187.54 |
-| Agents | sonnet-5-6 | 3569 | $171.10 |
+| Agents | sonnet-5-6 | 4246 | $203.49 |
 | Lead | fable-5-2 | 538 | $101.53 |
 | Lead | opus-5-5 | 167 | $13.61 |
-| Lead | opus-5-6 | 356 | $42.90 |
+| Lead | opus-5-6 | 419 | $52.11 |
 
 | Started | Agent | Model | Calls | Cost | Id |
 |---|---|---|---|---|---|
@@ -132,3 +132,18 @@ Written by `tools/ditto/lead/agent_cost.py`; re-run it after every batch, do not
 | 2026-12-22 06:21 | Cable battles and trades between two copies | sonnet-5-6 | 77 | $3.91 | a9f36cd93 |
 | 2026-12-22 06:29 | Scan for player traps; the Fast Ship | sonnet-5-6 | 45 | $2.02 | a11ba9f83 |
 | 2026-12-22 06:38 | Fairy moves, type changes and team fixes | sonnet-5-6 | 23 | $0.87 | a7966027b |
+| 2026-12-22 15:13 | Boss moves after the split; Light Ball | sonnet-5-6 | 24 | $1.16 | a378c1c95 |
+| 2026-12-22 15:13 | Fairy moves, learnsets, two TMs | sonnet-5-6 | 48 | $1.92 | aa7bf3f83 |
+| 2026-12-22 15:13 | Small fixes: Pokédex, cable, eggs, evolution clock | sonnet-5-6 | 55 | $2.09 | a70eaf042 |
+| 2026-12-22 15:13 | Jirachi and the seven wishes | sonnet-5-6 | 85 | $4.65 | a79048d77 |
+| 2026-12-22 15:13 | Latios and Latias on the Hoenn return | sonnet-5-6 | 31 | $1.42 | a9243c9eb |
+| 2026-12-22 15:13 | The Fast Ship, Olivine to Vermilion | sonnet-5-6 | 43 | $2.53 | a03854d76 |
+| 2026-12-22 15:29 | Trainer Tower timed challenge | sonnet-5-6 | 83 | $4.30 | a52e0eb06 |
+| 2026-12-22 15:30 | Evolve by level instead of friendship | sonnet-5-6 | 29 | $1.07 | a8346321e |
+| 2026-12-22 15:36 | Johto's Battle Tower leads to Emerald's | sonnet-5-6 | 38 | $1.79 | a87c6db74 |
+| 2026-12-22 15:38 | Moonlight field move and Mew's trail | sonnet-5-6 | 75 | $3.42 | a0ae81240 |
+| 2026-12-22 15:39 | Leftover quality-of-life items | sonnet-5-6 | 57 | $2.31 | ab8feb156 |
+| 2026-12-22 15:53 | Audit the story thread between regions | sonnet-5-6 | 12 | $0.60 | a3964e723 |
+| 2026-12-22 15:56 | Place the story thread's lines | sonnet-5-6 | 39 | $2.06 | a3d8d58b8 |
+| 2026-12-22 15:58 | Kanto's Safari Game | sonnet-5-6 | 32 | $1.70 | a54204c82 |
+| 2026-12-22 15:58 | Playable build without test aids | sonnet-5-6 | 26 | $1.35 | aedeb11ff |

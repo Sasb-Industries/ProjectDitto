@@ -119,6 +119,18 @@ One row per task. "First pass" means merged without the lead changing the worker
 | PR | Sonnet, low | S4 | Red, Mt. Silver, Route 28, credits after him | 45 | $1.68 | yes | merge clash over the Celebrity's house, scripted by two agents | merged |
 | KE2 | Sonnet, low | S4 | Kanto playthrough to Celio's Sapphire | 216 | $8.22 | yes | `kret_league_c`: its lead could faint and the helper then hung | merged |
 | LC | Sonnet, low | S3 | Level curve checker and report | 16 | $1.20 | yes | none | merged |
+| FM | Sonnet, low | S4 | Five Fairy moves, learnsets, two TMs | 48 | $1.92 | yes | two gift-egg tests used an old save position | merged, 484/486 |
+| SF | Sonnet, low | S3 | Pokédex category, closed counters, gift eggs, SILVER's egg day | 55 | $2.09 | yes | none | merged |
+| BM | Sonnet, low | S3 | Boss moves after the split, Light Ball | 24 | $1.16 | yes | lead gave SILVER's Gengar one more move | merged; argued against 10 of the listed changes, accepted |
+| FS | Sonnet, low | S4 | The Fast Ship | 43 | $2.53 | yes | none | merged |
+| LT | Sonnet, low | S4 | Latios and Latias on the Hoenn return | 31 | $1.42 | yes | none | merged into `merge20` |
+| JI | Sonnet, low | S4 | Jirachi and the seven wishes | 85 | $4.65 | yes | sent back once for its sprite at night and unplayed lines | merged into `merge20` |
+| EV | Sonnet, low | S3 | Evolve by level instead of friendship | 29 | $1.07 | yes | none | merged into `merge20` |
+| QL | Sonnet, low | S3 | Both bikes, text speed, field-move menu | 57 | $2.31 | yes | none | merged into `merge20` |
+| BT | Sonnet, low | S3 | Johto's Battle Tower leads to Emerald's | 38 | $1.79 | yes | none | merged into `merge20` |
+| MM | Sonnet, low | S4 | Moonlight field move and Mew's trail | 75 | $3.42 | yes | two list conflicts at the merge | merged into `merge20` |
+| AU | Sonnet, low | S2 | Audit of the story between regions | 12 | $0.60 | yes | none | the lead wrote the 21 lines from it |
+| TT | Sonnet, low | S4 | Trainer Tower | 83 so far | $4.30 so far | yes | sent back once: three of four modes had not been climbed | merged into `merge20`; the tests prove the flow, not the difficulty |
 
 Costs from 2026-12-21 on were filled in on 2026-12-22 from the transcripts with `tools/ditto/lead/agent_cost.py`, which reproduces the first night's figures exactly; for those rows Calls counts model calls, for the earlier ones tool calls. Every agent, the lead and the totals per day are in [agent_costs.md](agent_costs.md). The lead stopped measuring on 2026-12-20 and wrote "n/m", later token counts, without saying so to Sasha; nothing had prevented it.
 
@@ -132,14 +144,14 @@ Costs from 2026-12-21 on were filled in on 2026-12-22 from the transcripts with 
 
 Sonnet did 5 of the 7 areas plus every engine follow-up. The two Opus areas cost about $18–19 each; the five Sonnet areas $5–7.4 each.
 
-## Running totals (2026-12-19 to 2026-12-22, API-price proxy)
+## Running totals (2026-12-19 to 2026-12-22 16:00 UTC, API-price proxy)
 
 | Who | Cost |
 |---|---|
-| Sonnet agents | $358.64 |
+| Sonnet agents | $391.03 |
 | Opus agents (up to 2026-12-20) | $143.95 |
 | Fable agents (2) | $16.66 |
-| Lead (Fable, Opus) | $158.04, 23% of everything |
+| Lead (Fable, Opus) | $167.25, 23% of everything |
 
 - **Did Sonnet pay off?** The first night put Sonnet at 55 to 60% of Opus's cost for the same content. By that ratio Opus agents would have cost about $600 to $650 for what Sonnet did for $359: some $240 to $290 saved, more than the lead's whole cost ($158), most of which any set-up needs. The ratio rests on two Opus areas and a judgement of how much content each held, so treat this as an estimate.
 - **The lead is not the cheap part.** On the day of low-effort Sonnet (2026-12-22) it was still 22% of the total.

@@ -83,7 +83,9 @@ end
 -- Fights until the script lets go of the player. A takes move and target; with no damage for a
 -- while the other move is tried.
 function ktowFight(limit)
-    for i = 1, (limit or 1200) do
+    ktowSawMusic = false
+    for i = 1, (limit or 4000) do
+        if ktrInBattle() and kmusIs(C.MUS_RG_VS_TRAINER) then ktowSawMusic = true end
         if not ktrInBattle() and hascontrol() then return true end
         -- the next Pokemon after a faint: move down the party until one is taken
         -- (in a double battle slot 2 is the partner already out)
@@ -96,8 +98,18 @@ function ktowFight(limit)
             end
         end
         if ktrInBattle() then emu:write16(sym("gDisableStructs") + 4, 0) end
-        -- a move out of PP would be picked for ever: move the cursor now and then
-        if ktrInBattle() and i % 60 == 0 then press(i % 120 == 0 and KEY.DOWN or KEY.RIGHT, 1, 4) end
+        -- keep the fight going: PP topped up, FIGHT under the cursor, and the move changed now
+        -- and then in case the first does nothing
+        if ktrInBattle() then
+            for b = 0, 3 do
+                -- the player's side stays on its feet: the climb is under test, not the fights
+                local mon = sym("gBattleMons") + b * 0x58
+                if b % 2 == 0 and emu:read16(mon + 0x28) > 0 then emu:write16(mon + 0x28, emu:read16(mon + 0x2C)) end
+                for m = 0, 3 do emu:write8(sym("gBattleMons") + b * 0x58 + 0x24 + m, 5) end
+                emu:write8(sym("gActionSelectionCursor") + b, 0)
+                emu:write8(sym("gMoveSelectionCursor") + b, (i // 80) % 2)
+            end
+        end
         hold(KEY.A, 4); wait(16)
     end
     ktowStuck = (ktowStuck or 0) + 1
@@ -169,3 +181,74 @@ end
 
 function ktowHP(i) return emu:read16(sym("gPlayerParty") + i * 100 + 0x56) end
 function ktowMaxHP(i) return emu:read16(sym("gPlayerParty") + i * 100 + 0x58) end
+
+-- Experience of party slot i (0-based), from the encrypted Growth substruct.
+local ktowGrowth = {0, 0, 0, 0, 0, 0, 1, 1, 2, 3, 2, 3, 1, 1, 2, 3, 2, 3, 1, 1, 2, 3, 2, 3}
+function ktowExp()
+    local t = {}
+    for i = 0, 5 do
+        local p = sym("gPlayerParty") + i * 100
+        local personality, otId = emu:read32(p), emu:read32(p + 4)
+        local g = ktowGrowth[(personality % 24) + 1]
+        t[#t + 1] = personality == 0 and 0 or (emu:read32(p + 0x20 + g * 12 + 4) ~ (personality ~ otId))
+    end
+    return table.concat(t, ",")
+end
+
+local function ktowLayoutIsDouble()
+    local id = emu:read16(emu:read32(SYM.gSaveBlock1Ptr) + 0x32)
+    for line in io.lines(OUT .. "/../../include/constants/layouts.h") do
+        local n, v = line:match("^#define (LAYOUT_TRAINER_TOWER_%dF_DOUBLES)%s+(%d+)")
+        if n and tonumber(v) == id then return true end
+    end
+    return false
+end
+
+-- A whole challenge to the roof, the owner's prize and the time on the board.
+function ktowFullClimb(mode, name, prize, prizeFlag)
+    newgame()
+    setflag(C.FLAG_SYS_POKEMON_GET)
+    givemon(C.SPECIES_RAYQUAZA, 90, C.MOVE_DRAGON_CLAW, C.MOVE_EARTHQUAKE, C.MOVE_AERIAL_ACE, C.MOVE_CRUNCH)
+    givemon(C.SPECIES_MEWTWO, 90, C.MOVE_PSYCHIC, C.MOVE_BRICK_BREAK, C.MOVE_THUNDERBOLT, C.MOVE_FLAMETHROWER)
+    givemon(C.SPECIES_KYOGRE, 90, C.MOVE_SURF, C.MOVE_ICE_BEAM, C.MOVE_THUNDERBOLT)
+    givemon(C.SPECIES_GROUDON, 90, C.MOVE_EARTHQUAKE, C.MOVE_ROCK_SLIDE, C.MOVE_FIRE_BLAST)
+    givemon(C.SPECIES_METAGROSS, 90, C.MOVE_METEOR_MASH, C.MOVE_EARTHQUAKE, C.MOVE_PSYCHIC)
+    givemon(C.SPECIES_SALAMENCE, 90, C.MOVE_DRAGON_CLAW, C.MOVE_AERIAL_ACE, C.MOVE_FLAMETHROWER)
+    ktrSetBattleStyle()
+    local exp, money = ktowExp(), ktrMoney()
+    ktowEnter(mode)
+    expect(ktowSave().active and ktowSave().mode == mode, name .. " has begun")
+    ktowUpFromLobby()
+    local doubles = 0
+    for n = 1, 8 do
+        expect(at(ktowFloor(n)), "floor " .. n .. " (" .. where() .. ")")
+        local d = ktowLayoutIsDouble()
+        if d then doubles = doubles + 1 end
+        expect(ktowChallenge(d and 9 or 10, 13), "floor " .. n .. " battles")
+        expect((emu:read32(sym("gBattleTypeFlags")) & 1 == 1) == d, "floor " .. n .. " battle kind, double " .. tostring(d))
+        expect(ktowFight(), "floor " .. n .. " won")
+        expect(ktowSawMusic, "floor " .. n .. " plays MUS_RG_VS_TRAINER")
+        expect(ktowExp() == exp, "floor " .. n .. " gives no exp: " .. ktowExp())
+        expect(ktowSave().floors == n, "floors cleared " .. ktowSave().floors)
+        shot("ktow_" .. name .. "_floor" .. n)
+        ktowStairs()
+    end
+    log(name .. " double floors " .. doubles)
+    expect(at(C.MAP_TRAINER_TOWER_ROOF), "the roof (" .. where() .. ")")
+    go(9, 8); face(KEY.UP); interact()
+    for _ = 1, 30 do
+        wait(150)
+        if hascontrol() then break end
+        hold(KEY.A, 4)
+    end
+    local s = ktowSave()
+    expect(flag(prizeFlag) and ja2Count(prize) == 1, name .. " prize")
+    expect(s.best[mode + 1] == s.timer and s.timer > 600, name .. " time is the record: " .. s.timer)
+    expect(ktrMoney() == money, "no money won")
+    warp(C.MAP_TRAINER_TOWER_LOBBY, 8, 11)
+    face(KEY.UP); interact(); wait(60)
+    shot("ktow_" .. name .. "_board")
+    hold(KEY.A, 4); wait(60)
+    expect(hascontrol(), "the board closes")
+    return doubles
+end
