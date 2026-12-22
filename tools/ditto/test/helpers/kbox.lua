@@ -92,7 +92,8 @@ function kboxReload(tag, errorBox)
     wait(30)
 end
 
--- Flash access from outside the game, by the chip's own command protocol.
+-- Flash access from outside the game, by the chip's own command protocol. Never while the game
+-- is saving: switching the bank then would send its write to the wrong sector.
 local function cmdFlash(c) emu:write8(0x0E005555, 0xAA); emu:write8(0x0E002AAA, 0x55); emu:write8(0x0E005555, c) end
 local function bank(n) cmdFlash(0xB0); emu:write8(0x0E000000, n); wait(1) end
 function kboxFlashRead(sector, off, len)
