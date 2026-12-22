@@ -27,7 +27,7 @@ function ka4Fight(n)
         hold(KEY.A, 4); wait(12)
     end
     if not ktrInBattle() then return false end
-    return ktrWinBattle(400)
+    return ktrWinBattle(900) -- smarter trainers make longer fights
 end
 
 -- Party slot i (1-based): species number and level, or nil. As ktrEnemy().

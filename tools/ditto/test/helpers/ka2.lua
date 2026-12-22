@@ -78,7 +78,7 @@ function ka2Fight(n)
         wait(1)
     end
     if not ktrInBattle() then return false end
-    return ktrWinBattle(300)
+    return ktrWinBattle(900) -- smarter trainers make longer fights
 end
 
 -- Presses A through a scripted intro until the battle starts. Checks often, because A in
