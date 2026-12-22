@@ -196,3 +196,32 @@ void InitTilesetAnim_KantoSilphCo(void)
     sSecondaryTilesetAnimCounterMax = 160;
     sSecondaryTilesetAnimCallback = TilesetAnim_KantoSilphCo;
 }
+
+static const u16 sTilesetAnims_KantoMtEmber_Steam_Frame0[] = INCBIN_U16("data/tilesets/secondary/kanto_mt_ember/anim/steam/0.4bpp");
+static const u16 sTilesetAnims_KantoMtEmber_Steam_Frame1[] = INCBIN_U16("data/tilesets/secondary/kanto_mt_ember/anim/steam/1.4bpp");
+static const u16 sTilesetAnims_KantoMtEmber_Steam_Frame2[] = INCBIN_U16("data/tilesets/secondary/kanto_mt_ember/anim/steam/2.4bpp");
+static const u16 sTilesetAnims_KantoMtEmber_Steam_Frame3[] = INCBIN_U16("data/tilesets/secondary/kanto_mt_ember/anim/steam/3.4bpp");
+static const u16 *const sTilesetAnims_KantoMtEmber_Steam[] = {
+    sTilesetAnims_KantoMtEmber_Steam_Frame0,
+    sTilesetAnims_KantoMtEmber_Steam_Frame1,
+    sTilesetAnims_KantoMtEmber_Steam_Frame2,
+    sTilesetAnims_KantoMtEmber_Steam_Frame3
+};
+
+static void QueueAnimTiles_KantoMtEmber_Steam(u16 timer)
+{
+    AppendTilesetAnimToBuffer(sTilesetAnims_KantoMtEmber_Steam[timer % ARRAY_COUNT(sTilesetAnims_KantoMtEmber_Steam)], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(896)), 8 * TILE_SIZE_4BPP);
+}
+
+static void TilesetAnim_KantoMtEmber(u16 timer)
+{
+    if (timer % 16 == 0)
+        QueueAnimTiles_KantoMtEmber_Steam(timer / 16);
+}
+
+void InitTilesetAnim_KantoMtEmber(void)
+{
+    sSecondaryTilesetAnimCounter = 0;
+    sSecondaryTilesetAnimCounterMax = 256;
+    sSecondaryTilesetAnimCallback = TilesetAnim_KantoMtEmber;
+}

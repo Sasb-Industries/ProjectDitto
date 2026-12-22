@@ -54,4 +54,5 @@ void InitTilesetAnim_KantoCeladonCity(void);
 void InitTilesetAnim_KantoVermilionGym(void);
 void InitTilesetAnim_KantoCeladonGym(void);
 void InitTilesetAnim_KantoSilphCo(void);
+void InitTilesetAnim_KantoMtEmber(void);
 // END ditto:import_frlg

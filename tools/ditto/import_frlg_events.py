@@ -131,6 +131,12 @@ VAR_GFX_DEFAULTS = {
     # standing (FireRed moves him too). The hand-written map script sets VAR_OBJ_GFX_ID_0
     # and his place, as FireRed's does, so he keeps the var sprite.
     ("ViridianCity", "OBJ_EVENT_GFX_VAR_0"): "OBJ_EVENT_GFX_VAR_0",
+    # Sevii: the Deoxys triangle's sprite, and stand-ins for objects whose sprites FireRed
+    # sets from Trainer Tower and Battle-e data this game does not have.
+    ("Kanto_BirthIsland_Exterior", "OBJ_EVENT_GFX_VAR_0"): "OBJ_EVENT_GFX_KANTO_DEOXYS_N",
+    ("SevenIsland_House_Room2", "OBJ_EVENT_GFX_VAR_0"): "OBJ_EVENT_GFX_KANTO_OLD_MAN_1",
+    **{(f"TrainerTower_{n}F", f"OBJ_EVENT_GFX_VAR_{i}"): "OBJ_EVENT_GFX_KANTO_COOLTRAINER_M"
+       for n in range(1, 9) for i in range(4)},
 }
 
 # FireRed objects moved because a Project Ditto change to the map put something else on
