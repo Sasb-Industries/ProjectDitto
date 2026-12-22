@@ -41,3 +41,23 @@ function ja4FightThrough(limit)
     if not ka2ToBattle(limit or 200) then return false end
     return ktrWinBattle(300)
 end
+
+-- Presses A through text (answering YES at yes/no boxes) until the player has control again.
+-- Returns every distinct message seen, joined by " | ". `snap` names a screenshot taken at message 1.
+function ja4Read(snap, limit)
+    local seen, last = {}, nil
+    wait(30)
+    if snap then wait(120); shot(snap) end
+    for _ = 1, (limit or 60) do
+        local m = ja4Msg()
+        if m ~= last then seen[#seen + 1] = m; last = m end
+        if hascontrol() then break end
+        wait(60); hold(KEY.A, 4); wait(30)
+    end
+    return table.concat(seen, " | ")
+end
+
+-- Presses A in front and reads the whole talk.
+function ja4Talk(snap, limit) hold(KEY.A, 4); wait(40); return ja4Read(snap, limit) end
+
+function ja4Has(s, part) return s:find(part, 1, true) ~= nil end
