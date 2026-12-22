@@ -15,6 +15,7 @@ test(function()
         {"MegaPunch", C.MAP_ROUTE4, 5, 47, 3, C.MOVE_MEGA_PUNCH, C.FLAG_KANTO_TUTOR_MEGA_PUNCH},
         {"MegaKick", C.MAP_ROUTE4, 6, 50, 3, C.MOVE_MEGA_KICK, C.FLAG_KANTO_TUTOR_MEGA_KICK},
         {"Mimic", C.MAP_SAFFRON_CITY_COPYCATS_HOUSE_2F, 4, 9, 6, C.MOVE_MIMIC, C.FLAG_KANTO_STORY_TUTOR_MIMIC},
+        {"DoubleEdge", C.MAP_VICTORY_ROAD_2F, 13, 40, 9, C.MOVE_DOUBLE_EDGE, C.FLAG_KANTO_TUTOR_DOUBLE_EDGE},
     }
     for i, e in ipairs(t) do
         local name, m, id, x, y, move, fl = table.unpack(e)
