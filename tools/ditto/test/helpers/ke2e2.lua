@@ -56,8 +56,10 @@ function ke2e2FlyLit(name)
     if name then shot(name) end
     local lit = kmapFlyMarkers()
     table.sort(lit, function(a, b) return a[1] < b[1] end)
+    local x, y = kmapCursor()
     kmapCloseFly()
-    return lit
+    leavemenus() -- the START menu is still open behind the party menu
+    return lit, {x, y}
 end
 
 -- Walks onto an island harbor's sailor spot and sails to menu entry n (0-based). Asserts arrival.
@@ -65,4 +67,40 @@ function ke2e2Sail(harbor, n, dest, name)
     expect(ke2eTo(harbor, 8, 5), "walked to the sailor in " .. harbor .. " (" .. where() .. ")")
     ksstSail(n, name)
     expect(ke2eHere() == dest, "sailed to " .. dest .. " (" .. where() .. ")")
+end
+
+-- Plays a Strength route: each key walks one tile, or pushes the boulder ahead (the player stays
+-- put). Turns Strength on at the first boulder met. A trainer who spots the player is fought and
+-- the key retried if the player did not move. True if every key did what was asked.
+function ke2e2Soko(keys, name)
+    local DIR = {U = {KEY.UP, 0, -1}, D = {KEY.DOWN, 0, 1}, L = {KEY.LEFT, -1, 0}, R = {KEY.RIGHT, 1, 0}}
+    local m0 = map()
+    for i = 1, #keys do
+        local d = DIR[keys:sub(i, i)]
+        local x, y = pos()
+        local ahead = objat(x + d[2], y + d[3]) == kseaBoulderGfx()
+        if ahead and not flag(C.FLAG_SYS_USE_STRENGTH) then
+            face(d[1]); interact()
+            ksstRun("e2e_strength_" .. name, 3)
+        end
+        local ok = false
+        for _ = 1, 4 do
+            if ahead then
+                emu:setKeys(d[1])
+                for _ = 1, 40 do wait(1); if objat(x + d[2], y + d[3]) == nil then break end end
+                emu:setKeys(0); wait(50)
+                ok = objat(x + d[2], y + d[3]) == nil
+            else
+                step(d[1])
+                local nx, ny = pos()
+                ok = (nx == x + d[2] and ny == y + d[3]) or map() ~= m0
+            end
+            if not ke2eControl() then ke2eAdvance(2000) end
+            local nx, ny = pos()
+            if ok or nx ~= x or ny ~= y then ok = true; break end
+        end
+        if not ok then log("soko " .. name .. " failed at key " .. i .. " " .. where()); return false end
+        if map() ~= m0 then return true end
+    end
+    return true
 end
