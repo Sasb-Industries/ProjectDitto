@@ -523,7 +523,7 @@ def self_check():
     p = trainer_parties()
     ok([lv for _, lv in p["ROXANNE_1"]] == [12, 12, 15], "Roxanne's party is read")
     ok(max(lv for _, lv in p["JOHTO_RED1"]) == 100, "Red's party is read")
-    ok(level_caps()["0"] == 25 and level_caps()["FLAG_BADGE_KANTO_7_GET"] == 68, "level cap table is read")
+    ok(level_caps()["0"] == 30 and level_caps()["FLAG_BADGE_KANTO_7_GET"] == 73, "level cap table is read")
     route = Route()
     ok(not route.unplaced, f"every trainer has a leg of the route {route.unplaced[:8]}")
     missing = [t for s in SEGMENTS for _, ts in s["bosses"] for t in ts if t not in p]

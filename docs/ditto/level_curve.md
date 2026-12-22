@@ -1,15 +1,81 @@
 # Level curve: does a normal player keep up?
 
-Written by the level-curve check (2026-12-21) with `tools/ditto/check_level_curve.py`. Nothing was changed: levels, trainers, encounters and maps are as they were. Every fix below is a proposal for Sasha.
+Written by the level-curve check (2026-12-21) with `tools/ditto/check_level_curve.py`, and updated the same day after Sasha's answer: tune for a player raising **six** Pokemon, who should find it hard but fair.
 
 ![Team level against boss levels](overview/level_curve.png)
 
+## What was changed (2026-12-21)
+
+- SILVER in the Goldenrod Underground: top 61 → 69, the takeover band.
+- Kanto `brock` and `misty` stages 3 lower. Also `arrival` (so Route 21 stays below Route 1) and `surge` by 1 (so no step between stages is above 6).
+- Kanto return and Indigo League 4 lower (Giovanni 74, Elite Four 73-76, champion 78, Victory Road, Cerulean Cave and Sevii 4-7 with them). ARTICUNO 75 and MEWTWO 85 stay.
+- Hoenn `fortree` and `mt_pyre` stages 4 lower; later stages unchanged.
+- Level cap margin: 15 above the next leader, not 10.
+
 ## Short answer
 
-- A player who fights about 60% of route trainers with a team of 4 stays within 6 levels of most bosses. The exceptions are the places listed below.
-- The same player with 6 Pokemon sharing evenly is 6 to 14 levels under in early Hoenn, early Kanto, late Johto, Indigo and the Hoenn return. Emerald itself does this in the same model (see "How far to trust it").
-- A player who fights everything with 4 Pokemon is over the disobedience cap from Koga (team 62, cap 58) to Juan.
-- A player who fights only what the story forces is about half the boss's level from the start (41 against the champion's 82 with 6, 47 with 4). Trainers are most of the experience.
+A 60% team of 6 is now within 10 levels of every boss but RED (optional, after the credits). Before, the worst was -14. It is still 6 to 10 under in early Hoenn, late Johto, Indigo and the Hoenn return, which is the "hard but fair" band (Emerald itself does this in the same model, see "How far to trust it"). A 60% team of 4 is at most 8 above a boss.
+
+## Team of 6, before and after
+
+| Boss | Boss top, before → after | Team of 6 (all / 60% / story), before | after | Gap (60%), before → after |
+|---|---|---|---|---|
+| Roxanne | 15 → 15 | 10 / 8 / 5 | 10 / 8 / 5 |  →  |
+| Brawly | 19 → 19 | 13 / 11 / 6 | 13 / 11 / 6 |  →  |
+| Wattson | 24 → 24 | 19 / 16 / 9 | 19 / 16 / 9 |  →  |
+| Maxie (Mt. Chimney) | 25 → 25 | 26 / 22 / 11 | 26 / 22 / 11 |  →  |
+| Flannery | 29 → 29 | 26 / 22 / 12 | 26 / 22 / 12 |  →  |
+| Norman | 31 → 31 | 27 / 23 / 13 | 27 / 23 / 13 |  →  |
+| Brock | 34 → 31 | 31 / 27 / 14 | 31 / 27 / 14 |  →  |
+| Misty | 38 → 35 | 34 / 29 / 16 | 33 / 29 / 16 |  →  |
+| Rival (S.S. Anne) | 41 → 40 | 40 / 34 / 18 | 39 / 34 / 17 |  →  |
+| Lt. Surge | 42 → 41 | 40 / 35 / 19 | 40 / 34 / 19 |  →  |
+| Giovanni (Celadon) | 44 → 44 | 48 / 41 / 23 | 47 / 41 / 22 |  →  |
+| Erika | 45 → 45 | 48 / 41 / 23 | 48 / 41 / 23 |  →  |
+| Koga | 48 → 48 | 54 / 46 / 24 | 53 / 46 / 24 |  →  |
+| Rival (Silph) | 50 → 50 | 57 / 49 / 25 | 57 / 49 / 25 |  →  |
+| Giovanni (Silph) | 50 → 50 | 57 / 49 / 26 | 57 / 49 / 26 |  →  |
+| Sabrina | 51 → 51 | 57 / 49 / 27 | 57 / 49 / 26 |  →  |
+| Blaine | 54 → 54 | 60 / 52 / 27 | 60 / 52 / 27 |  →  |
+| Bikers (Three Island) | 53 → 53 | 62 / 54 / 29 | 62 / 53 / 29 |  →  |
+| Silver (Cherrygrove) | 56 → 56 | 63 / 55 / 29 | 63 / 54 / 29 |  →  |
+| Falkner | 58 → 58 | 64 / 55 / 29 | 64 / 55 / 29 |  →  |
+| Bugsy | 60 → 60 | 65 / 56 / 30 | 65 / 56 / 30 |  →  |
+| Silver (Azalea) | 59 → 59 | 66 / 56 / 31 | 65 / 56 / 31 |  →  |
+| Whitney | 62 → 62 | 67 / 58 / 31 | 67 / 58 / 31 |  →  |
+| Silver (Burned Tower) | 63 → 63 | 68 / 59 / 31 | 68 / 59 / 31 |  →  |
+| Morty | 64 → 64 | 68 / 59 / 32 | 68 / 59 / 32 |  →  |
+| Chuck | 66 → 66 | 70 / 60 / 32 | 70 / 60 / 32 |  →  |
+| Jasmine | 68 → 68 | 70 / 60 / 33 | 70 / 60 / 33 |  →  |
+| Executive (Rocket base) | 70 → 70 | 72 / 62 / 33 | 72 / 62 / 33 |  →  |
+| Pryce | 70 → 70 | 72 / 62 / 34 | 72 / 62 / 34 |  →  |
+| Silver (Underground) | 61 → 69 | 74 / 64 / 35 | 73 / 63 / 35 |  →  |
+| Executives (Radio Tower) | 70 → 70 | 74 / 64 / 36 | 74 / 64 / 36 |  →  |
+| Giovanni (Radio Tower) | 70 → 70 | 74 / 64 / 36 | 74 / 64 / 36 |  →  |
+| Clair | 72 → 72 | 75 / 65 / 37 | 75 / 65 / 37 |  →  |
+| Giovanni (Viridian) | 78 → 74 | 76 / 66 / 37 | 76 / 66 / 37 |  →  |
+| Rival (Route 22) | 77 → 73 | 77 / 67 / 38 | 77 / 67 / 38 |  →  |
+| Lorelei | 77 → 73 | 78 / 67 / 39 | 77 / 67 / 38 |  →  |
+| Bruno | 78 → 74 | 78 / 67 / 39 | 77 / 67 / 39 |  →  |
+| Agatha | 79 → 75 | 78 / 68 / 40 | 78 / 67 / 40 |  →  |
+| Lance | 80 → 76 | 78 / 68 / 40 | 78 / 68 / 40 |  →  |
+| Champion (rival) | 82 → 78 | 78 / 68 / 41 | 78 / 68 / 41 |  →  |
+| Rocket admins (Sevii) | 78 → 74 | 82 / 71 / 42 | 82 / 71 / 41 |  →  |
+| Shelly (Institute) | 84 → 80 | 84 / 73 / 43 | 84 / 73 / 43 |  →  |
+| Winona | 84 → 80 | 84 / 73 / 44 | 84 / 73 / 43 |  →  |
+| Maxie (Hideout) | 85 → 81 | 87 / 75 / 45 | 86 / 75 / 44 |  →  |
+| Matt | 85 → 85 | 87 / 76 / 45 | 87 / 75 / 45 |  →  |
+| Tate and Liza | 86 → 86 | 89 / 77 / 46 | 88 / 77 / 46 |  →  |
+| Maxie (Mossdeep) | 87 → 87 | 89 / 77 / 47 | 88 / 77 / 46 |  →  |
+| Archie | 88 → 88 | 90 / 78 / 47 | 89 / 78 / 47 |  →  |
+| Juan | 88 → 88 | 90 / 78 / 47 | 89 / 78 / 47 |  →  |
+| Wally | 89 → 89 | 92 / 80 / 48 | 92 / 80 / 47 |  →  |
+| Sidney | 87 → 87 | 92 / 80 / 48 | 92 / 80 / 48 |  →  |
+| Phoebe | 88 → 88 | 92 / 80 / 49 | 92 / 80 / 48 |  →  |
+| Glacia | 88 → 88 | 93 / 80 / 49 | 92 / 80 / 49 |  →  |
+| Drake | 89 → 89 | 93 / 81 / 49 | 92 / 80 / 49 |  →  |
+| Wallace | 90 → 90 | 93 / 81 / 50 | 92 / 80 / 49 |  →  |
+| Red | 100 → 100 | 95 / 82 / 50 | 94 / 82 / 50 |  →  |
 
 ## Model
 
@@ -29,114 +95,98 @@ In the tables, "Top / avg" is the boss's levels, "Cap" the disobedience cap on a
 
 | Boss | Top / avg | Cap | Wild | 6: all / 60% / story | 4: all / 60% / story | 60% + wild (6 / 4) | Gap (60%, 6) |
 |---|---|---|---|---|---|---|---|
-| Roxanne | 15 / 13 | 25 | 2-6 | 10 / 8 / 5 | 11 / 9 / 5 | 9 / 11 | **-7** |
-| Brawly | 19 / 17 | 29 | 5-12 | 13 / 11 / 6 | 15 / 13 / 7 | 13 / 15 | **-8** |
-| Wattson | 24 / 22 | 34 | 12-13 | 19 / 16 / 9 | 21 / 18 / 10 | 18 / 21 | **-8** |
-| Maxie (Mt. Chimney) | 25 / 24 | 39 | 13-40 | 26 / 22 / 11 | 30 / 25 / 13 | 25 / 28 | -3 |
-| Flannery | 29 / 26 | 39 | 13-40 | 26 / 22 / 12 | 30 / 26 / 14 | 25 / 28 | **-7** |
-| Norman | 31 / 28 | 41 | 13-40 | 27 / 23 / 13 | 31 / 26 / 15 | 25 / 29 | **-8** |
+| Roxanne | 15 / 13 | 30 | 2-6 | 10 / 8 / 5 | 11 / 9 / 5 | 9 / 11 | **-7** |
+| Brawly | 19 / 17 | 34 | 5-12 | 13 / 11 / 6 | 15 / 13 / 7 | 13 / 15 | **-8** |
+| Wattson | 24 / 22 | 39 | 12-13 | 19 / 16 / 9 | 21 / 18 / 10 | 18 / 21 | **-8** |
+| Maxie (Mt. Chimney) | 25 / 24 | 44 | 13-40 | 26 / 22 / 11 | 30 / 25 / 13 | 25 / 28 | -3 |
+| Flannery | 29 / 26 | 44 | 13-40 | 26 / 22 / 12 | 30 / 26 / 14 | 25 / 28 | **-7** |
+| Norman | 31 / 28 | 46 | 13-40 | 27 / 23 / 13 | 31 / 26 / 15 | 25 / 29 | **-8** |
 
 ### Kanto
 
 | Boss | Top / avg | Cap | Wild | 6: all / 60% / story | 4: all / 60% / story | 60% + wild (6 / 4) | Gap (60%, 6) |
 |---|---|---|---|---|---|---|---|
-| Brock | 34 / 33 | 44 | 28-32 | 31 / 27 / 14 | 36 / 31 / 17 | 31 / 36 | **-7** |
-| Misty | 38 / 37 | 48 | 32-35 | 34 / 29 / 16 | 39 / 34 / 19 | 34 / 39 | **-9** |
-| Rival (S.S. Anne) | 41 / 38 | 52 | 35-38 | 40 / 34 / 18 | 46 / 39 / 20 | 39 / 45 | **-7** |
-| Lt. Surge | 42 / 41 | 52 | 35-38 | 40 / 35 / 19 | 46 / 40 / 22 | 39 / 45 | **-7** |
-| Giovanni (Celadon) | 44 / 43 | 55 | 38-41 | 48 / 41 / 23 | 55 / 47 / 26 | 46 / 52 | -3 |
-| Erika | 45 / 44 | 55 | 38-41 | 48 / 41 / 23 | 55 / 48 / 27 | 46 / 53 | -4 |
-| Koga | 48 / 47 | 58 | 25-44 | 54 / 46 / 24 | 62 / 53 / 28 | 51 / 58 | -2 |
-| Rival (Silph) | 50 / 48 | 61 | 25-44 | 57 / 49 / 25 | 65 / 56 / 28 | 53 / 61 | -1 |
-| Giovanni (Silph) | 50 / 49 | 61 | 25-44 | 57 / 49 / 26 | 66 / 56 / 30 | 54 / 61 | -1 |
-| Sabrina | 51 / 50 | 61 | 25-44 | 57 / 49 / 27 | 66 / 57 / 31 | 54 / 62 | -2 |
-| Blaine | 54 / 52 | 64 | 47-50 | 60 / 52 / 27 | 69 / 59 / 31 | 57 / 65 | -2 |
+| Brock | 31 / 30 | 46 | 25-29 | 31 / 27 / 14 | 36 / 31 / 16 | 31 / 36 | -4 |
+| Misty | 35 / 34 | 50 | 29-32 | 33 / 29 / 16 | 38 / 33 / 18 | 33 / 38 | **-6** |
+| Rival (S.S. Anne) | 40 / 37 | 56 | 34-37 | 39 / 34 / 17 | 45 / 39 / 20 | 38 / 44 | **-6** |
+| Lt. Surge | 41 / 40 | 56 | 34-37 | 40 / 34 / 19 | 45 / 39 / 21 | 39 / 44 | **-7** |
+| Giovanni (Celadon) | 44 / 43 | 60 | 38-41 | 47 / 41 / 22 | 54 / 47 / 26 | 45 / 52 | -3 |
+| Erika | 45 / 44 | 60 | 38-41 | 48 / 41 / 23 | 55 / 47 / 26 | 46 / 52 | -4 |
+| Koga | 48 / 47 | 63 | 25-44 | 53 / 46 / 24 | 61 / 53 / 27 | 51 / 58 | -2 |
+| Rival (Silph) | 50 / 48 | 66 | 25-44 | 57 / 49 / 25 | 65 / 56 / 28 | 53 / 61 | -1 |
+| Giovanni (Silph) | 50 / 49 | 66 | 25-44 | 57 / 49 / 26 | 65 / 56 / 29 | 53 / 61 | -1 |
+| Sabrina | 51 / 50 | 66 | 25-44 | 57 / 49 / 26 | 66 / 56 / 30 | 54 / 61 | -2 |
+| Blaine | 54 / 52 | 69 | 47-50 | 60 / 52 / 27 | 69 / 59 / 31 | 57 / 65 | -2 |
 
 ### Sevii 1-3
 
 | Boss | Top / avg | Cap | Wild | 6: all / 60% / story | 4: all / 60% / story | 60% + wild (6 / 4) | Gap (60%, 6) |
 |---|---|---|---|---|---|---|---|
-| Bikers (Three Island) | 53 / 53 | 68 | 49-52 | 62 / 54 / 29 | 71 / 62 / 33 | 59 / 68 | +1 |
+| Bikers (Three Island) | 53 / 53 | 73 | 49-52 | 62 / 53 / 29 | 71 / 61 / 33 | 59 / 68 | +0 |
 
 ### Johto
 
 | Boss | Top / avg | Cap | Wild | 6: all / 60% / story | 4: all / 60% / story | 60% + wild (6 / 4) | Gap (60%, 6) |
 |---|---|---|---|---|---|---|---|
-| Silver (Cherrygrove) | 56 / 56 | 68 | 51-54 | 63 / 55 / 29 | 73 / 62 / 33 | 61 / 70 | -1 |
-| Falkner | 58 / 57 | 68 | 52-55 | 64 / 55 / 29 | 73 / 63 / 33 | 61 / 70 | -3 |
-| Bugsy | 60 / 59 | 70 | 54-57 | 65 / 56 / 30 | 75 / 65 / 35 | 63 / 72 | -4 |
-| Silver (Azalea) | 59 / 57 | 72 | 54-57 | 66 / 56 / 31 | 75 / 65 / 35 | 63 / 72 | -3 |
-| Whitney | 62 / 61 | 72 | 56-59 | 67 / 58 / 31 | 77 / 66 / 36 | 64 / 74 | -4 |
-| Silver (Burned Tower) | 63 / 61 | 74 | 58-61 | 68 / 59 / 31 | 78 / 67 / 36 | 66 / 76 | -4 |
-| Morty | 64 / 62 | 74 | 58-61 | 68 / 59 / 32 | 78 / 67 / 37 | 66 / 76 | -5 |
-| Chuck | 66 / 64 | 76 | 60-63 | 70 / 60 / 32 | 80 / 69 / 37 | 68 / 78 | **-6** |
-| Jasmine | 68 / 65 | 78 | 60-63 | 70 / 60 / 33 | 80 / 69 / 37 | 68 / 78 | **-8** |
-| Executive (Rocket base) | 70 / 69 | 80 | 64-67 | 72 / 62 / 33 | 83 / 71 / 38 | 70 / 80 | **-8** |
-| Pryce | 70 / 68 | 80 | 64-67 | 72 / 62 / 34 | 83 / 71 / 39 | 70 / 80 | **-8** |
-| Silver (Underground) | 61 / 59 | 82 | 64-67 | 74 / 64 / 35 | 84 / 73 / 40 | 71 / 82 | +3 |
-| Executives (Radio Tower) | 70 / 69 | 82 | 64-67 | 74 / 64 / 36 | 84 / 73 / 41 | 71 / 82 | **-6** |
-| Giovanni (Radio Tower) | 70 / 68 | 82 | 64-67 | 74 / 64 / 36 | 85 / 73 / 41 | 71 / 82 | **-6** |
-| Clair | 72 / 70 | 82 | 66-69 | 75 / 65 / 37 | 86 / 75 / 42 | 73 / 84 | **-7** |
+| Silver (Cherrygrove) | 56 / 56 | 73 | 51-54 | 63 / 54 / 29 | 72 / 62 / 33 | 61 / 69 | -2 |
+| Falkner | 58 / 57 | 73 | 52-55 | 64 / 55 / 29 | 73 / 63 / 33 | 61 / 70 | -3 |
+| Bugsy | 60 / 59 | 75 | 54-57 | 65 / 56 / 30 | 75 / 64 / 35 | 63 / 72 | -4 |
+| Silver (Azalea) | 59 / 57 | 77 | 54-57 | 65 / 56 / 31 | 75 / 64 / 35 | 63 / 72 | -3 |
+| Whitney | 62 / 61 | 77 | 56-59 | 67 / 58 / 31 | 77 / 66 / 36 | 64 / 74 | -4 |
+| Silver (Burned Tower) | 63 / 61 | 79 | 58-61 | 68 / 59 / 31 | 78 / 67 / 36 | 66 / 75 | -4 |
+| Morty | 64 / 62 | 79 | 58-61 | 68 / 59 / 32 | 78 / 67 / 36 | 66 / 76 | -5 |
+| Chuck | 66 / 64 | 81 | 60-63 | 70 / 60 / 32 | 80 / 69 / 37 | 68 / 78 | **-6** |
+| Jasmine | 68 / 65 | 83 | 60-63 | 70 / 60 / 33 | 80 / 69 / 37 | 68 / 78 | **-8** |
+| Executive (Rocket base) | 70 / 69 | 85 | 64-67 | 72 / 62 / 33 | 82 / 71 / 38 | 70 / 80 | **-8** |
+| Pryce | 70 / 68 | 85 | 64-67 | 72 / 62 / 34 | 82 / 71 / 38 | 70 / 80 | **-8** |
+| Silver (Underground) | 69 / 67 | 87 | 64-67 | 73 / 63 / 35 | 84 / 73 / 40 | 71 / 81 | **-6** |
+| Executives (Radio Tower) | 70 / 69 | 87 | 64-67 | 74 / 64 / 36 | 84 / 73 / 41 | 71 / 82 | **-6** |
+| Giovanni (Radio Tower) | 70 / 68 | 87 | 64-67 | 74 / 64 / 36 | 84 / 73 / 41 | 71 / 82 | **-6** |
+| Clair | 72 / 70 | 87 | 66-69 | 75 / 65 / 37 | 86 / 74 / 42 | 73 / 84 | **-7** |
 
 ### Kanto return
 
 | Boss | Top / avg | Cap | Wild | 6: all / 60% / story | 4: all / 60% / story | 60% + wild (6 / 4) | Gap (60%, 6) |
 |---|---|---|---|---|---|---|---|
-| Giovanni (Viridian) | 78 / 77 | 88 | 66-69 | 76 / 66 / 37 | 87 / 75 / 43 | 74 / 84 | **-12** |
-| Rival (Route 22) | 77 / 75 | 92 | 70-74 | 77 / 67 / 38 | 89 / 77 / 43 | 75 / 86 | **-10** |
-| Lorelei | 77 / 75 | 92 | 70-74 | 78 / 67 / 39 | 89 / 77 / 44 | 75 / 86 | **-10** |
-| Bruno | 78 / 76 | 92 | 70-74 | 78 / 67 / 39 | 89 / 77 / 45 | 75 / 86 | **-11** |
-| Agatha | 79 / 77 | 92 | 70-74 | 78 / 68 / 40 | 89 / 77 / 45 | 75 / 86 | **-11** |
-| Lance | 80 / 78 | 92 | 70-74 | 78 / 68 / 40 | 89 / 78 / 46 | 75 / 86 | **-12** |
-| Champion (rival) | 82 / 80 | 92 | 70-74 | 78 / 68 / 41 | 90 / 78 / 47 | 76 / 87 | **-14** |
-| Rocket admins (Sevii) | 78 / 77 | 94 | 72-76 | 82 / 71 / 42 | 94 / 82 / 48 | 81 / 93 | **-7** |
+| Giovanni (Viridian) | 74 / 73 | 89 | 66-69 | 76 / 66 / 37 | 87 / 75 / 43 | 74 / 84 | **-8** |
+| Rival (Route 22) | 73 / 71 | 93 | 66-70 | 77 / 67 / 38 | 88 / 76 / 43 | 75 / 85 | **-6** |
+| Lorelei | 73 / 71 | 93 | 66-70 | 77 / 67 / 38 | 89 / 77 / 44 | 75 / 86 | **-6** |
+| Bruno | 74 / 72 | 93 | 66-70 | 77 / 67 / 39 | 89 / 77 / 45 | 75 / 86 | **-7** |
+| Agatha | 75 / 73 | 93 | 66-70 | 78 / 67 / 40 | 89 / 77 / 45 | 75 / 86 | **-8** |
+| Lance | 76 / 74 | 93 | 66-70 | 78 / 68 / 40 | 89 / 77 / 46 | 75 / 86 | **-8** |
+| Champion (rival) | 78 / 76 | 93 | 66-70 | 78 / 68 / 41 | 89 / 78 / 47 | 75 / 86 | **-10** |
+| Rocket admins (Sevii) | 74 / 73 | 95 | 68-72 | 82 / 71 / 41 | 94 / 81 / 47 | 81 / 92 | -3 |
 
 ### Hoenn return
 
 | Boss | Top / avg | Cap | Wild | 6: all / 60% / story | 4: all / 60% / story | 60% + wild (6 / 4) | Gap (60%, 6) |
 |---|---|---|---|---|---|---|---|
-| Shelly (Institute) | 84 / 84 | 94 | 82-83 | 84 / 73 / 43 | 96 / 84 / 50 | 83 / 95 | **-11** |
-| Winona | 84 / 82 | 94 | 82-83 | 84 / 73 / 44 | 96 / 84 / 50 | 83 / 95 | **-11** |
-| Maxie (Hideout) | 85 / 84 | 96 | 25-84 | 87 / 75 / 45 | 99 / 86 / 51 | 86 / 98 | **-10** |
-| Matt | 85 / 85 | 96 | 82-84 | 87 / 76 / 45 | 100 / 87 / 52 | 86 / 99 | **-9** |
-| Tate and Liza | 86 / 86 | 96 | 83-85 | 89 / 77 / 46 | 100 / 88 / 53 | 88 / 100 | **-9** |
-| Maxie (Mossdeep) | 87 / 86 | 98 | 83-85 | 89 / 77 / 47 | 100 / 88 / 53 | 88 / 100 | **-10** |
-| Archie | 88 / 87 | 98 | 84-86 | 90 / 78 / 47 | 100 / 89 / 54 | 89 / 100 | **-10** |
-| Juan | 88 / 85 | 98 | 84-86 | 90 / 78 / 47 | 100 / 90 / 54 | 90 / 100 | **-10** |
-| Wally | 89 / 87 | 100 | 84-88 | 92 / 80 / 48 | 100 / 92 / 55 | 92 / 100 | **-9** |
-| Sidney | 87 / 85 | 100 | 84-88 | 92 / 80 / 48 | 100 / 92 / 55 | 92 / 100 | **-7** |
-| Phoebe | 88 / 86 | 100 | 84-88 | 92 / 80 / 49 | 100 / 92 / 56 | 92 / 100 | **-8** |
-| Glacia | 88 / 86 | 100 | 84-88 | 93 / 80 / 49 | 100 / 92 / 56 | 92 / 100 | **-8** |
-| Drake | 89 / 87 | 100 | 84-88 | 93 / 81 / 49 | 100 / 92 / 56 | 92 / 100 | **-8** |
-| Wallace | 90 / 88 | 100 | 84-88 | 93 / 81 / 50 | 100 / 93 / 57 | 92 / 100 | **-9** |
+| Shelly (Institute) | 80 / 80 | 95 | 78-79 | 84 / 73 / 43 | 96 / 83 / 49 | 82 / 94 | **-7** |
+| Winona | 80 / 78 | 95 | 78-79 | 84 / 73 / 43 | 96 / 83 / 50 | 82 / 94 | **-7** |
+| Maxie (Hideout) | 81 / 80 | 100 | 78-80 | 86 / 75 / 44 | 98 / 85 / 51 | 85 / 97 | **-6** |
+| Matt | 85 / 85 | 100 | 82-84 | 87 / 75 / 45 | 99 / 86 / 51 | 86 / 98 | **-10** |
+| Tate and Liza | 86 / 86 | 100 | 83-85 | 88 / 77 / 46 | 100 / 88 / 53 | 87 / 100 | **-9** |
+| Maxie (Mossdeep) | 87 / 86 | 100 | 83-85 | 88 / 77 / 46 | 100 / 88 / 53 | 87 / 100 | **-10** |
+| Archie | 88 / 87 | 100 | 84-86 | 89 / 78 / 47 | 100 / 89 / 54 | 89 / 100 | **-10** |
+| Juan | 88 / 85 | 100 | 84-86 | 89 / 78 / 47 | 100 / 89 / 54 | 89 / 100 | **-10** |
+| Wally | 89 / 87 | 100 | 84-88 | 92 / 80 / 47 | 100 / 91 / 54 | 91 / 100 | **-9** |
+| Sidney | 87 / 85 | 100 | 84-88 | 92 / 80 / 48 | 100 / 91 / 55 | 91 / 100 | **-7** |
+| Phoebe | 88 / 86 | 100 | 84-88 | 92 / 80 / 48 | 100 / 92 / 55 | 91 / 100 | **-8** |
+| Glacia | 88 / 86 | 100 | 84-88 | 92 / 80 / 49 | 100 / 92 / 56 | 91 / 100 | **-8** |
+| Drake | 89 / 87 | 100 | 84-88 | 92 / 80 / 49 | 100 / 92 / 56 | 91 / 100 | **-9** |
+| Wallace | 90 / 88 | 100 | 84-88 | 92 / 80 / 49 | 100 / 92 / 57 | 92 / 100 | **-10** |
 
 ### After credits
 
 | Boss | Top / avg | Cap | Wild | 6: all / 60% / story | 4: all / 60% / story | 60% + wild (6 / 4) | Gap (60%, 6) |
 |---|---|---|---|---|---|---|---|
-| Red | 100 / 96 | 100 | 78-90 | 95 / 82 / 50 | 100 / 94 / 57 | 94 / 100 | **-18** |
-
-## Five worst places (fixes not applied)
-
-1. **Clair to Indigo.** The bosses jump from 72 (Clair) to 78 (Giovanni) and 82 (champion) with almost no trainers between: only Viridian Gym and Victory Road. A team of 6 (60%) goes from 65 (7 under Clair) to 66 against Giovanni (-12) and 68 against the champion (-14). A team of 4 goes from 75 to 78 (-3, -4). *Proposal:* lower the Kanto return by 4 (Giovanni 74, Elite Four 73-76, champion 78, Victory Road to match), in `kanto_levels.py` and `kanto_trainer_teams.py`, then re-run `gen_level_cap.py`.
-2. **Sevii 1-3 and the start of Johto, for thorough or small teams.** At the Three Island bikers (53) a 60% team of 4 is 62 (+9); at Silver in Cherrygrove (56) it is 62 (+6), above every trainer in that area. A fights-all team of 4 is 73 against 56 (+17) and 5 over the cap of 68. *Proposal:* raise `sevii_123` and Johto's `arrival` and `falkner` stages by 4. A team of 6 (54 to 55) would then be about 5 under here, so this is a trade.
-3. **Silver in the Goldenrod Underground is level 61.** The fight before it (Burned Tower) is 63 and Pryce just before is 70. A team of 4 is 73 (+12). The cause: the map is in the `whitney` stage, and `johto_trainer_teams.py` sets the rival one above that stage's trainers, while the takeover's Rockets were moved to 65-70. *Proposal:* put this fight in the takeover band, top 69.
-4. **Misty.** Misty's 38 is 7 above Norman's 31, the last gym before her, and a 60% team of 6 arrives at 29 (-9; a team of 4 at 34, -4). Brock is -7 for the same team of 6. *Proposal:* lower the `brock` and `misty` stages by 3 (Brock 31, Misty 35).
-5. **Arriving back in Hoenn.** A 60% team of 6 is 73 against Shelly and Winona at 84 (-11), and grass there gives catches of 82-83, 10 levels above the team. A team of 4 is level (84). *Proposal:* lower the `fortree` and `mt_pyre` stages in `hoenn_levels.py` by 4; if fix 1 is taken, this is needed to keep Winona above the champion by only a little.
-
-Also seen, not ranked:
-
-- **Red (100)** is 18 above a 60% team of 6 and 6 above a team of 4. He is optional and after the credits.
-- **The cap and a thorough player.** A fights-all team of 4 is over the cap at 29 checkpoints, by at most 5. Fix 2 helps in Johto; a `CAP_MARGIN` of 14 in `gen_level_cap.py` would cover all of it.
-- **Catches in early Hoenn** are not a problem on land. Surfing and Super Rod levels (up to 35-40) are far above an early team, but Surf comes after Norman.
-- **Catches in Hoenn's first leg and Kanto** are within 10 of the team otherwise; after Johto, a team of 6 finds catches stronger than itself at Victory Road and all through the Hoenn return.
-- No step between one gym or league fight and the next is more than 6 levels.
+| Red | 100 / 100 | 100 | 78-90 | 94 / 82 / 50 | 100 / 94 / 57 | 93 / 100 | **-18** |
 
 ## How far to trust it
 
 - **The arithmetic is exact.** In the headless emulator a level 50 Mewtwo beat Route 30's Bug Catcher Don and gained 3564 experience, the number the tool predicts (`tools/ditto/test/tests/kcurve_exp.lua`). That is one battle, single participant.
 - **Control: Emerald alone, original levels** (`--vanilla`). Team of 4 at 60% against Emerald's leaders: Roxanne 9 (15), Brawly 13 (19), Wattson 18 (24), Flannery 26 (29), Norman 26 (31), Winona 32 (33), Tate and Liza 39 (42), Juan 41 (46), Wallace 46 (58). The model runs 1 to 6 under up to Juan and 12 under at Wallace (53, -5, if the team fights everything). A team of 6 at 60% is 7 to 17 under. Emerald is beatable, so real players beat bosses that the even-sharing model says they are under: they lean on one or two strong Pokemon, fight wild Pokemon and use type advantage.
-- **So read the gaps relatively.** A -5 for a team of 4 is ordinary Emerald. The absolute level of "the player" depends mostly on team size and on how much is fought (8 to 11 levels between 4 and 6; half the level for story-only). The places where the curve changes shape (items 1, 3 and 4) hold for every player modelled; items 2 and 5 depend on which player you tune for.
+- **So read the gaps relatively.** A -5 for a team of 4 is ordinary Emerald. The absolute level of "the player" depends mostly on team size and on how much is fought (8 to 11 levels between 4 and 6; half the level for story-only). The levels are now tuned for the team of 6.
 - Not modelled: losing and grinding, players who skip the optional Hoenn sea or Sevii 4-7, and strength beyond level (movesets, AI, items).
 
 ## Running it
