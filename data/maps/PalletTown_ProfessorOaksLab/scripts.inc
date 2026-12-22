@@ -329,6 +329,7 @@ PalletTown_ProfessorOaksLab_EventScript_OfferEgg::
 	message PalletTown_ProfessorOaksLab_Text_ReceivedRivalEgg
 	waitmessage
 	waitfanfare
+	call DittoIncubator_EventScript_TellIfSent
 	call_if_eq VAR_TEMP_5, MON_GIVEN_TO_PC, PalletTown_ProfessorOaksLab_EventScript_EggToPC
 @ Project Ditto: NEW LINE for Sasha's review
 	msgbox PalletTown_ProfessorOaksLab_Text_RivalEggGiven
