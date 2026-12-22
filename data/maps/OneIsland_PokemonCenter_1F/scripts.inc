@@ -362,8 +362,7 @@ OneIsland_PokemonCenter_1F_Text_PassLetsYouTravelBetweenIslands:
 	.string "It's a PASS for the ferry service\n"
 	.string "serving the local islands.\p"
 	.string "It will let you travel between the\n"
-	.string "ISLANDS ONE, TWO, and THREE.\p"
-	.string "Oh, you should have this, too.$"
+	.string "ISLANDS ONE, TWO, and THREE.$"
 
 OneIsland_PokemonCenter_1F_Text_BillCatchYouLater:
 	.string "BILL: I'll catch you later!\n"
