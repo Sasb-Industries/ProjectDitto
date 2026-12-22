@@ -12,7 +12,7 @@ STAGES and BOSSES here and re-run (a second run changes nothing).
 The Emerald originals (levels, species, moves) are kept in hoenn_levels.original.json the
 first time a party or table is touched; every run computes from that snapshot, never from
 the current files. A map that can be visited before the return keeps Emerald's levels
-(tools/ditto/check_hoenn_reach.py says which), except the few trainers in EARLY_MAP_TRAINERS,
+(tools/ditto/check_hoenn_reach.py says which), except the wild tables in EARLY_MAP_WILD and the few trainers in EARLY_MAP_TRAINERS,
 who stand where only the return can go.
 
 Species evolve by the Kanto tools' rules: wild slots as import_frlg_wild.py (half the slots of
@@ -84,6 +84,11 @@ EARLY_MAP_TRAINERS = {
     "east_sea": ["JACK", "LAUREL", "AARON", "ALEX", "HITOSHI", "MARLEY", "KELVIN", "REYNA", "HUDSON"],  # Route 134
 }
 
+# Wild tables of maps reached early that get a late stage all the same (decided 2026-12-21).
+EARLY_MAP_WILD = {"Route123": "mt_pyre", "Route134": "east_sea"}
+# Bosses above CAP.
+BOSS_CAPS = {"STEVEN": 95}
+
 # Bosses: trainer -> (stage, level of the strongest Pokemon). Emerald's team, raised.
 BOSSES = {
     "WINONA_1": ("fortree", 84),
@@ -97,7 +102,7 @@ BOSSES = {
     "TABITHA_MOSSDEEP": ("mossdeep", 85), "MAXIE_MOSSDEEP": ("mossdeep", 87),
     "SHELLY_SEAFLOOR_CAVERN": ("seafloor", 87), "ARCHIE": ("seafloor", 88),
     "WALLY_VR_1": ("victory_road", 89),
-    "STEVEN": ("postgame", 90),
+    "STEVEN": ("postgame", 95),
     **{f"{r}_ROUTE_119_{s}": ("fortree", 84) for r in ("BRENDAN", "MAY") for s in ("TREECKO", "TORCHIC", "MUDKIP")},
     **{f"{r}_LILYCOVE_{s}": ("lilycove", 85) for r in ("BRENDAN", "MAY") for s in ("TREECKO", "TORCHIC", "MUDKIP")},
 }
@@ -208,12 +213,12 @@ def clamp(x, lo, hi):
     return max(lo, min(hi, x))
 
 
-def build_party(dex, orig, top, spread, boss, floor, map_name):
+def build_party(dex, orig, top, spread, boss, floor, map_name, cap=CAP):
     """A party raised so that its strongest is `top`."""
     old_top = max(m["lvl"] for m in orig)
     out = []
     for m in orig:
-        lvl = clamp(top - min(old_top - m["lvl"], spread), floor, CAP)
+        lvl = clamp(top - min(old_top - m["lvl"], spread), floor, cap)
         sp = T.evolve(dex, m["species"], lvl, False, map_name)
         if boss and sp != m["species"]:
             family = {sp}
@@ -257,7 +262,7 @@ def plan_parties(dex, snapshot, current):
             old = max(m["lvl"] for m in orig)
             _, top = kanto_levels.scale_range(old, old, *spans[stage], *STAGES[stage][1])
             spread, boss, floor = MAX_SPREAD, False, 82
-        result[party_of[t]] = build_party(dex, orig, top, spread, boss, floor, where.get(t))
+        result[party_of[t]] = build_party(dex, orig, top, spread, boss, floor, where.get(t), BOSS_CAPS.get(t, CAP))
         tops[t] = top
 
     pairs = {}
@@ -290,7 +295,7 @@ def plan_wild(snapshot, data):
         if label.startswith(("gKanto_", "gJohto_", "gSevii")):
             continue
         name = folders.get(e["map"])
-        stage = name and stage_of(name)
+        stage = name and (EARLY_MAP_WILD.get(name) or stage_of(name))
         if not stage or name.startswith(NEVER_WILD):
             continue
         band = STAGES[stage][0]
