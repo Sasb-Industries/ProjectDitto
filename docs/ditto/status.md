@@ -102,7 +102,12 @@ Merged into `kanto-first-visit` so far (each built, importer re-run a no-op, ful
 
 ## Decisions waiting on Sasha
 
-The current numbered list, with a pick for each, is [questions.md](questions.md). Sasha answers by number.
+Open questions are listed in [questions.md](questions.md). **Answered 2026-12-21:** 28 questions; the answers are the design.md rows marked "decided 2026-12-21" and win over anything older below. Still to build from them (tick off here as they land):
+- Hoenn: wild spots for the five families; Clamperl's held items; late levels (`hoenn-return`).
+- Johto: Raikou and Entei; lost legendaries return; "!" and "?" Unown; round gift, prize and static levels to 5s; Radio Tower trainers 65–70; coin move tutor; GRANDMA; the Pokéseer's line; fruit tree picture.
+- Kanto: Up-Grade in Celadon; the evolution explainer; Route 5 Day-Care; Fan Club members after Indigo.
+- Sevii: FireRed's Fly rule; Unown letters per chamber.
+- Systems: the wild and trainer evolution rule; Town Map item; time of day on the Pokédex area screen; Kurt's balls shown properly.
 
 **Decided 2026-12-20, being built overnight:** close Kanto's main order gaps; a player home in Pallet (blackout respawn there; who stands in for Mom still open); Seafoam's boulder puzzle on the first visit; next big piece is Johto's people and items (Crystal's NPCs, signs, items, trainers, wild Pokémon). See design.md.
 
