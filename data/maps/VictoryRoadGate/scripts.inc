@@ -1,7 +1,9 @@
 
 @ Project Ditto placeholder: the guard between the gate's hall and the Route 26 door.
-@ He lets the player into Johto once all seven of Kanto's first badges are earned,
-@ then leaves for good (FLAG_DITTO_JOHTO_GATE_OPEN is his hide flag).
+@ He lets the player into Johto once all seven of Kanto's first badges are earned and
+@ HM07 WATERFALL is in the bag (the walk back from New Bark needs it; a Pokémon need
+@ not have learned it yet), then leaves for good (FLAG_DITTO_JOHTO_GATE_OPEN is his
+@ hide flag).
 VictoryRoadGate_EventScript_JohtoGuard::
 	lock
 	faceplayer
@@ -12,6 +14,8 @@ VictoryRoadGate_EventScript_JohtoGuard::
 	goto_if_unset FLAG_BADGE_KANTO_5_GET, VictoryRoadGate_EventScript_JohtoGuardNeedBadges
 	goto_if_unset FLAG_BADGE_KANTO_6_GET, VictoryRoadGate_EventScript_JohtoGuardNeedBadges
 	goto_if_unset FLAG_BADGE_KANTO_7_GET, VictoryRoadGate_EventScript_JohtoGuardNeedBadges
+	checkitem ITEM_HM07
+	goto_if_eq VAR_RESULT, FALSE, VictoryRoadGate_EventScript_JohtoGuardNeedWaterfall
 	msgbox VictoryRoadGate_Text_JohtoGuardWayIsOpen, MSGBOX_DEFAULT
 	closemessage
 	setflag FLAG_DITTO_JOHTO_GATE_OPEN
@@ -23,6 +27,11 @@ VictoryRoadGate_EventScript_JohtoGuard::
 
 VictoryRoadGate_EventScript_JohtoGuardNeedBadges::
 	msgbox VictoryRoadGate_Text_JohtoGuardNeedBadges, MSGBOX_DEFAULT
+	release
+	end
+
+VictoryRoadGate_EventScript_JohtoGuardNeedWaterfall::
+	msgbox VictoryRoadGate_Text_JohtoGuardNeedWaterfall, MSGBOX_DEFAULT
 	release
 	end
 
@@ -50,6 +59,13 @@ VictoryRoadGate_Text_JohtoGuardNeedBadges:
 	.string "GYM BADGES may pass this way.\p"
 	.string "Come back when you have earned\n"
 	.string "them.$"
+
+@ Project Ditto: NEW LINE for Sasha's review
+VictoryRoadGate_Text_JohtoGuardNeedWaterfall:
+	.string "Seven KANTO BADGES! But the way\n"
+	.string "home from JOHTO is up a falls.\p"
+	.string "Come back once you carry\n"
+	.string "HM07 WATERFALL.$"
 
 VictoryRoadGate_Text_JohtoGuardWayIsOpen:
 	.string "Oh! Seven KANTO BADGES!\p"

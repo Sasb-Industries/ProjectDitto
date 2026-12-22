@@ -1177,7 +1177,7 @@ def main():
         out = {
             "id": map_id[c], "name": map_name[c], "layout": layout_of[c], "music": music,
             "region_map_section": mapsec_of(m), "requires_flash": m["palette"] == "PALETTE_DARK",
-            "weather": "WEATHER_SUNNY" if outdoor else "WEATHER_NONE",
+            "weather": map_overrides.MAP_WEATHER.get(map_name[c], "WEATHER_SUNNY" if outdoor else "WEATHER_NONE"),
             "map_type": MAP_TYPES[m["env"]],
             "allow_cycling": m["env"] in ("TOWN", "ROUTE", "CAVE", "DUNGEON"),
             "allow_escaping": m["env"] in ("CAVE", "DUNGEON"),

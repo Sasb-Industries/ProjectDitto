@@ -26,6 +26,7 @@ Route39Farmhouse_SellMilk:
 	playse SE_SHOP
 	waitse
 	msgbox Route39Farmhouse_Text_GotMilk, MSGBOX_DEFAULT
+	call EventScript_DittoSayIfSentToPC @ Project Ditto
 	hidemoneybox
 	release
 	end

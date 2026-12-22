@@ -8,6 +8,7 @@
 #include "berry_tag_screen.h"
 #include "bg.h"
 #include "data.h"
+#include "ditto_bag.h"
 #include "decompress.h"
 #include "event_data.h"
 #include "event_object_movement.h"
@@ -57,7 +58,7 @@
 // The buffer for the bag item list needs to be large enough to hold the maximum
 // number of item slots that could fit in a single pocket, + 1 for Cancel.
 // This constant picks the max of the existing pocket sizes.
-// By default, the largest pocket is BAG_TMHM_COUNT at 67.
+// By default, the largest pocket is BAG_TMHM_COUNT at 68.
 #define MAX_POCKET_ITEMS  ((max(BAG_TMHM_COUNT,              \
                             max(BAG_BERRIES_COUNT,           \
                             max(BAG_ITEMS_COUNT,             \
@@ -89,6 +90,9 @@ enum {
     ACTION_GIVE_FAVOR_LADY,
     ACTION_CONFIRM_QUIZ_LADY,
     ACTION_DUMMY,
+    ACTION_SORT_TYPE, // Project Ditto
+    ACTION_SORT_NAME,
+    ACTION_SORT_AMOUNT,
 };
 
 enum {
@@ -200,6 +204,12 @@ static void ItemMenu_CheckTag(u8);
 static void ItemMenu_Show(u8);
 static void ItemMenu_GiveFavorLady(u8);
 static void ItemMenu_ConfirmQuizLady(u8);
+static void ItemMenu_SortByType(u8);
+static void ItemMenu_SortByName(u8);
+static void ItemMenu_SortByAmount(u8);
+static bool32 CanSortPocket(void);
+static void OpenSortMenu(u8);
+static void UpdateSortHint(void);
 static void Task_ItemContext_Normal(u8);
 static void Task_ItemContext_GiveToParty(u8);
 static void Task_ItemContext_Sell(u8);
@@ -263,6 +273,14 @@ static const struct ListMenuTemplate sItemListMenu =
     .cursorKind = CURSOR_BLACK_ARROW
 };
 
+// Project Ditto: NEW LINEs for Sasha's review (sorting the bag with START)
+static const u8 sText_SortType[] = _("TYPE");
+static const u8 sText_SortName[] = _("NAME");
+static const u8 sText_SortAmount[] = _("AMOUNT");
+static const u8 sText_SortHint1[] = _("START");
+static const u8 sText_SortHint2[] = _("SORT");
+static const u8 sText_SortBy[] = _("Sort this\npocket by?");
+
 static const struct MenuAction sItemMenuActions[] = {
     [ACTION_USE]               = {gMenuText_Use,      {ItemMenu_UseOutOfBattle}},
     [ACTION_TOSS]              = {gMenuText_Toss,     {ItemMenu_Toss}},
@@ -278,7 +296,10 @@ static const struct MenuAction sItemMenuActions[] = {
     [ACTION_SHOW]              = {gMenuText_Show,     {ItemMenu_Show}},
     [ACTION_GIVE_FAVOR_LADY]   = {gMenuText_Give2,    {ItemMenu_GiveFavorLady}},
     [ACTION_CONFIRM_QUIZ_LADY] = {gMenuText_Confirm,  {ItemMenu_ConfirmQuizLady}},
-    [ACTION_DUMMY]             = {gText_EmptyString2, {NULL}}
+    [ACTION_DUMMY]             = {gText_EmptyString2, {NULL}},
+    [ACTION_SORT_TYPE]         = {sText_SortType,     {ItemMenu_SortByType}},
+    [ACTION_SORT_NAME]         = {sText_SortName,     {ItemMenu_SortByName}},
+    [ACTION_SORT_AMOUNT]       = {sText_SortAmount,   {ItemMenu_SortByAmount}}
 };
 
 // these are all 2D arrays with a width of 2 but are represented as 1D arrays
@@ -290,6 +311,17 @@ static const u8 sContextMenuItems_ItemsPocket[] = {
 
 static const u8 sContextMenuItems_KeyItemsPocket[] = {
     ACTION_USE,         ACTION_REGISTER,
+    ACTION_DUMMY,       ACTION_CANCEL
+};
+
+// Project Ditto
+static const u8 sContextMenuItems_Sort[] = {
+    ACTION_SORT_TYPE,   ACTION_SORT_NAME,
+    ACTION_SORT_AMOUNT, ACTION_CANCEL
+};
+
+static const u8 sContextMenuItems_SortKeyItems[] = {
+    ACTION_SORT_TYPE,   ACTION_SORT_NAME,
     ACTION_DUMMY,       ACTION_CANCEL
 };
 
@@ -549,6 +581,7 @@ static EWRAM_DATA struct ListBuffer1 *sListBuffer1 = 0;
 static EWRAM_DATA struct ListBuffer2 *sListBuffer2 = 0;
 EWRAM_DATA u16 gSpecialVar_ItemId = 0;
 static EWRAM_DATA struct TempWallyBag *sTempWallyBag = 0;
+static EWRAM_DATA u8 sSortHintWindow = 0; // Project Ditto
 
 void ResetBagScrollPositions(void)
 {
@@ -764,6 +797,8 @@ static bool8 SetupBagMenu(void)
         break;
     case 18:
         PrepareTMHMMoveWindow();
+        sSortHintWindow = WINDOW_NONE; // Project Ditto
+        UpdateSortHint();
         gMain.state++;
         break;
     case 19:
@@ -1247,6 +1282,14 @@ static void Task_BagMenu_HandleInput(u8 taskId)
                 }
                 return;
             }
+            // Project Ditto: START sorts the pocket.
+            if (JOY_NEW(START_BUTTON) && CanSortPocket())
+            {
+                ListMenuGetScrollAndRow(tListTaskId, scrollPos, cursorPos);
+                PlaySE(SE_SELECT);
+                OpenSortMenu(taskId);
+                return;
+            }
             break;
         }
 
@@ -1398,6 +1441,7 @@ static void Task_SwitchBagPocket(u8 taskId)
         tListTaskId = ListMenuInit(&gMultiuseListMenuTemplate, gBagPosition.scrollPosition[gBagPosition.pocket], gBagPosition.cursorPosition[gBagPosition.pocket]);
         PutWindowTilemap(WIN_DESCRIPTION);
         PutWindowTilemap(WIN_POCKET_NAME);
+        UpdateSortHint(); // Project Ditto
         ScheduleBgCopyTilemapToVram(0);
         CreatePocketScrollArrowPair();
         CreatePocketSwitchArrowPair();
@@ -2602,4 +2646,90 @@ static void PrintTMHMMoveData(u16 itemId)
 
         CopyWindowToVram(WIN_TMHM_INFO, COPYWIN_GFX);
     }
+}
+
+// Project Ditto: sorting. TMs, HMs and berries always keep their own order.
+static bool32 CanSortPocket(void)
+{
+    return gBagPosition.location != ITEMMENULOCATION_WALLY
+        && gBagPosition.pocket != TMHM_POCKET && gBagPosition.pocket != BERRIES_POCKET;
+}
+
+// "START / SORT" left of the bag picture, in the pockets that can be sorted.
+static void UpdateSortHint(void)
+{
+    static const struct WindowTemplate sSortHintTemplate =
+    {
+        .bg = 0,
+        .tilemapLeft = 0,
+        .tilemapTop = 5,
+        .width = 5,
+        .height = 4,
+        .paletteNum = 1,
+        .baseBlock = 0x300,
+    };
+
+    if (sSortHintWindow == WINDOW_NONE)
+        sSortHintWindow = AddWindow(&sSortHintTemplate);
+    FillWindowPixelBuffer(sSortHintWindow, PIXEL_FILL(0));
+    if (CanSortPocket())
+    {
+        BagMenu_Print(sSortHintWindow, FONT_SMALL, sText_SortHint1, GetStringCenterAlignXOffset(FONT_SMALL, sText_SortHint1, 40), 3, 0, 0, TEXT_SKIP_DRAW, COLORID_POCKET_NAME);
+        BagMenu_Print(sSortHintWindow, FONT_SMALL, sText_SortHint2, GetStringCenterAlignXOffset(FONT_SMALL, sText_SortHint2, 40), 16, 0, 0, TEXT_SKIP_DRAW, COLORID_POCKET_NAME);
+    }
+    PutWindowTilemap(sSortHintWindow);
+    CopyWindowToVram(sSortHintWindow, COPYWIN_FULL);
+}
+
+static void OpenSortMenu(u8 taskId)
+{
+    s16 *data = gTasks[taskId].data;
+    u32 position = gBagPosition.scrollPosition[gBagPosition.pocket] + gBagPosition.cursorPosition[gBagPosition.pocket];
+    u32 items = gBagMenu->numItemStacks[gBagPosition.pocket] - 1; // the last entry is CLOSE BAG
+
+    if (items < 2)
+        return;
+    tListPosition = position < items ? position : LIST_CANCEL;
+    gBagMenu->contextMenuItemsPtr = gBagPosition.pocket == KEYITEMS_POCKET ? sContextMenuItems_SortKeyItems : sContextMenuItems_Sort;
+    gBagMenu->contextMenuNumItems = ARRAY_COUNT(sContextMenuItems_Sort);
+    BagDestroyPocketScrollArrowPair();
+    BagMenu_PrintCursor(tListTaskId, COLORID_GRAY_CURSOR);
+    FillWindowPixelBuffer(WIN_DESCRIPTION, PIXEL_FILL(0));
+    BagMenu_Print(WIN_DESCRIPTION, FONT_NORMAL, sText_SortBy, 3, 1, 0, 0, 0, COLORID_NORMAL);
+    PrintContextMenuItemGrid(BagMenu_AddWindow(ITEMWIN_2x2), 2, 2);
+    ScheduleBgCopyTilemapToVram(1);
+    gTasks[taskId].func = Task_ItemContext_MultipleRows;
+}
+
+static void SortPocket(u8 taskId, u8 order)
+{
+    s16 *data = gTasks[taskId].data;
+    u16 *scrollPos = &gBagPosition.scrollPosition[gBagPosition.pocket];
+    u16 *cursorPos = &gBagPosition.cursorPosition[gBagPosition.pocket];
+
+    RemoveContextWindow();
+    DestroyListMenuTask(tListTaskId, scrollPos, cursorPos);
+    DittoSortBagPocket(gBagPosition.pocket, order);
+    *scrollPos = 0;
+    *cursorPos = 0;
+    LoadBagItemListBuffers(gBagPosition.pocket);
+    tListTaskId = ListMenuInit(&gMultiuseListMenuTemplate, *scrollPos, *cursorPos);
+    ScheduleBgCopyTilemapToVram(0);
+    ScheduleBgCopyTilemapToVram(1);
+    ReturnToItemList(taskId);
+}
+
+static void ItemMenu_SortByType(u8 taskId)
+{
+    SortPocket(taskId, DITTO_SORT_TYPE);
+}
+
+static void ItemMenu_SortByName(u8 taskId)
+{
+    SortPocket(taskId, DITTO_SORT_NAME);
+}
+
+static void ItemMenu_SortByAmount(u8 taskId)
+{
+    SortPocket(taskId, DITTO_SORT_AMOUNT);
 }

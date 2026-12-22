@@ -52,10 +52,10 @@ LAYOUT_PATCHES = {
     ],
 }
 
-# Seafoam B4F: the ladder up to ARTICUNO's ice ledge (10-11, 4) becomes a rock face to climb with
-# ROCK CLIMB, with an ice shelf below it in the water to land on (route.md, leg 4).
+# Seafoam B4F: the ladder up to ARTICUNO's ice ledge (10-11, 4) becomes two rough boulders to
+# climb with ROCK CLIMB, straight out of the water below them (route.md, leg 4; Sasha, 2026-12-21).
 for _layout in ("SeafoamIslands_B4F", "SeafoamIslands_B4F_CurrentStopped"):
-    LAYOUT_PATCHES[_layout] = [("tiles", 10, 4, [[0x0699, 0x0699], [0x32d9, 0x32d9]])]
+    LAYOUT_PATCHES[_layout] = [("tiles", 10, 4, [[0x0682, 0x0682], [0x1123, 0x1123]])]
 
 # Warps added after a map's imported warps, so imported warp ids stay stable.
 EXTRA_WARPS = {
@@ -108,6 +108,18 @@ LAYOUT_PATCHES["SaffronCity"] = [
 EXTRA_WARPS["SaffronCity"] = [
     {"x": 18, "y": 14, "elevation": 0, "dest_map": "MAP_SAFFRON_CITY_RAILWAY_STATION", "dest_warp_id": "0"},  # warp 15
 ]
+
+
+# Overworld weather (decided 2026-12-21). Rain, sandstorm and snow carry into battle
+# (snow starts hail); ash does not.
+MAP_WEATHER = {
+    "LakeOfRage": "WEATHER_RAIN",
+    "Route33": "WEATHER_RAIN",
+    "SevenIsland_SevaultCanyon": "WEATHER_SANDSTORM",
+    "SilverCaveOutside": "WEATHER_SNOW",
+    "FourIsland_IcefallCave_Entrance": "WEATHER_SNOW",
+    "MtEmber_Exterior": "WEATHER_VOLCANIC_ASH",
+}
 
 
 def patch_layout(name, cells, width):

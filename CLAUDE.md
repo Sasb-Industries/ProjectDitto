@@ -37,14 +37,14 @@ open -a mGBA pokeemerald_modern.gba  # play it
 ## Hard rules
 
 - Never commit ROM files (`*.gba`), saves or build output. `.gitignore` already covers them; do not override it.
-- Only Gen 1–3 content: 386 species, no later-gen Pokémon, moves, abilities or Megas. The decided exceptions are the Fairy type and the move Rock Climb (HM10). Which Fairy moves and other Gen 6 type changes come with Fairy is still open in the design doc, so ask before adding any.
+- Only Gen 1–3 content: 386 species, no later-gen Pokémon, moves, abilities or Megas. The decided exceptions are the Fairy type and the move Rock Climb (HM10). With Fairy come exactly five later-gen moves (Moonblast, Dazzling Gleam, Play Rough, Fairy Wind, Draining Kiss) and all of Gen 6's type changes (decided 2026-12-22); add no others.
 - Levels are fixed per area and authored along the story route. Do not add runtime level scaling.
 - One person or agent edits a given map at a time. `map.json` and `map.bin` merge badly.
 - Kanto and Sevii content is ported from `pret/pokefirered`, keeping FireRed's tilesets. Johto is converted from `pret/pokecrystal`, keeping Crystal's own tiles. Each region keeps its own look (decided 2026-12-21); do not convert tiles. Port layouts faithfully; redesign comes later.
 
 ## Save-file space
 
-The build prints memory usage. `SaveBlock1` is 89% used (14100 of 15872 bytes, 1772 free), `SaveBlock2` 98% and `PokemonStorage` 94%. Every new flag, variable or saved struct costs save space, so report the new usage figures from the build output with any change to them. ROM space is not a concern (44% of 32 MB used).
+The build prints memory usage. `SaveBlock1` is 89% used (14104 of 15872 bytes, 1768 free), `SaveBlock2` 98% and `PokemonStorage` 94%. Every new flag, variable or saved struct costs save space, so report the new usage figures from the build output with any change to them. ROM space is not a concern (44% of 32 MB used).
 
 - Mystery Gift, Wonder Cards/News, Mystery Events, ram scripts, the e-Reader (its Enigma Berry falls back to the default), external Colosseum/Box event data and the duplicate Pokédex seen flags were cut to make room, so saves from before the cut are invalid. Do not bring them back.
 - Kanto's half of the Project Ditto flag block is nearly full (generated flags count up to 534, story slots down to about 487 are the limit): put new story flags in Johto's story block.
@@ -54,8 +54,8 @@ The build prints memory usage. `SaveBlock1` is 89% used (14100 of 15872 bytes, 1
 
 ## Johto items (TMs, key items, Apricorns, Kurt's balls)
 
-- Item ids for all of these are appended before `ITEMS_COUNT` in `include/constants/items.h`; no earlier id moved. Pockets: TM/HM 67 slots, balls 19, key items 49 (the worst case a player can hold is 47 kept for good plus hand-in items), items 30. Together they cost 100 bytes of SaveBlock1.
-- TM51–TM56 (`ITEM_TM51`..`ITEM_TM56`: Mud-Slap, Fury Cutter, DynamicPunch, Icy Wind, DragonBreath, Headbutt) have ids after HM11. Never write `ITEM_TM01 + n`; use `ITEM_TO_TMHM_INDEX(item)` / `TMHM_INDEX_TO_ITEM(i)`, `IS_TM_ITEM` / `IS_HM_ITEM` / `IS_TMHM_ITEM` (items.h). Learnset bit and move-table order is TM01–56 then HM01–11 (`NUM_TECHNICAL_MACHINES` is 56); the bag sorts the same way. Their learnsets come from `tools/ditto/gen_johto_tm_learnsets.py <pokecrystal>` (rule in its docstring; Headbutt and DragonBreath are a first draft to check). The Johto trainer importer reads these learnsets, so re-run it after changing them.
+- Item ids for all of these are appended before `ITEMS_COUNT` in `include/constants/items.h`; no earlier id moved. Pockets: TM/HM 68 slots, balls 19, key items 49 (the worst case a player can hold is 47 kept for good plus hand-in items), items 30. Together they cost 100 bytes of SaveBlock1.
+- TM51–TM57 (`ITEM_TM51`..`ITEM_TM57`: Mud-Slap, Fury Cutter, DynamicPunch, Icy Wind, DragonBreath, Headbutt, Nightmare) have ids after HM11. Never write `ITEM_TM01 + n`; use `ITEM_TO_TMHM_INDEX(item)` / `TMHM_INDEX_TO_ITEM(i)`, `IS_TM_ITEM` / `IS_HM_ITEM` / `IS_TMHM_ITEM` (items.h). Learnset bit and move-table order is TM01–57 then HM01–11 (`NUM_TECHNICAL_MACHINES` is 57); the bag sorts the same way. Their learnsets come from `tools/ditto/gen_johto_tm_learnsets.py <pokecrystal>` (rule in its docstring; Headbutt and DragonBreath are a first draft to check). The Johto trainer importer reads these learnsets, so re-run it after changing them.
 - Key items: `ITEM_SQUIRT_BOTTLE`, `ITEM_SECRET_POTION`, `ITEM_CLEAR_BELL`, `ITEM_SILVER_WING`, `ITEM_RAINBOW_WING`, `ITEM_GS_BALL`, `ITEM_MYSTERY_EGG`, `ITEM_RED_SCALE`, `ITEM_LOST_ITEM`, `ITEM_MACHINE_PART`, `ITEM_BLUE_CARD`, `ITEM_PASS`. No use function; scripts check them with `checkitem`. The Pokégear and its cards do not exist.
 - Apricorns: `ITEM_RED_APRICORN` … `ITEM_PINK_APRICORN` (Items pocket; shown as BLU, YLW, GRN, WHT, BLK, PNK APRICORN).
 - Balls: Emerald's 12 are ids 1–12 and the Pokémon data holds a 4-bit ball id, so Kurt's seven (`ITEM_LEVEL_BALL`, `_LURE_`, `_MOON_`, `_FRIEND_`, `_FAST_`, `_HEAVY_`, `ITEM_LOVE_BALL`) are items outside that range, with their own look (`tools/ditto/make_kurt_balls.py`) and the nearest Emerald ball's opening particles. The ball a Pokémon was caught in is kept in 3 spare bits (`kurtBall`, `PokemonSubstruct0`); `MON_DATA_POKEBALL` reads and writes the real item id as a u16 (Friend Ball sets friendship 200). Use `IS_BALL_ITEM`, never `<= LAST_BALL`. Rules and code: `src/ditto_balls.c`.
@@ -192,8 +192,14 @@ Johto's 230 maps and 34 tilesets were generated by `import_crystal.py` from `pre
 
 ## Red and the level curve
 
-- Red (Mt. Silver) is the last fight; beating him runs the credits (`DittoRedCredits`, `src/ditto_red.c`). A boss marked `verbatim` in `johto_trainer_teams.py` keeps its levels and moves exactly as written. Tests: `kred_*`.
+- Red (Mt. Silver) is the last fight; beating him runs the credits (`DittoRedCredits`, `src/ditto_red.c`). A boss marked `verbatim` in `johto_trainer_teams.py` keeps its species and moves exactly as written (no evolving, no swaps). Tests: `kred_*`.
 - `python3 tools/ditto/check_level_curve.py` (`--self-check`) estimates whether a player keeps up along the route and writes `docs/ditto/level_curve.md`; re-run it after tuning levels.
+
+## Bag and move sources
+
+- START sorts the open bag pocket. An item that does not fit goes to the item PC (`src/ditto_bag.c`; never key items or HMs): code that gives items calls `DittoGiveItem` / `DittoCanTakeItem`; a script with a bare `additem` calls `EventScript_DittoSayIfSentToPC` after it. Tests: `kbag_*`.
+- `python3 tools/ditto/check_moves.py` (`--self-check`, `--shops`, `--markdown` for `docs/ditto/moves.md`) lists where every move comes from and checks that each TM is sold in exactly one shop. Re-run it after changing a shop, tutor, TM or learnset. Tests: `kmtm_*`.
+- When the SaveBlock1 size changes, update the offsets in the test helpers (`kans.lua` `SB1_SIZE`, the pocket table in `kitm.lua`, `klft_berry.lua`).
 
 ## Late Hoenn and the mythicals
 
@@ -207,7 +213,7 @@ All nine are obtainable. First pick from each professor (`VAR_STARTER_MON`, `VAR
 
 ## Level cap and trade evolutions
 
-- Level cap: any of the player's Pokémon above the cap sometimes disobeys (`IsMonDisobedient`, `GetDittoLevelCap` in `src/battle_util.c`). The table `src/data/ditto_level_cap.h` is written by `python3 tools/ditto/gen_level_cap.py` from the trainer parties (next leader's strongest + 10, never falling); re-run it after re-tuning a leader and correct that gym's badge text. Off in link, Frontier, recorded and Safari battles and the Bug-Catching Contest. Tests start with it off; hook 18 (`DITTO_TEST_LEVEL_CAP`) turns it on.
+- Level cap: any of the player's Pokémon above the cap sometimes disobeys (`IsMonDisobedient`, `GetDittoLevelCap` in `src/battle_util.c`). The table `src/data/ditto_level_cap.h` is written by `python3 tools/ditto/gen_level_cap.py` from the trainer parties (next leader's strongest + 15, never falling); re-run it after re-tuning a leader and correct that gym's badge text. Off in link, Frontier, recorded and Safari battles and the Bug-Catching Contest. Tests start with it off; hook 18 (`DITTO_TEST_LEVEL_CAP`) turns it on.
 - Trade evolutions work without trading: Kadabra and Haunter at 42, Graveler and Machoke at 38, the rest by using the item like a stone. Those four appear evolved in wild tables and trainer parties only if `may_evolve(species, map)` in `tools/ditto/trade_evolutions.py` says the pre-evolution can be caught elsewhere at a suitable level; every content tool asks it.
 - A Mew or Deoxys script must use `seteventmon` or set the fateful-encounter mark, or that Pokémon always disobeys.
 
@@ -225,7 +231,7 @@ The route in [docs/ditto/route.md](docs/ditto/route.md) is wired up end to end w
 
 - Badges: Hoenn's are `FLAG_BADGE01_GET`–`08`; Kanto's and Johto's are `FLAG_BADGE_KANTO_n_GET` and `FLAG_BADGE_JOHTO_n_GET`. Route gates use the `FLAG_DITTO_*` flags. All reuse formerly unused flags.
 - Which badge each field move needs is set in one place, `include/constants/ditto_field_moves.h`.
-- HM10 Rock Climb: mark a wall with a line in `src/data/ditto_rock_climb_spots.h` or the metatile behaviour `MB_ROCK_CLIMB_WALL`. HM11 Dig: link two soft-ground spots with a line in `src/data/ditto_dig_spots.h`. Both files explain their format. The code is in `src/ditto_field_moves.c`.
+- HM10 Rock Climb (a spot may also start in water, as Articuno's ledge does): mark a wall with a line in `src/data/ditto_rock_climb_spots.h` or the metatile behaviour `MB_ROCK_CLIMB_WALL`. HM11 Dig: link two soft-ground spots with a line in `src/data/ditto_dig_spots.h`. Both files explain their format. The code is in `src/ditto_field_moves.c`.
 - Whirlpool, Rock Climb and Dig spots follow the no-HM-slave rule (HM in the bag, the badge, and a Pokémon that knows or could learn the move). The eight original HMs still need a Pokémon that knows the move.
 - Placeholders are marked `@ Project Ditto placeholder:` in their scripts. Grep for the marker to find what still needs real content.
 - The imports brought maps only, so every original roadblock and event in Kanto and Johto (Snorlax, the Saffron guards, Sudowoodo, the Ilex Forest Farfetch'd and so on) is missing. This is not intended: they all go back in with each region's content, faithful to the originals unless one conflicts with the new story.

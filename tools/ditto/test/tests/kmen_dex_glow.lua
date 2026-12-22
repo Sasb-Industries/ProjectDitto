@@ -2,6 +2,9 @@
 test(function()
     newgame()
     kmenNationalDex()
+    -- every region and Sevii page must have been visited to be on the screen
+    for _, f in ipairs({C.FLAG_KANTO_VISITED_PALLET_TOWN, C.FLAG_JOHTO_VISITED_NEW_BARK_TOWN, C.FLAG_KANTO_VISITED_ONE_ISLAND,
+            C.FLAG_KANTO_VISITED_FOUR_ISLAND, C.FLAG_KANTO_VISITED_SIX_ISLAND}) do setflag(f) end
     givemon(C.SPECIES_RATTATA, 5)
     warp(C.MAP_PALLET_TOWN, 9, 9); wait(60)
     kmenDexArea(19, 19)

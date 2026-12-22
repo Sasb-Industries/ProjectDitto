@@ -53,7 +53,19 @@ BOSSES = {
     # ---------------------------------------------------------------- the rival, first four fights
     # (three starter variants each; one under the stage's best ordinary trainer plus one)
     **{f"RIVAL1_{n}_{s}": dict(_RIVAL) for n in (1, 2, 3, 4) for s in ("CHIKORITA", "CYNDAQUIL", "TOTODILE")},
+    # The Goldenrod Underground fight comes during the takeover, so it sits in that band.
+    **{f"RIVAL1_4_{s}": dict(_RIVAL, base=("fixed", 69), shift=0) for s in ("CHIKORITA", "CYNDAQUIL", "TOTODILE")},
     # ---------------------------------------------------------------- Mt. Silver
-    # verbatim: no evolution (his PIKACHU stays one) and no move swaps.
-    "RED1": dict(base=("fixed", 100), ai=BEST_AI, bag=["FULL_RESTORE", "FULL_RESTORE"], verbatim=True),
+    # verbatim: no evolution (his PIKACHU stays one) and no move swaps. all_level: every Pokemon
+    # at that level. sets: species -> (held item, moves), replacing Crystal's (Sasha, 2026-12-21);
+    # chosen for the Gen 4 physical/special categories.
+    "RED1": dict(base=("fixed", 100), ai=BEST_AI, bag=["FULL_RESTORE", "FULL_RESTORE"], verbatim=True,
+                 all_level=True, sets={
+        "SPECIES_PIKACHU": ("ITEM_LIGHT_BALL", ["THUNDERBOLT", "VOLT_TACKLE", "IRON_TAIL", "BRICK_BREAK"]),
+        "SPECIES_ESPEON": ("ITEM_LUM_BERRY", ["PSYCHIC", "SHADOW_BALL", "CALM_MIND", "MORNING_SUN"]),
+        "SPECIES_SNORLAX": ("ITEM_LEFTOVERS", ["BODY_SLAM", "EARTHQUAKE", "CURSE", "REST"]),
+        "SPECIES_VENUSAUR": ("ITEM_MIRACLE_SEED", ["SLUDGE_BOMB", "GIGA_DRAIN", "EARTHQUAKE", "SLEEP_POWDER"]),
+        "SPECIES_CHARIZARD": ("ITEM_CHARCOAL", ["FLAMETHROWER", "DRAGON_CLAW", "EARTHQUAKE", "AERIAL_ACE"]),
+        "SPECIES_BLASTOISE": ("ITEM_MYSTIC_WATER", ["SURF", "ICE_BEAM", "EARTHQUAKE", "RAIN_DANCE"]),
+    }),
 }

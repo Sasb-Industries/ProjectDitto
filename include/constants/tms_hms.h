@@ -62,6 +62,10 @@
     F(DRAGON_BREATH) \
     F(HEADBUTT)
 
+// Project Ditto: TMs added after TM56, one block of item ids from ITEM_TM57.
+#define FOREACH_TM_LATE(F) \
+    F(NIGHTMARE)
+
 #define FOREACH_HM(F) \
     F(CUT) \
     F(FLY) \
@@ -78,6 +82,7 @@
 #define FOREACH_TMHM(F) \
     FOREACH_TM(F) \
     FOREACH_TM_JOHTO(F) \
+    FOREACH_TM_LATE(F) \
     FOREACH_HM(F)
 
 #endif

@@ -297,6 +297,7 @@ MauvilleCity_GameCorner_EventScript_BuyTMDoubleTeam::
 	updatecoinsbox 1, 1
 	playse SE_SHOP
 	msgbox MauvilleCity_GameCorner_Text_HereYouGo, MSGBOX_DEFAULT
+	call EventScript_DittoSayIfSentToPC @ Project Ditto
 	goto MauvilleCity_GameCorner_EventScript_ReturnToChooseTMPrize
 	end
 
@@ -310,6 +311,7 @@ MauvilleCity_GameCorner_EventScript_BuyTMPsychic::
 	updatecoinsbox 1, 1
 	playse SE_SHOP
 	msgbox MauvilleCity_GameCorner_Text_HereYouGo, MSGBOX_DEFAULT
+	call EventScript_DittoSayIfSentToPC @ Project Ditto
 	goto MauvilleCity_GameCorner_EventScript_ReturnToChooseTMPrize
 	end
 
@@ -323,6 +325,7 @@ MauvilleCity_GameCorner_EventScript_BuyTMFlamethrower::
 	updatecoinsbox 1, 1
 	playse SE_SHOP
 	msgbox MauvilleCity_GameCorner_Text_HereYouGo, MSGBOX_DEFAULT
+	call EventScript_DittoSayIfSentToPC @ Project Ditto
 	goto MauvilleCity_GameCorner_EventScript_ReturnToChooseTMPrize
 	end
 
@@ -336,6 +339,7 @@ MauvilleCity_GameCorner_EventScript_BuyTMThunderbolt::
 	updatecoinsbox 1, 1
 	playse SE_SHOP
 	msgbox MauvilleCity_GameCorner_Text_HereYouGo, MSGBOX_DEFAULT
+	call EventScript_DittoSayIfSentToPC @ Project Ditto
 	goto MauvilleCity_GameCorner_EventScript_ReturnToChooseTMPrize
 	end
 
@@ -349,6 +353,7 @@ MauvilleCity_GameCorner_EventScript_BuyTMIceBeam::
 	updatecoinsbox 1, 1
 	playse SE_SHOP
 	msgbox MauvilleCity_GameCorner_Text_HereYouGo, MSGBOX_DEFAULT
+	call EventScript_DittoSayIfSentToPC @ Project Ditto
 	goto MauvilleCity_GameCorner_EventScript_ReturnToChooseTMPrize
 	end
 

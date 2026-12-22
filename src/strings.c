@@ -349,6 +349,9 @@ const u8 gText_Var1AndYouWantedVar2[] = _("{STR_VAR_1}? And you wanted {STR_VAR_
 const u8 gText_Var1IsItThatllBeVar2[] = _("{STR_VAR_1}, is it?\nThat'll be ¥{STR_VAR_2}. Do you want it?");
 const u8 gText_YouWantedVar1ThatllBeVar2[] = _("You wanted {STR_VAR_1}?\nThat'll be ¥{STR_VAR_2}. Will that be okay?");
 const u8 gText_HereYouGoThankYou[] = _("Here you go!\nThank you very much.");
+// Project Ditto: NEW LINEs for Sasha's review (a purchase with no room in the BAG)
+const u8 gText_DittoHereYouGoPC[] = _("Your BAG is full, so I've sent\nit to your PC. Thank you!");
+const u8 gText_DittoPremierBallPC[] = _("I'll throw in a PREMIER BALL, too.\nI've sent it to your PC.{PAUSE_UNTIL_PRESS}");
 const u8 gText_ThankYouIllSendItHome[] = _("Thank you!\nI'll send it to your home PC.");
 const u8 gText_ThanksIllSendItHome[] = _("Thanks!\nI'll send it to your PC at home.");
 const u8 gText_YouDontHaveMoney[] = _("You don't have enough money.{PAUSE_UNTIL_PRESS}");

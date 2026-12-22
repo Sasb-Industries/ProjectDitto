@@ -1,4 +1,4 @@
--- Route 31: KENYA's (any Spearow's) delivery to the sleepy man, then the SPELL TAG.
+-- Route 31: KENYA's (any Spearow's) delivery to the sleepy man, then TM57 Nightmare.
 test(function()
     ja3Ready()
     clearparty()
@@ -18,9 +18,9 @@ test(function()
     advance(40)
     expect(flag(C.FLAG_JOHTO_STORY_GAVE_KENYA), "KENYA delivered")
     expect(ja1PartyCount() == 1, "the Spearow left the party")
-    expect(keBagCount(C.ITEM_SPELL_TAG) == 1 and flag(C.FLAG_JOHTO_A1_GOT_NIGHTMARE_TM), "SPELL TAG given")
+    expect(kitmCount("tmhm", C.ITEM_TM57) == 1 and flag(C.FLAG_JOHTO_A1_GOT_NIGHTMARE_TM), "TM57 Nightmare given")
     expect(talkto(17, 7), "talked once more")
     wait(120); shot("klft_mail_after")
     advance(30)
-    expect(keBagCount(C.ITEM_SPELL_TAG) == 1, "only once")
+    expect(kitmCount("tmhm", C.ITEM_TM57) == 1, "only once")
 end)

@@ -120,6 +120,7 @@ static bool32 GetSectionBox(u8, mapsec_u16_t, u16 *, u16 *, u16 *, u16 *);
 static mapsec_u16_t GetRegionMapSectionId(u8, u8);
 static u8 MapSpeciesTimes(const struct WildPokemonHeader *, u16);
 static u8 GetRegionOfMap(u8, u8);
+static u8 GetNextShownRegion(s32);
 static void CreateAreaLabelSprites(void);
 static bool8 MonListHasSpecies(const struct WildPokemonInfo *, u16, u16);
 static void DoAreaGlow(void);
@@ -367,6 +368,24 @@ static void FindMapsWithMon(u16 species)
                 sPokedexAreaScreen->timeMask = AREA_TIME_ALL;
         }
     }
+}
+
+// The next region in a direction that the screen may show: one the player has been to, or
+// stands in. The shown region itself when there is no other.
+static u8 GetNextShownRegion(s32 step)
+{
+    s32 count = DittoGetNumRegionMaps();
+    s32 region = sPokedexAreaScreen->region;
+    s32 i;
+
+    for (i = 1; i < count; i++)
+    {
+        s32 next = (sPokedexAreaScreen->region + step * i + count * i) % count;
+
+        if (next == sPokedexAreaScreen->playerRegion || DittoIsRegionMapVisited(next))
+            return next;
+    }
+    return region;
 }
 
 static u8 GetRegionOfMap(u8 group, u8 num)
@@ -858,11 +877,10 @@ static void Task_HandlePokedexAreaScreenInput(u8 taskId)
             gTasks[taskId].data[1] = 2;
             PlaySE(SE_DEX_PAGE);
         }
-        else if (JOY_NEW(DPAD_UP | DPAD_DOWN))
+        else if (JOY_NEW(DPAD_UP | DPAD_DOWN)
+              && GetNextShownRegion(1) != sPokedexAreaScreen->region)
         {
-            u8 count = DittoGetNumRegionMaps();
-
-            sPokedexAreaScreen->region = (sPokedexAreaScreen->region + (JOY_NEW(DPAD_UP) ? count - 1 : 1)) % count;
+            sPokedexAreaScreen->region = GetNextShownRegion(JOY_NEW(DPAD_UP) ? -1 : 1);
             gTasks[taskId].data[1] = 3;
             PlaySE(SE_DEX_PAGE);
         }
@@ -995,8 +1013,13 @@ static void CreateAreaLabelSprites(void)
         }
         else if (i == 3)
             frame = LABEL_HOENN + min(sPokedexAreaScreen->region, AREA_REGION_SEVII);
-        else
+        else if (GetNextShownRegion(1) != sPokedexAreaScreen->region)
             frame = LABEL_ARROWS;
+        else
+        {
+            sPokedexAreaScreen->labelSprites[i] = NULL; // one region only: no UP/DOWN sign
+            continue;
+        }
         spriteId = CreateSprite(&template, sPos[i][0], sPos[i][1], 0);
         sPokedexAreaScreen->labelSprites[i] = NULL;
         if (spriteId != MAX_SPRITES)

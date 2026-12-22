@@ -30,7 +30,7 @@ HEADERS = ["constants/flags.h", "constants/vars.h", "constants/items.h", "consta
            "constants/opponents.h"]
 
 
-CHAINS = ("ke2e_", "je2e_")  # files with these prefixes run one after another, in name order
+CHAINS = ("ke2e_", "je2e_", "he2e_")  # files with these prefixes run one after another, in name order
 
 
 @functools.lru_cache(maxsize=None)

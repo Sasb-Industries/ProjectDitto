@@ -64,7 +64,7 @@ The HM rules in design.md apply to all of these.
 | Rock Climb (HM10, new) | Dragon's Den, with the eighth Johto badge | A cliff path into Victory Road |
 | Dig (HM11, new as an HM) | Diglett's Cave, on the Kanto return | The buried path into eastern Hoenn |
 | Dive | Hoenn return, Mossdeep | As in Emerald |
-| Moonlight (not an HM) | Natural learners, plus a tutor at Mt. Moon | Never a story gate. In for now; **for the group** |
+| Moonlight (not an HM) | Natural learners, plus a tutor at Mt. Moon | Never a story gate (confirmed 2026-12-22) |
 
 - Flash and Strength leave early Hoenn. A reachability search found that nothing on the path to Norman needs Flash, Strength or Cut; only the two regrowing rocks on Route 111 at (18,101) and (19,100) need Rock Smash. The Rusturf Tunnel scene, which hands over Strength in Emerald, needs a different reward.
 - Rock Climb scales marked cliff faces. It is a Gen 4 move and the second named exception to the Gen 1–3 rule, after the Fairy type.
@@ -116,7 +116,7 @@ Rule: where the original games had a real in-game way to earn one, keep it. Tick
 - FireRed's roaming beast in Kanto is dropped.
 - Jirachi must not be missable or obscure: a key item lists the seven wishes with a hint for each, a quest-giver introduces it early in Hoenn, and no wish expires.
 - Navel Rock stays on the map, reserved. Decide its occupant when the 386 checker shows which species need a home; otherwise it is a candidate for a post-game challenge.
-- Mew depends on Moonlight. If the group drops Moonlight, Mew's door needs rethinking.
+- Mew depends on Moonlight (both confirmed 2026-12-22).
 
 ## Level cap
 

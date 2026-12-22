@@ -1,7 +1,6 @@
 @ Hand-written (Project Ditto, Johto area 3): Goldenrod Dept. Store 5F.
-@ - Clerk: Crystal sold TM Thunderpunch/Fire Punch/Ice Punch (no TMs in Gen 3: dropped) and, once the player
-@   had them, TM Headbutt and TM Rock Smash (Rock Smash is HM06 here, so not sold). The shop is open
-@   only for TM56 (Headbutt), and only after the player has it.
+@ - Clerk: Crystal sold the three punches (no TMs in Gen 3), Headbutt and Rock Smash. Here he sells
+@   Goldenrod's share of the TMs, one shop per TM (design.md).
 @ - Sunday lady: Crystal's weekly Return/Frustration TM from the lead Pokémon's friendship, off Sundays she is gone.
 @ - Carrie's Mystery Gift is cut from this game (a new line stands in).
 @ - Mike trades his Machop for an Abra, through Emerald's in-game trade.
@@ -20,11 +19,10 @@ GoldenrodDeptStore5F_OnTransition_Sunday:
 	clearflag FLAG_JOHTO_HIDE_GOLDENROD_DEPT_STORE_5F_HAPPINESS_EVENT_LADY
 	end
 
+@ Project Ditto: one shop sells each TM (design.md, "TMs"): Goldenrod's list.
 GoldenrodDeptStore5F_ClerkScript::
 	lock
 	faceplayer
-	checkitem ITEM_TM56
-	goto_if_eq VAR_RESULT, FALSE, GoldenrodDeptStore5F_Clerk_NothingToSell
 	message gText_HowMayIServeYou
 	waitmessage
 	pokemart GoldenrodDeptStore5F_Items
@@ -32,20 +30,21 @@ GoldenrodDeptStore5F_ClerkScript::
 	release
 	end
 
-GoldenrodDeptStore5F_Clerk_NothingToSell::
-	@ Project Ditto: NEW LINE for Sasha's review (stands in for Crystal's TMs this game has no item for)
-	msgbox GoldenrodDeptStore5F_Text_NothingToSell, MSGBOX_DEFAULT
-	release
-	end
-
 	.align 2
 GoldenrodDeptStore5F_Items:
+	.2byte ITEM_TM13
+	.2byte ITEM_TM21
+	.2byte ITEM_TM24
+	.2byte ITEM_TM27
+	.2byte ITEM_TM35
+	.2byte ITEM_TM47
+	.2byte ITEM_TM51
+	.2byte ITEM_TM52
+	.2byte ITEM_TM53
+	.2byte ITEM_TM54
+	.2byte ITEM_TM55
 	.2byte ITEM_TM56
 	pokemartlistend
-
-GoldenrodDeptStore5F_Text_NothingToSell:
-	.string "Sorry, the TMs we had in stock are all\n"
-	.string "gone.$"
 
 GoldenrodDeptStore5F_Mike::
 	lock

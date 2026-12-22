@@ -250,7 +250,11 @@ class Data:
             self.sources.append(Source(sp, kind, mid, level, self.maps.leg(mid), **kw))
 
     def item(self, it, mid, how, choice=None):
-        self.item_sources[it].append((self.maps.leg(mid), self.maps.name[mid], how, choice))
+        name = self.maps.name[mid]
+        leg = self.maps.leg(mid)
+        if name == "PewterCity_Museum_1F" and it in ITEM_CHOICES["Mt. Moon fossil"]:
+            leg = max(leg, 4)  # only after the Indigo league
+        self.item_sources[it].append((leg, name, how, choice))
 
     def scan_wild(self):
         d = json.loads(read("src/data/wild_encounters.json"))
@@ -384,7 +388,9 @@ class Data:
                     self.item(b["item"], mid, "hidden")
         for name, items in ITEM_CHOICES.items():
             for it in items:
-                self.item_sources[it] = [(l, m, h, name) for l, m, h, _ in self.item_sources.get(it, [])]
+                # the choice binds only Mt. Moon; Pewter's museum hands over the other one after Indigo
+                self.item_sources[it] = [(l, m, h, name if m.startswith("MtMoon") else None)
+                                         for l, m, h, _ in self.item_sources.get(it, [])]
         for it, (sp, lab) in FOSSILS.items():
             gifts = [s for s in self.sources if s.species == sp and self.maps.name[s.mid] == lab
                      and s.kind == "gift"]
@@ -760,7 +766,7 @@ def self_check(r):
     check("Hoenn's first starter is a choice", all(s.choice for s in r.d.sources if s.kind == "starter"))
     check("all nine starters obtainable", all(st[x] == "obtainable" for x in ("BULBASAUR", "CHARMANDER", "SQUIRTLE",
           "CHIKORITA", "CYNDAQUIL", "TOTODILE", "TREECKO", "TORCHIC", "MUDKIP")))
-    check("Dome/Helix from Mt Moon is a choice", st["OMANYTE"] == "decided" and st["KABUTO"] == "decided")
+    check("both Mt. Moon fossils: one there, the other from Pewter after Indigo", st["OMANYTE"] == "obtainable" and st["KABUTO"] == "obtainable")
     check("Aerodactyl from Old Amber", st["AERODACTYL"] == "obtainable")
     check("Alakazam evolves by level", st["ALAKAZAM"] == "obtainable")
     check("Abra obtainable", st["ABRA"] == "obtainable")

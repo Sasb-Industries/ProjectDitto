@@ -1603,6 +1603,12 @@ static const u8 sTM56Desc[] = _(
     "May make the foe\n"
     "flinch.");
 
+// Project Ditto: NEW LINE for Sasha's review
+static const u8 sTM57Desc[] = _(
+    "A sleeping foe\n"
+    "is hurt every\n"
+    "turn by dreams.");
+
 static const u8 sSquirtBottleDesc[] = _(
     "A bottle used for\n"
     "watering plants.");

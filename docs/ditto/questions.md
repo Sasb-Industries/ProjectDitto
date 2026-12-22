@@ -12,14 +12,12 @@ Questions 29–57 and 60 were answered on 2026-12-21, except those below; the an
 
 
 **Group decisions Sasha offered to answer (2026-12-22):**
-69. Egg incubator (affects the save, so before a real playthrough): how many eggs, and how they hatch. Pick: six, by walking.
-70. Fairy moves. Gen 3 has no attacking Fairy move. Pick: add Moonblast, Dazzling Gleam, Play Rough, Fairy Wind and Draining Kiss, and nothing else from later games.
-71. The rest of Gen 6's type changes: Clefairy, Jigglypuff, Togepi, Snubbull, Marill, Mr. Mime, Ralts and Mawile become Fairy; Steel no longer resists Ghost and Dark. Pick: all, as the real games did.
-72. Moonlight and Mew: a Pokémon that knows Moonlight, used at night at a marked spot, makes Mirage Island solid, and Mew waits there. Pick: yes.
-73. Changing a Pokémon's nature or IVs. Pick: not in 1.0.
-74. Trading and battling between two copies of the game. Pick: not in 1.0; those counters stay closed.
-75. Trainer Tower and Navel Rock. Pick: Trainer Tower as FireRed's timed challenge if it fits, otherwise after 1.0; Navel Rock stays closed for 1.0.
 76. The game's name at 1.0.
-77. Who else helps, and with what (testing, art, music).
+
+75. Trainer Tower (Sasha did not comment on this half). Pick: FireRed's timed challenge if it fits.
+79. Navel Rock. Pick: Ho-Oh and Lugia stay in Johto; decide after the legendaries have been played.
+
+80. Moves after the physical/special split: Mudkip's and Totodile's Water moves and Bulbasaur's Razor Leaf now use their weaker attack stat, as in the real Gen 4 games. Pick: leave them, as in Gen 4.
+81. Every commit shows Sasha's Gmail address in a public repository. Pick: use GitHub's private address from now on; old commits only change if the history is rewritten.
 
 **To read, not a yes or no:** every new line of dialogue is marked `NEW LINE for Sasha's review` in the map scripts and item descriptions.

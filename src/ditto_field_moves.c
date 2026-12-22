@@ -34,6 +34,8 @@
 #include "constants/maps.h"
 #include "constants/moves.h"
 #include "constants/species.h"
+#include "sprite.h"
+#include "constants/songs.h"
 
 struct FieldMoveReplacement
 {
@@ -200,10 +202,28 @@ void DittoHeadbuttTree(void)
 
 #include "data/ditto_rock_climb_spots.h"
 
-static bool32 IsRockClimbLanding(s16 x, s16 y)
+// Whether the wall tile (x, y) belongs to a run that is climbed out of the water.
+static bool32 IsWaterRockClimb(s16 x, s16 y)
+{
+    u32 i;
+
+    for (i = 0; i < ARRAY_COUNT(sRockClimbSpots); i++)
+    {
+        const struct RockClimbSpot *spot = &sRockClimbSpots[i];
+
+        if (spot->fromWater
+         && spot->mapGroup == gSaveBlock1Ptr->location.mapGroup
+         && spot->mapNum == gSaveBlock1Ptr->location.mapNum
+         && x == spot->x + MAP_OFFSET && y == spot->y + MAP_OFFSET)
+            return TRUE;
+    }
+    return FALSE;
+}
+
+static bool32 IsRockClimbLanding(s16 x, s16 y, bool32 water)
 {
     return MapGridGetCollisionAt(x, y) == 0
-        && !MetatileBehavior_IsSurfableWaterOrUnderwater(MapGridGetMetatileBehaviorAt(x, y))
+        && (water || !MetatileBehavior_IsSurfableWaterOrUnderwater(MapGridGetMetatileBehaviorAt(x, y)))
         && GetObjectEventIdByXY(x, y) == OBJECT_EVENTS_COUNT;
 }
 
@@ -249,7 +269,8 @@ static u32 GetRockClimbWallLength(s16 x, s16 y, u8 direction)
 // Called when the player presses A facing (x, y). TRUE if that is a wall to offer Rock Climb at.
 bool32 DittoIsRockClimbWallInFront(s16 x, s16 y, u8 direction)
 {
-    if (TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_SURFING | PLAYER_AVATAR_FLAG_UNDERWATER))
+    if (TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_UNDERWATER)
+     || (TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_SURFING) && !IsWaterRockClimb(x, y)))
         return FALSE;
     return GetRockClimbWallLength(x, y, direction) != 0;
 }
@@ -262,13 +283,16 @@ static u32 GetRockClimbSteps(void)
     u8 direction = GetPlayerFacingDirection();
     u32 length;
 
-    if (TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_SURFING | PLAYER_AVATAR_FLAG_UNDERWATER))
+    if (TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_UNDERWATER))
         return 0;
     GetXYCoordsOneStepInFrontOfPlayer(&x, &y);
+    if (TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_SURFING) && !IsWaterRockClimb(x, y))
+        return 0;
     length = GetRockClimbWallLength(x, y, direction);
     if (length == 0)
         return 0;
-    if (!IsRockClimbLanding(x + gDirectionToVectors[direction].x * (s32)length, y + gDirectionToVectors[direction].y * (s32)length))
+    if (!IsRockClimbLanding(x + gDirectionToVectors[direction].x * (s32)length, y + gDirectionToVectors[direction].y * (s32)length,
+                            IsWaterRockClimb(x, y)))
         return 0;
     return length + 1;
 }
@@ -293,6 +317,13 @@ static void Task_RockClimb(u8 taskId)
         return;
     if (tSteps == 0)
     {
+        // Climbed down into the water: back onto the surfing Pokemon.
+        if (MetatileBehavior_IsSurfableWaterOrUnderwater(player->currentMetatileBehavior))
+        {
+            SetPlayerAvatarTransitionFlags(PLAYER_AVATAR_FLAG_SURFING);
+            Overworld_ClearSavedMusic();
+            Overworld_ChangeMusicTo(MUS_SURF);
+        }
         DestroyTask(taskId);
         ScriptContext_Enable();
         return;
@@ -309,6 +340,14 @@ void DittoStartRockClimb(void)
 
     gTasks[taskId].tDirection = GetPlayerFacingDirection();
     gTasks[taskId].tSteps = GetRockClimbSteps();
+    // Climbing out of the water: leave the surfing Pokemon first.
+    if (TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_SURFING))
+    {
+        DestroySprite(&gSprites[gObjectEvents[gPlayerAvatar.objectEventId].fieldEffectSpriteId]);
+        SetPlayerAvatarTransitionFlags(PLAYER_AVATAR_FLAG_ON_FOOT);
+        Overworld_ClearSavedMusic();
+        Overworld_ChangeMusicToDefault();
+    }
 }
 
 #undef tDirection

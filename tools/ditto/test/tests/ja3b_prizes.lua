@@ -20,11 +20,19 @@ test(function()
     ja3bRetire("ja3b_p3")
     expect(keBagCount(C.ITEM_SITRUS_BERRY) == 1, "3rd: SITRUS BERRY")
 
-    -- 1st with a full PACK: held, then handed over by the officer the same day
+    -- 1st with a full PACK and room in the PC: sent there
     kclkAdvance(24)
     ja3bEnter()
     ja3bCatchOne()
     ja3bContestants({}); ja3bFillItems()
+    ja3bRetire("ja3b_topc")
+    expect(kbagPCCount(C.ITEM_SUN_STONE) == 1 and not flag(C.FLAG_JOHTO_STORY_BUG_CONTEST_PRIZE_SUN), "SUN STONE sent to the PC")
+
+    -- 1st with a full PACK and a full PC: held, then handed over by the officer the same day
+    kclkAdvance(24)
+    ja3bEnter()
+    ja3bCatchOne()
+    ja3bContestants({}); ja3bFillItems(); kbagFillPC(C.ITEM_ETHER)
     local seen = ja3bRetire("ja3b_held")
     expect(keBagCount(C.ITEM_SUN_STONE) == 0 and flag(C.FLAG_JOHTO_STORY_BUG_CONTEST_PRIZE_SUN), "SUN STONE held")
     expect(seen:find("full", 1, true) ~= nil, "told the PACK is full")
