@@ -39,15 +39,16 @@ function kstrAnswer(yes, tag)
     wait(60)
 end
 
--- Stands below SILVER (local id 3, who wanders) and talks to him until he answers.
-function kstrFindSilver()
-    for _ = 1, 8 do
-        local x, y = ka1Object(3)
-        warp(C.MAP_DRAGONS_DEN_B1F, x, y + 1)
-        local nx, ny = ka1Object(3)
+-- Stands below a wandering NPC (local id) and faces them.
+function kstrFind(mapConst, id)
+    for _ = 1, 10 do
+        local x, y = ka1Object(id)
+        warp(mapConst, x, y + 1)
+        local nx, ny = ka1Object(id)
         if nx == x and ny == y then face(KEY.UP); return end
     end
 end
+function kstrFindSilver() kstrFind(C.MAP_DRAGONS_DEN_B1F, 3) end
 
 -- Clears the rest of a gift: every later YES/NO (the nickname) is answered NO.
 function kstrFinish(tag)
@@ -151,4 +152,71 @@ function kstrJohtoRun(tag, choice, eggSpecies, thirdSpecies, full)
     face(KEY.UP); interact(); wait(60); shot(tag .. "_elm_after"); dismiss()
     expect(full or kstrCount() == n + 2, tag .. ": each once")
     shot(tag .. "_lab")
+end
+
+-- Hoenn after the league. choice: VAR_STARTER_MON (0 Treecko, 1 Torchic, 2 Mudkip).
+-- dexState 1 is what the Hall of Fame leaves (the National Dex upgrade plays on entering the lab).
+function kstrHoennStart(choice, dexState)
+    newgame()
+    givemon(C.SPECIES_MEWTWO, 100, C.MOVE_PSYCHIC)
+    setflag(C.FLAG_SYS_POKEMON_GET)
+    setflag(C.FLAG_SYS_POKEDEX_GET)
+    setflag(C.FLAG_SYS_GAME_CLEAR)
+    setvar(C.VAR_STARTER_MON, choice)
+    setvar(C.VAR_BIRCH_LAB_STATE, 5)
+    setvar(C.VAR_PETALBURG_GYM_STATE, 8)
+    repel()
+    -- state 1 starts Littleroot's post-league scene as soon as it is set
+    setvar(C.VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, dexState or 3)
+end
+
+local LAB = "MAP_LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB"
+function kstrHoennRun(tag, choice, eggSpecies, thirdSpecies, full, dexState)
+    kstrHoennStart(choice, dexState)
+    local lab = C.MAP_LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB
+    if full then kstrFillParty() end
+    if full == "boxes" then kstrFillBoxes() end
+    local n = kstrCount()
+    if dexState == 1 then
+        -- the rival takes the player into the lab and BIRCH upgrades the POKeDEX
+        local calm = 0
+        for _ = 1, 400 do
+            if at(lab) and hascontrol() then calm = calm + 1 else calm = 0 end
+            if calm >= 4 then break end
+            hold(KEY.B, 4); wait(30)
+        end
+        shot(tag .. "_scene_end")
+        expect(var(C.VAR_DEX_UPGRADE_JOHTO_STARTER_STATE) == 2 and hascontrol(), tag .. ": the dex upgrade played")
+    else
+        warp(lab, 6, 11); wait(60)
+    end
+    shot(tag .. "_lab")
+    kstrFind(lab, 3)
+    kstrAnswer(false, tag .. "_egg_offer"); kstrFinish()
+    expect(kstrCount() == n and not flag(C.FLAG_JOHTO_STORY_HOENN_RIVAL_EGG), tag .. ": NO keeps the offer")
+    warp(C.MAP_LITTLEROOT_TOWN, 10, 12)
+    kstrFind(lab, 3)
+    kstrAnswer(true); kstrFinish(tag .. "_egg_yes")
+    if full == "boxes" then expect(not flag(C.FLAG_JOHTO_STORY_HOENN_RIVAL_EGG), tag .. ": no room, offer open") end
+    kstrFind(lab, 2)
+    kstrAnswer(false, tag .. "_birch_offer"); kstrFinish()
+    expect(not flag(C.FLAG_JOHTO_STORY_HOENN_THIRD_STARTER), tag .. ": NO to Birch keeps it")
+    face(KEY.UP)
+    kstrAnswer(true); kstrFinish(tag .. "_birch_yes")
+    if full == "boxes" then
+        expect(not flag(C.FLAG_JOHTO_STORY_HOENN_THIRD_STARTER) and not flag(C.FLAG_JOHTO_STORY_HOENN_RIVAL_EGG), tag .. ": no room, nothing given")
+        kstrFillBoxes(true)
+        face(KEY.UP); kstrAnswer(true); kstrFinish()
+        kstrFind(lab, 3); kstrAnswer(true); kstrFinish()
+    end
+    local egg, third
+    if full == "boxes" then third, egg = kstrBox(1), kstrBox(2)
+    elseif full then egg, third = kstrBox(1), kstrBox(2)
+    else egg, third = kstrMon(n + 1), kstrMon(n + 2) end
+    expect(egg and egg.egg and egg.species == eggSpecies, tag .. ": the right egg (" .. tostring(egg and egg.species) .. ")")
+    expect(third and third.species == thirdSpecies and not third.egg, tag .. ": the third (" .. tostring(third and third.species) .. ")")
+    expect(flag(C.FLAG_JOHTO_STORY_HOENN_RIVAL_EGG) and flag(C.FLAG_JOHTO_STORY_HOENN_THIRD_STARTER), tag .. ": flags")
+    kstrFind(lab, 3); interact(); wait(90); shot(tag .. "_rival_after"); dismiss()
+    kstrFind(lab, 2); interact(); wait(90); shot(tag .. "_birch_after"); dismiss()
+    expect(full or kstrCount() == n + 2, tag .. ": each once")
 end
