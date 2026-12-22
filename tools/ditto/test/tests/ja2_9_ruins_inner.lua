@@ -1,10 +1,15 @@
--- Inner Chamber: the "strange presence" scene runs on the first visit (the puzzles that normally lead here are not
--- built), sets the flag the scientist outside waits for, and shows the tourist fisherman outside; not again.
+-- Inner Chamber: nothing happens before a puzzle is solved; after one, the "strange presence" scene runs once, sets the flag
+-- the scientist outside waits for and shows the tourist fisherman outside.
 test(function()
     ja2Start()
     ja2BeatMost()
     kclkSet(2, 12)
     expect(not flag(C.FLAG_JOHTO_A2_MADE_UNOWN_APPEAR), "not met yet")
+    warp(C.MAP_RUINS_OF_ALPH_INNER_CHAMBER, 10, 12)
+    wait(120)
+    expect(hascontrol() and not flag(C.FLAG_JOHTO_A2_MADE_UNOWN_APPEAR), "no scene before a puzzle is solved")
+    setflag(C.FLAG_JOHTO_A2_SOLVED_KABUTO_PUZZLE)
+    warp(C.MAP_RUINS_OF_ALPH_OUTSIDE, 12, 18)
     warp(C.MAP_RUINS_OF_ALPH_INNER_CHAMBER, 10, 12)
     wait(60)
     local t = ja2ReadAll(4)
