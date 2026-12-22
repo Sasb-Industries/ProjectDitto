@@ -29,6 +29,31 @@ SilphCo_2F_EventScript_Door2::
 	goto SilphCo_EventScript_DoorOpened
 	end
 
+
+@ FireRed's one-time ThunderWave tutor (Emerald's tutor system; texts in data/scripts/ditto_kanto_tutors.inc).
+SilphCo_2F_EventScript_ThunderWaveTutor::
+	lock
+	faceplayer
+	goto_if_set FLAG_KANTO_TUTOR_THUNDER_WAVE, SilphCo_2F_EventScript_ThunderWaveTutor_Taught
+	msgbox DittoKanto_Tutor_Text_ThunderWaveTeach, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, SilphCo_2F_EventScript_ThunderWaveTutor_Declined
+	call MoveTutor_EventScript_CanOnlyBeLearnedOnce
+	goto_if_eq VAR_RESULT, NO, SilphCo_2F_EventScript_ThunderWaveTutor_Declined
+	msgbox DittoKanto_Tutor_Text_ThunderWaveWhichMon, MSGBOX_DEFAULT
+	setvar VAR_0x8005, TUTOR_MOVE_THUNDER_WAVE
+	call MoveTutor_EventScript_OpenPartyMenu
+	goto_if_eq VAR_RESULT, 0, SilphCo_2F_EventScript_ThunderWaveTutor_Declined
+	setflag FLAG_KANTO_TUTOR_THUNDER_WAVE
+SilphCo_2F_EventScript_ThunderWaveTutor_Taught::
+	msgbox DittoKanto_Tutor_Text_ThunderWaveTaught, MSGBOX_DEFAULT
+	release
+	end
+
+SilphCo_2F_EventScript_ThunderWaveTutor_Declined::
+	msgbox DittoKanto_Tutor_Text_ThunderWaveDeclined, MSGBOX_DEFAULT
+	release
+	end
+
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for SilphCo_2F, translated by tools/ditto/import_frlg_events.py.
 @ FireRed map scripts not ported (story state): MAP_SCRIPT_ON_LOAD SilphCo_2F_OnLoad
@@ -51,11 +76,6 @@ SilphCo_2F_EventScript_Grunt1::
 SilphCo_2F_EventScript_Connor::
 	trainerbattle_single TRAINER_KANTO_SCIENTIST_CONNOR, SilphCo_2F_Text_ConnorIntro, SilphCo_2F_Text_ConnorDefeat
 	msgbox SilphCo_2F_Text_ConnorPostBattle, MSGBOX_AUTOCLOSE
-	end
-
-@ Project Ditto placeholder: needs hand script (move tutor: special ChooseMonForMoveTutor; FireRed SilphCo_2F_EventScript_ThunderWaveTutor)
-SilphCo_2F_EventScript_ThunderWaveTutor::
-	msgbox SilphCo_2F_Text_ThunderWaveTeach_Placeholder, MSGBOX_NPC
 	end
 
 SilphCo_2F_EventScript_FloorSign::
@@ -107,10 +127,6 @@ SilphCo_2F_Text_ConnorDefeat:
 SilphCo_2F_Text_ConnorPostBattle:
 	.string "I work for both SILPH and TEAM\n"
 	.string "ROCKET.$"
-
-SilphCo_2F_Text_ThunderWaveTeach_Placeholder:
-	.string "Eeek!\n"
-	.string "No! Stop! Help!$"
 
 SilphCo_2F_Text_FloorSign:
 	.string "SILPH CO. HEAD OFFICE\n"

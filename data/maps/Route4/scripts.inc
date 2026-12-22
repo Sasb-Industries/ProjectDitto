@@ -1,3 +1,52 @@
+
+@ FireRed's one-time MegaPunch tutor (Emerald's tutor system; texts in data/scripts/ditto_kanto_tutors.inc).
+Route4_EventScript_MegaPunchTutor::
+	lock
+	faceplayer
+	goto_if_set FLAG_KANTO_TUTOR_MEGA_PUNCH, Route4_EventScript_MegaPunchTutor_Taught
+	msgbox DittoKanto_Tutor_Text_MegaPunchTeach, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Route4_EventScript_MegaPunchTutor_Declined
+	call MoveTutor_EventScript_CanOnlyBeLearnedOnce
+	goto_if_eq VAR_RESULT, NO, Route4_EventScript_MegaPunchTutor_Declined
+	msgbox DittoKanto_Tutor_Text_MegaPunchWhichMon, MSGBOX_DEFAULT
+	setvar VAR_0x8005, TUTOR_MOVE_MEGA_PUNCH
+	call MoveTutor_EventScript_OpenPartyMenu
+	goto_if_eq VAR_RESULT, 0, Route4_EventScript_MegaPunchTutor_Declined
+	setflag FLAG_KANTO_TUTOR_MEGA_PUNCH
+Route4_EventScript_MegaPunchTutor_Taught::
+	msgbox DittoKanto_Tutor_Text_MegaPunchTaught, MSGBOX_DEFAULT
+	release
+	end
+
+Route4_EventScript_MegaPunchTutor_Declined::
+	msgbox DittoKanto_Tutor_Text_MegaPunchDeclined, MSGBOX_DEFAULT
+	release
+	end
+
+@ FireRed's one-time MegaKick tutor (Emerald's tutor system; texts in data/scripts/ditto_kanto_tutors.inc).
+Route4_EventScript_MegaKickTutor::
+	lock
+	faceplayer
+	goto_if_set FLAG_KANTO_TUTOR_MEGA_KICK, Route4_EventScript_MegaKickTutor_Taught
+	msgbox DittoKanto_Tutor_Text_MegaKickTeach, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Route4_EventScript_MegaKickTutor_Declined
+	call MoveTutor_EventScript_CanOnlyBeLearnedOnce
+	goto_if_eq VAR_RESULT, NO, Route4_EventScript_MegaKickTutor_Declined
+	msgbox DittoKanto_Tutor_Text_MegaKickWhichMon, MSGBOX_DEFAULT
+	setvar VAR_0x8005, TUTOR_MOVE_MEGA_KICK
+	call MoveTutor_EventScript_OpenPartyMenu
+	goto_if_eq VAR_RESULT, 0, Route4_EventScript_MegaKickTutor_Declined
+	setflag FLAG_KANTO_TUTOR_MEGA_KICK
+Route4_EventScript_MegaKickTutor_Taught::
+	msgbox DittoKanto_Tutor_Text_MegaKickTaught, MSGBOX_DEFAULT
+	release
+	end
+
+Route4_EventScript_MegaKickTutor_Declined::
+	msgbox DittoKanto_Tutor_Text_MegaKickDeclined, MSGBOX_DEFAULT
+	release
+	end
+
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for Route4, translated by tools/ditto/import_frlg_events.py.
 
@@ -22,16 +71,6 @@ Route4_EventScript_Boy::
 	faceplayer
 	msgbox Route4_Text_PeopleLikeAndRespectBrock
 	release
-	end
-
-@ Project Ditto placeholder: needs hand script (move tutor: special ChooseMonForMoveTutor; FireRed Route4_EventScript_MegaPunchTutor)
-Route4_EventScript_MegaPunchTutor::
-	msgbox Route4_Text_MegaPunchTeach_Placeholder, MSGBOX_NPC
-	end
-
-@ Project Ditto placeholder: needs hand script (move tutor: special ChooseMonForMoveTutor; FireRed Route4_EventScript_MegaKickTutor)
-Route4_EventScript_MegaKickTutor::
-	msgbox Route4_Text_MegaKickTeach_Placeholder, MSGBOX_NPC
 	end
 
 Route4_EventScript_MtMoonSign::
@@ -65,12 +104,6 @@ Route4_Text_PeopleLikeAndRespectBrock:
 	.string "People like and respect him.\p"
 	.string "I want to become a GYM LEADER\n"
 	.string "like him.$"
-
-Route4_Text_MegaPunchTeach_Placeholder:
-	.string "A punch of roaring ferocity!$"
-
-Route4_Text_MegaKickTeach_Placeholder:
-	.string "A kick of brutal ferocity!$"
 
 Route4_Text_MtMoonEntrance:
 	.string "MT. MOON\n"

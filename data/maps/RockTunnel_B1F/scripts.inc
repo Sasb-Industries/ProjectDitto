@@ -1,3 +1,28 @@
+
+@ FireRed's one-time RockSlide tutor (Emerald's tutor system; texts in data/scripts/ditto_kanto_tutors.inc).
+RockTunnel_B1F_EventScript_RockSlideTutor::
+	lock
+	faceplayer
+	goto_if_set FLAG_KANTO_TUTOR_ROCK_SLIDE, RockTunnel_B1F_EventScript_RockSlideTutor_Taught
+	msgbox DittoKanto_Tutor_Text_RockSlideTeach, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, RockTunnel_B1F_EventScript_RockSlideTutor_Declined
+	call MoveTutor_EventScript_CanOnlyBeLearnedOnce
+	goto_if_eq VAR_RESULT, NO, RockTunnel_B1F_EventScript_RockSlideTutor_Declined
+	msgbox DittoKanto_Tutor_Text_RockSlideWhichMon, MSGBOX_DEFAULT
+	setvar VAR_0x8005, TUTOR_MOVE_ROCK_SLIDE
+	call MoveTutor_EventScript_OpenPartyMenu
+	goto_if_eq VAR_RESULT, 0, RockTunnel_B1F_EventScript_RockSlideTutor_Declined
+	setflag FLAG_KANTO_TUTOR_ROCK_SLIDE
+RockTunnel_B1F_EventScript_RockSlideTutor_Taught::
+	msgbox DittoKanto_Tutor_Text_RockSlideTaught, MSGBOX_DEFAULT
+	release
+	end
+
+RockTunnel_B1F_EventScript_RockSlideTutor_Declined::
+	msgbox DittoKanto_Tutor_Text_RockSlideDeclined, MSGBOX_DEFAULT
+	release
+	end
+
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for RockTunnel_B1F, translated by tools/ditto/import_frlg_events.py.
 
@@ -42,11 +67,6 @@ RockTunnel_B1F_EventScript_Martha::
 RockTunnel_B1F_EventScript_Winston::
 	trainerbattle_single TRAINER_KANTO_POKEMANIAC_WINSTON, RockTunnel_B1F_Text_WinstonIntro, RockTunnel_B1F_Text_WinstonDefeat
 	msgbox RockTunnel_B1F_Text_WinstonPostBattle, MSGBOX_AUTOCLOSE
-	end
-
-@ Project Ditto placeholder: needs hand script (move tutor: special ChooseMonForMoveTutor; FireRed RockTunnel_B1F_EventScript_RockSlideTutor)
-RockTunnel_B1F_EventScript_RockSlideTutor::
-	msgbox RockTunnel_B1F_Text_RockSlideTeach_Placeholder, MSGBOX_NPC
 	end
 
 RockTunnel_B1F_EventScript_ItemRevive::
@@ -151,8 +171,4 @@ RockTunnel_B1F_Text_WinstonDefeat:
 RockTunnel_B1F_Text_WinstonPostBattle:
 	.string "I'm an artist, not a fighter.\n"
 	.string "I'll go home to draw.$"
-
-RockTunnel_B1F_Text_RockSlideTeach_Placeholder:
-	.string "When you're up on a rocky mountain\n"
-	.string "like this, rockslides are a threat.$"
 @ END ditto:import_frlg_events

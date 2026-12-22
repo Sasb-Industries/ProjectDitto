@@ -140,6 +140,7 @@
 #define FLAG_KANTO_STORY_TRADE_ESPHERE                  KANTO_STORY_FLAG(372)  // FireRed's FLAG_DID_ESPHERE_TRADE
 #define FLAG_KANTO_STORY_TRADE_TANGENY                  KANTO_STORY_FLAG(373)  // FireRed's FLAG_DID_TANGENY_TRADE
 #define FLAG_KANTO_STORY_TRADE_SEELOR                   KANTO_STORY_FLAG(374)  // FireRed's FLAG_DID_SEELOR_TRADE
+#define FLAG_KANTO_STORY_TUTOR_MIMIC            KANTO_STORY_FLAG(375)  // FireRed's FLAG_TUTOR_MIMIC (not in the generated flags)
 
 // Saved vars, from the 64 at DITTO_VARS_START. Kanto's hand scripts own the first 32.
 // ---- Shared (0-3) ----

@@ -1,3 +1,57 @@
+
+@ The Copycat: with a POKe DOLL, FireRed's one-time MIMIC tutor (the doll is taken); without
+@ one, FireRed's mimicry. Texts in data/scripts/ditto_kanto_tutors.inc.
+SaffronCity_CopycatsHouse_2F_EventScript_Copycat::
+	lock
+	faceplayer
+	checkitem ITEM_POKE_DOLL
+	goto_if_eq VAR_RESULT, TRUE, SaffronCity_CopycatsHouse_2F_EventScript_Copycat_Tutor
+	checkplayergender
+	call_if_eq VAR_RESULT, MALE, SaffronCity_CopycatsHouse_2F_EventScript_Copycat_HobbyMale
+	call_if_eq VAR_RESULT, FEMALE, SaffronCity_CopycatsHouse_2F_EventScript_Copycat_HobbyFemale
+	release
+	end
+
+SaffronCity_CopycatsHouse_2F_EventScript_Copycat_HobbyMale::
+	msgbox DittoKanto_Tutor_Text_MimickingFavoriteHobbyMale, MSGBOX_DEFAULT
+	return
+
+SaffronCity_CopycatsHouse_2F_EventScript_Copycat_HobbyFemale::
+	msgbox DittoKanto_Tutor_Text_MimickingFavoriteHobbyFemale, MSGBOX_DEFAULT
+	return
+
+SaffronCity_CopycatsHouse_2F_EventScript_Copycat_Tutor::
+	goto_if_set FLAG_KANTO_STORY_TUTOR_MIMIC, SaffronCity_CopycatsHouse_2F_EventScript_Copycat_Taught
+	msgbox DittoKanto_Tutor_Text_MimicTeach, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, SaffronCity_CopycatsHouse_2F_EventScript_Copycat_Declined
+	call MoveTutor_EventScript_CanOnlyBeLearnedOnce
+	goto_if_eq VAR_RESULT, NO, SaffronCity_CopycatsHouse_2F_EventScript_Copycat_Declined
+	msgbox DittoKanto_Tutor_Text_MimicWhichMon, MSGBOX_DEFAULT
+	setvar VAR_0x8005, TUTOR_MOVE_MIMIC
+	call MoveTutor_EventScript_OpenPartyMenu
+	goto_if_eq VAR_RESULT, 0, SaffronCity_CopycatsHouse_2F_EventScript_Copycat_Declined
+	removeitem ITEM_POKE_DOLL
+	setflag FLAG_KANTO_STORY_TUTOR_MIMIC
+SaffronCity_CopycatsHouse_2F_EventScript_Copycat_Taught::
+	checkplayergender
+	call_if_eq VAR_RESULT, MALE, SaffronCity_CopycatsHouse_2F_EventScript_Copycat_TaughtMale
+	call_if_eq VAR_RESULT, FEMALE, SaffronCity_CopycatsHouse_2F_EventScript_Copycat_TaughtFemale
+	release
+	end
+
+SaffronCity_CopycatsHouse_2F_EventScript_Copycat_TaughtMale::
+	msgbox DittoKanto_Tutor_Text_MimicTaughtMale, MSGBOX_DEFAULT
+	return
+
+SaffronCity_CopycatsHouse_2F_EventScript_Copycat_TaughtFemale::
+	msgbox DittoKanto_Tutor_Text_MimicTaughtFemale, MSGBOX_DEFAULT
+	return
+
+SaffronCity_CopycatsHouse_2F_EventScript_Copycat_Declined::
+	msgbox DittoKanto_Tutor_Text_MimicDeclined, MSGBOX_DEFAULT
+	release
+	end
+
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for SaffronCity_CopycatsHouse_2F, translated by tools/ditto/import_frlg_events.py.
 
@@ -20,11 +74,6 @@ SaffronCity_CopycatsHouse_2F_EventScript_Doll::
 	release
 	end
 
-@ Project Ditto placeholder: needs hand script (move tutor: special ChooseMonForMoveTutor; FireRed SaffronCity_CopycatsHouse_2F_EventScript_Copycat)
-SaffronCity_CopycatsHouse_2F_EventScript_Copycat::
-	msgbox SaffronCity_CopycatsHouse_2F_Text_MimicTeach_Placeholder, MSGBOX_NPC
-	end
-
 SaffronCity_CopycatsHouse_2F_EventScript_Computer::
 	msgbox SaffronCity_CopycatsHouse_2F_Text_MySecrets, MSGBOX_SIGN
 	end
@@ -41,10 +90,6 @@ SaffronCity_CopycatsHouse_2F_Text_Doduo:
 SaffronCity_CopycatsHouse_2F_Text_RareMonOnlyDoll:
 	.string "This is a rare POKéMON!\n"
 	.string "Huh? It's only a doll!$"
-
-SaffronCity_CopycatsHouse_2F_Text_MimicTeach_Placeholder:
-	.string "Oh wow!\n"
-	.string "A POKé DOLL!$"
 
 SaffronCity_CopycatsHouse_2F_Text_MySecrets:
 	.string "…\p"

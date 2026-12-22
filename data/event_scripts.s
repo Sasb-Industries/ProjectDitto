@@ -593,6 +593,7 @@ gStdScripts_End::
 	.include "data/scripts/new_game.inc"
 	.include "data/scripts/ditto_kanto_events.inc"
 	.include "data/scripts/ditto_kanto_trades.inc"
+	.include "data/scripts/ditto_kanto_tutors.inc"
 	.include "data/scripts/ditto_clock.inc"
 	.include "data/scripts/ditto_johto_events.inc"
 	.include "data/scripts/ditto_johto_fruit_trees.inc"

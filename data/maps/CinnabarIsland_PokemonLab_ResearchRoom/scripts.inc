@@ -1,13 +1,33 @@
+
+@ FireRed's one-time Metronome tutor (Emerald's tutor system; texts in data/scripts/ditto_kanto_tutors.inc).
+CinnabarIsland_PokemonLab_ResearchRoom_EventScript_MetronomeTutor::
+	lock
+	faceplayer
+	goto_if_set FLAG_KANTO_TUTOR_METRONOME, CinnabarIsland_PokemonLab_ResearchRoom_EventScript_MetronomeTutor_Taught
+	msgbox DittoKanto_Tutor_Text_MetronomeTeach, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, CinnabarIsland_PokemonLab_ResearchRoom_EventScript_MetronomeTutor_Declined
+	call MoveTutor_EventScript_CanOnlyBeLearnedOnce
+	goto_if_eq VAR_RESULT, NO, CinnabarIsland_PokemonLab_ResearchRoom_EventScript_MetronomeTutor_Declined
+	msgbox DittoKanto_Tutor_Text_MetronomeWhichMon, MSGBOX_DEFAULT
+	setvar VAR_0x8005, TUTOR_MOVE_METRONOME
+	call MoveTutor_EventScript_OpenPartyMenu
+	goto_if_eq VAR_RESULT, 0, CinnabarIsland_PokemonLab_ResearchRoom_EventScript_MetronomeTutor_Declined
+	setflag FLAG_KANTO_TUTOR_METRONOME
+CinnabarIsland_PokemonLab_ResearchRoom_EventScript_MetronomeTutor_Taught::
+	msgbox DittoKanto_Tutor_Text_MetronomeTaught, MSGBOX_DEFAULT
+	release
+	end
+
+CinnabarIsland_PokemonLab_ResearchRoom_EventScript_MetronomeTutor_Declined::
+	msgbox DittoKanto_Tutor_Text_MetronomeDeclined, MSGBOX_DEFAULT
+	release
+	end
+
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for CinnabarIsland_PokemonLab_ResearchRoom, translated by tools/ditto/import_frlg_events.py.
 
 CinnabarIsland_PokemonLab_ResearchRoom_MapScripts::
 	.byte 0
-
-@ Project Ditto placeholder: needs hand script (move tutor: special ChooseMonForMoveTutor; FireRed CinnabarIsland_PokemonLab_ResearchRoom_EventScript_MetronomeTutor)
-CinnabarIsland_PokemonLab_ResearchRoom_EventScript_MetronomeTutor::
-	msgbox CinnabarIsland_PokemonLab_ResearchRoom_Text_MetronomeTeach_Placeholder, MSGBOX_NPC
-	end
 
 CinnabarIsland_PokemonLab_ResearchRoom_EventScript_Scientist::
 	msgbox CinnabarIsland_PokemonLab_ResearchRoom_Text_EeveeCanEvolveIntroThreeMons, MSGBOX_NPC
@@ -20,10 +40,6 @@ CinnabarIsland_PokemonLab_ResearchRoom_EventScript_AmberPipe::
 CinnabarIsland_PokemonLab_ResearchRoom_EventScript_Computer::
 	msgbox CinnabarIsland_PokemonLab_ResearchRoom_Text_LegendaryBirdEmail, MSGBOX_SIGN
 	end
-
-CinnabarIsland_PokemonLab_ResearchRoom_Text_MetronomeTeach_Placeholder:
-	.string "Tch-tch-tch!\n"
-	.string "I'll teach you a nifty move.$"
 
 CinnabarIsland_PokemonLab_ResearchRoom_Text_EeveeCanEvolveIntroThreeMons:
 	.string "EEVEE can evolve into one of three\n"
