@@ -85,6 +85,7 @@ from PIL import Image
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import kanto_levels  # noqa: E402
 import kanto_trainer_teams  # noqa: E402
+from trade_evolutions import original_method  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[2]
 TAG = "ditto:import_frlg_trainers"
@@ -268,6 +269,7 @@ class Dex:
         parts = re.split(r"\[(SPECIES_\w+)\]\s*=", ev_text)
         for src, body in zip(parts[1::2], parts[2::2]):
             for kind, p, t in re.findall(r"\{(EVO_\w+),\s*(\w+),\s*(SPECIES_\w+)\}", body):
+                kind, p = original_method(src, kind, p)  # Project Ditto
                 self.evos[src].append((kind, p, t))
                 self.prevo.setdefault(t, src)
 
