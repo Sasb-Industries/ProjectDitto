@@ -236,4 +236,5 @@ u16 DittoIncubatorTakeOut(void)
 // Where the tests find these in SaveBlock1, so that appending to the struct moves nothing by hand.
 const u32 gDittoTestRoute5StepsOffset = offsetof(struct SaveBlock1, route5Daycare.steps);
 const u32 gDittoTestIncubatorOffset = offsetof(struct SaveBlock1, incubator);
+const u32 gDittoTestStepCounterOffset = offsetof(struct SaveBlock1, daycare.stepCounter);
 #endif

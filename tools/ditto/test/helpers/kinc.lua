@@ -35,16 +35,18 @@ function kincSetCycles(p, n)
 end
 
 -- A new game with one strong Pokemon, standing in a Center in front of its incubator.
-function kincReady(mapConst, johto)
+function kincReady(mapConst, johto, kanto)
     newgame()
     setflag(C.FLAG_SYS_POKEMON_GET)
     givemon(C.SPECIES_MEWTWO, 100, C.MOVE_PSYCHIC)
     repel()
-    kincGoTo(mapConst, johto)
+    kincGoTo(mapConst, johto, kanto)
 end
 
-function kincGoTo(mapConst, johto)
-    if johto then
+function kincGoTo(mapConst, johto, kanto)
+    if kanto then
+        warp(mapConst, 11, 7); face(KEY.RIGHT)
+    elseif johto then
         warp(mapConst, 9, 3); face(KEY.DOWN)
     else
         warp(mapConst, 12, 7); face(KEY.RIGHT)
@@ -109,7 +111,7 @@ end
 
 -- From an egg's wording: "Take out this EGG?" answered YES.
 function kincTakeOut()
-    wait(150); hold(KEY.A, 4); wait(200) -- on to the question
+    wait(300); hold(KEY.A, 4); wait(200) -- on to the question
     hold(KEY.A, 4); wait(120) -- YES
 end
 
@@ -134,4 +136,43 @@ function kincWalk(n)
         if i % 16 == 0 then wait(2) end
     end
     return n
+end
+
+-- Turns party slot i into an egg with `cycles` left (the egg bits, in both places, and the checksum).
+local MISC = {3,2,3,2,1,1, 3,2,3,2,1,1, 3,2,3,2,1,1, 0,0,0,0,0,0}
+function kincMakeEgg(i, cycles)
+    local p = kincMon(i)
+    local pid = emu:read32(p)
+    local key = pid ~ emu:read32(p + 4)
+    local a = p + 32 + MISC[pid % 24 + 1] * 12 + 4
+    local old = emu:read32(a) ~ key
+    local new = old | 0x40000000
+    emu:write16(p + 28, (emu:read16(p + 28) + (new >> 16) - (old >> 16)) & 0xFFFF)
+    emu:write32(a, new ~ key)
+    emu:write8(p + 19, emu:read8(p + 19) | 4)
+    kincSetCycles(p, cycles)
+end
+
+-- Gives an egg of `species` to a party with room.
+function kincEgg(species, cycles)
+    givemon(species, 5, C.MOVE_TACKLE)
+    kincMakeEgg(kincParty(), cycles)
+end
+
+-- Empties the last party slot.
+function kincDropLast()
+    local n = kincParty()
+    for i = 0, 96, 4 do emu:write32(kincMon(n) + i, 0) end
+    emu:write8(sym("gPlayerPartyCount"), n - 1)
+end
+
+-- Puts party slot i (the last one) straight into incubator slot `slot`: for set-ups only.
+function kincStash(slot)
+    kincPlace(slot, kincParty()); kincDropLast()
+end
+
+-- Makes the next step the one that counts an egg cycle.
+function kincTickSoon() emu:write8(emu:read32(SYM.gSaveBlock1Ptr) + emu:read32(sym("gDittoTestStepCounterOffset")), 254) end
+function kincStep(key)
+    step(key); wait(10)
 end
