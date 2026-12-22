@@ -8,6 +8,9 @@ void CompareSeedotSize(void);
 void GetHeracrossSizeRecordInfo(void);
 void CompareHeracrossSize(void);
 
+void GetMagikarpSizeRecordInfo(void);
+void CompareMagikarpSize(void);
+
 void InitLotadSizeRecord(void);
 void GetLotadSizeRecordInfo(void);
 void CompareLotadSize(void);

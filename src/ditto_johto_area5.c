@@ -103,6 +103,18 @@ void DittoManiaCheckShuckle(void)
         gSpecialVar_Result = SHUCKIE_HAPPY;
         return;
     }
+    // Crystal's CheckCurPartyMonFainted: something else must be able to battle.
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        if (i != slot && GetMonData(&gPlayerParty[i], MON_DATA_SPECIES) != SPECIES_NONE
+         && !GetMonData(&gPlayerParty[i], MON_DATA_IS_EGG) && GetMonData(&gPlayerParty[i], MON_DATA_HP) != 0)
+            break;
+    }
+    if (i == PARTY_SIZE)
+    {
+        gSpecialVar_Result = SHUCKIE_FAINTED;
+        return;
+    }
     for (i = slot; i < PARTY_SIZE - 1; i++)
         gPlayerParty[i] = gPlayerParty[i + 1];
     ZeroMonData(&gPlayerParty[PARTY_SIZE - 1]);

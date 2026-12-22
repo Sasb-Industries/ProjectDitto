@@ -10027,6 +10027,8 @@ static void Cmd_handleballthrow(void)
             odds *= 2;
         if (gBattleMons[gBattlerTarget].status1 & (STATUS1_POISON | STATUS1_BURN | STATUS1_PARALYSIS | STATUS1_TOXIC_POISON))
             odds = (odds * 15) / 10;
+        if (odds == 0) // Project Ditto: a HEAVY BALL's lowered catch rate can get here; the shakes divide by it
+            odds = 1;
 
         if (gLastUsedItem != ITEM_SAFARI_BALL)
         {

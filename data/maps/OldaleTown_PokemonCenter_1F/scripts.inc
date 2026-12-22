@@ -49,14 +49,16 @@ OldaleTown_PokemonCenter_1F_Text_PokemonCentersAreGreat:
 	.string "as you like, and it's all for free.\l"
 	.string "You never have to worry!$"
 
+@ Project Ditto: NEW LINE for Sasha's review
 OldaleTown_PokemonCenter_1F_Text_WirelessClubNotAvailable:
-	.string "The POKéMON WIRELESS CLUB on\n"
+	.string "The POKéMON CABLE CLUB on\n"
 	.string "the second floor was built recently.\p"
 	.string "But they say they're still making\n"
 	.string "adjustments.$"
 
+@ Project Ditto: NEW LINE for Sasha's review
 OldaleTown_PokemonCenter_1F_Text_TradedInWirelessClub:
-	.string "The POKéMON WIRELESS CLUB on\n"
+	.string "The POKéMON CABLE CLUB on\n"
 	.string "the second floor was built recently.\p"
 	.string "I traded POKéMON right away.$"
 

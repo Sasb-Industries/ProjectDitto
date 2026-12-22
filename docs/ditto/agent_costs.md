@@ -7,8 +7,8 @@ Written by `tools/ditto/lead/agent_cost.py`; re-run it after every batch, do not
 | 2026-12-19 | $21.81 | $73.67 | 23% |
 | 2026-12-20 | $49.62 | $189.74 | 21% |
 | 2026-12-21 | $37.42 | $84.76 | 31% |
-| 2026-12-22 | $62.33 | $210.77 | 23% |
-| **All** | $171.18 | $558.94 | 23% |
+| 2026-12-22 | $66.39 | $217.15 | 23% |
+| **All** | $175.24 | $565.31 | 24% |
 
 | Who | Model | Calls | Cost |
 |---|---|---|---|
@@ -16,10 +16,10 @@ Written by `tools/ditto/lead/agent_cost.py`; re-run it after every batch, do not
 | Agents | haiku-5-5 | 5 | $0.01 |
 | Agents | opus-5-5 | 2112 | $143.95 |
 | Agents | sonnet-5-5 | 4824 | $187.54 |
-| Agents | sonnet-5-6 | 4385 | $210.77 |
+| Agents | sonnet-5-6 | 4504 | $217.15 |
 | Lead | fable-5-2 | 538 | $101.53 |
 | Lead | opus-5-5 | 167 | $13.61 |
-| Lead | opus-5-6 | 462 | $56.04 |
+| Lead | opus-5-6 | 498 | $60.10 |
 
 | Started | Agent | Model | Calls | Cost | Id |
 |---|---|---|---|---|---|
@@ -148,3 +148,6 @@ Written by `tools/ditto/lead/agent_cost.py`; re-run it after every batch, do not
 | 2026-12-22 15:58 | Kanto's Safari Game | sonnet-5-6 | 58 | $2.73 | a54204c82 |
 | 2026-12-22 15:58 | Playable build without test aids | sonnet-5-6 | 57 | $3.27 | aedeb11ff |
 | 2026-12-22 16:41 | Check learnsets and trainer moves | sonnet-5-6 | 36 | $1.23 | ad945860a |
+| 2026-12-22 17:29 | Finish the last loose ends | sonnet-5-6 | 50 | $3.03 | a9fb984a6 |
+| 2026-12-22 17:29 | Review our engine code for bugs | sonnet-5-6 | 36 | $2.00 | a6d961dbb |
+| 2026-12-22 17:35 | Review the rest of the engine code | sonnet-5-6 | 33 | $1.34 | a8836cf4d |

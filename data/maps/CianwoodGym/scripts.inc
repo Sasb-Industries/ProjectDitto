@@ -109,11 +109,10 @@ CianwoodGym_Text_ChuckLoss:
 	.string "How about that! You're worthy of\n"
 	.string "STORMBADGE!$"
 
+@ Project Ditto: NEW LINE for Sasha's review
 CianwoodGym_Text_ExplainBadge:
 	.string "STORMBADGE makes all POKéMON up to L78\n"
 	.string "obey, even traded ones.\p"
-	.string "It also lets your POKéMON use FLY when\n"
-	.string "you're not in a battle.\p"
 	.string "Here, take this too!$"
 
 CianwoodGym_Text_ExplainTM:

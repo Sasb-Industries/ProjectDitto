@@ -135,21 +135,23 @@ function control()
 end
 
 -- Marks trainers as already beaten so they do not stop the player, e.g.
--- beaten("TRAINER_DOUGLAS", "TRAINER_KYLA"). Ids come from constants/opponents.h.
+-- beaten("TRAINER_DOUGLAS", "TRAINER_KYLA"). Ids come from constants/opponents*.h.
+-- Ids from 864 up keep their beaten flags in a second range (TRAINER_FLAG).
 local trainerIds = nil
 function beaten(...)
     if not trainerIds then
         trainerIds = {}
-        local f = io.open(OUT .. "/../../include/constants/opponents.h")
-        for line in f:lines() do
-            local n, v = line:match("^#define (TRAINER_[%w_]+)%s+(%d+)")
-            if n then trainerIds[n] = tonumber(v) end
+        for _, h in ipairs({"opponents", "opponents_kanto", "opponents_johto"}) do
+            for line in io.lines(OUT .. "/../../include/constants/" .. h .. ".h") do
+                local n, v = line:match("^#define (TRAINER_[%w_]+)%s+(%d+)")
+                if n then trainerIds[n] = tonumber(v) end
+            end
         end
-        f:close()
     end
     for _, name in ipairs({...}) do
         if not trainerIds[name] then error("no trainer " .. name) end
-        setflag(0x500 + trainerIds[name])
+        local id = trainerIds[name]
+        setflag(id < 864 and 0x500 + id or 0x960 + id - 864)
     end
 end
 

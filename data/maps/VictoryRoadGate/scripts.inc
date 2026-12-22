@@ -1,5 +1,5 @@
 
-@ Project Ditto placeholder: the guard between the gate's hall and the Route 26 door.
+@ Project Ditto: the guard between the gate's hall and the Route 26 door.
 @ He lets the player into Johto once all seven of Kanto's first badges are earned and
 @ HM07 WATERFALL is in the bag (the walk back from New Bark needs it; a Pokémon need
 @ not have learned it yet), then leaves for good (FLAG_DITTO_JOHTO_GATE_OPEN is his
@@ -41,14 +41,14 @@ VictoryRoadGate_Movement_JohtoGuardLeaves:
 	walk_down
 	step_end
 
-@ Project Ditto placeholder: keeps Route 28 and Mt. Silver shut until the Hoenn league is
+@ Project Ditto: keeps Route 28 and Mt. Silver shut until the Hoenn league is
 @ beaten (FLAG_SYS_GAME_CLEAR is his hide flag). He stands in the one-tile passage into
 @ the west room, so the Route 28 door cannot be reached past him.
 VictoryRoadGate_EventScript_MtSilverGuard::
 	msgbox VictoryRoadGate_Text_MtSilverClosed, MSGBOX_NPC
 	end
 
-@ Project Ditto placeholder: Crystal's north door to Victory Road is walled off.
+@ Project Ditto: Crystal's north door to Victory Road is walled off.
 VictoryRoadGate_EventScript_SealedPassage::
 	msgbox VictoryRoadGate_Text_SealedPassage, MSGBOX_SIGN
 	end

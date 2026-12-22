@@ -1,7 +1,6 @@
 
-@ Project Ditto placeholder: HM11 Dig is handed out here on the return through
-@ Kanto, once the player has Viridian's badge. The real scene comes with
-@ Kanto's content.
+@ Project Ditto: HM11 Dig is handed out here on the return through
+@ Kanto, once the player has Viridian's badge.
 DiglettsCave_SouthEntrance_EventScript_Digger::
 	lock
 	faceplayer

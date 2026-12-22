@@ -38,7 +38,12 @@ static void UpdatePerDay(struct Time *localTime)
     u16 *days = GetVarPointer(VAR_DAYS);
     u16 daysSince;
 
-    if (*days != localTime->days && *days <= localTime->days)
+    // Project Ditto: a clock set back must not freeze the days until the calendar catches up,
+    // so count on from the new day. (The stored day can be negative, so compare it signed.)
+    if ((s16)*days > localTime->days)
+        *days = localTime->days;
+
+    if ((s16)*days < localTime->days)
     {
         daysSince = localTime->days - *days;
         ClearDailyFlags();
@@ -66,10 +71,8 @@ static void UpdatePerMinute(struct Time *localTime)
     if (minutes != 0)
     {
         if (minutes >= 0)
-        {
             BerryTreeTimeUpdate(minutes);
-            gSaveBlock2Ptr->lastBerryTreeUpdate = *localTime;
-        }
+        gSaveBlock2Ptr->lastBerryTreeUpdate = *localTime; // Project Ditto: also after a clock set back
     }
 }
 

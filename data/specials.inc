@@ -630,3 +630,5 @@ gSpecials::
 	def_special EnterKantoSafariMode
 	def_special DittoTrainerTower @ Project Ditto: FireRed's Trainer Tower (VAR_0x8004 picks)
 	def_special DittoFindMoonlightSpot @ Project Ditto: MOONLIGHT
+	def_special GetMagikarpSizeRecordInfo @ Project Ditto: Route 12's Magikarp record
+	def_special CompareMagikarpSize

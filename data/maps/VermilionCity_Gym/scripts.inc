@@ -313,11 +313,11 @@ VermilionCity_Gym_Text_LtSurgePostBattle:
 	.string "But, it's useless against GROUND-\n"
 	.string "type POKéMON!$"
 
+@ Project Ditto: NEW LINE for Sasha's review
 VermilionCity_Gym_Text_ExplainThunderBadgeTakeThis:
-	.string "The THUNDERBADGE cranks up your\n"
-	.string "POKéMON's SPEED!\p"
-	.string "It also lets your POKéMON FLY\n"
-	.string "lightning-quick anytime, kid!\p"
+	.string "The THUNDERBADGE lets your\n"
+	.string "POKéMON FLY lightning-quick\l"
+	.string "anytime, kid!\p"
 	.string "You're special, kid!\n"
 	.string "Take this!$"
 

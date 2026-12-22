@@ -63,13 +63,13 @@ MahoganyGym_Text_PryceImpressed:
 MahoganyGym_Text_ReceivedGlacierBadge:
 	.string "{PLAYER} received GLACIERBADGE.$"
 
+@ Project Ditto: NEW LINE for Sasha's review
 MahoganyGym_Text_PryceGlacierBadgeSpeech:
-	.string "That BADGE will raise the SPECIAL stats\n"
-	.string "of POKéMON.\p"
-	.string "It also lets your POKéMON use\n"
-	.string "WHIRL-POOL to get across real\l"
+	.string "That BADGE lets your POKéMON use\n"
+	.string "WHIRLPOOL to get across real\l"
 	.string "whirlpools.\p"
-	.string "And this… This is a gift from me!$"
+	.string "And this…\n"
+	.string "This is a gift from me!$"
 
 MahoganyGym_Text_PryceIcyWindSpeech:
 	.string "That TM contains ICY WIND.\p"
