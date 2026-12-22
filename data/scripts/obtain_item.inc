@@ -52,7 +52,7 @@ EventScript_BufferBerriesPocket::
 EventScript_ObtainedItem::
 	message gText_ObtainedTheItem
 	waitfanfare
-	msgbox gText_PutItemInPocket, MSGBOX_DEFAULT
+	call EventScript_DittoPutAway
 	setvar VAR_RESULT, TRUE
 	return
 
@@ -120,7 +120,7 @@ EventScript_PickUpItem::
 	bufferitemnameplural STR_VAR_2, VAR_0x8004, VAR_0x8005
 	pyramid_getlocation
 	goto_if_eq VAR_RESULT, PYRAMID_LOCATION_FLOOR, EventScript_PutBattlePyramidItemInBag
-	msgbox gText_PutItemInPocket, MSGBOX_DEFAULT
+	call EventScript_DittoPutAway
 	return
 
 EventScript_PutBattlePyramidItemInBag::
@@ -178,7 +178,7 @@ EventScript_PutHiddenItemInPocket::
 	waitfanfare
 	bufferitemnameplural STR_VAR_2, VAR_0x8004, 1
 	copyvar VAR_0x8004, VAR_0x8008
-	msgbox gText_PutItemInPocket, MSGBOX_DEFAULT
+	call EventScript_DittoPutAway
 	special TryPutTreasureInvestigatorsOnAir
 	special SetHiddenItemFlag
 	releaseall
@@ -190,3 +190,23 @@ EventScript_NoRoomForHiddenItem::
 	setvar VAR_RESULT, 0
 	releaseall
 	end
+
+@ Project Ditto: "put away in the POCKET", or, if the bag had no room, "sent to the PC".
+@ Both leave VAR_RESULT FALSE. They must not touch VAR_0x8007: EventScript_ObtainItemMessage
+@ still tests it after they return.
+EventScript_DittoPutAway::
+	specialvar VAR_RESULT, DittoScriptItemWentToPC
+	goto_if_eq VAR_RESULT, TRUE, EventScript_DittoSaySentToPC
+	msgbox gText_PutItemInPocket, MSGBOX_DEFAULT
+	return
+
+@ For scripts that add an item without a "put away" message.
+EventScript_DittoSayIfSentToPC::
+	specialvar VAR_RESULT, DittoScriptItemWentToPC
+	goto_if_eq VAR_RESULT, TRUE, EventScript_DittoSaySentToPC
+	return
+
+EventScript_DittoSaySentToPC::
+	msgbox gText_DittoSentToPC, MSGBOX_DEFAULT
+	setvar VAR_RESULT, FALSE
+	return

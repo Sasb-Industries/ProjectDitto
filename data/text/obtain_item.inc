@@ -29,3 +29,8 @@ gText_NoRoomLeftForAnother::
 gText_TheDecorWasTransferredToThePC::
 	.string "The {STR_VAR_2} was transferred\n"
 	.string "to the PC.$"
+
+@ Project Ditto: NEW LINE for Sasha's review (no room in the BAG)
+gText_DittoSentToPC::
+	.string "The BAG is full.\n"
+	.string "It was sent to your PC.$"

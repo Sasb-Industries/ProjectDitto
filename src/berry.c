@@ -1,5 +1,6 @@
 #include "global.h"
 #include "berry.h"
+#include "ditto_bag.h"
 #include "event_data.h"
 #include "event_object_movement.h"
 #include "event_scripts.h"
@@ -1266,7 +1267,7 @@ void ObjectEventInteractionPickBerryTree(void)
     u8 id = GetObjectEventBerryTreeId(gSelectedObjectEvent);
     u8 berry = GetBerryTypeByBerryTreeId(id);
 
-    gSpecialVar_0x8004 = AddBagItem(BerryTypeToItemId(berry), GetBerryCountByBerryTreeId(id));
+    gSpecialVar_0x8004 = DittoGiveItem(BerryTypeToItemId(berry), GetBerryCountByBerryTreeId(id));
 }
 
 void ObjectEventInteractionRemoveBerryTree(void)

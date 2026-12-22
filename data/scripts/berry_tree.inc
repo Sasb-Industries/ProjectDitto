@@ -116,9 +116,17 @@ BerryTree_EventScript_PickBerry::
 	waitmessage
 	waitfanfare
 	waitbuttonpress
+	@ Project Ditto: says so if the berries had to go to the PC.
+	specialvar VAR_RESULT, DittoScriptItemWentToPC
+	goto_if_eq VAR_RESULT, TRUE, BerryTree_EventScript_BerrySentToPC
 	message BerryTree_Text_PutAwayBerry
 	waitmessage
 	waitbuttonpress
+	release
+	end
+
+BerryTree_EventScript_BerrySentToPC::
+	call EventScript_DittoSaySentToPC
 	release
 	end
 
