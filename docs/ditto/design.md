@@ -161,6 +161,7 @@ One Game Boy Advance game on the Emerald engine covering Hoenn, Kanto, the Sevii
 | Mew and Moonlight | As in route.md: Moonlight at night at the marked spot makes Mirage Island solid. (decided 2026-12-22) |
 | Natures and IVs | Cannot be changed. (decided 2026-12-22) |
 | Battles between players | In 1.0: two real Game Boy Advances (or SPs) with this game on cartridges, joined by the classic link cable. Both need the same version of this game; it does not link with the original games. All 386 stay obtainable without trading. (decided 2026-12-22) |
+| Trading between players | In 1.0, over the same cable as battles, as an optional extra. (decided 2026-12-22) |
 | Navel Rock | In 1.0, towards the end of the work; what is there is open: a Pokémon that needs a home, or a legendary whose current way of being caught is weak. (decided 2026-12-22) |
 | Weekday events | A reward for making the effort, never the only way to get a Pokémon. (decided 2026-12-22) |
 | Friday's Lapras | Perfect IVs in every stat and as many EVs as the game allows (510 in all: full HP and Sp. Atk). Ordinary Lapras stay available elsewhere (Silph Co.'s gift, rare in Icefall Cave). (decided 2026-12-22) |
@@ -187,7 +188,7 @@ Items marked "Resolved" were decided on 2026-12-19 and keep their numbers so old
 4. **Story.** The through-line is decided in outline (route.md). Still open: the scenes and dialogue, and the story gate for Strength.
 5. **Starters and mythicals.** Resolved; see route.md.
 6. **Legendaries and former version exclusives.** Legendaries resolved; see route.md. Still open: where former version exclusives live, what occupies Navel Rock, and which hidden Dig areas we add.
-7. **Link features.** Link battles: in (see Decided). Still open: trading over the cable.
+7. ~~**Link features.**~~ Decided 2026-12-22: battles and trading over the cable.
 8. **First milestone.** Resolved: the route skeleton. See "Build order" in Decided.
 9. **Name.** What the game is called at 1.0.
 10. **Who does what.** Code, maps, art, writing, music.
