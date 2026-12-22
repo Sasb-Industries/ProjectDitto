@@ -7,8 +7,8 @@ Written by `tools/ditto/lead/agent_cost.py`; re-run it after every batch, do not
 | 2026-12-19 | $21.81 | $73.67 | 23% |
 | 2026-12-20 | $49.62 | $189.74 | 21% |
 | 2026-12-21 | $37.42 | $84.76 | 31% |
-| 2026-12-22 | $66.39 | $217.15 | 23% |
-| **All** | $175.24 | $565.31 | 24% |
+| 2026-12-22 | $66.94 | $218.60 | 23% |
+| **All** | $175.79 | $566.76 | 24% |
 
 | Who | Model | Calls | Cost |
 |---|---|---|---|
@@ -16,10 +16,10 @@ Written by `tools/ditto/lead/agent_cost.py`; re-run it after every batch, do not
 | Agents | haiku-5-5 | 5 | $0.01 |
 | Agents | opus-5-5 | 2112 | $143.95 |
 | Agents | sonnet-5-5 | 4824 | $187.54 |
-| Agents | sonnet-5-6 | 4504 | $217.15 |
+| Agents | sonnet-5-6 | 4536 | $218.60 |
 | Lead | fable-5-2 | 538 | $101.53 |
 | Lead | opus-5-5 | 167 | $13.61 |
-| Lead | opus-5-6 | 498 | $60.10 |
+| Lead | opus-5-6 | 505 | $60.65 |
 
 | Started | Agent | Model | Calls | Cost | Id |
 |---|---|---|---|---|---|
@@ -151,3 +151,4 @@ Written by `tools/ditto/lead/agent_cost.py`; re-run it after every batch, do not
 | 2026-12-22 17:29 | Finish the last loose ends | sonnet-5-6 | 50 | $3.03 | a9fb984a6 |
 | 2026-12-22 17:29 | Review our engine code for bugs | sonnet-5-6 | 36 | $2.00 | a6d961dbb |
 | 2026-12-22 17:35 | Review the rest of the engine code | sonnet-5-6 | 33 | $1.34 | a8836cf4d |
+| 2026-12-22 18:17 | Play saves and blackouts during rides | sonnet-5-6 | 32 | $1.45 | a0e51cfaa |
