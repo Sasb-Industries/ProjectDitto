@@ -159,7 +159,7 @@ EcruteakGym_Text_MortyWin:
 	.string "All right. This BADGE is yours.$"
 
 EcruteakGym_Text_MortyBadge:
-	.string "By having FOG-BADGE, POKéMON up to L50\n"
+	.string "By having FOG-BADGE, POKéMON up to L76\n"
 	.string "will obey you.\p"
 	.string "Also, POKéMON that know SURF will be\n"
 	.string "able to use that move anytime.\p"

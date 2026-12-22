@@ -60,10 +60,11 @@ STEPS = [
 def strongest_levels():
     """{trainer constant: highest level in its party}."""
     parties, trainers = {}, {}
-    for suffix in ("", "_kanto", "_johto"):
+    for suffix in ("", "_kanto", "_johto", "_ditto"):  # _ditto: hand-made, listed in trainers.h
         text = (REPO / f"src/data/trainer_parties{suffix}.h").read_text()
         for m in re.finditer(r"\b(sParty_\w+)\[\] = \{(.*?)\n\};", text, re.S):
             parties[m[1]] = max(int(x) for x in re.findall(r"\.lvl = (\d+)", m[2]))
+    for suffix in ("", "_kanto", "_johto"):
         text = (REPO / f"src/data/trainers{suffix}.h").read_text()
         for m in re.finditer(r"\[(TRAINER_\w+)\] =\s*\{(.*?)\n    \}", text, re.S):
             party = re.search(r"\b(sParty_\w+)\b", m[2])
