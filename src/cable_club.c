@@ -54,8 +54,6 @@ static const u8 *const sTrainerCardColorNames[] = {
 };
 
 static void Task_LinkupStart(u8 taskId);
-static u16 LinkBattleType(u16 linkType);
-static void ApplyLinkLevelRule(void);
 static void Task_LinkupAwaitConnection(u8 taskId);
 static void Task_LinkupConfirmWhenReady(u8 taskId);
 static void Task_LinkupAwaitConfirmation(u8 taskId);
@@ -575,48 +573,6 @@ static bool8 TryLinkTimeout(u8 taskId)
     return FALSE;
 }
 
-// Project Ditto: the Colosseum's "Lv. 50" choice. The two sides must choose the
-// same, or the link types differ and it is "a different selection".
-static EWRAM_DATA bool8 sLinkLevel50 = FALSE;
-
-void DittoSetLinkLevelRule(void)
-{
-    sLinkLevel50 = gSpecialVar_0x8008;
-}
-
-static u16 LinkBattleType(u16 linkType)
-{
-    return sLinkLevel50 ? linkType + LINKTYPE_LEVEL_50 : linkType;
-}
-
-// Pokemon above Lv. 50 fight as Lv. 50. The party was saved on the way into the
-// Colosseum and is loaded again after the battle, so nothing is kept.
-static void ApplyLinkLevelRule(void)
-{
-    u32 i;
-
-    if (!sLinkLevel50)
-        return;
-
-    for (i = 0; i < PARTY_SIZE; i++)
-    {
-        struct Pokemon *mon = &gPlayerParty[i];
-        u16 species = GetMonData(mon, MON_DATA_SPECIES);
-        u32 exp;
-        u16 hp;
-
-        if (species == SPECIES_NONE || GetMonData(mon, MON_DATA_IS_EGG)
-         || GetMonData(mon, MON_DATA_LEVEL) <= 50)
-            continue;
-
-        exp = gExperienceTables[gSpeciesInfo[species].growthRate][50];
-        SetMonData(mon, MON_DATA_EXP, &exp);
-        CalculateMonStats(mon);
-        hp = GetMonData(mon, MON_DATA_MAX_HP);
-        SetMonData(mon, MON_DATA_HP, &hp);
-    }
-}
-
 // Project Ditto: which Pokemon Center counter the player is at (the scripts in
 // data/scripts/cable_club.inc move and open it differently).
 u16 GetDittoCableCounterStyle(void)
@@ -642,16 +598,16 @@ void TryBattleLinkup(void)
     {
     case USING_SINGLE_BATTLE:
         minPlayers = 2;
-        gLinkType = LinkBattleType(LINKTYPE_SINGLE_BATTLE);
+        gLinkType = LINKTYPE_SINGLE_BATTLE;
         break;
     case USING_DOUBLE_BATTLE:
         minPlayers = 2;
-        gLinkType = LinkBattleType(LINKTYPE_DOUBLE_BATTLE);
+        gLinkType = LINKTYPE_DOUBLE_BATTLE;
         break;
     case USING_MULTI_BATTLE:
         minPlayers = 4;
         maxPlayers = 4;
-        gLinkType = LinkBattleType(LINKTYPE_MULTI_BATTLE);
+        gLinkType = LINKTYPE_MULTI_BATTLE;
         break;
     case USING_BATTLE_TOWER:
         minPlayers = 2;
@@ -794,13 +750,13 @@ u8 CreateTask_ReestablishCableClubLink(void)
     switch (gSpecialVar_0x8004)
     {
     case USING_SINGLE_BATTLE:
-        gLinkType = LinkBattleType(LINKTYPE_SINGLE_BATTLE);
+        gLinkType = LINKTYPE_SINGLE_BATTLE;
         break;
     case USING_DOUBLE_BATTLE:
-        gLinkType = LinkBattleType(LINKTYPE_DOUBLE_BATTLE);
+        gLinkType = LINKTYPE_DOUBLE_BATTLE;
         break;
     case USING_MULTI_BATTLE:
-        gLinkType = LinkBattleType(LINKTYPE_MULTI_BATTLE);
+        gLinkType = LINKTYPE_MULTI_BATTLE;
         break;
     case USING_BATTLE_TOWER:
         if (gSaveBlock2Ptr->frontier.lvlMode == FRONTIER_LVL_50)
@@ -931,7 +887,6 @@ static void Task_StartWiredCableClubBattle(u8 taskId)
             PlayMapChosenOrBattleBGM(MUS_VS_TRAINER);
 
         SetLinkBattleTypeFlags(gSpecialVar_0x8004);
-        ApplyLinkLevelRule();
         CleanupOverworldWindowsAndTilemaps();
         gTrainerBattleOpponent_A = TRAINER_LINK_OPPONENT;
         SetMainCallback2(CB2_InitBattle);

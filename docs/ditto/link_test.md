@@ -8,7 +8,7 @@ You need: two Game Boy Advance or SP, the same game file on both, one GBA link c
 2. Both choose TRADE CENTER and save. The player with the small purple plug presses A to start.
 3. Sit on the two chairs. Trade one Pokémon each. Leave by the door.
 4. Turn both off and on. Check each has the other's Pokémon, with its nickname.
-5. Do a COLOSSEUM single battle at LV. 50 to the end. Then one at OPEN LEVEL.
+5. Do a COLOSSEUM single battle to the end, then a double battle. There is no level limit: check that each Pokémon shows its own level.
 6. Start another trade and pull the cable while the Pokémon are moving. Write down what each screen shows. Turn both off and on: each should still have its own Pokémon.
 7. If you have an old build of the game on one console: try to link. Both should say the other game doesn't match.
 
