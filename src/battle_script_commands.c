@@ -9921,12 +9921,9 @@ static void Cmd_removelightscreenreflect(void)
     gBattlescriptCurrInstr++;
 }
 
-// Kurt's balls are stored as a plain Poké Ball: the Pokémon data has room for ball ids 1-15 only.
 static void DittoSetCaughtMonBall(struct Pokemon *mon, u16 ball)
 {
-    u16 stored = DittoStoredBallItem(ball);
-
-    SetMonData(mon, MON_DATA_POKEBALL, &stored);
+    SetMonData(mon, MON_DATA_POKEBALL, &ball);
     DittoOnBallCatch(mon, ball);
 }
 

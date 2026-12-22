@@ -601,8 +601,10 @@ static u32 CopyWallyMonData(u8 monId, u8 *dst)
         size = 1;
         break;
     case REQUEST_POKEBALL_BATTLE:
-        dst[0] = GetMonData(&gPlayerParty[monId], MON_DATA_POKEBALL);
-        size = 1;
+        data16 = GetMonData(&gPlayerParty[monId], MON_DATA_POKEBALL);
+        dst[0] = data16;
+        dst[1] = data16 >> 8;
+        size = 2;
         break;
     case REQUEST_ALL_IVS_BATTLE:
         dst[0] = GetMonData(&gPlayerParty[monId], MON_DATA_HP_IV);
@@ -900,7 +902,10 @@ static void SetWallyMonData(u8 monId)
         SetMonData(&gPlayerParty[monId], MON_DATA_MET_GAME, &gBattleBufferA[gActiveBattler][3]);
         break;
     case REQUEST_POKEBALL_BATTLE:
-        SetMonData(&gPlayerParty[monId], MON_DATA_POKEBALL, &gBattleBufferA[gActiveBattler][3]);
+        {
+        u16 ball = gBattleBufferA[gActiveBattler][3] | (gBattleBufferA[gActiveBattler][4] << 8);
+        SetMonData(&gPlayerParty[monId], MON_DATA_POKEBALL, &ball);
+    }
         break;
     case REQUEST_ALL_IVS_BATTLE:
         SetMonData(&gPlayerParty[monId], MON_DATA_HP_IV, &gBattleBufferA[gActiveBattler][3]);

@@ -183,6 +183,6 @@ function kitmThrowBall(tag, species, level, fishing)
     shot(tag .. "_menu")
     hold(KEY.A, 4); wait(60)           -- USE
     shot(tag .. "_throw")
-    wait(500)
+    for i = 1, 25 do wait(20); shot(tag .. "_fly" .. string.format("%02d", i)) end
     shot(tag .. "_after")
 end
