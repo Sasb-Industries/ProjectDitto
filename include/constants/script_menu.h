@@ -148,6 +148,7 @@
 #define MULTI_JOHTO_DRAGON_QUIZ_3 154 // Project Ditto: Dragon Shrine quiz
 #define MULTI_JOHTO_DRAGON_QUIZ_4 155 // Project Ditto: Dragon Shrine quiz
 #define MULTI_JOHTO_DRAGON_QUIZ_5 156 // Project Ditto: Dragon Shrine quiz
+#define MULTI_JOHTO_COIN_TUTOR 157    // Project Ditto: Goldenrod's coin move tutor
 
 // Lilycove SS Tidal Multichoice Selections
 #define SSTIDAL_SELECTION_SLATEPORT        0

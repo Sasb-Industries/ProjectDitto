@@ -13,6 +13,7 @@ GoldenrodCity_MapScripts::
 	.byte 0
 
 GoldenrodCity_OnTransition::
+	call GoldenrodCity_EventScript_MoveTutorPresence
 	goto_if_set FLAG_JOHTO_STORY_MET_FLORIA, GoldenrodCity_EventScript_FloriaDone
 	clearflag FLAG_JOHTO_HIDE_FLORIA_AT_SUDOWOODO
 GoldenrodCity_EventScript_FloriaDone::
@@ -35,6 +36,137 @@ GoldenrodCity_EventScript_TakeoverOver::
 GoldenrodCity_EventScript_ScoutGone::
 	setflag FLAG_JOHTO_HIDE_GOLDENROD_CITY_ROCKET_SCOUT
 	end
+
+@ Crystal's coin move tutor: beside the GAME CORNER on Wednesdays and Saturdays, once a day, to a player with a
+@ COIN CASE who has beaten the league (here Indigo, FLAG_DITTO_INDIGO_CLEARED; Sasha, 2026-12-21).
+GoldenrodCity_EventScript_MoveTutorPresence::
+	setflag FLAG_JOHTO_HIDE_GOLDENROD_CITY_MOVE_TUTOR
+	goto_if_unset FLAG_DITTO_INDIGO_CLEARED, GoldenrodCity_EventScript_MoveTutorDone
+	goto_if_set FLAG_DITTO_COIN_TUTOR_TAUGHT_TODAY, GoldenrodCity_EventScript_MoveTutorDone
+	checkitem ITEM_COIN_CASE
+	goto_if_eq VAR_RESULT, FALSE, GoldenrodCity_EventScript_MoveTutorDone
+	getweekday
+	goto_if_eq VAR_RESULT, WEEKDAY_WEDNESDAY, GoldenrodCity_EventScript_MoveTutorHere
+	goto_if_ne VAR_RESULT, WEEKDAY_SATURDAY, GoldenrodCity_EventScript_MoveTutorDone
+GoldenrodCity_EventScript_MoveTutorHere::
+	clearflag FLAG_JOHTO_HIDE_GOLDENROD_CITY_MOVE_TUTOR
+GoldenrodCity_EventScript_MoveTutorDone::
+	return
+
+GoldenrodCity_MoveTutorScript::
+	lock
+	faceplayer
+	msgbox GoldenrodCity_Text_TutorAsk, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, GoldenrodCity_EventScript_TutorRefused
+	showcoinsbox 0, 0
+	msgbox GoldenrodCity_Text_TutorCost, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, GoldenrodCity_EventScript_TutorTooBad
+	checkcoins VAR_RESULT
+	goto_if_lt VAR_RESULT, 4000, GoldenrodCity_EventScript_TutorNoCoins
+	msgbox GoldenrodCity_Text_TutorWhich, MSGBOX_DEFAULT
+	multichoice 14, 2, MULTI_JOHTO_COIN_TUTOR, FALSE
+	setvar VAR_0x8005, TUTOR_MOVE_COIN_FLAMETHROWER
+	goto_if_eq VAR_RESULT, 0, GoldenrodCity_EventScript_TutorTeach
+	setvar VAR_0x8005, TUTOR_MOVE_COIN_THUNDERBOLT
+	goto_if_eq VAR_RESULT, 1, GoldenrodCity_EventScript_TutorTeach
+	setvar VAR_0x8005, TUTOR_MOVE_COIN_ICE_BEAM
+	goto_if_eq VAR_RESULT, 2, GoldenrodCity_EventScript_TutorTeach
+	goto GoldenrodCity_EventScript_TutorIncompatible
+
+GoldenrodCity_EventScript_TutorTeach::
+	hidecoinsbox 0, 0
+	call MoveTutor_EventScript_OpenPartyMenu
+	goto_if_eq VAR_RESULT, 0, GoldenrodCity_EventScript_TutorIncompatible
+	removecoins 4000
+	playse SE_SHOP
+	setflag FLAG_DITTO_COIN_TUTOR_TAUGHT_TODAY
+	msgbox GoldenrodCity_Text_TutorMadeIt, MSGBOX_DEFAULT
+	msgbox GoldenrodCity_Text_TutorFarewell, MSGBOX_DEFAULT
+	closemessage
+	switch VAR_FACING
+	case DIR_WEST, GoldenrodCity_EventScript_TutorWalksAround
+	applymovement VAR_LAST_TALKED, GoldenrodCity_Movement_TutorGoesIn
+	goto GoldenrodCity_EventScript_TutorGone
+
+GoldenrodCity_EventScript_TutorWalksAround::
+	applymovement VAR_LAST_TALKED, GoldenrodCity_Movement_TutorWalksAround
+GoldenrodCity_EventScript_TutorGone::
+	waitmovement 0
+	playse SE_DOOR
+	removeobject VAR_LAST_TALKED
+	release
+	end
+
+GoldenrodCity_EventScript_TutorRefused::
+	msgbox GoldenrodCity_Text_TutorRefused, MSGBOX_DEFAULT
+	release
+	end
+
+GoldenrodCity_EventScript_TutorTooBad::
+	msgbox GoldenrodCity_Text_TutorTooBad, MSGBOX_DEFAULT
+	hidecoinsbox 0, 0
+	release
+	end
+
+GoldenrodCity_EventScript_TutorNoCoins::
+	msgbox GoldenrodCity_Text_TutorNoCoins, MSGBOX_DEFAULT
+	hidecoinsbox 0, 0
+	release
+	end
+
+GoldenrodCity_EventScript_TutorIncompatible::
+	msgbox GoldenrodCity_Text_TutorBut, MSGBOX_DEFAULT
+	hidecoinsbox 0, 0
+	release
+	end
+
+GoldenrodCity_Movement_TutorGoesIn:
+	walk_right
+	walk_right
+	walk_up
+	step_end
+
+GoldenrodCity_Movement_TutorWalksAround:
+	walk_down
+	walk_right
+	walk_right
+	walk_up
+	walk_up
+	step_end
+
+GoldenrodCity_Text_TutorAsk:
+	.string "I can teach your POKéMON amazing\n"
+	.string "moves if you'd like.\p"
+	.string "Should I teach a new move?$"
+
+GoldenrodCity_Text_TutorCost:
+	.string "It will cost you 4000 coins. Okay?$"
+
+GoldenrodCity_Text_TutorRefused:
+	.string "Aww… But they're amazing…$"
+
+GoldenrodCity_Text_TutorWhich:
+	.string "Wahahah! You won't regret it!\p"
+	.string "Which move should I teach?$"
+
+GoldenrodCity_Text_TutorTooBad:
+	.string "Hm, too bad. I'll have to get some cash\n"
+	.string "from home…$"
+
+GoldenrodCity_Text_TutorMadeIt:
+	.string "If you understand what's so amazing\n"
+	.string "about this move, you've made it as a\l"
+	.string "trainer.$"
+
+GoldenrodCity_Text_TutorFarewell:
+	.string "Wahahah!\n"
+	.string "Farewell, kid!$"
+
+GoldenrodCity_Text_TutorBut:
+	.string "B-but…$"
+
+GoldenrodCity_Text_TutorNoCoins:
+	.string "…You don't have enough coins here…$"
 
 GoldenrodCity_CooltrainerF1Script::
 	lock
@@ -135,11 +267,6 @@ GoldenrodCity_Rocket6Script::
 	msgbox GoldenrodCity_Rocket6Text, MSGBOX_NPC
 	end
 
-@ Project Ditto placeholder: needs hand script (Crystal special: special DisplayCoinCaseBalance; Crystal MoveTutorScript)
-GoldenrodCity_MoveTutorScript::
-	msgbox GoldenrodCity_MoveTutorAskTeachAMoveText_Placeholder, MSGBOX_NPC
-	end
-
 GoldenrodCity_StationSign::
 	msgbox GoldenrodCity_StationSignText, MSGBOX_SIGN
 	end
@@ -231,10 +358,6 @@ GoldenrodCity_Rocket5Text:
 GoldenrodCity_Rocket6Text:
 	.string "Come taste the true terror of TEAM\n"
 	.string "ROCKET!$"
-
-GoldenrodCity_MoveTutorAskTeachAMoveText_Placeholder:
-	.string "I can teach your POKéMON amazing moves\n"
-	.string "if you'd like.$"
 
 GoldenrodCity_StationSignText:
 	.string "GOLDENROD CITY STATION$"

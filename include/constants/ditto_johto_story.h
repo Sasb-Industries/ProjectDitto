@@ -104,7 +104,7 @@
 #define FLAG_JOHTO_A2_READS_A1_GOT_TOGEPI_EGG   JOHTO_STORY_FLAG(20)
 // A daily flag (Emerald's DAILY_FLAGS block, cleared when the in-game day changes; costs no save space):
 // Crystal's ENGINE_UNION_CAVE_LAPRAS, the Friday Lapras was met today.
-#define FLAG_DAILY_JOHTO_A2_UNION_CAVE_LAPRAS   (DAILY_FLAGS_START + 0x3E)
+#define FLAG_DAILY_JOHTO_A2_UNION_CAVE_LAPRAS   (DAILY_FLAGS_START + 0x35)  // FLAG_UNUSED_0x955
 #define VAR_JOHTO_A2_AZALEA_SCENE               JOHTO_STORY_VAR(38)  // 0 nothing, 1 SILVER waits at Azalea's west edge (set when the Well is cleared), 2 fought
 #define VAR_JOHTO_A2_RUINS_SCENE                JOHTO_STORY_VAR(39)  // 1: the scientist has led the player to the Research Center (its Unown Dex scene is due), 0 otherwise
 #define VAR_JOHTO_A2_FARFETCHD_POS              JOHTO_STORY_VAR(37)  // Crystal wFarfetchdPosition: 1-10 (0: not placed yet)
@@ -132,6 +132,9 @@
 // then clears FLAG_JOHTO_HIDE_SAW_SUICUNE_ON_ROUTE_36), 4 = seen on Route 36 (area 3).
 #define JOHTO_SUICUNE_SEEN_ON_ROUTE_42            3   // area 6 writes this; area 3's Route 36 trigger waits for it
 #define JOHTO_SUICUNE_SEEN_ON_ROUTE_36            4   // area 3 writes this
+
+// Goldenrod's coin move tutor has taught today (a daily flag, as Crystal's ENGINE_DAILY_MOVE_TUTOR).
+#define FLAG_DITTO_COIN_TUTOR_TAUGHT_TODAY        FLAG_UNUSED_0x954
 
 // ---- Area 3b: National Park and the Bug-Catching Contest (flags 481-500, vars 62-63 and 73-75) ----
 // Flags (481-486 used, 487-500 free)
