@@ -64,7 +64,7 @@ One Game Boy Advance game on the Emerald engine covering Hoenn, Kanto, the Sevii
 | Levels | Fixed per area, set along the story route. Early areas stay easy when revisited; late areas are hard if reached early, which acts as a soft wall. No runtime scaling. |
 | Plots | Keep each region's storyline. Change them only where needed for one region to lead into the next, and keep those changes small, but a game that flows well comes first. |
 | Sevii Islands | In 1.0, all seven, working as in FireRed: islands 1–3 after Cinnabar, 4–7 after Indigo. Extra Pokémon can be hidden there. |
-| Art | Each region keeps its own look: Hoenn in Emerald's tiles, Kanto and Sevii in FireRed and LeafGreen's, Johto in Crystal's Game Boy Color tiles. Nothing is converted (decided 2026-12-21); this replaces the earlier plan of everything in Emerald's tiles. Sasha will judge Johto's look again after playing it. |
+| Art | Each region keeps its own look: Hoenn in Emerald's tiles, Kanto and Sevii in FireRed and LeafGreen's, Johto in Crystal's Game Boy Color tiles. Nothing is converted (decided 2026-12-21; after seeing trial pictures Sasha keeps Johto as it is for now and decides after playing it; a later conversion changes only pictures, never the maps); this replaces the earlier plan of everything in Emerald's tiles. Sasha will judge Johto's look again after playing it. |
 | Kanto and Sevii maps | Ported 1:1 from `pret/pokefirered`. They keep FireRed's tilesets. The player character keeps the Emerald look. |
 | Johto maps | Converted 1:1 from `pret/pokecrystal` by `tools/ditto/import_crystal.py`. They keep Crystal's own tiles. |
 | Completeness | All 386 obtainable in one solo playthrough. Trade evolutions become item or level evolutions. All nine starters, both fossils of each pair and the event-only mythicals are obtainable in-game. |
@@ -136,6 +136,28 @@ One Game Boy Advance game on the Emerald engine covering Hoenn, Kanto, the Sevii
 | SILVER's egg, Birch's last starter | The egg is handed over in the Dragon's Den (Tuesdays, Thursdays); Birch's last starter is level 5. (decided 2026-12-21) |
 | The second Mt. Moon fossil | Pewter's museum scientist gives it after Indigo. (decided 2026-12-21) |
 | Moon and Sun Stones | Sold in Celadon's evolution shop, 2100 each. (decided 2026-12-21) |
+| Levels: who they suit | A player raising six Pokémon; hard but fair. Sasha leaves the level tuning to the team. SILVER in Goldenrod Underground goes to 69, Brock and Misty 3 lower, the Kanto return and Indigo 4 lower, Hoenn's return starts 4 lower. The obedience limit is 15 above the next leader; it exists only to stop heavy grinding. (decided 2026-12-22) |
+| Red | He is the last fight of the game: all six at level 100, with held items and stronger moves. (decided 2026-12-22) |
+| After the credits | The Fast Ship sails between Olivine and Vermilion, and Johto's Battle Tower leads to Emerald's. Trainer Tower and Navel Rock wait, and must be brought up with Sasha again. (decided 2026-12-22) |
+| The Hoenn rival's last battle | In Victory Road's last room, after Wally's second fight. (decided 2026-12-22) |
+| Deoxys and the second Lati, if defeated | They return after winning the Hoenn League, as in Emerald. (decided 2026-12-22) |
+| Latios and Latias | When the player comes home at the start of the Hoenn return, the TV news tells of a mysterious flying Pokémon (Emerald's own scene, which it plays after the League) and that one roams, level 80; people mention sightings. The other is on Southern Island once the first is caught, level 80. (decided 2026-12-22) |
+| Mewtwo's cave | Opens as in FireRed: after the Indigo League and Celio's Ruby and Sapphire. Articuno no longer matters. (decided 2026-12-22) |
+| 16 PC boxes | Use the two spare save areas. The recorded Battle Frontier fight goes, together with every question, menu and line that leads to it, so nothing hints it existed. (decided 2026-12-22) |
+| Sleeping | A bed can be used from 18:00 (Sasha: 18:00 or 20:00; 18:00 is when night starts) and moves the game to 8:00 the next morning; not again until the next evening. (decided 2026-12-22) |
+| SILVER in the Dragon's Den | He waits there every day from the eighth Johto badge until the player has taken the egg; afterwards he trains there on Tuesdays, Thursdays and Saturdays. (decided 2026-12-22) |
+| Pokémon information | The party's summary screen shows full stats: IVs and EVs beside each stat. (decided 2026-12-22) |
+| Advanced Pokédex | Looking up a Pokémon shows every move it can learn (by level, TM/HM, tutor, egg), its evolution chain with how each step happens, and where to find it, on extra screens as needed. (decided 2026-12-22) |
+| TMs brought back | Curse, Zap Cannon, Sweet Scent and Detect become TMs, each with its one shop. (decided 2026-12-22) |
+| Move tutors | A tutor who taught a move once now teaches it three times in all, so it stays rare; read as every one-time tutor in the game, not only Rollout, Swagger and Sleep Talk. (decided 2026-12-22) |
+| Icicle Spear | Shellder and Cloyster learn it by level. (decided 2026-12-22) |
+| TMs sold in Lilycove | Most of its 20 move to Kanto and Johto shops, because Lilycove opens so late; still one shop per TM. (decided 2026-12-22) |
+| SILVER's rematches | In the Dragon's Den on his days (Tuesday, Thursday, Saturday), once a day, after the egg is taken. (decided 2026-12-22) |
+| Writing | Left to the team: match the originals' tone and voice, make sense on its own, and read as if it had always been part of the games. Sasha need not approve each line. (decided 2026-12-22) |
+| Weekday events | A reward for making the effort, never the only way to get a Pokémon. (decided 2026-12-22) |
+| Friday's Lapras | Perfect IVs in every stat and as many EVs as the game allows (510 in all: full HP and Sp. Atk). Ordinary Lapras stay available elsewhere (Silph Co.'s gift, rare in Icefall Cave). (decided 2026-12-22) |
+| Jirachi's seven wishes | The second draft with the reworded seventh is approved, each worded as "I wish...": (1) Route 104's flower shop owner: a Pink Apricorn from Johto grows into a tree by the shop. (2) A child in Fortree: carry a letter to a friend in Goldenrod and bring the answer. (3) Mr. Fuji: lay flowers at the top of Pokémon Tower at night. (4) A Kimono Girl in Ecruteak: one more real battle. (5) An old sailor in Slateport: find the ship's bell in the Abandoned Ship. (6) DJ Mary in Goldenrod: bring a Pokémon that knows Sing. (7) An old stargazer in Mossdeep who can no longer travel: fill in a star chart at night on a peak in Kanto and one in Johto. An old stargazer in Rustboro starts it; nothing can be missed. (decided 2026-12-22) |
+| Articuno's ledge | The bare 2x1 landing goes; the climbing spot must be visible on the cliff. (decided 2026-12-22) |
 | Kurt's balls | Their looks are approved. (decided 2026-12-21) |
 | Teaching the new evolutions | One character in an early Kanto Pokémon Center explains them. (decided 2026-12-21) |
 | Route 5 Day-Care | Takes in a Pokémon, as in FireRed (about 140 bytes of save space). (decided 2026-12-21) |
