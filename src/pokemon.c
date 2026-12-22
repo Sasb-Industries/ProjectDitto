@@ -6444,7 +6444,7 @@ bool8 IsJohtoTrainerId(u16 trainerId)
     return trainerId >= TRAINERS_JOHTO_START && trainerId < TRAINERS_JOHTO_END;
 }
 
-static bool8 IsOnJohtoMap(void)
+bool8 IsOnJohtoMap(void)
 {
     u8 group = gSaveBlock1Ptr->location.mapGroup;
 

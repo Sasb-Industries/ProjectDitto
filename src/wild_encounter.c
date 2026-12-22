@@ -9,8 +9,8 @@
 #include "field_player_avatar.h"
 #include "link.h"
 #include "metatile_behavior.h"
+#include "constants/map_types.h"
 #include "constants/maps.h"
-#include "constants/metatile_behaviors.h"
 #include "overworld.h"
 #include "pokeblock.h"
 #include "pokemon.h"
@@ -403,25 +403,22 @@ static u8 PickWildMonNature(void)
     return Random() % NUM_NATURES;
 }
 
-// Project Ditto: Crystal has encounters on any floor of a cave, but the imported Johto floors are plain MB_NORMAL.
-// So far only area 2's caves are listed.
+// Project Ditto: as Crystal's CanEncounterWildMon, any floor of a Johto cave or dungeon (both imported as
+// MAP_TYPE_UNDERGROUND) can start an encounter, except ice, water (the surf branch handles it) and warps.
 static bool8 DittoIsCaveFloor(u16 behavior)
 {
-    static const u16 sMaps[] = {
-        MAP_UNION_CAVE_1F, MAP_UNION_CAVE_B1F, MAP_UNION_CAVE_B2F, MAP_SLOWPOKE_WELL_B1F, MAP_SLOWPOKE_WELL_B2F,
-        MAP_RUINS_OF_ALPH_INNER_CHAMBER,
-    };
-    u16 map = (gSaveBlock1Ptr->location.mapGroup << 8) | gSaveBlock1Ptr->location.mapNum;
-    u32 i;
-
-    if (behavior != MB_NORMAL)
+    if (gMapHeader.mapType != MAP_TYPE_UNDERGROUND || !IsOnJohtoMap())
         return FALSE;
-    for (i = 0; i < ARRAY_COUNT(sMaps); i++)
-    {
-        if (sMaps[i] == map)
-            return TRUE;
-    }
-    return FALSE;
+
+    return !MetatileBehavior_IsIce(behavior)
+        && !MetatileBehavior_IsSurfableWaterOrUnderwater(behavior)
+        && !MetatileBehavior_IsWarpDoor(behavior)
+        && !MetatileBehavior_IsNonAnimDoor(behavior)
+        && !MetatileBehavior_IsLadder(behavior)
+        && !MetatileBehavior_IsEastArrowWarp(behavior)
+        && !MetatileBehavior_IsWestArrowWarp(behavior)
+        && !MetatileBehavior_IsNorthArrowWarp(behavior)
+        && !MetatileBehavior_IsSouthArrowWarp(behavior);
 }
 
 static void CreateWildMon(u16 species, u8 level)
