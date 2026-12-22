@@ -5,9 +5,9 @@
 @ VIRIDIAN MART brings the POKéDEX scene: Oak upgrades the player's POKéDEX to the National
 @ one and gives FireRed's five POKé BALLS.
 @ State: VAR_KANTO_OAKS_LAB_SCENE (include/constants/ditto_kanto_story.h).
-@ Hooks for later: the third ball stays on the table (FLAG_KANTO_HIDE_<species>_BALL unset for
-@ the one VAR_KANTO_STARTER and the rival did not take); route.md gives it to the player when
-@ KANTO is closed, and the rival's starter later as an egg. Neither is scripted here.
+@ After Indigo (FLAG_DITTO_INDIGO_CLEARED) Kanto is closed: Oak gives the third ball's starter
+@ (level 30, middle form; asking him or the ball), and the rival, back in the lab, gives the EGG of
+@ the starter their own team used. Both offers stay open until taken.
 
 PalletTown_ProfessorOaksLab_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, PalletTown_ProfessorOaksLab_OnTransition
@@ -19,7 +19,17 @@ PalletTown_ProfessorOaksLab_OnTransition::
 	@ FireRed hides Oak until he walks the player in from the grass; here he is always home.
 	clearflag FLAG_KANTO_HIDE_OAK_IN_HIS_LAB
 	call_if_eq VAR_KANTO_OAKS_LAB_SCENE, 0, PalletTown_ProfessorOaksLab_EventScript_HideRivalUntilArrival
+	call_if_set FLAG_DITTO_INDIGO_CLEARED, PalletTown_ProfessorOaksLab_EventScript_RivalReturns
 	end
+
+@ After Indigo the rival waits here until their EGG has been taken.
+PalletTown_ProfessorOaksLab_EventScript_RivalReturns::
+	goto_if_lt VAR_KANTO_OAKS_LAB_SCENE, 6, Common_EventScript_NopReturn
+	goto_if_eq VAR_KANTO_STARTER, 0, Common_EventScript_NopReturn
+	setflag FLAG_KANTO_HIDE_RIVAL_IN_LAB
+	goto_if_set FLAG_KANTO_STORY_GOT_RIVAL_EGG, Common_EventScript_NopReturn
+	clearflag FLAG_KANTO_HIDE_RIVAL_IN_LAB
+	return
 
 PalletTown_ProfessorOaksLab_EventScript_HideRivalUntilArrival::
 	setflag FLAG_KANTO_HIDE_RIVAL_IN_LAB
@@ -104,6 +114,9 @@ PalletTown_ProfessorOaksLab_Movement_WatchRivalArrive:
 PalletTown_ProfessorOaksLab_EventScript_ProfOak::
 	lock
 	faceplayer
+	setvar VAR_RESULT, FALSE
+	call_if_set FLAG_DITTO_INDIGO_CLEARED, PalletTown_ProfessorOaksLab_EventScript_CheckThirdStarter
+	goto_if_eq VAR_RESULT, TRUE, PalletTown_ProfessorOaksLab_EventScript_ThirdStarter
 	goto_if_ge VAR_KANTO_OAKS_LAB_SCENE, 6, PalletTown_ProfessorOaksLab_EventScript_MonsAroundWorldWait
 	goto_if_eq VAR_KANTO_OAKS_LAB_SCENE, 5, PalletTown_ProfessorOaksLab_EventScript_ReceiveDexScene
 	goto_if_eq VAR_KANTO_OAKS_LAB_SCENE, 4, PalletTown_ProfessorOaksLab_EventScript_OakBattleMonForItToGrow
@@ -213,9 +226,169 @@ PalletTown_ProfessorOaksLab_EventScript_ReceiveDexScene::
 PalletTown_ProfessorOaksLab_EventScript_Rival::
 	lock
 	faceplayer
+	goto_if_set FLAG_DITTO_INDIGO_CLEARED, PalletTown_ProfessorOaksLab_EventScript_RivalAfterIndigo
 	goto_if_eq VAR_KANTO_OAKS_LAB_SCENE, 3, PalletTown_ProfessorOaksLab_EventScript_RivalChoseStarter
 	goto_if_eq VAR_KANTO_OAKS_LAB_SCENE, 2, PalletTown_ProfessorOaksLab_EventScript_RivalWaitingForStarter
 	msgbox PalletTown_ProfessorOaksLab_Text_RivalGrampsIsntAround
+	release
+	end
+
+@ ---------------------------------------------------------------- after Indigo
+
+@ VAR_RESULT = TRUE while Oak's third starter is still to be given.
+PalletTown_ProfessorOaksLab_EventScript_CheckThirdStarter::
+	goto_if_lt VAR_KANTO_OAKS_LAB_SCENE, 6, Common_EventScript_NopReturn
+	goto_if_eq VAR_KANTO_STARTER, 0, Common_EventScript_NopReturn
+	goto_if_set FLAG_KANTO_STORY_GOT_THIRD_STARTER, Common_EventScript_NopReturn
+	setvar VAR_RESULT, TRUE
+	return
+
+@ VAR_TEMP_7 the species given, VAR_TEMP_9 the ball left on the table.
+PalletTown_ProfessorOaksLab_EventScript_ThirdStarter::
+	switch VAR_KANTO_STARTER
+	case KANTO_STARTER_BULBASAUR, PalletTown_ProfessorOaksLab_EventScript_ThirdIsSquirtle
+	case KANTO_STARTER_SQUIRTLE, PalletTown_ProfessorOaksLab_EventScript_ThirdIsCharmander
+	setvar VAR_TEMP_7, SPECIES_IVYSAUR
+	setvar VAR_TEMP_9, LOCALID_BULBASAUR_BALL
+	goto PalletTown_ProfessorOaksLab_EventScript_OfferThird
+
+PalletTown_ProfessorOaksLab_EventScript_ThirdIsSquirtle::
+	setvar VAR_TEMP_7, SPECIES_WARTORTLE
+	setvar VAR_TEMP_9, LOCALID_SQUIRTLE_BALL
+	goto PalletTown_ProfessorOaksLab_EventScript_OfferThird
+
+PalletTown_ProfessorOaksLab_EventScript_ThirdIsCharmander::
+	setvar VAR_TEMP_7, SPECIES_CHARMELEON
+	setvar VAR_TEMP_9, LOCALID_CHARMANDER_BALL
+	goto PalletTown_ProfessorOaksLab_EventScript_OfferThird
+
+PalletTown_ProfessorOaksLab_EventScript_OfferThird::
+	bufferspeciesname STR_VAR_1, VAR_TEMP_7
+@ Project Ditto: NEW LINE for Sasha's review
+	msgbox PalletTown_ProfessorOaksLab_Text_OakThirdOffer, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, PalletTown_ProfessorOaksLab_EventScript_ThirdLater
+	copyvar VAR_TEMP_TRANSFERRED_SPECIES, VAR_TEMP_7
+	givemon VAR_TEMP_7, 30
+	goto_if_eq VAR_RESULT, MON_CANT_GIVE, Common_EventScript_NoMoreRoomForPokemon
+	copyvar VAR_TEMP_5, VAR_RESULT
+	setflag FLAG_KANTO_STORY_GOT_THIRD_STARTER
+	removeobject VAR_TEMP_9
+	bufferspeciesname STR_VAR_1, VAR_TEMP_7
+	playfanfare MUS_RG_OBTAIN_KEY_ITEM
+	message PalletTown_ProfessorOaksLab_Text_ReceivedMonFromOak
+	waitmessage
+	waitfanfare
+	msgbox gText_NicknameThisPokemon, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, PalletTown_ProfessorOaksLab_EventScript_ThirdNamed
+	goto_if_eq VAR_TEMP_5, MON_GIVEN_TO_PC, PalletTown_ProfessorOaksLab_EventScript_NameThirdInPC
+	call Common_EventScript_GetGiftMonPartySlot
+	call Common_EventScript_NameReceivedPartyMon
+	goto PalletTown_ProfessorOaksLab_EventScript_ThirdNamed
+
+PalletTown_ProfessorOaksLab_EventScript_NameThirdInPC::
+	call Common_EventScript_NameReceivedBoxMon
+	goto PalletTown_ProfessorOaksLab_EventScript_ThirdNamed
+
+PalletTown_ProfessorOaksLab_EventScript_ThirdNamed::
+	call_if_eq VAR_TEMP_5, MON_GIVEN_TO_PC, Common_EventScript_TransferredToPC
+	release
+	end
+
+PalletTown_ProfessorOaksLab_EventScript_ThirdLater::
+@ Project Ditto: NEW LINE for Sasha's review
+	msgbox PalletTown_ProfessorOaksLab_Text_OakThirdLater
+	release
+	end
+
+@ The rival's EGG: the starter their team used (the one strong against the player's), base form.
+PalletTown_ProfessorOaksLab_EventScript_RivalEgg::
+	switch VAR_KANTO_STARTER
+	case KANTO_STARTER_BULBASAUR, PalletTown_ProfessorOaksLab_EventScript_EggIsCharmander
+	case KANTO_STARTER_SQUIRTLE, PalletTown_ProfessorOaksLab_EventScript_EggIsBulbasaur
+	setvar VAR_TEMP_8, SPECIES_SQUIRTLE
+	goto PalletTown_ProfessorOaksLab_EventScript_OfferEgg
+
+PalletTown_ProfessorOaksLab_EventScript_EggIsCharmander::
+	setvar VAR_TEMP_8, SPECIES_CHARMANDER
+	goto PalletTown_ProfessorOaksLab_EventScript_OfferEgg
+
+PalletTown_ProfessorOaksLab_EventScript_EggIsBulbasaur::
+	setvar VAR_TEMP_8, SPECIES_BULBASAUR
+	goto PalletTown_ProfessorOaksLab_EventScript_OfferEgg
+
+PalletTown_ProfessorOaksLab_EventScript_OfferEgg::
+@ Project Ditto: NEW LINE for Sasha's review
+	msgbox PalletTown_ProfessorOaksLab_Text_RivalEggOffer, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, PalletTown_ProfessorOaksLab_EventScript_EggLater
+	giveegg VAR_TEMP_8
+	goto_if_eq VAR_RESULT, MON_CANT_GIVE, PalletTown_ProfessorOaksLab_EventScript_EggNoRoom
+	copyvar VAR_TEMP_5, VAR_RESULT
+	setflag FLAG_KANTO_STORY_GOT_RIVAL_EGG
+	playfanfare MUS_OBTAIN_ITEM
+@ Project Ditto: NEW LINE for Sasha's review
+	message PalletTown_ProfessorOaksLab_Text_ReceivedRivalEgg
+	waitmessage
+	waitfanfare
+	call_if_eq VAR_TEMP_5, MON_GIVEN_TO_PC, PalletTown_ProfessorOaksLab_EventScript_EggToPC
+@ Project Ditto: NEW LINE for Sasha's review
+	msgbox PalletTown_ProfessorOaksLab_Text_RivalEggGiven
+	release
+	end
+
+PalletTown_ProfessorOaksLab_EventScript_EggToPC::
+@ Project Ditto: NEW LINE for Sasha's review
+	msgbox PalletTown_ProfessorOaksLab_Text_EggSentToPC
+	return
+
+PalletTown_ProfessorOaksLab_EventScript_EggLater::
+@ Project Ditto: NEW LINE for Sasha's review
+	msgbox PalletTown_ProfessorOaksLab_Text_RivalEggLater
+	release
+	end
+
+PalletTown_ProfessorOaksLab_EventScript_EggNoRoom::
+@ Project Ditto: NEW LINE for Sasha's review
+	msgbox PalletTown_ProfessorOaksLab_Text_RivalEggNoRoom
+	release
+	end
+
+@ Project Ditto: NEW LINE for Sasha's review
+PalletTown_ProfessorOaksLab_Text_OakThirdOffer:
+	.string "OAK: You've beaten the LEAGUE!\p"
+	.string "The last of my three has waited long\n"
+	.string "enough. Will you take {STR_VAR_1}?$"
+
+PalletTown_ProfessorOaksLab_Text_OakThirdLater:
+	.string "OAK: It'll be waiting right here.$"
+
+PalletTown_ProfessorOaksLab_Text_RivalEggOffer:
+	.string "{KANTO_RIVAL}: So you're the CHAMPION now.\p"
+	.string "My partner had an EGG. I can't raise\n"
+	.string "two, so you take it. Well?$"
+
+PalletTown_ProfessorOaksLab_Text_ReceivedRivalEgg:
+	.string "{PLAYER} received an EGG from\n"
+	.string "{KANTO_RIVAL}!$"
+
+PalletTown_ProfessorOaksLab_Text_EggSentToPC:
+	.string "Your party is full.\n"
+	.string "The EGG was sent to the PC.$"
+
+PalletTown_ProfessorOaksLab_Text_RivalEggGiven:
+	.string "{KANTO_RIVAL}: Raise it right.\n"
+	.string "I'll know if you don't.$"
+
+PalletTown_ProfessorOaksLab_Text_RivalEggLater:
+	.string "{KANTO_RIVAL}: Fine. I'll hang on to it.\n"
+	.string "I'm not going anywhere.$"
+
+PalletTown_ProfessorOaksLab_Text_RivalEggNoRoom:
+	.string "{KANTO_RIVAL}: You've got nowhere to put\n"
+	.string "it! Make some room.$"
+
+PalletTown_ProfessorOaksLab_EventScript_RivalAfterIndigo::
+	goto_if_unset FLAG_KANTO_STORY_GOT_RIVAL_EGG, PalletTown_ProfessorOaksLab_EventScript_RivalEgg
+	msgbox PalletTown_ProfessorOaksLab_Text_RivalEggGiven
 	release
 	end
 
@@ -282,6 +455,9 @@ PalletTown_ProfessorOaksLab_EventScript_StarterBall::
 	end
 
 PalletTown_ProfessorOaksLab_EventScript_LastPokeBall::
+	setvar VAR_RESULT, FALSE
+	call_if_set FLAG_DITTO_INDIGO_CLEARED, PalletTown_ProfessorOaksLab_EventScript_CheckThirdStarter
+	goto_if_eq VAR_RESULT, TRUE, PalletTown_ProfessorOaksLab_EventScript_ThirdStarter
 	msgbox PalletTown_ProfessorOaksLab_Text_OaksLastMon
 	release
 	end
