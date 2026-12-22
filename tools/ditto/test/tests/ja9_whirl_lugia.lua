@@ -33,6 +33,7 @@ end
 test(function()
     ja9Ready()
     givemon(C.SPECIES_GYARADOS, 70, C.MOVE_SURF)
+    giveitem(C.ITEM_HM03) -- a field move needs its HM in the bag
     giveitem(C.ITEM_HM09)
     setflag(C.FLAG_BADGE05_GET)
     setflag(C.FLAG_BADGE_JOHTO_7_GET)

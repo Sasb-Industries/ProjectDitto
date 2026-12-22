@@ -12,6 +12,7 @@ test(function()
     repel()
     kjtBeatAll()
     givemon(C.SPECIES_GYARADOS, 100, C.MOVE_SURF)
+    giveitem(C.ITEM_HM03) -- a field move needs its HM in the bag
     setflag(C.FLAG_BADGE05_GET)
     kantobadges(7)
     setflag(C.FLAG_DITTO_JOHTO_GATE_OPEN)

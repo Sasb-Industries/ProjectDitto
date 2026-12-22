@@ -2,8 +2,10 @@
 test(function()
     newgame()
     givemon(C.SPECIES_GYARADOS, 50, C.MOVE_SURF, C.MOVE_WATERFALL)
+    giveitem(C.ITEM_HM03); giveitem(C.ITEM_HM07) -- a field move needs its HM in the bag
     setflag(C.FLAG_BADGE05_GET)
     kantobadges(6)
+    repel()
     warp(C.MAP_TOHJO_FALLS, 22, 14)
     expect(surfon(KEY.LEFT) and goany(20, 10), "surfed to the foot of the east falls (" .. where() .. ")")
     -- Surfing into the falls carries the player straight back down (Emerald's waterfall

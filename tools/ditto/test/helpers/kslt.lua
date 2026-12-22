@@ -5,6 +5,7 @@ function ksltReady(extra)
     newgame()
     setflag(C.FLAG_SYS_POKEMON_GET)
     givemon(C.SPECIES_MEWTWO, 100, extra or C.MOVE_SURF, C.MOVE_ICE_BEAM, C.MOVE_STRENGTH, C.MOVE_CUT)
+    giveitem(C.ITEM_HM01); giveitem(C.ITEM_HM03); giveitem(C.ITEM_HM04) -- a field move needs its HM in the bag
     kantobadges(7)
     setflag(C.FLAG_BADGE01_GET); setflag(C.FLAG_BADGE05_GET)
     ktrSetBattleStyle()

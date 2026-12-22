@@ -653,6 +653,7 @@ function ke2eShot(name) shot("ke2e_" .. name) end
 function ke2eTeam()
     givemon(C.SPECIES_MEWTWO, 100, C.MOVE_PSYCHIC, C.MOVE_SURF, C.MOVE_CUT, C.MOVE_STRENGTH)
     givemon(C.SPECIES_BLISSEY, 100, C.MOVE_FLASH, C.MOVE_ROCK_SMASH, C.MOVE_FLY, C.MOVE_SOFT_BOILED)
+    giveitem(C.ITEM_HM01); giveitem(C.ITEM_HM02); giveitem(C.ITEM_HM03); giveitem(C.ITEM_HM04); giveitem(C.ITEM_HM05); giveitem(C.ITEM_HM06) -- a field move needs its HM in the bag
 end
 
 -- Is the object with local id `lid` active and visible on the current map? Returns x, y.

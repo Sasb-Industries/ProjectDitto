@@ -11,6 +11,7 @@ function ja4Ready()
     clearparty()
     givemon(C.SPECIES_MEWTWO, 100, C.MOVE_FLAMETHROWER, C.MOVE_EARTHQUAKE, C.MOVE_PSYCHIC)
     givemon(C.SPECIES_BLISSEY, 100, C.MOVE_SURF, C.MOVE_CUT, C.MOVE_STRENGTH, C.MOVE_FLASH)
+    giveitem(C.ITEM_HM01); giveitem(C.ITEM_HM03); giveitem(C.ITEM_HM04); giveitem(C.ITEM_HM05) -- a field move needs its HM in the bag
     kjtBeatAll()
     clearflag(ktrFlag(kjtId("TRAINER_JOHTO_MORTY1")))
     setflag(C.FLAG_BADGE01_GET); setflag(C.FLAG_BADGE02_GET); setflag(C.FLAG_BADGE03_GET)

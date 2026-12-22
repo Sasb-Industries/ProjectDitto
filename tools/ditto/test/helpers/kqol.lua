@@ -31,3 +31,22 @@ function kqolFaceObject(mapConst, ox, oy)
     end
     return false
 end
+
+-- Talks to an NPC that wanders one tile about (hx, hy), wherever it is now. Its walk depends
+-- on timing, so a test cannot count on finding it at home.
+function kqolTalkWanderer(hx, hy)
+    for _ = 1, 20 do
+        for dy = -1, 1 do
+            for dx = -1, 1 do
+                if objat(hx + dx, hy + dy) then
+                    if talkto(hx + dx, hy + dy) then
+                        wait(20)
+                        if not hascontrol() then return true end
+                    end
+                end
+            end
+        end
+        wait(30)
+    end
+    return false
+end
