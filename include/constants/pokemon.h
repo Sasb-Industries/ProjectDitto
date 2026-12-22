@@ -240,9 +240,6 @@
 #define F_SUMMARY_SCREEN_FLIP_SPRITE 0x80
 
 // Evolution types
-#define EVO_FRIENDSHIP       1  // Pokémon levels up with friendship ≥ 220
-#define EVO_FRIENDSHIP_DAY   2  // Pokémon levels up during the day with friendship ≥ 220
-#define EVO_FRIENDSHIP_NIGHT 3  // Pokémon levels up at night with friendship ≥ 220
 #define EVO_LEVEL            4  // Pokémon reaches the specified level
 #define EVO_TRADE            5  // Pokémon is traded
 #define EVO_TRADE_ITEM       6  // Pokémon is traded while it's holding the specified item
@@ -255,6 +252,8 @@
 #define EVO_LEVEL_NINJASK    13 // Pokémon reaches the specified level (special value for Ninjask)
 #define EVO_LEVEL_SHEDINJA   14 // Pokémon reaches the specified level (special value for Shedinja)
 #define EVO_BEAUTY           15 // Pokémon levels up with beauty ≥ specified value
+#define EVO_LEVEL_DAY        16 // Pokémon reaches the specified level in the morning or day
+#define EVO_LEVEL_NIGHT      17 // Pokémon reaches the specified level at night
 
 #define EVOS_PER_MON 5
 
