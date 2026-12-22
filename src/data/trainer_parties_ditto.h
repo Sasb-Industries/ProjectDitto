@@ -278,3 +278,104 @@ static const struct TrainerMonNoItemCustomMoves sParty_DittoSilverDenLateTotodil
     .moves = {MOVE_SURF, MOVE_SLASH, MOVE_BITE, MOVE_SCARY_FACE},
     },
 };
+
+// The Hoenn rival's last battle (Victory Road). FIRST DRAFT for Sasha: their LILYCOVE team with
+// SWELLOW and FLYGON added to make six, at the victory_road stage of hoenn_levels.py (87-89).
+static const struct TrainerMonNoItemDefaultMoves sParty_DittoRivalFinalTreecko[] = {
+    {
+    .iv = 200,
+    .lvl = 87,
+    .species = SPECIES_SWELLOW,
+    },
+    {
+    .iv = 200,
+    .lvl = 87,
+    .species = SPECIES_TROPIUS,
+    },
+    {
+    .iv = 200,
+    .lvl = 88,
+    .species = SPECIES_PELIPPER,
+    },
+    {
+    .iv = 200,
+    .lvl = 88,
+    .species = SPECIES_LUDICOLO,
+    },
+    {
+    .iv = 200,
+    .lvl = 88,
+    .species = SPECIES_FLYGON,
+    },
+    {
+    .iv = 200,
+    .lvl = 89,
+    .species = SPECIES_BLAZIKEN,
+    },
+};
+
+static const struct TrainerMonNoItemDefaultMoves sParty_DittoRivalFinalTorchic[] = {
+    {
+    .iv = 200,
+    .lvl = 87,
+    .species = SPECIES_SWELLOW,
+    },
+    {
+    .iv = 200,
+    .lvl = 87,
+    .species = SPECIES_TROPIUS,
+    },
+    {
+    .iv = 200,
+    .lvl = 88,
+    .species = SPECIES_LUDICOLO,
+    },
+    {
+    .iv = 200,
+    .lvl = 88,
+    .species = SPECIES_MAGCARGO,
+    },
+    {
+    .iv = 200,
+    .lvl = 88,
+    .species = SPECIES_FLYGON,
+    },
+    {
+    .iv = 200,
+    .lvl = 89,
+    .species = SPECIES_SWAMPERT,
+    },
+};
+
+static const struct TrainerMonNoItemDefaultMoves sParty_DittoRivalFinalMudkip[] = {
+    {
+    .iv = 200,
+    .lvl = 87,
+    .species = SPECIES_SWELLOW,
+    },
+    {
+    .iv = 200,
+    .lvl = 87,
+    .species = SPECIES_TROPIUS,
+    },
+    {
+    .iv = 200,
+    .lvl = 88,
+    .species = SPECIES_MAGCARGO,
+    },
+    {
+    .iv = 200,
+    .lvl = 88,
+    .species = SPECIES_PELIPPER,
+    },
+    {
+    .iv = 200,
+    .lvl = 88,
+    .species = SPECIES_FLYGON,
+    },
+    {
+    .iv = 200,
+    .lvl = 89,
+    .species = SPECIES_SCEPTILE,
+    },
+};
