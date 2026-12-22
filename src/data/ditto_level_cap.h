@@ -28,9 +28,9 @@ static const struct { u16 flag; u8 cap; } sDittoLevelCaps[] =
     {FLAG_BADGE_JOHTO_7_GET, 82}, // next: JOHTO_CLAIR1, strongest Lv 72
     {FLAG_BADGE_JOHTO_8_GET, 88}, // next: KANTO_LEADER_GIOVANNI, strongest Lv 78
     {FLAG_BADGE_KANTO_8_GET, 92}, // next: Indigo league, strongest Lv 82
-    {FLAG_DITTO_INDIGO_CLEARED, 94}, // ESTIMATE: WINONA_1 planned at Lv 84 (team is Lv 33)
-    {FLAG_BADGE06_GET, 96}, // ESTIMATE: TATE_AND_LIZA_1 planned at Lv 86 (team is Lv 42)
-    {FLAG_BADGE07_GET, 98}, // ESTIMATE: JUAN_1 planned at Lv 88 (team is Lv 46)
-    {FLAG_BADGE08_GET, 100}, // ESTIMATE: Hoenn league planned at Lv 90 (team is Lv 58)
+    {FLAG_DITTO_INDIGO_CLEARED, 94}, // next: WINONA_1, strongest Lv 84
+    {FLAG_BADGE06_GET, 96}, // next: TATE_AND_LIZA_1, strongest Lv 86
+    {FLAG_BADGE07_GET, 98}, // next: JUAN_1, strongest Lv 88
+    {FLAG_BADGE08_GET, 100}, // next: Hoenn league, strongest Lv 90
     {FLAG_SYS_GAME_CLEAR, 100}, // the Hoenn league is beaten: nothing disobeys
 };
