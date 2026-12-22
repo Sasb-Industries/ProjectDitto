@@ -6,22 +6,27 @@ Route38_MapScripts::
 
 Route38_TrainerSchoolboyChad1::
 	trainerbattle_single TRAINER_JOHTO_SCHOOLBOY_CHAD1, Route38_SchoolboyChad1SeenText, Route38_SchoolboyChad1BeatenText
+	release
 	end
 
 Route38_TrainerLassDana1::
 	trainerbattle_single TRAINER_JOHTO_LASS_DANA1, Route38_LassDana1SeenText, Route38_LassDana1BeatenText
+	release
 	end
 
 Route38_TrainerBirdKeeperToby::
 	trainerbattle_single TRAINER_JOHTO_BIRD_KEEPER_TOBY, Route38_BirdKeeperTobySeenText, Route38_BirdKeeperTobyBeatenText
+	release
 	end
 
 Route38_TrainerBeautyValerie::
 	trainerbattle_single TRAINER_JOHTO_BEAUTY_VALERIE, Route38_BeautyValerieSeenText, Route38_BeautyValerieBeatenText
+	release
 	end
 
 Route38_TrainerSailorHarry::
 	trainerbattle_single TRAINER_JOHTO_SAILOR_HARRY, Route38_SailorHarrySeenText, Route38_SailorHarryBeatenText
+	release
 	end
 
 Route38_FruitTree::
@@ -45,6 +50,7 @@ Route38_FruitTree_PickedToday::
 
 Route38_TrainerBeautyOlivia::
 	trainerbattle_single TRAINER_JOHTO_BEAUTY_OLIVIA, Route38_BeautyOliviaSeenText, Route38_BeautyOliviaBeatenText
+	release
 	end
 
 Route38_Sign::
