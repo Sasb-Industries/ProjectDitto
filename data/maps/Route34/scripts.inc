@@ -39,8 +39,8 @@ Route34_DayCareManScript_Outside::
 	end
 
 Route34_DayCareMan_AcceptEgg::
-	specialvar VAR_RESULT, CalculatePlayerPartyCount
-	goto_if_ne VAR_RESULT, PARTY_SIZE, Route34_DayCareMan_ReceiveEgg
+	specialvar VAR_RESULT, DittoHasRoomForEgg
+	goto_if_eq VAR_RESULT, TRUE, Route34_DayCareMan_ReceiveEgg
 	msgbox Route117_Text_YouHaveNoRoomForIt, MSGBOX_DEFAULT
 	release
 	end
@@ -52,6 +52,7 @@ Route34_DayCareMan_ReceiveEgg::
 	waitbuttonpress
 	msgbox Route117_Text_TakeGoodCareOfIt, MSGBOX_DEFAULT
 	special GiveEggFromDaycare
+	call DittoIncubator_EventScript_TellIfSent
 	clearflag FLAG_PENDING_DAYCARE_EGG
 	goto Route34_DayCareMan_WalkBack
 	end

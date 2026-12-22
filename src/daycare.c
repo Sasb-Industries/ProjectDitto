@@ -2,6 +2,7 @@
 #include "pokemon.h"
 #include "battle.h"
 #include "daycare.h"
+#include "ditto_incubator.h"
 #include "string_util.h"
 #include "mail.h"
 #include "pokemon_storage_system.h"
@@ -876,9 +877,7 @@ static void _GiveEggFromDaycare(struct DayCare *daycare)
 
     isEgg = TRUE;
     SetMonData(&egg, MON_DATA_IS_EGG, &isEgg);
-    gPlayerParty[PARTY_SIZE - 1] = egg;
-    CompactPartySlots();
-    CalculatePlayerPartyCount();
+    DittoGiveEggMon(&egg); // Project Ditto: the incubator takes it if the party is full
     RemoveEggFromDayCare(daycare);
 }
 
@@ -961,6 +960,8 @@ static bool8 TryProduceOrHatchEgg(struct DayCare *daycare)
         u32 eggCycles;
         u8 toSub = GetEggCyclesToSubtract();
 
+        DittoIncubatorTick(toSub); // Project Ditto
+
         for (i = 0; i < gPlayerPartyCount; i++)
         {
             if (!GetMonData(&gPlayerParty[i], MON_DATA_IS_EGG))
@@ -986,7 +987,7 @@ static bool8 TryProduceOrHatchEgg(struct DayCare *daycare)
         }
     }
 
-    return FALSE;
+    return DittoIncubatorTryHatch(); // Project Ditto
 }
 
 bool8 ShouldEggHatch(void)
@@ -1393,7 +1394,7 @@ void GiveOddEgg(void)
         if (roll < acc) { species = sOddEggs[i].species; shiny = TRUE; break; }
     }
 
-    if (CalculatePlayerPartyCount() >= PARTY_SIZE)
+    if (!DittoHasRoomForEgg())
     {
         gSpecialVar_Result = 0;
         return;
@@ -1413,6 +1414,6 @@ void GiveOddEgg(void)
     SetMonData(&egg, MON_DATA_MET_LEVEL, &metLevel);
     SetMonData(&egg, MON_DATA_LANGUAGE, &language);
     SetMonData(&egg, MON_DATA_IS_EGG, &isEgg);
-    GiveMonToPlayer(&egg);
+    DittoGiveEggMon(&egg);
     gSpecialVar_Result = 1;
 }

@@ -15,8 +15,8 @@ FiveIsland_WaterLabyrinth_EventScript_EggGentleman::
 FiveIsland_WaterLabyrinth_EventScript_LeadMonMaxFriendship::
 	msgbox FiveIsland_WaterLabyrinth_Text_TreatMonRightHaveThis
 FiveIsland_WaterLabyrinth_EventScript_TryGiveEgg::
-	getpartysize
-	goto_if_eq VAR_RESULT, PARTY_SIZE, FiveIsland_WaterLabyrinth_EventScript_NoRoomForEgg
+	specialvar VAR_RESULT, DittoHasRoomForEgg
+	goto_if_eq VAR_RESULT, FALSE, FiveIsland_WaterLabyrinth_EventScript_NoRoomForEgg
 	setflag FLAG_KANTO_GOT_TOGEPI_EGG
 	giveegg SPECIES_TOGEPI
 	playfanfare MUS_LEVEL_UP
@@ -24,6 +24,7 @@ FiveIsland_WaterLabyrinth_EventScript_TryGiveEgg::
 	waitfanfare
 	waitmessage
 	waitbuttonpress
+	call DittoIncubator_EventScript_TellIfSent
 FiveIsland_WaterLabyrinth_EventScript_PostEggComment::
 	bufferspeciesname STR_VAR_2, SPECIES_TOGEPI
 	setvar VAR_0x8004, SPECIES_TOGEPI

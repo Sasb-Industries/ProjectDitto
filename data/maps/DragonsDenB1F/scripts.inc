@@ -121,6 +121,7 @@ DragonsDenB1F_OfferEgg::
 	message DragonsDenB1F_Text_ReceivedEgg
 	waitmessage
 	waitfanfare
+	call DittoIncubator_EventScript_TellIfSent
 	call_if_eq VAR_TEMP_3, MON_GIVEN_TO_PC, DragonsDenB1F_EggToPC
 @ Project Ditto: NEW LINE for Sasha's review
 	msgbox DragonsDenB1F_Text_EggGiven

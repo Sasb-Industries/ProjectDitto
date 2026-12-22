@@ -960,6 +960,23 @@ static const struct MenuAction MultichoiceList_DittoMushrooms[] = {{sText_DittoT
 
 static const struct MenuAction MultichoiceList_DittoSea4567[] = {{sText_DittoSeaFour}, {sText_DittoSeaFive}, {sText_DittoSeaSix}, {sText_DittoSeaSeven}, {sText_DittoSeaBack}, {gText_Exit}};
 
+// Project Ditto: the egg incubator
+static const u8 sText_DittoEgg1[] = _("EGG 1");
+static const u8 sText_DittoEgg2[] = _("EGG 2");
+static const u8 sText_DittoEgg3[] = _("EGG 3");
+static const u8 sText_DittoEgg4[] = _("EGG 4");
+static const u8 sText_DittoEgg5[] = _("EGG 5");
+static const u8 sText_DittoEgg6[] = _("EGG 6");
+static const u8 sText_DittoIncubatorPutIn[] = _("PUT IN AN EGG");
+static const u8 sText_DittoIncubatorCheck[] = _("CHECK THE EGGS");
+static const struct MenuAction MultichoiceList_DittoIncubator[] = {{sText_DittoIncubatorPutIn}, {sText_DittoIncubatorCheck}, {gText_Cancel}};
+static const struct MenuAction MultichoiceList_DittoIncubator1[] = {{sText_DittoEgg1}, {gText_Cancel}};
+static const struct MenuAction MultichoiceList_DittoIncubator2[] = {{sText_DittoEgg1}, {sText_DittoEgg2}, {gText_Cancel}};
+static const struct MenuAction MultichoiceList_DittoIncubator3[] = {{sText_DittoEgg1}, {sText_DittoEgg2}, {sText_DittoEgg3}, {gText_Cancel}};
+static const struct MenuAction MultichoiceList_DittoIncubator4[] = {{sText_DittoEgg1}, {sText_DittoEgg2}, {sText_DittoEgg3}, {sText_DittoEgg4}, {gText_Cancel}};
+static const struct MenuAction MultichoiceList_DittoIncubator5[] = {{sText_DittoEgg1}, {sText_DittoEgg2}, {sText_DittoEgg3}, {sText_DittoEgg4}, {sText_DittoEgg5}, {gText_Cancel}};
+static const struct MenuAction MultichoiceList_DittoIncubator6[] = {{sText_DittoEgg1}, {sText_DittoEgg2}, {sText_DittoEgg3}, {sText_DittoEgg4}, {sText_DittoEgg5}, {sText_DittoEgg6}, {gText_Cancel}};
+
 static const struct MultichoiceListStruct sMultichoiceLists[] =
 {
     [MULTI_JOHTO_DRAGON_QUIZ_1] = MULTICHOICE(MultichoiceList_DittoQuiz1),
@@ -1107,6 +1124,13 @@ static const struct MultichoiceListStruct sMultichoiceLists[] =
     [MULTI_DITTO_SEA_ALL_MORE] = MULTICHOICE(MultichoiceList_DittoSeaAllMore),
     [MULTI_DITTO_SEA_4567] = MULTICHOICE(MultichoiceList_DittoSea4567),
     [MULTI_DITTO_MUSHROOMS] = MULTICHOICE(MultichoiceList_DittoMushrooms),
+    [MULTI_DITTO_INCUBATOR] = MULTICHOICE(MultichoiceList_DittoIncubator),
+    [MULTI_DITTO_INCUBATOR_1] = MULTICHOICE(MultichoiceList_DittoIncubator1),
+    [MULTI_DITTO_INCUBATOR_2] = MULTICHOICE(MultichoiceList_DittoIncubator2),
+    [MULTI_DITTO_INCUBATOR_3] = MULTICHOICE(MultichoiceList_DittoIncubator3),
+    [MULTI_DITTO_INCUBATOR_4] = MULTICHOICE(MultichoiceList_DittoIncubator4),
+    [MULTI_DITTO_INCUBATOR_5] = MULTICHOICE(MultichoiceList_DittoIncubator5),
+    [MULTI_DITTO_INCUBATOR_6] = MULTICHOICE(MultichoiceList_DittoIncubator6),
 };
 
 const u8 *const gStdStrings[] =

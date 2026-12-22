@@ -965,6 +965,9 @@ struct SaveBlock1
     u16 questionnaireWords[NUM_QUESTIONNAIRE_WORDS]; // Lilycove questionnaire; was in mysteryGift
     u8 kantoRivalName[PLAYER_NAME_LENGTH + 1]; // Project Ditto: the Kanto rival's name, chosen by the player ({KANTO_RIVAL})
     struct Route5Daycare route5Daycare; // Project Ditto
+    // Project Ditto: the Pokemon Centers' shared egg incubator (src/ditto_incubator.c)
+    struct BoxPokemon incubator[DITTO_INCUBATOR_SIZE];
+    u8 incubatorReady; // one bit per egg that has finished
 };
 
 extern struct SaveBlock1 *gSaveBlock1Ptr;

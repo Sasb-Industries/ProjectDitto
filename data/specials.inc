@@ -603,4 +603,12 @@ gSpecials::
 	def_special DittoHandOverSelectedMon
 	def_special GetHeracrossSizeRecordInfo
 	def_special CompareHeracrossSize
+	def_special DittoIncubatorEggCount @ Project Ditto
+	def_special DittoIncubatorAnyReady
+	def_special DittoHasRoomForEgg
+	def_special DittoEggWentToIncubator
+	def_special DittoPartyHasEgg
+	def_special DittoIncubatorPutIn
+	def_special DittoIncubatorLook
+	def_special DittoIncubatorTakeOut
 	def_special DittoRedCredits, waitstate=1 @ Project Ditto: after Red on Mt. Silver
