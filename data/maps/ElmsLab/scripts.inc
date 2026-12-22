@@ -750,9 +750,10 @@ ElmsLab_Text_AfterTheft4:
 	.string "But… Is it a POKéMON EGG?\p"
 	.string "If it is, it is a great discovery!$"
 
+@ Project Ditto: NEW LINE for Sasha's review
 ElmsLab_Text_StudyingEgg:
-	.string "ELM: Don't give up! I'll call if I learn\n"
-	.string "anything about that EGG!$"
+	.string "ELM: Don't give up! Drop by again once\n"
+	.string "you've earned a GYM BADGE.$"
 
 ElmsLab_Text_AideHasEgg:
 	.string "ELM: {PLAYER}? Didn't you meet my\n"

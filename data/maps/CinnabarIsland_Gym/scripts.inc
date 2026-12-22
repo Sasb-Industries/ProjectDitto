@@ -709,10 +709,11 @@ CinnabarIsland_Gym_Text_FireBlastIsUltimateFireMove:
 	.string "technique.\p"
 	.string "Don't waste it on WATER POKéMON.$"
 
+@ Project Ditto: NEW LINE for Sasha's review
 CinnabarIsland_Gym_Text_ExplainVolcanoBadge:
 	.string "Hah!\p"
-	.string "The VOLCANOBADGE heightens the\n"
-	.string "SPECIAL stats of your POKéMON.\p"
+	.string "With the VOLCANOBADGE, you can\n"
+	.string "use WATERFALL outside of battle.\p"
 	.string "Here, you can have this, too!$"
 
 CinnabarIsland_Gym_Text_BlainePostBattle:

@@ -130,11 +130,10 @@ GoldenrodGym_Text_WhitneyWhatDoYouWant:
 GoldenrodGym_Text_Whitney_ReceivedBadge:
 	.string "{PLAYER} received the PLAINBADGE.$"
 
+@ Project Ditto: NEW LINE for Sasha's review
 GoldenrodGym_Text_WhitneyPlainBadge:
-	.string "The PLAINBADGE lets your POKéMON\n"
-	.string "use STRENGTH outside of battle.\p"
-	.string "It also boosts your POKéMON's\n"
-	.string "SPEED.\p"
+	.string "The PLAINBADGE shows that you beat\n"
+	.string "me.\p"
 	.string "Oh, you can have this too!$"
 
 GoldenrodGym_Text_WhitneyAttract:

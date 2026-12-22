@@ -6,6 +6,9 @@
 #include "pokemon_size_record.h"
 #include "string_util.h"
 #include "text.h"
+#include "constants/flags.h"
+#include "constants/vars.h"
+#include "constants/ditto_johto_story.h"
 #include "constants/party_menu.h"
 #include "constants/pokemon_size_record.h"
 
@@ -186,6 +189,26 @@ void GetHeracrossSizeRecordInfo(void)
 void CompareHeracrossSize(void)
 {
     gSpecialVar_Result = CompareMonSize(SPECIES_HERACROSS, HeracrossSizeRecord());
+}
+
+// Project Ditto: Route 12's MAGIKARP record, as FireRed; 0 (never set) is the default.
+static u16 *MagikarpSizeRecord(void)
+{
+    u16 *sizeRecord = GetVarPointer(VAR_KANTO_MAGIKARP_SIZE_RECORD);
+
+    if (*sizeRecord == 0)
+        *sizeRecord = DEFAULT_MAX_SIZE;
+    return sizeRecord;
+}
+
+void GetMagikarpSizeRecordInfo(void)
+{
+    GetMonSizeRecordInfo(SPECIES_MAGIKARP, MagikarpSizeRecord());
+}
+
+void CompareMagikarpSize(void)
+{
+    gSpecialVar_Result = CompareMonSize(SPECIES_MAGIKARP, MagikarpSizeRecord());
 }
 
 void InitLotadSizeRecord(void)

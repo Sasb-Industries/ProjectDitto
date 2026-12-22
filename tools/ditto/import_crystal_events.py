@@ -121,6 +121,7 @@ HAND_OVERRIDES = {
     "MahoganyGym": {"MahoganyGymPryceScript": {"label": "MahoganyGym_EventScript_Pryce", "keep": True}},
     "GoldenrodMagnetTrainStation": {"GoldenrodMagnetTrainStationOfficerScript": {
         "label": "DittoRailway_EventScript_GoldenrodAttendant", "keep": True}},
+    "DragonShrine": {"DragonShrineElder1Script": {"label": "DragonShrine_EventScript_Elder", "keep": True}},
     "BlackthornGym1F": {"BlackthornGymClairScript": {"label": "BlackthornGym1F_EventScript_Clair", "keep": True}},
 }
 

@@ -181,9 +181,8 @@ CianwoodCity_Text_WifeEasierToFly:
 	.string "It would be much easier if your POKéMON\n"
 	.string "knew how to FLY…$"
 
+@ Project Ditto: NEW LINE for Sasha's review
 CianwoodCity_Text_WifeBeatChuck:
-	.string "But you can't use FLY without this\n"
-	.string "city's GYM BADGE.\p"
 	.string "If you beat the GYM LEADER here, come\n"
 	.string "see me.\p"
 	.string "I'll have a nice gift for you.$"
