@@ -125,6 +125,9 @@ const u32 gObjectEventPic_Man4[] = INCGFX_U32("graphics/object_events/pics/peopl
 const u32 gObjectEventPic_Man5[] = INCGFX_U32("graphics/object_events/pics/people/man_5.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u32 gObjectEventPic_Nurse[] = INCGFX_U32("graphics/object_events/pics/people/nurse.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u32 gObjectEventPic_JohtoFruitTree[] = INCGFX_U32("graphics/object_events/pics/misc/johto_fruit_tree.png", ".4bpp", "-mwidth 2 -mheight 4");
+// JIRACHI on its peak: its own party icon (graphics/pokemon/jirachi/icon.png), first frame.
+const u32 gObjectEventPic_DittoJirachi[] = INCGFX_U32("graphics/object_events/pics/misc/ditto_jirachi.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u16 gObjectEventPal_DittoJirachi[] = INCGFX_U16("graphics/object_events/palettes/ditto_jirachi.pal", ".gbapal");
 const u32 gObjectEventPic_DittoIncubator[] = INCGFX_U32("graphics/object_events/pics/misc/ditto_incubator.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u32 gObjectEventPic_ItemBall[] = INCGFX_U32("graphics/object_events/pics/misc/item_ball.png", ".4bpp");
 const u32 gObjectEventPic_ProfBirch[] = INCGFX_U32("graphics/object_events/pics/people/prof_birch.png", ".4bpp", "-mwidth 2 -mheight 4");

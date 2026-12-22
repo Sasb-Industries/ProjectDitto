@@ -11,7 +11,12 @@ RadioTower4F_OnTransition::
 RadioTower4F_DJMaryScript::
 	lock
 	faceplayer
-	goto_if_set FLAG_JOHTO_A7_GOT_PINK_BOW, RadioTower4F_EventScript_MaryAfter
+	@ Project Ditto: her wish for Jirachi, once her present is given.
+	goto_if_unset FLAG_JOHTO_A7_GOT_PINK_BOW, RadioTower4F_EventScript_MaryBeforeGift
+	goto_if_set FLAG_JOHTO_WISH_STARTED, DittoWish_EventScript_Mary
+	goto RadioTower4F_EventScript_MaryAfter
+
+RadioTower4F_EventScript_MaryBeforeGift::
 	goto_if_set FLAG_JOHTO_STORY_RADIO_TOWER_CLEARED, RadioTower4F_EventScript_MaryReward
 	msgbox RadioTower4F_Text_RadioTower4FDJMaryText, MSGBOX_DEFAULT
 	release

@@ -772,7 +772,7 @@ def self_check(r):
     check("Abra obtainable", st["ABRA"] == "obtainable")
     check("Steelix from a Metal Coat", st["STEELIX"] == "obtainable")
     check("Mew not built", st["MEW"] == "decided" and "MEW" not in r.all.best)
-    check("Jirachi not built", "JIRACHI" not in r.all.best)
+    check("Jirachi on the peak above Meteor Falls", has("JIRACHI", "static", "MeteorSummit"))
     check("Lugia in the Whirl Islands, not from Navel Rock", has("LUGIA", "static", "WhirlIslandLugiaChamber")
           and not has("LUGIA", "static", "NavelRock_Bottom"))
     for sp, mapname in (("MEWTWO", "CeruleanCave_B1F"), ("ZAPDOS", "PowerPlant"), ("MOLTRES", "MtEmber_Summit"),

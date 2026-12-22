@@ -1,0 +1,17 @@
+-- The STARGAZER in Rustboro: declining leaves the quest open; accepting gives the STAR CHART.
+test(function()
+    newgame()
+    warp(C.MAP_RUSTBORO_CITY, 26, 41)
+    face(KEY.UP); interact(); wait(150); shot("kwish_start_intro")
+    for _ = 1, 4 do hold(KEY.A, 4); wait(150) end
+    wait(120)
+    shot("kwish_start_yesno")
+    dismiss()
+    expect(not flag(C.FLAG_JOHTO_WISH_STARTED), "declined: not started")
+    expect(kitmCount("key", C.ITEM_STAR_CHART) == 0, "no chart")
+    face(KEY.UP); interact(); wait(120); advance(60)
+    expect(flag(C.FLAG_JOHTO_WISH_STARTED), "started")
+    expect(kitmCount("key", C.ITEM_STAR_CHART) == 1, "got the STAR CHART")
+    kwishSay(KEY.UP, "kwish_start_again")
+    expect(kitmCount("key", C.ITEM_STAR_CHART) == 1, "no second chart")
+end)

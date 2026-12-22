@@ -1,0 +1,18 @@
+-- Wish 4: the KIMONO GIRL's last battle.
+test(function()
+    kwishReady()
+    warp(C.MAP_DANCE_THEATER, 5, 10)
+    face(KEY.UP); interact(); wait(150); shot("kwish_kimono_ask")
+    untilmenu(20)
+    dismiss()
+    expect(not flag(C.FLAG_JOHTO_WISH_DONE_BATTLE), "declined")
+    face(KEY.UP); interact(); wait(120)
+    for _ = 1, 40 do if ktrInBattle() then break end; hold(KEY.A, 4); wait(60) end
+    expect(ktrInBattle(), "the battle starts")
+    wait(400); shot("kwish_kimono_battle")
+    expect(ktrWinBattle(600), "won")
+    advance(60)
+    expect(flag(C.FLAG_JOHTO_WISH_DONE_BATTLE), "granted")
+    kwishSay(KEY.UP, "kwish_kimono_thanks")
+    expect(not ktrInBattle(), "no second battle")
+end)

@@ -10423,4 +10423,16 @@ const struct Trainer gTrainers[TRAINERS_COUNT] = {
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_TRY_TO_FAINT | AI_SCRIPT_CHECK_VIABILITY,
         .party = NO_ITEM_DEFAULT_MOVES(sParty_DittoRivalFinalMudkip),
     },
+
+    [TRAINER_DITTO_KIMONO_WISH] =
+    {
+        .trainerClass = TRAINER_CLASS_JOHTO_KIMONO_GIRL,
+        .encounterMusic_gender = TRAINER_ENCOUNTER_MUSIC_TWINS | F_TRAINER_FEMALE,
+        .trainerPic = TRAINER_PIC_PARASOL_LADY,
+        .trainerName = _("HANA"),
+        .items = {ITEM_FULL_RESTORE},
+        .doubleBattle = FALSE,
+        .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_TRY_TO_FAINT | AI_SCRIPT_CHECK_VIABILITY,
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_DittoKimonoWish),
+    },
 };

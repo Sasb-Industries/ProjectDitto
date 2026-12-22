@@ -391,7 +391,9 @@
 
 #define OBJ_EVENT_GFX_DITTO_INCUBATOR            (OBJ_EVENT_GFX_JOHTO_FRUIT_TREE + 1)
 
-#define NUM_OBJ_EVENT_GFX                        (OBJ_EVENT_GFX_DITTO_INCUBATOR + 1)
+#define OBJ_EVENT_GFX_DITTO_JIRACHI              (OBJ_EVENT_GFX_DITTO_INCUBATOR + 1)
+
+#define NUM_OBJ_EVENT_GFX                        (OBJ_EVENT_GFX_DITTO_JIRACHI + 1)
 
 
 // These are dynamic object gfx ids.

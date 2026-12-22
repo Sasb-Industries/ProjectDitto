@@ -1,0 +1,18 @@
+-- Wish 6: DJ MARY's lullaby needs a Pokémon that knows SING.
+test(function()
+    kwishReady()
+    setflag(C.FLAG_JOHTO_STORY_RADIO_TOWER_CLEARED)
+    setflag(C.FLAG_JOHTO_A7_GOT_PINK_BOW)
+    setflag(C.FLAG_JOHTO_HIDE_RADIO_TOWER_ROCKET_TAKEOVER)
+    repel()
+    warp(C.MAP_RADIO_TOWER_4F, 14, 7)
+    kwishSay(KEY.UP, "kwish_mary_ask")
+    expect(not flag(C.FLAG_JOHTO_WISH_DONE_SONG), "no SING")
+    givemon(C.SPECIES_JIGGLYPUFF, 30, C.MOVE_SING)
+    face(KEY.UP); interact(); wait(120)
+    for _ = 1, 3 do hold(KEY.A, 4); wait(150) end
+    shot("kwish_mary_sing")
+    advance(60)
+    expect(flag(C.FLAG_JOHTO_WISH_DONE_SONG), "granted")
+    kwishSay(KEY.UP, "kwish_mary_thanks")
+end)

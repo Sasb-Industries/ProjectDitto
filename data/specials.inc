@@ -625,3 +625,4 @@ gSpecials::
 	def_special DittoSleep
 	def_special DittoMakeEnemyMonPerfectLapras
 	def_special DittoBufferRoamingLatiColor @ Project Ditto: Lati sightings
+	def_special DittoShowWishList, waitstate=1 @ Project Ditto: the STAR CHART

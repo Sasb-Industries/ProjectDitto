@@ -459,6 +459,8 @@ enum {
     ITEM_TM62, // Dazzling Gleam
     ITEM_TM63, // Play Rough
 
+    ITEM_STAR_CHART, // Jirachi's seven wishes
+
     ITEMS_COUNT
 };
 

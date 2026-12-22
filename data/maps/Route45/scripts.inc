@@ -14,6 +14,10 @@ Route45_Text_QuentinAfter:
 	.string "Have you been to the BATTLE TOWER?\p"
 	.string "I never, ever lose there, but…$"
 
+@ Project Ditto: Jirachi's wishes (data/scripts/ditto_wishes.inc).
+Route45_DittoWishSpot::
+	goto DittoWish_EventScript_JohtoSpot
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for Route45, translated by tools/ditto/import_crystal_events.py.
 
