@@ -10,6 +10,8 @@ BattleFrontier_BattleTowerLobby_OnResume:
 	end
 
 BattleFrontier_BattleTowerLobby_OnTransition:
+	setflag FLAG_TEMP_12 @ SCOTT, only for the first visit
+	call_if_unset FLAG_JOHTO_TOWER_RODE, BattleFrontier_BattleTowerLobby_EventScript_NoJohtoGuide
 	call BattleFrontier_BattleTowerLobby_EventScript_ShowOrHideReporter
 	apprentice_shouldcheckgone
 	goto_if_eq VAR_0x8004, FALSE, BattleFrontier_BattleTowerLobby_EventScript_ShowApprentice  @ VAR_0x8004 always TRUE here
@@ -34,6 +36,7 @@ BattleFrontier_BattleTowerLobby_EventScript_PlayerFaceNorth::
 	end
 
 BattleFrontier_BattleTowerLobby_OnFrame:
+	map_script_2 VAR_0x800B, DITTO_TOWER_ARRIVED_UP, BattleFrontier_BattleTowerLobby_EventScript_CameFromJohto
 	map_script_2 VAR_TEMP_CHALLENGE_STATUS, 0, BattleFrontier_BattleTowerLobby_EventScript_GetChallengeStatus
 	map_script_2 VAR_TEMP_CHALLENGE_STATUS, CHALLENGE_STATUS_SAVING, BattleFrontier_BattleTowerLobby_EventScript_QuitWithoutSaving
 	map_script_2 VAR_TEMP_CHALLENGE_STATUS, CHALLENGE_STATUS_PAUSED, BattleFrontier_BattleTowerLobby_EventScript_ResumeChallenge
@@ -1360,3 +1363,85 @@ BattleFrontier_BattleTowerLobby_Text_ExplainMultiLinkRules:
 	.string "from those of your friend.\p"
 	.string "You may not interrupt this challenge\n"
 	.string "in the middle, unlike other modes.$"
+
+@ Project Ditto: the way back to Johto's BATTLE TOWER, there once the player has ridden up from it.
+BattleFrontier_BattleTowerLobby_EventScript_NoJohtoGuide::
+	setflag FLAG_TEMP_11
+	return
+
+BattleFrontier_BattleTowerLobby_EventScript_JohtoGuide::
+	lock
+	faceplayer
+	msgbox BattleFrontier_BattleTowerLobby_Text_BackToJohto, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, BattleFrontier_BattleTowerLobby_EventScript_JohtoStay
+	msgbox DittoBattleTower_Text_PleaseStepThisWay, MSGBOX_DEFAULT
+	closemessage
+	lockall
+	playse SE_EXIT
+	setvar VAR_0x800B, DITTO_TOWER_GOING_DOWN
+	warp MAP_BATTLE_TOWER_ELEVATOR, 2, 2
+	waitstate
+	end
+
+BattleFrontier_BattleTowerLobby_EventScript_CameFromJohto::
+	setvar VAR_0x800B, 0
+	lockall
+	call_if_eq VAR_HAS_ENTERED_BATTLE_FRONTIER, 0, BattleFrontier_BattleTowerLobby_EventScript_FirstVisit
+	releaseall
+	end
+
+BattleFrontier_BattleTowerLobby_EventScript_JohtoStay::
+	msgbox BattleTower1F_Text_WeHopeToServeYouAgain, MSGBOX_DEFAULT
+	release
+	end
+
+@ A first visit to the BATTLE FRONTIER that starts in the tower: the reception gate's own scene (the
+@ FRONTIER PASS and SCOTT), played here, so the gate does not play it again.
+BattleFrontier_BattleTowerLobby_EventScript_FirstVisit::
+	setvar VAR_HAS_ENTERED_BATTLE_FRONTIER, 1
+	setflag FLAG_LANDMARK_BATTLE_FRONTIER
+	msgbox BattleFrontier_BattleTowerLobby_Text_FirstTimeHere, MSGBOX_DEFAULT
+	msgbox BattleFrontier_ReceptionGate_Text_WelcomeToBattleFrontier, MSGBOX_DEFAULT
+	msgbox BattleFrontier_ReceptionGate_Text_IssueFrontierPass, MSGBOX_DEFAULT
+	playfanfare MUS_OBTAIN_ITEM
+	message BattleFrontier_ReceptionGate_Text_ObtainedFrontierPass
+	waitfanfare
+	waitmessage
+	msgbox BattleFrontier_ReceptionGate_Text_PlacedTrainerCardInFrontierPass, MSGBOX_DEFAULT
+	setflag FLAG_SYS_FRONTIER_PASS
+	msgbox BattleFrontier_ReceptionGate_Text_EnjoyBattleFrontier, MSGBOX_DEFAULT
+	msgbox BattleFrontier_ReceptionGate_Text_IfItIsntPlayerYouCame, MSGBOX_DEFAULT
+	closemessage
+	clearflag FLAG_TEMP_12
+	addobject LOCALID_TOWER_LOBBY_SCOTT
+	playse SE_PIN
+	applywaitmovement LOCALID_TOWER_LOBBY_JOHTO_GUIDE, Common_Movement_ExclamationMark
+	applywaitmovement LOCALID_TOWER_LOBBY_SCOTT, BattleFrontier_BattleTowerLobby_Movement_ScottEnter
+	applywaitmovement LOCALID_PLAYER, Common_Movement_FaceDown
+	msgbox BattleFrontier_ReceptionGate_Text_OhMrScottGoodDay, MSGBOX_DEFAULT
+	msgbox BattleFrontier_ReceptionGate_Text_ScottGreatToSeeYouHere, MSGBOX_DEFAULT
+	closemessage
+	applywaitmovement LOCALID_TOWER_LOBBY_SCOTT, BattleFrontier_BattleTowerLobby_Movement_ScottExit
+	removeobject LOCALID_TOWER_LOBBY_SCOTT
+	return
+
+BattleFrontier_BattleTowerLobby_Movement_ScottEnter:
+	walk_up
+	walk_up
+	walk_up
+	step_end
+
+BattleFrontier_BattleTowerLobby_Movement_ScottExit:
+	walk_down
+	walk_down
+	walk_down
+	step_end
+
+BattleFrontier_BattleTowerLobby_Text_FirstTimeHere:
+	.string "Is it your first time here?$"
+
+@ Project Ditto: NEW LINE for Sasha's review
+BattleFrontier_BattleTowerLobby_Text_BackToJohto:
+	.string "Our elevator goes back to JOHTO's\n"
+	.string "BATTLE TOWER.\p"
+	.string "Would you like to go back?$"
