@@ -2,6 +2,7 @@
 -- GLACIERBADGE, clears with it, lets the player surf through, and is back after reloading.
 test(function()
     newgame()
+    repel()
 
     -- Lance gives HM09 in the Rocket base (B2F), when the third Electrode falls. Set the scene up
     -- as ja6_base_b2f leaves it: the first two Electrodes gone, the third one to fight.
