@@ -26,9 +26,9 @@ Other files to read before working:
 Sasha's usage was running out, so the running work was closed out. How to go on:
 
 1. `git worktree list` and `git log --oneline -3 <branch>` for each branch below; look for uncommitted work in a worktree before removing it. Agents from the old session no longer run.
-2. **`kanto-first-visit` is ahead of `main`**: it has `merge19`. Ask Sasha before merging into `main`. `retile-johto` and `retile` stay set aside on purpose.
+2. **`kanto-first-visit` is ahead of `main`**: it has `merge19` and `merge20`. Ask Sasha before merging into `main`. `retile-johto` and `retile` stay set aside on purpose.
 3. **`merge19`** is merged into `kanto-first-visit` (2026-12-22): Fairy moves, smaller fixes, the Fast Ship, boss moves. 484 of 486 passed; the other two looked for the Day-Care at an old place in the save, were fixed and pass.
-4. **`merge20`**, full test run going: Latios and Latias, Jirachi, evolution by level, both bikes and other conveniences, Johto's Battle Tower, Trainer Tower, Moonlight and Mew, four reworded lines. All looked at on screen.
+4. **`merge20`** is merged too (2026-12-22), 520 of 523; the other three were test faults (two expected the Trainer Tower shut), fixed and passing: Latios and Latias, Jirachi, evolution by level, both bikes and other conveniences, Johto's Battle Tower, Trainer Tower, Moonlight and Mew, four reworded lines. All looked at on screen.
 5. **Still with agents.** If one was cut off, start a fresh one on its branch with "continue from the commits".
 
    | Branch | State |

@@ -123,14 +123,14 @@ One row per task. "First pass" means merged without the lead changing the worker
 | SF | Sonnet, low | S3 | Pokédex category, closed counters, gift eggs, SILVER's egg day | 55 | $2.09 | yes | none | merged |
 | BM | Sonnet, low | S3 | Boss moves after the split, Light Ball | 24 | $1.16 | yes | lead gave SILVER's Gengar one more move | merged; argued against 10 of the listed changes, accepted |
 | FS | Sonnet, low | S4 | The Fast Ship | 43 | $2.53 | yes | none | merged |
-| LT | Sonnet, low | S4 | Latios and Latias on the Hoenn return | 31 | $1.42 | yes | none | merged into `merge20` |
-| JI | Sonnet, low | S4 | Jirachi and the seven wishes | 85 | $4.65 | yes | sent back once for its sprite at night and unplayed lines | merged into `merge20` |
-| EV | Sonnet, low | S3 | Evolve by level instead of friendship | 29 | $1.07 | yes | none | merged into `merge20` |
-| QL | Sonnet, low | S3 | Both bikes, text speed, field-move menu | 57 | $2.31 | yes | none | merged into `merge20` |
-| BT | Sonnet, low | S3 | Johto's Battle Tower leads to Emerald's | 38 | $1.79 | yes | none | merged into `merge20` |
-| MM | Sonnet, low | S4 | Moonlight field move and Mew's trail | 75 | $3.42 | yes | two list conflicts at the merge | merged into `merge20` |
+| LT | Sonnet, low | S4 | Latios and Latias on the Hoenn return | 31 | $1.42 | yes | none | merged |
+| JI | Sonnet, low | S4 | Jirachi and the seven wishes | 85 | $4.65 | yes | sent back once for its sprite at night and unplayed lines | merged |
+| EV | Sonnet, low | S3 | Evolve by level instead of friendship | 29 | $1.07 | yes | none | merged |
+| QL | Sonnet, low | S3 | Both bikes, text speed, field-move menu | 57 | $2.31 | yes | none | merged |
+| BT | Sonnet, low | S3 | Johto's Battle Tower leads to Emerald's | 38 | $1.79 | yes | none | merged |
+| MM | Sonnet, low | S4 | Moonlight field move and Mew's trail | 75 | $3.42 | yes | two list conflicts at the merge | merged |
 | AU | Sonnet, low | S2 | Audit of the story between regions | 12 | $0.60 | yes | none | the lead wrote the 21 lines from it |
-| TT | Sonnet, low | S4 | Trainer Tower | 83 so far | $4.30 so far | yes | sent back once: three of four modes had not been climbed | merged into `merge20`; the tests prove the flow, not the difficulty |
+| TT | Sonnet, low | S4 | Trainer Tower | 83 so far | $4.30 so far | yes | sent back once: three of four modes had not been climbed | merged; the tests prove the flow, not the difficulty |
 
 Costs from 2026-12-21 on were filled in on 2026-12-22 from the transcripts with `tools/ditto/lead/agent_cost.py`, which reproduces the first night's figures exactly; for those rows Calls counts model calls, for the earlier ones tool calls. Every agent, the lead and the totals per day are in [agent_costs.md](agent_costs.md). The lead stopped measuring on 2026-12-20 and wrote "n/m", later token counts, without saying so to Sasha; nothing had prevented it.
 
