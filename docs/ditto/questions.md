@@ -23,4 +23,6 @@ Questions 29–57 and 60 were answered on 2026-12-21, except those below; the an
 82. Eevee becomes Espeon from noon to midnight and Umbreon from midnight to noon (Emerald's rule), while this game's day runs 4:00 to 17:59 and its night 18:00 to 3:59. Pick: follow this game's day and night.
 83. The Pokédex shows a Pokémon's moves only once it has been caught; its types and evolutions already once seen. Pick: keep.
 
+84. The incubator's list numbers its eggs (EGG 1 to EGG 6) and does not say what is inside, as the originals never do. Pick: keep.
+
 **To read, not a yes or no:** every new line of dialogue is marked `NEW LINE for Sasha's review` in the map scripts and item descriptions.
