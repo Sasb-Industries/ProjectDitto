@@ -1,0 +1,15 @@
+-- The 4F executive and the 5F executive fight on sight.
+test(function()
+    ja7Takeover()
+    ja7Unbeat(C.TRAINER_JOHTO_EXECUTIVEM_2)
+    ja7Unbeat(C.TRAINER_JOHTO_EXECUTIVEF_1)
+    warp(C.MAP_RADIO_TOWER_4F, 12, 1)
+    local b = ja7Mash(60); wait(60)
+    if b == 0 then step(KEY.LEFT); b = ja7Mash(60) end
+    shot("ja7_exec_4f")
+    expect(ja7Beaten(C.TRAINER_JOHTO_EXECUTIVEM_2), "4F executive (" .. b .. ")")
+    warp(C.MAP_RADIO_TOWER_5F, 16, 1)
+    step(KEY.DOWN); b = ja7Mash(60); wait(60)
+    shot("ja7_exec_5f")
+    expect(ja7Beaten(C.TRAINER_JOHTO_EXECUTIVEF_1), "5F executive (" .. b .. ") " .. where())
+end)

@@ -1,0 +1,11 @@
+-- A player who lost to GIOVANNI meets him again without the executive's fight (the executive's flag is set).
+test(function()
+    ja7Takeover()
+    setvar(C.VAR_JOHTO_A7_TOWER_SCENE, 1)
+    ja7Unbeat(C.TRAINER_DITTO_GIOVANNI_TOWER)
+    warp(C.MAP_RADIO_TOWER_5F, 16, 4)
+    step(KEY.DOWN); wait(60)
+    local b = ja7Mash(300)
+    expect(b == 1, "only GIOVANNI (" .. b .. ")")
+    expect(flag(C.FLAG_JOHTO_STORY_RADIO_TOWER_CLEARED), "cleared")
+end)

@@ -6441,7 +6441,7 @@ bool8 IsKantoTrainerId(u16 trainerId)
 // groups, gMapGroup_JohtoOlivine to gMapGroup_JohtoCherrygrove, are contiguous.
 bool8 IsJohtoTrainerId(u16 trainerId)
 {
-    return trainerId >= TRAINERS_JOHTO_START && trainerId < TRAINERS_JOHTO_END;
+    return trainerId >= TRAINERS_JOHTO_START && trainerId < TRAINERS_COUNT;
 }
 
 static bool8 IsOnJohtoMap(void)
@@ -6462,6 +6462,7 @@ static u16 GetJohtoTrainerBattleBGM(u8 trainerClass)
         return MUS_GSC_RIVAL_BATTLE;
     case TRAINER_CLASS_KANTO_TEAM_ROCKET:
     case TRAINER_CLASS_JOHTO_EXECUTIVE:
+    case TRAINER_CLASS_KANTO_BOSS: // Project Ditto: Giovanni at the Radio Tower
         return MUS_GSC_ROCKET_BATTLE;
     case TRAINER_CLASS_JOHTO_RED:
         return MUS_GSC_CHAMPION_BATTLE;
