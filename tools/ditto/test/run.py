@@ -24,7 +24,7 @@ ROM = REPO / "pokeemerald_modern.gba"
 ELF = REPO / "pokeemerald_modern.elf"
 NM = Path(os.environ.get("DEVKITARM", "/opt/devkitpro/devkitARM")) / "bin/arm-none-eabi-nm"
 MGBA = Path(os.environ.get("DITTO_MGBA", REPO.parent / ".ditto-tools/mgba/build/mgba-headless"))
-SYMBOLS = ["gDittoTest", "gSaveBlock1Ptr", "gSaveBlock2Ptr", "gMain", "gPlayerPartyCount", "gBackupMapLayout", "gPlayerAvatar"]
+SYMBOLS = ["gDittoTest", "gSaveBlock1Ptr", "gSaveBlock2Ptr", "gMain", "gPlayerPartyCount", "gBackupMapLayout", "gPlayerAvatar", "gPlayerParty"]
 HEADERS = ["constants/flags.h", "constants/vars.h", "constants/items.h", "constants/moves.h",
            "constants/species.h", "constants/map_groups.h", "constants/maps.h", "constants/songs.h",
            "constants/opponents.h"]

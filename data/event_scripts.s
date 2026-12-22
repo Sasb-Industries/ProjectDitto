@@ -595,6 +595,7 @@ gStdScripts_End::
 	.include "data/scripts/ditto_kanto_trades.inc"
 	.include "data/scripts/ditto_kanto_tutors.inc"
 	.include "data/scripts/ditto_clock.inc"
+	.include "data/scripts/ditto_bed.inc"
 	.include "data/scripts/ditto_johto_events.inc"
 	.include "data/scripts/ditto_johto_fruit_trees.inc"
 	.include "data/scripts/ditto_silph.inc"

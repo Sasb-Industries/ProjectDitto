@@ -295,6 +295,15 @@ static void ReloadPalettesForNewPeriod(bool8 bgAffected, bool8 objectsAffected)
     }
 }
 
+// After the clock has jumped while the screen is black (sleeping): load the new period's
+// palettes at once, leaving the screen black for the script's fade back in.
+void DayNight_ReloadBehindBlackScreen(void)
+{
+    sPeriod = GetTimeOfDay();
+    ReloadPalettesForNewPeriod(TRUE, TRUE);
+    CpuFastFill16(RGB_BLACK, gPlttBufferFaded, PLTT_SIZE);
+}
+
 // Called every frame from CB2_Overworld.
 void DayNight_UpdateOverworld(void)
 {
