@@ -1,13 +1,71 @@
+@ Project Ditto: Route 30 (johto_scripting.md, area 1).
+@ Crystal's west corridor is shut by Joey, his RATTATA and Mikey until PROF.ELM has the EGG
+@ (FLAG_JOHTO_HIDE_ROUTE_30_BATTLE, set by the lab; NOT when the starter is taken). Crystal's second
+@ road ends at a cut tree, which this player can cut at once, so a blocker stands at (9, 6) with
+@ the same hide flag and is lifted at the same moment. Proved by tests ja1_route30_* and
+@ check_johto_reach.py.
+
+Route30_YoungsterJoey_ImportantBattleScript::
+	lock
+	msgbox Route30_UseTackle, MSGBOX_DEFAULT
+	applymovement LOCALID_ROUTE30_JOEY_BATTLE, Common_Movement_FaceOriginalDirection
+	waitmovement 0
+	faceplayer
+	msgbox Route30_BigBattle, MSGBOX_DEFAULT
+	release
+	end
+
+Route30_ObjectEvent::
+	end
+
+Route30_YoungsterScript::
+	lock
+	faceplayer
+	goto_if_set FLAG_JOHTO_A1_GAVE_EGG_TO_ELM, Route30_EventScript_YoungsterAfter
+	msgbox Route30_Directions, MSGBOX_DEFAULT
+	release
+	end
+
+Route30_EventScript_YoungsterAfter::
+	msgbox Route30_EveryoneBattling, MSGBOX_DEFAULT
+	release
+	end
+
+Route30_BlockerScript::
+	lock
+	faceplayer
+@ Project Ditto: NEW LINE for Sasha's review (the Route 30 blocker; Crystal shuts this road with Joey's battle)
+	msgbox Route30_Text_Blocker, MSGBOX_DEFAULT
+	release
+	end
+
+Route30_Text_Blocker:
+	.string "Sorry, the road on to VIOLET CITY is\n"
+	.string "closed for now.\p"
+	.string "PROF.ELM's errand to MR.POKéMON comes\n"
+	.string "first. Come back once it is done.$"
+
+Route30_UseTackle:
+	.string "Go, RATTATA!\p"
+	.string "TACKLE!$"
+
+Route30_BigBattle:
+	.string "What? This is a big battle! Leave me\n"
+	.string "alone!$"
+
+Route30_Directions:
+	.string "MR.POKéMON's house? It's a bit farther\n"
+	.string "ahead.$"
+
+Route30_EveryoneBattling:
+	.string "Everyone's having fun battling! You\n"
+	.string "should too!$"
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for Route30, translated by tools/ditto/import_crystal_events.py.
 
 Route30_MapScripts::
 	.byte 0
-
-@ Project Ditto placeholder: needs hand script (Crystal special: special RestartMapMusic; Crystal YoungsterJoey_ImportantBattleScript)
-Route30_YoungsterJoey_ImportantBattleScript::
-	msgbox Route30_Text_UseTackle_Placeholder, MSGBOX_NPC
-	end
 
 Route30_TrainerYoungsterJoey::
 	trainerbattle_single TRAINER_JOHTO_YOUNGSTER_JOEY1, Route30_YoungsterJoey1SeenText, Route30_YoungsterJoey1BeatenText
@@ -22,15 +80,6 @@ Route30_TrainerYoungsterMikey::
 Route30_TrainerBugCatcherDon::
 	trainerbattle_single TRAINER_JOHTO_BUG_CATCHER_DON, Route30_BugCatcherDonSeenText, Route30_BugCatcherDonBeatenText
 	msgbox Route30_BugCatcherDonAfterText, MSGBOX_AUTOCLOSE
-	end
-
-@ Project Ditto placeholder: needs hand script (depends on story state: checkevent; Crystal Route30YoungsterScript)
-Route30_YoungsterScript::
-	msgbox Route30_YoungsterText_DirectionsToMrPokemonsHouse_Placeholder, MSGBOX_NPC
-	end
-
-@ Project Ditto placeholder: needs hand script (script assigned at run time (Crystal's ObjectEvent); Crystal ObjectEvent)
-Route30_ObjectEvent::
 	end
 
 Route30_FruitTree1::
@@ -95,9 +144,6 @@ Route30_TrainerTips::
 	msgbox Route30_TrainerTipsText, MSGBOX_SIGN
 	end
 
-Route30_Text_UseTackle_Placeholder:
-	.string "Go, RATTATA!$"
-
 Route30_YoungsterJoey1SeenText:
 	.string "I just lost, so I'm trying to find more\n"
 	.string "POKéMON.\p"
@@ -136,10 +182,6 @@ Route30_BugCatcherDonAfterText:
 	.string "I ran out of POKé BALLS while I was\n"
 	.string "catching POKéMON.\p"
 	.string "I should've bought some more…$"
-
-Route30_YoungsterText_DirectionsToMrPokemonsHouse_Placeholder:
-	.string "MR.POKéMON's house? It's a bit farther\n"
-	.string "ahead.$"
 
 Route30_CooltrainerFText:
 	.string "I'm not a trainer.\p"

@@ -1,7 +1,7 @@
 -- A Johto gym trainer: Violet Gym's two Bird Keepers stand between the door and FALKNER. Abe
 -- (2,10) faces right and spots the player in column 4 or 5; the battle has his generated party
 -- in Falkner's stage band; beaten, he stays put and the walk goes on to Rod at (7,6) and then
--- below the leader. The leader is still the placeholder badge-giver (his battle is hand work).
+-- below the leader. FALKNER's real battle follows (area 1).
 test(function()
     newgame()
     givemon(C.SPECIES_MEWTWO, 100, C.MOVE_PSYCHIC)
@@ -37,6 +37,10 @@ test(function()
     -- the way to the leader is open: below FALKNER at (5,1)
     expect(go(5, 2), "walked to below FALKNER (" .. where() .. ")")
     face(KEY.UP)
-    badgetalk("falkner", C.FLAG_BADGE_JOHTO_1_GET)
+    clearflag(ktrFlag(kjtId("TRAINER_JOHTO_FALKNER1")))
+    interact()
+    expect(kjtToBattle(600), "FALKNER's battle started (" .. where() .. ")")
     shot("kjt_gym_5_leader")
+    ja1Mash("kjt_gym_6_won", 600, 15)
+    expect(flag(C.FLAG_BADGE_JOHTO_1_GET), "the win gives the ZEPHYRBADGE")
 end)

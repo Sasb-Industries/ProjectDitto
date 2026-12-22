@@ -1,3 +1,87 @@
+@ Hand script (Project Ditto, Johto area 6). Crystal's MountMortarB1FKiyoScript: the Karate King's fight,
+@ then a Tyrogue. Crystal's is Lv 10; here Lv 64, the bottom of the Pryce stage's wild band (64-67).
+@ A full party sends the Tyrogue to the PC, as every gift Pokemon in this game does.
+MountMortarB1F_KiyoScript::
+	lock
+	faceplayer
+	goto_if_set FLAG_JOHTO_A6_GOT_TYROGUE, MountMortarB1F_KiyoGotTyrogue
+	goto_if_defeated TRAINER_JOHTO_BLACKBELT_T_KIYO, MountMortarB1F_KiyoBeaten
+	msgbox MountMortarB1F_Text_KiyoIntro, MSGBOX_DEFAULT
+	setvar VAR_LAST_TALKED, 4
+	trainerbattle_no_intro TRAINER_JOHTO_BLACKBELT_T_KIYO, MountMortarB1F_Text_KiyoWin
+	goto MountMortarB1F_KiyoBeaten
+
+MountMortarB1F_KiyoBeaten::
+	msgbox MountMortarB1F_Text_TyrogueReward, MSGBOX_DEFAULT
+	setvar VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_TYROGUE
+	givemon SPECIES_TYROGUE, 64
+	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PARTY, MountMortarB1F_KiyoTyrogueParty
+	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PC, MountMortarB1F_KiyoTyroguePC
+	msgbox MountMortarB1F_Text_KiyoFullParty, MSGBOX_DEFAULT
+	release
+	end
+
+MountMortarB1F_KiyoTyrogueParty::
+	msgbox MountMortarB1F_Text_ReceiveMon, MSGBOX_DEFAULT
+	playfanfare MUS_OBTAIN_ITEM
+	waitfanfare
+	setflag FLAG_JOHTO_A6_GOT_TYROGUE
+	msgbox gText_NicknameThisPokemon, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, MountMortarB1F_KiyoGotTyrogue
+	call Common_EventScript_GetGiftMonPartySlot
+	call Common_EventScript_NameReceivedPartyMon
+	goto MountMortarB1F_KiyoGotTyrogue
+
+MountMortarB1F_KiyoTyroguePC::
+	msgbox MountMortarB1F_Text_ReceiveMon, MSGBOX_DEFAULT
+	playfanfare MUS_OBTAIN_ITEM
+	waitfanfare
+	setflag FLAG_JOHTO_A6_GOT_TYROGUE
+	msgbox gText_NicknameThisPokemon, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, MountMortarB1F_KiyoTransferred
+	call Common_EventScript_NameReceivedBoxMon
+	goto MountMortarB1F_KiyoTransferred
+
+MountMortarB1F_KiyoTransferred::
+	call Common_EventScript_TransferredToPC
+	goto MountMortarB1F_KiyoGotTyrogue
+
+MountMortarB1F_KiyoGotTyrogue::
+	msgbox MountMortarB1F_Text_KiyoGotTyrogue, MSGBOX_DEFAULT
+	release
+	end
+
+
+MountMortarB1F_Text_KiyoIntro:
+	.string "Hey!\p"
+	.string "I am the KARATE KING!\p"
+	.string "I train alone here in the dark!\p"
+	.string "You! Battle with me!\p"
+	.string "Hwaaarggh!$"
+
+MountMortarB1F_Text_KiyoWin:
+	.string "Waaaarggh! I'm beaten!$"
+
+MountMortarB1F_Text_TyrogueReward:
+	.string "I… I'm crushed…\p"
+	.string "My training is still not enough…\p"
+	.string "But a loss is a loss. I admit it.\p"
+	.string "As proof that you defeated me, I'll give\n"
+	.string "you a rare fighting POKéMON.$"
+
+MountMortarB1F_Text_ReceiveMon:
+	.string "{PLAYER} received TYROGUE.$"
+
+MountMortarB1F_Text_KiyoGotTyrogue:
+	.string "TYROGUE is a fighting-type.\p"
+	.string "It evolves into a tougher POKéMON.\p"
+	.string "Keep up the hard work. I'll keep training\n"
+	.string "too.\p"
+	.string "Farewell!$"
+
+MountMortarB1F_Text_KiyoFullParty:
+	.string "You have no room in your party!$"
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for MountMortarB1F, translated by tools/ditto/import_crystal_events.py.
 
@@ -12,11 +96,6 @@ MountMortarB1F_Carbos::
 	finditem ITEM_CARBOS
 	end
 
-@ Project Ditto placeholder: needs hand script (gift Pokemon: givepoke; Crystal MountMortarB1FKiyoScript)
-MountMortarB1F_KiyoScript::
-	msgbox MountMortarB1F_KiyoIntroText_Placeholder, MSGBOX_NPC
-	end
-
 MountMortarB1F_FullRestore::
 	finditem ITEM_FULL_RESTORE
 	end
@@ -28,7 +107,4 @@ MountMortarB1F_MaxEther::
 MountMortarB1F_PPUp::
 	finditem ITEM_PP_UP
 	end
-
-MountMortarB1F_KiyoIntroText_Placeholder:
-	.string "Hey!$"
 @ END ditto:import_crystal_events

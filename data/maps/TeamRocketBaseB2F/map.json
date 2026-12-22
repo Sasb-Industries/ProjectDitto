@@ -221,7 +221,89 @@
       "dest_warp_id": "3"
     }
   ],
-  "coord_events": [],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 5,
+      "y": 14,
+      "elevation": 0,
+      "var": "VAR_JOHTO_A6_B2F_SCENE",
+      "var_value": "0",
+      "script": "TeamRocketBaseB2F_LanceHealsScript1"
+    },
+    {
+      "type": "trigger",
+      "x": 4,
+      "y": 13,
+      "elevation": 0,
+      "var": "VAR_JOHTO_A6_B2F_SCENE",
+      "var_value": "0",
+      "script": "TeamRocketBaseB2F_LanceHealsScript2"
+    },
+    {
+      "type": "trigger",
+      "x": 14,
+      "y": 11,
+      "elevation": 0,
+      "var": "VAR_JOHTO_A6_B2F_SCENE",
+      "var_value": "1",
+      "script": "TeamRocketBaseB2F_BossLeft"
+    },
+    {
+      "type": "trigger",
+      "x": 15,
+      "y": 11,
+      "elevation": 0,
+      "var": "VAR_JOHTO_A6_B2F_SCENE",
+      "var_value": "1",
+      "script": "TeamRocketBaseB2F_BossRight"
+    },
+    {
+      "type": "trigger",
+      "x": 14,
+      "y": 12,
+      "elevation": 0,
+      "var": "VAR_JOHTO_A6_B2F_SCENE",
+      "var_value": "2",
+      "script": "TeamRocketBaseB2F_CantLeaveScript"
+    },
+    {
+      "type": "trigger",
+      "x": 15,
+      "y": 12,
+      "elevation": 0,
+      "var": "VAR_JOHTO_A6_B2F_SCENE",
+      "var_value": "2",
+      "script": "TeamRocketBaseB2F_CantLeaveScript"
+    },
+    {
+      "type": "trigger",
+      "x": 12,
+      "y": 3,
+      "elevation": 0,
+      "var": "VAR_JOHTO_A6_B2F_SCENE",
+      "var_value": "2",
+      "script": "TeamRocketBaseB2F_LancesSideScript"
+    },
+    {
+      "type": "trigger",
+      "x": 12,
+      "y": 10,
+      "elevation": 0,
+      "var": "VAR_JOHTO_A6_B2F_SCENE",
+      "var_value": "2",
+      "script": "TeamRocketBaseB2F_LancesSideScript"
+    },
+    {
+      "type": "trigger",
+      "x": 12,
+      "y": 11,
+      "elevation": 0,
+      "var": "VAR_JOHTO_A6_B2F_SCENE",
+      "var_value": "2",
+      "script": "TeamRocketBaseB2F_LancesSideScript"
+    }
+  ],
   "bg_events": [
     {
       "type": "sign",

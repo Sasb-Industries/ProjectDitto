@@ -59,6 +59,8 @@ Findings (starting at New Bark Town, or at the Route 26 arrival (7,5) from the L
 |---|---|---|
 | none | 18 of 230 maps | 5 |
 | the six arrival moves (Cut, Surf, Rock Smash, Strength, Flash, Waterfall) | 102 | 102 |
+
+Update 2026-12-21: these counts were taken before the areas landed. Route 30's back road is now shut until Elm has the egg (area 1), and Goldenrod's lift now reaches the Department Store basement, so `--self-check` reports 103 / 187 / 195 with the Route 30 flag set. Run the tool for current numbers.
 | + Whirlpool (Johto badge 7) | 102 | 102 |
 | + Rock Climb (Johto badge 8) | 102 | 102 |
 | six + Whirlpool + Rock Climb, **if Sudowoodo were cleared** (hypothetical) | 194 (186 without Whirlpool) | |
