@@ -30,6 +30,9 @@ CeladonCity_DepartmentStore_4F_UpGradeItems:
 	.2byte ITEM_UP_GRADE
 	@ Project Ditto: BLUE SHARD has no other repeatable source (design.md, "Renewable resources").
 	.2byte ITEM_BLUE_SHARD
+	@ Project Ditto: the MOON and SUN STONE, 2100 each (decided 2026-12-21).
+	.2byte ITEM_MOON_STONE
+	.2byte ITEM_SUN_STONE
 	pokemartlistend
 
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
