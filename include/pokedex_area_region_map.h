@@ -11,6 +11,8 @@ struct PokedexAreaMapTemplate
 
 void LoadPokedexAreaMapGfx(const struct PokedexAreaMapTemplate *template);
 bool32 TryShowPokedexAreaMap(void);
+// Project Ditto: replaces Hoenn's picture with another region's; `tilemap` is a 32x32 buffer kept by the caller.
+void DittoLoadPokedexAreaRegion(const u32 *gfx, const u32 *tilemap, const u16 *pal, u16 *buffer);
 void PokedexAreaMapChangeBgY(u32 move);
 void FreePokedexAreaMapBgNum(void);
 

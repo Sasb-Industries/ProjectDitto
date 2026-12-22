@@ -846,6 +846,17 @@ const struct Tileset gTileset_KantoGeneral =
     .palettes = gTilesetPalettes_KantoGeneral,
     .metatiles = gMetatiles_KantoGeneral,
     .metatileAttributes = gMetatileAttributes_KantoGeneral,
+    .callback = InitTilesetAnim_KantoGeneral,
+};
+
+const struct Tileset gTileset_KantoBerryForest =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_KantoBerryForest,
+    .palettes = gTilesetPalettes_KantoBerryForest,
+    .metatiles = gMetatiles_KantoBerryForest,
+    .metatileAttributes = gMetatileAttributes_KantoBerryForest,
     .callback = NULL,
 };
 
@@ -890,7 +901,7 @@ const struct Tileset gTileset_KantoCeladonCity =
     .palettes = gTilesetPalettes_KantoCeladonCity,
     .metatiles = gMetatiles_KantoCeladonCity,
     .metatileAttributes = gMetatileAttributes_KantoCeladonCity,
-    .callback = NULL,
+    .callback = InitTilesetAnim_KantoCeladonCity,
 };
 
 const struct Tileset gTileset_KantoCeladonGym =
@@ -901,7 +912,7 @@ const struct Tileset gTileset_KantoCeladonGym =
     .palettes = gTilesetPalettes_KantoCeladonGym,
     .metatiles = gMetatiles_KantoCeladonGym,
     .metatileAttributes = gMetatileAttributes_KantoCeladonGym,
-    .callback = NULL,
+    .callback = InitTilesetAnim_KantoCeladonGym,
 };
 
 const struct Tileset gTileset_KantoCeruleanCave =
@@ -1080,6 +1091,17 @@ const struct Tileset gTileset_KantoIndigoPlateau =
     .callback = NULL,
 };
 
+const struct Tileset gTileset_KantoIslandHarbor =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_KantoIslandHarbor,
+    .palettes = gTilesetPalettes_KantoIslandHarbor,
+    .metatiles = gMetatiles_KantoIslandHarbor,
+    .metatileAttributes = gMetatileAttributes_KantoIslandHarbor,
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_KantoLab =
 {
     .isCompressed = TRUE,
@@ -1113,6 +1135,17 @@ const struct Tileset gTileset_KantoMart =
     .callback = NULL,
 };
 
+const struct Tileset gTileset_KantoMtEmber =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_KantoMtEmber,
+    .palettes = gTilesetPalettes_KantoMtEmber,
+    .metatiles = gMetatiles_KantoMtEmber,
+    .metatileAttributes = gMetatileAttributes_KantoMtEmber,
+    .callback = InitTilesetAnim_KantoMtEmber,
+};
+
 const struct Tileset gTileset_KantoMuseum =
 {
     .isCompressed = TRUE,
@@ -1121,6 +1154,17 @@ const struct Tileset gTileset_KantoMuseum =
     .palettes = gTilesetPalettes_KantoMuseum,
     .metatiles = gMetatiles_KantoMuseum,
     .metatileAttributes = gMetatileAttributes_KantoMuseum,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_KantoNavelRock =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_KantoNavelRock,
+    .palettes = gTilesetPalettes_KantoNavelRock,
+    .metatiles = gMetatiles_KantoNavelRock,
+    .metatileAttributes = gMetatileAttributes_KantoNavelRock,
     .callback = NULL,
 };
 
@@ -1300,6 +1344,17 @@ const struct Tileset gTileset_KantoSeaCottage =
     .callback = NULL,
 };
 
+const struct Tileset gTileset_KantoSeafoamIslands_Building =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_KantoSeafoamIslands_Building,
+    .palettes = gTilesetPalettes_KantoSeafoamIslands_Building,
+    .metatiles = gMetatiles_KantoSeafoamIslands_Building,
+    .metatileAttributes = gMetatileAttributes_KantoSeafoamIslands_Building,
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_KantoSeafoamIslands =
 {
     .isCompressed = TRUE,
@@ -1311,6 +1366,39 @@ const struct Tileset gTileset_KantoSeafoamIslands =
     .callback = NULL,
 };
 
+const struct Tileset gTileset_KantoSeviiIslands123 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_KantoSeviiIslands123,
+    .palettes = gTilesetPalettes_KantoSeviiIslands123,
+    .metatiles = gMetatiles_KantoSeviiIslands123,
+    .metatileAttributes = gMetatileAttributes_KantoSeviiIslands123,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_KantoSeviiIslands45 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_KantoSeviiIslands45,
+    .palettes = gTilesetPalettes_KantoSeviiIslands45,
+    .metatiles = gMetatiles_KantoSeviiIslands45,
+    .metatileAttributes = gMetatileAttributes_KantoSeviiIslands45,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_KantoSeviiIslands67 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_KantoSeviiIslands67,
+    .palettes = gTilesetPalettes_KantoSeviiIslands67,
+    .metatiles = gMetatiles_KantoSeviiIslands67,
+    .metatileAttributes = gMetatileAttributes_KantoSeviiIslands67,
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_KantoSilphCo =
 {
     .isCompressed = TRUE,
@@ -1319,6 +1407,28 @@ const struct Tileset gTileset_KantoSilphCo =
     .palettes = gTilesetPalettes_KantoSilphCo,
     .metatiles = gMetatiles_KantoSilphCo,
     .metatileAttributes = gMetatileAttributes_KantoSilphCo,
+    .callback = InitTilesetAnim_KantoSilphCo,
+};
+
+const struct Tileset gTileset_KantoTanobyRuins =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_KantoTanobyRuins,
+    .palettes = gTilesetPalettes_KantoTanobyRuins,
+    .metatiles = gMetatiles_KantoTanobyRuins,
+    .metatileAttributes = gMetatileAttributes_KantoTanobyRuins,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_KantoTrainerTower =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_KantoTrainerTower,
+    .palettes = gTilesetPalettes_KantoTrainerTower,
+    .metatiles = gMetatiles_KantoTrainerTower,
+    .metatileAttributes = gMetatileAttributes_KantoTrainerTower,
     .callback = NULL,
 };
 
@@ -1352,7 +1462,7 @@ const struct Tileset gTileset_KantoVermilionGym =
     .palettes = gTilesetPalettes_KantoVermilionGym,
     .metatiles = gMetatiles_KantoVermilionGym,
     .metatileAttributes = gMetatileAttributes_KantoVermilionGym,
-    .callback = NULL,
+    .callback = InitTilesetAnim_KantoVermilionGym,
 };
 
 const struct Tileset gTileset_KantoViridianCity =

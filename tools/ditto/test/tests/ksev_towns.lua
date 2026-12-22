@@ -1,0 +1,12 @@
+-- The seven Sevii Island towns load, stand the player in them and show their names.
+test(function()
+    newgame()
+    setflag(C.FLAG_KANTO_STORY_FOUR_ISLAND_RIVAL) -- else the rival scene starts (kslt_rival)
+    ksevVisit(C.MAP_ONE_ISLAND, 13, 6, "one_island")
+    ksevVisit(C.MAP_TWO_ISLAND, 38, 10, "two_island")
+    ksevVisit(C.MAP_THREE_ISLAND, 2, 32, "three_island")
+    ksevVisit(C.MAP_FOUR_ISLAND, 17, 21, "four_island")
+    ksevVisit(C.MAP_FIVE_ISLAND, 11, 13, "five_island")
+    ksevVisit(C.MAP_SIX_ISLAND, 10, 22, "six_island")
+    ksevVisit(C.MAP_SEVEN_ISLAND, 10, 10, "seven_island")
+end)

@@ -9,6 +9,20 @@
 #define INGAME_TRADE_PLUSLE 1
 #define INGAME_TRADE_HORSEA 2
 #define INGAME_TRADE_MEOWTH 3
+#define INGAME_TRADE_VOLTORB 4 // Project Ditto: Tim in Olivine City (Crystal NPC_TRADE_TIM)
+#define INGAME_TRADE_KYLE 5 // Project Ditto: Kyle in Violet City (Crystal NPC_TRADE_KYLE). Later trades append after this.
+#define INGAME_TRADE_MIKE 6 // Project Ditto: Goldenrod Dept. Store 5F (Crystal's Mike, Abra for Machop)
+#define INGAME_TRADE_EMY 7 // Project Ditto: Blackthorn City (Crystal NPC_TRADE_EMY, female Dragonair for Dodrio)
+// Project Ditto: Kanto's trades (FireRed). 7 is Johto's (added on another branch).
+#define INGAME_TRADE_MR_MIME 8
+#define INGAME_TRADE_JYNX 9
+#define INGAME_TRADE_NIDORAN 10
+#define INGAME_TRADE_FARFETCHD 11
+#define INGAME_TRADE_NIDORINOA 12
+#define INGAME_TRADE_LICKITUNG 13
+#define INGAME_TRADE_ELECTRODE 14
+#define INGAME_TRADE_TANGELA 15
+#define INGAME_TRADE_SEEL 16
 
 // Return values for CanTradeSelectedMon and CanSpinTradeMon
 #define CAN_TRADE_MON              0

@@ -15,8 +15,19 @@ enum
     BALL_TIMER,
     BALL_LUXURY,
     BALL_PREMIER,
+    // Project Ditto: Kurt's balls
+    BALL_LEVEL,
+    BALL_LURE,
+    BALL_MOON,
+    BALL_FRIEND,
+    BALL_FAST,
+    BALL_HEAVY,
+    BALL_LOVE,
     POKEBALL_COUNT
 };
+
+// Project Ditto: the battle results count throws of Emerald's balls only
+#define EMERALD_BALL_COUNT (BALL_PREMIER + 1)
 
 enum {
     BALL_AFFINE_ANIM_0,

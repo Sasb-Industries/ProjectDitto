@@ -1,3 +1,60 @@
+@ Project Ditto: hand-scripted from FireRed (kanto_scripting.md, area 4).
+CeladonCity_EventScript_FatMan::
+	lock
+	faceplayer
+	msgbox CeladonCity_Text_MyTrustedPalPoliwrath, MSGBOX_DEFAULT
+	closemessage
+	applymovement VAR_LAST_TALKED, Common_Movement_FaceOriginalDirection
+	waitmovement 0
+	release
+	end
+
+CeladonCity_EventScript_Poliwrath::
+	lock
+	faceplayer
+	waitse
+	playmoncry SPECIES_POLIWRATH, CRY_MODE_NORMAL
+	msgbox CeladonCity_Text_Poliwrath, MSGBOX_DEFAULT
+	closemessage
+	waitmoncry
+	applymovement VAR_LAST_TALKED, Common_Movement_FaceOriginalDirection
+	waitmovement 0
+	release
+	end
+
+CeladonCity_Text_MyTrustedPalPoliwrath:
+	.string "This is my trusted pal, POLIWRATH.\p"
+	.string "It evolved from a POLIWHIRL when\n"
+	.string "I used a WATER STONE.$"
+
+CeladonCity_Text_Poliwrath:
+	.string "POLIWRATH: Ribi ribit!$"
+
+
+@ FireRed's one-time Softboiled tutor (Emerald's tutor system; texts in data/scripts/ditto_kanto_tutors.inc).
+CeladonCity_EventScript_SoftboiledTutor::
+	lock
+	faceplayer
+	goto_if_set FLAG_KANTO_TUTOR_SOFT_BOILED, CeladonCity_EventScript_SoftboiledTutor_Taught
+	msgbox DittoKanto_Tutor_Text_SoftboiledTeach, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, CeladonCity_EventScript_SoftboiledTutor_Declined
+	call MoveTutor_EventScript_CanOnlyBeLearnedOnce
+	goto_if_eq VAR_RESULT, NO, CeladonCity_EventScript_SoftboiledTutor_Declined
+	msgbox DittoKanto_Tutor_Text_SoftboiledWhichMon, MSGBOX_DEFAULT
+	setvar VAR_0x8005, TUTOR_MOVE_SOFT_BOILED
+	call MoveTutor_EventScript_OpenPartyMenu
+	goto_if_eq VAR_RESULT, 0, CeladonCity_EventScript_SoftboiledTutor_Declined
+	setflag FLAG_KANTO_TUTOR_SOFT_BOILED
+CeladonCity_EventScript_SoftboiledTutor_Taught::
+	msgbox DittoKanto_Tutor_Text_SoftboiledTaught, MSGBOX_DEFAULT
+	release
+	end
+
+CeladonCity_EventScript_SoftboiledTutor_Declined::
+	msgbox DittoKanto_Tutor_Text_SoftboiledDeclined, MSGBOX_DEFAULT
+	release
+	end
+
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for CeladonCity, translated by tools/ditto/import_frlg_events.py.
 @ FireRed map scripts not ported (story state): MAP_SCRIPT_ON_TRANSITION CeladonCity_OnTransition
@@ -7,16 +64,6 @@ CeladonCity_MapScripts::
 
 CeladonCity_EventScript_RocketGrunt1::
 	msgbox CeladonCity_Text_KeepOutOfTeamRocketsWay, MSGBOX_NPC
-	end
-
-@ Project Ditto placeholder: needs hand script (cutscene: applymovement; FireRed CeladonCity_EventScript_FatMan)
-CeladonCity_EventScript_FatMan::
-	msgbox CeladonCity_Text_MyTrustedPalPoliwrath_Placeholder, MSGBOX_NPC
-	end
-
-@ Project Ditto placeholder: needs hand script (cutscene: applymovement; FireRed CeladonCity_EventScript_Poliwrath)
-CeladonCity_EventScript_Poliwrath::
-	msgbox CeladonCity_Text_Poliwrath_Placeholder, MSGBOX_NPC
 	end
 
 CeladonCity_EventScript_LittleGirl::
@@ -29,11 +76,6 @@ CeladonCity_EventScript_Woman::
 
 CeladonCity_EventScript_OldMan2::
 	msgbox CeladonCity_Text_BlewItAllAtSlots, MSGBOX_NPC
-	end
-
-@ Project Ditto placeholder: needs hand script (move tutor: special ChooseMonForMoveTutor; FireRed CeladonCity_EventScript_SoftboiledTutor)
-CeladonCity_EventScript_SoftboiledTutor::
-	msgbox CeladonCity_Text_SoftboiledTeach_Placeholder, MSGBOX_NPC
 	end
 
 CeladonCity_EventScript_RocketGrunt2::
@@ -95,12 +137,6 @@ CeladonCity_EventScript_GymSign::
 CeladonCity_Text_KeepOutOfTeamRocketsWay:
 	.string "Keep out of TEAM ROCKET's way!$"
 
-CeladonCity_Text_MyTrustedPalPoliwrath_Placeholder:
-	.string "This is my trusted pal, POLIWRATH.$"
-
-CeladonCity_Text_Poliwrath_Placeholder:
-	.string "POLIWRATH: Ribi ribit!$"
-
 CeladonCity_Text_GotMyKoffingInCinnabar:
 	.string "I got my KOFFING in CINNABAR.\p"
 	.string "It's usually nice, but it breathes\n"
@@ -117,9 +153,6 @@ CeladonCity_Text_BlewItAllAtSlots:
 	.string "I blew it all at the slots!\p"
 	.string "I knew I should have cashed in my\n"
 	.string "COINS for prizes!$"
-
-CeladonCity_Text_SoftboiledTeach_Placeholder:
-	.string "Hello, there!$"
 
 CeladonCity_Text_GetLostOrIllPunchYou:
 	.string "What are you staring at?\n"

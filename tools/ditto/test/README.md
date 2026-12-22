@@ -41,10 +41,15 @@ One local patch is needed before building, or screenshots come out empty: in `sr
 - `helpers/*.lua` are loaded after `lib.lua`, for helpers shared by several tests.
 - `tests/*.lua` each call `test(function() ... end)`. Game constants are written as `C.NAME` (`C.MAP_ROUTE118`, `C.FLAG_BADGE05_GET`, `C.ITEM_HM11`, `C.SPECIES_RHYDON`, `C.MOVE_SURF`); `run.py` resolves them from the game's own headers.
 
+## Level cap
+
+The badge level cap (disobedience, `src/battle_util.c`) is off in a game started by `newgame()`, so tests can fight with level 100 Pokémon. `kcapOn()` (`helpers/kcap.lua`) turns it on.
+
 ## Writing tests
 
 - One `test()` call per file. Two in one file run at the same time and corrupt each other.
 - Every file in `helpers/` is loaded into every test as globals, so helper names must be unique across files. Check the other helper files before naming one.
+- `run.py` resolves only constants written literally as `C.NAME` in a test or helper. A name built at run time (`C["FLAG_X_" .. i]`) is nil, and `setflag(nil)` silently does nothing: write each constant out.
 - `dismiss()` presses B, which answers NO at a yes/no box. To answer YES, wait for the box (text prints slowly; allow about 170 frames) and press A.
 - `run.py -v` prints every log line; without it only failures print.
 - From a git worktree, set `DITTO_MGBA` to the emulator's full path.

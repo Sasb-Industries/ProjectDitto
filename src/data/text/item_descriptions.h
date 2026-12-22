@@ -753,10 +753,11 @@ static const u8 sChoiceBandDesc[] = _(
     "power, but permits\n"
     "only that move.");
 
+// Project Ditto: NEW LINE for Sasha's review
 static const u8 sKingsRockDesc[] = _(
-    "A hold item that\n"
-    "may cause flinching\n"
-    "when the foe is hit.");
+    "May cause flinching\n"
+    "when held. Some\n"
+    "POKéMON evolve.");
 
 static const u8 sSilverPowderDesc[] = _(
     "A hold item that\n"
@@ -778,15 +779,17 @@ static const u8 sSoulDewDesc[] = _(
     "SP. ATK & SP. DEF of\n"
     "LATIOS & LATIAS.");
 
+// Project Ditto: NEW LINE for Sasha's review
 static const u8 sDeepSeaToothDesc[] = _(
-    "A hold item that\n"
-    "raises the SP. ATK\n"
-    "of CLAMPERL.");
+    "Raises CLAMPERL's\n"
+    "SP. ATK when held.\n"
+    "Makes it evolve.");
 
+// Project Ditto: NEW LINE for Sasha's review
 static const u8 sDeepSeaScaleDesc[] = _(
-    "A hold item that\n"
-    "raises the SP. DEF\n"
-    "of CLAMPERL.");
+    "Raises CLAMPERL's\n"
+    "SP. DEF when held.\n"
+    "Makes it evolve.");
 
 static const u8 sSmokeBallDesc[] = _(
     "A hold item that\n"
@@ -813,20 +816,22 @@ static const u8 sScopeLensDesc[] = _(
     "improves the\n"
     "critical-hit rate.");
 
+// Project Ditto: NEW LINE for Sasha's review
 static const u8 sMetalCoatDesc[] = _(
-    "A hold item that\n"
-    "raises the power of\n"
-    "STEEL-type moves.");
+    "Boosts STEEL moves\n"
+    "when held. Some\n"
+    "POKéMON evolve.");
 
 static const u8 sLeftoversDesc[] = _(
     "A hold item that\n"
     "gradually restores\n"
     "HP in battle.");
 
+// Project Ditto: NEW LINE for Sasha's review
 static const u8 sDragonScaleDesc[] = _(
-    "A strange scale\n"
-    "held by DRAGON-\n"
-    "type POKéMON.");
+    "A strange scale.\n"
+    "Some POKéMON\n"
+    "evolve with it.");
 
 static const u8 sLightBallDesc[] = _(
     "A hold item that\n"
@@ -908,9 +913,11 @@ static const u8 sSilkScarfDesc[] = _(
     "raises the power of\n"
     "NORMAL-type moves.");
 
+// Project Ditto: NEW LINE for Sasha's review
 static const u8 sUpGradeDesc[] = _(
-    "A peculiar box made\n"
-    "by SILPH CO.");
+    "A box by SILPH CO.\n"
+    "Some POKéMON\n"
+    "evolve with it.");
 
 static const u8 sShellBellDesc[] = _(
     "A hold item that\n"
@@ -1564,3 +1571,131 @@ static const u8 sOldSeaMapDesc[] = _(
     "A faded sea chart\n"
     "that shows the way\n"
     "to a certain island.");
+
+// Project Ditto: Johto
+static const u8 sTM51Desc[] = _(
+    "Hurls mud in the\n"
+    "foe's face to lower\n"
+    "its accuracy.");
+
+static const u8 sTM52Desc[] = _(
+    "Slashes the foe.\n"
+    "Power grows with\n"
+    "each hit in a row.");
+
+static const u8 sTM53Desc[] = _(
+    "A powerful punch\n"
+    "that always\n"
+    "confuses the foe.");
+
+static const u8 sTM54Desc[] = _(
+    "A chilling gust\n"
+    "that hurts and\n"
+    "slows the foes.");
+
+static const u8 sTM55Desc[] = _(
+    "Strikes the foe\n"
+    "with a blast of\n"
+    "breath. May paralyze.");
+
+static const u8 sTM56Desc[] = _(
+    "A ramming attack.\n"
+    "May make the foe\n"
+    "flinch.");
+
+static const u8 sSquirtBottleDesc[] = _(
+    "A bottle used for\n"
+    "watering plants.");
+
+static const u8 sSecretPotionDesc[] = _(
+    "Fully heals any\n"
+    "POKéMON.");
+
+static const u8 sClearBellDesc[] = _(
+    "Makes a gentle\n"
+    "ringing.");
+
+static const u8 sSilverWingDesc[] = _(
+    "A strange, silver-\n"
+    "colored feather.");
+
+static const u8 sRainbowWingDesc[] = _(
+    "A mystical, rainbow-\n"
+    "colored feather.");
+
+static const u8 sGsBallDesc[] = _(
+    "The mysterious\n"
+    "BALL.");
+
+static const u8 sMysteryEggDesc[] = _(
+    "An EGG obtained\n"
+    "from MR. POKéMON.");
+
+static const u8 sRedScaleDesc[] = _(
+    "A scale from the\n"
+    "red GYARADOS.");
+
+static const u8 sLostItemDesc[] = _(
+    "The POKé DOLL lost\n"
+    "by the COPYCAT.");
+
+static const u8 sMachinePartDesc[] = _(
+    "A machine part for\n"
+    "the POWER PLANT.");
+
+static const u8 sBlueCardDesc[] = _(
+    "Card to save\n"
+    "points.");
+
+static const u8 sPassDesc[] = _(
+    "A ticket for the\n"
+    "MAGNET TRAIN.");
+
+static const u8 sRedApricornDesc[] = _(
+    "A red APRICORN.");
+
+static const u8 sBlueApricornDesc[] = _(
+    "A blue APRICORN.");
+
+static const u8 sYellowApricornDesc[] = _(
+    "A yellow APRICORN.");
+
+static const u8 sGreenApricornDesc[] = _(
+    "A green APRICORN.");
+
+static const u8 sWhiteApricornDesc[] = _(
+    "A white APRICORN.");
+
+static const u8 sBlackApricornDesc[] = _(
+    "A black APRICORN.");
+
+static const u8 sPinkApricornDesc[] = _(
+    "A pink APRICORN.");
+
+static const u8 sLevelBallDesc[] = _(
+    "A BALL for lower-\n"
+    "level POKéMON.");
+
+static const u8 sLureBallDesc[] = _(
+    "A BALL for POKéMON\n"
+    "hooked by a ROD.");
+
+static const u8 sMoonBallDesc[] = _(
+    "A BALL for MOON\n"
+    "STONE evolvers.");
+
+static const u8 sFriendBallDesc[] = _(
+    "A BALL that makes\n"
+    "POKéMON friendly.");
+
+static const u8 sFastBallDesc[] = _(
+    "A BALL for catch-\n"
+    "ing fast POKéMON.");
+
+static const u8 sHeavyBallDesc[] = _(
+    "A BALL for catch-\n"
+    "ing heavy POKéMON.");
+
+static const u8 sLoveBallDesc[] = _(
+    "For catching the\n"
+    "opposite gender.");

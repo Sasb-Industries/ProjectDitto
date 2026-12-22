@@ -103,7 +103,9 @@ struct PokemonSubstruct0
     u32 experience;
     u8 ppBonuses;
     u8 friendship;
-    u16 filler;
+    // Project Ditto: was `u16 filler`, which the game never wrote (ZeroBoxMonData leaves it 0).
+    u16 kurtBall:3; // 0: the ball in substruct 3; 1-7: ITEM_LEVEL_BALL..ITEM_LOVE_BALL
+    u16 filler:13;
 };
 
 struct PokemonSubstruct1
@@ -508,6 +510,8 @@ u16 SpeciesToPokedexNum(u16 species);
 bool32 IsSpeciesInHoennDex(u16 species);
 void ClearBattleMonForms(void);
 u16 GetBattleBGM(void);
+bool8 IsKantoTrainerId(u16 trainerId); // Kanto and Sevii trainers use FireRed's music
+bool8 IsJohtoTrainerId(u16 trainerId); // Johto trainers use Crystal's music
 void PlayBattleBGM(void);
 void PlayMapChosenOrBattleBGM(u16 songId);
 void CreateTask_PlayMapChosenOrBattleBGM(u16 songId);
@@ -543,5 +547,7 @@ bool8 HasTwoFramesAnimation(u16 species);
 struct MonSpritesGfxManager *CreateMonSpritesGfxManager(u8 managerId, u8 mode);
 void DestroyMonSpritesGfxManager(u8 managerId);
 u8 *MonSpritesGfxManager_GetSpritePtr(u8 managerId, u8 spriteNum);
+
+bool8 IsOnJohtoMap(void); // Project Ditto
 
 #endif // GUARD_POKEMON_H

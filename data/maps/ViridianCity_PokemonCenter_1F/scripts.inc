@@ -1,3 +1,15 @@
+@ Project Ditto: explains how trade evolutions work here (Sasha, 2026-12-21).
+ViridianCity_PokemonCenter_1F_EventScript_EvolutionExplainer::
+	msgbox ViridianCity_PokemonCenter_1F_Text_EvolutionExplainer, MSGBOX_NPC
+	end
+
+@ Project Ditto: NEW LINE for Sasha's review
+ViridianCity_PokemonCenter_1F_Text_EvolutionExplainer:
+	.string "No need to trade to evolve here!\n"
+	.string "Some POKéMON do it by level.\p"
+	.string "Others evolve when you use a certain\n"
+	.string "item on them, like a STONE.$"
+
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for ViridianCity_PokemonCenter_1F, translated by tools/ditto/import_frlg_events.py.
 

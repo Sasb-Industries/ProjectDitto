@@ -1,5 +1,5 @@
--- Saffron Gym: from the door, over five teleport pads to SABRINA, who gives the
--- MARSHBADGE (placeholder); a second talk says it is already owned.
+-- Saffron Gym: from the door, over five teleport pads to SABRINA's platform. (Her battle,
+-- badge and TM04 are in ka6_sabrina.)
 -- Each leg: walk to the tile beside a pad, step on, expect to land on the far pad.
 local LEGS = {
     {18, 21, KEY.UP, 28, 23},
@@ -11,6 +11,7 @@ local LEGS = {
 
 test(function()
     newgame()
+    keBeatKantoTrainers()
     expect(enterdoor(C.MAP_SAFFRON_CITY, 46, 12, C.MAP_SAFFRON_CITY_GYM), "entered Saffron Gym (" .. where() .. ")")
     for i, l in ipairs(LEGS) do
         local ax, ay, dir, tx, ty = table.unpack(l)
@@ -22,10 +23,4 @@ test(function()
         if i == 1 then shot("kanto_saffron_gym_after_pad1") end
     end
     expect(go(14, 12), "walked to below SABRINA (" .. where() .. ")")
-    face(KEY.UP)
-    interact()
-    shot("kanto_saffron_gym_sabrina")
-    expect(dismiss() > 0 and flag(C.FLAG_BADGE_KANTO_6_GET), "SABRINA gives the MARSHBADGE")
-    interact()
-    expect(dismiss() > 0 and hascontrol(), "SABRINA speaks again")
 end)

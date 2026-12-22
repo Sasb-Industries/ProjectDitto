@@ -273,5 +273,6 @@ EventScript_ResetAllMapFlags::
 	setflag FLAG_HIDE_SKY_PILLAR_WALLACE
 	setflag FLAG_HIDE_SKY_PILLAR_TOP_RAYQUAZA_STILL
 	call EventScript_DittoKantoResetMapFlags @ Project Ditto: FireRed's initially hidden Kanto NPCs
+	call EventScript_DittoJohtoResetMapFlags @ Project Ditto: Crystal's initially hidden Johto objects
 	call EventScript_ResetAllBerries
 	end

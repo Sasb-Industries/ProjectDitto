@@ -26,7 +26,7 @@ function kwildTable(label, kind)
         if bl then inEntry = (bl == label); inTable = false end
         if inEntry then
             if line:match('"' .. kind .. '": {') then inTable = true
-            elseif line:match('"[%w_]+_mons": {') then inTable = false end
+            elseif line:match('"[%w_]+_mons[%w_]*": {') then inTable = false end
             if inTable then
                 local k, v = line:match('"(%a+_level)": (%d+)')
                 if k == "min_level" then cur.min = tonumber(v) end

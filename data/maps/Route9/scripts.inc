@@ -1,3 +1,17 @@
+
+@ Project Ditto: ROCK TUNNEL blocker (docs/ditto/kanto_gates.md). A camper stands behind the cut tree
+@ at (2,8), the only way east from Cerulean, until the Thunder Badge (FireRed's Cut arrives by then).
+@ Hidden by FLAG_BADGE_KANTO_3_GET.
+Route9_EventScript_TunnelGuard::
+	msgbox Route9_Text_TunnelGuard, MSGBOX_NPC
+	end
+
+Route9_Text_TunnelGuard:
+	.string "ROCK TUNNEL is closed. Too many\n"
+	.string "trainers got lost in the dark.\p"
+	.string "Come back once you've beaten\n"
+	.string "LT. SURGE.$"
+
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for Route9, translated by tools/ditto/import_frlg_events.py.
 

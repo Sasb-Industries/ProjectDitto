@@ -30,6 +30,20 @@ extern const u32 gBallGfx_Luxury[];
 extern const u32 gBallPal_Luxury[];
 extern const u32 gBallGfx_Premier[];
 extern const u32 gBallPal_Premier[];
+extern const u32 gBallGfx_Level[];
+extern const u32 gBallPal_Level[];
+extern const u32 gBallGfx_Lure[];
+extern const u32 gBallPal_Lure[];
+extern const u32 gBallGfx_Moon[];
+extern const u32 gBallPal_Moon[];
+extern const u32 gBallGfx_Friend[];
+extern const u32 gBallPal_Friend[];
+extern const u32 gBallGfx_Fast[];
+extern const u32 gBallPal_Fast[];
+extern const u32 gBallGfx_Heavy[];
+extern const u32 gBallPal_Heavy[];
+extern const u32 gBallGfx_Love[];
+extern const u32 gBallPal_Love[];
 extern const u32 gOpenPokeballGfx[];
 
 // Pokémon gfx
@@ -3508,6 +3522,20 @@ extern const u32 gItemIconPalette_RepeatBall[];
 extern const u32 gItemIcon_TimerBall[];
 extern const u32 gItemIcon_LuxuryBall[];
 extern const u32 gItemIconPalette_LuxuryBall[];
+extern const u32 gItemIcon_LevelBall[];
+extern const u32 gItemIconPalette_LevelBall[];
+extern const u32 gItemIcon_LureBall[];
+extern const u32 gItemIconPalette_LureBall[];
+extern const u32 gItemIcon_MoonBall[];
+extern const u32 gItemIconPalette_MoonBall[];
+extern const u32 gItemIcon_FriendBall[];
+extern const u32 gItemIconPalette_FriendBall[];
+extern const u32 gItemIcon_FastBall[];
+extern const u32 gItemIconPalette_FastBall[];
+extern const u32 gItemIcon_HeavyBall[];
+extern const u32 gItemIconPalette_HeavyBall[];
+extern const u32 gItemIcon_LoveBall[];
+extern const u32 gItemIconPalette_LoveBall[];
 extern const u32 gItemIcon_PremierBall[];
 // Medicine
 extern const u32 gItemIcon_Potion[];
@@ -3908,6 +3936,7 @@ extern const u32 gItemIconPalette_PsychicTMHM[];
 extern const u32 gItemIconPalette_NormalTMHM[];
 extern const u32 gItemIconPalette_PoisonTMHM[];
 extern const u32 gItemIconPalette_IceTMHM[];
+extern const u32 gItemIconPalette_BugTMHM[];
 extern const u32 gItemIconPalette_GrassTMHM[];
 extern const u32 gItemIconPalette_FireTMHM[];
 extern const u32 gItemIconPalette_DarkTMHM[];
@@ -5193,5 +5222,8 @@ extern const u32 gMailTilemap_Retro[];
 
 extern const u8 gMonMarkingsMenu_Gfx[];
 extern const u16 gMonMarkingsMenu_Pal[];
+
+extern const u32 gGhostFrontPic[];
+extern const u32 gGhostPalette[];
 
 #endif //GUARD_GRAPHICS_H

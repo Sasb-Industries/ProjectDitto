@@ -191,7 +191,17 @@
       "dest_warp_id": "6"
     }
   ],
-  "coord_events": [],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 14,
+      "y": 11,
+      "elevation": 3,
+      "var": "VAR_KANTO_SCENE_MT_MOON_B2F",
+      "var_value": "0",
+      "script": "MtMoon_B2F_EventScript_MiguelTrigger"
+    }
+  ],
   "bg_events": [
     {
       "type": "hidden_item",

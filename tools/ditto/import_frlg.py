@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Import Kanto mainland maps and tilesets from a pret/pokefirered checkout.
+"""Import Kanto mainland and Sevii Islands maps and tilesets from a pret/pokefirered checkout.
 
 Usage:
     python3 tools/ditto/import_frlg.py /path/to/pokefirered
@@ -62,6 +62,17 @@ KANTO_MAPSECS = {
     "MAPSEC_ROCK_TUNNEL", "MAPSEC_SEAFOAM_ISLANDS", "MAPSEC_POKEMON_TOWER", "MAPSEC_POWER_PLANT",
 }
 
+# The Sevii Islands: every other FireRed map outside the link rooms and the unused
+# prototype islands. Their map groups (gMapGroup_Sevii*) and layouts go after everything
+# that already exists, so no existing group number or layout id moves.
+SEVII_PREFIX = "Sevii"
+SEVII_GROUPS = [
+    "TownsAndRoutes", "Dungeons", "SpecialArea", "IndoorOneIsland", "IndoorTwoIsland",
+    "IndoorThreeIsland", "IndoorFourIsland", "IndoorFiveIsland", "IndoorSixIsland",
+    "IndoorSevenIsland", "IndoorThreeIslandRoute", "IndoorFiveIslandRoute",
+    "IndoorTwoIslandRoute", "IndoorSixIslandRoute", "IndoorSevenIslandRoute",
+]
+
 # FireRed metatile behaviours with no same-named Emerald behaviour.
 BEHAVIOR_OVERRIDES = {
     "MB_RUNNING_DISALLOWED": "MB_NO_RUNNING",
@@ -90,9 +101,9 @@ BEHAVIOR_OVERRIDES = {
     "MB_CAVE_DOOR": "MB_NON_ANIMATED_DOOR",
     "MB_REGULAR_WARP": "MB_AQUA_HIDEOUT_WARP",
     "MB_FALL_WARP": "MB_NON_ANIMATED_DOOR",
-    # Spinner tiles (Rocket Hideout, Viridian Gym) need engine support we do not have.
-    **{f"MB_SPIN_{d}": "MB_NORMAL" for d in ("LEFT", "RIGHT", "UP", "DOWN")},
-    "MB_STOP_SPINNING": "MB_NORMAL",
+    # Spinner tiles (Rocket Hideout, Viridian Gym): same names in our engine (src/field_player_avatar.c).
+    **{f"MB_SPIN_{d}": f"MB_SPIN_{d}" for d in ("LEFT", "RIGHT", "UP", "DOWN")},
+    "MB_STOP_SPINNING": "MB_STOP_SPINNING",
     # "Press A to read a description" furniture: no behaviour until scripts are ported.
     **{name: "MB_NORMAL" for name in (
         "MB_WINDOW", "MB_DRESSER", "MB_KITCHEN", "MB_CABINET", "MB_COMPUTER", "MB_CUP", "MB_PORTHOLE",
@@ -115,11 +126,19 @@ WEATHER = {"WEATHER_FOG_HORIZONTAL": "WEATHER_FOG_HORIZONTAL"}
 # line at (1-2, 32-33) lets the player surf west onto Route21_TidalIsle, a
 # hand-made map outside the Kanto groups that holds the Tidal Hollow cave mouth.
 WATER_ROUTE21 = 0x12B | (1 << 12)  # Kanto sea water, no collision, elevation 1
+# Layouts no imported map points at, but a script switches to with setmaplayoutindex.
+EXTRA_LAYOUTS = (
+    "LAYOUT_SEAFOAM_ISLANDS_B3F_CURRENT_STOPPED",  # the fast current stopped (boulders in both holes)
+    "LAYOUT_SEAFOAM_ISLANDS_B4F_CURRENT_STOPPED",
+)
+
 TILE_PATCHES = {  # layout id -> [((x, y), raw map.bin value)]
     "LAYOUT_ROUTE21_NORTH": [((x, y), WATER_ROUTE21) for y in (32, 33) for x in (1, 2)],
 }
+HAND_MAPS = ("SevenIsland_BirthSea",)  # tools/ditto/make_birth_sea.py
 EXTRA_CONNECTIONS = {  # map id -> connections appended to the imported ones
     "MAP_ROUTE21_NORTH": [{"map": "MAP_ROUTE21_TIDAL_ISLE", "offset": 22, "direction": "left"}],
+    "MAP_SEVEN_ISLAND_TRAINER_TOWER": [{"map": "MAP_SEVEN_ISLAND_BIRTH_SEA", "offset": 0, "direction": "right"}],
 }
 
 
@@ -288,14 +307,101 @@ def new_tileset_name(old):
     return "gTileset_" + PREFIX + old[len("gTileset_"):]
 
 
-def import_tilesets(frlg, pairs, bmap):
+# ------------------------------------------------------------ tile animations
+
+def import_anims(frlg, made):
+    """Port FireRed's tileset animations (src/tileset_anims.c) to the Kanto tilesets.
+
+    Parses FireRed's C source: frame lists, which VRAM tile each queue call writes
+    (and how many tiles), the divisor/phase each is scheduled with, and each counter
+    max. VRAM tile indices need no translation: a Kanto secondary starts with the
+    primary's 128 overflow tiles, so tile n of FireRed's 1024 is tile n here too.
+    Copies the frame PNGs next to the owning tileset (data/tilesets/*/kanto_*/anim/)
+    and writes src/data/tilesets/kanto_anims.h plus prototypes in include/tileset_anims.h.
+    Returns {Kanto tileset symbol suffix: init function name}."""
+    src = (frlg / "src/tileset_anims.c").read_text()
+    headers = (frlg / "src/data/tilesets/headers.h").read_text()
+    dirs = {sym: d for sym, d, _ in made}
+    frames = {}   # frame variable -> FireRed repo path of the 4bpp (png beside it)
+    for var, path in re.findall(r"static const u16 (\w+)\[\] = INCBIN_U16\(\"([^\"]+)\"\);", src):
+        frames[var] = path
+    arrays = {n: re.findall(r"\w+", b) for n, b in
+              re.findall(r"static const u16 \*const (\w+)\[\] = \{(.*?)\};", src, re.S)}
+    queues = {}
+    for name, body in re.findall(r"static void (QueueAnimTiles_\w+)\(u16 timer\)\n\{(.*?)\n\}", src, re.S):
+        arr, tile, size = re.search(
+            r"AppendTilesetAnimToBuffer\((\w+)\[.*?TILE_OFFSET_4BPP\((\d+)\)\), (\d+) \* TILE_SIZE_4BPP", body, re.S).groups()
+        queues[name] = (arr, int(tile), int(size))
+    scheds = {}
+    for name, body in re.findall(r"static void (TilesetAnim_\w+)\(u16 timer\)\n\{(.*?)\n\}", src, re.S):
+        scheds[name] = [(int(m), int(p), q, int(d)) for m, p, q, d in re.findall(
+            r"if \(timer % (\d+) == (\d+)\)\s+(QueueAnimTiles_\w+)\(timer / (\d+)\)", body)]
+    inits = {}
+    for name, body in re.findall(r"void (InitTilesetAnim_\w+)\(void\)\n\{(.*?)\n\}", src, re.S):
+        kind, mx, cb = re.search(r"s(Primary|Secondary)TilesetAnimCounterMax = (\d+);.*?= (TilesetAnim_\w+);", body, re.S).groups()[0:1] + re.search(
+            r"CounterMax = (\d+);\s+s\w+Callback = (TilesetAnim_\w+);", body).groups()
+        inits[name] = (kind, int(mx), cb)
+
+    def kanto(n):  # the prefix keeps our statics clear of Emerald's
+        return re.sub(r"^(sTilesetAnims_|QueueAnimTiles_|TilesetAnim_|InitTilesetAnim_)", r"\1Kanto", n)
+
+    out = ["// Generated by tools/ditto/import_frlg.py. Do not edit by hand.",
+           "// FireRed's tile animations, same frames, VRAM tiles and timing (see import_anims).", ""]
+    protos, callbacks = [], {}
+    for tname, init in re.findall(r"const struct Tileset (gTileset_\w+) =\s*\{[^}]*?\.callback = (InitTilesetAnim_\w+),", headers):
+        ours = new_tileset_name(tname)[len("gTileset_"):]
+        if ours not in dirs:
+            continue  # e.g. Mt. Ember (Sevii) is not imported yet
+        kind, mx, cb = inits[init]
+        anim_dir = dirs[ours] / "anim"
+        done = set()
+        for (_, _, q, _) in scheds[cb]:
+            arr, tile, size = queues[q]
+            seq = arrays[arr]
+            for var in dict.fromkeys(seq):
+                if var in done:
+                    continue
+                done.add(var)
+                png = frlg / frames[var].replace(".4bpp", ".png")
+                rel = Path(png.parent.name) / png.name
+                (REPO / anim_dir / rel).parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(png, REPO / anim_dir / rel)
+                out.append(f'static const u16 {kanto(var)}[] = INCBIN_U16("{anim_dir / rel.with_suffix(".4bpp")}");')
+            out.append(f"static const u16 *const {kanto(arr)}[] = {{\n"
+                       + ",\n".join(f"    {kanto(v)}" for v in seq) + "\n};\n")
+            out.append(f"static void {kanto(q)}(u16 timer)\n{{\n"
+                       f"    AppendTilesetAnimToBuffer({kanto(arr)}[timer % ARRAY_COUNT({kanto(arr)})], "
+                       f"(u16 *)(BG_VRAM + TILE_OFFSET_4BPP({tile})), {size} * TILE_SIZE_4BPP);\n}}\n")
+        calls = "\n".join(f"    if (timer % {m} == {p})\n        {kanto(q)}(timer / {d});" for m, p, q, d in scheds[cb])
+        out.append(f"static void {kanto(cb)}(u16 timer)\n{{\n{calls}\n}}\n")
+        out.append(f"void {kanto(init)}(void)\n{{\n    s{kind}TilesetAnimCounter = 0;\n"
+                   f"    s{kind}TilesetAnimCounterMax = {mx};\n    s{kind}TilesetAnimCallback = {kanto(cb)};\n}}\n")
+        protos.append(f"void {kanto(init)}(void);")
+        callbacks[ours] = kanto(init)
+    (REPO / "src/data/tilesets/kanto_anims.h").write_text("\n".join(out))
+    replace_block(REPO / "include/tileset_anims.h", "\n".join(protos))
+    return callbacks
+
+
+def variant_suffix(primary):
+    return "_" + primary[len("gTileset_"):]
+
+
+def import_tilesets(frlg, pairs, bmap, main_pairs):
+    """pairs: every (primary, secondary) in use; main_pairs: those the mainland uses. A
+    secondary used with a second primary (one Sevii house) is built again as a variant
+    named <secondary>_<primary>, so the mainland's tileset is unchanged. Returns the
+    number of tilesets and {(primary, secondary): our secondary symbol}."""
     dirs = parse_tilesets(frlg)
     made = []  # (symbol suffix, repo-relative dir, is_secondary)
     primaries = sorted({p for p, _ in pairs})
-    secondary_primary = {}
-    for p, s in sorted(pairs):
-        if secondary_primary.setdefault(s, p) != p:
-            raise SystemExit(f"{s} is used with two primaries; variants are not supported yet")
+    secondary_primary, names = {}, {}
+    for p, sec in sorted(pairs, key=lambda x: (x not in main_pairs, x)):
+        name = new_tileset_name(sec)
+        if secondary_primary.setdefault(name, (sec, p)) != (sec, p):
+            name += variant_suffix(p)
+            secondary_primary[name] = (sec, p)
+        names[(p, sec)] = name
 
     for p in primaries:
         src = dirs[p]
@@ -309,9 +415,11 @@ def import_tilesets(frlg, pairs, bmap):
         write_palettes(dst, src)
         made.append((new_tileset_name(p)[len("gTileset_"):], dst.relative_to(REPO), False))
 
-    for s, p in sorted(secondary_primary.items()):
+    for name, (s, p) in sorted(secondary_primary.items(), key=lambda kv: (kv[1], kv[0])):
         src, psrc = dirs[s], dirs[p]
-        dst = REPO / "data/tilesets/secondary" / f"kanto_{src.name}"
+        variant = name != new_tileset_name(s)
+        folder = f"kanto_{src.name}" + (variant_suffix(p).lower() if variant else "")
+        dst = REPO / "data/tilesets/secondary" / folder
         dst.mkdir(parents=True, exist_ok=True)
         pimg, simg = read_tiles(psrc.tiles), read_tiles(src.tiles)
         top = EM_PRIMARY // 16 * 8
@@ -323,15 +431,16 @@ def import_tilesets(frlg, pairs, bmap):
         sattr = convert_attrs(src.attributes.read_bytes(), bmap)
         (dst / "metatile_attributes.bin").write_bytes(pad(pattr, OVERFLOW * 2) + sattr)
         write_palettes(dst, src, slot6_from=psrc)
-        made.append((new_tileset_name(s)[len("gTileset_"):], dst.relative_to(REPO), True))
+        made.append((name[len("gTileset_"):], dst.relative_to(REPO), True))
 
+    callbacks = import_anims(frlg, made)
     headers, graphics, metatiles = [], [], []
     for sym, d, secondary in made:
         headers.append(
             f"const struct Tileset gTileset_{sym} =\n{{\n    .isCompressed = TRUE,\n"
             f"    .isSecondary = {'TRUE' if secondary else 'FALSE'},\n    .tiles = gTilesetTiles_{sym},\n"
             f"    .palettes = gTilesetPalettes_{sym},\n    .metatiles = gMetatiles_{sym},\n"
-            f"    .metatileAttributes = gMetatileAttributes_{sym},\n    .callback = NULL,\n}};\n")
+            f"    .metatileAttributes = gMetatileAttributes_{sym},\n    .callback = {callbacks.get(sym, 'NULL')},\n}};\n")
         pals = "\n".join(f'\tINCGFX_U16("{d}/palettes/{i:02d}.pal", ".gbapal"),' for i in range(16))
         graphics.append(
             f'const u32 gTilesetTiles_{sym}[] = INCGFX_U32("{d}/tiles.png", ".4bpp.lz");\n\n'
@@ -343,13 +452,26 @@ def import_tilesets(frlg, pairs, bmap):
     replace_block(base / "headers.h", "\n".join(headers))
     replace_block(base / "graphics.h", "\n".join(graphics))
     replace_block(base / "metatiles.h", "\n".join(metatiles))
-    return len(made)
+    return len(made), names
 
 
 # ---------------------------------------------------------------------- maps
 
+def is_our_group(group):
+    return group.startswith(("gMapGroup_" + PREFIX, "gMapGroup_" + SEVII_PREFIX))
+
+
+def sevii_names(chosen):
+    """The FireRed names of the Sevii maps in choose_maps' `chosen`."""
+    return {n for g, names in chosen.items() if g.startswith(SEVII_PREFIX + ":") for n in names}
+
+
 def choose_maps(frlg, fr_groups=None):
-    """The FireRed maps imported as Kanto mainland, and their names here.
+    """The FireRed maps imported (Kanto mainland, then the Sevii Islands), and their names here.
+
+    Mainland maps come first in every dict, so tools that walk them in order treat the
+    mainland exactly as they did before Sevii existed. Sevii groups are keyed
+    "Sevii:<FireRed group>" in chosen (is_sevii_name tells which maps are Sevii).
 
     Returns (chosen, fr_maps, map_name, map_id): chosen is {FireRed group: [map folder
     names]}, fr_maps {FireRed map id: FireRed map.json}, and map_name / map_id give each
@@ -367,10 +489,18 @@ def choose_maps(frlg, fr_groups=None):
                 continue
             chosen.setdefault(group, []).append(name)
             fr_maps[m["id"]] = m
+    mainland_names = {n for names in chosen.values() for n in names}
+    for group in SEVII_GROUPS:
+        for name in fr_groups["gMapGroup_" + group]:
+            if name in mainland_names or name.startswith("Prototype_"):
+                continue
+            m = json.loads((frlg / "data/maps" / name / "map.json").read_text())
+            chosen.setdefault(f"{SEVII_PREFIX}:{group}", []).append(name)
+            fr_maps[m["id"]] = m
 
     # names, avoiding collisions with what Emerald already has
     em_groups = json.loads((REPO / "data/maps/map_groups.json").read_text())
-    ours_groups = {g for g in em_groups["group_order"] if g.startswith("gMapGroup_" + PREFIX)}
+    ours_groups = {g for g in em_groups["group_order"] if is_our_group(g)}
     em_map_names = {n for g in em_groups["group_order"] if g not in ours_groups for n in em_groups[g]}
     map_name, map_id = {}, {}
     for mid, m in fr_maps.items():
@@ -396,14 +526,16 @@ def main():
     em_groups = json.loads(em_groups_path.read_text())
     em_layouts_path = REPO / "data/layouts/layouts.json"
     em_layouts = json.loads(em_layouts_path.read_text())
-    ours_groups = {g for g in em_groups["group_order"] if g.startswith("gMapGroup_" + PREFIX)}
-    ours_maps = {n for g in ours_groups for n in em_groups[g]}
+    ours_groups = {g for g in em_groups["group_order"] if is_our_group(g)}
+    sevii_frnames = sevii_names(chosen)
+    sevii_layout_names = {m["layout"] for m in fr_maps.values() if m["name"] in sevii_frnames}
+    sevii_layout_names -= {m["layout"] for m in fr_maps.values() if m["name"] not in sevii_frnames}
     ours_layout_ids = set(json.loads(MANIFEST.read_text())["layouts"]) if MANIFEST.exists() else set()
     em_layout_ids = {l["id"] for l in em_layouts["layouts"] if l["id"] not in ours_layout_ids}
     em_layout_dirs = {Path(l["blockdata_filepath"]).parent.name for l in em_layouts["layouts"]
                       if l["id"] not in ours_layout_ids}
 
-    used_layouts = {m["layout"] for m in fr_maps.values()}
+    used_layouts = {m["layout"] for m in fr_maps.values()} | set(EXTRA_LAYOUTS)
     layout_id, layout_dir = {}, {}
     for lid in used_layouts:
         l = fr_layouts[lid]
@@ -414,7 +546,9 @@ def main():
 
     # 3. tilesets
     pairs = {(fr_layouts[l]["primary_tileset"], fr_layouts[l]["secondary_tileset"]) for l in used_layouts}
-    n_tilesets = import_tilesets(frlg, pairs, bmap)
+    main_pairs = {(fr_layouts[m["layout"]]["primary_tileset"], fr_layouts[m["layout"]]["secondary_tileset"])
+                  for m in fr_maps.values() if m["name"] not in sevii_names(chosen)}
+    n_tilesets, secondary_name = import_tilesets(frlg, pairs, bmap, main_pairs)
 
     # 4. layouts
     new_layouts = []
@@ -436,16 +570,25 @@ def main():
             "id": layout_id[lid], "name": f"{layout_dir[lid]}_Layout",
             "width": l["width"], "height": l["height"],
             "primary_tileset": new_tileset_name(l["primary_tileset"]),
-            "secondary_tileset": new_tileset_name(l["secondary_tileset"]),
+            "secondary_tileset": secondary_name[(l["primary_tileset"], l["secondary_tileset"])],
             "border_filepath": f"data/layouts/{layout_dir[lid]}/border.bin",
             "blockdata_filepath": f"data/layouts/{layout_dir[lid]}/map.bin",
         })
-    # Put our layouts back where they were, so a re-run does not reorder the file.
-    old = em_layouts["layouts"]
-    kept = [l for l in old if l["id"] not in ours_layout_ids]
-    at = next((i for i, l in enumerate(old) if l["id"] in ours_layout_ids), len(old))
-    at = sum(1 for l in old[:at] if l["id"] not in ours_layout_ids)
-    em_layouts["layouts"] = kept[:at] + new_layouts + kept[at:]
+    # Put our layouts back where they were, so a re-run does not reorder the file. Layout
+    # ids are their positions (and are saved), so the Sevii layouts keep a block of their
+    # own at the end rather than joining the mainland's.
+    sevii_ids = {layout_id[l] for l in sevii_layout_names}
+
+    def place(old, mine, new):
+        kept = [l for l in old if l["id"] not in mine]
+        at = next((i for i, l in enumerate(old) if l["id"] in mine), len(old))
+        at = sum(1 for l in old[:at] if l["id"] not in mine)
+        return kept[:at] + new + kept[at:]
+
+    main_new = [l for l in new_layouts if l["id"] not in sevii_ids]
+    sevii_new = [l for l in new_layouts if l["id"] in sevii_ids]
+    layouts = place(em_layouts["layouts"], ours_layout_ids - sevii_ids, main_new)
+    em_layouts["layouts"] = place(layouts, sevii_ids, sevii_new)
     em_layouts_path.write_text(json.dumps(em_layouts, indent=2) + "\n")
 
     # 5. maps
@@ -507,17 +650,27 @@ def main():
 
     new_groups, all_names, conn_names = {}, [], []
     for group, names in chosen.items():
-        key = f"gMapGroup_{PREFIX}{group}"
+        prefix, group = (SEVII_PREFIX, group.split(":")[1]) if ":" in group else (PREFIX, group)
+        key = f"gMapGroup_{prefix}{group}"
         ids = [next(i for i, m in fr_maps.items() if m["name"] == n) for n in names]
         new_groups[key] = [map_name[i] for i in ids]
         all_names += new_groups[key]
+        # maps made by hand (not in the manifest) stay at the end of their group
+        new_groups[key] += [n for n in em_groups.get(key, []) if n in HAND_MAPS]
         conn_names += [map_name[i] for i in ids if fr_maps[i].get("connections") or map_id[i] in EXTRA_CONNECTIONS]
-    rebuilt = {}
-    for k in splice([k for k in em_groups if k not in ("group_order", "connections_include_order")],
-                    ours_groups, list(new_groups)):
-        rebuilt[k] = new_groups[k] if k in new_groups else em_groups[k]
-    rebuilt = {"group_order": splice(em_groups["group_order"], ours_groups, list(new_groups)), **rebuilt,
-               "connections_include_order": splice(em_groups["connections_include_order"], ours_maps, conn_names)}
+
+    sevii_maps = {map_name[i] for i, m in fr_maps.items() if m["name"] in sevii_frnames}
+    order = em_groups["group_order"]
+    conn_order = em_groups["connections_include_order"]
+    for prefix in (PREFIX, SEVII_PREFIX):
+        head = "gMapGroup_" + prefix
+        order = splice(order, {g for g in order if g.startswith(head)},
+                       [g for g in new_groups if g.startswith(head)])
+        mine = sevii_maps if prefix == SEVII_PREFIX else set(all_names) - sevii_maps
+        conn_order = splice(conn_order, mine, [n for n in conn_names if n in mine])
+    groups = {**{k: v for k, v in em_groups.items() if k not in ours_groups}, **new_groups}
+    rebuilt = {"group_order": order, **{k: groups[k] for k in order},
+               "connections_include_order": conn_order}
     em_groups_path.write_text(json.dumps(rebuilt, indent=2) + "\n")
 
     includes = "\n".join(f'\t.include "data/maps/{n}/scripts.inc"' for n in all_names)

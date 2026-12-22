@@ -209,6 +209,7 @@ gSpecials::
 	def_special GetDaycareState
 	def_special RejectEggFromDayCare
 	def_special GiveEggFromDaycare
+	def_special GiveOddEgg
 	def_special SetDaycareCompatibilityString
 	def_special GetSelectedMonNicknameAndSpecies
 	def_special StoreSelectedPokemonInDaycare
@@ -549,3 +550,56 @@ gSpecials::
 	def_special CloseDeptStoreElevatorWindow
 	def_special TrySetBattleTowerLinkType
 	def_special NameKantoRival, waitstate=1
+	def_special GetDittoTimeOfDay
+	def_special GetDittoWeekday
+	def_special GetDittoHour
+	def_special DittoSetSeenMon
+	def_special StartMarowakBattle, waitstate=1 @ Project Ditto: FireRed's Marowak ghost
+	def_special DittoForcePlayerToStartSurfing @ Project Ditto: Seafoam Islands currents
+	def_special DittoCurrentDumpsPlayerOnLand
+	def_special DittoMakeScriptedWildMonShiny @ Project Ditto: Lake of Rage's Red Gyarados is always shiny
+	def_special DittoCheckMagikarpLength @ Project Ditto: Lake of Rage's Magikarp length rater
+	def_special DittoBufferMagikarpRecord
+	def_special DittoPartyHasMagikarp
+	def_special DittoTakeAllMoney
+	def_special DittoMakeScriptedWildMonSelfDestruct
+	def_special DittoGiveManiaShuckle @ Project Ditto: area 5, Mania's Shuckle
+	def_special DittoManiaCheckShuckle
+	def_special DittoPhotoStudio, waitstate=1 @ Project Ditto: area 5, Cianwood Photo Studio
+	def_special DittoSelphyRequestMon @ Project Ditto: Sevii Islands 4-7
+	def_special DittoSelphyPartyHasRequest
+	def_special DittoSelphyReward
+	def_special DittoPartyHasOwnSpecies
+	def_special DittoSetIcefallCrackedIce
+	def_special DittoStartSuicuneBattle, waitstate=1 @ Project Ditto: area 9, no escape
+	def_special DittoBugContestCheckEntry @ Project Ditto: area 3b, the Bug-Catching Contest
+	def_special DittoBugContestWeekdayName
+	def_special DittoBugContestBegin
+	def_special DittoBugContestAfterBattle
+	def_special DittoBugContestKeepNew
+	def_special DittoBugContestFinish
+	def_special DittoBugContestGateSetup
+	def_special DittoBugContestJudge
+	def_special DittoBugContestLoadPlace
+	def_special DittoBugContestDeliver
+	def_special DittoBugContestCleanup
+	def_special DittoBugContestPrize
+	def_special DittoHaircut @ Project Ditto: area 7, the Underground's haircut brothers
+	def_special DittoLuckyNumber @ Project Ditto: area 7, the Radio Tower's Lucky Number Show
+	def_special DittoIsChosenMonFemale
+	def_special DittoStartUnownPuzzle, waitstate=1 @ Project Ditto: area 2, Ruins of Alph
+	def_special DittoShowUnownWord, waitstate=1
+	def_special DittoUnownWallCheck
+	def_special DittoHasAllKantoMons @ Project Ditto: Celadon game designer
+	def_special IsSelectedMonHoldingMail
+	def_special IsThereMonInRoute5Daycare
+	def_special PutMonInRoute5Daycare
+	def_special GetNumLevelsGainedForRoute5DaycareMon
+	def_special GetCostToWithdrawRoute5DaycareMon
+	def_special TakePokemonFromRoute5Daycare
+	def_special DittoCapeBrinkMoveForLead
+	def_special DittoCaughtRoamerLatiInParty @ Project Ditto
+	def_special DittoHandOverSelectedMon
+	def_special GetHeracrossSizeRecordInfo
+	def_special CompareHeracrossSize
+	def_special DittoRedCredits, waitstate=1 @ Project Ditto: after Red on Mt. Silver

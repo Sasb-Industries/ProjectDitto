@@ -1,0 +1,43 @@
+-- BYPASS 1, CLOSED 2026-12-20: at "oak_parcel" (no Kanto badge) the two cut trees into the
+-- pocket round Diglett's Cave's north door (Route 2's east strip at (18,26), and Route 2's
+-- north end at (11,13)) each have a hiker standing just inside, at (18,25) and (11,14), until
+-- the Thunder Badge. They used to leave the way through the cave to Vermilion open, skipping
+-- Mt. Moon and Cerulean. (The east strip's building, with the Flash aide, stays reachable.)
+-- This test cuts each tree, proves the hiker stops the player and reads his line, then sets
+-- the Thunder Badge and walks through to the cave.
+test(function()
+    kbStart()
+    -- the east strip: tree (18,26), hiker (18,25)
+    warp(C.MAP_ROUTE2, 18, 30)
+    local hk = keObjectAt(18, 25)
+    expect(hk ~= nil and hk.gid == keGfx("KANTO_HIKER"), "a hiker stands at (18,25)")
+    expect(kbCut(18, 26), "Route 2: cut the tree at (18,26) (" .. where() .. ")")
+    expect(kbGo(18, 26), "stood in the gap (" .. where() .. ")")
+    walk(KEY.UP, 3)
+    local x, y = pos()
+    expect(x == 18 and y == 26, "the hiker stops the player at (18,26) (" .. x .. "," .. y .. ")")
+    face(KEY.UP); interact()
+    local msg = keMessage()
+    expect(msg:find("DIGLETT") and msg:find("SURGE"), "the hiker's line mentions Diglett's Cave and Lt. Surge: " .. msg)
+    wait(200); shot("kbypass_1_hiker_east")
+    press(KEY.A, 1, 10); wait(200); shot("kbypass_1_hiker_east_2")
+    dismiss()
+    -- the north end: tree (11,13), hiker (11,14)
+    warp(C.MAP_ROUTE2, 11, 11)
+    hk = keObjectAt(11, 14)
+    expect(hk ~= nil and hk.gid == keGfx("KANTO_HIKER"), "a hiker stands at (11,14)")
+    expect(kbCut(11, 13), "Route 2: cut the tree at (11,13) (" .. where() .. ")")
+    expect(kbGo(11, 13), "stood in the gap (" .. where() .. ")")
+    walk(KEY.DOWN, 3)
+    x, y = pos()
+    expect(x == 11 and y == 13, "the hiker stops the player at (11,13) (" .. x .. "," .. y .. ")")
+    shot("kbypass_1_hiker_west")
+    -- the Thunder Badge: both hikers are gone and the way is open
+    setflag(C.FLAG_BADGE_KANTO_3_GET)
+    warp(C.MAP_ROUTE2, 18, 30)
+    expect(keObjectAt(18, 25) == nil, "the hiker at (18,25) is gone")
+    expect(kbCut(18, 26), "Route 2: cut the tree at (18,26) (" .. where() .. ")")
+    expect(kbGo(17, 12, {replans = 60}), "walked north round the pocket to the cave door (" .. where() .. ")")
+    expect(kbExit(17, 11, KEY.UP, C.MAP_DIGLETTS_CAVE_NORTH_ENTRANCE) or at(C.MAP_DIGLETTS_CAVE_NORTH_ENTRANCE), "into Diglett's Cave north entrance (" .. where() .. ")")
+    shot("kbypass_1_cave_open")
+end)

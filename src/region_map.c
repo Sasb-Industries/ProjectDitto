@@ -27,6 +27,7 @@
 #include "constants/map_types.h"
 #include "constants/rgb.h"
 #include "constants/weather.h"
+#include "constants/maps.h"
 
 /*
  *  This file handles region maps generally, and the map used when selecting a fly destination.
@@ -40,10 +41,64 @@
 
 #define MAP_WIDTH 28
 #define MAP_HEIGHT 15
-#define MAPCURSOR_X_MIN 1
-#define MAPCURSOR_Y_MIN 2
-#define MAPCURSOR_X_MAX (MAPCURSOR_X_MIN + MAP_WIDTH - 1)
-#define MAPCURSOR_Y_MAX (MAPCURSOR_Y_MIN + MAP_HEIGHT - 1)
+
+// Project Ditto: the map is the one of the region the player is standing in. Each region has
+// its own picture, grid of map sections and Fly destinations; Hoenn's are Emerald's own.
+enum {
+    REGIONMAP_HOENN,
+    REGIONMAP_KANTO,
+    REGIONMAP_JOHTO,
+    REGIONMAP_SEVII123,
+    REGIONMAP_SEVII45,
+    REGIONMAP_SEVII67,
+    NUM_REGIONMAPS
+};
+
+struct RegionMapBox
+{
+    mapsec_u8_t mapSecId;
+    u8 x;
+    u8 y;
+    u8 width;
+    u8 height;
+};
+
+struct FlyDest
+{
+    mapsec_u8_t mapSecId;
+    u16 flag;               // visited
+    u8 healLocation;        // HEAL_LOCATION_NONE: land at mapGroup/mapNum (x, y) instead
+    u8 mapGroup;
+    u8 mapNum;
+    u8 x;
+    u8 y;
+};
+
+struct RegionMapDef
+{
+    const u32 *gfx;
+    const u32 *tilemap;
+    const u16 *pal;
+    const mapsec_u8_t *layout;
+    const struct RegionMapBox *boxes; // NULL: Hoenn, gRegionMapEntries
+    const struct FlyDest *flyDests;   // NULL: Hoenn, the 16 towns in flag order
+    const u8 *title;
+    u8 xMin;
+    u8 yMin;
+    u8 width;
+    u8 height;
+    u8 numFlyDests;
+};
+
+static u8 sSeviiPageRequest; // the Sevii page R asked for on the Fly map; 0: the player's own
+static u8 sRegionMapType; // REGIONMAP_*; 0 (Hoenn) until a map is opened
+static const struct RegionMapDef sRegionDefs[NUM_REGIONMAPS];
+#define sRegionDef (&sRegionDefs[sRegionMapType])
+
+#define MAPCURSOR_X_MIN (sRegionDef->xMin)
+#define MAPCURSOR_Y_MIN (sRegionDef->yMin)
+#define MAPCURSOR_X_MAX (sRegionDef->xMin + sRegionDef->width - 1)
+#define MAPCURSOR_Y_MAX (sRegionDef->yMin + sRegionDef->height - 1)
 
 #define FLYDESTICON_RED_OUTLINE 6
 
@@ -114,6 +169,7 @@ static void TryCreateRedOutlineFlyDestIcons(void);
 static void SpriteCB_FlyDestIcon(struct Sprite *sprite);
 static void CB_FadeInFlyMap(void);
 static void CB_HandleFlyMapInput(void);
+static void CB_TurnSeviiPage(void);
 static void CB_ExitFlyMap(void);
 
 static const u16 sRegionMapCursorPal[] = INCGFX_U16("graphics/pokenav/region_map/cursor.pal", ".gbapal");
@@ -129,6 +185,329 @@ static const u8 sRegionMapPlayerIcon_MayGfx[] = INCGFX_U8("graphics/pokenav/regi
 
 #include "data/region_map/region_map_layout.h"
 #include "data/region_map/region_map_entries.h"
+#include "data/region_map/region_map_places.h"
+
+// Kanto: FireRed's picture and layout. Johto: Crystal's town map. Both made by
+// tools/ditto/make_region_maps.py; the tile counts here are the ones it prints.
+static const u16 sKantoMapBg_Pal[] = INCGFX_U16("graphics/pokenav/region_map/kanto_map.pal", ".gbapal");
+static const u32 sKantoMapBg_GfxLZ[] = INCGFX_U32("graphics/pokenav/region_map/kanto_map.png", ".8bpp.lz", "-num_tiles 172 -Wnum_tiles");
+static const u32 sKantoMapBg_TilemapLZ[] = INCGFX_U32("graphics/pokenav/region_map/kanto_map.bin", ".lz");
+static const u16 sJohtoMapBg_Pal[] = INCGFX_U16("graphics/pokenav/region_map/johto_map.pal", ".gbapal");
+static const u32 sJohtoMapBg_GfxLZ[] = INCGFX_U32("graphics/pokenav/region_map/johto_map.png", ".8bpp.lz", "-num_tiles 38 -Wnum_tiles");
+static const u32 sJohtoMapBg_TilemapLZ[] = INCGFX_U32("graphics/pokenav/region_map/johto_map.bin", ".lz");
+
+// The Sevii Islands: FireRed's three pages, one tile sheet.
+static const u16 sSeviiMapBg_Pal[] = INCGFX_U16("graphics/pokenav/region_map/sevii_map.pal", ".gbapal");
+static const u32 sSeviiMapBg_GfxLZ[] = INCGFX_U32("graphics/pokenav/region_map/sevii_map.png", ".8bpp.lz", "-num_tiles 113 -Wnum_tiles");
+static const u32 sSevii123MapBg_TilemapLZ[] = INCGFX_U32("graphics/pokenav/region_map/sevii123_map.bin", ".lz");
+static const u32 sSevii45MapBg_TilemapLZ[] = INCGFX_U32("graphics/pokenav/region_map/sevii45_map.bin", ".lz");
+static const u32 sSevii67MapBg_TilemapLZ[] = INCGFX_U32("graphics/pokenav/region_map/sevii67_map.bin", ".lz");
+
+static const u8 sText_Sevii[] = _("SEVII");
+static const u8 sText_Kanto[] = _("KANTO");
+static const u8 sText_Johto[] = _("JOHTO");
+
+#define NO_HEAL_LOCATION HEAL_LOCATION_NONE
+#define FLY_AT_HEAL(mapsec, flag, heal) {mapsec, flag, heal, 0, 0, 0, 0}
+#define FLY_AT_TILE(mapsec, flag, map, px, py) {mapsec, flag, NO_HEAL_LOCATION, MAP_GROUP(map), MAP_NUM(map), px, py}
+
+// Landing places are FireRed's and Crystal's: the outdoor tile in front of the Pokemon Center
+// (the heal locations), or the town's own spawn tile where the player's house is the respawn point.
+static const struct FlyDest sKantoFlyDests[] =
+{
+    FLY_AT_TILE(MAPSEC_PALLET_TOWN,           FLAG_KANTO_VISITED_PALLET_TOWN,       MAP_PALLET_TOWN, 6, 8),
+    FLY_AT_HEAL(MAPSEC_VIRIDIAN_CITY,         FLAG_KANTO_VISITED_VIRIDIAN_CITY,     HEAL_LOCATION_KANTO_VIRIDIAN_CITY),
+    FLY_AT_HEAL(MAPSEC_PEWTER_CITY,           FLAG_KANTO_VISITED_PEWTER_CITY,       HEAL_LOCATION_KANTO_PEWTER_CITY),
+    FLY_AT_HEAL(MAPSEC_ROUTE_4_POKECENTER,    FLAG_KANTO_VISITED_ROUTE4_POKECENTER, HEAL_LOCATION_KANTO_ROUTE4),
+    FLY_AT_HEAL(MAPSEC_CERULEAN_CITY,         FLAG_KANTO_VISITED_CERULEAN_CITY,     HEAL_LOCATION_KANTO_CERULEAN_CITY),
+    FLY_AT_HEAL(MAPSEC_ROUTE_10_POKECENTER,   FLAG_KANTO_VISITED_ROUTE10_POKECENTER, HEAL_LOCATION_KANTO_ROUTE10),
+    FLY_AT_HEAL(MAPSEC_LAVENDER_TOWN,         FLAG_KANTO_VISITED_LAVENDER_TOWN,     HEAL_LOCATION_KANTO_LAVENDER_TOWN),
+    FLY_AT_HEAL(MAPSEC_VERMILION_CITY,        FLAG_KANTO_VISITED_VERMILION_CITY,    HEAL_LOCATION_KANTO_VERMILION_CITY),
+    FLY_AT_HEAL(MAPSEC_CELADON_CITY,          FLAG_KANTO_VISITED_CELADON_CITY,      HEAL_LOCATION_KANTO_CELADON_CITY),
+    FLY_AT_HEAL(MAPSEC_FUCHSIA_CITY,          FLAG_KANTO_VISITED_FUCHSIA_CITY,      HEAL_LOCATION_KANTO_FUCHSIA_CITY),
+    FLY_AT_HEAL(MAPSEC_CINNABAR_ISLAND,       FLAG_KANTO_VISITED_CINNABAR_ISLAND,   HEAL_LOCATION_KANTO_CINNABAR_ISLAND),
+    FLY_AT_HEAL(MAPSEC_INDIGO_PLATEAU,        FLAG_KANTO_VISITED_INDIGO_PLATEAU,    HEAL_LOCATION_KANTO_INDIGO_PLATEAU),
+    FLY_AT_HEAL(MAPSEC_SAFFRON_CITY,          FLAG_KANTO_VISITED_SAFFRON_CITY,      HEAL_LOCATION_KANTO_SAFFRON_CITY),
+};
+
+// Crystal's Fly list also has Lake of Rage; it shares Route 43's map section here, so it is not offered.
+// Silver Cave is Route 28's cell.
+static const struct FlyDest sJohtoFlyDests[] =
+{
+    FLY_AT_TILE(MAPSEC_NEW_BARK_TOWN,         FLAG_JOHTO_VISITED_NEW_BARK_TOWN,     MAP_NEW_BARK_TOWN, 13, 6),
+    FLY_AT_HEAL(MAPSEC_CHERRYGROVE_CITY,      FLAG_JOHTO_VISITED_CHERRYGROVE_CITY,  HEAL_LOCATION_JOHTO_CHERRYGROVE_CITY),
+    FLY_AT_HEAL(MAPSEC_VIOLET_CITY,           FLAG_JOHTO_VISITED_VIOLET_CITY,       HEAL_LOCATION_JOHTO_VIOLET_CITY),
+    FLY_AT_HEAL(MAPSEC_AZALEA_TOWN,           FLAG_JOHTO_VISITED_AZALEA_TOWN,       HEAL_LOCATION_JOHTO_AZALEA_TOWN),
+    FLY_AT_HEAL(MAPSEC_GOLDENROD_CITY,        FLAG_JOHTO_VISITED_GOLDENROD_CITY,    HEAL_LOCATION_JOHTO_GOLDENROD_CITY),
+    FLY_AT_HEAL(MAPSEC_ECRUTEAK_CITY,         FLAG_JOHTO_VISITED_ECRUTEAK_CITY,     HEAL_LOCATION_JOHTO_ECRUTEAK_CITY),
+    FLY_AT_HEAL(MAPSEC_OLIVINE_CITY,          FLAG_JOHTO_VISITED_OLIVINE_CITY,      HEAL_LOCATION_JOHTO_OLIVINE_CITY),
+    FLY_AT_HEAL(MAPSEC_CIANWOOD_CITY,         FLAG_JOHTO_VISITED_CIANWOOD_CITY,     HEAL_LOCATION_JOHTO_CIANWOOD_CITY),
+    FLY_AT_HEAL(MAPSEC_MAHOGANY_TOWN,         FLAG_JOHTO_VISITED_MAHOGANY_TOWN,     HEAL_LOCATION_JOHTO_MAHOGANY_TOWN),
+    FLY_AT_HEAL(MAPSEC_BLACKTHORN_CITY,       FLAG_JOHTO_VISITED_BLACKTHORN_CITY,   HEAL_LOCATION_JOHTO_BLACKTHORN_CITY),
+    FLY_AT_HEAL(MAPSEC_ROUTE_28,              FLAG_JOHTO_VISITED_SILVER_CAVE,       HEAL_LOCATION_JOHTO_SILVER_CAVE_OUTSIDE),
+};
+
+// Fly between the islands only, as in FireRed: the Sevii pages offer no mainland town and the
+// Kanto map no island.
+static const struct FlyDest sSevii123FlyDests[] =
+{
+    FLY_AT_HEAL(MAPSEC_ONE_ISLAND,            FLAG_KANTO_VISITED_ONE_ISLAND,        HEAL_LOCATION_KANTO_ONE_ISLAND),
+    FLY_AT_HEAL(MAPSEC_TWO_ISLAND,            FLAG_KANTO_VISITED_TWO_ISLAND,        HEAL_LOCATION_KANTO_TWO_ISLAND),
+    FLY_AT_HEAL(MAPSEC_THREE_ISLAND,          FLAG_KANTO_VISITED_THREE_ISLAND,      HEAL_LOCATION_KANTO_THREE_ISLAND),
+};
+static const struct FlyDest sSevii45FlyDests[] =
+{
+    FLY_AT_HEAL(MAPSEC_FOUR_ISLAND,           FLAG_KANTO_VISITED_FOUR_ISLAND,       HEAL_LOCATION_KANTO_FOUR_ISLAND),
+    FLY_AT_HEAL(MAPSEC_FIVE_ISLAND,           FLAG_KANTO_VISITED_FIVE_ISLAND,       HEAL_LOCATION_KANTO_FIVE_ISLAND),
+};
+static const struct FlyDest sSevii67FlyDests[] =
+{
+    FLY_AT_HEAL(MAPSEC_SIX_ISLAND,            FLAG_KANTO_VISITED_SIX_ISLAND,        HEAL_LOCATION_KANTO_SIX_ISLAND),
+    FLY_AT_HEAL(MAPSEC_SEVEN_ISLAND,          FLAG_KANTO_VISITED_SEVEN_ISLAND,      HEAL_LOCATION_KANTO_SEVEN_ISLAND),
+};
+
+#define SEVII_DEF(n)                                    \
+    [REGIONMAP_SEVII##n] = {                            \
+        .gfx = sSeviiMapBg_GfxLZ,                       \
+        .tilemap = sSevii##n##MapBg_TilemapLZ,          \
+        .pal = sSeviiMapBg_Pal,                         \
+        .layout = sRegionMapLayout_Sevii##n,            \
+        .boxes = sRegionMapBoxes_Sevii##n,              \
+        .flyDests = sSevii##n##FlyDests,                \
+        .title = sText_Sevii,                           \
+        .xMin = REGION_SEVII##n##_X_MIN,                \
+        .yMin = REGION_SEVII##n##_Y_MIN,                \
+        .width = REGION_SEVII##n##_WIDTH,               \
+        .height = REGION_SEVII##n##_HEIGHT,             \
+        .numFlyDests = ARRAY_COUNT(sSevii##n##FlyDests),\
+    }
+
+static const struct RegionMapDef sRegionDefs[NUM_REGIONMAPS] =
+{
+    SEVII_DEF(123),
+    SEVII_DEF(45),
+    SEVII_DEF(67),
+    [REGIONMAP_HOENN] = {
+        .gfx = sRegionMapBg_GfxLZ,
+        .tilemap = sRegionMapBg_TilemapLZ,
+        .pal = sRegionMapBg_Pal,
+        .layout = &sRegionMap_MapSectionLayout[0][0],
+        .boxes = NULL,
+        .flyDests = NULL,
+        .title = gText_Hoenn,
+        .xMin = 1,
+        .yMin = 2,
+        .width = MAP_WIDTH,
+        .height = MAP_HEIGHT,
+        .numFlyDests = 0,
+    },
+    [REGIONMAP_KANTO] = {
+        .gfx = sKantoMapBg_GfxLZ,
+        .tilemap = sKantoMapBg_TilemapLZ,
+        .pal = sKantoMapBg_Pal,
+        .layout = sRegionMapLayout_Kanto,
+        .boxes = sRegionMapBoxes_Kanto,
+        .flyDests = sKantoFlyDests,
+        .title = sText_Kanto,
+        .xMin = REGION_KANTO_X_MIN,
+        .yMin = REGION_KANTO_Y_MIN,
+        .width = REGION_KANTO_WIDTH,
+        .height = REGION_KANTO_HEIGHT,
+        .numFlyDests = ARRAY_COUNT(sKantoFlyDests),
+    },
+    [REGIONMAP_JOHTO] = {
+        .gfx = sJohtoMapBg_GfxLZ,
+        .tilemap = sJohtoMapBg_TilemapLZ,
+        .pal = sJohtoMapBg_Pal,
+        .layout = sRegionMapLayout_Johto,
+        .boxes = sRegionMapBoxes_Johto,
+        .flyDests = sJohtoFlyDests,
+        .title = sText_Johto,
+        .xMin = REGION_JOHTO_X_MIN,
+        .yMin = REGION_JOHTO_Y_MIN,
+        .width = REGION_JOHTO_WIDTH,
+        .height = REGION_JOHTO_HEIGHT,
+        .numFlyDests = ARRAY_COUNT(sJohtoFlyDests),
+    },
+};
+
+static bool32 IsOnSeviiIslands(void)
+{
+    u8 group = gSaveBlock1Ptr->location.mapGroup;
+
+    return group >= MAP_GROUP(MAP_ONE_ISLAND) && group <= MAP_GROUP(MAP_SEVEN_ISLAND_SEVAULT_CANYON_HOUSE);
+}
+
+// The Sevii page that shows the player: the one with this map's section, or the section of the
+// outdoor map they came in from.
+static u8 GetSeviiPageOfCurrentMap(void)
+{
+    mapsec_u16_t sections[2];
+    u32 i, page;
+    const struct RegionMapBox *box;
+
+    sections[0] = gMapHeader.regionMapSectionId;
+    sections[1] = Overworld_GetMapHeaderByGroupAndId(gSaveBlock1Ptr->escapeWarp.mapGroup, gSaveBlock1Ptr->escapeWarp.mapNum)->regionMapSectionId;
+    for (i = 0; i < ARRAY_COUNT(sections); i++)
+    {
+        for (page = REGIONMAP_SEVII123; page <= REGIONMAP_SEVII67; page++)
+        {
+            for (box = sRegionDefs[page].boxes; box->mapSecId != MAPSEC_NONE; box++)
+            {
+                if (box->mapSecId == sections[i])
+                    return page;
+            }
+        }
+    }
+    return REGIONMAP_SEVII123;
+}
+
+// The region of the map the player is standing on, by map group. The groups of each region
+// are contiguous (see IsOnKantoMap and IsOnJohtoMap in pokemon.c). Routes 26 to 28, Tohjo Falls
+// and the League gate are Johto's groups, so they are Johto here. The sea link is Hoenn's.
+static u8 GetRegionMapOfCurrentMap(void)
+{
+    u8 group = gSaveBlock1Ptr->location.mapGroup;
+
+    if (group >= MAP_GROUP(MAP_PALLET_TOWN) && group <= MAP_GROUP(MAP_ROUTE25_SEA_COTTAGE))
+        return REGIONMAP_KANTO;
+    if (IsOnSeviiIslands())
+        return sSeviiPageRequest != 0 ? sSeviiPageRequest : GetSeviiPageOfCurrentMap();
+    if (group >= MAP_GROUP(MAP_OLIVINE_POKECENTER_1F) && group <= MAP_GROUP(MAP_ROUTE_30))
+        return REGIONMAP_JOHTO;
+    return REGIONMAP_HOENN;
+}
+
+const u8 *GetRegionMapTitle(void)
+{
+    return sRegionDef->title;
+}
+
+// Where a map section lies on the region's grid. Hoenn's are in gRegionMapEntries.
+static bool32 GetMapSecBox(mapsec_u16_t mapSecId, u16 *x, u16 *y, u16 *width, u16 *height)
+{
+    const struct RegionMapBox *box;
+
+    if (sRegionDef->boxes == NULL)
+    {
+        *x = gRegionMapEntries[mapSecId].x;
+        *y = gRegionMapEntries[mapSecId].y;
+        *width = gRegionMapEntries[mapSecId].width;
+        *height = gRegionMapEntries[mapSecId].height;
+        return TRUE;
+    }
+    for (box = sRegionDef->boxes; box->mapSecId != MAPSEC_NONE; box++)
+    {
+        if (box->mapSecId == mapSecId)
+        {
+            *x = box->x;
+            *y = box->y;
+            *width = box->width;
+            *height = box->height;
+            return TRUE;
+        }
+    }
+    return FALSE;
+}
+
+static const struct FlyDest *GetFlyDestForMapSec(mapsec_u16_t mapSecId)
+{
+    u32 i;
+
+    for (i = 0; i < sRegionDef->numFlyDests; i++)
+    {
+        if (sRegionDef->flyDests[i].mapSecId == mapSecId)
+            return &sRegionDef->flyDests[i];
+    }
+    return NULL;
+}
+
+u8 DittoGetNumRegionMaps(void)
+{
+    return NUM_REGIONMAPS;
+}
+
+void DittoGetRegionMapPicture(u8 regionType, const u32 **gfx, const u32 **tilemap, const u16 **pal)
+{
+    *gfx = sRegionDefs[regionType].gfx;
+    *tilemap = sRegionDefs[regionType].tilemap;
+    *pal = sRegionDefs[regionType].pal;
+}
+
+bool32 DittoGetRegionMapBox(u8 regionType, mapsec_u16_t mapSecId, u16 *x, u16 *y, u16 *width, u16 *height)
+{
+    sRegionMapType = regionType;
+    if (!GetMapSecBox(mapSecId, x, y, width, height))
+        return FALSE;
+    *x += sRegionDef->xMin;
+    *y += sRegionDef->yMin;
+    return TRUE;
+}
+
+// The screen tile of one cell of a region's grid (for places the picture has no name box for).
+void DittoGetRegionMapCell(u8 regionType, u16 cellX, u16 cellY, u16 *x, u16 *y)
+{
+    sRegionMapType = regionType;
+    *x = sRegionDef->xMin + cellX;
+    *y = sRegionDef->yMin + cellY;
+}
+
+// Marks a town as visited (and so a Fly destination) when its map loads. Emerald does this in
+// each town's OnTransition script; here one table does it for Kanto and Johto, so the maps'
+// generated scripts need no edits. Called from RunOnTransitionMapScript.
+static const struct {
+    u8 mapGroup;
+    u8 mapNum;
+    u16 flag;
+} sVisitedFlags[] =
+{
+    {MAP_GROUP(MAP_PALLET_TOWN),                 MAP_NUM(MAP_PALLET_TOWN),                 FLAG_KANTO_VISITED_PALLET_TOWN},
+    {MAP_GROUP(MAP_VIRIDIAN_CITY),               MAP_NUM(MAP_VIRIDIAN_CITY),               FLAG_KANTO_VISITED_VIRIDIAN_CITY},
+    {MAP_GROUP(MAP_PEWTER_CITY),                 MAP_NUM(MAP_PEWTER_CITY),                 FLAG_KANTO_VISITED_PEWTER_CITY},
+    {MAP_GROUP(MAP_CERULEAN_CITY),               MAP_NUM(MAP_CERULEAN_CITY),               FLAG_KANTO_VISITED_CERULEAN_CITY},
+    {MAP_GROUP(MAP_LAVENDER_TOWN),               MAP_NUM(MAP_LAVENDER_TOWN),               FLAG_KANTO_VISITED_LAVENDER_TOWN},
+    {MAP_GROUP(MAP_VERMILION_CITY),              MAP_NUM(MAP_VERMILION_CITY),              FLAG_KANTO_VISITED_VERMILION_CITY},
+    {MAP_GROUP(MAP_CELADON_CITY),                MAP_NUM(MAP_CELADON_CITY),                FLAG_KANTO_VISITED_CELADON_CITY},
+    {MAP_GROUP(MAP_FUCHSIA_CITY),                MAP_NUM(MAP_FUCHSIA_CITY),                FLAG_KANTO_VISITED_FUCHSIA_CITY},
+    {MAP_GROUP(MAP_CINNABAR_ISLAND),             MAP_NUM(MAP_CINNABAR_ISLAND),             FLAG_KANTO_VISITED_CINNABAR_ISLAND},
+    {MAP_GROUP(MAP_INDIGO_PLATEAU_EXTERIOR),     MAP_NUM(MAP_INDIGO_PLATEAU_EXTERIOR),     FLAG_KANTO_VISITED_INDIGO_PLATEAU},
+    {MAP_GROUP(MAP_SAFFRON_CITY),                MAP_NUM(MAP_SAFFRON_CITY),                FLAG_KANTO_VISITED_SAFFRON_CITY},
+    {MAP_GROUP(MAP_ROUTE4_POKEMON_CENTER_1F),    MAP_NUM(MAP_ROUTE4_POKEMON_CENTER_1F),    FLAG_KANTO_VISITED_ROUTE4_POKECENTER},
+    {MAP_GROUP(MAP_ROUTE10_POKEMON_CENTER_1F),   MAP_NUM(MAP_ROUTE10_POKEMON_CENTER_1F),   FLAG_KANTO_VISITED_ROUTE10_POKECENTER},
+    {MAP_GROUP(MAP_NEW_BARK_TOWN),               MAP_NUM(MAP_NEW_BARK_TOWN),               FLAG_JOHTO_VISITED_NEW_BARK_TOWN},
+    {MAP_GROUP(MAP_CHERRYGROVE_CITY),            MAP_NUM(MAP_CHERRYGROVE_CITY),            FLAG_JOHTO_VISITED_CHERRYGROVE_CITY},
+    {MAP_GROUP(MAP_VIOLET_CITY),                 MAP_NUM(MAP_VIOLET_CITY),                 FLAG_JOHTO_VISITED_VIOLET_CITY},
+    {MAP_GROUP(MAP_AZALEA_TOWN),                 MAP_NUM(MAP_AZALEA_TOWN),                 FLAG_JOHTO_VISITED_AZALEA_TOWN},
+    {MAP_GROUP(MAP_GOLDENROD_CITY),              MAP_NUM(MAP_GOLDENROD_CITY),              FLAG_JOHTO_VISITED_GOLDENROD_CITY},
+    {MAP_GROUP(MAP_ECRUTEAK_CITY),               MAP_NUM(MAP_ECRUTEAK_CITY),               FLAG_JOHTO_VISITED_ECRUTEAK_CITY},
+    {MAP_GROUP(MAP_OLIVINE_CITY),                MAP_NUM(MAP_OLIVINE_CITY),                FLAG_JOHTO_VISITED_OLIVINE_CITY},
+    {MAP_GROUP(MAP_CIANWOOD_CITY),               MAP_NUM(MAP_CIANWOOD_CITY),               FLAG_JOHTO_VISITED_CIANWOOD_CITY},
+    {MAP_GROUP(MAP_MAHOGANY_TOWN),               MAP_NUM(MAP_MAHOGANY_TOWN),               FLAG_JOHTO_VISITED_MAHOGANY_TOWN},
+    {MAP_GROUP(MAP_BLACKTHORN_CITY),             MAP_NUM(MAP_BLACKTHORN_CITY),             FLAG_JOHTO_VISITED_BLACKTHORN_CITY},
+    {MAP_GROUP(MAP_SILVER_CAVE_OUTSIDE),         MAP_NUM(MAP_SILVER_CAVE_OUTSIDE),         FLAG_JOHTO_VISITED_SILVER_CAVE},
+    {MAP_GROUP(MAP_ONE_ISLAND), MAP_NUM(MAP_ONE_ISLAND), FLAG_KANTO_VISITED_ONE_ISLAND},
+    {MAP_GROUP(MAP_TWO_ISLAND), MAP_NUM(MAP_TWO_ISLAND), FLAG_KANTO_VISITED_TWO_ISLAND},
+    {MAP_GROUP(MAP_THREE_ISLAND), MAP_NUM(MAP_THREE_ISLAND), FLAG_KANTO_VISITED_THREE_ISLAND},
+    {MAP_GROUP(MAP_FOUR_ISLAND), MAP_NUM(MAP_FOUR_ISLAND), FLAG_KANTO_VISITED_FOUR_ISLAND},
+    {MAP_GROUP(MAP_FIVE_ISLAND), MAP_NUM(MAP_FIVE_ISLAND), FLAG_KANTO_VISITED_FIVE_ISLAND},
+    {MAP_GROUP(MAP_SIX_ISLAND), MAP_NUM(MAP_SIX_ISLAND), FLAG_KANTO_VISITED_SIX_ISLAND},
+    {MAP_GROUP(MAP_SEVEN_ISLAND), MAP_NUM(MAP_SEVEN_ISLAND), FLAG_KANTO_VISITED_SEVEN_ISLAND},
+};
+
+void DittoSetVisitedFlagForCurrentMap(void)
+{
+    u32 i;
+
+    for (i = 0; i < ARRAY_COUNT(sVisitedFlags); i++)
+    {
+        if (gSaveBlock1Ptr->location.mapGroup == sVisitedFlags[i].mapGroup
+         && gSaveBlock1Ptr->location.mapNum == sVisitedFlags[i].mapNum)
+        {
+            FlagSet(sVisitedFlags[i].flag);
+            return;
+        }
+    }
+}
 
 static const mapsec_u16_t sRegionMap_SpecialPlaceLocations[][2] =
 {
@@ -514,6 +893,8 @@ void InitRegionMap(struct RegionMap *regionMap, bool8 zoomed)
 void InitRegionMapData(struct RegionMap *regionMap, const struct BgTemplate *template, bool8 zoomed)
 {
     sRegionMap = regionMap;
+    // The Pokenav (the only caller with a template) stays Hoenn's. The wall maps and Fly show the region the player is in.
+    sRegionMapType = template == NULL ? GetRegionMapOfCurrentMap() : REGIONMAP_HOENN;
     sRegionMap->initStep = 0;
     sRegionMap->zoomed = zoomed;
     sRegionMap->inputCallback = zoomed == TRUE ? ProcessRegionMapInput_Zoomed : ProcessRegionMapInput_Full;
@@ -533,9 +914,12 @@ void InitRegionMapData(struct RegionMap *regionMap, const struct BgTemplate *tem
     }
 }
 
-void ShowRegionMapForPokedexAreaScreen(struct RegionMap *regionMap)
+void ShowRegionMapForPokedexAreaScreen(struct RegionMap *regionMap, u8 regionType, bool8 playerIsThere)
 {
     sRegionMap = regionMap;
+    sRegionMapType = regionType;
+    if (!playerIsThere)
+        return;
     InitMapBasedOnPlayerLocation();
     sRegionMap->playerIconSpritePosX = sRegionMap->cursorPosX;
     sRegionMap->playerIconSpritePosY = sRegionMap->cursorPosY;
@@ -547,24 +931,24 @@ bool8 LoadRegionMapGfx(void)
     {
     case 0:
         if (sRegionMap->bgManaged)
-            DecompressAndCopyTileDataToVram(sRegionMap->bgNum, sRegionMapBg_GfxLZ, 0, 0, 0);
+            DecompressAndCopyTileDataToVram(sRegionMap->bgNum, sRegionDef->gfx, 0, 0, 0);
         else
-            LZ77UnCompVram(sRegionMapBg_GfxLZ, (u16 *)BG_CHAR_ADDR(2));
+            LZ77UnCompVram(sRegionDef->gfx, (u16 *)BG_CHAR_ADDR(2));
         break;
     case 1:
         if (sRegionMap->bgManaged)
         {
             if (!FreeTempTileDataBuffersIfPossible())
-                DecompressAndCopyTileDataToVram(sRegionMap->bgNum, sRegionMapBg_TilemapLZ, 0, 0, 1);
+                DecompressAndCopyTileDataToVram(sRegionMap->bgNum, sRegionDef->tilemap, 0, 0, 1);
         }
         else
         {
-            LZ77UnCompVram(sRegionMapBg_TilemapLZ, (u16 *)BG_SCREEN_ADDR(28));
+            LZ77UnCompVram(sRegionDef->tilemap, (u16 *)BG_SCREEN_ADDR(28));
         }
         break;
     case 2:
         if (!FreeTempTileDataBuffersIfPossible())
-            LoadPalette(sRegionMapBg_Pal, BG_PLTT_ID(7), 3 * PLTT_SIZE_4BPP);
+            LoadPalette(sRegionDef->pal, BG_PLTT_ID(7), 3 * PLTT_SIZE_4BPP);
         break;
     case 3:
         LZ77UnCompWram(sRegionMapCursorSmallGfxLZ, sRegionMap->cursorSmallImage);
@@ -962,7 +1346,7 @@ static mapsec_u16_t GetMapSecIdAt(u16 x, u16 y)
     }
     y -= MAPCURSOR_Y_MIN;
     x -= MAPCURSOR_X_MIN;
-    return sRegionMap_MapSectionLayout[y][x];
+    return sRegionDef->layout[y * sRegionDef->width + x];
 }
 
 static void InitMapBasedOnPlayerLocation(void)
@@ -974,6 +1358,7 @@ static void InitMapBasedOnPlayerLocation(void)
     u16 y;
     u16 dimensionScale;
     u16 xOnMap;
+    u16 boxX, boxY, boxWidth, boxHeight;
     struct WarpData *warp;
 
     if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_SS_TIDAL_CORRIDOR)
@@ -1059,28 +1444,48 @@ static void InitMapBasedOnPlayerLocation(void)
         break;
     }
 
+    if (!GetMapSecBox(sRegionMap->mapSecId, &boxX, &boxY, &boxWidth, &boxHeight))
+    {
+        // Kanto and Johto: a section with no place on the map (a dungeon, an interior shared with
+        // nothing). Use the outdoor place the player came in from; failing that, the middle.
+        mapHeader = Overworld_GetMapHeaderByGroupAndId(gSaveBlock1Ptr->escapeWarp.mapGroup, gSaveBlock1Ptr->escapeWarp.mapNum);
+        sRegionMap->mapSecId = mapHeader->regionMapSectionId;
+        sRegionMap->playerIsInCave = TRUE;
+        mapWidth = mapHeader->mapLayout->width;
+        mapHeight = mapHeader->mapLayout->height;
+        x = gSaveBlock1Ptr->escapeWarp.x;
+        y = gSaveBlock1Ptr->escapeWarp.y;
+        if (!GetMapSecBox(sRegionMap->mapSecId, &boxX, &boxY, &boxWidth, &boxHeight))
+        {
+            sRegionMap->mapSecId = MAPSEC_NONE;
+            sRegionMap->cursorPosX = sRegionDef->xMin + sRegionDef->width / 2;
+            sRegionMap->cursorPosY = sRegionDef->yMin + sRegionDef->height / 2;
+            return;
+        }
+    }
+
     xOnMap = x;
 
-    dimensionScale = mapWidth / gRegionMapEntries[sRegionMap->mapSecId].width;
+    dimensionScale = mapWidth / boxWidth;
     if (dimensionScale == 0)
     {
         dimensionScale = 1;
     }
     x /= dimensionScale;
-    if (x >= gRegionMapEntries[sRegionMap->mapSecId].width)
+    if (x >= boxWidth)
     {
-        x = gRegionMapEntries[sRegionMap->mapSecId].width - 1;
+        x = boxWidth - 1;
     }
 
-    dimensionScale = mapHeight / gRegionMapEntries[sRegionMap->mapSecId].height;
+    dimensionScale = mapHeight / boxHeight;
     if (dimensionScale == 0)
     {
         dimensionScale = 1;
     }
     y /= dimensionScale;
-    if (y >= gRegionMapEntries[sRegionMap->mapSecId].height)
+    if (y >= boxHeight)
     {
-        y = gRegionMapEntries[sRegionMap->mapSecId].height - 1;
+        y = boxHeight - 1;
     }
 
     switch (sRegionMap->mapSecId)
@@ -1116,8 +1521,8 @@ static void InitMapBasedOnPlayerLocation(void)
         GetMarineCaveCoords(&sRegionMap->cursorPosX, &sRegionMap->cursorPosY);
         return;
     }
-    sRegionMap->cursorPosX = gRegionMapEntries[sRegionMap->mapSecId].x + x + MAPCURSOR_X_MIN;
-    sRegionMap->cursorPosY = gRegionMapEntries[sRegionMap->mapSecId].y + y + MAPCURSOR_Y_MIN;
+    sRegionMap->cursorPosX = boxX + x + MAPCURSOR_X_MIN;
+    sRegionMap->cursorPosY = boxY + y + MAPCURSOR_Y_MIN;
 }
 
 static void RegionMap_InitializeStateBasedOnSSTidalLocation(void)
@@ -1174,6 +1579,17 @@ static void RegionMap_InitializeStateBasedOnSSTidalLocation(void)
 
 static u8 GetMapsecType(mapsec_u16_t mapSecId)
 {
+    if (sRegionDef->flyDests != NULL)
+    {
+        const struct FlyDest *dest;
+
+        if (mapSecId == MAPSEC_NONE)
+            return MAPSECTYPE_NONE;
+        dest = GetFlyDestForMapSec(mapSecId);
+        if (dest == NULL)
+            return MAPSECTYPE_ROUTE;
+        return FlagGet(dest->flag) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
+    }
     switch (mapSecId)
     {
     case MAPSEC_NONE:
@@ -1621,10 +2037,8 @@ u8 *GetMapNameHandleAquaHideout(u8 *dest, mapsec_u16_t mapSecId)
 
 static void GetMapSecDimensions(mapsec_u16_t mapSecId, u16 *x, u16 *y, u16 *width, u16 *height)
 {
-    *x = gRegionMapEntries[mapSecId].x;
-    *y = gRegionMapEntries[mapSecId].y;
-    *width = gRegionMapEntries[mapSecId].width;
-    *height = gRegionMapEntries[mapSecId].height;
+    if (!GetMapSecBox(mapSecId, x, y, width, height))
+        *x = *y = *width = *height = 0;
 }
 
 bool8 IsRegionMapZoomed(void)
@@ -1691,7 +2105,9 @@ void CB2_OpenFlyMap(void)
     case 4:
         InitRegionMap(&sFlyMap->regionMap, FALSE);
         CreateRegionMapCursor(TAG_CURSOR, TAG_CURSOR);
-        CreateRegionMapPlayerIcon(TAG_PLAYER_ICON, TAG_PLAYER_ICON);
+        // no head on a Sevii page the player is not on
+        if (sSeviiPageRequest == 0 || sSeviiPageRequest == GetSeviiPageOfCurrentMap())
+            CreateRegionMapPlayerIcon(TAG_PLAYER_ICON, TAG_PLAYER_ICON);
         sFlyMap->mapSecId = sFlyMap->regionMap.mapSecId;
         StringFill(sFlyMap->nameBuffer, CHAR_SPACE, MAP_NAME_LENGTH);
         sDrawFlyDestTextWindow = TRUE;
@@ -1838,6 +2254,7 @@ static void LoadFlyDestIcons(void)
 
 static void CreateFlyDestIcons(void)
 {
+    u32 i;
     u16 canFlyFlag;
     mapsec_u16_t mapSecId;
     u16 x;
@@ -1848,8 +2265,18 @@ static void CreateFlyDestIcons(void)
     u8 spriteId;
 
     canFlyFlag = FLAG_VISITED_LITTLEROOT_TOWN;
-    for (mapSecId = MAPSEC_LITTLEROOT_TOWN; mapSecId <= MAPSEC_EVER_GRANDE_CITY; mapSecId++)
+    for (i = 0; i < (sRegionDef->flyDests != NULL ? sRegionDef->numFlyDests : MAPSEC_EVER_GRANDE_CITY - MAPSEC_LITTLEROOT_TOWN + 1); i++)
     {
+        if (sRegionDef->flyDests != NULL)
+        {
+            mapSecId = sRegionDef->flyDests[i].mapSecId;
+            canFlyFlag = sRegionDef->flyDests[i].flag;
+        }
+        else
+        {
+            mapSecId = MAPSEC_LITTLEROOT_TOWN + i;
+            canFlyFlag = FLAG_VISITED_LITTLEROOT_TOWN + i;
+        }
         GetMapSecDimensions(mapSecId, &x, &y, &width, &height);
         x = (x + MAPCURSOR_X_MIN) * 8 + 4;
         y = (y + MAPCURSOR_Y_MIN) * 8 + 4;
@@ -1874,7 +2301,6 @@ static void CreateFlyDestIcons(void)
             StartSpriteAnim(&gSprites[spriteId], shape);
             gSprites[spriteId].sIconMapSec = mapSecId;
         }
-        canFlyFlag++;
     }
 }
 
@@ -1952,6 +2378,14 @@ static void CB_HandleFlyMapInput(void)
 {
     if (sFlyMap->state == 0)
     {
+        // Islands 4-7: once the ferry goes there, R turns the Sevii pages.
+        if (JOY_NEW(R_BUTTON) && IsOnSeviiIslands() && FlagGet(FLAG_DITTO_SEVII_4567_OPEN))
+        {
+            sSeviiPageRequest = sRegionMapType == REGIONMAP_SEVII67 ? REGIONMAP_SEVII123 : sRegionMapType + 1;
+            m4aSongNumStart(SE_SELECT);
+            SetFlyMapCallback(CB_TurnSeviiPage);
+            return;
+        }
         switch (DoRegionMapInputCallback())
         {
         case MAP_INPUT_NONE:
@@ -1978,6 +2412,27 @@ static void CB_HandleFlyMapInput(void)
     }
 }
 
+static void CB_TurnSeviiPage(void)
+{
+    switch (sFlyMap->state)
+    {
+    case 0:
+        BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
+        sFlyMap->state++;
+        break;
+    case 1:
+        if (!UpdatePaletteFade())
+        {
+            FreeRegionMapIconResources();
+            TRY_FREE_AND_SET_NULL(sFlyMap);
+            FreeAllWindowBuffers();
+            gMain.state = 0;
+            SetMainCallback2(CB2_OpenFlyMap);
+        }
+        break;
+    }
+}
+
 static void CB_ExitFlyMap(void)
 {
     switch (sFlyMap->state)
@@ -1990,7 +2445,18 @@ static void CB_ExitFlyMap(void)
         if (!UpdatePaletteFade())
         {
             FreeRegionMapIconResources();
-            if (sFlyMap->choseFlyLocation)
+            sSeviiPageRequest = 0;
+            if (sFlyMap->choseFlyLocation && sRegionDef->flyDests != NULL)
+            {
+                const struct FlyDest *dest = GetFlyDestForMapSec(sFlyMap->regionMap.mapSecId);
+
+                if (dest->healLocation != NO_HEAL_LOCATION)
+                    SetWarpDestinationToHealLocation(dest->healLocation);
+                else
+                    SetWarpDestination(dest->mapGroup, dest->mapNum, WARP_ID_NONE, dest->x, dest->y);
+                ReturnToFieldFromFlyMapSelect();
+            }
+            else if (sFlyMap->choseFlyLocation)
             {
                 switch (sFlyMap->regionMap.mapSecId)
                 {

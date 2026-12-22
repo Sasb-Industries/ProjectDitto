@@ -1,0 +1,18 @@
+-- One dungeon (or far map) on each island loads and can be stood in; Navel Rock and
+-- Birth Island load as maps.
+test(function()
+    newgame()
+    ksevVisit(C.MAP_MT_EMBER_EXTERIOR, 27, 47, "mt_ember_exterior")
+    ksevVisit(C.MAP_MT_EMBER_SUMMIT_PATH_1F, 2, 8, "mt_ember_path")
+    ksevVisit(C.MAP_TWO_ISLAND_CAPE_BRINK, 11, 17, "cape_brink")
+    ksevVisit(C.MAP_THREE_ISLAND_BERRY_FOREST, 42, 40, "berry_forest")
+    ksevVisit(C.MAP_FOUR_ISLAND_ICEFALL_CAVE_1F, 2, 16, "icefall_cave")
+    ksevVisit(C.MAP_FIVE_ISLAND_LOST_CAVE_ROOM1, 7, 3, "lost_cave")
+    ksevVisit(C.MAP_FIVE_ISLAND_ROCKET_WAREHOUSE, 23, 24, "rocket_warehouse")
+    ksevVisit(C.MAP_SIX_ISLAND_PATTERN_BUSH, 54, 25, "pattern_bush")
+    ksevVisit(C.MAP_SEVEN_ISLAND_TANOBY_RUINS, 119, 11, "tanoby_ruins")
+    ksevVisit(C.MAP_SEVEN_ISLAND_TANOBY_RUINS_MONEAN_CHAMBER, 10, 14, "monean_chamber")
+    ksevVisit(C.MAP_TRAINER_TOWER_LOBBY, 8, 3, "trainer_tower")
+    ksevVisit(C.MAP_KANTO_NAVEL_ROCK_EXTERIOR, 8, 9, "navel_rock")
+    ksevVisit(C.MAP_KANTO_BIRTH_ISLAND_EXTERIOR, 14, 23, "birth_island")
+end)

@@ -29,8 +29,9 @@ The regions do not have to sit in a straight line.
 |---|---|---|---|
 | Hoenn ↔ Kanto | A new sea route west of Dewford into a sea-cave dungeon with its own Pokémon, coming out on the water south of Pallet Town (Route 21) | Surf and Norman's badge | Yes |
 | Kanto ↔ Johto | The original join: Route 22, Routes 26–27 and Tohjo Falls, unchanged, to New Bark Town | Waterfall and Kanto's seventh badge | Yes |
-| Railway | A loop: Goldenrod, Saffron, Mauville | Opens when the player walks back into Hoenn on leg 5 | Yes |
+| Railway | A loop: Goldenrod, Saffron, Mauville | Opens when the player walks back into Hoenn on leg 5, after the Indigo league | Yes |
 
+- Kanto to Johto also works with Surf alone, by Crystal's one-way ledge on Route 27, which skips Tohjo Falls in that direction. Kept (decided 2026-12-19): the gate guard's seven Kanto badges is the real gate, and Johto to Kanto still needs Waterfall.
 - Links are real, walkable routes. Each should feel different from the others. No boat or cutscene travel between regions.
 - Whether a link stays open is decided link by link. Nothing is removed from Tohjo Falls.
 - The railway must never shorten the story. Fly still works only within a region.
@@ -84,7 +85,7 @@ One thread on top of the three regional plots. Each plot keeps its original beat
 
 ## Starters
 
-- The player picks one of each professor's trio on first arriving in that region.
+- The player picks one of each professor's trio on first arriving in that region. Kanto's is given at level 30 in its middle form (Ivysaur, Charmeleon or Wartortle), decided 2026-12-19.
 - The rival's starter comes as an egg from that rival after the last battle with them.
 - The remaining one comes from the professor when that region is closed.
 
@@ -97,16 +98,16 @@ Rule: where the original games had a real in-game way to earn one, keep it. Tick
 | Zapdos | Power Plant, as in FireRed | 2 |
 | Moltres | Mt. Ember, as in FireRed | 2 (Sevii 1–3) |
 | Articuno | Seafoam Islands, on an ice ledge visible on the first visit and reached with Rock Climb | 4 |
-| Mewtwo | Cerulean Cave, after Indigo and the Sevii quest, and after Articuno | 4 |
-| Raikou, Entei | Burned Tower, then roam Johto | 3 |
+| Mewtwo | Cerulean Cave, after Indigo and Celio's Ruby and Sapphire, as in FireRed (decided 2026-12-22) | 4 |
+| Raikou, Entei | Burned Tower, where they flee. They do not roam (decided 2026-12-20): after Suicune, Raikou stands deep in Mt. Mortar and Entei in the Burned Tower's basement (decided 2026-12-21) | 3 |
 | Suicune | Crystal's chase, ending at the Tin Tower | 3 |
 | Lugia | Whirl Islands with the Silver Wing | 3 |
 | Ho-Oh | Tin Tower with the Rainbow Wing | 3 |
 | Celebi | Kurt's GS Ball opens the Ilex Forest shrine once Rocket is beaten in Johto. Celebi shows one scene from the past, Giovanni leaving his son, and can then be caught | 3 |
 | Regirock, Regice, Registeel | The braille puzzle | 5 |
 | Groudon, Kyogre, Rayquaza | As in Emerald | 5 |
-| Latios or Latias | The player names a colour and that one roams Hoenn | After the Hoenn league |
-| The other Lati | The caught one, used from a spot on Hoenn's coast, flies the player to Southern Island | After the Hoenn league |
+| Latios or Latias | The TV news on coming home; the player names a colour and that one roams Hoenn, level 80 (decided 2026-12-22) | 5, from its start |
+| The other Lati | The caught one, used from a spot on Hoenn's coast, flies the player to Southern Island | 5, once the first is caught |
 | Mew | Glimpsed once in each region, fleeing each time, including at the Vermilion truck. The trail ends at Mirage Island on Route 130, which is Faraway Island seen from afar; Moonlight at night makes it solid | 5 |
 | Jirachi | Seven wishes: seven people across the three regions each have a small task. Then a peak above Meteor Falls, reached with Rock Climb, at night | 5 |
 | Deoxys | Mossdeep's Space Center picks up a signal giving a position in the far Sevii sea. A maze of currents past the last island leads to Birth Island; FireRed's triangle puzzle stays | 5 |
@@ -123,4 +124,4 @@ Pokémon above the level the player's badges allow sometimes disobey, as traded 
 
 ## Build order
 
-Skeleton first: make the whole route walkable from Littleroot to the credits, with every link, gate and new HM working and the regions otherwise empty. Then fill content region by region. This forces the save-space problem early. The tile converter (everything in Emerald's tiles for 1.0) can run alongside, because it touches different files.
+Skeleton first: make the whole route walkable from Littleroot to the credits, with every link, gate and new HM working and the regions otherwise empty. Then fill content region by region. This forces the save-space problem early. There is no tile converter: each region keeps its own tiles (decided 2026-12-21). Formerly planned to run alongside, because it touches different files.

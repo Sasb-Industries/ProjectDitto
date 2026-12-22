@@ -81,7 +81,7 @@ u8 DittoFindFieldMoveUser(u16 hmItem, u16 move, u16 badgeFlag)
 
         if (species == SPECIES_NONE || species == SPECIES_EGG)
             continue;
-        if (MonKnowsMove(mon, move) || CanMonLearnTMHM(mon, hmItem - ITEM_TM01))
+        if (MonKnowsMove(mon, move) || CanMonLearnTMHM(mon, ITEM_TO_TMHM_INDEX(hmItem)))
             return i;
     }
     return PARTY_SIZE;

@@ -743,6 +743,10 @@ static const struct SpriteFrameImage sPicTable_Nurse[] = {
     overworld_frame(gObjectEventPic_Nurse, 2, 4, 3),
 };
 
+static const struct SpriteFrameImage sPicTable_JohtoFruitTree[] = {
+    obj_frame_tiles(gObjectEventPic_JohtoFruitTree),
+};
+
 static const struct SpriteFrameImage sPicTable_ItemBall[] = {
     obj_frame_tiles(gObjectEventPic_ItemBall),
 };

@@ -1592,7 +1592,7 @@ static void Cmd_if_status_in_party(void)
         u16 hp = GetMonData(&party[i], MON_DATA_HP);
         u32 status = GetMonData(&party[i], MON_DATA_STATUS);
 
-        if (species != SPECIES_NONE && species != SPECIES_EGG && hp != 0 && status == statusToCompareTo)
+        if (species != SPECIES_NONE && species != SPECIES_EGG && hp != 0 && (status & statusToCompareTo))
         {
             gAIScriptPtr = T1_READ_PTR(gAIScriptPtr + 6);
             return;
@@ -2179,6 +2179,12 @@ static void Cmd_get_protect_count(void)
         battler = gBattlerTarget;
 
     AI_THINKING_STRUCT->funcResult = gDisableStructs[battler].protectUses;
+
+    // protectUses is only cleared at the next Protect, so it is stale after any other move.
+    if (gLastResultingMoves[battler] == MOVE_NONE || gLastResultingMoves[battler] == MOVE_UNAVAILABLE
+     || (gBattleMoves[gLastResultingMoves[battler]].effect != EFFECT_PROTECT
+      && gBattleMoves[gLastResultingMoves[battler]].effect != EFFECT_ENDURE))
+        AI_THINKING_STRUCT->funcResult = 0;
 
     gAIScriptPtr += 2;
 }

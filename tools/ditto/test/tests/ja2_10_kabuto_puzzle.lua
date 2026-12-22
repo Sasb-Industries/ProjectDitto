@@ -1,0 +1,46 @@
+-- Ruins of Alph, Kabuto chamber: the sliding-panel puzzle (given up once, then solved with real key presses) opens the
+-- floor, drops the player into the Inner Chamber, and releases UNOWN A-K, which then appear there.
+test(function()
+    ja2Start()
+    ja2BeatMost()
+    warp(C.MAP_RUINS_OF_ALPH_KABUTO_CHAMBER, 3, 5)
+    wait(40)
+    shot("ja2_10_chamber_closed")
+    expect(go(3, 3), "stands on the closed floor below the panels (" .. where() .. ")")
+    face(KEY.UP); interact()
+    wait(90); hold(KEY.A, 4); wait(150)
+    shot("ja2_10_puzzle_start")
+    local placed = 0
+    for i = 0, 35 do if ja2uBoard(i) ~= 0 then placed = placed + 1 end end
+    expect(placed == 16, "sixteen pieces on the board (" .. placed .. ")")
+    hold(KEY.B, 4); wait(150)
+    expect(hascontrol(), "giving up returns to the chamber")
+    expect(not flag(C.FLAG_JOHTO_A2_SOLVED_KABUTO_PUZZLE), "not solved")
+    face(KEY.UP); interact()
+    wait(90); hold(KEY.A, 4); wait(150)
+    ja2uSolve(8)
+    shot("ja2_10_puzzle_half")
+    ja2uSolveFrom(9)
+    wait(20)
+    shot("ja2_10_puzzle_solved")
+    hold(KEY.A, 4); wait(500)
+    expect(at(C.MAP_RUINS_OF_ALPH_INNER_CHAMBER, 15, 3), "fell into the Inner Chamber (" .. where() .. ")")
+    shot("ja2_10_inner")
+    local t = ja2ReadAll(3)
+    dismiss()
+    expect(flag(C.FLAG_JOHTO_A2_SOLVED_KABUTO_PUZZLE), "solved flag")
+    expect(flag(C.FLAG_JOHTO_A2_MADE_UNOWN_APPEAR), "the strange presence scene ran ('" .. t .. "')")
+    warp(C.MAP_RUINS_OF_ALPH_INNER_CHAMBER, 10, 12)
+    wait(60)
+    setvar(C.VAR_REPEL_STEP_COUNT, 0)
+    local found = false
+    for i = 1, 200 do
+        walk(i % 2 == 0 and KEY.LEFT or KEY.RIGHT, 2)
+        if not hascontrol() then found = true; break end
+    end
+    expect(found, "a wild battle started (" .. where() .. ")")
+    wait(300)
+    shot("ja2_10_unown")
+    local l = ja2uLetter()
+    expect(l <= 10, "the UNOWN is A-K (letter index " .. l .. ")")
+end)

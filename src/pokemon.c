@@ -47,6 +47,9 @@
 #include "constants/moves.h"
 #include "constants/songs.h"
 #include "constants/trainers.h"
+#include "constants/opponents_kanto.h"
+#include "constants/maps.h"
+#include "day_night.h"
 #include "constants/union_room.h"
 
 #define DAY_EVO_HOUR_BEGIN       12
@@ -2260,7 +2263,7 @@ void CreateBoxMon(struct BoxPokemon *boxMon, u16 species, u8 level, u8 fixedIV, 
     SetBoxMonData(boxMon, MON_DATA_MET_LEVEL, &level);
     SetBoxMonData(boxMon, MON_DATA_MET_GAME, &gGameVersion);
     value = ITEM_POKE_BALL;
-    SetBoxMonData(boxMon, MON_DATA_POKEBALL, &value);
+    SetBoxMonData(boxMon, MON_DATA_POKEBALL, &value); // reads the low two bytes
     SetBoxMonData(boxMon, MON_DATA_OT_GENDER, &gSaveBlock2Ptr->playerGender);
 
     if (fixedIV < USE_RANDOM_IVS)
@@ -3213,6 +3216,14 @@ s32 CalculateBaseDamage(struct BattlePokemon *attacker, struct BattlePokemon *de
         attack = (150 * attack) / 100;
     if (defender->ability == ABILITY_MARVEL_SCALE && defender->status1)
         defense = (150 * defense) / 100;
+    // Project Ditto (as in Emerald Legacy): hail hardens Ice types, sandstorm shields Rock types.
+    if (WEATHER_HAS_EFFECT2)
+    {
+        if ((gBattleWeather & B_WEATHER_HAIL) && (defender->types[0] == TYPE_ICE || defender->types[1] == TYPE_ICE))
+            defense = (150 * defense) / 100;
+        if ((gBattleWeather & B_WEATHER_SANDSTORM) && (defender->types[0] == TYPE_ROCK || defender->types[1] == TYPE_ROCK))
+            spDefense = (150 * spDefense) / 100;
+    }
     if (type == TYPE_ELECTRIC && AbilityBattleEffects(ABILITYEFFECT_FIELD_SPORT, 0, 0, ABILITYEFFECT_MUD_SPORT, 0))
         gBattleMovePower /= 2;
     if (type == TYPE_FIRE && AbilityBattleEffects(ABILITYEFFECT_FIELD_SPORT, 0, 0, ABILITYEFFECT_WATER_SPORT, 0))
@@ -3904,7 +3915,11 @@ u32 GetBoxMonData3(struct BoxPokemon *boxMon, s32 field, u8 *data)
         retVal = substruct3->metGame;
         break;
     case MON_DATA_POKEBALL:
-        retVal = substruct3->pokeball;
+        // Project Ditto: Kurt's balls live outside the 4-bit field, which then holds a Poke Ball
+        if (substruct0->kurtBall != 0)
+            retVal = FIRST_JOHTO_BALL + substruct0->kurtBall - 1;
+        else
+            retVal = substruct3->pokeball;
         break;
     case MON_DATA_OT_GENDER:
         retVal = substruct3->otGender;
@@ -4304,8 +4319,19 @@ void SetBoxMonData(struct BoxPokemon *boxMon, s32 field, const void *dataArg)
         break;
     case MON_DATA_POKEBALL:
     {
-        u8 pokeball = *data;
-        substruct3->pokeball = pokeball;
+        // Project Ditto: takes a u16 ball item id
+        u16 ball = data[0] | (data[1] << 8);
+
+        if (IS_JOHTO_BALL_ITEM(ball))
+        {
+            substruct0->kurtBall = ball - FIRST_JOHTO_BALL + 1;
+            substruct3->pokeball = ITEM_POKE_BALL;
+        }
+        else
+        {
+            substruct0->kurtBall = 0;
+            substruct3->pokeball = ball;
+        }
         break;
     }
     case MON_DATA_OT_GENDER:
@@ -6424,6 +6450,73 @@ void ClearBattleMonForms(void)
         gBattleMonForms[i] = 0;
 }
 
+// Project Ditto: Kanto (and Sevii) trainers and maps use FireRed's own music.
+// Kanto trainer ids run from TRAINERS_KANTO_START up to (not including) TRAINERS_SEVII_END,
+// where Johto's begin; Kanto map groups
+// are gMapGroup_Kanto* and the Sevii Islands' gMapGroup_Sevii* (each listed together).
+bool8 IsKantoTrainerId(u16 trainerId)
+{
+    return trainerId >= TRAINERS_KANTO_START && trainerId < TRAINERS_SEVII_END;
+}
+
+// Project Ditto: Johto trainers and maps play Crystal's songs (the converted MUS_GSC_*).
+// Johto trainer ids follow Kanto's and Sevii's (constants/opponents_johto.h); Johto's map
+// groups, gMapGroup_JohtoOlivine to gMapGroup_JohtoCherrygrove, are contiguous.
+bool8 IsJohtoTrainerId(u16 trainerId)
+{
+    return trainerId >= TRAINERS_JOHTO_START && trainerId < TRAINERS_COUNT;
+}
+
+bool8 IsOnJohtoMap(void)
+{
+    u8 group = gSaveBlock1Ptr->location.mapGroup;
+
+    return group >= MAP_GROUP(MAP_OLIVINE_POKECENTER_1F) && group <= MAP_GROUP(MAP_ROUTE_30);
+}
+
+// Crystal's GetBattleBGM for a trainer battle: leaders, the rival, Team Rocket and Red.
+static u16 GetJohtoTrainerBattleBGM(u8 trainerClass)
+{
+    switch (trainerClass)
+    {
+    case TRAINER_CLASS_LEADER:
+        return MUS_GSC_JOHTO_GYM_LEADER_BATTLE;
+    case TRAINER_CLASS_RIVAL:
+        return MUS_GSC_RIVAL_BATTLE;
+    case TRAINER_CLASS_KANTO_TEAM_ROCKET:
+    case TRAINER_CLASS_JOHTO_EXECUTIVE:
+    case TRAINER_CLASS_KANTO_BOSS: // Project Ditto: Giovanni at the Radio Tower
+        return MUS_GSC_ROCKET_BATTLE;
+    case TRAINER_CLASS_JOHTO_RED:
+        return MUS_GSC_CHAMPION_BATTLE;
+    default:
+        return MUS_GSC_JOHTO_TRAINER_BATTLE;
+    }
+}
+
+static bool8 IsOnKantoMap(void)
+{
+    u8 group = gSaveBlock1Ptr->location.mapGroup;
+
+    return (group >= MAP_GROUP(MAP_PALLET_TOWN) && group <= MAP_GROUP(MAP_ROUTE25_SEA_COTTAGE))
+        || (group >= MAP_GROUP(MAP_ONE_ISLAND) && group <= MAP_GROUP(MAP_SEVEN_ISLAND_SEVAULT_CANYON_HOUSE));
+}
+
+// FireRed's GetBattleBGM for a trainer battle: only champion and leaders/Elite Four differ.
+static u16 GetKantoTrainerBattleBGM(u8 trainerClass)
+{
+    switch (trainerClass)
+    {
+    case TRAINER_CLASS_CHAMPION:
+        return MUS_RG_VS_CHAMPION;
+    case TRAINER_CLASS_LEADER:
+    case TRAINER_CLASS_ELITE_FOUR:
+        return MUS_RG_VS_GYM_LEADER;
+    default:
+        return MUS_RG_VS_TRAINER;
+    }
+}
+
 u16 GetBattleBGM(void)
 {
     if (gBattleTypeFlags & BATTLE_TYPE_KYOGRE_GROUDON)
@@ -6448,6 +6541,11 @@ u16 GetBattleBGM(void)
             trainerClass = TRAINER_CLASS_EXPERT;
         else
             trainerClass = gTrainers[gTrainerBattleOpponent_A].trainerClass;
+
+        if (IsKantoTrainerId(gTrainerBattleOpponent_A) && !(gBattleTypeFlags & (BATTLE_TYPE_FRONTIER | BATTLE_TYPE_TRAINER_HILL)))
+            return GetKantoTrainerBattleBGM(trainerClass);
+        if (IsJohtoTrainerId(gTrainerBattleOpponent_A) && !(gBattleTypeFlags & (BATTLE_TYPE_FRONTIER | BATTLE_TYPE_TRAINER_HILL)))
+            return GetJohtoTrainerBattleBGM(trainerClass);
 
         switch (trainerClass)
         {
@@ -6492,7 +6590,9 @@ u16 GetBattleBGM(void)
     }
     else
     {
-        return MUS_VS_WILD;
+        if (IsOnJohtoMap())
+            return GetTimeOfDay() == TIME_OF_DAY_NIGHT ? MUS_GSC_JOHTO_WILD_BATTLE_NIGHT : MUS_GSC_JOHTO_WILD_BATTLE;
+        return IsOnKantoMap() ? MUS_RG_VS_WILD : MUS_VS_WILD;
     }
 }
 

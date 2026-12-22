@@ -38,16 +38,20 @@ Each map's scripts.inc gets one generated block between "@ BEGIN ditto:import_fr
 and "@ END ditto:import_frlg_events". Re-running replaces the block and the generated
 events in map.json, and keeps everything else:
 
-  * An object, sign or trigger whose script label is defined in the map's scripts.inc
-    OUTSIDE the block is hand-made and is kept as it is. Everything else in object_events
-    and bg_events (including objects that use common scripts such as EventScript_CutTree,
-    and hidden items with a FLAG_KANTO_HIDDEN_ITEM_* flag) is generated and is rewritten.
-    To hand-place a cut tree or a hidden item, give it a hand-written script label or a
-    flag of your own.
-  * HAND_MERGES below lists hand-written placeholders that stand in for a FireRed NPC
-    (gym leaders, HM givers). That NPC keeps FireRed's place in the object list, sprite
-    and movement, but runs the hand-written script (and, where listed, stands where the
-    placeholder must stand). Add an entry here when hand-scripting replaces a FireRed NPC.
+  * One rule hand-scripts an object or sign: define its script label in the map's scripts.inc
+    OUTSIDE the block. The label is FireRed's own, renamed as the generated scripts are
+    (usually the same name). The object or sign then keeps FireRed's place, sprite, movement,
+    trainer type and sight, and hide flag, and runs your script; the importer no longer
+    generates it. A FireRed object that has no such label, including ones that use common
+    scripts such as EventScript_CutTree and hidden items with a FLAG_KANTO_HIDDEN_ITEM_* flag,
+    is generated and rewritten; to hand-place one, give it a hand-written script label or a
+    flag of your own. An object, sign or trigger that FireRed has no counterpart for is
+    hand-made: its label is defined outside the block and it is kept as it is.
+  * HAND_OVERRIDES lists the exceptions to that rule, by FireRed's script label: "label" when
+    the hand script has a different name (a skeleton NPC standing in for a FireRed one), and
+    "keep_flag": False to drop FireRed's hide flag (Giovanni is never hidden here), and
+    "graphics_id": a sprite to use instead of FireRed's (a stand-in NPC, e.g. the player's
+    house in Pallet, where the player's aunt stands in Mom's place).
   * Generated objects come first, in FireRed's order, so FireRed's local ids still hold
     (FireRed's local_id names are kept; mapjson turns them into LOCALID_* constants).
     Hand-made objects follow them.
@@ -103,24 +107,17 @@ KANTO_RIVAL = "{KANTO_RIVAL}"
 RIVAL_FALLBACK = "BLUE"
 TEXT_WIDTH = 208  # pixels of text on one line of the field message box
 
-# Hand-written placeholders that stand in for a FireRed NPC:
-# map -> {FireRed script label: (hand-written script label, (x, y) to stand at or None for FireRed's spot)}
-HAND_MERGES = {
-    "PewterCity_Gym": {"PewterCity_Gym_EventScript_Brock": ("PewterCity_Gym_EventScript_Brock", None)},
-    "CeruleanCity_Gym": {"CeruleanCity_Gym_EventScript_Misty": ("CeruleanCity_Gym_EventScript_Misty", None)},
-    # FireRed's (5, 2) is behind the electric barrier, whose trash-can puzzle is not scripted.
-    "VermilionCity_Gym": {"VermilionCity_Gym_EventScript_LtSurge": ("VermilionCity_Gym_EventScript_LtSurge", (5, 8))},
-    "CeladonCity_Gym": {"CeladonCity_Gym_EventScript_Erika": ("CeladonCity_Gym_EventScript_Erika", None)},
-    "FuchsiaCity_Gym": {"FuchsiaCity_Gym_EventScript_Koga": ("FuchsiaCity_Gym_EventScript_Koga", None)},
-    "SaffronCity_Gym": {"SaffronCity_Gym_EventScript_Sabrina": ("SaffronCity_Gym_EventScript_Sabrina", None)},
-    # FireRed's (5, 4) is behind the quiz doors, which are not scripted.
-    "CinnabarIsland_Gym": {"CinnabarIsland_Gym_EventScript_Blaine": ("CinnabarIsland_Gym_EventScript_Blaine", (24, 10))},
-    "ViridianCity_Gym": {"ViridianCity_Gym_EventScript_Giovanni": ("ViridianCity_Gym_EventScript_Giovanni", None)},
-    "Route16_House": {"Route16_House_EventScript_Woman": ("Route16_House_EventScript_FlyWoman", None)},
-    "Route2_EastBuilding": {"Route2_EastBuilding_EventScript_Aide": ("Route2_EastBuilding_EventScript_FlashAide", None)},
-    "FuchsiaCity_WardensHouse": {"FuchsiaCity_WardensHouse_EventScript_Warden": ("FuchsiaCity_WardensHouse_EventScript_Warden", None)},
-    "CinnabarIsland_PokemonLab_Entrance": {
-        "CinnabarIsland_PokemonLab_Entrance_EventScript_Scientist": ("CinnabarIsland_PokemonLab_Entrance_EventScript_WaterfallScientist", None)},
+# Exceptions to the general hand-script rule (see the module docstring), per FireRed script label:
+# map -> {FireRed label: {"label": hand-written label if it differs from FireRed's,
+#                         "keep_flag": False to drop FireRed's hide flag (default: kept),
+#                         "graphics_id": sprite to use instead of FireRed's}}
+HAND_OVERRIDES = {
+    "Route16_House": {"Route16_House_EventScript_Woman": {"label": "Route16_House_EventScript_FlyWoman"}},
+    "Route2_EastBuilding": {"Route2_EastBuilding_EventScript_Aide": {"label": "Route2_EastBuilding_EventScript_FlashAide"}},
+    # The adult in the player's Kanto home is the player's aunt (design.md): keep the sprite, hand-written lines.
+    "PalletTown_PlayersHouse_1F": {"PalletTown_PlayersHouse_1F_EventScript_Mom": {"graphics_id": "OBJ_EVENT_GFX_KANTO_WOMAN_1"}},
+    # The Deoxys puzzle uses Emerald's triangle: its palettes are what the puzzle code changes.
+    "Kanto_BirthIsland_Exterior": {"BirthIsland_Exterior_EventScript_Triangle": {"graphics_id": "OBJ_EVENT_GFX_DEOXYS_TRIANGLE"}},
 }
 
 # Objects whose sprite FireRed sets from a var in a map script; the sprite they show here.
@@ -128,8 +125,15 @@ VAR_GFX_DEFAULTS = {
     # The fossil POKéMON statue in the pond: Kabuto until the Dome Fossil is taken, then Omanyte.
     ("FuchsiaCity", "OBJ_EVENT_GFX_VAR_0"): "OBJ_EVENT_GFX_KANTO_KABUTO",
     # The old man north of town: lying across the road until Oak's Parcel is delivered, then
-    # standing (FireRed moves him too). Here he stands at FireRed's spot, out of the way.
-    ("ViridianCity", "OBJ_EVENT_GFX_VAR_0"): "OBJ_EVENT_GFX_KANTO_OLD_MAN_1",
+    # standing (FireRed moves him too). The hand-written map script sets VAR_OBJ_GFX_ID_0
+    # and his place, as FireRed's does, so he keeps the var sprite.
+    ("ViridianCity", "OBJ_EVENT_GFX_VAR_0"): "OBJ_EVENT_GFX_VAR_0",
+    # Sevii: the Deoxys triangle's sprite, and stand-ins for objects whose sprites FireRed
+    # sets from Trainer Tower and Battle-e data this game does not have.
+    ("Kanto_BirthIsland_Exterior", "OBJ_EVENT_GFX_VAR_0"): "OBJ_EVENT_GFX_KANTO_DEOXYS_N",
+    ("SevenIsland_House_Room2", "OBJ_EVENT_GFX_VAR_0"): "OBJ_EVENT_GFX_KANTO_OLD_MAN_1",
+    **{(f"TrainerTower_{n}F", f"OBJ_EVENT_GFX_VAR_{i}"): "OBJ_EVENT_GFX_KANTO_COOLTRAINER_M"
+       for n in range(1, 9) for i in range(4)},
 }
 
 # FireRed objects moved because a Project Ditto change to the map put something else on
@@ -440,8 +444,9 @@ class Importer:
         mid = self.fr_names.get(fr_name)
         return self.map_name[mid] if mid else None
 
-    def rename(self, label, current_map):
-        """Our name for a FireRed label, and the map whose block should hold it."""
+    def rename(self, label, current_map, avoid_hand=True):
+        """Our name for a FireRed label, and the map whose block should hold it. With
+        avoid_hand, a name already defined by hand gets "_FR" so generated labels never clash."""
         for n in self.all_fr_names:
             if label.startswith(n + "_"):
                 ours = self.our_map_of_fr_name(n)
@@ -452,7 +457,7 @@ class Importer:
                 break
         else:
             new, owner = f"{current_map}_{label}", current_map
-        if new in self.hand_labels:
+        if avoid_hand and new in self.hand_labels:
             new += "_FR"
         return new, owner
 
@@ -727,8 +732,14 @@ class Importer:
 
     def write_heal_locations(self):
         data = json.loads(HEAL_JSON.read_text())
-        kept = [h for h in data["heal_locations"] if not h["id"].startswith("HEAL_LOCATION_KANTO_")]
-        data["heal_locations"] = kept + list(self.heal.values())
+        # replace this region's entries where they already are, so the order does not depend
+        # on which importer ran last (the other one's entries stay where they are)
+        cur = data["heal_locations"]
+        mine = lambda h: h["id"].startswith("HEAL_LOCATION_KANTO_")
+        at = next((i for i, h in enumerate(cur) if mine(h)), len(cur))
+        before = [h for h in cur[:at] if not mine(h)]
+        after = [h for h in cur[at:] if not mine(h)]
+        data["heal_locations"] = before + list(self.heal.values()) + after
         HEAL_JSON.write_text(json.dumps(data, indent=2) + "\n")
 
     # ----------------------------------------------------------------- one map
@@ -752,12 +763,13 @@ class Importer:
         scripts_text = scripts_path.read_text()
         outside = strip_block(scripts_text)
         hand = defined_labels(outside)
-        merges = HAND_MERGES.get(name, {})
-        merge_targets = {h for h, _ in merges.values()}
+        overrides = HAND_OVERRIDES.get(name, {})
+        override_labels = {v.get("label", k) for k, v in overrides.items()}
         header = [f"@ FireRed's events for {fr['name']}, translated by tools/ditto/import_frlg_events.py."]
 
         # objects
         objects = []
+        auto_merged = set()
         for i, o in enumerate(fr["object_events"]):
             if o.get("type", "object") == "clone":
                 self.stats["clone objects skipped (the engine has no clones)"] += 1
@@ -772,7 +784,7 @@ class Importer:
                 continue
             try:
                 g = VAR_GFX_DEFAULTS.get((name, o["graphics_id"])) or fr_gfx(o["graphics_id"])
-                if "_VAR_" in g:
+                if "_VAR_" in g and (name, o["graphics_id"]) not in VAR_GFX_DEFAULTS:
                     self.problems[f"{name}: object with a var sprite ({g}) needs a default in VAR_GFX_DEFAULTS"] += 1
             except KeyError:
                 self.problems[f"{name}: graphics {o['graphics_id']} not ported"] += 1
@@ -797,13 +809,18 @@ class Importer:
                 obj["x"], obj["y"] = OBJECT_MOVES[name][script]
             local_id = obj.get("local_id", str(len(objects) + 1))
             item_ball = False
-            if script in merges:
-                hand_label, pos = merges[script]
-                obj["script"] = hand_label
-                if pos:
-                    obj["x"], obj["y"] = pos
-                obj["trainer_type"], obj["trainer_sight_or_berry_tree_id"] = "TRAINER_TYPE_NONE", "0"
-                self.stats["objects: merged with a hand-written placeholder"] += 1
+            spec = overrides.get(script, {})
+            our_label = spec.get("label") or self.rename(script, name, avoid_hand=False)[0]
+            if our_label in hand:
+                # Hand-scripted in place: the map's scripts.inc defines this object's label
+                # outside the block (or HAND_OVERRIDES names it). The object keeps FireRed's
+                # place, sprite, movement, trainer sight and hide flag, and runs the hand script.
+                obj["script"] = our_label
+                if spec.get("graphics_id"):
+                    obj["graphics_id"] = spec["graphics_id"]
+                obj["flag"] = self.object_flag(flag, False) if spec.get("keep_flag", True) else "0"
+                auto_merged.add(our_label)
+                self.stats["objects: hand-scripted in place"] += 1
                 objects.append(obj)
                 continue
             if script in COMMON_OBJECT_SCRIPTS:
@@ -869,6 +886,14 @@ class Importer:
             if b["type"] != "sign":
                 self.problems[f"{name}: bg {b['type']} skipped"] += 1
                 continue
+            our_label = self.rename(b["script"], name, avoid_hand=False)[0]
+            if our_label in hand:
+                # hand-scripted in place, as for objects above
+                auto_merged.add(our_label)
+                self.stats["bg: sign hand-scripted in place"] += 1
+                bgs.append(OrderedDict(type="sign", x=b["x"], y=b["y"], elevation=b["elevation"],
+                                       player_facing_dir=b["player_facing_dir"], script=our_label))
+                continue
             ours, reason = self.translate(b["script"], name)
             if ours:
                 self.stats["bg: sign"] += 1
@@ -899,13 +924,14 @@ class Importer:
 
         # merge with hand-made events
         kept_objs = [o for o in mj.get("object_events") or []
-                     if o.get("script") in hand and o.get("script") not in merge_targets]
-        missing_merge = merge_targets - {o["script"] for o in objects}
+                     if o.get("script") in hand and o.get("script") not in override_labels | auto_merged]
+        missing_merge = override_labels - {o["script"] for o in objects}
         if missing_merge:
             self.problems[f"{name}: merge target never placed {sorted(missing_merge)}"] += 1
         kept_bgs = [b for b in mj.get("bg_events") or []
                     if (b.get("type") == "hidden_item" and not str(b.get("flag", "")).startswith("FLAG_KANTO_HIDDEN_ITEM_"))
-                    or (b.get("type") != "hidden_item" and b.get("script") in hand)]
+                    or (b.get("type") != "hidden_item" and b.get("script") in hand
+                        and b.get("script") not in auto_merged)]
         kept_coords = [c for c in mj.get("coord_events") or [] if c.get("script") in hand]
         self.stats["hand-made objects kept"] += len(kept_objs)
         mj["object_events"] = objects + kept_objs
@@ -1047,7 +1073,7 @@ class Checker:
             self.repo_labels |= defined_labels(path.read_text(encoding="utf-8"))
         self.gfx = c_names("include/constants/event_objects.h")
         self.movement = c_names("include/constants/event_object_movement.h")
-        self.flags = c_names("include/constants/flags.h") | set(imp.flags.order)
+        self.flags = c_names("include/constants/flags.h") | c_names("include/constants/ditto_kanto_story.h") | set(imp.flags.order)
         self.items = imp.items
         self.trainers = c_names("include/constants/opponents.h") | set(imp.trainers_used)
         self.behaviors = self.load_behaviors()

@@ -13,7 +13,88 @@
   "show_map_name": false,
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
   "connections": null,
-  "object_events": [],
+  "object_events": [
+    {
+      "graphics_id": "OBJ_EVENT_GFX_EXPERT_M",
+      "x": 6,
+      "y": 2,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "WiseTriosRoom_Sage1Script",
+      "flag": "FLAG_JOHTO_HIDE_WISE_TRIOS_ROOM_WISE_TRIO_1"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_EXPERT_M",
+      "x": 6,
+      "y": 7,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WALK_LEFT_AND_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "WiseTriosRoom_Sage2Script",
+      "flag": "FLAG_JOHTO_HIDE_WISE_TRIOS_ROOM_WISE_TRIO_1"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_EXPERT_M",
+      "x": 7,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "WiseTriosRoom_Sage3Script",
+      "flag": "FLAG_JOHTO_HIDE_WISE_TRIOS_ROOM_WISE_TRIO_1",
+      "local_id": "LOCALID_WISE_TRIOS_ROOM_SAGE3"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_EXPERT_M",
+      "x": 4,
+      "y": 2,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "2",
+      "script": "WiseTriosRoom_TrainerSageGaku",
+      "flag": "FLAG_JOHTO_HIDE_WISE_TRIOS_ROOM_WISE_TRIO_2"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_EXPERT_M",
+      "x": 4,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "2",
+      "script": "WiseTriosRoom_TrainerSageMasa",
+      "flag": "FLAG_JOHTO_HIDE_WISE_TRIOS_ROOM_WISE_TRIO_2"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_EXPERT_M",
+      "x": 6,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "2",
+      "script": "WiseTriosRoom_TrainerSageKoji",
+      "flag": "FLAG_JOHTO_HIDE_WISE_TRIOS_ROOM_WISE_TRIO_2",
+      "local_id": "LOCALID_WISE_TRIOS_ROOM_KOJI"
+    }
+  ],
   "warp_events": [
     {
       "x": 7,
@@ -37,6 +118,16 @@
       "dest_warp_id": "4"
     }
   ],
-  "coord_events": [],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 7,
+      "y": 4,
+      "elevation": 3,
+      "var": "VAR_JOHTO_WISE_TRIO_SCENE",
+      "var_value": "0",
+      "script": "WiseTriosRoom_CannotEnterTinTower"
+    }
+  ],
   "bg_events": []
 }

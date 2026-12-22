@@ -52,6 +52,11 @@ LAYOUT_PATCHES = {
     ],
 }
 
+# Seafoam B4F: the ladder up to ARTICUNO's ice ledge (10-11, 4) becomes a rock face to climb with
+# ROCK CLIMB, with an ice shelf below it in the water to land on (route.md, leg 4).
+for _layout in ("SeafoamIslands_B4F", "SeafoamIslands_B4F_CurrentStopped"):
+    LAYOUT_PATCHES[_layout] = [("tiles", 10, 4, [[0x0699, 0x0699], [0x32d9, 0x32d9]])]
+
 # Warps added after a map's imported warps, so imported warp ids stay stable.
 EXTRA_WARPS = {
     "Route22": [
@@ -64,6 +69,26 @@ WARP_DESTINATIONS = {
     # the gate's Route 22 exit pointed at Crystal's Route 22, which is not imported
     ("VictoryRoadGate", 0): ("MAP_ROUTE22", "2"),
     ("VictoryRoadGate", 1): ("MAP_ROUTE22", "2"),
+    # FireRed's elevators leave by the dynamic warp, which the floor menu sets (area 4)
+    ("CeladonCity_DepartmentStore_Elevator", 0): ("MAP_DYNAMIC", "WARP_ID_DYNAMIC"),
+    ("CeladonCity_DepartmentStore_Elevator", 1): ("MAP_DYNAMIC", "WARP_ID_DYNAMIC"),
+    ("RocketHideout_Elevator", 0): ("MAP_DYNAMIC", "WARP_ID_DYNAMIC"),
+    ("RocketHideout_Elevator", 1): ("MAP_DYNAMIC", "WARP_ID_DYNAMIC"),
+    # Pokemon Mansion: FireRed's landing pads on 1F (19,22), (20,22) and 2F (27,17), where a fall
+    # from a 3F hole ends, are warp events whose own destination is the hole they came from
+    # (3F (18,18), (19,18), (23,18)). Those holes became step-on warps with a wall below, which
+    # push a player arriving on them into the wall. Nothing walks onto a pad (a pad is plain
+    # floor), so the pads now lead to 3F's staircase landing at (11,11) instead.
+    ("PokemonMansion_1F", 7): ("MAP_POKEMON_MANSION_3F", "2"),
+    ("PokemonMansion_1F", 8): ("MAP_POKEMON_MANSION_3F", "2"),
+    ("PokemonMansion_2F", 4): ("MAP_POKEMON_MANSION_3F", "2"),
+    # Trainer Tower's elevator (it warped to itself and trapped the player)
+    ("TrainerTower_Elevator", 0): ("MAP_DYNAMIC", "WARP_ID_DYNAMIC"),
+    # the Silph Co. elevator (area 6)
+    ("SilphCo_Elevator", 0): ("MAP_DYNAMIC", "WARP_ID_DYNAMIC"),
+    # Goldenrod Dept. Store's elevator (Johto area 3), same idea
+    ("GoldenrodDeptStoreElevator", 0): ("MAP_DYNAMIC", "WARP_ID_DYNAMIC"),
+    ("GoldenrodDeptStoreElevator", 1): ("MAP_DYNAMIC", "WARP_ID_DYNAMIC"),
 }
 
 

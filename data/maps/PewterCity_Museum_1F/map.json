@@ -139,7 +139,35 @@
       "dest_warp_id": "0"
     }
   ],
-  "coord_events": [],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 12,
+      "y": 5,
+      "elevation": 3,
+      "var": "VAR_KANTO_PEWTER_MUSEUM_SCENE",
+      "var_value": "0",
+      "script": "PewterCity_Museum_1F_EventScript_EntranceTriggerLeft"
+    },
+    {
+      "type": "trigger",
+      "x": 13,
+      "y": 5,
+      "elevation": 3,
+      "var": "VAR_KANTO_PEWTER_MUSEUM_SCENE",
+      "var_value": "0",
+      "script": "PewterCity_Museum_1F_EventScript_EntranceTriggerMid"
+    },
+    {
+      "type": "trigger",
+      "x": 14,
+      "y": 5,
+      "elevation": 3,
+      "var": "VAR_KANTO_PEWTER_MUSEUM_SCENE",
+      "var_value": "0",
+      "script": "PewterCity_Museum_1F_EventScript_EntranceTriggerRight"
+    }
+  ],
   "bg_events": [
     {
       "type": "sign",

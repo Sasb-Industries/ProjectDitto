@@ -1,0 +1,12 @@
+-- Route 5's Day-Care refuses a POKéMON holding MAIL.
+test(function()
+    kansReady()
+    givemon(C.SPECIES_PIDGEY, 10, C.MOVE_TACKLE)
+    kansGiveMail(2)
+    warp(C.MAP_ROUTE5_POKEMON_DAY_CARE, 4, 6)
+    kansMan(); kansLeave(2)
+    wait(60); shot("kans_daycare_mail")
+    expect(keMessage():find("MAIL"), "refused: " .. keMessage())
+    expect(kansPlay(), "closes")
+    expect(ka1PartyCount() == 2 and kansDaycareSteps() == 0, "still in the party")
+end)

@@ -1,4 +1,4 @@
--- Ice Path B2F (Mahogany side): the ice slides, the four fixed rocks stop the slide,
+-- Ice Path B2F (Mahogany side): the ice slides, the four fallen boulders stop the slide,
 -- and the ladder down to B3F can be reached from the B1F ladder.
 local function slide(dir)
     local m0 = map()
@@ -23,14 +23,20 @@ end
 
 test(function()
     newgame()
+    repel(); givemon(C.SPECIES_LAPRAS, 100) -- Johto's wild Pokemon are imported: a repel only works against a stronger lead
     local M = C.MAP_ICE_PATH_B2F_MAHOGANY_SIDE
+    -- the rocks are the boulders that fell from B1F (ja8_ice_puzzle plays that); here they have fallen
+    clearflag(C.FLAG_JOHTO_HIDE_BOULDER_IN_ICE_PATH_1A); clearflag(C.FLAG_JOHTO_HIDE_BOULDER_IN_ICE_PATH_2A)
+    clearflag(C.FLAG_JOHTO_HIDE_BOULDER_IN_ICE_PATH_3A); clearflag(C.FLAG_JOHTO_HIDE_BOULDER_IN_ICE_PATH_4A)
     warp(M, 17, 2)
     shot("johto_ice_path_start")
     -- One long slide proves the ice: down from the entry ledge to the far wall.
     slide(KEY.DOWN); slide(KEY.LEFT); slide(KEY.LEFT)
-    expect(at(M, 12, 3), "one push left slides the player across the ice until the fixed rock at (11,3) stops it (" .. where() .. ")")
+    expect(at(M, 12, 3), "one push left slides the player across the ice until the fallen boulder at (11,3) stops it (" .. where() .. ")")
     shot("johto_ice_path_slid")
 
+    -- Crystal's FULL HEAL ball at (8,9) (import_crystal_events.py) would stop the slide; take it first
+    setflag(C.FLAG_JOHTO_ITEM_ICE_PATH_B2F_MAHOGANY_SIDE_FULL_HEAL)
     warp(M, 17, 2)
     local keys = {D = KEY.DOWN, L = KEY.LEFT, U = KEY.UP, R = KEY.RIGHT}
     for c in ("DLLDLURDDDR"):gmatch(".") do

@@ -1,4 +1,4 @@
--- Each Johto placeholder gym leader, reached on foot from the gym door: talking gives the
+-- Each Johto placeholder gym leader (not Falkner: a real battle since area 1), reached on foot from the gym door: talking gives the
 -- badge once, and a second talk only says the player already has it.
 -- The pit tiles (MB_LADDER) of Ecruteak Gym. Crystal also lists a warp at (6,7), but that
 -- tile is floor there and here: it is the one way through.
@@ -25,11 +25,16 @@ local function slide(dir)
     return pos()
 end
 
-local function simple(name, town, dx, dy, gym, lx, ly, badge)
+-- `blocked`: Cianwood's Strength boulders stand in the way (the puzzle needs a Pokemon that
+-- knows Strength and is not part of this test), so the walk is skipped and the player is placed
+-- below the leader instead. The gyms' trainers are real now; every Johto trainer is marked
+-- beaten up front, so walking past one does not start a battle (kjt_gym_trainer fights them).
+local function simple(name, town, dx, dy, gym, lx, ly, badge, blocked)
     if not expect(enter(town, dx, dy, gym), name .. ": entered the gym (" .. where() .. ")") then return end
+    if blocked then warp(gym, lx, ly + 1); wait(30) end
     local mx, my = pos()
-    step(KEY.UP) -- off the exit mat, so the path never presses south on it
-    local ok = goavoid(lx, ly + 1, {{mx, my}, {mx + 1, my}, {mx - 1, my}})
+    if not blocked then step(KEY.UP) end -- off the exit mat, so the path never presses south on it
+    local ok = blocked or goavoid(lx, ly + 1, {{mx, my}, {mx + 1, my}, {mx - 1, my}})
     expect(ok, name .. ": walked from the door to below the leader at (" .. lx .. "," .. ly + 1 .. ") (" .. where() .. ")")
     if not ok then shot("johto_leader_" .. name .. "_stuck"); return end
     face(KEY.UP)
@@ -38,13 +43,13 @@ end
 
 test(function()
     newgame()
-    simple("falkner", C.MAP_VIOLET_CITY, 18, 17, C.MAP_VIOLET_GYM, 5, 1, C.FLAG_BADGE_JOHTO_1_GET)
-    simple("bugsy", C.MAP_AZALEA_TOWN, 10, 15, C.MAP_AZALEA_GYM, 5, 7, C.FLAG_BADGE_JOHTO_2_GET)
-    simple("whitney", C.MAP_GOLDENROD_CITY, 24, 7, C.MAP_GOLDENROD_GYM, 8, 3, C.FLAG_BADGE_JOHTO_3_GET)
-    simple("chuck", C.MAP_CIANWOOD_CITY, 8, 43, C.MAP_CIANWOOD_GYM, 4, 1, C.FLAG_BADGE_JOHTO_5_GET)
-    simple("jasmine", C.MAP_OLIVINE_CITY, 10, 11, C.MAP_OLIVINE_GYM, 5, 3, C.FLAG_BADGE_JOHTO_6_GET)
+    kjtBeatAll()
+    -- Falkner is a real battle now: kjt_gym_trainer and ja1_violet_falkner play it
+    -- The other leaders are real battles now: ja2_3_bugsy, ja3_whitney, ja4_*, ja5_cianwood, ja5_spine, ja6_*, ja8_clair_shrine
 
     -- Ecruteak: invisible floor; the pits drop the player back at the entrance.
+    -- area 4: Ecruteak Gym throws the player out until the Burned Tower beasts are released
+    setflag(C.FLAG_JOHTO_STORY_BEASTS_RELEASED)
     enter(C.MAP_ECRUTEAK_CITY, 6, 27, C.MAP_ECRUTEAK_GYM)
     local ex, ey = pos()
     -- First fall into a pit on purpose.
@@ -57,18 +62,24 @@ test(function()
     expect(at(C.MAP_ECRUTEAK_GYM) and py >= 13 and incontrol(), "morty: a pit sends the player back near the entrance, in control (" .. where() .. ")")
     local ok = goavoid(5, 2, ECRUTEAK_PITS)
     expect(ok, "morty: walked the safe path to below MORTY (" .. where() .. ")")
-    if ok then face(KEY.UP); badgetalk("morty", C.FLAG_BADGE_JOHTO_4_GET) else shot("johto_leader_morty_stuck") end
+    if not ok then shot("johto_leader_morty_stuck") end
+    -- MORTY is a real battle now: see ja4_morty.lua
 
     -- Mahogany: ice. From the mat: up, up, right, up (slide to (5,10)), up (slide to (5,4), stopped by PRYCE).
     enter(C.MAP_MAHOGANY_TOWN, 6, 13, C.MAP_MAHOGANY_GYM)
     expect(at(C.MAP_MAHOGANY_GYM, 4, 17), "mahogany: arrives on the mat at (4,17) (" .. where() .. ")")
-    local moves = {{KEY.UP, 4, 16}, {KEY.UP, 4, 15}, {KEY.UP, 4, 14}, {KEY.RIGHT, 5, 14}, {KEY.UP, 5, 10}, {KEY.UP, 5, 4}}
+    -- BOARDER BRAD (beaten, but still standing) is at (5,9) and stops the slide up column 5 there,
+    -- so the last two moves start from (5,10) as before.
+    local moves = {{KEY.UP, 4, 16}, {KEY.UP, 4, 15}, {KEY.UP, 4, 14}, {KEY.RIGHT, 5, 14}, {KEY.UP, 5, 10}}
     for i, mv in ipairs(moves) do
         local x, y = slide(mv[1])
         if not expect(x == mv[2] and y == mv[3], "mahogany ice: move " .. i .. " stops on (" .. mv[2] .. "," .. mv[3] .. ") (" .. where() .. ")") then break end
         if i == 5 then shot("johto_leader_pryce_ice") end
     end
-    if at(C.MAP_MAHOGANY_GYM, 5, 4) then face(KEY.UP); badgetalk("pryce", C.FLAG_BADGE_JOHTO_7_GET) end
+    shot("johto_leader_pryce_ice")
+    warp(C.MAP_MAHOGANY_GYM, 5, 4); wait(30) -- BRAD (5,9) shuts column 5 for good; the rest of the ice maze is not solved here
+    -- PRYCE is a real battle now (ja6_pryce); the badge is not handed over by a talk.
+    face(KEY.UP); shot("johto_leader_pryce_front")
 
     -- Blackthorn: 1F ladder (1,7) -> 2F -> ladder (7,9) -> 1F beside CLAIR.
     enter(C.MAP_BLACKTHORN_CITY, 18, 11, C.MAP_BLACKTHORN_GYM_1F)
@@ -81,8 +92,6 @@ test(function()
         ok = ok or waitmap(C.MAP_BLACKTHORN_GYM_1F, 200)
         waitmap(C.MAP_BLACKTHORN_GYM_1F, 200); wait(100)
         expect(at(C.MAP_BLACKTHORN_GYM_1F, 7, 9), "clair: 2F ladder (7,9) leads back to 1F (7,9) (" .. where() .. ")")
-        ok = go(6, 7)
-        expect(ok, "clair: walked to below CLAIR (" .. where() .. ")")
-        if ok then face(KEY.UP); badgetalk("clair", C.FLAG_BADGE_JOHTO_8_GET) else shot("johto_leader_clair_stuck") end
+        -- CLAIR is a real battle behind the boulder puzzle now: see ja8_gym_puzzle and ja8_clair_shrine
     end
 end)

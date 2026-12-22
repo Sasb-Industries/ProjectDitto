@@ -1,20 +1,27 @@
 #include "global.h"
+#include "ditto_bug_contest.h"
 #include "overworld.h"
 #ifdef DITTO_TEST_HOOKS
 #include "item.h"
 #include "string_util.h"
 #include "script_pokemon_util.h"
+#include "ditto_balls.h"
+#include "pokemon.h"
+#include "constants/battle.h"
 #include "constants/items.h"
 #include "constants/moves.h"
 static void DittoTestRunCommand(void);
+extern const u8 DittoTest_EventScript_WildBattle[];
 #endif
 #include "battle_pyramid.h"
 #include "battle_setup.h"
+#include "battle_util.h"
 #include "berry.h"
 #include "bg.h"
 #include "cable_club.h"
 #include "clock.h"
 #include "day_night.h"
+#include "ditto_clock.h"
 #include "event_data.h"
 #include "event_object_movement.h"
 #include "event_scripts.h"
@@ -366,11 +373,16 @@ static void (*const sMovementStatusHandler[])(struct LinkPlayerObjectEvent *, st
 // code
 void DoWhiteOut(void)
 {
+    // Project Ditto: a blackout in the Bug-Catching Contest costs no money and ends at the results
+    bool8 contest = DittoBugContestActive();
+
     RunScriptImmediately(EventScript_WhiteOut);
-    SetMoney(&gSaveBlock1Ptr->money, GetMoney(&gSaveBlock1Ptr->money) / 2);
+    if (!contest)
+        SetMoney(&gSaveBlock1Ptr->money, GetMoney(&gSaveBlock1Ptr->money) / 2);
     HealPlayerParty();
     Overworld_ResetStateAfterWhiteOut();
-    SetWarpDestinationToLastHealLocation();
+    if (!DittoBugContestHandleWhiteOut())
+        SetWarpDestinationToLastHealLocation();
     WarpIntoMap();
 }
 
@@ -1384,6 +1396,9 @@ bool8 IsMapTypeOutdoors(u8 mapType)
 
 bool8 Overworld_MapTypeAllowsTeleportAndFly(u8 mapType)
 {
+    // Project Ditto: no Fly or Teleport out of a Bug-Catching Contest
+    if (DittoBugContestActive())
+        return FALSE;
     if (mapType == MAP_TYPE_ROUTE
      || mapType == MAP_TYPE_TOWN
      || mapType == MAP_TYPE_OCEAN_ROUTE
@@ -1577,6 +1592,7 @@ void CB2_NewGame(void)
 // it when the player next has control in the overworld and clears cmd. See
 // tools/ditto/test/README.md.
 EWRAM_DATA struct DittoTestMailbox gDittoTest = {0};
+extern const u8 Ditto_EventScript_ClockProbe[];
 
 // Starts a new game standing in Littleroot Town, skipping the intro and the truck.
 void CB2_DittoTestNewGame(void)
@@ -1589,6 +1605,7 @@ void CB2_DittoTestNewGame(void)
     StopMapMusic();
     ResetSafariZoneFlag_();
     NewGameInitData();
+    gDittoTestLevelCapOff = TRUE; // older tests fight with level 100 Pokemon
     StringCopy(gSaveBlock2Ptr->playerName, sName);
     SetWarpDestination(MAP_GROUP(MAP_LITTLEROOT_TOWN), MAP_NUM(MAP_LITTLEROOT_TOWN), WARP_ID_NONE, 10, 12);
     WarpIntoMap();
@@ -1654,6 +1671,70 @@ static void DittoTestRunCommand(void)
         break;
     case DITTO_TEST_GET_VAR:
         a[1] = VarGet(a[0]);
+        break;
+    case DITTO_TEST_WILD_BATTLE:
+    {
+        u32 status = STATUS1_SLEEP_TURN(5);
+        u32 hp = 1;
+
+        CreateScriptedWildMon(a[0], a[1], ITEM_NONE);
+        SetMonData(&gEnemyParty[0], MON_DATA_STATUS, &status);
+        SetMonData(&gEnemyParty[0], MON_DATA_HP, &hp);
+        gDittoFishingBattle = a[2] != 0;
+        ScriptContext_SetupScript(DittoTest_EventScript_WildBattle);
+        break;
+    }
+    case DITTO_TEST_READ_MON:
+        a[1] = GetMonData(&gPlayerParty[a[0]], MON_DATA_SPECIES);
+        a[2] = GetMonData(&gPlayerParty[a[0]], MON_DATA_POKEBALL);
+        a[3] = GetMonData(&gPlayerParty[a[0]], MON_DATA_FRIENDSHIP);
+        a[4] = GetMonData(&gPlayerParty[a[0]], MON_DATA_LEVEL);
+        a[5] = GetMonData(&gPlayerParty[a[0]], MON_DATA_HP);
+        break;
+    case DITTO_TEST_READ_MOVES:
+        for (i = 0; i < MAX_MON_MOVES; i++)
+            a[1 + i] = GetMonData(&gPlayerParty[a[0]], MON_DATA_MOVE1 + i);
+        break;
+    case DITTO_TEST_SET_MON_LEVEL:
+    {
+        u32 exp = gExperienceTables[gSpeciesInfo[GetMonData(&gPlayerParty[a[0]], MON_DATA_SPECIES)].growthRate][a[1]];
+        u8 lvl = a[1];
+
+        SetMonData(&gPlayerParty[a[0]], MON_DATA_EXP, &exp);
+        SetMonData(&gPlayerParty[a[0]], MON_DATA_LEVEL, &lvl);
+        CalculateMonStats(&gPlayerParty[a[0]]);
+        break;
+    }
+    case DITTO_TEST_LEVEL_CAP:
+        if (a[0] <= 1)
+        {
+            gDittoTestLevelCapOff = !a[0];
+            gDittoTestObedienceChecks = 0;
+            gDittoTestDisobeyed = 0;
+        }
+        a[1] = GetDittoLevelCap();
+        a[2] = gDittoTestDisobeyed;
+        a[3] = gDittoTestObedienceChecks;
+        break;
+    case DITTO_TEST_SET_CLOCK:
+        gDittoClockForced = (a[0] != 0xFFFF);
+        gDittoForcedClockHours = a[0] % 168;
+        break;
+    case DITTO_TEST_ADVANCE_CLOCK:
+        if (gDittoClockForced)
+        {
+            // The real day rollover (UpdatePerDay) follows the RTC, which the pinned clock does not
+            // touch. Crossing midnight on the pinned clock does what UpdatePerDay does to flags.
+            if (gDittoForcedClockHours % 24 + a[0] >= 24)
+                ClearDailyFlags();
+            gDittoForcedClockHours = (gDittoForcedClockHours + a[0]) % 168;
+        }
+        break;
+    case DITTO_TEST_RUN_CLOCK_SCRIPT:
+        ScriptContext_SetupScript(Ditto_EventScript_ClockProbe);
+        break;
+    case DITTO_TEST_WALL_MAP:
+        ScriptContext_SetupScript(EventScript_RegionMap);
         break;
     }
     gDittoTest.cmd = 0;

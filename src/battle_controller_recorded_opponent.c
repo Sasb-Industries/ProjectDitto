@@ -691,8 +691,10 @@ static u32 CopyRecordedOpponentMonData(u8 monId, u8 *dst)
         size = 1;
         break;
     case REQUEST_POKEBALL_BATTLE:
-        dst[0] = GetMonData(&gEnemyParty[monId], MON_DATA_POKEBALL);
-        size = 1;
+        data16 = GetMonData(&gEnemyParty[monId], MON_DATA_POKEBALL);
+        dst[0] = data16;
+        dst[1] = data16 >> 8;
+        size = 2;
         break;
     case REQUEST_ALL_IVS_BATTLE:
         dst[0] = GetMonData(&gEnemyParty[monId], MON_DATA_HP_IV);
@@ -990,7 +992,10 @@ static void SetRecordedOpponentMonData(u8 monId)
         SetMonData(&gEnemyParty[monId], MON_DATA_MET_GAME, &gBattleBufferA[gActiveBattler][3]);
         break;
     case REQUEST_POKEBALL_BATTLE:
-        SetMonData(&gEnemyParty[monId], MON_DATA_POKEBALL, &gBattleBufferA[gActiveBattler][3]);
+        {
+        u16 ball = gBattleBufferA[gActiveBattler][3] | (gBattleBufferA[gActiveBattler][4] << 8);
+        SetMonData(&gEnemyParty[monId], MON_DATA_POKEBALL, &ball);
+    }
         break;
     case REQUEST_ALL_IVS_BATTLE:
         SetMonData(&gEnemyParty[monId], MON_DATA_HP_IV, &gBattleBufferA[gActiveBattler][3]);

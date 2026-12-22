@@ -171,6 +171,15 @@ enum
     DITTO_TEST_CLEAR_PARTY,
     DITTO_TEST_GET_FLAG,  // args[1] = FlagGet(args[0])
     DITTO_TEST_GET_VAR,   // args[1] = VarGet(args[0])
+    DITTO_TEST_SET_CLOCK, // args[0] = hours since Sunday 00:00 (0-167), or 0xFFFF for the real clock
+    DITTO_TEST_ADVANCE_CLOCK, // args[0] hours forward (needs a forced clock)
+    DITTO_TEST_RUN_CLOCK_SCRIPT, // runs the clock specials; results in VAR_0x8004 (period), 0x8005 (weekday), 0x8006 (hour)
+    DITTO_TEST_WALL_MAP,  // 13: runs the wall map script (EventScript_RegionMap), as if a wall map was checked
+    DITTO_TEST_WILD_BATTLE, // 14: species, level, fishing (1 = a fishing battle, for the Lure Ball): a wild battle against a sleeping Pokemon with 1 HP
+    DITTO_TEST_READ_MON,  // 15: party slot -> args[1] species, args[2] ball item id, args[3] friendship, args[4] level, args[5] HP
+    DITTO_TEST_SET_MON_LEVEL, // 16: party slot, level
+    DITTO_TEST_READ_MOVES, // 17: party slot -> args[1..4] the four moves
+    DITTO_TEST_LEVEL_CAP, // 18: args[0] 1 = cap on, 0 = off, else unchanged -> args[1] cap, args[2] disobeyed, args[3] obedience checks
     DITTO_TEST_NEW_GAME = 0xFF, // handled at the copyright screen
 };
 

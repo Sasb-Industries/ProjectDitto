@@ -10263,4 +10263,20 @@ const struct Trainer gTrainers[TRAINERS_COUNT] = {
 // BEGIN ditto:import_frlg_trainers:trainers (generated, do not edit by hand)
 #include "trainers_kanto.h"
 // END ditto:import_frlg_trainers:trainers
+// BEGIN ditto:import_crystal_trainers:trainers (generated, do not edit by hand)
+#include "trainers_johto.h"
+// END ditto:import_crystal_trainers:trainers
+
+    // Project Ditto: hand-made (src/data/trainer_parties_ditto.h).
+    [TRAINER_DITTO_GIOVANNI_TOWER] =
+    {
+        .trainerClass = TRAINER_CLASS_KANTO_BOSS,
+        .encounterMusic_gender = TRAINER_ENCOUNTER_MUSIC_AQUA,
+        .trainerPic = TRAINER_PIC_KANTO_LEADER_GIOVANNI,
+        .trainerName = _("GIOVANNI"),
+        .items = {ITEM_HYPER_POTION, ITEM_HYPER_POTION},
+        .doubleBattle = FALSE,
+        .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_TRY_TO_FAINT | AI_SCRIPT_CHECK_VIABILITY,
+        .party = ITEM_CUSTOM_MOVES(sParty_DittoGiovanniTower),
+    },
 };

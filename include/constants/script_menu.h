@@ -127,6 +127,39 @@
 #define MULTI_DITTO_RAILWAY_FROM_SAFFRON   115
 #define MULTI_DITTO_RAILWAY_FROM_MAUVILLE  116
 
+// Project Ditto: Bill's PC list on Route 25 (EEVEE, FLAREON, JOLTEON, VAPOREON, EXIT)
+#define MULTI_DITTO_BILLS_EEVEELUTIONS     130
+// Project Ditto: Kanto area 4 (Celadon, Rocket Hideout), FireRed's lists. Ids from 140 so
+// other areas' additions do not collide.
+#define MULTI_KANTO_THIRSTY_GIRL_FRESH_WATER                   140
+#define MULTI_KANTO_THIRSTY_GIRL_SODA_POP                      141
+#define MULTI_KANTO_THIRSTY_GIRL_FRESH_WATER_SODA_POP          142
+#define MULTI_KANTO_THIRSTY_GIRL_LEMONADE                      143
+#define MULTI_KANTO_THIRSTY_GIRL_FRESH_WATER_LEMONADE          144
+#define MULTI_KANTO_THIRSTY_GIRL_SODA_POP_LEMONADE             145
+#define MULTI_KANTO_THIRSTY_GIRL_FRESH_WATER_SODA_POP_LEMONADE 146
+#define MULTI_KANTO_GAME_CORNER_COINS                          147
+#define MULTI_KANTO_GAME_CORNER_POKEMON_PRIZES                 148
+#define MULTI_KANTO_GAME_CORNER_TM_PRIZES                      149
+#define MULTI_KANTO_GAME_CORNER_ITEM_PRIZES                    150
+#define MULTI_KANTO_ROCKET_HIDEOUT_ELEVATOR                    151
+#define MULTI_JOHTO_DRAGON_QUIZ_1 152 // Project Ditto: Dragon Shrine quiz
+#define MULTI_JOHTO_DRAGON_QUIZ_2 153 // Project Ditto: Dragon Shrine quiz
+#define MULTI_JOHTO_DRAGON_QUIZ_3 154 // Project Ditto: Dragon Shrine quiz
+#define MULTI_JOHTO_DRAGON_QUIZ_4 155 // Project Ditto: Dragon Shrine quiz
+#define MULTI_JOHTO_DRAGON_QUIZ_5 156 // Project Ditto: Dragon Shrine quiz
+// Project Ditto: the Seagallop ferry (data/scripts/ditto_seagallop.inc)
+#define MULTI_DITTO_SEA_123                                    157
+#define MULTI_DITTO_SEA_V23                                    158
+#define MULTI_DITTO_SEA_V13                                    159
+#define MULTI_DITTO_SEA_V12                                    160
+#define MULTI_DITTO_SEA_ALL_MORE                               161
+#define MULTI_DITTO_SEA_4567                                   162
+#define MULTI_DITTO_MUSHROOMS                                  163
+#define MULTI_JOHTO_COIN_TUTOR 164    // Project Ditto: Goldenrod's coin move tutor
+#define MULTI_KANTO_TRAINER_TOWER_ELEVATOR 165
+#define MULTI_KANTO_SEA_VERMILION 166
+
 // Lilycove SS Tidal Multichoice Selections
 #define SSTIDAL_SELECTION_SLATEPORT        0
 #define SSTIDAL_SELECTION_BATTLE_FRONTIER  1

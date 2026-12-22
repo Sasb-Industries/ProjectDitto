@@ -1,4 +1,4 @@
-"""Kanto's level table: which story stage every Kanto mainland map belongs to, and the
+"""Kanto's level table: which story stage every Kanto and Sevii map belongs to, and the
 levels each stage uses. Every Kanto content tool (wild encounters, trainers, gym teams)
 reads its levels from here, so tune levels in this file and re-run those tools.
 
@@ -17,7 +17,7 @@ Rules (docs/ditto/route.md):
 - Seafoam Islands' Articuno floor (B4F) is part of the first-visit path through the islands,
   so it is not separable here; Articuno's own level is set where Articuno is placed.
 
-Run this file to check that every Kanto map has exactly one stage.
+Run this file to check that every Kanto and Sevii map has exactly one stage.
 """
 
 from fnmatch import fnmatchcase
@@ -39,6 +39,11 @@ STAGES = {
     "viridian_gym":  (None,     (73, 77), 78),     # Giovanni's last stand
     "indigo":        (None,     (76, 80), 82),     # Elite Four 76-80; the champion's ace 82
     "cerulean_cave": ((76, 80), None,     None),   # after Indigo
+    # ---------------------------------------------------------------- Sevii Islands
+    # FIRST DRAFT for Sasha (docs/ditto/route.md): islands 1-3 sit at the Cinnabar stage of
+    # leg 2, islands 4-7 (and Navel Rock, Birth Island, Trainer Tower) in the Kanto return.
+    "sevii_123":     ((49, 52), (51, 54), 55),
+    "sevii_4567":    ((72, 76), (74, 78), 80),
 }
 
 # Maps of each stage. A pattern with * covers a town's or route's interiors; an exact name
@@ -87,6 +92,14 @@ STAGE_MAPS = {
     "viridian_gym": ["ViridianCity_Gym"],
     "indigo": ["IndigoPlateau_*", "PokemonLeague_*"],
     "cerulean_cave": ["CeruleanCave_*"],
+    "sevii_123": ["OneIsland*", "TwoIsland*", "ThreeIsland*", "MtEmber_*"],
+    "sevii_4567": [
+        "FourIsland*", "FiveIsland*", "SixIsland*", "SevenIsland*", "TrainerTower_*",
+        "NavelRock_*", "Kanto_NavelRock_*", "Kanto_BirthIsland_*",
+        # Mt. Ember's RUBY PATH opens only after INDIGO (CELIO's errand), unlike the mountain above it.
+        "MtEmber_RubyPath_1F", "MtEmber_RubyPath_B1F", "MtEmber_RubyPath_B1F_Stairs", "MtEmber_RubyPath_B2F",
+        "MtEmber_RubyPath_B2F_Stairs", "MtEmber_RubyPath_B3F", "MtEmber_RubyPath_B4F", "MtEmber_RubyPath_B5F",
+    ],
 }
 
 

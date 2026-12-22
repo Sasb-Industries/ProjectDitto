@@ -16,8 +16,7 @@ Every FireRed trainer that a Kanto mainland map or its scripts uses: map scripts
 trainer scripts in data/scripts/*.inc (placed by the map whose object event runs them), the
 Vs. Seeker rematch table (src/vs_seeker.c) and the Pokemon League's Elite Four and champion
 (first and rematch variants). The Sevii Islands' trainers come after them in a second
-contiguous run, so the Sevii import later finds them ready; their levels are provisional
-(SEVII_STAGES below) because kanto_levels.py has no Sevii stages yet. FireRed's unused
+contiguous run, so ids stay stable; their levels come from kanto_levels.py's Sevii stages. FireRed's unused
 Ruby/Sapphire trainers are not imported.
 
 Ids are TRAINER_KANTO_<FireRed name without TRAINER_>, from MAX_EMERALD_TRAINERS_COUNT
@@ -83,8 +82,10 @@ from pathlib import Path
 from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import import_frlg  # noqa: E402
 import kanto_levels  # noqa: E402
 import kanto_trainer_teams  # noqa: E402
+from trade_evolutions import LEVEL_SOURCES, evolution_level, may_evolve, original_method  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[2]
 TAG = "ditto:import_frlg_trainers"
@@ -99,23 +100,15 @@ MAX_SPECIES = 411
 
 # ------------------------------------------------------------------ tunable rules
 
-# Sevii stages are provisional until kanto_levels.py (or a Sevii module) has them.
-# route.md: Sevii 1-3 belong to the first Kanto visit (after Blaine), 4-7 to the return.
-SEVII_STAGES = {
-    "sevii_123": ((48, 51), (50, 53), 55),
-    "sevii_4567": ((72, 76), (74, 78), 80),
-}
-SEVII_STAGE_MAPS = {
-    "sevii_123": ["OneIsland*", "TwoIsland*", "ThreeIsland*", "MtEmber*"],
-    "sevii_4567": ["FourIsland*", "FiveIsland*", "SixIsland*", "SevenIsland*"],
-}
-
 # FireRed trainer -> stage, for fights whose map's stage is not where they happen here.
 STAGE_OVERRIDES = {
     # The late rival fight on Route 22 is FireRed's last one before Victory Road.
     "TRAINER_RIVAL_ROUTE22_LATE_SQUIRTLE": "return_road",
     "TRAINER_RIVAL_ROUTE22_LATE_BULBASAUR": "return_road",
     "TRAINER_RIVAL_ROUTE22_LATE_CHARMANDER": "return_road",
+    # Mt. Ember's two Rockets are fought on CELIO's post-INDIGO errand, not on the first Sevii trip.
+    "TRAINER_TEAM_ROCKET_GRUNT_43": "sevii_4567",
+    "TRAINER_TEAM_ROCKET_GRUNT_44": "sevii_4567",
 }
 
 MAX_SPREAD = 5          # an ordinary party's lower Pokemon sit at most this far below its top
@@ -268,6 +261,7 @@ class Dex:
         parts = re.split(r"\[(SPECIES_\w+)\]\s*=", ev_text)
         for src, body in zip(parts[1::2], parts[2::2]):
             for kind, p, t in re.findall(r"\{(EVO_\w+),\s*(\w+),\s*(SPECIES_\w+)\}", body):
+                kind, p = original_method(src, kind, p)  # Project Ditto
                 self.evos[src].append((kind, p, t))
                 self.prevo.setdefault(t, src)
 
@@ -277,8 +271,10 @@ class Dex:
             return int(param)
         return EVO_THRESHOLDS.get(kind)
 
-    def next_form(self, species):
-        """(level from which trainers use it, evolved species) or None."""
+    def next_form(self, species, map_id=None):
+        """(level from which trainers use it, evolved species) or None. Project Ditto's four
+        level-evolving trade species (LEVEL_SOURCES) evolve at their real level, and only on
+        a map where trade_evolutions.may_evolve() allows it (map_id None: never)."""
         evos = self.evos.get(species, [])
         if not evos:
             return None
@@ -287,6 +283,10 @@ class Dex:
             if want is None:
                 return None
             evos = [e for e in evos if e[2] == want]
+        if species in LEVEL_SOURCES:
+            if map_id is None or not may_evolve(species, map_id):
+                return None
+            return evolution_level(species), evos[0][2]
         usable = [(self.evo_level(k, p), t) for k, p, t in evos if self.evo_level(k, p) is not None]
         if not usable:
             return None
@@ -454,26 +454,16 @@ def our_map(name, ours):
     return None
 
 
-def sevii_stage(fr_map):
-    from fnmatch import fnmatchcase
-    for st, pats in SEVII_STAGE_MAPS.items():
-        if any(fnmatchcase(fr_map, p) for p in pats):
-            return st
-    return None
-
-
 def stage_levels(stage):
-    if stage in SEVII_STAGES:
-        return SEVII_STAGES[stage]
     return kanto_levels.STAGES[stage]
 
 
 # ------------------------------------------------------------------ party building
 
-def evolve(dex, species, level, cap_middle):
+def evolve(dex, species, level, cap_middle, map_id):
     s = species
     while True:
-        nxt = dex.next_form(s)
+        nxt = dex.next_form(s, map_id)
         if not nxt or nxt[0] > level:
             return s
         if cap_middle:
@@ -516,6 +506,8 @@ def build(frlg):
     fr = FireRed(frlg)
     dex = Dex()
     ours = set(json.loads((REPO / "tools/ditto/import_frlg.manifest.json").read_text())["maps"])
+    chosen, fr_maps, map_name, _ = import_frlg.choose_maps(frlg)
+    sevii_ours = {map_name[i] for i, m in fr_maps.items() if m["name"] in import_frlg.sevii_names(chosen)}
     hand = kanto_trainer_teams.TEAMS
 
     # ---- which trainers, which map, which stage
@@ -524,16 +516,16 @@ def build(frlg):
     for t in sorted(fr.trainer_maps, key=lambda t: fr.ids[t]):
         maps = sorted(fr.trainer_maps[t])
         ourmaps = [our_map(m, ours) for m in maps if our_map(m, ours)]
-        if ourmaps:
+        if ourmaps and ourmaps[0] not in sevii_ours:
             stage = STAGE_OVERRIDES.get(t) or kanto_levels.stage_of(ourmaps[0])
             mainland.append(t)
             info[t] = dict(map=ourmaps[0], fr_map=maps[0], stage=stage, region="kanto")
         else:
-            stages = {sevii_stage(m) for m in maps} - {None}
-            if len(stages) != 1:
+            stages = {kanto_levels.stage_of(m) for m in ourmaps}
+            if len(stages) != 1 or any(m not in sevii_ours for m in ourmaps):
                 die(f"{t}: cannot place {maps}")
             sevii.append(t)
-            info[t] = dict(map=None, fr_map=maps[0], stage=STAGE_OVERRIDES.get(t) or stages.pop(), region="sevii")
+            info[t] = dict(map=None, evo_map=ourmaps[0], fr_map=maps[0], stage=STAGE_OVERRIDES.get(t) or stages.pop(), region="sevii")
     order = mainland + sevii
     if FIRST_ID + len(order) + len(SKIP_IDS) > MAX_ID - JOHTO_RESERVE:
         die(f"{len(order)} trainers leave fewer than {JOHTO_RESERVE} ids for Johto")
@@ -556,7 +548,8 @@ def build(frlg):
     ordinary = [t for t in order if t not in hand and t not in fr.rematch_tier]
     span = defaultdict(list)
     for t in ordinary:
-        span[info[t]["stage"]].append(top(t))
+        if t not in STAGE_OVERRIDES:    # a fight moved in from another stage must not stretch this one's span
+            span[info[t]["stage"]].append(top(t))
     strong_cut = {}
     for st, tops in span.items():
         tops = sorted(tops)
@@ -566,7 +559,7 @@ def build(frlg):
         st = info[t]["stage"]
         lo, hi = stage_levels(st)[1]
         a, _ = kanto_levels.scale_range(top(t), top(t), min(span[st]), max(span[st]), lo, hi)
-        return a
+        return max(lo, min(hi, a))
 
     parties = {}
     for t in order:
@@ -594,7 +587,7 @@ def build(frlg):
         for m in fr_party:
             lvl = max(min(lo, target) - MAX_SPREAD, target - min(MAX_SPREAD, fr_top - m["lvl"]))
             lvl = max(1, min(100, lvl))
-            sp = evolve(dex, m["species"], lvl, cap)
+            sp = evolve(dex, m["species"], lvl, cap, info[t]["map"] or info[t]["evo_map"])
             mon = dict(iv=m["iv"], lvl=lvl, species=sp, item=m["item"])
             if m["moves"] is not None:
                 mon["moves"] = update_moves(dex, m["species"], m["lvl"], sp, lvl, m["moves"])
@@ -684,8 +677,10 @@ def party_symbol(fr, t):
 
 def write_all(frlg, fr, dex, order, mainland, sevii, info, ourid, classes, pics, parties):
     em_trainers_h = (REPO / "include/constants/trainers.h").read_text()
-    pic_base = max(int(v) for v in re.findall(r"#define TRAINER_PIC_(?!KANTO_)\w+\s+(\d+)", em_trainers_h)) + 1
-    class_base = max(int(v, 0) for v in re.findall(r"#define TRAINER_CLASS_(?!KANTO_)\w+\s+(0x[0-9a-fA-F]+|\d+)", em_trainers_h)) + 1
+    # the Johto tool's block comes after Kanto's: its ids must not move ours
+    em_trainers_h = re.sub(r"// BEGIN ditto:import_crystal_trainers:.*?// END ditto:import_crystal_trainers:\w+\n", "", em_trainers_h, flags=re.S)
+    pic_base = max(int(v) for v in re.findall(r"#define TRAINER_PIC_(?!KANTO_|JOHTO_)\w+\s+(\d+)", em_trainers_h)) + 1
+    class_base = max(int(v, 0) for v in re.findall(r"#define TRAINER_CLASS_(?!KANTO_|JOHTO_)\w+\s+(0x[0-9a-fA-F]+|\d+)", em_trainers_h)) + 1
     new_classes = [c for c in classes if classes[c].startswith("TRAINER_CLASS_KANTO_")]
     pic_list = list(pics)
     if pic_base + len(pic_list) > 255 or class_base + len(new_classes) > 255:

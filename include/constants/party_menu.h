@@ -43,6 +43,17 @@
 #define TUTOR_MOVE_FIRE_PUNCH      28
 #define TUTOR_MOVE_FURY_CUTTER     29
 #define TUTOR_MOVE_COUNT           30
+// Project Ditto: Cape Brink's starter moves. Not in gTutorMoves or the learnset bits: only the
+// final Kanto starters learn them (src/party_menu.c).
+#define TUTOR_MOVE_FRENZY_PLANT    30
+#define TUTOR_MOVE_BLAST_BURN      31
+#define TUTOR_MOVE_HYDRO_CANNON    32
+
+// Project Ditto: Goldenrod's coin move tutor. Its moves are TMs, so who can learn them comes from the
+// TM learnsets, not sTutorLearnsets.
+#define TUTOR_MOVE_COIN_FLAMETHROWER 33
+#define TUTOR_MOVE_COIN_THUNDERBOLT  34
+#define TUTOR_MOVE_COIN_ICE_BEAM     35
 
 #define PARTY_LAYOUT_SINGLE          0
 #define PARTY_LAYOUT_DOUBLE          1

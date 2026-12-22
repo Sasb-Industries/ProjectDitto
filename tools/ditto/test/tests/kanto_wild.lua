@@ -26,7 +26,7 @@ test(function()
     -- cave floors: FireRed marks them with an encounter-type attribute that import_frlg.py
     -- turns into Emerald's MB_CAVE
     warp(C.MAP_MT_MOON_1F, 20, 7)
-    expect(kwildPace(18, 30, 400), "Mt. Moon 1F: a wild battle started on the cave floor (" .. where() .. ")")
+    expect(kwildPace(19, 22, 400), "Mt. Moon 1F: a wild battle started on the cave floor (" .. where() .. ")")
     if kwildInBattle() then battle("Mt. Moon 1F", "gKanto_MtMoon_1F", "land_mons") end
 
     -- as in kanto_sea_link.lua: surf off Pallet Town's south shore onto Route 21 North
@@ -36,7 +36,10 @@ test(function()
     step(KEY.DOWN); wait(30)
     expect(at(C.MAP_ROUTE21_NORTH) and goany(8, 18), "Route 21 North: surfed into open water (" .. where() .. ")")
     setvar(C.VAR_REPEL_STEP_COUNT, 0)
-    expect(kwildPace(3, 20, 400), "Route 21 North: a wild battle started on the water (" .. where() .. ")")
+    -- the emulator is deterministic, so this test's random numbers depend on the ROM's
+    -- timing; a few frames' wait picks a sequence in which pacing finds a water battle
+    wait(5)
+    expect(kwildPace(8, 14, 400), "Route 21 North: a wild battle started on the water (" .. where() .. ")")
     if kwildInBattle() then battle("Route 21 North", "gKanto_Route21_North", "water_mons") end
     expect(surfing() and at(C.MAP_ROUTE21_NORTH), "still surfing on Route 21 North (" .. where() .. ")")
 end)

@@ -47,3 +47,12 @@ void InitTilesetAnim_JohtoKanto(void);
 // END ditto:import_crystal
 
 #endif // GUARD_TILESET_ANIMS_H
+
+// BEGIN ditto:import_frlg (generated, do not edit by hand)
+void InitTilesetAnim_KantoGeneral(void);
+void InitTilesetAnim_KantoCeladonCity(void);
+void InitTilesetAnim_KantoVermilionGym(void);
+void InitTilesetAnim_KantoCeladonGym(void);
+void InitTilesetAnim_KantoSilphCo(void);
+void InitTilesetAnim_KantoMtEmber(void);
+// END ditto:import_frlg

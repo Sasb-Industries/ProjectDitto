@@ -326,6 +326,12 @@ const union AnimCmd *const gAnims_MonPic[MAX_MON_PIC_FRAMES] =
 // BEGIN ditto:import_frlg_trainers:parties (generated, do not edit by hand)
 #include "data/trainer_parties_kanto.h"
 // END ditto:import_frlg_trainers:parties
+// BEGIN ditto:import_crystal_trainers:parties (generated, do not edit by hand)
+#include "data/trainer_parties_johto.h"
+// END ditto:import_crystal_trainers:parties
+
+// Project Ditto: hand-made parties (area 7).
+#include "data/trainer_parties_ditto.h"
 #include "data/trainers.h"
 #include "data/text/species_names.h"
 #include "data/text/move_names.h"

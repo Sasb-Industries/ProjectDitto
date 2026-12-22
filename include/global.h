@@ -778,6 +778,15 @@ struct DayCare
     //u8 padding[3];
 };
 
+// Project Ditto: Route 5's Day-Care man raises one Pokémon, apart from the shared Day-Care
+// (Routes 117 and 34, Four Island). He takes none that holds mail, so no mail is saved.
+struct Route5Daycare
+{
+    struct BoxPokemon mon;
+    u32 steps;
+};
+STATIC_ASSERT(sizeof(struct Route5Daycare) == 84, sRoute5DaycareSize);
+
 struct LilycoveLadyQuiz
 {
     /*0x000*/ u8 id;
@@ -891,9 +900,11 @@ struct SaveBlock1
     /*0x498*/ struct ItemSlot pcItems[PC_ITEMS_COUNT];
     /*0x560*/ struct ItemSlot bagPocket_Items[BAG_ITEMS_COUNT];
     /*0x5D8*/ struct ItemSlot bagPocket_KeyItems[BAG_KEYITEMS_COUNT];
-    /*0x650*/ struct ItemSlot bagPocket_PokeBalls[BAG_POKEBALLS_COUNT];
-    /*0x690*/ struct ItemSlot bagPocket_TMHM[BAG_TMHM_COUNT];
-    /*0x790*/ struct ItemSlot bagPocket_Berries[BAG_BERRIES_COUNT];
+    /*0x69C*/ struct ItemSlot bagPocket_PokeBalls[BAG_POKEBALLS_COUNT];
+    /*0x6E8*/ struct ItemSlot bagPocket_TMHM[BAG_TMHM_COUNT];
+    /*0x7F4*/ struct ItemSlot bagPocket_Berries[BAG_BERRIES_COUNT];
+    // Project Ditto: the key item, ball and TM/HM pockets grew by 100 bytes in all, so the offset
+    // comments from here on are 0x64 too low (they are comments only; the compiler lays it out).
     /*0x848*/ struct Pokeblock pokeblocks[POKEBLOCKS_COUNT];
     /*0x9BC*/ u16 berryBlenderRecords[3];
     /*0x9C8*/ u16 trainerRematchStepCounter;
@@ -953,6 +964,7 @@ struct SaveBlock1
     /*0x3D70*/ struct WaldaPhrase waldaPhrase;
     u16 questionnaireWords[NUM_QUESTIONNAIRE_WORDS]; // Lilycove questionnaire; was in mysteryGift
     u8 kantoRivalName[PLAYER_NAME_LENGTH + 1]; // Project Ditto: the Kanto rival's name, chosen by the player ({KANTO_RIVAL})
+    struct Route5Daycare route5Daycare; // Project Ditto
 };
 
 extern struct SaveBlock1 *gSaveBlock1Ptr;

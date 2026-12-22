@@ -1,36 +1,84 @@
-
-@ Project Ditto placeholder: ERIKA hands over the badge with no battle.
-@ Replace with the real gym battle (trainerbattle_single + defeated script).
+@ Project Ditto: Erika, hand-scripted from FireRed (kanto_scripting.md, area 4).
 CeladonCity_Gym_EventScript_Erika::
-	lock
-	faceplayer
-	goto_if_set FLAG_BADGE_KANTO_4_GET, CeladonCity_Gym_EventScript_Erika_HaveBadge
-	msgbox CeladonCity_Gym_Text_Erika_Placeholder, MSGBOX_DEFAULT
-	message CeladonCity_Gym_Text_Erika_ReceivedBadge
-	waitmessage
-	call Common_EventScript_PlayGymBadgeFanfare
+	trainerbattle_single TRAINER_KANTO_LEADER_ERIKA, CeladonCity_Gym_Text_ErikaIntro, CeladonCity_Gym_Text_ErikaDefeat, CeladonCity_Gym_EventScript_DefeatedErika, NO_MUSIC
+	goto_if_unset FLAG_KANTO_GOT_TM19_FROM_ERIKA, CeladonCity_Gym_EventScript_GiveTM19
+	msgbox CeladonCity_Gym_Text_ErikaPostBattle, MSGBOX_DEFAULT
+	release
+	end
+
+CeladonCity_Gym_EventScript_DefeatedErika::
 	setflag FLAG_BADGE_KANTO_4_GET
-	waitbuttonpress
+	@ FireRed's set_gym_trainers 4: the gym's trainers no longer battle once Erika is beaten.
+	settrainerflag TRAINER_KANTO_LASS_KAY
+	settrainerflag TRAINER_KANTO_LASS_LISA
+	settrainerflag TRAINER_KANTO_PICNICKER_TINA
+	settrainerflag TRAINER_KANTO_BEAUTY_BRIDGET
+	settrainerflag TRAINER_KANTO_BEAUTY_TAMIA
+	settrainerflag TRAINER_KANTO_BEAUTY_LORI
+	settrainerflag TRAINER_KANTO_COOLTRAINER_MARY
+	goto CeladonCity_Gym_EventScript_GiveTM19
+	end
+
+CeladonCity_Gym_EventScript_GiveTM19::
+	msgbox CeladonCity_Gym_Text_ExplainRainbowBadgeTakeThis, MSGBOX_DEFAULT
+	checkitemspace ITEM_TM19
+	goto_if_eq VAR_RESULT, FALSE, CeladonCity_Gym_EventScript_NoRoomForTM19
+	giveitem ITEM_TM19
+	setflag FLAG_KANTO_GOT_TM19_FROM_ERIKA
+	msgbox CeladonCity_Gym_Text_ExplainTM19, MSGBOX_DEFAULT
 	release
 	end
 
-CeladonCity_Gym_EventScript_Erika_HaveBadge::
-	msgbox CeladonCity_Gym_Text_Erika_HaveBadge, MSGBOX_DEFAULT
+CeladonCity_Gym_EventScript_NoRoomForTM19::
+	msgbox CeladonCity_Gym_Text_ShouldMakeRoomForThis, MSGBOX_DEFAULT
 	release
 	end
 
-CeladonCity_Gym_Text_Erika_Placeholder:
-	.string "ERIKA: There's no battle here\n"
-	.string "yet. This GYM is a placeholder.\p"
-	.string "Here, take the RAINBOWBADGE.$"
+CeladonCity_Gym_Text_ErikaIntro:
+	.string "Hello…\n"
+	.string "Lovely weather, isn't it?\l"
+	.string "It's so pleasant…\p"
+	.string "…Oh, dear…\n"
+	.string "I must have dozed off. Welcome.\p"
+	.string "My name is ERIKA.\n"
+	.string "I am the LEADER of CELADON GYM.\p"
+	.string "I am a student of the art of\n"
+	.string "flower arranging.\p"
+	.string "My POKéMON are solely of the\n"
+	.string "GRASS type.\p"
+	.string "…Oh, I'm sorry, I had no idea that\n"
+	.string "you wished to challenge me.\p"
+	.string "Very well, but I shall not lose.{PLAY_BGM}{MUS_RG_ENCOUNTER_GYM_LEADER}$"
 
-CeladonCity_Gym_Text_Erika_ReceivedBadge:
-	.string "{PLAYER} received the RAINBOWBADGE\n"
-	.string "from ERIKA.$"
-
-CeladonCity_Gym_Text_Erika_HaveBadge:
-	.string "ERIKA: You already have the\n"
+CeladonCity_Gym_Text_ErikaDefeat:
+	.string "Oh!\n"
+	.string "I concede defeat.\l"
+	.string "You are remarkably strong.\p"
+	.string "I must confer on you the\n"
 	.string "RAINBOWBADGE.$"
+
+CeladonCity_Gym_Text_ErikaPostBattle:
+	.string "You are cataloging POKéMON?\n"
+	.string "I must say I'm impressed.\p"
+	.string "I would never collect POKéMON if\n"
+	.string "they were unattractive.$"
+
+@ FireRed's RAINBOWBADGE also allowed STRENGTH; in this game Strength needs the
+@ fifth Kanto badge (include/constants/ditto_field_moves.h), so that line is dropped.
+CeladonCity_Gym_Text_ExplainRainbowBadgeTakeThis:
+	.string "The RAINBOWBADGE will make\n"
+	.string "POKéMON up to Lv. 58 obey.\p"
+	.string "Please also take this with you.$"
+
+CeladonCity_Gym_Text_ExplainTM19:
+	.string "TM19 contains GIGA DRAIN.\p"
+	.string "Half the damage it inflicts is\n"
+	.string "drained to heal your POKéMON.\p"
+	.string "Wouldn't you agree that it's a\n"
+	.string "wonderful move?$"
+
+CeladonCity_Gym_Text_ShouldMakeRoomForThis:
+	.string "You should make room for this.$"
 
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for CeladonCity_Gym, translated by tools/ditto/import_frlg_events.py.

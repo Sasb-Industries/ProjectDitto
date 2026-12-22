@@ -1,4 +1,4 @@
--- The Kanto HM givers: each is reached through its building's real door, gives its HM
+-- The Kanto HM givers (Waterfall is the Sevii quest's reward: ksst_quest): each is reached through its building's real door, gives its HM
 -- once, and only talks on a second visit. Dig's digger waits for Johto's eighth badge.
 -- The givers are FireRed's NPCs and some wander, so each is found by its sprite.
 local GIVERS = {
@@ -6,7 +6,6 @@ local GIVERS = {
     {"flash", C.MAP_ROUTE2, 18, 46, C.MAP_ROUTE2_EAST_BUILDING, "KANTO_SCIENTIST", C.ITEM_HM05},
     {"fly", C.MAP_ROUTE16, 10, 5, C.MAP_ROUTE16_HOUSE, "KANTO_WOMAN_1", C.ITEM_HM02},
     {"strength", C.MAP_FUCHSIA_CITY, 33, 31, C.MAP_FUCHSIA_CITY_WARDENS_HOUSE, "KANTO_OLD_MAN_2", C.ITEM_HM04},
-    {"waterfall", C.MAP_CINNABAR_ISLAND, 8, 9, C.MAP_CINNABAR_ISLAND_POKEMON_LAB_ENTRANCE, "KANTO_SCIENTIST", C.ITEM_HM07},
 }
 
 test(function()

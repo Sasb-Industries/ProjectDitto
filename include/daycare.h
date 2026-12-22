@@ -22,6 +22,7 @@ void TriggerPendingDaycareEgg(void);
 void RejectEggFromDayCare(void);
 void CreateEgg(struct Pokemon *mon, u16 species, bool8 setHotSpringsLocation);
 void GiveEggFromDaycare(void);
+void GiveOddEgg(void); // Project Ditto: Crystal's Day-Care man's ODD EGG
 bool8 ShouldEggHatch(void);
 u16 GetSelectedMonNicknameAndSpecies(void);
 void GetDaycareMonNicknames(void);
@@ -30,5 +31,12 @@ void SetDaycareCompatibilityString(void);
 bool8 NameHasGenderSymbol(const u8 *name, u8 genderRatio);
 void ShowDaycareLevelMenu(void);
 void ChooseSendDaycareMon(void);
+// Project Ditto: Route 5's Day-Care
+bool8 IsSelectedMonHoldingMail(void);
+bool8 IsThereMonInRoute5Daycare(void);
+void PutMonInRoute5Daycare(void);
+u8 GetNumLevelsGainedForRoute5DaycareMon(void);
+void GetCostToWithdrawRoute5DaycareMon(void);
+u16 TakePokemonFromRoute5Daycare(void);
 
 #endif // GUARD_DAYCARE_H

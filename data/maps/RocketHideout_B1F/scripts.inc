@@ -1,9 +1,63 @@
+@ Project Ditto: hand-scripted from FireRed (kanto_scripting.md, area 4). The map script
+@ also tells the hideout elevator which floor the player came from (VAR_DEPT_STORE_FLOOR).
+@ The barrier opens when the grunt beside it is beaten. Metatile ids are FireRed's.
+RocketHideout_B1F_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, RocketHideout_B1F_OnTransition
+	map_script MAP_SCRIPT_ON_LOAD, RocketHideout_B1F_OnLoad
+	.byte 0
+
+RocketHideout_B1F_OnTransition::
+	setvar VAR_DEPT_STORE_FLOOR, DEPT_STORE_FLOORNUM_B1F
+	end
+
+RocketHideout_B1F_OnLoad::
+	call_if_not_defeated TRAINER_KANTO_TEAM_ROCKET_GRUNT_12, RocketHideout_B1F_EventScript_SetBarrier
+	end
+
+RocketHideout_B1F_EventScript_Grunt5::
+	trainerbattle_single TRAINER_KANTO_TEAM_ROCKET_GRUNT_12, RocketHideout_B1F_Text_Grunt5Intro, RocketHideout_B1F_Text_Grunt5Defeat, RocketHideout_B1F_EventScript_DefeatedGrunt5
+	msgbox RocketHideout_B1F_Text_Grunt5PostBattle, MSGBOX_AUTOCLOSE
+	end
+
+RocketHideout_B1F_EventScript_DefeatedGrunt5::
+	call RocketHideout_B1F_EventScript_RemoveBarrier
+	playse SE_UNLOCK
+	special DrawWholeMapView
+	waitse
+	release
+	end
+
+RocketHideout_B1F_EventScript_SetBarrier::
+	setmetatile 20, 19, 0x2CE, 1  @ FireRed METATILE_SilphCo_HideoutBarrier_TopLeft_Floor
+	setmetatile 21, 19, 0x2CF, 1  @ FireRed METATILE_SilphCo_HideoutBarrier_TopRight_Floor
+	setmetatile 20, 20, 0x2D6, 1  @ FireRed METATILE_SilphCo_HideoutBarrier_BottomLeft
+	setmetatile 21, 20, 0x2D7, 1  @ FireRed METATILE_SilphCo_HideoutBarrier_BottomRight
+	setmetatile 20, 21, 0x282, 0  @ FireRed METATILE_SilphCo_HideoutFloor_ShadeFull
+	setmetatile 21, 21, 0x282, 0  @ FireRed METATILE_SilphCo_HideoutFloor_ShadeFull
+	return
+
+RocketHideout_B1F_EventScript_RemoveBarrier::
+	setmetatile 20, 19, 0x282, 0  @ FireRed METATILE_SilphCo_HideoutFloor_ShadeFull
+	setmetatile 21, 19, 0x281, 0  @ FireRed METATILE_SilphCo_HideoutFloor
+	setmetatile 20, 20, 0x282, 0  @ FireRed METATILE_SilphCo_HideoutFloor_ShadeFull
+	setmetatile 21, 20, 0x281, 0  @ FireRed METATILE_SilphCo_HideoutFloor
+	setmetatile 20, 21, 0x282, 0  @ FireRed METATILE_SilphCo_HideoutFloor_ShadeFull
+	setmetatile 21, 21, 0x281, 0  @ FireRed METATILE_SilphCo_HideoutFloor
+	return
+
+RocketHideout_B1F_Text_Grunt5Defeat:
+	.string "Why…?$"
+
+RocketHideout_B1F_Text_Grunt5Intro:
+	.string "Are you lost, you little mouse?$"
+
+RocketHideout_B1F_Text_Grunt5PostBattle:
+	.string "Uh-oh, that ruckus somehow opened\n"
+	.string "the door!$"
+
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for RocketHideout_B1F, translated by tools/ditto/import_frlg_events.py.
 @ FireRed map scripts not ported (story state): MAP_SCRIPT_ON_LOAD RocketHideout_B1F_OnLoad; MAP_SCRIPT_ON_TRANSITION RocketHideout_B1F_OnTransition
-
-RocketHideout_B1F_MapScripts::
-	.byte 0
 
 RocketHideout_B1F_EventScript_Grunt2::
 	trainerbattle_single TRAINER_KANTO_TEAM_ROCKET_GRUNT_9, RocketHideout_B1F_Text_Grunt2Intro, RocketHideout_B1F_Text_Grunt2Defeat
@@ -23,11 +77,6 @@ RocketHideout_B1F_EventScript_Grunt4::
 RocketHideout_B1F_EventScript_Grunt3::
 	trainerbattle_single TRAINER_KANTO_TEAM_ROCKET_GRUNT_10, RocketHideout_B1F_Text_Grunt3Intro, RocketHideout_B1F_Text_Grunt3Defeat
 	msgbox RocketHideout_B1F_Text_Grunt3PostBattle, MSGBOX_AUTOCLOSE
-	end
-
-@ Project Ditto placeholder: needs hand script (trainer battle with a scripted outcome: trainerbattle_single; FireRed RocketHideout_B1F_EventScript_Grunt5)
-RocketHideout_B1F_EventScript_Grunt5::
-	msgbox RocketHideout_B1F_Text_Grunt5Intro_Placeholder, MSGBOX_NPC
 	end
 
 RocketHideout_B1F_EventScript_ItemEscapeRope::
@@ -80,7 +129,4 @@ RocketHideout_B1F_Text_Grunt3Defeat:
 RocketHideout_B1F_Text_Grunt3PostBattle:
 	.string "SILPH SCOPE? Humph!\n"
 	.string "I don't know where it is.$"
-
-RocketHideout_B1F_Text_Grunt5Intro_Placeholder:
-	.string "Are you lost, you little mouse?$"
 @ END ditto:import_frlg_events

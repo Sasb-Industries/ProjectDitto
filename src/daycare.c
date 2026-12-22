@@ -345,6 +345,63 @@ u8 GetNumLevelsGainedFromDaycare(void)
     return 0;
 }
 
+// Project Ditto: Route 5's one-Pokémon Day-Care (FireRed's). It shares the shared Day-Care's
+// rules for experience, moves and the fee. The script refuses a Pokémon holding mail first.
+static void GetRoute5DaycareMon(struct DaycareMon *daycareMon)
+{
+    memset(daycareMon, 0, sizeof(*daycareMon));
+    daycareMon->mon = gSaveBlock1Ptr->route5Daycare.mon;
+    daycareMon->steps = gSaveBlock1Ptr->route5Daycare.steps;
+}
+
+bool8 IsSelectedMonHoldingMail(void)
+{
+    return MonHasMail(&gPlayerParty[gSpecialVar_0x8004]);
+}
+
+bool8 IsThereMonInRoute5Daycare(void)
+{
+    return GetBoxMonData(&gSaveBlock1Ptr->route5Daycare.mon, MON_DATA_SPECIES) != SPECIES_NONE;
+}
+
+void PutMonInRoute5Daycare(void)
+{
+    struct DaycareMon daycareMon;
+
+    memset(&daycareMon, 0, sizeof(daycareMon));
+    StorePokemonInDaycare(&gPlayerParty[gSpecialVar_0x8004], &daycareMon);
+    gSaveBlock1Ptr->route5Daycare.mon = daycareMon.mon;
+    gSaveBlock1Ptr->route5Daycare.steps = 0;
+}
+
+u8 GetNumLevelsGainedForRoute5DaycareMon(void)
+{
+    struct DaycareMon daycareMon;
+
+    GetRoute5DaycareMon(&daycareMon);
+    return GetNumLevelsGainedForDaycareMon(&daycareMon);
+}
+
+void GetCostToWithdrawRoute5DaycareMon(void)
+{
+    struct DaycareMon daycareMon;
+
+    GetRoute5DaycareMon(&daycareMon);
+    gSpecialVar_0x8005 = PrepareDaycareCostStringForSelectedMon(&daycareMon);
+}
+
+u16 TakePokemonFromRoute5Daycare(void)
+{
+    struct DaycareMon daycareMon;
+    u16 species;
+
+    GetRoute5DaycareMon(&daycareMon);
+    species = TakeSelectedPokemonFromDaycare(&daycareMon);
+    ZeroBoxMonData(&gSaveBlock1Ptr->route5Daycare.mon);
+    gSaveBlock1Ptr->route5Daycare.steps = 0;
+    return species;
+}
+
 static void ClearDaycareMonMail(struct DaycareMail *mail)
 {
     s32 i;
@@ -682,7 +739,7 @@ static void BuildEggMoveset(struct Pokemon *egg, struct BoxPokemon *father, stru
         {
             for (j = 0; j < NUM_TECHNICAL_MACHINES + NUM_HIDDEN_MACHINES; j++)
             {
-                if (sHatchedEggFatherMoves[i] == ItemIdToBattleMoveId(ITEM_TM01 + j) && CanMonLearnTMHM(egg, j))
+                if (sHatchedEggFatherMoves[i] == ItemIdToBattleMoveId(TMHM_INDEX_TO_ITEM(j)) && CanMonLearnTMHM(egg, j))
                 {
                     if (GiveMoveToMon(egg, sHatchedEggFatherMoves[i]) == MON_HAS_MAX_MOVES)
                         DeleteFirstMoveAndGiveMoveToMon(egg, sHatchedEggFatherMoves[i]);
@@ -885,6 +942,10 @@ static bool8 TryProduceOrHatchEgg(struct DayCare *daycare)
         if (GetBoxMonData(&daycare->mons[i].mon, MON_DATA_SANITY_HAS_SPECIES))
             daycare->mons[i].steps++, validEggs++;
     }
+
+    // Project Ditto: Route 5's Day-Care counts the same steps
+    if (GetBoxMonData(&gSaveBlock1Ptr->route5Daycare.mon, MON_DATA_SANITY_HAS_SPECIES))
+        gSaveBlock1Ptr->route5Daycare.steps++;
 
     // Check if an egg should be produced
     if (daycare->offspringPersonality == 0 && validEggs == DAYCARE_MON_COUNT && (daycare->mons[1].steps & 0xFF) == 0xFF)
@@ -1295,4 +1356,63 @@ void ChooseSendDaycareMon(void)
 {
     ChooseMonForDaycare();
     gMain.savedCallback = CB2_ReturnToField;
+}
+
+// Project Ditto: the Day-Care man's ODD EGG on Route 34 (Crystal's engine/events/odd_egg.asm).
+// Crystal picks one of seven babies by these percentages (normal, then shiny); the egg takes 20 egg
+// cycles to hatch and is an ordinary egg of the player's. Crystal's special moves are not kept (no
+// Gen 2 moves): the baby has its level-5 moves. A shiny one is made by choosing the personality's
+// high half so that it XORs with the trainer id to under 8. VAR_RESULT: 1 if the egg was given, 0 if
+// the party was full.
+static const struct { u16 species; u8 normalPercent; u8 shinyPercent; } sOddEggs[] =
+{
+    { SPECIES_PICHU,     8, 1 },
+    { SPECIES_CLEFFA,   16, 3 },
+    { SPECIES_IGGLYBUFF,16, 3 },
+    { SPECIES_SMOOCHUM, 14, 2 },
+    { SPECIES_MAGBY,    10, 2 },
+    { SPECIES_ELEKID,   12, 2 },
+    { SPECIES_TYROGUE,  10, 1 },
+};
+
+void GiveOddEgg(void)
+{
+    struct Pokemon egg;
+    u32 roll = Random() % 100;
+    u32 acc = 0, i, personality = 0;
+    bool8 shiny = FALSE;
+    u16 species = sOddEggs[0].species;
+    u16 ball = ITEM_POKE_BALL;
+    u8 metLevel = 0, language = LANGUAGE_JAPANESE, isEgg = TRUE, cycles = 20;
+
+    for (i = 0; i < ARRAY_COUNT(sOddEggs); i++)
+    {
+        acc += sOddEggs[i].normalPercent;
+        if (roll < acc) { species = sOddEggs[i].species; break; }
+        acc += sOddEggs[i].shinyPercent;
+        if (roll < acc) { species = sOddEggs[i].species; shiny = TRUE; break; }
+    }
+
+    if (CalculatePlayerPartyCount() >= PARTY_SIZE)
+    {
+        gSpecialVar_Result = 0;
+        return;
+    }
+
+    if (shiny)
+    {
+        u16 lo = Random();
+        u32 otId = T1_READ_32(gSaveBlock2Ptr->playerTrainerId);
+        u16 trainerXor = (otId >> 16) ^ (otId & 0xFFFF);
+        personality = ((u32)(trainerXor ^ lo ^ (Random() & 7)) << 16) | lo;
+    }
+    CreateMon(&egg, species, EGG_HATCH_LEVEL, USE_RANDOM_IVS, shiny, personality, OT_ID_PLAYER_ID, 0);
+    SetMonData(&egg, MON_DATA_POKEBALL, &ball);
+    SetMonData(&egg, MON_DATA_NICKNAME, sJapaneseEggNickname);
+    SetMonData(&egg, MON_DATA_FRIENDSHIP, &cycles);
+    SetMonData(&egg, MON_DATA_MET_LEVEL, &metLevel);
+    SetMonData(&egg, MON_DATA_LANGUAGE, &language);
+    SetMonData(&egg, MON_DATA_IS_EGG, &isEgg);
+    GiveMonToPlayer(&egg);
+    gSpecialVar_Result = 1;
 }

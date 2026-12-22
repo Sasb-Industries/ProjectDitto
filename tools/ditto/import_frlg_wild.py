@@ -10,9 +10,8 @@ the maps, species and levels written.
 
 Rules (design calls already made; change them here, not by hand in the JSON):
 
-* Scope: land, water, rock-smash and fishing tables of every Kanto mainland map that has
-  them in FireRed (66 maps). The Sevii Islands are not imported yet, so their tables are
-  skipped. Map names follow tools/ditto/import_frlg.py (Kanto_SafariZone_North and
+* Scope: land, water, rock-smash and fishing tables of every Kanto mainland and Sevii
+  Islands map that has them in FireRed. Altering Cave uses its first table. Map names follow tools/ditto/import_frlg.py (Kanto_SafariZone_North and
   Kanto_VictoryRoad_1F are renamed there to avoid clashing with Hoenn).
 * Both versions: FireRed keeps separate FireRed and LeafGreen tables. They are merged so
   both games' exclusives appear in this single game. FireRed's table is the base. Each
@@ -36,6 +35,8 @@ Rules (design calls already made; change them here, not by hand in the JSON):
   or more slots the next one takes the middle form of a three-stage line; every
   higher-rate slot takes the most evolved form its minimum level allows. Species with
   one slot are unchanged. (Species in NEVER_EVOLVE are exempt: Magikarp stays Magikarp.)
+  Graveler, Machoke, Haunter and Kadabra evolve here only if tools/ditto/trade_evolutions.py's
+  may_evolve() says the family can be caught elsewhere.
   The evolved forms are the only species added beyond what FireRed and LeafGreen had on a
   map; no other Gen 2/3 placement happens here (that is a later design pass).
 * Only Gen 1-3 species constants that exist in this repo; anything else stops the import.
@@ -69,7 +70,9 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import import_frlg  # noqa: E402
 import kanto_levels  # noqa: E402
+from trade_evolutions import LEVEL_SOURCES, may_evolve, original_method  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[2]
 WILD_JSON = REPO / "src/data/wild_encounters.json"
@@ -99,7 +102,10 @@ def load_level_evolutions():
     evos = {}
     for m in re.finditer(r"\[(SPECIES_\w+)\]\s*=\s*\{(.*?)\},?\s*$", text, re.M | re.S):
         entries = re.findall(r"\{(EVO_\w+),\s*(\w+),\s*(SPECIES_\w+)\}", m.group(2))
-        level = [(int(p), t) for kind, p, t in entries if kind == "EVO_LEVEL"]
+        # Project Ditto: the four that now evolve by level are used only where may_evolve() allows
+        level = [(int(p), t) for kind, p, t in entries
+                 if original_method(m.group(1), kind, p)[0] == "EVO_LEVEL"
+                 or (m.group(1) in LEVEL_SOURCES and kind == "EVO_LEVEL")]
         others = [kind for kind, _, _ in entries if kind.startswith("EVO_LEVEL_")]
         if len(level) == 1 and not others:
             evos[m.group(1)] = level[0]
@@ -171,13 +177,13 @@ def merge_versions(fr, lg, rates, groups, turn, log):
 NEVER_EVOLVE = {"SPECIES_MAGIKARP"}
 
 
-def evolve(mons, rates, groups, evos):
+def evolve(mons, rates, groups, evos, map_id):
     """Apply the evolution rule (see the module docstring) to already-levelled slots."""
     out = [dict(m) for m in mons]
 
     def line(species, level):
         chain = [species]
-        while chain[-1] in evos and evos[chain[-1]][0] <= level:
+        while chain[-1] in evos and evos[chain[-1]][0] <= level and may_evolve(chain[-1], map_id):
             chain.append(evos[chain[-1]][1])
         return chain
 
@@ -222,7 +228,9 @@ def build(frlg):
     fr_group = fr_json["wild_encounter_groups"][0]
     em_group = next(g for g in em_json["wild_encounter_groups"] if g["label"] == "gWildMonHeaders")
     fields = {f["type"]: f for f in fr_group["fields"]}
-    if fr_group["fields"] != em_group["fields"]:
+    # Project Ditto's optional time-of-day fields (Johto only) are not part of the comparison.
+    em_fields = [f for f in em_group["fields"] if f["type"] in fields]
+    if fr_group["fields"] != em_fields:
         raise SystemExit("FireRed's and Emerald's encounter slot layouts differ; the merge assumes they match")
     rates = {t: fields[t]["encounter_rates"] for t in TYPES}
 
@@ -237,9 +245,10 @@ def build(frlg):
         version = e["base_label"].rsplit("_", 1)[1]
         if e["map"] not in tables:
             order.append(e["map"])
-        tables.setdefault(e["map"], {})[version] = e
+        # Altering Cave has one table per Mystery Gift setting (cut); the first is used.
+        tables.setdefault(e["map"], {}).setdefault(version, e)
 
-    def run(turn_for):
+    def run(turn_for, order):
         entries, report, log = [], [], []
         seen_species, skipped = set(), []
         for fr_map in order:
@@ -274,7 +283,7 @@ def build(frlg):
                 for s in mons:
                     s["min_level"], s["max_level"] = kanto_levels.scale_range(
                         s["min_level"], s["max_level"], tlo, thi, *lo_hi)
-                mons = evolve(mons, rates[t], groups, evos)
+                mons = evolve(mons, rates[t], groups, evos, our_id[ours_name])
                 for s in mons:
                     if s["species"] not in species_ok:
                         raise SystemExit(f"{ours_name} {t}: {s['species']} is not a Gen 1-3 species in this repo")
@@ -290,6 +299,10 @@ def build(frlg):
 
     # Pass 1 finds the pairs of exclusives that cannot share a slot, and on which maps;
     # pass 2 lets those maps take turns (first map FireRed's species, next LeafGreen's, ...).
+    chosen, fr_maps, _, _ = import_frlg.choose_maps(frlg)
+    sevii_fr = import_frlg.sevii_names(chosen)
+    main_order = [m for m in order if fr_names[m] not in sevii_fr]
+    sevii_order = [m for m in order if fr_names[m] in sevii_fr]
     pairs = defaultdict(list)
 
     def record(map_name):
@@ -307,8 +320,18 @@ def build(frlg):
             return maps.index(map_name) % 2 == 1
         return turn
 
-    run(record)
-    entries, report, log, seen_species, skipped = run(alternate)
+    # The mainland and Sevii are settled separately, so Sevii maps never change the
+    # turns the mainland's maps take.
+    entries, report, log, seen_species, skipped = [], [], [], set(), []
+    for part in (main_order, sevii_order):
+        pairs.clear()
+        run(record, part)
+        e, r, l, seen, skip = run(alternate, part)
+        entries += e
+        report += r
+        log += l
+        seen_species |= seen
+        skipped += skip
     return em_json, em_group, entries, report, log, seen_species, skipped
 
 
@@ -323,8 +346,11 @@ def write(em_json, em_group, entries):
     old = body(em_group["encounters"])
     if old not in text:
         raise SystemExit("could not find gWildMonHeaders' encounter list in the expected layout")
-    keep = [e for e in em_group["encounters"] if not e["base_label"].startswith(LABEL_PREFIX)]
-    new = body(keep + entries)
+    # Johto's entries (import_crystal_wild.py) stay after Kanto's, so the two tools' run order does not matter.
+    rest = [e for e in em_group["encounters"] if not e["base_label"].startswith(LABEL_PREFIX)]
+    keep = [e for e in rest if not e["base_label"].startswith("gJohto_")]
+    johto = [e for e in rest if e["base_label"].startswith("gJohto_")]
+    new = body(keep + entries + johto)
     text = text.replace(old, new, 1)
     json.loads(text)  # still valid
     WILD_JSON.write_text(text)

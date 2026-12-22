@@ -1,9 +1,26 @@
+@ Project Ditto: Pokemon Mansion B1F. FireRed's OnLoad redraws this floor's barriers when the
+@ switch is on; the statue is FireRed's.
+PokemonMansion_B1F_MapScripts::
+	map_script MAP_SCRIPT_ON_LOAD, PokemonMansion_B1F_OnLoad
+	.byte 0
+
+PokemonMansion_B1F_OnLoad::
+	call_if_set FLAG_KANTO_STORY_MANSION_SWITCH_STATE, PokemonMansion_EventScript_PressSwitch_B1F
+	end
+
+PokemonMansion_B1F_EventScript_Statue::
+	lockall
+	setvar VAR_0x8004, 3
+	call PokemonMansion_EventScript_SecretSwitch
+	playse SE_UNLOCK
+	special DrawWholeMapView
+	waitse
+	releaseall
+	end
+
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for PokemonMansion_B1F, translated by tools/ditto/import_frlg_events.py.
 @ FireRed map scripts not ported (story state): MAP_SCRIPT_ON_LOAD PokemonMansion_B1F_OnLoad
-
-PokemonMansion_B1F_MapScripts::
-	.byte 0
 
 PokemonMansion_B1F_EventScript_ItemTM22::
 	finditem ITEM_TM22
@@ -35,11 +52,6 @@ PokemonMansion_B1F_EventScript_DiarySep1st::
 	msgbox PokemonMansion_B1F_Text_MewtwoIsFarTooPowerful, MSGBOX_SIGN
 	end
 
-@ Project Ditto placeholder: needs hand script (changes the map: special DrawWholeMapView; FireRed PokemonMansion_B1F_EventScript_Statue)
-PokemonMansion_B1F_EventScript_Statue::
-	msgbox PokemonMansion_B1F_PokemonMansion_Text_PressSecretSwitch_Placeholder, MSGBOX_SIGN
-	end
-
 PokemonMansion_B1F_Text_LewisIntro:
 	.string "Uh-oh…\n"
 	.string "Where am I now?$"
@@ -67,7 +79,4 @@ PokemonMansion_B1F_Text_MewtwoIsFarTooPowerful:
 	.string "MEWTWO is far too powerful.\p"
 	.string "We have failed to curb its vicious\n"
 	.string "tendencies…$"
-
-PokemonMansion_B1F_PokemonMansion_Text_PressSecretSwitch_Placeholder:
-	.string "A secret switch!$"
 @ END ditto:import_frlg_events

@@ -2,6 +2,7 @@
 -- through the real doors, arriving in control and coming back out at the same door.
 test(function()
     newgame()
+    setvar(C.VAR_JOHTO_A1_PROGRESS, 7) -- Elm's lab greets a player who has not met him (area 1)
     doortrip("newbark_lab", C.MAP_NEW_BARK_TOWN, 6, 3, C.MAP_ELMS_LAB)
     doortrip("newbark_house", C.MAP_NEW_BARK_TOWN, 13, 5, C.MAP_PLAYERS_HOUSE_1F, true)
     doortrip("violet_gym", C.MAP_VIOLET_CITY, 18, 17, C.MAP_VIOLET_GYM)
@@ -10,7 +11,10 @@ test(function()
     doortrip("azalea_pc", C.MAP_AZALEA_TOWN, 15, 9, C.MAP_AZALEA_POKECENTER_1F, true)
     doortrip("goldenrod_gym", C.MAP_GOLDENROD_CITY, 24, 7, C.MAP_GOLDENROD_GYM)
     doortrip("goldenrod_pc", C.MAP_GOLDENROD_CITY, 15, 27, C.MAP_GOLDENROD_POKECENTER_1F, true)
+    -- area 4: Ecruteak Gym throws the player out until the Burned Tower beasts are released
+    setflag(C.FLAG_JOHTO_STORY_BEASTS_RELEASED)
     doortrip("ecruteak_gym", C.MAP_ECRUTEAK_CITY, 6, 27, C.MAP_ECRUTEAK_GYM)
+    setflag(C.FLAG_JOHTO_STORY_BILL_SCENE_DONE) -- area 4: Bill's first-visit scene (ja4_bill)
     doortrip("ecruteak_pc", C.MAP_ECRUTEAK_CITY, 23, 27, C.MAP_ECRUTEAK_POKECENTER_1F, true)
     doortrip("olivine_gym", C.MAP_OLIVINE_CITY, 10, 11, C.MAP_OLIVINE_GYM)
     doortrip("olivine_pc", C.MAP_OLIVINE_CITY, 13, 21, C.MAP_OLIVINE_POKECENTER_1F, true)

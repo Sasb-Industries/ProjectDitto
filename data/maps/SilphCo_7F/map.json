@@ -204,7 +204,26 @@
       "dest_warp_id": "0"
     }
   ],
-  "coord_events": [],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 2,
+      "y": 4,
+      "elevation": 3,
+      "var": "VAR_KANTO_STORY_SILPH_7F_RIVAL",
+      "var_value": "0",
+      "script": "SilphCo_7F_EventScript_RivalTriggerTop"
+    },
+    {
+      "type": "trigger",
+      "x": 2,
+      "y": 5,
+      "elevation": 3,
+      "var": "VAR_KANTO_STORY_SILPH_7F_RIVAL",
+      "var_value": "0",
+      "script": "SilphCo_7F_EventScript_RivalTriggerBottom"
+    }
+  ],
   "bg_events": [
     {
       "type": "sign",

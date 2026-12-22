@@ -1,6 +1,8 @@
 #include "global.h"
+#include "ditto_bug_contest.h"
 #include "berry.h"
 #include "battle.h"
+#include "ditto_ghost.h"
 #include "battle_message.h"
 #include "battle_anim.h"
 #include "battle_ai_script_commands.h"
@@ -52,6 +54,7 @@
 #include "constants/rgb.h"
 #include "constants/songs.h"
 #include "constants/trainers.h"
+#include "ditto_balls.h"
 
 extern const u8 *const gBattleScriptsForMoveEffects[];
 
@@ -1088,6 +1091,7 @@ static bool8 AccuracyCalcHelper(u16 move)
     gHitMarker &= ~HITMARKER_IGNORE_UNDERWATER;
 
     if ((WEATHER_HAS_EFFECT && (gBattleWeather & B_WEATHER_RAIN) && gBattleMoves[move].effect == EFFECT_THUNDER)
+     || (WEATHER_HAS_EFFECT && (gBattleWeather & B_WEATHER_HAIL) && move == MOVE_BLIZZARD)
      || (gBattleMoves[move].effect == EFFECT_ALWAYS_HIT || gBattleMoves[move].effect == EFFECT_VITAL_THROW))
     {
         JumpIfMoveFailed(7, move);
@@ -4011,7 +4015,8 @@ static void Cmd_playanimation(void)
 
     if (gBattlescriptCurrInstr[2] == B_ANIM_STATS_CHANGE
      || gBattlescriptCurrInstr[2] == B_ANIM_SNATCH_MOVE
-     || gBattlescriptCurrInstr[2] == B_ANIM_SUBSTITUTE_FADE)
+     || gBattlescriptCurrInstr[2] == B_ANIM_SUBSTITUTE_FADE
+     || gBattlescriptCurrInstr[2] == B_ANIM_SILPH_SCOPED)
     {
         BtlController_EmitBattleAnimation(B_COMM_TO_CONTROLLER, gBattlescriptCurrInstr[2], *argumentPtr);
         MarkBattlerForControllerExec(gActiveBattler);
@@ -7196,6 +7201,13 @@ static void Cmd_forcerandomswitch(void)
     s32 validMons = 0;
     s32 minNeeded;
 
+    // Project Ditto: ROAR and WHIRLWIND fail in the Tin Tower Suicune battle (Crystal).
+    if (gDittoNoEscapeBattle)
+    {
+        gBattlescriptCurrInstr = T1_READ_PTR(gBattlescriptCurrInstr + 1);
+        return;
+    }
+
     if ((gBattleTypeFlags & BATTLE_TYPE_TRAINER))
     {
         if (GetBattlerSide(gBattlerTarget) == B_SIDE_PLAYER)
@@ -7602,6 +7614,13 @@ static void Cmd_setsandstorm(void)
 
 static void Cmd_weatherdamage(void)
 {
+    // Project Ditto: weather does not hurt an unidentified GHOST.
+    if (IS_DITTO_GHOST_WITHOUT_SCOPE() && GetBattlerSide(gBattlerAttacker) == B_SIDE_OPPONENT)
+    {
+        gBattleMoveDamage = 0;
+        gBattlescriptCurrInstr++;
+        return;
+    }
     if (WEATHER_HAS_EFFECT)
     {
         if (gBattleWeather & B_WEATHER_SANDSTORM)
@@ -9903,6 +9922,12 @@ static void Cmd_removelightscreenreflect(void)
     gBattlescriptCurrInstr++;
 }
 
+static void DittoSetCaughtMonBall(struct Pokemon *mon, u16 ball)
+{
+    SetMonData(mon, MON_DATA_POKEBALL, &ball);
+    DittoOnBallCatch(mon, ball);
+}
+
 static void Cmd_handleballthrow(void)
 {
     u8 ballMultiplier = 0;
@@ -9913,7 +9938,14 @@ static void Cmd_handleballthrow(void)
     gActiveBattler = gBattlerAttacker;
     gBattlerTarget = BATTLE_OPPOSITE(gBattlerAttacker);
 
-    if (gBattleTypeFlags & BATTLE_TYPE_TRAINER)
+    if (IS_DITTO_GHOST_BATTLE())
+    {
+        // Project Ditto: the GHOST (and the Marowak ghost, even unmasked) dodges the BALL.
+        BtlController_EmitBallThrowAnim(B_COMM_TO_CONTROLLER, BALL_GHOST_DODGE);
+        MarkBattlerForControllerExec(gActiveBattler);
+        gBattlescriptCurrInstr = BattleScript_GhostBallDodge;
+    }
+    else if (gBattleTypeFlags & BATTLE_TYPE_TRAINER)
     {
         BtlController_EmitBallThrowAnim(B_COMM_TO_CONTROLLER, BALL_TRAINER_BLOCK);
         MarkBattlerForControllerExec(gActiveBattler);
@@ -9930,12 +9962,18 @@ static void Cmd_handleballthrow(void)
         u32 odds;
         u8 catchRate;
 
-        if (gLastUsedItem == ITEM_SAFARI_BALL)
+        if (gLastUsedItem == ITEM_SAFARI_BALL && !gDittoBugContestBattle)
             catchRate = gBattleStruct->safariCatchFactor * 1275 / 100;
         else
             catchRate = gSpeciesInfo[gBattleMons[gBattlerTarget].species].catchRate;
 
-        if (gLastUsedItem > ITEM_SAFARI_BALL)
+        catchRate = DittoAdjustCatchRateForBall(gLastUsedItem, catchRate);
+
+        if (IS_JOHTO_BALL_ITEM(gLastUsedItem))
+        {
+            ballMultiplier = DittoGetJohtoBallMultiplier(gLastUsedItem);
+        }
+        else if (gLastUsedItem > ITEM_SAFARI_BALL)
         {
             switch (gLastUsedItem)
             {
@@ -9980,6 +10018,10 @@ static void Cmd_handleballthrow(void)
                 break;
             }
         }
+        else if (gLastUsedItem == ITEM_SAFARI_BALL && gDittoBugContestBattle)
+        {
+            ballMultiplier = 15; // Project Ditto: a PARK BALL is as good as a GREAT BALL (Crystal's ParkBallMultiplier)
+        }
         else
         {
             ballMultiplier = sBallCatchBonuses[gLastUsedItem - ITEM_ULTRA_BALL];
@@ -10000,7 +10042,7 @@ static void Cmd_handleballthrow(void)
             {
                 gBattleResults.usedMasterBall = TRUE;
             }
-            else
+            else if (gLastUsedItem <= LAST_BALL) // Kurt's balls are not counted in the battle results
             {
                 if (gBattleResults.catchAttempts[gLastUsedItem - ITEM_ULTRA_BALL] < 255)
                     gBattleResults.catchAttempts[gLastUsedItem - ITEM_ULTRA_BALL]++;
@@ -10012,7 +10054,7 @@ static void Cmd_handleballthrow(void)
             BtlController_EmitBallThrowAnim(B_COMM_TO_CONTROLLER, BALL_3_SHAKES_SUCCESS);
             MarkBattlerForControllerExec(gActiveBattler);
             gBattlescriptCurrInstr = BattleScript_SuccessBallThrow;
-            SetMonData(&gEnemyParty[gBattlerPartyIndexes[gBattlerTarget]], MON_DATA_POKEBALL, &gLastUsedItem);
+            DittoSetCaughtMonBall(&gEnemyParty[gBattlerPartyIndexes[gBattlerTarget]], gLastUsedItem);
 
             if (CalculatePlayerPartyCount() == PARTY_SIZE)
                 gBattleCommunication[MULTISTRING_CHOOSER] = 0;
@@ -10037,7 +10079,7 @@ static void Cmd_handleballthrow(void)
             if (shakes == BALL_3_SHAKES_SUCCESS) // mon caught, copy of the code above
             {
                 gBattlescriptCurrInstr = BattleScript_SuccessBallThrow;
-                SetMonData(&gEnemyParty[gBattlerPartyIndexes[gBattlerTarget]], MON_DATA_POKEBALL, &gLastUsedItem);
+                DittoSetCaughtMonBall(&gEnemyParty[gBattlerPartyIndexes[gBattlerTarget]], gLastUsedItem);
 
                 if (CalculatePlayerPartyCount() == PARTY_SIZE)
                     gBattleCommunication[MULTISTRING_CHOOSER] = 0;
@@ -10055,6 +10097,15 @@ static void Cmd_handleballthrow(void)
 
 static void Cmd_givecaughtmon(void)
 {
+    if (gDittoBugContestBattle)
+    {
+        // Project Ditto: a contest catch is filed by the script after the battle, not given.
+        gBattleResults.caughtMonSpecies = GetMonData(&gEnemyParty[0], MON_DATA_SPECIES, NULL);
+        GetMonData(&gEnemyParty[0], MON_DATA_NICKNAME, gBattleResults.caughtMonNick);
+        gBattleResults.caughtMonBall = GetMonData(&gEnemyParty[0], MON_DATA_POKEBALL, NULL);
+        gBattlescriptCurrInstr++;
+        return;
+    }
     if (GiveMonToPlayer(&gEnemyParty[gBattlerPartyIndexes[BATTLE_OPPOSITE(gBattlerAttacker)]]) != MON_GIVEN_TO_PARTY)
     {
         if (!ShouldShowBoxWasFullMessage())

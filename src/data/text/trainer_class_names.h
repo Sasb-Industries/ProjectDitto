@@ -86,4 +86,16 @@ const u8 gTrainerClassNames[][13] = {
     [TRAINER_CLASS_KANTO_CRUSH_GIRL] = _("CRUSH GIRL"),
     [TRAINER_CLASS_KANTO_PAINTER] = _("PAINTER"),
     // END ditto:import_frlg_trainers:names
+    // BEGIN ditto:import_crystal_trainers:names (generated, do not edit by hand)
+    [TRAINER_CLASS_JOHTO_SKIER] = _("SKIER"),
+    [TRAINER_CLASS_JOHTO_TEACHER] = _("TEACHER"),
+    [TRAINER_CLASS_JOHTO_EXECUTIVE] = _("EXECUTIVE"),
+    [TRAINER_CLASS_JOHTO_SAGE] = _("SAGE"),
+    [TRAINER_CLASS_JOHTO_MEDIUM] = _("MEDIUM"),
+    [TRAINER_CLASS_JOHTO_BOARDER] = _("BOARDER"),
+    [TRAINER_CLASS_JOHTO_KIMONO_GIRL] = _("KIMONO GIRL"),
+    [TRAINER_CLASS_JOHTO_RED] = _("{PKMN} TRAINER"),
+    [TRAINER_CLASS_JOHTO_OFFICER] = _("OFFICER"),
+    [TRAINER_CLASS_JOHTO_MYSTICALMAN] = _("MYSTICALMAN"),
+    // END ditto:import_crystal_trainers:names
 };

@@ -757,6 +757,9 @@
 		.4byte \pointer2 @ text
 		.4byte \pointer3 @ text
 		.4byte \pointer4 @ event script
+	.elseif \type == TRAINER_BATTLE_EARLY_RIVAL
+		.4byte \pointer1 @ text
+		.4byte \pointer2 @ text
 	.elseif \type == TRAINER_BATTLE_REMATCH_DOUBLE
 		.4byte \pointer1 @ text
 		.4byte \pointer2 @ text
@@ -818,6 +821,12 @@
 	.endm
 
 	@ Starts a trainer battle, skipping intro text. Takes a trainer and loss text
+	@ Project Ditto: FireRed's early rival battle. flags is RIVAL_BATTLE_HEAL_AFTER or 0 (lose = whiteout).
+	@ defeat_text is shown when the player wins, victory_text when the rival wins.
+	.macro trainerbattle_earlyrival trainer:req, flags:req, defeat_text:req, victory_text:req
+	trainerbattle TRAINER_BATTLE_EARLY_RIVAL, \trainer, \flags, \defeat_text, \victory_text
+	.endm
+
 	.macro trainerbattle_no_intro trainer:req, lose_text:req
 	trainerbattle TRAINER_BATTLE_SINGLE_NO_INTRO_TEXT, \trainer, LOCALID_NONE, \lose_text
 	.endm
@@ -1999,4 +2008,20 @@
 	.macro applywaitmovement localId:req, movements:req, map
 	applymovement \localId, \movements, \map
 	waitmovement
+	.endm
+
+	@ Project Ditto: clock for scripts. Each puts its answer in VAR_RESULT.
+	@ gettimeofday: TIME_MORNING (4:00-9:59), TIME_DAY (10:00-17:59) or TIME_NIGHT (18:00-3:59).
+	.macro gettimeofday
+	special GetDittoTimeOfDay
+	.endm
+
+	@ getweekday: WEEKDAY_SUNDAY (0) ... WEEKDAY_SATURDAY (6), following the real calendar.
+	.macro getweekday
+	special GetDittoWeekday
+	.endm
+
+	@ gethour: 0-23.
+	.macro gethour
+	special GetDittoHour
 	.endm

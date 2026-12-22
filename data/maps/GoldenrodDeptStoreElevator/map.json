@@ -19,17 +19,26 @@
       "x": 1,
       "y": 3,
       "elevation": 0,
-      "dest_map": "MAP_GOLDENROD_DEPT_STORE_1F",
-      "dest_warp_id": "-2"
+      "dest_map": "MAP_DYNAMIC",
+      "dest_warp_id": "WARP_ID_DYNAMIC"
     },
     {
       "x": 2,
       "y": 3,
       "elevation": 0,
-      "dest_map": "MAP_GOLDENROD_DEPT_STORE_1F",
-      "dest_warp_id": "-2"
+      "dest_map": "MAP_DYNAMIC",
+      "dest_warp_id": "WARP_ID_DYNAMIC"
     }
   ],
   "coord_events": [],
-  "bg_events": []
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 3,
+      "y": 0,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "GoldenrodDeptStoreElevator_Script"
+    }
+  ]
 }
