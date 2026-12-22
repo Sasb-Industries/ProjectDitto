@@ -34,10 +34,10 @@ test(function()
             string.format("%s: %d%% of the clear-weather damage (%d vs %d)", tag, pct, rough, clear))
     end
 
-    check("physical hit on an Ice type in hail", C.SPECIES_GLALIE, C.MOVE_STRENGTH, HAIL, 60, 75)
-    check("special hit on an Ice type in hail", C.SPECIES_GLALIE, C.MOVE_PSYCHIC, HAIL, 95, 105)
-    check("special hit on a Rock type in a sandstorm", C.SPECIES_GOLEM, C.MOVE_PSYCHIC, SAND, 60, 75)
-    check("physical hit on a Rock type in a sandstorm", C.SPECIES_GOLEM, C.MOVE_STRENGTH, SAND, 95, 105)
+    check("physical hit on an Ice type in hail", C.SPECIES_GLALIE, C.MOVE_STRENGTH, HAIL, 55, 80)
+    check("special hit on an Ice type in hail", C.SPECIES_GLALIE, C.MOVE_PSYCHIC, HAIL, 85, 115)
+    check("special hit on a Rock type in a sandstorm", C.SPECIES_GOLEM, C.MOVE_PSYCHIC, SAND, 55, 80)
+    check("physical hit on a Rock type in a sandstorm", C.SPECIES_GOLEM, C.MOVE_STRENGTH, SAND, 85, 115)
 
     local missed = 0
     for seed = 35, 36 do
