@@ -31,3 +31,41 @@ function kmewBagCount(item)
     end
     return n
 end
+
+function kmewMew()
+    for _, o in ipairs(keObjects()) do
+        if o.gid == keGfx("MEW") then return o end
+    end
+    return nil
+end
+
+-- From the arrival at FARAWAY ISLAND's dock into the grass.
+function kmewToInterior()
+    expect(goany(22, 8), "up to the forest; " .. where())
+    pushwarp(KEY.UP)
+    expect(at(C.MAP_FARAWAY_ISLAND_INTERIOR), "in the forest; " .. where())
+    for _ = 1, 100 do if hascontrol() then break end wait(10) end
+    wait(30)
+end
+
+-- Plays Emerald's hide-and-seek until Mew's battle starts.
+function kmewChase(tag)
+    for try = 1, 80 do
+        if ktrInBattle() then return true end
+        local m = kmewMew()
+        if not m then return false end
+        local x, y = pos()
+        if math.abs(x - m.x) + math.abs(y - m.y) == 1 then
+            face(m.x > x and KEY.RIGHT or m.x < x and KEY.LEFT or m.y > y and KEY.DOWN or KEY.UP)
+            shot(tag .. "_found")
+            hold(KEY.A, 4)
+            for _ = 1, 100 do wait(10); if ktrInBattle() then return true end end
+        else
+            local d = ({{0, 1}, {-1, 0}, {1, 0}, {0, -1}})[try % 4 + 1]
+            if not go(m.x + d[1], m.y + d[2], {replans = 6}) then
+                step(({KEY.UP, KEY.LEFT, KEY.DOWN, KEY.RIGHT})[try % 4 + 1])
+            end
+        end
+    end
+    return ktrInBattle()
+end
