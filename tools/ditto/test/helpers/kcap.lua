@@ -29,7 +29,7 @@ function kcapFight(tag, level, turns)
             local n = emu:read16(counter)
             if n ~= last then
                 last = n
-                if shots < 3 then shots = shots + 1; wait(30); shot(tag .. "_disobeyed_" .. shots) end
+                if shots < 3 then shots = shots + 1; wait(100); shot(tag .. "_disobeyed_" .. shots) end
                 break
             end
         end
