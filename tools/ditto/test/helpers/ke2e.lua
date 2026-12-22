@@ -155,10 +155,10 @@ function ke2eAdvance(limit)
         end
         if ktrInBattle() and not inb then inb = true; ke2eBattles = (ke2eBattles or 0) + 1; if ke2eVerbose then local sp, lv = ktrEnemy(1); log("battle begins: " .. keMessage():sub(1, 80) .. " enemy species " .. tostring(sp) .. " lv " .. tostring(lv)) end end
         if ke2eVerbose and n % 10 == 0 then log("msg: " .. keMessage():sub(1, 100)) end
-        hold(KEY.A, 4); wait(16)
+        if not (ke2eHook and ke2eHook()) then hold(KEY.A, 4); wait(16) end
         n = n + 1
         if n % 100 == 0 then shot("ke2e_progress") end
-        if n > (limit or 600) then shot("ke2e_stuck_scene"); error("scene never ended; " .. where()) end
+        if n > (limit or ke2eAdvanceLimit or 600) then shot("ke2e_stuck_scene"); error("scene never ended; " .. where()) end
     end
     wait(20)
     if ke2eVerbose then log("advance end after " .. n .. " " .. where()) end

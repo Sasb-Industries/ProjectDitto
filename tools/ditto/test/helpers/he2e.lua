@@ -65,10 +65,67 @@ function he2eRun(limit)
         elseif ke2eControl() then
             wait(60)
             if ke2eControl() and not ka1InNaming() then return n end
-        else
+        elseif not (ke2eHook and ke2eHook()) then
             hold(KEY.A, 4); wait(16)
         end
         n = n + 1
         if n > (limit or 900) then shot("he2e_stuck"); error("scene never ended; " .. where()) end
     end
+end
+
+-- Test aid: writes move `move` into slot `m` (0-3) of party mon `i` (0-based), keeping the
+-- substruct checksum right (as ke2eHeal does). Used so a lone starter wins its fights; the
+-- real item/learnset path is not what this playthrough checks.
+local HE2E_ORDERS = {"GAEM","GAME","GEAM","GEMA","GMAE","GMEA","AGEM","AGME","AEGM","AEMG","AMGE","AMEG",
+                     "EGAM","EGMA","EAGM","EAMG","EMGA","EMAG","MGAE","MGEA","MAGE","MAEG","MEGA","MEAG"}
+function he2eSetMove(i, m, move)
+    local p = sym("gPlayerParty") + i * 100
+    local personality, otId = emu:read32(p), emu:read32(p + 4)
+    local key = personality ~ otId
+    local a = p + 0x20 + (HE2E_ORDERS[(personality % 24) + 1]:find("A", 1, true) - 1) * 12
+    local off = (m // 2) * 4
+    local old = emu:read32(a + off) ~ key
+    local shift = (m % 2) * 16
+    local new = (old & ~(0xFFFF << shift)) | (move << shift)
+    emu:write32(a + off, new ~ key)
+    local function sum16(x) return (x & 0xFFFF) + (x >> 16) end
+    emu:write16(p + 0x1C, (emu:read16(p + 0x1C) - sum16(old) + sum16(new)) & 0xFFFF)
+    ke2eHeal()
+end
+
+-- Errors if the player is back home without the test having walked there (a blackout).
+function he2eNotHome(what)
+    expect(map() ~= C.MAP_LITTLEROOT_TOWN_BRENDANS_HOUSE_2F, what .. ": no blackout")
+end
+
+-- Mr. Stone's Match Call tutorial after the first PokeNav: the scripted start menu must have POKeNAV
+-- chosen, then the player calls him. Set ke2eHook = he2ePokenavTutorial while leaving Devon.
+function he2ePokenavTutorial()
+    if ktrInBattle() or not menuopen() or not inscript("RustboroCity_EventScript_MatchCallTutorial") then return false end
+    he2eShot("2_pokenav_menu")
+    press(KEY.DOWN, 3, 20); press(KEY.A, 1, 120); he2eShot("2_pokenav_open")
+    for i = 1, 14 do press(KEY.A, 1, 60) end
+    he2eShot("2_pokenav_call")
+    for i = 1, 14 do
+        if overworld() then break end
+        press(KEY.B, 1, 80)
+    end
+    return true
+end
+
+-- Talks to a wandering NPC (by local id), following him until the conversation starts.
+function he2eChase(localId)
+    for _ = 1, 8 do
+        wait(20)
+        local x, y = ka1Object(localId)
+        if x and ke2eTalk(x, y) then return true end
+    end
+    return false
+end
+
+-- Briney's destination menu in Dewford starts on CANCEL: choose SLATEPORT (one up).
+function he2eBrineySlateport()
+    if not menuopen() or not inscript("DewfordTown_EventScript_Briney") then return false end
+    press(KEY.UP, 1, 20); press(KEY.A, 1, 60)
+    return true
 end
