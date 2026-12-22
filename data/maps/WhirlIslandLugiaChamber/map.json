@@ -25,7 +25,8 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "WhirlIslandLugiaChamber_Lugia",
-      "flag": "FLAG_JOHTO_HIDE_WHIRL_ISLAND_LUGIA_CHAMBER_LUGIA"
+      "flag": "FLAG_JOHTO_HIDE_WHIRL_ISLAND_LUGIA_CHAMBER_LUGIA",
+      "local_id": "LOCALID_LUGIA_CHAMBER_LUGIA"
     }
   ],
   "warp_events": [

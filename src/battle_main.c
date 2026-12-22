@@ -4036,6 +4036,13 @@ u8 IsRunningFromBattleImpossible(void)
 
     gPotentialItemEffectBattler = gActiveBattler;
 
+    // Project Ditto: nothing gets the player out of the Tin Tower Suicune battle (Crystal).
+    if (gDittoNoEscapeBattle && GetBattlerSide(gActiveBattler) == B_SIDE_PLAYER)
+    {
+        gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_CANT_ESCAPE;
+        return BATTLE_RUN_FORBIDDEN;
+    }
+
     if (holdEffect == HOLD_EFFECT_CAN_ALWAYS_RUN)
         return BATTLE_RUN_SUCCESS;
     if (gBattleTypeFlags & BATTLE_TYPE_LINK)
@@ -5228,6 +5235,7 @@ static void WaitForEvoSceneToFinish(void)
 
 static void ReturnFromBattleToOverworld(void)
 {
+    gDittoNoEscapeBattle = FALSE;
     gDittoGhostBattle = DITTO_GHOST_NONE;
     gDittoGhostRevealed = FALSE;
 

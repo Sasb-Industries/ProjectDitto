@@ -566,3 +566,4 @@ gSpecials::
 	def_special DittoGiveManiaShuckle @ Project Ditto: area 5, Mania's Shuckle
 	def_special DittoManiaCheckShuckle
 	def_special DittoPhotoStudio, waitstate=1 @ Project Ditto: area 5, Cianwood Photo Studio
+	def_special DittoStartSuicuneBattle, waitstate=1 @ Project Ditto: area 9, no escape

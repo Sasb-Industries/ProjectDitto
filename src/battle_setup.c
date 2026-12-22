@@ -98,6 +98,7 @@ static const u8 *GetIntroSpeechOfApproachingTrainer(void);
 static const u8 *GetTrainerCantBattleSpeech(void);
 
 EWRAM_DATA static u16 sTrainerBattleMode = 0;
+EWRAM_DATA bool8 gDittoNoEscapeBattle = FALSE; // Project Ditto: Crystal's BATTLETYPE_SUICUNE
 EWRAM_DATA static u16 sRivalBattleFlags = 0; // Project Ditto: TRAINER_BATTLE_EARLY_RIVAL (from FireRed)
 EWRAM_DATA u16 gTrainerBattleOpponent_A = 0;
 EWRAM_DATA u16 gTrainerBattleOpponent_B = 0;
@@ -404,6 +405,7 @@ static void CreateBattleStartTask(u8 transition, u16 song)
     // Project Ditto: only a ghost battle sets these again, right after this call.
     gDittoGhostBattle = DITTO_GHOST_NONE;
     gDittoGhostRevealed = FALSE;
+    gDittoNoEscapeBattle = FALSE; // only the Suicune special sets it, right after this call.
 }
 
 #undef tState
@@ -556,6 +558,15 @@ void BattleSetup_StartScriptedWildBattle(void)
     IncrementGameStat(GAME_STAT_WILD_BATTLES);
     IncrementDailyWildBattles();
     TryUpdateGymLeaderRematchFromWild();
+}
+
+// Project Ditto: Tin Tower's Suicune, as Crystal's BATTLETYPE_SUICUNE: the scripted wild battle with
+// Crystal's Suicune music, from which the player cannot run or be blown away.
+void DittoStartSuicuneBattle(void)
+{
+    BattleSetup_StartScriptedWildBattle();
+    gDittoNoEscapeBattle = TRUE;
+    PlayNewMapMusic(MUS_GSC_SUICUNE_BATTLE);
 }
 
 void BattleSetup_StartLatiBattle(void)

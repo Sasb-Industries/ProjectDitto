@@ -193,6 +193,11 @@
 // ---- Area 8: Ice Path, Blackthorn, Dragon's Den (flags 316-355, vars 56-58) ----
 
 // ---- Area 9: Tin Tower, Whirl Islands, the legendaries (flags 356-395, vars 59-61) ----
+#define FLAG_JOHTO_STORY_GOT_RAINBOW_WING        JOHTO_STORY_FLAG(356) // the Wise Trio's sage gave it; the Tin Tower stairs are open
+#define FLAG_JOHTO_STORY_FOUGHT_HO_OH            JOHTO_STORY_FLAG(357) // Crystal's EVENT_FOUGHT_HO_OH (gone, however the battle ended)
+#define FLAG_JOHTO_STORY_FOUGHT_LUGIA            JOHTO_STORY_FLAG(358) // Crystal's EVENT_FOUGHT_LUGIA (likewise)
+// Area 4's flag, set here by the Tin Tower battle. Same value and same definition as in area 4's slice.
+#define FLAG_JOHTO_STORY_FOUGHT_SUICUNE          JOHTO_STORY_FLAG(168)
 
 // ---- Postgame, reserved (flags 396-440) ----
 
