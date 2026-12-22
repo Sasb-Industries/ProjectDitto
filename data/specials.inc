@@ -581,3 +581,4 @@ gSpecials::
 	def_special DittoBugContestPrize
 	def_special DittoHaircut @ Project Ditto: area 7, the Underground's haircut brothers
 	def_special DittoLuckyNumber @ Project Ditto: area 7, the Radio Tower's Lucky Number Show
+	def_special DittoIsChosenMonFemale
