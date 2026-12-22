@@ -28,6 +28,7 @@ function khrRun(limit, yes)
             emu:write8(sym("gBattleMons") + 0x24, 30)
             local m = sym("gBattleMons")
             if emu:read16(m + 0x28) > 0 then emu:write16(m + 0x28, emu:read16(m + 0x2C)) end -- and healthy
+            emu:write32(m + 0x50, emu:read32(m + 0x50) & 0x7FFFFFFF) -- no Torment: it only ever picks move 1
             hold(KEY.A, 4); wait(14)
             calm = 0
         else
