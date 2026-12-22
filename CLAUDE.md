@@ -91,7 +91,9 @@ Our own tooling goes in `tools/ditto/` and is written in Python (needs Pillow).
 
 `tools/ditto/test/` holds the in-game tests.
 
-Still planned: a FireRed-to-Emerald retiler and a checker that every one of the 386 species has an obtainable source.
+- `check_dex.py` lists where each of the 386 species can be obtained (`--missing`, `--species NAME`, `--self-check`). It follows warps and connections only and ignores gates, badges and flags. Re-run it after merging content: `python3 tools/ditto/check_dex.py --markdown > docs/ditto/dex_coverage.md`.
+
+Still planned: a FireRed-to-Emerald retiler.
 
 ## Kanto
 
