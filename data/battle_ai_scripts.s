@@ -102,6 +102,12 @@ AI_CheckBadMove_CheckSoundproof:
 	if_move MOVE_METAL_SOUND, Score_Minus10
 	if_move MOVE_GRASS_WHISTLE, Score_Minus10
 AI_CheckBadMove_CheckEffect:
+	if_effect EFFECT_RESTORE_HP, AI_CBM_Heal
+	if_effect EFFECT_SOFTBOILED, AI_CBM_Heal
+	if_effect EFFECT_MORNING_SUN, AI_CBM_Heal
+	if_effect EFFECT_SYNTHESIS, AI_CBM_Heal
+	if_effect EFFECT_MOONLIGHT, AI_CBM_Heal
+	if_effect EFFECT_REST, AI_CBM_Heal
 	if_effect EFFECT_SLEEP, AI_CBM_Sleep
 	if_effect EFFECT_EXPLOSION, AI_CBM_Explosion
 	if_effect EFFECT_DREAM_EATER, AI_CBM_DreamEater
@@ -211,6 +217,12 @@ AI_CheckBadMove_CheckEffect:
 	if_effect EFFECT_WATER_SPORT, AI_CBM_WaterSport
 	if_effect EFFECT_CALM_MIND, AI_CBM_CalmMind
 	if_effect EFFECT_DRAGON_DANCE, AI_CBM_DragonDance
+	end
+
+@ Healing fails at full HP and is nearly wasted close to it.
+AI_CBM_Heal:
+	if_hp_equal AI_USER, 100, Score_Minus10
+	if_hp_more_than AI_USER, 85, Score_Minus8
 	end
 
 AI_CBM_Sleep:
@@ -1324,8 +1336,7 @@ AI_CV_HealWeather_ScoreDown2:
 AI_CV_Heal:
 	if_hp_equal AI_USER, 100, AI_CV_Heal3
 	if_target_faster AI_CV_Heal4
-	score -8
-	goto AI_CV_Heal_End
+	goto AI_CV_Heal2
 
 AI_CV_Heal2:
 	if_hp_less_than AI_USER, 50, AI_CV_Heal5
