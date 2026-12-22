@@ -115,7 +115,9 @@ BurnedTowerB1F_ReleaseTheBeasts::
 	waitse
 	setflag FLAG_JOHTO_HIDE_BURNED_TOWER_B1F_BEASTS_1
 	setflag FLAG_JOHTO_HIDE_BURNED_TOWER_B1F_BEASTS_2
-	fadedefaultbgm
+	@ fadeoutbgm only pauses the song, and the default song is the one already current, so fadedefaultbgm
+	@ would leave it paused: the next map with other music then waits for a fade that never ends (black screen)
+	fadeinbgm 4
 	setvar VAR_JOHTO_RELEASE_SCENE, 1
 	setvar VAR_JOHTO_GYM_SCENE, 1
 	setflag FLAG_JOHTO_STORY_BEASTS_RELEASED
