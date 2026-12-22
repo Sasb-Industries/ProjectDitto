@@ -1633,6 +1633,16 @@ static const u8 sTM61Desc[] = _(
     "may fail if used\n"
     "in succession.");
 
+static const u8 sTM62Desc[] = _(
+    "A powerful flash\n"
+    "of light that\n"
+    "damages the foes.");
+
+static const u8 sTM63Desc[] = _(
+    "A rough attack\n"
+    "that may lower\n"
+    "ATTACK.");
+
 static const u8 sSquirtBottleDesc[] = _(
     "A bottle used for\n"
     "watering plants.");

@@ -904,7 +904,7 @@ struct SaveBlock1
     /*0x6E8*/ struct ItemSlot bagPocket_TMHM[BAG_TMHM_COUNT];
     /*0x7F8*/ struct ItemSlot bagPocket_Berries[BAG_BERRIES_COUNT];
     // Project Ditto: the key item, ball and TM/HM pockets grew by 100 bytes in all, so the offset
-    // comments after this line are 0x78 too low (they are comments only; the compiler lays it out).
+    // comments after this line are 0x80 too low (they are comments only; the compiler lays it out).
     /*0x848*/ struct Pokeblock pokeblocks[POKEBLOCKS_COUNT];
     /*0x9BC*/ u16 berryBlenderRecords[3];
     /*0x9C8*/ u16 trainerRematchStepCounter;

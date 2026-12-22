@@ -1,4 +1,4 @@
-@ Project Ditto: one shop sells each TM (design.md, "TMs"): CURSE is sold here.
+@ Project Ditto: one shop sells each TM (design.md, "TMs"): CURSE and DAZZLING GLEAM are sold here.
 EcruteakMart_ClerkScript::
 	lock
 	faceplayer
@@ -23,6 +23,7 @@ EcruteakMart_DittoItems:
 	.2byte ITEM_REVIVE
 	.2byte ITEM_TM58
 	.2byte ITEM_TM22
+	.2byte ITEM_TM62
 	pokemartlistend
 
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)

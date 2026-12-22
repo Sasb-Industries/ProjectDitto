@@ -27,7 +27,7 @@ test(function()
     giveitem(C.ITEM_HM11, 1)
     local function check(when)
         for _, n in ipairs(all) do
-            local pocket = ((n[2] >= C.ITEM_TM51 and n[2] <= C.ITEM_TM56) or (n[2] >= C.ITEM_TM57 and n[2] <= C.ITEM_TM61)) and "tmhm" or nil
+            local pocket = ((n[2] >= C.ITEM_TM51 and n[2] <= C.ITEM_TM56) or (n[2] >= C.ITEM_TM57 and n[2] <= C.ITEM_TM63)) and "tmhm" or nil
             for _, p in ipairs({"tmhm", "key", "items", "balls"}) do
                 if kitmCount(p, n[2]) > 0 then pocket = p end
             end

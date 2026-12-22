@@ -6917,7 +6917,11 @@ static void Cmd_stockpiletohpheal(void)
 
 static void Cmd_negativedamage(void)
 {
-    gBattleMoveDamage = -(gHpDealt / 2);
+    // Project Ditto: Draining Kiss heals 3/4 (rounded to the nearest), the rest half.
+    if (gBattleMoves[gCurrentMove].effect == EFFECT_DRAIN_75)
+        gBattleMoveDamage = -((gHpDealt * 3 + 2) / 4);
+    else
+        gBattleMoveDamage = -(gHpDealt / 2);
     if (gBattleMoveDamage == 0)
         gBattleMoveDamage = -1;
 

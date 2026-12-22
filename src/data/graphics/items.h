@@ -625,6 +625,7 @@ const u32 gItemIconPalette_DragonTMHM[] = INCGFX_U32("graphics/items/icon_palett
 
 const u32 gItemIconPalette_WaterTMHM[] = INCGFX_U32("graphics/items/icon_palettes/water_tm_hm.pal", ".gbapal.lz");
 
+const u32 gItemIconPalette_FairyTMHM[] = INCGFX_U32("graphics/items/icon_palettes/fairy_tm_hm.pal", ".gbapal.lz");
 const u32 gItemIconPalette_PsychicTMHM[] = INCGFX_U32("graphics/items/icon_palettes/psychic_tm_hm.pal", ".gbapal.lz");
 
 const u32 gItemIconPalette_NormalTMHM[] = INCGFX_U32("graphics/items/icon_palettes/normal_tm_hm.pal", ".gbapal.lz");
