@@ -1,0 +1,70 @@
+-- END TO END, part 2 (Johto): from New Bark (part 1's end) over Route 29, Route 30 (now open)
+-- and Route 31 to Violet City: Sprout Tower, FALKNER and the ZEPHYRBADGE, the TOGEPI EGG in the
+-- POKéMON CENTER. No flag is set by hand. Ends on Route 32's north edge, ready for part 3.
+test(function()
+    je2eLoad(1)
+    expect(ke2eHere() == "NewBarkTown" and var(C.VAR_JOHTO_A1_PROGRESS) == 7, "part 1's end state")
+
+    -- ---- the roads, with nothing replaying ----
+    je2eTo("CherrygroveCity", 33, 6, "Route 29 to Cherrygrove")
+    je2eQuiet("SILVER's Cherrygrove scene stays done")
+    je2eTo("Route30", 5, 24, "the west road of Route 30 is open now")
+    expect(keObjectAt(5, 24) == nil, "Joey's battle is gone")
+    je2eShot("21_route30_open")
+    je2eTo("Route31", nil, nil, "on to Route 31")
+    je2eTo("VioletCity", 31, 26, "through the gatehouse into Violet City")
+    je2eShot("22_violet")
+
+    -- ---- Sprout Tower ----
+    je2eTo("SproutTower3F", 11, 10, "up Sprout Tower")
+    expect(ka1Object(7) ~= nil, "SILVER stands on 3F")
+    step(KEY.UP)
+    je2eScene("23_sprout_silver", "SILVER's scene")
+    expect(flag(C.FLAG_JOHTO_A1_SEEN_SPROUT_RIVAL) and ka1Object(7) == nil, "scene done and SILVER gone")
+    step(KEY.DOWN); step(KEY.UP)
+    je2eQuiet("the Sprout Tower scene does not replay")
+    expect(ke2eGo(10, 3), "to SAGE LI (" .. where() .. ")")
+    face(KEY.UP); interact()
+    je2eBattle("24_li_battle", "SAGE LI")
+    expect(ja1Count(C.ITEM_SPELL_TAG) == 1 and flag(C.FLAG_JOHTO_A1_GOT_FLASH_GIFT), "SAGE LI's SPELL TAG")
+    je2eShot("25_li_done")
+    face(KEY.UP); interact(); wait(40); ke2eRead()
+    expect(ja1Count(C.ITEM_SPELL_TAG) == 1, "no second tag")
+
+    -- ---- FALKNER ----
+    je2eTo("VioletGym", 5, 2, "out of the tower and into the gym")
+    face(KEY.UP); interact()
+    je2eBattle("26_falkner_battle", "FALKNER")
+    expect(flag(C.FLAG_BADGE_JOHTO_1_GET), "ZEPHYRBADGE")
+    expect(ja1Count(C.ITEM_TM51) == 1, "TM51")
+    je2eShot("27_badge")
+    face(KEY.UP); interact(); wait(40); ke2eRead()
+    expect(ja1Count(C.ITEM_TM51) == 1, "no second TM")
+    je2eTalk(7, 13, "28_guide", "the gym guide")
+
+    -- ---- the TOGEPI EGG ----
+    je2eTo("VioletPokecenter1F", 4, 5, "to the Pokemon Center")
+    expect(keObjectAt(4, 3) ~= nil, "ELM's aide is here now")
+    local before = ka1PartyCount()
+    expect(ke2eTalk(4, 3), "reached the aide (" .. where() .. ")")
+    wait(40); je2eShot("29_aide")
+    ke2eRead()
+    expect(flag(C.FLAG_JOHTO_A1_GOT_TOGEPI_EGG) and ka1PartyCount() == before + 1, "the EGG is in the party")
+    expect(keObjectAt(4, 3) == nil, "the aide has left")
+    je2eShot("30_egg")
+    -- the center heals, and leaving and coming back brings no second aide
+    expect(ke2eGo(3, 3), "to the counter")
+    face(KEY.UP); interact()
+    expect(not ke2eControl(), "the nurse answers")
+    wait(40); je2eShot("31_nurse"); ke2eRead()
+    je2eTo("VioletCity", nil, nil, "out of the Center")
+    je2eTo("VioletPokecenter1F", 4, 5, "and in again")
+    expect(keObjectAt(4, 3) == nil, "no second aide")
+    je2eTo("VioletCity", nil, nil, "out again")
+
+    -- ---- south to Route 32 ----
+    je2eTo("Route32", 9, 3, "south onto Route 32")
+    je2eQuiet("nothing stops the player at Route 32's edge")
+    je2eShot("32_route32")
+    je2eSave(2)
+end)
