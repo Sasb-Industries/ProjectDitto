@@ -21,10 +21,12 @@
 #include "sound.h"
 #include "sprite.h"
 #include "string_util.h"
+#include "strings.h"
 #include "task.h"
 #include "text.h"
 #include "window.h"
 #include "constants/abilities.h"
+#include "constants/battle.h"
 #include "constants/daycare.h"
 #include "constants/items.h"
 #include "constants/rgb.h"
@@ -216,6 +218,21 @@ static void TypeIcon(u32 type, u32 x, u32 y)
     BlitMenuInfoIcon(0, type + 1, x, y);
 }
 
+// Physical, special or status: a small box beside the type icon, lettered as on the summary screen.
+static void CategoryIcon(u32 category, u32 x, u32 y)
+{
+    static const u8 colors[] =
+    {
+        [MOVE_CATEGORY_PHYSICAL] = COL_RED,
+        [MOVE_CATEGORY_SPECIAL] = COL_NAVY,
+        [MOVE_CATEGORY_STATUS] = COL_GRAY,
+    };
+    const u8 *name = gMoveCategoryNames[category];
+
+    Rect(colors[category], x, y, 24, 12);
+    Print(FONT_SMALL, name, x + (24 - GetStringWidth(FONT_SMALL, name, 0)) / 2, y, COL_WHITE);
+}
+
 // ---- MOVES ----
 
 static void AddMove(u16 move, u16 key)
@@ -340,7 +357,7 @@ static void DrawMoveRow(u32 index, u32 y)
     }
     Print(FONT_NARROW, gMoveNames[move], 40, y, COL_DARK);
     TypeIcon(gBattleMoves[move].type, 128, y);
-    // Space to the right of the type is for the move's category (physical/special split).
+    CategoryIcon(gBattleMoves[move].category, 164, y);
 }
 
 static void DrawMoveDetail(u16 move)

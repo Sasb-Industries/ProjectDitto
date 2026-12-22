@@ -1,5 +1,6 @@
 -- The DATA pages opened with real presses for seven species: every move list, EVOLUTION,
--- TYPES, the list scrolled to both ends. Screenshots kdex_<name>_*.png.
+-- TYPES, the list scrolled to both ends. Screenshots kdex_<name>_*.png: each move row shows its type
+-- icon and, right of it, PHY, SPC or STA (Bulbasaur's TM list has all three).
 test(function()
     newgame()
     kmenNationalDex()
