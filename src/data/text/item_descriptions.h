@@ -756,8 +756,8 @@ static const u8 sChoiceBandDesc[] = _(
 // Project Ditto: NEW LINE for Sasha's review
 static const u8 sKingsRockDesc[] = _(
     "May cause flinching\n"
-    "when held. Makes\n"
-    "some POKéMON evolve.");
+    "when held. Some\n"
+    "POKéMON evolve.");
 
 static const u8 sSilverPowderDesc[] = _(
     "A hold item that\n"
@@ -819,8 +819,8 @@ static const u8 sScopeLensDesc[] = _(
 // Project Ditto: NEW LINE for Sasha's review
 static const u8 sMetalCoatDesc[] = _(
     "Boosts STEEL moves\n"
-    "when held. Makes\n"
-    "some POKéMON evolve.");
+    "when held. Some\n"
+    "POKéMON evolve.");
 
 static const u8 sLeftoversDesc[] = _(
     "A hold item that\n"
@@ -830,8 +830,8 @@ static const u8 sLeftoversDesc[] = _(
 // Project Ditto: NEW LINE for Sasha's review
 static const u8 sDragonScaleDesc[] = _(
     "A strange scale.\n"
-    "Makes some POKéMON\n"
-    "evolve.");
+    "Some POKéMON\n"
+    "evolve with it.");
 
 static const u8 sLightBallDesc[] = _(
     "A hold item that\n"
@@ -916,8 +916,8 @@ static const u8 sSilkScarfDesc[] = _(
 // Project Ditto: NEW LINE for Sasha's review
 static const u8 sUpGradeDesc[] = _(
     "A box by SILPH CO.\n"
-    "Makes some POKéMON\n"
-    "evolve.");
+    "Some POKéMON\n"
+    "evolve with it.");
 
 static const u8 sShellBellDesc[] = _(
     "A hold item that\n"
