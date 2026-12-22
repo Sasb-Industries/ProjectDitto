@@ -6,7 +6,7 @@
 local MAGIC = 0xD1770E57
 local MB = SYM.gDittoTest
 local CMD = {SET_FLAG=1, CLEAR_FLAG=2, SET_VAR=3, GIVE_ITEM=4, GIVE_MON=5, WARP=6, CLEAR_PARTY=7, GET_FLAG=8, GET_VAR=9, NEW_GAME=0xFF}
-KEY = {A=1, B=2, SELECT=4, START=8, RIGHT=16, LEFT=32, UP=64, DOWN=128}
+KEY = {A=1, B=2, SELECT=4, START=8, RIGHT=16, LEFT=32, UP=64, DOWN=128, R=256, L=512}
 local failures = 0
 
 function log(s) console:log("[ditto] " .. s) end
