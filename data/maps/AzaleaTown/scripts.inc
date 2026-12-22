@@ -197,6 +197,97 @@ AzaleaTown_Text_AzaleaTownSlowpokeText1:
 AzaleaTown_Text_AzaleaTownSlowpokeText2:
 	.string "…… ……Yawn?$"
 
+@ ---- Area 9: KURT brings the GS BALL back (Crystal's AzaleaTownCelebiScene). The trigger is below his door;
+@ stepping out of the door does not fire triggers here, so arriving at the door starts it too.
+.set AzaleaTown_Obj_Kurt, 12
+
+AzaleaTown_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, AzaleaTown_OnTransition
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, AzaleaTown_OnFrame
+	.byte 0
+
+AzaleaTown_OnTransition:
+	goto_if_ne VAR_JOHTO_CELEBI_CHAIN, 3, AzaleaTown_OnTransition_Done
+	getplayerxy VAR_TEMP_2, VAR_TEMP_3
+	goto_if_ne VAR_TEMP_2, 9, AzaleaTown_OnTransition_Done
+	goto_if_ne VAR_TEMP_3, 5, AzaleaTown_OnTransition_Done
+	setvar VAR_TEMP_1, 1
+AzaleaTown_OnTransition_Done:
+	end
+
+AzaleaTown_OnFrame:
+	map_script_2 VAR_TEMP_1, 1, AzaleaTown_KurtReturnsFromDoor
+	.2byte 0
+
+AzaleaTown_KurtReturnsFromDoor:
+	setvar VAR_TEMP_1, 0
+	goto AzaleaTown_KurtReturns
+	end
+
+AzaleaTown_KurtReturns::
+	lockall
+	applymovement OBJ_EVENT_ID_PLAYER, AzaleaTown_Movement_ToKurt
+	waitmovement 0
+	goto AzaleaTown_KurtReturnsTalk
+	end
+
+AzaleaTown_KurtReturnsTalk::
+	msgbox AzaleaTown_Text_KurtRestless, MSGBOX_DEFAULT
+	applymovement AzaleaTown_Obj_Kurt, Common_Movement_FaceRight
+	waitmovement 0
+	msgbox AzaleaTown_Text_KurtHereItIs, MSGBOX_DEFAULT
+	msgbox AzaleaTown_Text_KurtGoSee, MSGBOX_DEFAULT
+	checkitemspace ITEM_GS_BALL
+	goto_if_eq VAR_RESULT, FALSE, AzaleaTown_KurtReturnsNoRoom
+	giveitem ITEM_GS_BALL
+	setvar VAR_JOHTO_CELEBI_CHAIN, 4
+	clearflag FLAG_JOHTO_HIDE_ILEX_FOREST_LASS
+	setflag FLAG_JOHTO_HIDE_ROUTE_34_ILEX_FOREST_GATE_LASS
+	applymovement AzaleaTown_Obj_Kurt, Common_Movement_FaceLeft
+	waitmovement 0
+	releaseall
+	end
+
+AzaleaTown_KurtReturnsNoRoom::
+	msgbox AzaleaTown_Text_KurtNoRoom, MSGBOX_DEFAULT
+	releaseall
+	end
+
+@ While he stands outside, KURT still gives the BALL back if it is owed, and still makes BALLS.
+AzaleaTown_KurtScript::
+	lock
+	faceplayer
+	goto_if_eq VAR_JOHTO_CELEBI_CHAIN, 3, AzaleaTown_KurtReturnsTalk
+	msgbox AzaleaTown_Text_KurtGoSee, MSGBOX_DEFAULT
+	applymovement AzaleaTown_Obj_Kurt, Common_Movement_FaceLeft
+	waitmovement 0
+	setvar VAR_0x8004, 0
+	goto KurtsHouse_Kurt1_Offer_Red
+	end
+
+AzaleaTown_Movement_ToKurt:
+	walk_left
+	walk_left
+	walk_up
+	face_left
+	step_end
+
+AzaleaTown_Text_KurtRestless:
+	.string "ILEX FOREST is restless!\p"
+	.string "What is going on?$"
+
+AzaleaTown_Text_KurtHereItIs:
+	.string "{PLAYER}, here's your GS BALL back!$"
+
+AzaleaTown_Text_KurtGoSee:
+	.string "Could you go see why ILEX FOREST is so\n"
+	.string "restless?$"
+
+@ Project Ditto: NEW LINE for Sasha's review
+AzaleaTown_Text_KurtNoRoom:
+	.string "KURT: Your BAG is full.\n"
+	.string "Make some room, and I'll hand it over.$"
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for AzaleaTown, translated by tools/ditto/import_crystal_events.py.
 @ Crystal scene script not ported (story state): AzaleaTownNoop1Scene, SCENE_AZALEATOWN_NOOP
@@ -206,9 +297,6 @@ AzaleaTown_Text_AzaleaTownSlowpokeText2:
 @ Crystal trigger not placed: (5, 10) SCENE_AZALEATOWN_RIVAL_BATTLE -> AzaleaTownRivalBattleScene1
 @ Crystal trigger not placed: (5, 11) SCENE_AZALEATOWN_RIVAL_BATTLE -> AzaleaTownRivalBattleScene2
 @ Crystal trigger not placed: (9, 6) SCENE_AZALEATOWN_KURT_RETURNS_GS_BALL -> AzaleaTownCelebiScene
-
-AzaleaTown_MapScripts::
-	.byte 0
 
 AzaleaTown_Rocket1Script::
 	msgbox AzaleaTown_Rocket1Text, MSGBOX_NPC
@@ -243,11 +331,6 @@ AzaleaTown_WhiteApricornTree_PickedToday::
 
 AzaleaTown_Rocket2Script::
 	msgbox AzaleaTown_Rocket2Text, MSGBOX_NPC
-	end
-
-@ Project Ditto placeholder: needs hand script (cutscene: turnobject; Crystal AzaleaTownKurtScript)
-AzaleaTown_KurtScript::
-	msgbox AzaleaTown_KurtText3_Placeholder, MSGBOX_NPC
 	end
 
 AzaleaTown_Sign::
@@ -302,10 +385,6 @@ AzaleaTown_Rocket2Text:
 	.string "Do you know about SLOWPOKETAIL? I\n"
 	.string "heard it's tasty!\p"
 	.string "Aren't you glad I told you that?$"
-
-AzaleaTown_KurtText3_Placeholder:
-	.string "Could you go see why ILEX FOREST is so\n"
-	.string "restless?$"
 
 AzaleaTown_SignText:
 	.string "AZALEA TOWN Where People and POKéMON\n"

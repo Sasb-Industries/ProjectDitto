@@ -258,6 +258,15 @@
       "var": "VAR_JOHTO_A2_AZALEA_SCENE",
       "var_value": "1",
       "script": "AzaleaTown_EventScript_RivalTriggerDown"
+    },
+    {
+      "type": "trigger",
+      "x": 9,
+      "y": 6,
+      "elevation": 0,
+      "var": "VAR_JOHTO_CELEBI_CHAIN",
+      "var_value": "3",
+      "script": "AzaleaTown_KurtReturns"
     }
   ],
   "bg_events": [
