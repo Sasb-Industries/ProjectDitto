@@ -16,6 +16,7 @@
 #include "pokedex.h"
 #include "pokedex_area_screen.h"
 #include "pokedex_cry_screen.h"
+#include "pokedex_data.h"
 #include "scanline_effect.h"
 #include "sound.h"
 #include "sprite.h"
@@ -38,7 +39,8 @@ enum
     PAGE_UNK,
     PAGE_AREA,
     PAGE_CRY,
-    PAGE_SIZE
+    PAGE_SIZE,
+    PAGE_DATA
 };
 
 enum
@@ -46,6 +48,7 @@ enum
     AREA_SCREEN,
     CRY_SCREEN,
     SIZE_SCREEN,
+    DATA_SCREEN, // Project Ditto: MOVES, EVOLUTION and TYPES (src/pokedex_data.c)
     CANCEL_SCREEN,
     SCREEN_COUNT
 };
@@ -262,6 +265,12 @@ static void Task_HandleCryScreenInput(u8);
 static void Task_SwitchScreensFromCryScreen(u8);
 static void LoadPlayArrowPalette(bool8);
 static void Task_LoadSizeScreen(u8);
+static void Task_LoadDataScreen(u8);
+static void Task_WaitForDataScreen(u8);
+static void Task_OpenTypeChart(u8);
+static void Task_WaitForTypeChart(u8);
+static void InitInfoScreenBgs(void);
+static void FreeInfoScreenWindowAndBgBuffers(void);
 static void Task_HandleSizeScreenInput(u8);
 static void Task_SwitchScreensFromSizeScreen(u8);
 static void LoadScreenSelectBarMain(u16);
@@ -843,6 +852,11 @@ static const struct WindowTemplate sPokemonList_WindowTemplate[] =
     },
     DUMMY_WIN_TEMPLATE
 };
+
+// Project Ditto's added tab and menu entry (tools/ditto/make_dex_tabs.py)
+#define DITTO_DEX_TILE 256
+static const u8 sDataTab_Gfx[] = INCGFX_U8("graphics/pokedex/data_tab.png", ".4bpp");
+static const u8 sTypeChartItem_Gfx[] = INCGFX_U8("graphics/pokedex/type_chart_item.png", ".4bpp");
 
 static const u8 sText_No000[] = _("{NO}000");
 static const u8 sCaughtBall_Gfx[] = INCGFX_U8("graphics/pokedex/caught_ball.png", ".4bpp");
@@ -1728,7 +1742,7 @@ static void Task_HandlePokedexStartMenuInput(u8 taskId)
     SetGpuReg(REG_OFFSET_BG0VOFS, sPokedexView->menuY);
 
     //If menu is not open, slide it up, on screen
-    if (sPokedexView->menuY != 80)
+    if (sPokedexView->menuY != 96)
     {
         sPokedexView->menuY += 8;
     }
@@ -1756,7 +1770,13 @@ static void Task_HandlePokedexStartMenuInput(u8 taskId)
                 CreateMonSpritesAtPos(sPokedexView->selectedPokemon, 0xE);
                 gMain.newKeys |= START_BUTTON;  //Exit menu
                 break;
-            case 3: //CLOSE POKéDEX
+            case 3: //TYPE CHART
+                BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 0x10, RGB_BLACK);
+                gTasks[taskId].func = Task_OpenTypeChart;
+                sPokedexView->menuIsOpen = FALSE;
+                PlaySE(SE_PIN);
+                return;
+            case 4: //CLOSE POKéDEX
                 BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 0x10, RGB_BLACK);
                 gTasks[taskId].func = Task_ClosePokedex;
                 PlaySE(SE_PC_OFF);
@@ -1776,7 +1796,7 @@ static void Task_HandlePokedexStartMenuInput(u8 taskId)
             sPokedexView->menuCursorPos--;
             PlaySE(SE_SELECT);
         }
-        else if (JOY_REPEAT(DPAD_DOWN) && sPokedexView->menuCursorPos < 3)
+        else if (JOY_REPEAT(DPAD_DOWN) && sPokedexView->menuCursorPos < 4)
         {
             sPokedexView->menuCursorPos++;
             PlaySE(SE_SELECT);
@@ -2067,6 +2087,7 @@ static bool8 LoadPokedexListPage(u8 page)
         SetBgTilemapBuffer(1, AllocZeroed(BG_SCREEN_SIZE));
         SetBgTilemapBuffer(0, AllocZeroed(BG_SCREEN_SIZE));
         DecompressAndLoadBgGfxUsingHeap(3, gPokedexMenu_Gfx, 0x2000, 0, 0);
+        LoadBgTiles(0, sTypeChartItem_Gfx, sizeof(sTypeChartItem_Gfx), DITTO_DEX_TILE);
         CopyToBgTilemapBuffer(1, gPokedexList_Tilemap, 0, 0);
         CopyToBgTilemapBuffer(3, gPokedexListUnderlay_Tilemap, 0, 0);
         if (page == PAGE_MAIN)
@@ -3151,7 +3172,7 @@ static void SpriteCB_DexListStartMenuCursor(struct Sprite *sprite)
     }
     else
     {
-        u16 r1 = sPokedexView->currentPage == PAGE_MAIN ? 80 : 96;
+        u16 r1 = 96; // both menus have five rows or more
 
         if (sPokedexView->menuIsOpen && sPokedexView->menuY == r1)
         {
@@ -3184,6 +3205,18 @@ static void PrintInfoScreenText(const u8 *str, u8 left, u8 top)
 #define tMonSpriteId     data[4]
 #define tTrainerSpriteId data[5]
 
+static void InitInfoScreenBgs(void)
+{
+    ResetBgsAndClearDma3BusyFlags(0);
+    InitBgsFromTemplates(0, sInfoScreen_BgTemplate, ARRAY_COUNT(sInfoScreen_BgTemplate));
+    SetBgTilemapBuffer(3, AllocZeroed(BG_SCREEN_SIZE));
+    SetBgTilemapBuffer(2, AllocZeroed(BG_SCREEN_SIZE));
+    SetBgTilemapBuffer(1, AllocZeroed(BG_SCREEN_SIZE));
+    SetBgTilemapBuffer(0, AllocZeroed(BG_SCREEN_SIZE));
+    InitWindows(sInfoScreen_WindowTemplates);
+    DeactivateAllTextPrinters();
+}
+
 static u8 LoadInfoScreen(struct PokedexListItem *item, u8 monSpriteId)
 {
     u8 taskId;
@@ -3196,14 +3229,7 @@ static u8 LoadInfoScreen(struct PokedexListItem *item, u8 monSpriteId)
     gTasks[taskId].tSkipCry = FALSE;
     gTasks[taskId].tMonSpriteId = monSpriteId;
     gTasks[taskId].tTrainerSpriteId = SPRITE_NONE;
-    ResetBgsAndClearDma3BusyFlags(0);
-    InitBgsFromTemplates(0, sInfoScreen_BgTemplate, ARRAY_COUNT(sInfoScreen_BgTemplate));
-    SetBgTilemapBuffer(3, AllocZeroed(BG_SCREEN_SIZE));
-    SetBgTilemapBuffer(2, AllocZeroed(BG_SCREEN_SIZE));
-    SetBgTilemapBuffer(1, AllocZeroed(BG_SCREEN_SIZE));
-    SetBgTilemapBuffer(0, AllocZeroed(BG_SCREEN_SIZE));
-    InitWindows(sInfoScreen_WindowTemplates);
-    DeactivateAllTextPrinters();
+    InitInfoScreenBgs();
 
     return taskId;
 }
@@ -3259,6 +3285,7 @@ static void Task_LoadInfoScreen(u8 taskId)
         gMain.state++;
         break;
     case 2:
+        LoadBgTiles(1, sDataTab_Gfx, sizeof(sDataTab_Gfx), DITTO_DEX_TILE);
         LoadScreenSelectBarMain(0xD);
         HighlightScreenSelectBarItem(sPokedexView->selectedScreen, 0xD);
         LoadPokedexBgPalette(sPokedexView->isSearchResults);
@@ -3404,6 +3431,12 @@ static void Task_HandleInfoScreenInput(u8 taskId)
                 PlaySE(SE_PIN);
             }
             break;
+        case DATA_SCREEN:
+            BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 0x10, RGB_BLACK);
+            sPokedexView->screenSwitchState = 4;
+            gTasks[taskId].func = Task_SwitchScreensFromInfoScreen;
+            PlaySE(SE_PIN);
+            break;
         case CANCEL_SCREEN:
             BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 0x10, RGB_BLACK);
             gTasks[taskId].func = Task_ExitInfoScreen;
@@ -3448,6 +3481,9 @@ static void Task_SwitchScreensFromInfoScreen(u8 taskId)
             break;
         case 3:
             gTasks[taskId].func = Task_LoadSizeScreen;
+            break;
+        case 4:
+            gTasks[taskId].func = Task_LoadDataScreen;
             break;
         }
     }
@@ -3722,6 +3758,58 @@ static void LoadPlayArrowPalette(bool8 cryPlaying)
     LoadPalette(&color, BG_PLTT_ID(5) + 13, PLTT_SIZEOF(1));
 }
 
+// Project Ditto: the data pages take over the display, then the info screen is set up again
+static void Task_LoadDataScreen(u8 taskId)
+{
+    if (!gPaletteFade.active)
+    {
+        sPokedexView->currentPage = PAGE_DATA;
+        gPokedexVBlankCB = gMain.vblankCallback;
+        FreeInfoScreenWindowAndBgBuffers();
+        OpenDexDataScreen(DEXDATA_ENTRY, NationalPokedexNumToSpecies(sPokedexListItem->dexNum), sPokedexListItem->owned);
+        gTasks[taskId].func = Task_WaitForDataScreen;
+    }
+}
+
+static void Task_WaitForDataScreen(u8 taskId)
+{
+    if (!IsDexDataScreenActive())
+    {
+        SetVBlankCallback(NULL);
+        ResetSpriteData(); // the info screen's picture is made again
+        FreeAllSpritePalettes();
+        gReservedSpritePaletteCount = 8;
+        ResetAllPicSprites();
+        ResetOtherVideoRegisters(0);
+        InitInfoScreenBgs();
+        SetVBlankCallback(gPokedexVBlankCB);
+        gTasks[taskId].data[2] = FALSE; // tBgLoaded
+        gTasks[taskId].func = Task_LoadInfoScreen;
+    }
+}
+
+static void Task_OpenTypeChart(u8 taskId)
+{
+    SetGpuReg(REG_OFFSET_BG0VOFS, sPokedexView->menuY);
+    if (!gPaletteFade.active)
+    {
+        sPokedexView->currentPage = PAGE_DATA;
+        sPokedexView->menuY = 0;
+        FreeWindowAndBgBuffers();
+        OpenDexDataScreen(DEXDATA_CHART, SPECIES_NONE, FALSE);
+        gTasks[taskId].func = Task_WaitForTypeChart;
+    }
+}
+
+static void Task_WaitForTypeChart(u8 taskId)
+{
+    if (!IsDexDataScreenActive())
+    {
+        gMain.state = 0;
+        gTasks[taskId].func = Task_OpenPokedexMainPage;
+    }
+}
+
 static void Task_LoadSizeScreen(u8 taskId)
 {
     u8 spriteId;
@@ -3877,23 +3965,18 @@ static void LoadScreenSelectBarSubmenu(u16 unused)
 
 static void HighlightScreenSelectBarItem(u8 selectedScreen, u16 unused)
 {
+    // the first column and width of AREA, CRY, SIZE, DATA and CANCEL
+    static const u8 sTabs[SCREEN_COUNT][2] = {{1, 5}, {6, 5}, {11, 5}, {16, 6}, {22, 7}};
     u8 i;
     u8 j;
     u16 *ptr = GetBgTilemapBuffer(1);
 
     for (i = 0; i < SCREEN_COUNT; i++)
     {
-        u8 row = (i * 7) + 1;
-        u16 newPalette;
+        u8 row = sTabs[i][0];
+        u16 newPalette = (i == selectedScreen) ? 0x2000 : 0x4000;
 
-        do
-        {
-            newPalette = 0x4000;
-            if (i == selectedScreen)
-                newPalette = 0x2000;
-        } while (0);
-
-        for (j = 0; j < 7; j++)
+        for (j = 0; j < sTabs[i][1]; j++)
         {
             ptr[row + j] = (ptr[row + j] % 0x1000) | newPalette;
             ptr[row + j + 0x20] = (ptr[row + j + 0x20] % 0x1000) | newPalette;

@@ -1,5 +1,6 @@
 #include "global.h"
 #include "pokemon.h"
+#include "pokedex_data.h"
 #include "battle.h"
 #include "daycare.h"
 #include "string_util.h"
@@ -684,6 +685,22 @@ static u8 GetEggMoves(struct Pokemon *pokemon, u16 *eggMoves)
     }
 
     return numEggMoves;
+}
+
+// Project Ditto: a species' row of the egg move table, for the Pokedex
+u32 DittoGetEggMoves(u16 species, u16 *dest, u32 max)
+{
+    u32 i, count = 0;
+
+    for (i = 0; i < ARRAY_COUNT(gEggMoves) - 1; i++)
+    {
+        if (gEggMoves[i] != species + EGG_MOVES_SPECIES_OFFSET)
+            continue;
+        while (++i < ARRAY_COUNT(gEggMoves) && gEggMoves[i] < EGG_MOVES_SPECIES_OFFSET && count < max)
+            dest[count++] = gEggMoves[i];
+        break;
+    }
+    return count;
 }
 
 static void BuildEggMoveset(struct Pokemon *egg, struct BoxPokemon *father, struct BoxPokemon *mother)
