@@ -28,6 +28,8 @@ CeladonCity_DepartmentStore_4F_UpGradeItems:
 	.2byte ITEM_WATER_STONE
 	.2byte ITEM_LEAF_STONE
 	.2byte ITEM_UP_GRADE
+	@ Project Ditto: BLUE SHARD has no other repeatable source (design.md, "Renewable resources").
+	.2byte ITEM_BLUE_SHARD
 	pokemartlistend
 
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
