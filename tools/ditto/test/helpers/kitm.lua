@@ -2,7 +2,7 @@
 
 -- SaveBlock1 offsets and sizes of the bag pockets (include/global.h).
 KITM_POCKET = {
-    items = {0x560, 30}, key = {0x5D8, 49}, balls = {0x69C, 19}, tmhm = {0x6E8, 67}, berries = {0x7F4, 46},
+    items = {0x560, 30}, key = {0x5D8, 49}, balls = {0x69C, 19}, tmhm = {0x6E8, 68}, berries = {0x7F8, 46},
 }
 
 -- The item ids in a pocket, in slot order, with their quantities: { {id, qty}, ... }.
@@ -66,6 +66,7 @@ KITM_TMS = {
     {"TM54", C.ITEM_TM54},
     {"TM55", C.ITEM_TM55},
     {"TM56", C.ITEM_TM56},
+    {"TM57", C.ITEM_TM57},
 }
 KITM_KEYS = {
     {"SQUIRT_BOTTLE", C.ITEM_SQUIRT_BOTTLE},

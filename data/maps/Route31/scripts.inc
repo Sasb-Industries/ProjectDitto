@@ -1,6 +1,5 @@
 @ Project Ditto (leftovers): Randy's KENYA (Route 35 gate) reaches his sleepy friend. Mail is not built, so
-@ any SPEAROW the player hands over serves. TM50 is Overheat in Gen 3 (Nightmare is no TM): he gives a
-@ SPELL TAG instead. FLAG_JOHTO_STORY_GAVE_KENYA turns Randy's thanks into the HP UP.
+@ any SPEAROW the player hands over serves. Crystal's TM50 NIGHTMARE is TM57 here. FLAG_JOHTO_STORY_GAVE_KENYA turns Randy's thanks into the HP UP.
 Route31_MailRecipientScript::
 	lock
 	faceplayer
@@ -27,12 +26,12 @@ Route31_MailOffer::
 	msgbox Route31_Text_ReadMail, MSGBOX_DEFAULT
 	setflag FLAG_JOHTO_STORY_GAVE_KENYA
 Route31_MailReward::
-	checkitemspace ITEM_SPELL_TAG
+	checkitemspace ITEM_TM57
 	goto_if_eq VAR_RESULT, FALSE, Route31_MailNoRoom
-	giveitem ITEM_SPELL_TAG
+	giveitem ITEM_TM57
 	setflag FLAG_JOHTO_A1_GOT_NIGHTMARE_TM
 Route31_MailDone::
-	msgbox Route31_Text_SpellTag, MSGBOX_DEFAULT
+	msgbox Route31_Text_Nightmare, MSGBOX_DEFAULT
 	release
 	end
 
@@ -101,10 +100,11 @@ Route31_Text_HoldsItem:
 	.string "It's still holding something of yours.\n"
 	.string "Take that back first.$"
 
-@ Project Ditto: NEW LINE for Sasha's review (in place of Crystal's TM50 NIGHTMARE text)
-Route31_Text_SpellTag:
-	.string "That SPELL TAG makes GHOST-type moves\n"
-	.string "stronger.\p"
+@ Project Ditto: NEW LINE for Sasha's review (Crystal's TM50 NIGHTMARE text, numbered TM57)
+Route31_Text_Nightmare:
+	.string "TM57 is NIGHTMARE.\p"
+	.string "It's a wicked move that steadily\n"
+	.string "cuts the HP of a sleeping foe.\p"
 	.string "Ooooh… That's scary…\p"
 	.string "I don't want to have bad dreams.$"
 

@@ -239,6 +239,7 @@ CeladonCity_DepartmentStore_Roof_EventScript_TryBuyDrink::
 	playse SE_VEND
 	msgbox CeladonCity_DepartmentStore_Roof_Text_DrinkCanPoppedOut, MSGBOX_DEFAULT
 	additem VAR_TEMP_0
+	call EventScript_DittoSayIfSentToPC @ Project Ditto
 	goto CeladonCity_DepartmentStore_Roof_EventScript_ChooseNewDrink
 	end
 
