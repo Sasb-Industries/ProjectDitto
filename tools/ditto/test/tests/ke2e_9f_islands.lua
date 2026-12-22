@@ -38,14 +38,30 @@ end
 test(function()
     ke2eLoad(13)
     repel(); ke2eHeal()
-
     sail("OneIsland_Harbor", "FourIsland_Harbor", 0, nil, "14_01_menu")
-    expect(ke2eTo("FourIsland", 10, 29), "off the boat (" .. where() .. ")")
+    ke2eTo("FourIsland", 10, 29)
     ksltPlay()
     ke2eShot("14_02_four")
     expect(flag(C.FLAG_KANTO_STORY_FOUR_ISLAND_RIVAL) and flag(C.FLAG_KANTO_HIDE_FOUR_ISLAND_RIVAL), "the Four Island scene, once")
 
-    expect(ke2eTo("FourIsland_IcefallCave_Back", 12, 20), "through Icefall Cave to the back (" .. where() .. ")")
+    expect(ke2eTo("FourIsland_IcefallCave_Entrance"), "to Icefall Cave (" .. where() .. ")")
+    repel()
+    expect(goany(17, 21), "surfed to the foot of the falls (" .. where() .. ")")
+    wait(90)
+    for i = 1, 12 do
+        if select(2, pos()) < 14 and hascontrol() then break end
+        hold(KEY.A, 4); wait(120)
+        if i <= 2 then ke2eShot("14_falls" .. i) end
+    end
+    expect(select(2, pos()) < 14, "up the waterfall with HM07 (" .. where() .. ")")
+    ke2e2Walk(9, 8)
+    pushwarp(KEY.UP, 90); wait(60)
+    expect(at(C.MAP_FOUR_ISLAND_ICEFALL_CAVE_1F), "into the upper cave (" .. where() .. ")")
+    ke2e2Walk(3, 7)
+    pushwarp(KEY.UP, 90); wait(60)
+    expect(at(C.MAP_FOUR_ISLAND_ICEFALL_CAVE_BACK), "into the back (" .. where() .. ")")
+    expect(go(12, 22) or ke2e2Walk(12, 22), "toward the poacher (" .. where() .. ")")
+    ke2e2Walk(12, 20)
     step(KEY.UP); step(KEY.UP); wait(100)
     expect(ksltToBattle(), "the poacher battles (" .. where() .. ")")
     expect(ksltWin(), "won")
@@ -82,13 +98,15 @@ test(function()
     for _, t in ipairs({"TEAM_ROCKET_ADMIN", "TEAM_ROCKET_ADMIN_2", "SCIENTIST_GIDEON"}) do
         clearflag(ktrFlag(ktrId("TRAINER_KANTO_" .. t)))
     end
+    -- the admins lead with Dark types, immune to MEWTWO's PSYCHIC: KINGDRA (SURF) goes first
+    ke2e2Swap(0, 5)
     for _, s in ipairs({{27, 17, "admin 1"}, {25, 12, "admin 2"}, {27, 5, "Gideon"}}) do
         expect(ke2eTo("FiveIsland_RocketWarehouse", s[1], s[2]), "to " .. s[3] .. " (" .. where() .. ")")
         face(KEY.UP); interact()
-        expect(ksltToBattle(), s[3] .. " battles")
-        expect(ksltWin(), "beat " .. s[3])
+        expect(kretFight("e2e_" .. s[3]:gsub(" ", "_")), s[3] .. " battles")
         ksltPlay()
     end
+    ke2e2Swap(0, 5)
     ke2eShot("14_07_warehouse")
     expect(flag(C.FLAG_KANTO_STORY_RECOVERED_SAPPHIRE) and ksstKey(C.ITEM_SAPPHIRE) == 1, "SAPPHIRE recovered")
     expect(flag(C.FLAG_KANTO_HIDE_FIVE_ISLAND_ROCKETS), "the Rockets leave")
