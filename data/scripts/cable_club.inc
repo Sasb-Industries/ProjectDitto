@@ -243,22 +243,12 @@ CableClub_EventScript_UnusedWelcomeToCableClub::
 
 CableClub_EventScript_SelectCableClubRoom::
 	setvar VAR_0x8004, 0
-	goto_if_set FLAG_VISITED_MAUVILLE_CITY, CableClub_EventScript_CableClubUnlockedRecordCorner
+	@ Project Ditto: record mixing is closed
 	multichoice 0, 0, MULTI_CABLE_CLUB_NO_RECORD_MIX, FALSE
 	switch VAR_RESULT
 	case 0, CableClub_EventScript_TradeCenter
 	case 1, CableClub_EventScript_Colosseum
 	case 2, CableClub_EventScript_AbortLink
-	case MULTI_B_PRESSED, CableClub_EventScript_AbortLink
-	end
-
-CableClub_EventScript_CableClubUnlockedRecordCorner::
-	multichoice 0, 0, MULTI_CABLE_CLUB_WITH_RECORD_MIX, FALSE
-	switch VAR_RESULT
-	case 0, CableClub_EventScript_TradeCenter
-	case 1, CableClub_EventScript_Colosseum
-	case 2, CableClub_EventScript_RecordCorner
-	case 3, CableClub_EventScript_AbortLink
 	case MULTI_B_PRESSED, CableClub_EventScript_AbortLink
 	end
 
@@ -308,11 +298,32 @@ CableClub_EventScript_MultiBattleMode::
 	end
 
 CableClub_EventScript_TryEnterColosseum::
+	@ Project Ditto: Lv. 50 or open level
+	message DittoLink_Text_WhichLevel
+	waitmessage
+	multichoice 0, 0, MULTI_LEVEL_MODE, FALSE
+	switch VAR_RESULT
+	case 0, CableClub_EventScript_Level50
+	case 1, CableClub_EventScript_OpenLevel
+	case 2, CableClub_EventScript_AbortLink
+	case MULTI_B_PRESSED, CableClub_EventScript_AbortLink
+	end
+
+CableClub_EventScript_Level50::
+	setvar VAR_0x8008, TRUE
+	goto CableClub_EventScript_ConnectColosseum
+	end
+
+CableClub_EventScript_OpenLevel::
+	setvar VAR_0x8008, FALSE
+CableClub_EventScript_ConnectColosseum::
+	special DittoSetLinkLevelRule
 	call Common_EventScript_SaveGame
 	goto_if_eq VAR_RESULT, 0, CableClub_EventScript_AbortLink
 	message gText_PleaseWaitForLink
 	waitmessage
 	special TryBattleLinkup
+	goto_if_eq VAR_RESULT, LINKUP_WRONG_GAME, CableClub_EventScript_AbortLinkWrongGame
 	goto_if_eq VAR_RESULT, LINKUP_SUCCESS, CableClub_EventScript_EnterColosseum
 	goto_if_eq VAR_RESULT, LINKUP_SOMEONE_NOT_READY, CableClub_EventScript_AbortLinkSomeoneNotReady
 	goto_if_eq VAR_RESULT, LINKUP_DIFF_SELECTIONS, CableClub_EventScript_AbortLinkDifferentSelections
@@ -325,6 +336,8 @@ CableClub_EventScript_EnterColosseum::
 	special HealPlayerParty
 	special SavePlayerParty
 	special LoadPlayerBag
+	specialvar VAR_RESULT, GetDittoCableCounterStyle
+	goto_if_eq VAR_RESULT, DITTO_COUNTER_JOHTO, CableClub_EventScript_EnterColosseumFromJohto
 	copyvar VAR_CABLE_CLUB_STATE, VAR_0x8004
 	messageautoscroll CableClub_Text_PleaseEnter
 	waitmessage
@@ -345,6 +358,32 @@ CableClub_EventScript_EnterColosseum::
 	goto_if_eq VAR_0x8004, USING_MULTI_BATTLE, CableClub_EventScript_WarpTo4PColosseum
 	special SetCableClubWarp
 	warp MAP_BATTLE_COLOSSEUM_2P, 6, 8
+	special DoCableClubWarp
+	end
+
+@ Project Ditto: Johto's Centers have no upper floor, so the attendant
+@ downstairs sends the player straight to the room. VAR_CABLE_CLUB_STATE stays
+@ 0: there is no counter to close on the way back.
+CableClub_EventScript_EnterColosseumFromJohto::
+	message CableClub_Text_PleaseEnter
+	waitmessage
+	delay 60
+	closemessage
+	release
+	goto_if_eq VAR_0x8004, USING_MULTI_BATTLE, CableClub_EventScript_WarpTo4PColosseum
+	special SetCableClubWarp
+	warp MAP_BATTLE_COLOSSEUM_2P, 6, 8
+	special DoCableClubWarp
+	end
+
+CableClub_EventScript_EnterTradeCenterFromJohto::
+	message CableClub_Text_PleaseEnter
+	waitmessage
+	delay 60
+	closemessage
+	release
+	special SetCableClubWarp
+	setwarp MAP_TRADE_CENTER, 5, 8
 	special DoCableClubWarp
 	end
 
@@ -400,6 +439,7 @@ CableClub_EventScript_TradeCenter::
 	message gText_PleaseWaitForLink
 	waitmessage
 	special TryTradeLinkup
+	goto_if_eq VAR_RESULT, LINKUP_WRONG_GAME, CableClub_EventScript_AbortLinkWrongGame
 	goto_if_eq VAR_RESULT, LINKUP_SUCCESS, CableClub_EventScript_EnterTradeCenter
 	goto_if_eq VAR_RESULT, LINKUP_SOMEONE_NOT_READY, CableClub_EventScript_AbortLinkSomeoneNotReady
 	goto_if_eq VAR_RESULT, LINKUP_DIFF_SELECTIONS, CableClub_EventScript_AbortLinkDifferentSelections
@@ -412,6 +452,8 @@ CableClub_EventScript_TradeCenter::
 
 CableClub_EventScript_EnterTradeCenter::
 	setvar VAR_0x8004, USING_TRADE_CENTER
+	specialvar VAR_RESULT, GetDittoCableCounterStyle
+	goto_if_eq VAR_RESULT, DITTO_COUNTER_JOHTO, CableClub_EventScript_EnterTradeCenterFromJohto
 	copyvar VAR_CABLE_CLUB_STATE, VAR_0x8004
 	messageautoscroll CableClub_Text_PleaseEnter
 	waitmessage
@@ -550,6 +592,12 @@ CableClub_EventScript_AbortLinkIncorrectNumberOfParticipants::
 CableClub_EventScript_AbortLinkPlayerHasBadEgg::
 	special CloseLink
 	msgbox CableClub_Text_YouHaveAMonThatCantBeTaken, MSGBOX_DEFAULT
+	release
+	end
+
+CableClub_EventScript_AbortLinkWrongGame::
+	special CloseLink
+	msgbox DittoLink_Text_WrongGame, MSGBOX_DEFAULT
 	release
 	end
 
@@ -796,20 +844,10 @@ EventScript_DoLinkRoomExit::
 	special ReturnFromLinkRoom
 	end
 
+@ Project Ditto: the wireless adapter is not supported
 CableClub_EventScript_UnionRoomAttendant::
-	lock
-	faceplayer
-	setvar VAR_FRONTIER_FACILITY, FACILITY_UNION_ROOM
-	goto_if_unset FLAG_SYS_POKEDEX_GET, CableClub_EventScript_WirelessClubAdjustements
-	specialvar VAR_RESULT, IsBadEggInParty
-	goto_if_eq VAR_RESULT, TRUE, CableClub_EventScript_AbortLinkPlayerHasBadEgg
-	copyvar VAR_0x8007, VAR_LAST_TALKED
-	specialvar VAR_RESULT, IsWirelessAdapterConnected
-	goto_if_eq VAR_RESULT, FALSE, CableClub_EventScript_UnionRoomAdapterNotConnected
-	message CableClub_Text_WelcomeUnionRoomEnter
-	waitmessage
-	goto CableClub_EventScript_UnionRoomSelect
-	end
+	msgbox DittoLink_Text_UnionRoom, MSGBOX_NPC
+	return
 
 CableClub_EventScript_UnionRoomSelect::
 	multichoice 17, 6, MULTI_YESNOINFO, FALSE
@@ -880,13 +918,7 @@ CableClub_EventScript_UnionRoomAdapterNotConnected::
 	return
 
 CableClub_EventScript_WirelessClubAttendant::
-	lock
-	faceplayer
-	goto_if_unset FLAG_SYS_POKEDEX_GET, CableClub_EventScript_WirelessClubAdjustements
-	msgbox CableClub_Text_AskAboutLinking, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, CableClub_EventScript_DontAskAboutLinking
-	msgbox CableClub_Text_ExplainWirelessClub, MSGBOX_DEFAULT
-	release
+	msgbox DittoLink_Text_Wireless, MSGBOX_NPC
 	return
 
 CableClub_EventScript_DontAskAboutLinking::
@@ -901,12 +933,7 @@ CableClub_EventScript_DirectCornerAttendant::
 	goto_if_unset FLAG_SYS_POKEDEX_GET, CableClub_EventScript_WirelessClubAdjustements
 	specialvar VAR_RESULT, IsBadEggInParty
 	goto_if_eq VAR_RESULT, TRUE, CableClub_EventScript_AbortLinkPlayerHasBadEgg
-	specialvar VAR_RESULT, IsWirelessAdapterConnected
-	goto_if_eq VAR_RESULT, FALSE, CableClub_EventScript_WelcomeToCableClub
-	message CableClub_Text_WelcomeWhichDirectCornerRoom
-	waitmessage
-	delay 28
-	goto CableClub_EventScript_DirectCornerSelectService
+	goto CableClub_EventScript_WelcomeToCableClub
 	end
 
 CableClub_EventScript_DirectCornerSelectService::
@@ -1149,12 +1176,7 @@ CableClub_EventScript_EnterWirelessLinkRoom::
 
 EventScript_WirelessBoxResults::
 	lockall
-	goto_if_unset FLAG_SYS_POKEDEX_GET, CableClub_EventScript_NotReadyYet
-	specialvar VAR_RESULT, IsWirelessAdapterConnected
-	goto_if_eq VAR_RESULT, FALSE, CableClub_EventScript_AdapterNotConnected
-	fadescreen FADE_TO_BLACK
-	special ShowWirelessCommunicationScreen
-	msgbox CableClub_Text_ParticipantsStepUpToCounter, MSGBOX_DEFAULT
+	msgbox DittoLink_Text_Wireless, MSGBOX_DEFAULT
 	releaseall
 	end
 
@@ -1174,13 +1196,26 @@ CableClub_EventScript_CloseUnionRoomBarrier::
 	return
 
 CableClub_EventScript_OpenDirectCornerBarrier::
+	specialvar VAR_RESULT, GetDittoCableCounterStyle
+	goto_if_eq VAR_RESULT, DITTO_COUNTER_KANTO, CableClub_EventScript_OpenKantoBarrier
 	setmetatile 9, 2, METATILE_PokemonCenter_Floor_ShadowTop_Alt, FALSE
 	setmetatile 9, 3, METATILE_PokemonCenter_Floor_Plain_Alt, FALSE
 	return
 
+@ FireRed's metatiles (KantoPokemonCenter)
+CableClub_EventScript_OpenKantoBarrier::
+	setmetatile 9, 3, 0x2C5, FALSE
+	return
+
 CableClub_EventScript_CloseDirectCornerBarrier::
+	specialvar VAR_RESULT, GetDittoCableCounterStyle
+	goto_if_eq VAR_RESULT, DITTO_COUNTER_KANTO, CableClub_EventScript_CloseKantoBarrier
 	setmetatile 9, 2, METATILE_PokemonCenter_Floor_ShadowTop, TRUE
 	setmetatile 9, 3, METATILE_PokemonCenter_CounterBarrier, TRUE
+	return
+
+CableClub_EventScript_CloseKantoBarrier::
+	setmetatile 9, 3, 0x2F9, TRUE
 	return
 
 EventScript_OpenMossdeepGameCornerBarrier::

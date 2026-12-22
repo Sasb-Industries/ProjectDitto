@@ -12,4 +12,8 @@ void Task_ReconnectWithLinkPlayers(u8 taskId);
 void Task_WaitForLinkPlayerConnection(u8 taskId);
 bool32 GetLinkTrainerCardColor(u8 linkPlayerIndex);
 
+// Project Ditto
+void DittoSetLinkLevelRule(void);
+u16 GetDittoCableCounterStyle(void);
+
 #endif //GUARD_CABLE_CLUB_H

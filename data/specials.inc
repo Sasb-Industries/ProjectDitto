@@ -50,6 +50,8 @@ gSpecials::
 	def_special PlayerEnteredTradeSeat, waitstate=1
 	def_special Script_StartWiredTrade
 	def_special CableClubSaveGame
+	def_special DittoSetLinkLevelRule
+	def_special GetDittoCableCounterStyle
 	def_special TryBerryBlenderLinkup, waitstate=1
 	def_special GetLinkPartnerNames
 	def_special SpawnLinkPartnerObjectEvent
