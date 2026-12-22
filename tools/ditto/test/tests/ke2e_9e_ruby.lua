@@ -5,7 +5,6 @@ MAX_FRAMES = 60 * 60 * 600
 
 local P = "MtEmber_RubyPath_"
 
-local function floor(n) return C["MAP_MT_EMBER_RUBY_PATH_" .. n] end
 
 local function down(keys, dest, name)
     expect(ke2e2Soko(keys:sub(1, -2), name), name .. " walked (" .. where() .. ")")
@@ -29,7 +28,18 @@ test(function()
     ke2eLoad(12)
     repel(); ke2eHeal()
     expect(flag(C.FLAG_DITTO_INDIGO_CLEARED) and not flag(C.FLAG_DITTO_RUBY_ASKED), "Indigo beaten, nothing asked yet")
-    expect(ke2eTo("CeruleanCity"), "out of Cerulean Cave (" .. where() .. ")")
+    for _, w in ipairs({{5, 7, C.MAP_CERULEAN_CAVE_1F}, {2, 4, C.MAP_CERULEAN_CAVE_2F},
+                        {23, 10, C.MAP_CERULEAN_CAVE_1F}, {33, 21, C.MAP_CERULEAN_CITY}}) do
+        repel()
+        ke2e2Walk(w[1], w[2])
+        for _, d in ipairs({{KEY.DOWN, KEY.UP}, {KEY.UP, KEY.DOWN}, {KEY.LEFT, KEY.RIGHT}, {KEY.RIGHT, KEY.LEFT}}) do
+            if at(w[3]) then break end
+            pushwarp(d[1], 60)
+            if not at(w[3]) and step(d[1]) then step(d[2]) end
+            wait(60)
+        end
+        expect(at(w[3]), "back through Cerulean Cave at " .. w[1] .. "," .. w[2] .. " (" .. where() .. ")")
+    end
     expect(ke2e2Fly(KE2E2_FLY.vermilion, C.MAP_VERMILION_CITY), "flew to Vermilion (" .. where() .. ")")
     expect(ke2eGo(23, 32), "to the checkpoint")
     step(KEY.DOWN); hold(KEY.A, 4)
@@ -47,6 +57,8 @@ test(function()
     step(KEY.UP); step(KEY.UP)
     ksstRun("e2e_ruby_password", 2)
     expect(flag(C.FLAG_DITTO_MT_EMBER_PASSWORD), "overheard the Rockets")
+    -- part 11 set every Kanto trainer's beaten flag to walk Victory Road; these two are not fought yet
+    for _, n in ipairs({43, 44}) do clearflag(ktrFlag(ktrId("TRAINER_KANTO_TEAM_ROCKET_GRUNT_" .. n))) end
     for _, x in ipairs({41, 42}) do
         expect(ke2eGo(x, 41), "under the grunt at " .. x .. " (" .. where() .. ")")
         face(KEY.UP); interact()
@@ -56,14 +68,14 @@ test(function()
     ke2eShot("13_ember_open")
     expect(ke2eGo(42, 40), "to the mouth (" .. where() .. ")")
     pushwarp(KEY.UP, 90); wait(90)
-    expect(at(floor("1F")), "into the Ruby Path (" .. where() .. ")")
+    expect(at(C.MAP_MT_EMBER_RUBY_PATH_1F), "into the Ruby Path (" .. where() .. ")")
     repel()
 
-    down("LUUUUULULLULUULLLLLLLLLLLLUULLLLUUUUU", floor("B1F"), "1f")
-    down("LLLLLUUUUUULLUUUUUUUUUUURRRRUUU", floor("B2F"), "b1f")
-    down("RRRURRRRURUURRRRDDRRRUUUURRDDDDDLDD", floor("B3F"), "b2f")
-    down("RRRRRDRRRURRURDDRRRURRRDRRDDDDDDDDLLDLLLLLLLLLLLLLLLLLLLDLLDDDDD", floor("B4F"), "b3f")
-    down("RRRRRRRRRRDDDDDDDDDDDD", floor("B5F"), "b4f")
+    down("LUUUUULULLULUULLLLLLLLLLLLUULLLLUUUUU", C.MAP_MT_EMBER_RUBY_PATH_B1F, "1f")
+    down("LLLLLUUUUUULLUUUUUUUUUUURRRRUUU", C.MAP_MT_EMBER_RUBY_PATH_B2F, "b1f")
+    down("RRRURRRURUURRRRDDRRRUUUURRDDDDDLDD", C.MAP_MT_EMBER_RUBY_PATH_B3F, "b2f")
+    down("RRRRRDRRRURRURDDRRRURRRDRRDDDDDDDDLLDLLLLLLLLLLLLLLLLLLLDLLDDDDD", C.MAP_MT_EMBER_RUBY_PATH_B4F, "b3f")
+    down("RRRRRRRRRRDDDDDDDDDDDD", C.MAP_MT_EMBER_RUBY_PATH_B5F, "b4f")
     expect(ke2e2Soko("LLLDL", "b5f"), "B5F walked")
     face(KEY.UP); interact()
     ksstRun("e2e_ruby_got", 2)
@@ -71,15 +83,15 @@ test(function()
     ke2eShot("13_ruby")
 
     -- and all the way back up on foot
-    down("RURRR", floor("B4F"), "back_b5f")
-    down("UUUUUUUUUUUULLLLLLLLLL", floor("B3F"), "back_b4f")
-    down("UUUUURRURRRRRRRRRRRRRURRUUUUUURRRRRRDRRDRRDDDDLLLDDDDDDLLLLLDLL", floor("B1F_STAIRS"), "back_b3f")
-    down("LDDDDLL", floor("B2F_STAIRS"), "back_b1fs")
-    down("LDDLDLLL", floor("1F"), "back_b2fs")
+    down("RRRRU", C.MAP_MT_EMBER_RUBY_PATH_B4F, "back_b5f")
+    down("LLLLLLLLUUUUUUUULLUUUU", C.MAP_MT_EMBER_RUBY_PATH_B3F, "back_b4f")
+    down("UUUUURRURRRRRRRRRRRRRURRUUUUUURRRRRRDRRDRRDDDDLLLDDDDDDLLLLLDLL", C.MAP_MT_EMBER_RUBY_PATH_B1F_STAIRS, "back_b3f")
+    down("LDDDDLL", C.MAP_MT_EMBER_RUBY_PATH_B2F_STAIRS, "back_b1fs")
+    down("LDDLDLLL", C.MAP_MT_EMBER_RUBY_PATH_1F, "back_b2fs")
     -- 1F: from the stairs a south ledge leads back down to the entrance
     expect(ke2e2Walk(22, 6), "above the ledge (" .. where() .. ")")
     hold(KEY.DOWN, 16); wait(60)
-    expect(at(floor("1F"), 22, 8), "hopped the ledge (" .. where() .. ")")
+    expect(at(C.MAP_MT_EMBER_RUBY_PATH_1F, 22, 8), "hopped the ledge (" .. where() .. ")")
     expect(ke2e2Walk(22, 17), "to the way out (" .. where() .. ")")
     pushwarp(KEY.DOWN, 90); wait(90)
     expect(at(C.MAP_MT_EMBER_EXTERIOR), "out of the Ruby Path (" .. where() .. ")")
