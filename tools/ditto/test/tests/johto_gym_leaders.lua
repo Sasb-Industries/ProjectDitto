@@ -45,7 +45,7 @@ test(function()
     newgame()
     kjtBeatAll()
     -- Falkner is a real battle now: kjt_gym_trainer and ja1_violet_falkner play it
-    simple("bugsy", C.MAP_AZALEA_TOWN, 10, 15, C.MAP_AZALEA_GYM, 5, 7, C.FLAG_BADGE_JOHTO_2_GET)
+    -- Bugsy is a real battle: ja2_3_bugsy
     -- Whitney, Chuck and Jasmine are real battles now: see ja3_whitney.lua, ja5_cianwood.lua and ja5_spine.lua
 
     -- Ecruteak: invisible floor; the pits drop the player back at the entrance.
