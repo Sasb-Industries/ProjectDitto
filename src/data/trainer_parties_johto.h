@@ -788,11 +788,12 @@ static const struct TrainerMonNoItemDefaultMoves sParty_JohtoJose2[] = {
     },
 };
 
-static const struct TrainerMonNoItemDefaultMoves sParty_JohtoJose3[] = {
+static const struct TrainerMonNoItemCustomMoves sParty_JohtoJose3[] = {
     {
     .iv = 140,
     .lvl = 55,
     .species = SPECIES_FARFETCHD,
+    .moves = {MOVE_FALSE_SWIPE, MOVE_DETECT, MOVE_FLY, MOVE_SLASH},
     },
 };
 
@@ -870,7 +871,7 @@ static const struct TrainerMonNoItemCustomMoves sParty_JohtoNick[] = {
     .iv = 174,
     .lvl = 57,
     .species = SPECIES_BLASTOISE,
-    .moves = {MOVE_RAPID_SPIN, MOVE_PROTECT, MOVE_RAIN_DANCE, MOVE_SKULL_BASH},
+    .moves = {MOVE_WITHDRAW, MOVE_WATER_GUN, MOVE_BITE, MOVE_CURSE},
     },
     {
     .iv = 174,
@@ -1213,7 +1214,7 @@ static const struct TrainerMonNoItemCustomMoves sParty_JohtoJoyce[] = {
     .iv = 166,
     .lvl = 51,
     .species = SPECIES_BLASTOISE,
-    .moves = {MOVE_BITE, MOVE_RAPID_SPIN, MOVE_PROTECT, MOVE_RAIN_DANCE},
+    .moves = {MOVE_BITE, MOVE_CURSE, MOVE_SURF, MOVE_RAIN_DANCE},
     },
 };
 

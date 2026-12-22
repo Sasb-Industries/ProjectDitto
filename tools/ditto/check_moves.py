@@ -109,6 +109,8 @@ class Game:
         used = "".join(read(p) for p in glob.glob(os.path.join(ROOT, "data/maps/*/map.json")))
         for p in files:
             place = os.path.basename(os.path.dirname(p))
+            if place == "TwoIsland_CapeBrink_House":  # added below
+                continue
             for mv in re.findall(r"setvar VAR_0x8005, TUTOR_(MOVE_\w+)", read(p)):
                 if not mv.startswith("MOVE_COIN_"):
                     add(mv, "limited", place)
@@ -413,9 +415,7 @@ def markdown(game, tables):
     print("| Move | Sketch |\n|---|---|")
     for m in none:
         print("| %s | %s |" % (pretty(m), "a trainer or wild Pokémon uses it" if game.sketchable(m) else "no"))
-    print("\nSTRUGGLE is meant to have none. ICICLE SPEAR is an egg move (Seel, Shellder, Swinub, Corsola) that no "
-          "possible father can have here; in Gen 3 it needed Pokémon XD. Proposal: let Shellder's line learn it by "
-          "level-up, or give it to a tutor.")
+    print("\nSTRUGGLE is meant to have none.")
     once = [m for m in game.moves if game.sources(m) == ["limited tutor (%s)" % ", ".join(sorted(set(game.tutor_places.get(m, []))))]]
     print("\n## Moves that only a three-lesson tutor gives\n\n%s\n" % names(once))
     onlyonce = [m for m in game.moves if game.tutor_kind.get(m) == "limited" and m not in game.tm_moves]
