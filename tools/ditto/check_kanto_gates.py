@@ -298,7 +298,7 @@ class World:
         text = (REPO / "src/data/ditto_rock_climb_spots.h").read_text()
         text = re.sub(r"//.*", "", text)
         out = []
-        for mm in re.finditer(r"\{MAP_GROUP\((MAP_\w+)\),\s*MAP_NUM\(\w+\),\s*(\d+),\s*(\d+),\s*DIR_(\w+),\s*(\d+)\}", text):
+        for mm in re.finditer(r"\{MAP_GROUP\((MAP_\w+)\),\s*MAP_NUM\(\w+\),\s*(\d+),\s*(\d+),\s*DIR_(\w+),\s*(\d+)(?:,\s*TRUE)?\}", text):
             out.append((mm.group(1), int(mm.group(2)), int(mm.group(3)), {"NORTH": N, "SOUTH": S, "EAST": E, "WEST": W}[mm.group(4)],
                         int(mm.group(5))))
         return out
