@@ -6,6 +6,7 @@
 #include "battle_message.h"
 #include "cable_club.h"
 #include "link.h"
+#include "random.h"
 #include "link_rfu.h"
 #include "party_menu.h"
 #include "task.h"
@@ -81,6 +82,9 @@ void SetUpBattleVarsAndBirchZigzagoon(void)
 void InitBattleControllers(void)
 {
     s32 i;
+
+    // The master's seed is what gets sent to the other players; a non-master overwrites it.
+    gLinkBattleRngSeed = gRngValue;
 
     if (gBattleTypeFlags & BATTLE_TYPE_LINK)
         InitLinkBtlControllers();
