@@ -559,3 +559,15 @@ gSpecials::
 	def_special DittoGiveManiaShuckle @ Project Ditto: area 5, Mania's Shuckle
 	def_special DittoManiaCheckShuckle
 	def_special DittoPhotoStudio, waitstate=1 @ Project Ditto: area 5, Cianwood Photo Studio
+	def_special DittoBugContestCheckEntry @ Project Ditto: area 3b, the Bug-Catching Contest
+	def_special DittoBugContestWeekdayName
+	def_special DittoBugContestBegin
+	def_special DittoBugContestAfterBattle
+	def_special DittoBugContestKeepNew
+	def_special DittoBugContestFinish
+	def_special DittoBugContestGateSetup
+	def_special DittoBugContestJudge
+	def_special DittoBugContestLoadPlace
+	def_special DittoBugContestDeliver
+	def_special DittoBugContestCleanup
+	def_special DittoBugContestPrize

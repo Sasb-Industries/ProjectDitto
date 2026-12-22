@@ -50,6 +50,24 @@
 // ---- Area 3: Goldenrod, Day-Care, Sudowoodo (flags 96-155, vars 40-43 and 70-72) ----
 
 // ---- Area 3b: National Park and the Bug-Catching Contest (flags 481-500, vars 62-63 and 73-75) ----
+// Flags (481-486 used, 487-500 free)
+#define FLAG_JOHTO_STORY_BUG_CONTEST_HAS_MON       JOHTO_STORY_FLAG(481) // a caught contest Pokemon is waiting in a PC box (VAR_..._BOX, _SLOT)
+#define FLAG_JOHTO_STORY_BUG_CONTEST_PRIZE_SUN     JOHTO_STORY_FLAG(482) // the officer holds the SUN STONE (Crystal's EVENT_CONTEST_OFFICER_HAS_SUN_STONE)
+#define FLAG_JOHTO_STORY_BUG_CONTEST_PRIZE_EVER    JOHTO_STORY_FLAG(483) // ... the EVERSTONE
+#define FLAG_JOHTO_STORY_BUG_CONTEST_PRIZE_SITRUS  JOHTO_STORY_FLAG(484) // ... the SITRUS BERRY (Crystal's GOLD BERRY)
+#define FLAG_JOHTO_STORY_BUG_CONTEST_PRIZE_ORAN    JOHTO_STORY_FLAG(485) // ... the consolation ORAN BERRY (Crystal's BERRY)
+#define FLAG_JOHTO_STORY_GOT_QUICK_CLAW          JOHTO_STORY_FLAG(486) // the National Park teacher gave the QUICK CLAW (Crystal's EVENT_GOT_QUICK_CLAW)
+// Once a day: an unused Emerald daily flag, cleared at midnight by ClearDailyFlags (no save space).
+#define FLAG_DITTO_BUG_CONTEST_DONE_TODAY          FLAG_UNUSED_0x952
+// Vars: 62, 63, 73, 74, 75 (all used)
+#define VAR_JOHTO_BUG_CONTEST_STEPS                JOHTO_STORY_VAR(62)   // steps left in the running contest
+#define VAR_JOHTO_BUG_CONTEST_BOX                  JOHTO_STORY_VAR(63)   // PC box of the kept contest Pokemon
+#define VAR_JOHTO_BUG_CONTEST_SLOT                 JOHTO_STORY_VAR(73)   // its slot in that box
+#define VAR_JOHTO_BUG_CONTEST_SCORE                JOHTO_STORY_VAR(74)   // its Crystal contest score
+#define VAR_JOHTO_BUG_CONTEST_PHASE                JOHTO_STORY_VAR(75)   // BUG_CONTEST_PHASE_*
+#define BUG_CONTEST_PHASE_NONE     0
+#define BUG_CONTEST_PHASE_RUNNING  1   // the contest is on: the first Pokemon only, PARK BALLS in the bag
+#define BUG_CONTEST_PHASE_RESULTS  2   // it is over; the judging plays when the Route 36 gate loads
 
 // ---- Area 4: Ecruteak, Burned Tower, Routes 37-39 (flags 156-195, vars 44-46) ----
 

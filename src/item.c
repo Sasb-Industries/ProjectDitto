@@ -1,4 +1,5 @@
 #include "global.h"
+#include "ditto_bug_contest.h"
 #include "item.h"
 #include "berry.h"
 #include "string_util.h"
@@ -937,11 +938,16 @@ ItemUseFunc GetItemFieldFunc(u16 itemId)
 
 u8 GetItemBattleUsage(u16 itemId)
 {
+    // Project Ditto: in a Bug-Catching Contest battle only the PARK BALLS can be used.
+    if (gDittoBugContestBattle && itemId != ITEM_SAFARI_BALL)
+        return ITEM_B_USE_NONE;
     return gItems[SanitizeItemId(itemId)].battleUsage;
 }
 
 ItemUseFunc GetItemBattleFunc(u16 itemId)
 {
+    if (gDittoBugContestBattle && itemId != ITEM_SAFARI_BALL)
+        return NULL;
     return gItems[SanitizeItemId(itemId)].battleUseFunc;
 }
 

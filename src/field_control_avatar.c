@@ -1,4 +1,5 @@
 #include "global.h"
+#include "ditto_bug_contest.h"
 #include "battle_setup.h"
 #include "bike.h"
 #include "coord_event_weather.h"
@@ -617,6 +618,8 @@ static bool8 TryStartStepCountScript(u16 metatileBehavior)
     }
 
     if (SafariZoneTakeStep() == TRUE)
+        return TRUE;
+    if (DittoBugContestTakeStep() == TRUE)
         return TRUE;
     if (CountSSTidalStep(1) == TRUE)
     {

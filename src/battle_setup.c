@@ -2,6 +2,7 @@
 #include "battle.h"
 #include "ditto_ghost.h"
 #include "battle_setup.h"
+#include "ditto_bug_contest.h"
 #include "battle_transition.h"
 #include "main.h"
 #include "task.h"
@@ -81,6 +82,8 @@ static void DoStandardWildBattle(void);
 static void DoGhostBattle(void);
 static void CB2_EndMarowakBattle(void);
 static void CB2_EndWildBattle(void);
+static void CB2_EndBugContestBattle(void);
+static void DoBugContestBattle(void);
 static void CB2_EndScriptedWildBattle(void);
 static u8 GetWildBattleTransition(void);
 static u8 GetTrainerBattleTransition(void);
@@ -429,7 +432,9 @@ static bool8 CheckSilphScopeInPokemonTower(u16 mapGroup, u16 mapNum)
 
 void BattleSetup_StartWildBattle(void)
 {
-    if (GetSafariZoneFlag())
+    if (DittoBugContestActive())
+        DoBugContestBattle();
+    else if (GetSafariZoneFlag())
         DoSafariBattle();
     else if (CheckSilphScopeInPokemonTower(gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum))
         DoGhostBattle();
@@ -660,6 +665,41 @@ void StartRegiBattle(void)
     IncrementGameStat(GAME_STAT_WILD_BATTLES);
     IncrementDailyWildBattles();
     TryUpdateGymLeaderRematchFromWild();
+}
+
+// Project Ditto: the Bug-Catching Contest's wild battle (src/ditto_bug_contest.c). Only the first
+// Pokemon takes part; the party count is masked until the battle ends.
+static void DoBugContestBattle(void)
+{
+    LockPlayerFieldControls();
+    FreezeObjectEvents();
+    StopPlayerAvatar();
+    gMain.savedCallback = CB2_EndBugContestBattle;
+    gBattleTypeFlags = 0;
+    DittoBugContestStartBattle();
+    CreateBattleStartTask(GetWildBattleTransition(), 0);
+    IncrementGameStat(GAME_STAT_TOTAL_BATTLES);
+    IncrementGameStat(GAME_STAT_WILD_BATTLES);
+    IncrementDailyWildBattles();
+}
+
+static void CB2_EndBugContestBattle(void)
+{
+    DittoBugContestEndBattle();
+    CpuFill16(0, (void *)(BG_PLTT), BG_PLTT_SIZE);
+    ResetOamRange(0, 128);
+
+    if (IsPlayerDefeated(gBattleOutcome) == TRUE)
+    {
+        SetMainCallback2(CB2_WhiteOut);
+    }
+    else
+    {
+        // The script after the battle files the catch and ends the contest if the balls are gone.
+        ScriptContext_SetupScript(DittoBugContestAfterBattleScript());
+        ScriptContext_Stop();
+        SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
+    }
 }
 
 static void CB2_EndWildBattle(void)

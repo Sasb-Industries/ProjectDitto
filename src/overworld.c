@@ -1,4 +1,5 @@
 #include "global.h"
+#include "ditto_bug_contest.h"
 #include "overworld.h"
 #ifdef DITTO_TEST_HOOKS
 #include "item.h"
@@ -371,11 +372,16 @@ static void (*const sMovementStatusHandler[])(struct LinkPlayerObjectEvent *, st
 // code
 void DoWhiteOut(void)
 {
+    // Project Ditto: a blackout in the Bug-Catching Contest costs no money and ends at the results
+    bool8 contest = DittoBugContestActive();
+
     RunScriptImmediately(EventScript_WhiteOut);
-    SetMoney(&gSaveBlock1Ptr->money, GetMoney(&gSaveBlock1Ptr->money) / 2);
+    if (!contest)
+        SetMoney(&gSaveBlock1Ptr->money, GetMoney(&gSaveBlock1Ptr->money) / 2);
     HealPlayerParty();
     Overworld_ResetStateAfterWhiteOut();
-    SetWarpDestinationToLastHealLocation();
+    if (!DittoBugContestHandleWhiteOut())
+        SetWarpDestinationToLastHealLocation();
     WarpIntoMap();
 }
 
@@ -1389,6 +1395,9 @@ bool8 IsMapTypeOutdoors(u8 mapType)
 
 bool8 Overworld_MapTypeAllowsTeleportAndFly(u8 mapType)
 {
+    // Project Ditto: no Fly or Teleport out of a Bug-Catching Contest
+    if (DittoBugContestActive())
+        return FALSE;
     if (mapType == MAP_TYPE_ROUTE
      || mapType == MAP_TYPE_TOWN
      || mapType == MAP_TYPE_OCEAN_ROUTE

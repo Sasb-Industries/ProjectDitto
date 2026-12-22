@@ -1,3 +1,49 @@
+
+@ ---- Project Ditto: area 3b, National Park ----
+
+@ Crystal's NationalParkTeacher1Script: the QUICK CLAW, once.
+NationalPark_Teacher1Script::
+	lock
+	faceplayer
+	goto_if_set FLAG_JOHTO_STORY_GOT_QUICK_CLAW, NationalPark_Teacher1GotQuickClaw
+	msgbox NationalPark_Teacher1Text, MSGBOX_DEFAULT
+	giveitem ITEM_QUICK_CLAW
+	goto_if_eq VAR_RESULT, FALSE, NationalPark_Teacher1Done
+	setflag FLAG_JOHTO_STORY_GOT_QUICK_CLAW
+NationalPark_Teacher1GotQuickClaw:
+	msgbox NationalPark_Teacher1Text_GotQuickClaw, MSGBOX_DEFAULT
+NationalPark_Teacher1Done:
+	release
+	end
+
+@ Crystal's NationalParkGameboyKidScript: he stands facing down again after talking.
+NationalPark_GameboyKidScript::
+	lock
+	faceplayer
+	msgbox NationalPark_GameboyKidText, MSGBOX_DEFAULT
+	applymovement VAR_LAST_TALKED, Common_Movement_FaceDown
+	waitmovement 0
+	release
+	end
+
+NationalPark_Teacher1Text:
+	.string "Pay attention, please!\p"
+	.string "…Oops, I have to quit thinking like a\n"
+	.string "teacher all the time.\p"
+	.string "You must be a POKéMON trainer.\p"
+	.string "Since you're working so hard, I want you\n"
+	.string "to have this.$"
+NationalPark_Teacher1Text_GotQuickClaw:
+	.string "Let a POKéMON hold that QUICK CLAW.\p"
+	.string "Sometimes it will strike first during\n"
+	.string "battle.$"
+@ Project Ditto: NEW LINE for Sasha's review (the Game Boy kid, for the Game Boy Advance: Crystal's is about printing out the POKéDEX)
+NationalPark_GameboyKidText:
+	.string "I'm checking my POKéDEX on my GAME BOY\n"
+	.string "ADVANCE.\p"
+	.string "It's so small, and it fits right in my\n"
+	.string "pocket!$"
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for NationalPark, translated by tools/ditto/import_crystal_events.py.
 
@@ -10,11 +56,6 @@ NationalPark_LassScript::
 
 NationalPark_PokefanFScript::
 	msgbox NationalPark_PokefanFText, MSGBOX_NPC
-	end
-
-@ Project Ditto placeholder: needs hand script (gives or checks items: verbosegiveitem; Crystal NationalParkTeacher1Script)
-NationalPark_Teacher1Script::
-	msgbox NationalPark_Teacher1Text_Placeholder, MSGBOX_NPC
 	end
 
 NationalPark_Youngster1Script::
@@ -62,11 +103,6 @@ NationalPark_ParlyzHeal::
 	finditem ITEM_PARALYZE_HEAL
 	end
 
-@ Project Ditto placeholder: needs hand script (cutscene: turnobject; Crystal NationalParkGameboyKidScript)
-NationalPark_GameboyKidScript::
-	msgbox NationalPark_GameboyKidText_Placeholder, MSGBOX_NPC
-	end
-
 NationalPark_RelaxationSquareSign::
 	msgbox NationalPark_RelaxationSquareText, MSGBOX_SIGN
 	end
@@ -87,9 +123,6 @@ NationalPark_LassText:
 NationalPark_PokefanFText:
 	.string "This is MAIL I got from my daughter. It\n"
 	.string "cheers me up.$"
-
-NationalPark_Teacher1Text_Placeholder:
-	.string "Pay attention, please!$"
 
 NationalPark_Youngster1Text:
 	.string "I'm playing with stickers I printed from\n"
@@ -153,9 +186,6 @@ NationalPark_LassKriseBeatenText:
 NationalPark_LassKriseAfterBattleText:
 	.string "I thought you were staring at me\n"
 	.string "because I'm cute!$"
-
-NationalPark_GameboyKidText_Placeholder:
-	.string "I'm printing out my POKéDEX.$"
 
 NationalPark_RelaxationSquareText:
 	.string "RELAXATION SQUARE NATIONAL PARK$"
