@@ -107,6 +107,7 @@ class JohtoSearch(C.Search):
         yield from super().moves_from(st)
         if self.confine is None:
             yield from ship_moves(self, self.w.maps[st[0]], st[1], st[2])
+            yield from tower_moves(self, self.w.maps[st[0]], st[1], st[2])
 
     def col_at(self, m, x, y):
         if "WHIRLPOOL" in getattr(self, "abil", ()) and m.beh[y * m.w + x] == C.MB["MB_WHIRLPOOL"]:
@@ -138,6 +139,16 @@ SHIP_QUAY = ("OlivinePort", 7, 22)
 # OlivinePort_OnTransition swaps the port's people once the league is beaten
 PORT_BEFORE = "FLAG_JOHTO_HIDE_OLIVINE_PORT_SPRITES_BEFORE_HALL_OF_FAME"
 PORT_AFTER = "FLAG_JOHTO_HIDE_OLIVINE_PORT_SPRITES_AFTER_HALL_OF_FAME"
+
+
+# Johto's Battle Tower (data/maps/BattleTower1F, BattleTowerOutside): closed until the HOENN LEAGUE is
+# beaten; then the receptionist rides the player to the BATTLE FRONTIER's tower (an exit to Hoenn).
+def tower_moves(s, m, x, y):
+    if m.name != "BattleTower1F" or not s.story.flag(SHIP_FLAG):
+        return
+    sx, sy = C.sailor_xy("BattleTower1F", "BattleTower1F_ReceptionistScript")
+    if (x, y) == (sx, sy + 1):
+        yield ("EXIT", "MAP_BATTLE_FRONTIER_BATTLE_TOWER_LOBBY"), "battle tower elevator"
 
 
 def story_flags(flags):
@@ -203,6 +214,9 @@ def johto_rules():
             "BlackthornCity map.json object", unless("FLAG_JOHTO_A8_BEAT_CLAIR"), targets=["DragonsDen1F"]),
         C.R("mt_silver", "Victory Road Gate (3,5): the guard to Route 28 until the Hoenn league is beaten.",
             "VictoryRoadGate map.json object", unless("FLAG_SYS_GAME_CLEAR"), targets=["Route28"]),
+        C.R("battle_tower_doors", "Battle Tower (8,10) and (9,10): the doors are closed until the Hoenn league is beaten.",
+            "BattleTowerOutside scripts (DoorsClosed)", unless("FLAG_SYS_GAME_CLEAR"),
+            block=coord_tiles("BattleTowerOutside", "DoorsClosed"), targets=["BattleTower1F"]),
         C.R("league_gate", "Victory Road Gate (10,11): the guard to Route 26 needs seven Kanto badges and HM07 Waterfall in the bag.",
             "VictoryRoadGate map.json object", unless("FLAG_DITTO_JOHTO_GATE_OPEN"), targets=["Route26"]),
     ]
@@ -635,8 +649,17 @@ def self_check(w):
     without = search(w, ("VictoryRoadGate", 17, 7), abil, shipless, arrive=True)
     C.ROADBLOCKS[:] = []
     new = reached_names(w, late) - reached_names(w, without)
-    check("kship_voyage: the only maps the league adds are the ship and what the Route 28 guard kept shut",
-          all(n.startswith(("FastShip", "Route28", "SilverCave")) for n in new), str(sorted(new)))
+    check("kship_voyage: the only maps the league adds are the ship, the Battle Tower and what the Route 28 guard kept shut",
+          all(n.startswith(("FastShip", "Route28", "SilverCave", "BattleTower1F")) for n in new), str(sorted(new)))
+    # -- the Battle Tower (kbtw_*) ------------------------------------------------------------------------
+    frontier = "MAP_BATTLE_FRONTIER_BATTLE_TOWER_LOBBY"
+    unused = {"BattleTowerElevator", "BattleTowerHallway", "BattleTowerBattleRoom"}
+    check("kbtw_closed: before the Hoenn league no state gets inside the tower or to the Frontier",
+          not any("BattleTower1F" in reached_names(w, s) or frontier in s.exits for s in early))
+    check("kbtw_ride: after it the receptionist is reached and leads to the Frontier's tower",
+          "BattleTower1F" in reached_names(w, late) and frontier in late.exits)
+    check("kbtw_ride: the elevator, hallway and battle room cannot be walked into",
+          not any(unused & reached_names(w, s) for s in early + [late]))
     got = run_johto(w, "arrival")
     check("states: at arrival Route 32 (cooltrainer) and Route 30 (Egg) hold: no Azalea, no Violet",
           not ({"AzaleaTown", "VioletCity"} & reached_names(w, got)))

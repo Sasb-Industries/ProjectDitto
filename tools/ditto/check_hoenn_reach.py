@@ -84,6 +84,13 @@ def self_check(w):
         ("kship_shut: both ports ask for the beaten Hoenn league, which comes after the return",
          all("FLAG_SYS_GAME_CLEAR" in s for s in scripts)),
     ]
+    tower = (REPO / "data/maps/BattleTower1F/scripts.inc").read_text()
+    riders = [n.parent.name for n in (REPO / "data/maps").glob("*/scripts.inc")
+              if "setflag FLAG_JOHTO_TOWER_RODE" in n.read_text()]
+    checks += [
+        ("kbtw_closed: the way back to Johto's tower is only opened by riding up from it, after the Hoenn league",
+         riders == ["BattleTower1F"] and "goto_if_unset FLAG_SYS_GAME_CLEAR" in tower),
+    ]
     for name, cond in checks:
         print(("ok   " if cond else "FAIL ") + name)
     return all(c for _, c in checks)

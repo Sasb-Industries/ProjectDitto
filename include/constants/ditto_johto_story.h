@@ -440,4 +440,13 @@
 #define FLAG_JOHTO_WISH_HIDE_BELL          JOHTO_STORY_FLAG(559)
 #define FLAG_JOHTO_WISH_HIDE_JIRACHI       JOHTO_STORY_FLAG(560)
 
+// ---- Johto's BATTLE TOWER, leading to Emerald's (flags 605-614) ----
+#define FLAG_JOHTO_TOWER_RODE                    JOHTO_STORY_FLAG(605) // rode to the Frontier once: the way back is there
+// The elevator ride's state, kept in VAR_0x800B (not saved) across its warps. Below 0x4000, or a
+// frame script table would read the value as a var.
+#define DITTO_TOWER_GOING_UP                     0x3C01
+#define DITTO_TOWER_GOING_DOWN                   0x3C02
+#define DITTO_TOWER_ARRIVED_DOWN                 0x3C03
+#define DITTO_TOWER_ARRIVED_UP                   0x3C04
+
 #endif // GUARD_CONSTANTS_DITTO_JOHTO_STORY_H
