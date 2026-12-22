@@ -355,18 +355,15 @@ def finish(L):
     sys.exit(1 if L.failures else 0)
 
 
-def choose_colosseum(L, tag, level50=True, double=False, players=(0, 1)):
-    """From the first menu: COLOSSEUM, the battle mode, the level rule."""
+def choose_colosseum(L, tag, double=False, players=(0, 1)):
+    """From the first menu: COLOSSEUM and the battle mode. The save question follows."""
     L.press("A", players=players, gap=400)
     L.press("DOWN", players=players, gap=30)
     L.press("A", players=players, gap=200)
     if double:
         L.press("DOWN", players=players, gap=30)
     L.press("A", players=players, gap=200)
-    L.shot(f"{tag}_level")
-    if not level50:
-        L.press("DOWN", players=players, gap=30)
-    L.press("A", players=players, gap=100)
+    L.shot(f"{tag}_mode")
 
 
 def enter_battle(L, tag):

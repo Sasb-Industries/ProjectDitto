@@ -35,7 +35,7 @@ Route117_EventScript_DaycareReceiveEgg::
 	waitbuttonpress
 	msgbox Route117_Text_TakeGoodCareOfIt, MSGBOX_DEFAULT
 	special GiveEggFromDaycare
-	call DittoIncubator_EventScript_TellIfSent
+	call DittoIncubator_EventScript_TellWhereSent
 	clearflag FLAG_PENDING_DAYCARE_EGG
 	release
 	end
