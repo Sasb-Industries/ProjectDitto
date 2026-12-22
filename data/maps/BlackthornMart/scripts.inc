@@ -21,6 +21,8 @@ BlackthornMart_DittoItems:
 	.2byte ITEM_X_DEFEND
 	.2byte ITEM_X_ATTACK
 	.2byte ITEM_TM59
+	.2byte ITEM_TM02
+	.2byte ITEM_TM01
 	pokemartlistend
 
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)

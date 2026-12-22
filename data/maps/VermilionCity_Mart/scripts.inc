@@ -1,18 +1,32 @@
-@ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
-@ FireRed's events for VermilionCity_Mart, translated by tools/ditto/import_frlg_events.py.
-
-VermilionCity_Mart_MapScripts::
-	.byte 0
-
+@ Project Ditto: one shop sells each TM (design.md, "TMs").
 VermilionCity_Mart_EventScript_Clerk::
 	lock
 	faceplayer
 	message gText_HowMayIServeYou
 	waitmessage
-	pokemart VermilionCity_Mart_Items
+	pokemart VermilionCity_Mart_DittoItems
 	msgbox gText_PleaseComeAgain, MSGBOX_DEFAULT
 	release
 	end
+
+	.align 2
+VermilionCity_Mart_DittoItems:
+	.2byte ITEM_POKE_BALL
+	.2byte ITEM_SUPER_POTION
+	.2byte ITEM_ANTIDOTE
+	.2byte ITEM_PARALYZE_HEAL
+	.2byte ITEM_AWAKENING
+	.2byte ITEM_ICE_HEAL
+	.2byte ITEM_REPEL
+	.2byte ITEM_TM16
+	.2byte ITEM_TM33
+	pokemartlistend
+
+@ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
+@ FireRed's events for VermilionCity_Mart, translated by tools/ditto/import_frlg_events.py.
+
+VermilionCity_Mart_MapScripts::
+	.byte 0
 
 VermilionCity_Mart_EventScript_CooltrainerF::
 	msgbox VermilionCity_Mart_Text_MonsGoodOrBadDependingOnTrainer, MSGBOX_NPC
@@ -21,17 +35,6 @@ VermilionCity_Mart_EventScript_CooltrainerF::
 VermilionCity_Mart_EventScript_BaldingMan::
 	msgbox VermilionCity_Mart_Text_TeamRocketAreWickedPeople, MSGBOX_NPC
 	end
-
-	.align 2
-VermilionCity_Mart_Items:
-	.2byte ITEM_POKE_BALL
-	.2byte ITEM_SUPER_POTION
-	.2byte ITEM_ANTIDOTE
-	.2byte ITEM_PARALYZE_HEAL
-	.2byte ITEM_AWAKENING
-	.2byte ITEM_ICE_HEAL
-	.2byte ITEM_REPEL
-	pokemartlistend
 
 VermilionCity_Mart_Text_MonsGoodOrBadDependingOnTrainer:
 	.string "I think POKéMON can be good or\n"

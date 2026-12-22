@@ -22,6 +22,7 @@ EcruteakMart_DittoItems:
 	.2byte ITEM_ICE_HEAL
 	.2byte ITEM_REVIVE
 	.2byte ITEM_TM58
+	.2byte ITEM_TM22
 	pokemartlistend
 
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
