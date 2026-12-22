@@ -431,16 +431,6 @@ static const struct MenuAction MultichoiceList_ShardsRYBG[] =
     {gText_Exit},
 };
 
-static const struct MenuAction MultichoiceList_TourneyWithRecord[] =
-{
-    {gText_Opponent},
-    {gText_Tourney_Tree},
-    {gText_ReadyToStart},
-    {gText_Record2},
-    {gText_Rest},
-    {gText_Retire},
-};
-
 static const struct MenuAction MultichoiceList_TourneyNoRecord[] =
 {
     {gText_Opponent},
@@ -624,7 +614,6 @@ static const struct MenuAction MultichoiceList_FrontierRules[] =
 static const struct MenuAction MultichoiceList_FrontierPassInfo[] =
 {
     {gText_Symbols2},
-    {gText_Record3},
     {gText_BattlePts},
     {gText_Exit},
 };
@@ -692,25 +681,10 @@ static const struct MenuAction MultichoiceList_BattlePikeRules[] =
     {gText_Exit},
 };
 
-static const struct MenuAction MultichoiceList_GoOnRecordRestRetire[] =
-{
-    {gText_GoOn},
-    {gText_Record2},
-    {gText_Rest},
-    {gText_Retire},
-};
-
 static const struct MenuAction MultichoiceList_GoOnRestRetire[] =
 {
     {gText_GoOn},
     {gText_Rest},
-    {gText_Retire},
-};
-
-static const struct MenuAction MultichoiceList_GoOnRecordRetire[] =
-{
-    {gText_GoOn},
-    {gText_Record2},
     {gText_Retire},
 };
 
@@ -1041,7 +1015,6 @@ static const struct MultichoiceListStruct sMultichoiceLists[] =
     [MULTI_SHARDS_RBG]                 = MULTICHOICE(MultichoiceList_ShardsRBG),
     [MULTI_SHARDS_YBG]                 = MULTICHOICE(MultichoiceList_ShardsYBG),
     [MULTI_SHARDS_RYBG]                = MULTICHOICE(MultichoiceList_ShardsRYBG),
-    [MULTI_TOURNEY_WITH_RECORD]        = MULTICHOICE(MultichoiceList_TourneyWithRecord),
     [MULTI_CABLE_CLUB_NO_RECORD_MIX]   = MULTICHOICE(MultichoiceList_LinkServicesNoRecordBerry),
     [MULTI_WIRELESS_NO_RECORD_BERRY]   = MULTICHOICE(MultichoiceList_LinkServicesNoRecordBerry),
     [MULTI_CABLE_CLUB_WITH_RECORD_MIX] = MULTICHOICE(MultichoiceList_LinkServicesNoBerry),
@@ -1071,9 +1044,7 @@ static const struct MultichoiceListStruct sMultichoiceLists[] =
     [MULTI_BATTLE_PALACE_RULES]        = MULTICHOICE(MultichoiceList_BattlePalaceRules),
     [MULTI_BATTLE_PYRAMID_RULES]       = MULTICHOICE(MultichoiceList_BattlePyramidRules),
     [MULTI_BATTLE_PIKE_RULES]          = MULTICHOICE(MultichoiceList_BattlePikeRules),
-    [MULTI_GO_ON_RECORD_REST_RETIRE]   = MULTICHOICE(MultichoiceList_GoOnRecordRestRetire),
     [MULTI_GO_ON_REST_RETIRE]          = MULTICHOICE(MultichoiceList_GoOnRestRetire),
-    [MULTI_GO_ON_RECORD_RETIRE]        = MULTICHOICE(MultichoiceList_GoOnRecordRetire),
     [MULTI_GO_ON_RETIRE]               = MULTICHOICE(MultichoiceList_GoOnRetire),
     [MULTI_TOURNEY_NO_RECORD]          = MULTICHOICE(MultichoiceList_TourneyNoRecord),
     [MULTI_TV_LATI]                    = MULTICHOICE(MultichoiceList_TVLati),

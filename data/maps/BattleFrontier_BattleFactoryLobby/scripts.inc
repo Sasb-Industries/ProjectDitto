@@ -59,7 +59,7 @@ BattleFrontier_BattleFactoryLobby_EventScript_GiveBattlePoints::
 	factory_save 0
 	playse SE_SAVE
 	waitse
-	goto BattleFrontier_BattleFactoryLobby_EventScript_AskRecordBattle
+	goto BattleFrontier_BattleFactoryLobby_EventScript_EndChallenge
 	end
 
 BattleFrontier_BattleFactoryLobby_EventScript_LostChallenge::
@@ -73,20 +73,7 @@ BattleFrontier_BattleFactoryLobby_EventScript_LostChallenge::
 	playse SE_SAVE
 	waitse
 
-BattleFrontier_BattleFactoryLobby_EventScript_AskRecordBattle::
-	call BattleFrontier_EventScript_GetCantRecordBattle
-	goto_if_eq VAR_RESULT, TRUE, BattleFrontier_BattleFactoryLobby_EventScript_EndRecordBattle
-	message BattleFrontier_BattleFactoryLobby_Text_RecordLastMatch
-	waitmessage
-	multichoicedefault 20, 8, MULTI_YESNO, 1, FALSE
-	switch VAR_RESULT
-	case 1, BattleFrontier_BattleFactoryLobby_EventScript_EndRecordBattle
-	case 0, BattleFrontier_BattleFactoryLobby_EventScript_RecordBattle
-	case MULTI_B_PRESSED, BattleFrontier_BattleFactoryLobby_EventScript_EndRecordBattle
-
-BattleFrontier_BattleFactoryLobby_EventScript_RecordBattle::
-	call BattleFrontier_EventScript_SaveBattle
-BattleFrontier_BattleFactoryLobby_EventScript_EndRecordBattle::
+BattleFrontier_BattleFactoryLobby_EventScript_EndChallenge::
 	msgbox BattleFrontier_BattleFactoryLobby_Text_LookForwardToNextVisit, MSGBOX_DEFAULT
 	closemessage
 	setvar VAR_TEMP_CHALLENGE_STATUS, 255
@@ -459,11 +446,6 @@ BattleFrontier_BattleFactoryLobby_Text_ExchangeMonsAndSave:
 	.string "for our rental POKéMON.\p"
 	.string "I need to save the battle data,\n"
 	.string "so please wait.$"
-
-BattleFrontier_BattleFactoryLobby_Text_RecordLastMatch:
-	.string "Would you like to record your last\n"
-	.string "BATTLE FACTORY match on your\l"
-	.string "FRONTIER PASS?$"
 
 BattleFrontier_BattleFactoryLobby_Text_NeedKnowledgeOfMonsMoves:
 	.string "Hi!\n"

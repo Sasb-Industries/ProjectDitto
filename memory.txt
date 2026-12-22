@@ -1,11 +1,6 @@
 #include "gba/defines.h"
 #include "save.h"
 
-/* WARNING: 'cpp' cannot resolve 'offsetof' so this won't stay in sync
- * if 'struct SaveSector's 'counter' member moves. */
-#undef SECTOR_COUNTER_OFFSET
-#define SECTOR_COUNTER_OFFSET (SECTOR_SIZE - 4)
-
 MEMORY
 {
     EWRAM (rwx) : ORIGIN = EWRAM_START, LENGTH = EWRAM_SIZE
@@ -21,10 +16,6 @@ MEMORY
     SaveBlock2 : ORIGIN = 0, LENGTH = SECTOR_DATA_SIZE * NUM_SAVEBLOCK2_SECTORS
     PokemonStorage : ORIGIN = 0, LENGTH = SECTOR_DATA_SIZE * NUM_PKMN_STORAGE_SECTORS
     _HallOfFame : ORIGIN = 0, LENGTH = SECTOR_DATA_SIZE * NUM_HOF_SECTORS
-    /* 'TryWriteSpecialSaveSector' writes up to 'SECTOR_COUNTER_OFFSET'
-     * rather than 'SECTOR_DATA_SIZE'. */
-    _RecordedBattleSave : ORIGIN = 0, LENGTH = SECTOR_COUNTER_OFFSET
-    _TrainerHillChallenge : ORIGIN = 0, LENGTH = SECTOR_COUNTER_OFFSET
 }
 
 SECTIONS
@@ -33,6 +24,4 @@ SECTIONS
     .pseudo.save_block_2 (NOLOAD) : { KEEP(*(.pseudo.save_block_2)) } > SaveBlock2
     .pseudo.pokemon_storage (NOLOAD) : { KEEP(*(.pseudo.pokemon_storage)) } > PokemonStorage
     .pseudo.hall_of_fame (NOLOAD) : { KEEP(*(.pseudo.hall_of_fame)) } > _HallOfFame
-    .pseudo.recorded_battle_save (NOLOAD) : { KEEP(*(.pseudo.recorded_battle_save)) } > _RecordedBattleSave
-    .pseudo.trainer_hill_challenge (NOLOAD) : { KEEP(*(.pseudo.trainer_hill_challenge)) } > _TrainerHillChallenge
 }

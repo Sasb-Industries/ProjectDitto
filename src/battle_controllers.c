@@ -6,13 +6,15 @@
 #include "battle_message.h"
 #include "cable_club.h"
 #include "link.h"
+#include "random.h"
 #include "link_rfu.h"
 #include "party_menu.h"
-#include "recorded_battle.h"
 #include "task.h"
 #include "util.h"
 #include "constants/abilities.h"
 
+EWRAM_DATA u32 gLinkBattleRngSeed = 0;
+EWRAM_DATA u32 gBattlePalaceMoveSelectionRngValue = 0;
 static EWRAM_DATA u8 sLinkSendTaskId = 0;
 static EWRAM_DATA u8 sLinkReceiveTaskId = 0;
 static EWRAM_DATA u8 sUnused = 0; // Debug? Never read
@@ -81,13 +83,8 @@ void InitBattleControllers(void)
 {
     s32 i;
 
-    if (!(gBattleTypeFlags & BATTLE_TYPE_RECORDED))
-        RecordedBattle_Init(B_RECORD_MODE_RECORDING);
-    else
-        RecordedBattle_Init(B_RECORD_MODE_PLAYBACK);
-
-    if (!(gBattleTypeFlags & BATTLE_TYPE_RECORDED))
-        RecordedBattle_SaveParties();
+    // The master's seed is what gets sent to the other players; a non-master overwrites it.
+    gLinkBattleRngSeed = gRngValue;
 
     if (gBattleTypeFlags & BATTLE_TYPE_LINK)
         InitLinkBtlControllers();
@@ -117,34 +114,17 @@ static void InitSinglePlayerBtlControllers(void)
     {
         gBattleMainFunc = BeginBattleIntro;
 
-        if (gBattleTypeFlags & BATTLE_TYPE_RECORDED)
-        {
-            gBattlerControllerFuncs[B_BATTLER_0] = SetControllerToRecordedPlayer;
-            gBattlerPositions[B_BATTLER_0] = B_POSITION_PLAYER_LEFT;
+        gBattlerControllerFuncs[B_BATTLER_0] = SetControllerToPlayer;
+        gBattlerPositions[B_BATTLER_0] = B_POSITION_PLAYER_LEFT;
 
-            gBattlerControllerFuncs[B_BATTLER_1] = SetControllerToOpponent;
-            gBattlerPositions[B_BATTLER_1] = B_POSITION_OPPONENT_LEFT;
+        gBattlerControllerFuncs[B_BATTLER_1] = SetControllerToOpponent;
+        gBattlerPositions[B_BATTLER_1] = B_POSITION_OPPONENT_LEFT;
 
-            gBattlerControllerFuncs[B_BATTLER_2] = SetControllerToPlayerPartner;
-            gBattlerPositions[B_BATTLER_2] = B_POSITION_PLAYER_RIGHT;
+        gBattlerControllerFuncs[B_BATTLER_2] = SetControllerToPlayerPartner;
+        gBattlerPositions[B_BATTLER_2] = B_POSITION_PLAYER_RIGHT;
 
-            gBattlerControllerFuncs[B_BATTLER_3] = SetControllerToOpponent;
-            gBattlerPositions[B_BATTLER_3] = B_POSITION_OPPONENT_RIGHT;
-        }
-        else
-        {
-            gBattlerControllerFuncs[B_BATTLER_0] = SetControllerToPlayer;
-            gBattlerPositions[B_BATTLER_0] = B_POSITION_PLAYER_LEFT;
-
-            gBattlerControllerFuncs[B_BATTLER_1] = SetControllerToOpponent;
-            gBattlerPositions[B_BATTLER_1] = B_POSITION_OPPONENT_LEFT;
-
-            gBattlerControllerFuncs[B_BATTLER_2] = SetControllerToPlayerPartner;
-            gBattlerPositions[B_BATTLER_2] = B_POSITION_PLAYER_RIGHT;
-
-            gBattlerControllerFuncs[B_BATTLER_3] = SetControllerToOpponent;
-            gBattlerPositions[B_BATTLER_3] = B_POSITION_OPPONENT_RIGHT;
-        }
+        gBattlerControllerFuncs[B_BATTLER_3] = SetControllerToOpponent;
+        gBattlerPositions[B_BATTLER_3] = B_POSITION_OPPONENT_RIGHT;
 
         gBattlersCount = MAX_BATTLERS_COUNT;
 
@@ -175,43 +155,6 @@ static void InitSinglePlayerBtlControllers(void)
         gBattlerPositions[B_BATTLER_1] = B_POSITION_OPPONENT_LEFT;
 
         gBattlersCount = 2;
-
-        if (gBattleTypeFlags & BATTLE_TYPE_RECORDED)
-        {
-            if (gBattleTypeFlags & BATTLE_TYPE_RECORDED_LINK)
-            {
-                if (gBattleTypeFlags & BATTLE_TYPE_RECORDED_IS_MASTER)
-                {
-                    gBattleMainFunc = BeginBattleIntro;
-
-                    gBattlerControllerFuncs[B_BATTLER_0] = SetControllerToRecordedPlayer;
-                    gBattlerPositions[B_BATTLER_0] = B_POSITION_PLAYER_LEFT;
-
-                    gBattlerControllerFuncs[B_BATTLER_1] = SetControllerToRecordedOpponent;
-                    gBattlerPositions[B_BATTLER_1] = B_POSITION_OPPONENT_LEFT;
-
-                    gBattlersCount = 2;
-                }
-                else // see how the banks are switched
-                {
-                    gBattlerControllerFuncs[B_BATTLER_1] = SetControllerToRecordedPlayer;
-                    gBattlerPositions[B_BATTLER_1] = B_POSITION_PLAYER_LEFT;
-
-                    gBattlerControllerFuncs[B_BATTLER_0] = SetControllerToRecordedOpponent;
-                    gBattlerPositions[B_BATTLER_0] = B_POSITION_OPPONENT_LEFT;
-
-                    gBattlersCount = 2;
-                }
-            }
-            else
-            {
-                gBattlerControllerFuncs[B_BATTLER_0] = SetControllerToRecordedPlayer;
-                gBattlerPositions[B_BATTLER_0] = B_POSITION_PLAYER_LEFT;
-
-                gBattlerControllerFuncs[B_BATTLER_1] = SetControllerToOpponent;
-                gBattlerPositions[B_BATTLER_1] = B_POSITION_OPPONENT_LEFT;
-            }
-        }
     }
     else
     {
@@ -230,160 +173,6 @@ static void InitSinglePlayerBtlControllers(void)
         gBattlerPositions[B_BATTLER_3] = B_POSITION_OPPONENT_RIGHT;
 
         gBattlersCount = MAX_BATTLERS_COUNT;
-
-        if (gBattleTypeFlags & BATTLE_TYPE_RECORDED)
-        {
-            if (gBattleTypeFlags & BATTLE_TYPE_MULTI && gBattleTypeFlags & BATTLE_TYPE_BATTLE_TOWER)
-            {
-                gBattleMainFunc = BeginBattleIntro;
-
-                gBattlerControllerFuncs[B_BATTLER_0] = SetControllerToRecordedPlayer;
-                gBattlerPositions[B_BATTLER_0] = B_POSITION_PLAYER_LEFT;
-
-                gBattlerControllerFuncs[B_BATTLER_1] = SetControllerToOpponent;
-                gBattlerPositions[B_BATTLER_1] = B_POSITION_OPPONENT_LEFT;
-
-                gBattlerControllerFuncs[B_BATTLER_2] = SetControllerToRecordedPlayer;
-                gBattlerPositions[B_BATTLER_2] = B_POSITION_PLAYER_RIGHT;
-
-                gBattlerControllerFuncs[B_BATTLER_3] = SetControllerToOpponent;
-                gBattlerPositions[B_BATTLER_3] = B_POSITION_OPPONENT_RIGHT;
-
-                gBattlersCount = MAX_BATTLERS_COUNT;
-
-                BufferBattlePartyCurrentOrderBySide(0, 0);
-                BufferBattlePartyCurrentOrderBySide(1, 0);
-                BufferBattlePartyCurrentOrderBySide(2, 1);
-                BufferBattlePartyCurrentOrderBySide(3, 1);
-
-                gBattlerPartyIndexes[0] = 0;
-                gBattlerPartyIndexes[1] = 0;
-                gBattlerPartyIndexes[2] = 3;
-                gBattlerPartyIndexes[3] = 3;
-            }
-            else if (gBattleTypeFlags & BATTLE_TYPE_MULTI)
-            {
-                u8 multiplayerId;
-
-                for (multiplayerId = gRecordedBattleMultiplayerId, i = 0; i < MAX_LINK_PLAYERS; i++)
-                {
-                    switch (gLinkPlayers[i].id)
-                    {
-                    case 0:
-                    case 3:
-                        BufferBattlePartyCurrentOrderBySide(gLinkPlayers[i].id, 0);
-                        break;
-                    case 1:
-                    case 2:
-                        BufferBattlePartyCurrentOrderBySide(gLinkPlayers[i].id, 1);
-                        break;
-                    }
-
-                    if (i == multiplayerId)
-                    {
-                        gBattlerControllerFuncs[gLinkPlayers[i].id] = SetControllerToRecordedPlayer;
-                        switch (gLinkPlayers[i].id)
-                        {
-                        case 0:
-                        case 3:
-                            gBattlerPositions[gLinkPlayers[i].id] = B_POSITION_PLAYER_LEFT;
-                            gBattlerPartyIndexes[gLinkPlayers[i].id] = 0;
-                            break;
-                        case 1:
-                        case 2:
-                            gBattlerPositions[gLinkPlayers[i].id] = B_POSITION_PLAYER_RIGHT;
-                            gBattlerPartyIndexes[gLinkPlayers[i].id] = 3;
-                            break;
-                        }
-                    }
-                    else if ((!(gLinkPlayers[i].id & 1) && !(gLinkPlayers[multiplayerId].id & 1))
-                            || ((gLinkPlayers[i].id & 1) && (gLinkPlayers[multiplayerId].id & 1)))
-                    {
-                        gBattlerControllerFuncs[gLinkPlayers[i].id] = SetControllerToRecordedPlayer;
-                        switch (gLinkPlayers[i].id)
-                        {
-                        case 0:
-                        case 3:
-                            gBattlerPositions[gLinkPlayers[i].id] = B_POSITION_PLAYER_LEFT;
-                            gBattlerPartyIndexes[gLinkPlayers[i].id] = 0;
-                            break;
-                        case 1:
-                        case 2:
-                            gBattlerPositions[gLinkPlayers[i].id] = B_POSITION_PLAYER_RIGHT;
-                            gBattlerPartyIndexes[gLinkPlayers[i].id] = 3;
-                            break;
-                        }
-                    }
-                    else
-                    {
-                        gBattlerControllerFuncs[gLinkPlayers[i].id] = SetControllerToRecordedOpponent;
-                        switch (gLinkPlayers[i].id)
-                        {
-                        case 0:
-                        case 3:
-                            gBattlerPositions[gLinkPlayers[i].id] = B_POSITION_OPPONENT_LEFT;
-                            gBattlerPartyIndexes[gLinkPlayers[i].id] = 0;
-                            break;
-                        case 1:
-                        case 2:
-                            gBattlerPositions[gLinkPlayers[i].id] = B_POSITION_OPPONENT_RIGHT;
-                            gBattlerPartyIndexes[gLinkPlayers[i].id] = 3;
-                            break;
-                        }
-                    }
-                }
-            }
-            else if (gBattleTypeFlags & BATTLE_TYPE_IS_MASTER)
-            {
-                gBattlerControllerFuncs[B_BATTLER_0] = SetControllerToRecordedPlayer;
-                gBattlerPositions[B_BATTLER_0] = B_POSITION_PLAYER_LEFT;
-
-                gBattlerControllerFuncs[B_BATTLER_2] = SetControllerToRecordedPlayer;
-                gBattlerPositions[B_BATTLER_2] = B_POSITION_PLAYER_RIGHT;
-
-                if (gBattleTypeFlags & BATTLE_TYPE_RECORDED_LINK)
-                {
-                  gBattlerControllerFuncs[B_BATTLER_1] = SetControllerToRecordedOpponent;
-                  gBattlerPositions[B_BATTLER_1] = B_POSITION_OPPONENT_LEFT;
-
-                  gBattlerControllerFuncs[B_BATTLER_3] = SetControllerToRecordedOpponent;
-                  gBattlerPositions[B_BATTLER_3] = B_POSITION_OPPONENT_RIGHT;
-                }
-                else
-                {
-                  gBattlerControllerFuncs[B_BATTLER_1] = SetControllerToOpponent;
-                  gBattlerPositions[B_BATTLER_1] = B_POSITION_OPPONENT_LEFT;
-
-                  gBattlerControllerFuncs[B_BATTLER_3] = SetControllerToOpponent;
-                  gBattlerPositions[B_BATTLER_3] = B_POSITION_OPPONENT_RIGHT;
-                }
-            }
-            else
-            {
-                gBattlerControllerFuncs[B_BATTLER_1] = SetControllerToRecordedPlayer;
-                gBattlerPositions[B_BATTLER_1] = B_POSITION_PLAYER_LEFT;
-
-                gBattlerControllerFuncs[B_BATTLER_3] = SetControllerToRecordedPlayer;
-                gBattlerPositions[B_BATTLER_3] = B_POSITION_PLAYER_RIGHT;
-
-                if (gBattleTypeFlags & BATTLE_TYPE_RECORDED_LINK)
-                {
-                    gBattlerControllerFuncs[B_BATTLER_0] = SetControllerToRecordedOpponent;
-                    gBattlerPositions[B_BATTLER_0] = B_POSITION_OPPONENT_LEFT;
-
-                    gBattlerControllerFuncs[B_BATTLER_2] = SetControllerToRecordedOpponent;
-                    gBattlerPositions[B_BATTLER_2] = B_POSITION_OPPONENT_RIGHT;
-                }
-                else
-                {
-                    gBattlerControllerFuncs[B_BATTLER_0] = SetControllerToOpponent;
-                    gBattlerPositions[B_BATTLER_0] = B_POSITION_OPPONENT_LEFT;
-
-                    gBattlerControllerFuncs[B_BATTLER_2] = SetControllerToOpponent;
-                    gBattlerPositions[B_BATTLER_2] = B_POSITION_OPPONENT_RIGHT;
-                }
-            }
-        }
     }
 }
 
@@ -1551,18 +1340,11 @@ void BtlController_EmitBattleAnimation(u8 bufferId, u8 animationId, u16 argument
 }
 
 // mode is a LINK_STANDBY_* constant
-void BtlController_EmitLinkStandbyMsg(u8 bufferId, u8 mode, bool32 record)
+void BtlController_EmitLinkStandbyMsg(u8 bufferId, u8 mode)
 {
-    bool8 record_ = record;
     sBattleBuffersTransferData[0] = CONTROLLER_LINKSTANDBYMSG;
     sBattleBuffersTransferData[1] = mode;
-
-    if (record_)
-        sBattleBuffersTransferData[3] = sBattleBuffersTransferData[2] = RecordedBattle_BufferNewBattlerData(&sBattleBuffersTransferData[4]);
-    else
-        sBattleBuffersTransferData[3] = sBattleBuffersTransferData[2] = 0;
-
-    PrepareBufferDataTransfer(bufferId, sBattleBuffersTransferData, sBattleBuffersTransferData[2] + 4);
+    PrepareBufferDataTransfer(bufferId, sBattleBuffersTransferData, 2);
 }
 
 void BtlController_EmitResetActionMoveSelection(u8 bufferId, u8 caseId)
@@ -1576,8 +1358,21 @@ void BtlController_EmitEndLinkBattle(u8 bufferId, u8 battleOutcome)
 {
     sBattleBuffersTransferData[0] = CONTROLLER_ENDLINKBATTLE;
     sBattleBuffersTransferData[1] = battleOutcome;
-    sBattleBuffersTransferData[2] = gSaveBlock2Ptr->frontier.disableRecordBattle;
-    sBattleBuffersTransferData[3] = gSaveBlock2Ptr->frontier.disableRecordBattle;
-    sBattleBuffersTransferData[5] = sBattleBuffersTransferData[4] = RecordedBattle_BufferNewBattlerData(&sBattleBuffersTransferData[6]);
-    PrepareBufferDataTransfer(bufferId, sBattleBuffersTransferData, sBattleBuffersTransferData[4] + 6);
+    PrepareBufferDataTransfer(bufferId, sBattleBuffersTransferData, 2);
+}
+
+u8 GetActiveBattlerLinkPlayerGender(void)
+{
+    s32 i;
+
+    for (i = 0; i < MAX_LINK_PLAYERS; i++)
+    {
+        if (gLinkPlayers[i].id == gActiveBattler)
+            break;
+    }
+
+    if (i != MAX_LINK_PLAYERS)
+        return gLinkPlayers[i].gender;
+
+    return 0;
 }

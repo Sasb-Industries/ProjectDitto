@@ -80,7 +80,7 @@ BattleFrontier_BattleTowerLobby_EventScript_GiveBattlePoints::
 	msgbox BattleFrontier_BattleTowerLobby_Text_AwardYouTheseBattlePoints, MSGBOX_DEFAULT
 	frontier_givepoints
 	msgbox BattleFrontier_Text_ObtainedXBattlePoints, MSGBOX_GETPOINTS
-	call BattleFrontier_BattleTowerLobby_EventScript_AskSaveBattle
+	call BattleFrontier_BattleTowerLobby_EventScript_SaveResults
 	tower_get TOWER_DATA_WIN_STREAK
 	goto_if_ne VAR_RESULT, 49, BattleFrontier_BattleTowerLobby_EventScript_LookForwardToChallenge
 	msgbox BattleFrontier_BattleTowerLobby_Text_AboutToFace50thTrainer, MSGBOX_DEFAULT
@@ -103,14 +103,14 @@ BattleFrontier_BattleTowerLobby_EventScript_LostThanksForPlaying::
 	faceplayer
 	message BattleFrontier_BattleTowerLobby_Text_ThankYouForPlaying
 	waitmessage
-	call BattleFrontier_BattleTowerLobby_EventScript_AskSaveBattle
+	call BattleFrontier_BattleTowerLobby_EventScript_SaveResults
 	msgbox BattleFrontier_BattleTowerLobby_Text_LookForwardToAnotherChallenge, MSGBOX_DEFAULT
 	closemessage
 	setvar VAR_TEMP_CHALLENGE_STATUS, 255
 	release
 	end
 
-BattleFrontier_BattleTowerLobby_EventScript_AskSaveBattle::
+BattleFrontier_BattleTowerLobby_EventScript_SaveResults::
 	message BattleFrontier_BattleTowerLobby_Text_RecordWillBeSaved
 	waitmessage
 	frontier_checkairshow
@@ -119,30 +119,7 @@ BattleFrontier_BattleTowerLobby_EventScript_AskSaveBattle::
 	tower_save 0
 	playse SE_SAVE
 	waitse
-	call BattleFrontier_EventScript_GetCantRecordBattle
-	goto_if_eq VAR_RESULT, TRUE, BattleFrontier_BattleTowerLobby_EventScript_EndSaveBattle
-	message BattleFrontier_BattleTowerLobby_Text_RecordLastMatch
-	waitmessage
-	multichoicedefault 20, 8, MULTI_YESNO, 1, FALSE
-	switch VAR_RESULT
-	case 1, BattleFrontier_BattleTowerLobby_EventScript_EndSaveBattle
-	case 0, BattleFrontier_EventScript_SaveBattle
-	case MULTI_B_PRESSED, BattleFrontier_BattleTowerLobby_EventScript_EndSaveBattle
-
-BattleFrontier_EventScript_SaveBattle::
-	frontier_savebattle
-	goto_if_eq VAR_RESULT, FALSE, BattleFrontier_EventScript_BattleSaveFailed
-	playse SE_SAVE
-	msgbox BattleFrontier_BattleTowerLobby_Text_BattleRecordedOnPass, MSGBOX_DEFAULT
-	goto BattleFrontier_BattleTowerLobby_EventScript_EndSaveBattle
-
-BattleFrontier_EventScript_BattleSaveFailed::
-	msgbox BattleFrontier_BattleTowerBattleRoom_Text_RecordCouldntBeSaved, MSGBOX_DEFAULT
-BattleFrontier_BattleTowerLobby_EventScript_EndSaveBattle::
-	return
-
-BattleFrontier_EventScript_GetCantRecordBattle::
-	frontier_get FRONTIER_DATA_RECORD_DISABLED
+BattleFrontier_BattleTowerLobby_EventScript_EndSaveResults::
 	return
 
 BattleFrontier_BattleTowerLobby_EventScript_ResumeChallenge::
@@ -1056,10 +1033,6 @@ BattleFrontier_BattleTowerLobby_Text_OkayToSaveBeforeEntering:
 BattleFrontier_BattleTowerLobby_Text_ShowYouToBattleRoom:
 	.string "I will now show you to the\n"
 	.string "{STR_VAR_1} BATTLE ROOM.$"
-
-BattleFrontier_BattleTowerLobby_Text_RecordLastMatch:
-	.string "Shall I record your last BATTLE TOWER\n"
-	.string "match on your FRONTIER PASS?$"
 
 @ Unused
 BattleFrontier_BattleTowerLobby_Text_NotEnoughValidMonsLv50:

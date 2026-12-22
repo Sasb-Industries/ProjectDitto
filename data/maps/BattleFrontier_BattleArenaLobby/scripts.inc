@@ -76,18 +76,6 @@ BattleFrontier_BattleArenaLobby_EventScript_SaveAfterChallenge::
 	arena_save 0
 	playse SE_SAVE
 	waitse
-	call BattleFrontier_EventScript_GetCantRecordBattle
-	goto_if_eq VAR_RESULT, TRUE, BattleFrontier_BattleArenaLobby_EventScript_EndSaveAfterChallenge
-	message BattleFrontier_BattleArenaLobby_Text_RecordLastMatch
-	waitmessage
-	multichoicedefault 20, 8, MULTI_YESNO, 1, FALSE
-	switch VAR_RESULT
-	case 1, BattleFrontier_BattleArenaLobby_EventScript_EndSaveAfterChallenge
-	case 0, BattleFrontier_BattleArenaLobby_EventScript_RecordMatch
-	case MULTI_B_PRESSED, BattleFrontier_BattleArenaLobby_EventScript_EndSaveAfterChallenge
-
-BattleFrontier_BattleArenaLobby_EventScript_RecordMatch::
-	call BattleFrontier_EventScript_SaveBattle
 BattleFrontier_BattleArenaLobby_EventScript_EndSaveAfterChallenge::
 	return
 
@@ -476,10 +464,6 @@ BattleFrontier_BattleArenaLobby_Text_LookingForwardToArrivalSaveGame:
 	.string "Before I show you to the BATTLE\n"
 	.string "ARENA, I must save the game.\l"
 	.string "Please wait.$"
-
-BattleFrontier_BattleArenaLobby_Text_RecordLastMatch:
-	.string "Shall I record your last BATTLE ARENA\n"
-	.string "match on your FRONTIER PASS?$"
 
 BattleFrontier_BattleArenaLobby_Text_BadIdeaToNotAttack:
 	.string "I lost on the REFEREE's decision…\p"
