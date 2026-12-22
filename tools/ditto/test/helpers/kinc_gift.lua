@@ -1,6 +1,6 @@
 -- Helpers for the gift-egg tests (tests/kinc_6_gifts.lua, kinc_7_gifts_pc.lua). Names start with "kinc".
 
-local DAYCARE = 13020        -- offsetof(struct SaveBlock1, daycare)
+local DAYCARE = 13044        -- offsetof(struct SaveBlock1, daycare)
 local DAYCARE_MON = 140      -- sizeof(struct DaycareMon)
 local OFFSPRING = 280        -- offsetof(struct DayCare, offspringPersonality)
 

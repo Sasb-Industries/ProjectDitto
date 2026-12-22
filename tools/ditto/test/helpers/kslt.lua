@@ -56,7 +56,7 @@ function ksltKey(item)
     local sb1 = emu:read32(SYM.gSaveBlock1Ptr)
     local key = emu:read32(emu:read32(SYM.gSaveBlock2Ptr) + 0xAC) & 0xFFFF
     local n = 0
-    for i = 0, 48 do
+    for i = 0, 52 do
         local a = sb1 + 0x5D8 + i * 4
         if emu:read16(a) == item then n = n + (emu:read16(a + 2) ~ key) end
     end

@@ -124,7 +124,7 @@ test(function()
     -- Without the WING there is no Ho-Oh.
     clearflag(C.FLAG_JOHTO_STORY_FOUGHT_HO_OH)
     local sb1 = emu:read32(SYM.gSaveBlock1Ptr)
-    for i = 0, 48 do emu:write32(sb1 + 0x5D8 + i * 4, 0) end
+    for i = 0, 52 do emu:write32(sb1 + 0x5D8 + i * 4, 0) end
     warp(C.MAP_TIN_TOWER_ROOF, 9, 12)
     expect(keObjectAt(9, 5) == nil, "no WING, no Ho-Oh")
     kclkRelease()
