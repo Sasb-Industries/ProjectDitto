@@ -451,6 +451,8 @@ enum {
     ITEM_HEAVY_BALL,
     ITEM_LOVE_BALL,
 
+    ITEM_TM57, // Nightmare
+
     ITEMS_COUNT
 };
 
@@ -494,21 +496,22 @@ enum {
 #define ITEM_TO_MAIL(itemId) ((itemId) - FIRST_MAIL_INDEX)
 #define MAIL_NONE 0xFF
 
-#define NUM_TECHNICAL_MACHINES 56
+#define NUM_TECHNICAL_MACHINES 57
 #define NUM_HIDDEN_MACHINES    11
 
 #define NUM_TECHNICAL_MACHINES_EMERALD 50 // TM01-TM50; TM51-TM56 are the Johto TMs (ITEM_TM51...)
 
-// A TM or HM item id is in one of three ranges; the learnset bit / move table index runs TM01-TM56 then HM01-HM11.
+// A TM or HM item id is in one of four ranges; the learnset bit / move table index runs TM01-TM57 then HM01-HM11.
+#define NUM_TECHNICAL_MACHINES_JOHTO 6 // TM51-TM56; TM57 up are at the end of the item list (ITEM_TM57)
 #define IS_HM_ITEM(id)  ((id) >= ITEM_HM01 && (id) < ITEM_HM01 + NUM_HIDDEN_MACHINES)
-#define IS_TM_ITEM(id)  (((id) >= ITEM_TM01 && (id) < ITEM_TM01 + NUM_TECHNICAL_MACHINES_EMERALD) || ((id) >= ITEM_TM51 && (id) <= ITEM_TM56))
+#define IS_TM_ITEM(id)  (((id) >= ITEM_TM01 && (id) < ITEM_TM01 + NUM_TECHNICAL_MACHINES_EMERALD) || ((id) >= ITEM_TM51 && (id) <= ITEM_TM56) || (id) == ITEM_TM57)
 #define IS_TMHM_ITEM(id) (IS_TM_ITEM(id) || IS_HM_ITEM(id))
-// TM number shown in the bag (1-56) or HM number (1-11)
-#define TM_ITEM_TO_NUMBER(id) ((id) >= ITEM_TM51 ? (id) - ITEM_TM51 + 51 : (id) - ITEM_TM01 + 1)
+// TM number shown in the bag (1-57) or HM number (1-11)
+#define TM_ITEM_TO_NUMBER(id) ((id) == ITEM_TM57 ? 57 : ((id) >= ITEM_TM51 ? (id) - ITEM_TM51 + 51 : (id) - ITEM_TM01 + 1))
 #define HM_ITEM_TO_NUMBER(id) ((id) - ITEM_HM01 + 1)
 // Learnset/move-table index of a TM/HM item, and back
 #define ITEM_TO_TMHM_INDEX(id) (IS_HM_ITEM(id) ? NUM_TECHNICAL_MACHINES + ((id) - ITEM_HM01) : TM_ITEM_TO_NUMBER(id) - 1)
-#define TMHM_INDEX_TO_ITEM(i) ((i) >= NUM_TECHNICAL_MACHINES ? ITEM_HM01 + ((i) - NUM_TECHNICAL_MACHINES) : ((i) >= NUM_TECHNICAL_MACHINES_EMERALD ? ITEM_TM51 + ((i) - NUM_TECHNICAL_MACHINES_EMERALD) : ITEM_TM01 + (i)))
+#define TMHM_INDEX_TO_ITEM(i) ((i) >= NUM_TECHNICAL_MACHINES ? ITEM_HM01 + ((i) - NUM_TECHNICAL_MACHINES) : ((i) >= NUM_TECHNICAL_MACHINES_EMERALD + NUM_TECHNICAL_MACHINES_JOHTO ? ITEM_TM57 : ((i) >= NUM_TECHNICAL_MACHINES_EMERALD ? ITEM_TM51 + ((i) - NUM_TECHNICAL_MACHINES_EMERALD) : ITEM_TM01 + (i))))
 
 #define MAX_BAG_ITEM_CAPACITY  99
 #define MAX_PC_ITEM_CAPACITY   999

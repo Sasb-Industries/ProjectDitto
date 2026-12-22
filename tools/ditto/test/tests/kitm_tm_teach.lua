@@ -1,4 +1,4 @@
--- TM51-TM56 teach their moves through the real bag and party menu: each is used on a Pokemon
+-- TM51-TM57 teach their moves through the real bag and party menu: each is used on a Pokemon
 -- that can learn it (the move is learned and the TM is used up) and refused for one that
 -- cannot (Magikarp: the TM stays). Screenshots in build/ditto-test/kitm_tm_*.png.
 local CASES = {
@@ -8,6 +8,7 @@ local CASES = {
     {"icywind", C.ITEM_TM54, C.SPECIES_LAPRAS, C.MOVE_ICY_WIND},
     {"dragonbreath", C.ITEM_TM55, C.SPECIES_DRATINI, C.MOVE_DRAGON_BREATH},
     {"headbutt", C.ITEM_TM56, C.SPECIES_RATTATA, C.MOVE_HEADBUTT},
+    {"nightmare", C.ITEM_TM57, C.SPECIES_GENGAR, C.MOVE_NIGHTMARE},
 }
 
 test(function()
