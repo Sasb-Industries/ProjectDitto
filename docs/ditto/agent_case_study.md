@@ -98,6 +98,7 @@ One row per task. "First pass" means merged without the lead changing the worker
 | MY | Sonnet, low | S4 | Deoxys's maze and puzzle, the second Lati | 102 | n/m | yes | the 386 checker did not know the Lati route | merged; the three together 355/355 |
 | ST | Sonnet, low | S3 | Rivals' eggs and the professors' last starters | 69 | n/m | yes | three stale checks in the 386 checker | merged, 365/365; found a duplicate Johto starter from Birch |
 | RT | Sonnet, low | S4 | Trial: Kanto in Emerald's tiles, three places | 70 | n/m | trial | not judged by Sasha yet | not merged; its report did not mention Route 1's broken ledges, seen in the pictures |
+| SR | Sonnet, low | S4 | Celio's Ruby and Sapphire, the lift, Kanto gift levels, tutors | 102 | n/m | yes | none | merged, 368/368; said itself that the Ruby Path was not walked |
 
 Costs marked n/m were not measured (2026-12-20 onward, Johto: the lead is Fable 5.2).
 
