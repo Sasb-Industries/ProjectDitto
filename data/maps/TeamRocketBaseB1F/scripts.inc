@@ -10,6 +10,9 @@ TeamRocketBaseB1F_OnTransition::
 	end
 
 TeamRocketBaseB1F_NoSecurityCamera::
+	@ a coord event that changes nothing must still release: without it the player's last step stays
+	@ "just taken", the trigger fires again every frame and no input gets through
+	releaseall
 	end
 
 @ Walking past a security camera calls two Rockets, one after the other. They only come once per
