@@ -60,4 +60,8 @@ static const struct RockClimbSpot sRockClimbSpots[] =
     // Seafoam Islands B4F: the rocks below ARTICUNO's ledge, climbed from the water.
     {MAP_GROUP(MAP_SEAFOAM_ISLANDS_B4F), MAP_NUM(MAP_SEAFOAM_ISLANDS_B4F), 10, 4, DIR_NORTH, 1, TRUE},
     {MAP_GROUP(MAP_SEAFOAM_ISLANDS_B4F), MAP_NUM(MAP_SEAFOAM_ISLANDS_B4F), 11, 4, DIR_NORTH, 1, TRUE},
+
+    // Route 114: the cliff beside the Meteor Falls cave mouth, up to the ledge below the peak where
+    // JIRACHI is met.
+    {MAP_GROUP(MAP_ROUTE114), MAP_NUM(MAP_ROUTE114), 10, 63, DIR_NORTH, 5},
 };

@@ -4711,6 +4711,19 @@ const struct Item gItems[] =
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
     },
 
+    [ITEM_STAR_CHART] =
+    {
+        .name = _("STAR CHART"),
+        .itemId = ITEM_STAR_CHART,
+        .price = 0,
+        .description = sStarChartDesc,
+        .importance = 1,
+        .registrability = TRUE,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_FIELD,
+        .fieldUseFunc = ItemUseOutOfBattle_StarChart,
+    },
+
     [ITEM_SILVER_WING] =
     {
         .name = _("SILVER WING"),

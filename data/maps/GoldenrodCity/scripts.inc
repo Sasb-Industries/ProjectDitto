@@ -218,6 +218,10 @@ GoldenrodCity_Text_ScoutOne:
 GoldenrodCity_Text_ScoutTwo:
 	.string "What do you want, you pest? Scram!$"
 
+@ Project Ditto: Jirachi's wishes (data/scripts/ditto_wishes.inc).
+GoldenrodCity_DittoWishFriend::
+	goto DittoWish_EventScript_Friend
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for GoldenrodCity, translated by tools/ditto/import_crystal_events.py.
 @ Crystal map callback not ported: MAPCALLBACK_NEWMAP, GoldenrodCityFlypointAndFloriaCallback

@@ -1645,6 +1645,11 @@ static const u8 sClearBellDesc[] = _(
     "Makes a gentle\n"
     "ringing.");
 
+static const u8 sStarChartDesc[] = _(
+    "Seven wishes to\n"
+    "grant, written\n"
+    "among the stars.");
+
 static const u8 sSilverWingDesc[] = _(
     "A strange, silver-\n"
     "colored feather.");

@@ -624,3 +624,4 @@ gSpecials::
 	def_special DittoCanSleep @ Project Ditto: beds
 	def_special DittoSleep
 	def_special DittoMakeEnemyMonPerfectLapras
+	def_special DittoShowWishList, waitstate=1 @ Project Ditto: the STAR CHART

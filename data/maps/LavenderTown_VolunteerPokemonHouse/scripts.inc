@@ -3,7 +3,12 @@
 LavenderTown_VolunteerPokemonHouse_EventScript_MrFuji::
 	lock
 	faceplayer
-	goto_if_set FLAG_KANTO_GOT_POKE_FLUTE, LavenderTown_VolunteerPokemonHouse_EventScript_AlreadyHavePokeFlute
+	@ Project Ditto: his wish for Jirachi (data/scripts/ditto_wishes.inc).
+	goto_if_unset FLAG_KANTO_GOT_POKE_FLUTE, LavenderTown_VolunteerPokemonHouse_EventScript_FujiFlute
+	goto_if_set FLAG_JOHTO_WISH_STARTED, DittoWish_EventScript_Fuji
+	goto LavenderTown_VolunteerPokemonHouse_EventScript_AlreadyHavePokeFlute
+
+LavenderTown_VolunteerPokemonHouse_EventScript_FujiFlute::
 	msgbox LavenderTown_VolunteerPokemonHouse_Text_IdLikeYouToHaveThis, MSGBOX_DEFAULT
 	checkitemspace ITEM_POKE_FLUTE
 	goto_if_eq VAR_RESULT, FALSE, LavenderTown_VolunteerPokemonHouse_EventScript_NoRoomForPokeFlute

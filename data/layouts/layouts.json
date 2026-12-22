@@ -9170,6 +9170,16 @@
       "secondary_tileset": "gTileset_KantoSeviiIslands67",
       "border_filepath": "data/layouts/SevenIsland_BirthSea/border.bin",
       "blockdata_filepath": "data/layouts/SevenIsland_BirthSea/map.bin"
+    },
+    {
+      "id": "LAYOUT_METEOR_SUMMIT",
+      "name": "MeteorSummit_Layout",
+      "width": 15,
+      "height": 14,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Fallarbor",
+      "border_filepath": "data/layouts/MeteorSummit/border.bin",
+      "blockdata_filepath": "data/layouts/MeteorSummit/map.bin"
     }
   ]
 }

@@ -457,6 +457,8 @@ enum {
     ITEM_TM60, // Sweet Scent
     ITEM_TM61, // Detect
 
+    ITEM_STAR_CHART, // Jirachi's seven wishes
+
     ITEMS_COUNT
 };
 
