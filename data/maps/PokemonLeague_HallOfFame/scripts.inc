@@ -72,11 +72,12 @@ PokemonLeague_HallOfFame_Text_OakCongratulations:
 	.string "Congratulations, {PLAYER}, you and\n"
 	.string "your POKéMON are HALL OF FAMERS!$"
 
-@ Project Ditto: NEW LINE for Sasha's review
+@ Project Ditto: story thread
 PokemonLeague_HallOfFame_Text_HomeToPallet:
 	.string "OAK: Go home and rest, {PLAYER}.\n"
 	.string "Your story isn't over yet.\p"
-	.string "Stop by my LAB when you've rested.$"
+	.string "Stop by my LAB when you've rested. Your\n"
+	.string "father has been trying to reach you.$"
 
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for PokemonLeague_HallOfFame, translated by tools/ditto/import_frlg_events.py.

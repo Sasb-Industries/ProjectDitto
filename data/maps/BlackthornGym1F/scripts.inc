@@ -64,7 +64,13 @@ BlackthornGym1F_ClairBadge::
 	setflag FLAG_JOHTO_A8_GOT_TM55
 	msgbox BlackthornGym1F_Text_DescribeTM, MSGBOX_DEFAULT
 BlackthornGym1F_ClairLeague::
+	goto_if_set FLAG_BADGE_KANTO_8_GET, BlackthornGym1F_ClairLeagueAfterViridian
 	msgbox BlackthornGym1F_Text_League, MSGBOX_DEFAULT
+	release
+	end
+
+BlackthornGym1F_ClairLeagueAfterViridian::
+	msgbox BlackthornGym1F_Text_LeagueAfterViridian, MSGBOX_DEFAULT
 	release
 	end
 
@@ -145,14 +151,19 @@ BlackthornGym1F_Text_DescribeTM:
 BlackthornGym1F_Text_BagFull:
 	.string "What is this? You don't have room?$"
 
+@ Project Ditto: story thread
 BlackthornGym1F_Text_League:
 	.string "What's the matter?\p"
 	.string "Aren't you headed to the POKéMON\n"
 	.string "LEAGUE?\p"
 	.string "Don't you know where it is?\p"
-	.string "From here, go to NEW BARK TOWN.\p"
-	.string "Then SURF east. The route there is very\n"
-	.string "tough.\p"
+	.string "From here, go to NEW BARK TOWN, and SURF\n"
+	.string "east to KANTO.\p"
+	.string "The route there is very tough.\p"
+	.string "The LEAGUE wants all eight of KANTO's\n"
+	.string "BADGES, too.\p"
+	.string "I hear VIRIDIAN's LEADER is back at\n"
+	.string "last.\p"
 	.string "Don't you dare lose at the POKéMON\n"
 	.string "LEAGUE!\p"
 	.string "If you do, I'll feel even worse about\n"
@@ -184,6 +195,25 @@ BlackthornGym1F_Text_StatueWon:
 	.string "LEADER: CLAIR\p"
 	.string "WINNING TRAINERS:\n"
 	.string "{PLAYER}$"
+
+
+@ Project Ditto: story thread
+@ After GIOVANNI is beaten in VIRIDIAN, the news is old.
+BlackthornGym1F_Text_LeagueAfterViridian:
+	.string "What's the matter?\p"
+	.string "Aren't you headed to the POKéMON\n"
+	.string "LEAGUE?\p"
+	.string "Don't you know where it is?\p"
+	.string "From here, go to NEW BARK TOWN, and SURF\n"
+	.string "east to KANTO.\p"
+	.string "The route there is very tough.\p"
+	.string "The LEAGUE wants all eight of KANTO's\n"
+	.string "BADGES, too.\p"
+	.string "Don't you dare lose at the POKéMON\n"
+	.string "LEAGUE!\p"
+	.string "If you do, I'll feel even worse about\n"
+	.string "having lost to you!\p"
+	.string "Give it everything you've got.$"
 
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for BlackthornGym1F, translated by tools/ditto/import_crystal_events.py.

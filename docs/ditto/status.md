@@ -26,29 +26,19 @@ Other files to read before working:
 Sasha's usage was running out, so the running work was closed out. How to go on:
 
 1. `git worktree list` and `git log --oneline -3 <branch>` for each branch below; look for uncommitted work in a worktree before removing it. Agents from the old session no longer run.
-2. **`kanto-first-visit` is ahead of `main`**: it has `merge19` and `merge20`. Ask Sasha before merging into `main`. `retile-johto` and `retile` stay set aside on purpose.
+2. **`kanto-first-visit` is ahead of `main`**: it has `merge19`, `merge20` and `merge21`. Ask Sasha before merging into `main`. `retile-johto` and `retile` stay set aside on purpose.
 3. **`merge19`** is merged into `kanto-first-visit` (2026-12-22): Fairy moves, smaller fixes, the Fast Ship, boss moves. 484 of 486 passed; the other two looked for the Day-Care at an old place in the save, were fixed and pass.
 4. **`merge20`** is merged too (2026-12-22), 520 of 523; the other three were test faults (two expected the Trainer Tower shut), fixed and passing: Latios and Latias, Jirachi, evolution by level, both bikes and other conveniences, Johto's Battle Tower, Trainer Tower, Moonlight and Mew, four reworded lines. All looked at on screen.
-5. **Still with agents.** If one was cut off, start a fresh one on its branch with "continue from the commits".
-
-   | Branch | State |
-   |---|---|
-   | `story-thread` | The lines that tie the regions together, `story_thread.md` (flags 493-499) |
-   | `safari` | Fuchsia's Safari Game (flags 471-480) |
-   | `release-build` | A build without test aids, key-item pocket count, save-layout check |
+5. **`merge21`** is merged too (2026-12-22): Fuchsia's Safari Game, `make release` and bigger bag pockets, learnsets and trainer moves checked, the story lines between the regions ([story_thread.md](story_thread.md)). 554 of 557 passed; the other three were test faults, fixed and passing. No agent is running.
 
 6. **How the lead works:** one agent per piece, each in its own worktree and branch, Sonnet at low effort, at most six; rules for them in [agent_rules.md](agent_rules.md). Merge each into a new `mergeN`, build, run its tests, look at the screenshots (`tools/ditto/lead/shots.py <dir> <out.png> <prefix>`), run the full suite, merge into `kanto-first-visit`, update docs, push. Ask Sasha before merging into `main`. **After every batch** run `python3 tools/ditto/lead/agent_cost.py --markdown > docs/ditto/agent_costs.md` and put each agent's cost in its case-study row: Sasha wants costs tracked, the lead's included. If it cannot be measured, tell Sasha.
-7. **Sasha's first real playthrough has to wait** until every piece that changes the save is merged, and questions 79 and 80 have been discussed. Tell Sasha when it is safe.
+7. **Sasha's first real playthrough** waits only for questions 79 and 80. Before it starts: merge what those decide, run the full suite, `make release`, `run_release.py`, and take the save snapshot (`check_save_layout.py --update`). From then on [save_compat.md](save_compat.md) applies. Tell Sasha when it is safe.
 
 ## Where we are
 
 The whole story can be played from Littleroot to Red: Hoenn to the storm, Kanto, Sevii, Johto, back through Kanto to Indigo, the end of Hoenn's story and its league, then Mt. Silver. All 386 Pokémon can be obtained (`check_dex.py`, 2026-12-22). How each part came about is in [history.md](history.md).
 
-What stands between here and Sasha's first real playthrough:
-
-1. The branches in the table above, merged and through a full test run.
-2. Questions 79 (Navel Rock) and 80 (moves after the split), with Sasha.
-3. The player's build without test aids (`release-build`), booted and saved in.
+What stands between here and Sasha's first real playthrough: questions 79 (Navel Rock) and 80 (moves after the split), then the steps in point 7 above.
 
 ## Known gaps
 
@@ -56,15 +46,13 @@ What stands between here and Sasha's first real playthrough:
 - Cosmetic: many Johto people and all Johto trainer pictures are stand-ins; no door animations in Kanto; the player does not spin on spinner tiles.
 - FireRed's Vs. Seeker and Fame Checker, and the link minigames, are left out on purpose.
 - Levels in all three regions, and most boss teams, are first drafts to be judged by playing. `check_level_curve.py` only estimates.
-- The Rock Climb learners and the Fairy learnsets were written from memory and need checking against a source.
-- DIANNE's Lanturn knows Earthquake, which it cannot learn.
 - Test helper: `beaten()` in `helpers/hoenn.lua` sets the wrong flag for trainer ids from 864 up; use `ktrFlag()`.
 
-To leave out of a player's build: the ROUTE TESTER in Littleroot Town and `DITTO_TEST_HOOKS` in `include/config.h`.
+A player's build is `make release`: it leaves out the ROUTE TESTER in Littleroot Town and the test hooks.
 
 ## Playing on real hardware
 
-Asked 2026-12-20; nothing bought or tested. The game fits a normal GBA cartridge (32 MB ROM, 128 KB flash save, real-time clock for day and night). For a Game Boy Advance SP the suggestion was an EverDrive GBA Mini with a microSD card, which holds the game file and its saves and can hold several builds. Before any cartridge build: comment out `DITTO_TEST_HOOKS` and remove the Littleroot route tester. It has never run on real hardware.
+Asked 2026-12-20; nothing bought or tested. The game fits a normal GBA cartridge (32 MB ROM, 128 KB flash save, real-time clock for day and night). For a Game Boy Advance SP the suggestion was an EverDrive GBA Mini with a microSD card, which holds the game file and its saves and can hold several builds. Use `make release` for a cartridge. It has never run on real hardware.
 
 ## Things outside the repo
 

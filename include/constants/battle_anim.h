@@ -380,6 +380,7 @@
 #define B_ANIM_MON_SCARED               23 // Project Ditto: ported from pokefirered (Pokémon Tower GHOST)
 #define B_ANIM_GHOST_GET_OUT            24
 #define B_ANIM_SILPH_SCOPED             25
+#define B_ANIM_SAFARI_ROCK_THROW        26
 
 // special animations table (gBattleAnims_Special)
 #define B_ANIM_LVL_UP                   0

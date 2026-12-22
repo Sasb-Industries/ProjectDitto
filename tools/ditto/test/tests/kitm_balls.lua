@@ -10,8 +10,8 @@ test(function()
         for _, p in ipairs({"balls", "items", "key"}) do end
         givemon(C.SPECIES_PIKACHU, 30)
         -- Empty the ball pocket: only this ball is in the bag.
-        local sb1 = emu:read32(SYM.gSaveBlock1Ptr)
-        for j = 0, 18 do emu:write32(sb1 + 0x69C + j * 4, 0) end
+        local slots, size = kitmPocket("balls")
+        for j = 0, size - 1 do emu:write32(slots + j * 4, 0) end
         giveitem(ball)
         expect(kitmCount("balls", ball) == 1, name .. ": one in the bag")
         local before = emu:read8(SYM.gPlayerPartyCount)

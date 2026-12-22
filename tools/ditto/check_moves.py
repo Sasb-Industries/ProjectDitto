@@ -79,8 +79,8 @@ class Game:
 
     def load_evolutions(self):
         self.evo = {}
-        for m in re.finditer(r"\[SPECIES_(\w+)\]\s*=\s*\{(.*?)\},\s*\n", read("src/data/pokemon/evolution.h")):
-            self.evo[m.group(1)] = set(re.findall(r"SPECIES_(\w+)\}", m.group(2)))
+        for block in re.split(r"(?=\[SPECIES_\w+\]\s*=)", read("src/data/pokemon/evolution.h"))[1:]:
+            self.evo[re.match(r"\[SPECIES_(\w+)", block).group(1)] = set(re.findall(r"SPECIES_(\w+)\}", block))
         self.pre = {s: set() for s in self.species}
         for a, targets in self.evo.items():
             for b in targets:

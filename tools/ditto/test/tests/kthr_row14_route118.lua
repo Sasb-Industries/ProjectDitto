@@ -1,0 +1,10 @@
+-- Story thread row 14: the buried road tells a player without HM11 who knows DIGLETT.
+test(function()
+    newgame(); repel()
+    kthrWatch({soft = "looks soft", who = "knows DIGLETT well"})
+    warp(C.MAP_ROUTE118, 58, 2); face(KEY.UP)
+    expect(kthrTalked("who") and kthrSaw("soft") > 0, "without HM11: the sign and the added page")
+    kthrForget("soft"); setflag(C.FLAG_DITTO_RECEIVED_HM11)
+    face(KEY.UP); expect(not kthrTalked("who") and kthrSaw("soft") > 0, "with HM11: the sign alone")
+    expect(hascontrol(), "control back")
+end)

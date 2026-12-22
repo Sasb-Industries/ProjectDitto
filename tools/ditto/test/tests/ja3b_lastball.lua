@@ -2,11 +2,11 @@
 test(function()
     ja3bReady()
     ja3bEnter()
-    local sb1 = emu:read32(SYM.gSaveBlock1Ptr)
+    local slots, size = kitmPocket("balls")
     local key = emu:read32(emu:read32(SYM.gSaveBlock2Ptr) + 0xAC) & 0xFFFF
     local found = false
-    for i = 0, 18 do
-        if emu:read16(sb1 + 0x69C + i * 4) == C.ITEM_SAFARI_BALL then emu:write16(sb1 + 0x69E + i * 4, 1 ~ key); found = true end
+    for i = 0, size - 1 do
+        if emu:read16(slots + i * 4) == C.ITEM_SAFARI_BALL then emu:write16(slots + i * 4 + 2, 1 ~ key); found = true end
     end
     expect(found and ja3bBalls() == 1, "one ball left")
     expect(ja3bGrass(), "battle")

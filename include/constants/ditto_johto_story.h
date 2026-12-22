@@ -455,6 +455,17 @@
 #define DITTO_TOWER_ARRIVED_DOWN                 0x3C03
 #define DITTO_TOWER_ARRIVED_UP                   0x3C04
 
+
+// ---- The thread between the regions, "said once" (flags 493-499; docs/ditto/story_thread.md) ----
+#define FLAG_DITTO_SAID_OAK_PHONE                JOHTO_STORY_FLAG(493) // NORMAN's phone call, in OAK's lab after Indigo
+#define FLAG_DITTO_SAID_OAK_SILVER               JOHTO_STORY_FLAG(494) // OAK on MT. SILVER, after HOENN's league
+#define FLAG_DITTO_SAID_RAILWAY                  JOHTO_STORY_FLAG(495) // an attendant announced the line
+#define FLAG_DITTO_SAID_NORMAN_HOME              JOHTO_STORY_FLAG(496) // NORMAN's welcome home
+
+// Kanto's Safari Zone (slots 471-480): set on the way out, read and cleared by the entrance's scene.
+#define FLAG_KANTO_SAFARI_GAME_OVER              JOHTO_STORY_FLAG(471)
+#define FLAG_KANTO_SAFARI_OUT_OF_BALLS           JOHTO_STORY_FLAG(472)
+
 // ---- Mew and Moonlight (flags 452-470) ----
 #define FLAG_DITTO_MEW_SEEN_KANTO                JOHTO_STORY_FLAG(452) // by the truck at Vermilion's harbor
 #define FLAG_DITTO_MEW_SEEN_JOHTO                JOHTO_STORY_FLAG(453) // Lake of Rage

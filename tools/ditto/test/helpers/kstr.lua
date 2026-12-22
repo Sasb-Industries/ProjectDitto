@@ -95,6 +95,7 @@ function kstrKantoStart(choice)
     }
     for _, f in ipairs(gone[choice]) do setflag(f) end
     setflag(C.FLAG_DITTO_INDIGO_CLEARED)
+    setflag(C.FLAG_DITTO_SAID_OAK_PHONE) -- OAK's news on the way in is kthr_row12's
     repel()
 end
 

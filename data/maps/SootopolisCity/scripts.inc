@@ -1333,6 +1333,8 @@ SootopolisCity_EventScript_ArchieRayquaza::
 	end
 
 SootopolisCity_EventScript_MaxieArchieLeave::
+@ Project Ditto: story thread, after whichever of the two spoke last
+	msgbox SootopolisCity_Text_DittoWeWereUsed, MSGBOX_DEFAULT
 	setflag FLAG_HIDE_SOOTOPOLIS_CITY_MAXIE
 	setflag FLAG_HIDE_SOOTOPOLIS_CITY_ARCHIE
 	setflag FLAG_SOOTOPOLIS_ARCHIE_MAXIE_LEAVE
@@ -1672,3 +1674,9 @@ SootopolisCity_Text_DazzledByMentor:
 	.string "WALLACE: I'm sure that you will be\n"
 	.string "dazzled by my mentor's breathtakingly\l"
 	.string "elegant battle style.$"
+
+@ Project Ditto: story thread
+SootopolisCity_Text_DittoWeWereUsed:
+	.string "We were used, both of us.\p"
+	.string "TEAM ROCKET would have taken whatever\n"
+	.string "we left standing.$"

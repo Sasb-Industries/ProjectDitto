@@ -25,6 +25,13 @@
 
 	@ Defines an object event template for map data, to be used by a normal object. Mirrors the struct layout of ObjectEventTemplate in include/global.fieldmap.h
 	.macro object_event index:req, gfx:req, x:req, y:req, elevation:req, movement_type:req, x_radius:req, y_radius:req, trainer_type:req, sight_radius_tree_etc:req, script:req, event_flag:req
+	@ Project Ditto: a player's build (make release) leaves out the development aids. Only a
+	@ map's last object may be left out this way, so that no other local id moves.
+	.ifdef DITTO_RELEASE
+	.ifc \script, LittlerootTown_EventScript_KantoSailor
+	.exitm
+	.endif
+	.endif
 	.byte \index
 	.byte OBJ_KIND_NORMAL
 	.2byte \gfx  @ Project Ditto: graphics ids are 16-bit

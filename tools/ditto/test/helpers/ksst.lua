@@ -43,11 +43,11 @@ function ksstSail(n, name)
     wait(60)
 end
 
--- How many of a key item the bag holds (SaveBlock1 0x5D8, 49 slots).
+-- How many of a key item the bag holds (SaveBlock1 0x5D8, 53 slots).
 function ksstKey(item)
     local sb1 = emu:read32(SYM.gSaveBlock1Ptr)
     local n = 0
-    for i = 0, 48 do
+    for i = 0, 52 do
         if emu:read16(sb1 + 0x5D8 + i * 4) == item then n = n + 1 end
     end
     return n

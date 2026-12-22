@@ -262,13 +262,18 @@ DragonsDenB1F_Text_NoRoom:
 	.string "I'm going back to the GYM, so make room,\n"
 	.string "then come see me there.$"
 
+@ Project Ditto: story thread
 DragonsDenB1F_Text_League:
 	.string "CLAIR: What's the matter? Aren't you\n"
 	.string "going on to the POKéMON LEAGUE?\p"
 	.string "Do you know how to get there?\p"
-	.string "From here, go to NEW BARK TOWN.\p"
-	.string "Then SURF east to POKéMON LEAGUE.\p"
+	.string "From here, go to NEW BARK TOWN, and SURF\n"
+	.string "east to KANTO.\p"
 	.string "The route there is very tough.\p"
+	.string "The LEAGUE wants all eight of KANTO's\n"
+	.string "BADGES, too.\p"
+	.string "I hear VIRIDIAN's LEADER is back at\n"
+	.string "last.\p"
 	.string "Don't you dare lose at the POKéMON\n"
 	.string "LEAGUE!\p"
 	.string "If you do, I'll feel even worse about\n"

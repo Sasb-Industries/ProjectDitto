@@ -1,10 +1,14 @@
 SafariZone_EventScript_OutOfBallsMidBattle::
+	specialvar VAR_RESULT, IsKantoSafariSpecial
+	goto_if_eq VAR_RESULT, TRUE, FuchsiaCity_SafariZone_EventScript_OutOfBallsMidBattle
 	setvar VAR_SAFARI_ZONE_STATE, 1
 	special ExitSafariMode
 	setwarp MAP_ROUTE121_SAFARI_ZONE_ENTRANCE, 2, 5
 	end
 
 SafariZone_EventScript_Exit::
+	specialvar VAR_RESULT, IsKantoSafariSpecial
+	goto_if_eq VAR_RESULT, TRUE, FuchsiaCity_SafariZone_EventScript_Exit
 	setvar VAR_SAFARI_ZONE_STATE, 1
 	special ExitSafariMode
 	warp MAP_ROUTE121_SAFARI_ZONE_ENTRANCE, 2, 5

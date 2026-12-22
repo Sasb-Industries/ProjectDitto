@@ -1,5 +1,5 @@
 -- The Kanto HM givers (Waterfall is the Sevii quest's reward: ksst_quest): each is reached through its building's real door, gives its HM
--- once, and only talks on a second visit. Dig's digger waits for Johto's eighth badge.
+-- once, and only talks on a second visit. Dig's digger waits for Viridian's badge.
 -- The givers are FireRed's NPCs and some wander, so each is found by its sprite.
 local GIVERS = {
     -- name, outside map, door x, door y, building, giver's sprite, HM
@@ -24,12 +24,12 @@ test(function()
         expect(second > 0 and second < first and hmcount(hm) == 1, name .. ": a second talk gives nothing (" .. first .. " then " .. second .. " presses, " .. hmcount(hm) .. " held)")
     end
 
-    -- Dig: only after FLAG_BADGE_JOHTO_8_GET. The cave is reached from Route 11.
+    -- Dig: only after FLAG_BADGE_KANTO_8_GET. The cave is reached from Route 11.
     expect(enterdoor(C.MAP_ROUTE11, 6, 7, C.MAP_DIGLETTS_CAVE_SOUTH_ENTRANCE), "dig: entered Diglett's Cave from Route 11 (" .. where() .. ")")
     shot("kanto_hm_dig_cave")
     expect(talkto(3, 3), "dig: reached the digger (" .. where() .. ")")
-    expect(dismiss() > 0 and hmcount(C.ITEM_HM11) == 0, "dig: no HM11 before Johto's eighth badge")
-    setflag(C.FLAG_BADGE_JOHTO_8_GET)
+    expect(dismiss() > 0 and hmcount(C.ITEM_HM11) == 0, "dig: no HM11 before Viridian's badge")
+    setflag(C.FLAG_BADGE_KANTO_8_GET)
     interact()
     local first = dismiss()
     shot("kanto_hm_dig")

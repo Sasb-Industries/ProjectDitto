@@ -40,6 +40,9 @@
 
 // Testing aid: uncomment to pin the period regardless of the clock.
 // #define DITTO_FORCE_TIME_OF_DAY TIME_OF_DAY_NIGHT
+#ifdef DITTO_RELEASE
+#undef DITTO_FORCE_TIME_OF_DAY // a player's build always reads the clock
+#endif
 
 #include "data/tilesets/time_palettes.h"
 

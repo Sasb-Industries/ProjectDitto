@@ -11,6 +11,7 @@ DittoRailway_EventScript_GoldenrodAttendant::
 	faceplayer
 	msgbox DittoRailway_Text_WelcomeGoldenrod, MSGBOX_DEFAULT
 	goto_if_unset FLAG_DITTO_RAILWAY_OPEN, DittoRailway_EventScript_NotRunning
+	call_if_unset FLAG_DITTO_SAID_RAILWAY, DittoRailway_EventScript_Announce
 	message DittoRailway_Text_WhereTo
 	waitmessage
 	multichoice 20, 6, MULTI_DITTO_RAILWAY_FROM_GOLDENROD, FALSE
@@ -25,6 +26,7 @@ DittoRailway_EventScript_SaffronAttendant::
 	faceplayer
 	msgbox DittoRailway_Text_WelcomeSaffron, MSGBOX_DEFAULT
 	goto_if_unset FLAG_DITTO_RAILWAY_OPEN, DittoRailway_EventScript_NotRunning
+	call_if_unset FLAG_DITTO_SAID_RAILWAY, DittoRailway_EventScript_Announce
 	message DittoRailway_Text_WhereTo
 	waitmessage
 	multichoice 20, 6, MULTI_DITTO_RAILWAY_FROM_SAFFRON, FALSE
@@ -39,6 +41,7 @@ DittoRailway_EventScript_MauvilleAttendant::
 	faceplayer
 	msgbox DittoRailway_Text_WelcomeMauville, MSGBOX_DEFAULT
 	goto_if_unset FLAG_DITTO_RAILWAY_OPEN, DittoRailway_EventScript_NotRunning
+	call_if_unset FLAG_DITTO_SAID_RAILWAY, DittoRailway_EventScript_AnnounceMauville
 	message DittoRailway_Text_WhereTo
 	waitmessage
 	multichoice 20, 6, MULTI_DITTO_RAILWAY_FROM_MAUVILLE, FALSE
@@ -47,6 +50,17 @@ DittoRailway_EventScript_MauvilleAttendant::
 	case 1, DittoRailway_EventScript_RideToSaffron
 	goto DittoRailway_EventScript_Cancel
 	end
+
+@ Project Ditto: story thread, the first talk after the line opens (said once, any station)
+DittoRailway_EventScript_Announce::
+	setflag FLAG_DITTO_SAID_RAILWAY
+	msgbox DittoRailway_Text_Running, MSGBOX_DEFAULT
+	return
+
+DittoRailway_EventScript_AnnounceMauville::
+	setflag FLAG_DITTO_SAID_RAILWAY
+	msgbox DittoRailway_Text_RunningFromHoenn, MSGBOX_DEFAULT
+	return
 
 DittoRailway_EventScript_NotRunning::
 	msgbox DittoRailway_Text_NotRunning, MSGBOX_DEFAULT
@@ -125,3 +139,14 @@ DittoRailway_Text_BoardSaffron:
 DittoRailway_Text_BoardMauville:
 	.string "Next stop, MAUVILLE.\n"
 	.string "All aboard!$"
+
+@ Project Ditto: story thread
+DittoRailway_Text_Running:
+	.string "The line to HOENN is running again!\p"
+	.string "GOLDENROD, SAFFRON and MAUVILLE, all in\n"
+	.string "a loop.$"
+
+@ Project Ditto: story thread
+DittoRailway_Text_RunningFromHoenn:
+	.string "The line is running again! GOLDENROD,\n"
+	.string "SAFFRON and MAUVILLE, all in a loop.$"

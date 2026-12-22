@@ -72,6 +72,15 @@ DewfordTown_EventScript_HallSign::
 DewfordTown_EventScript_OldRodFisherman::
 	lock
 	faceplayer
+@ Project Ditto: story thread, until the first arrival in Kanto
+	goto_if_unset FLAG_BADGE05_GET, DewfordTown_EventScript_OldRodUsual
+	goto_if_set FLAG_DITTO_SEA_LINK_VISITED, DewfordTown_EventScript_OldRodUsual
+	msgbox DewfordTown_Text_DittoSeaCave, MSGBOX_DEFAULT
+	goto_if_unset FLAG_RECEIVED_OLD_ROD, DewfordTown_EventScript_OldRodUsual
+	release
+	end
+
+DewfordTown_EventScript_OldRodUsual::
 	goto_if_set FLAG_RECEIVED_OLD_ROD, DewfordTown_EventScript_HowsFishing
 	msgbox DewfordTown_Text_GettingItchToFish, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, YES, DewfordTown_EventScript_GiveOldRod
@@ -781,3 +790,12 @@ DewfordTown_Text_YeahDefinitionOfInRightNow:
 	.string "Yeah, absolutely right!\p"
 	.string "“{STR_VAR_1}” is the\n"
 	.string "definition of “in” right now.$"
+
+@ Project Ditto: story thread
+DewfordTown_Text_DittoSeaCave:
+	.string "You're heading west?\p"
+	.string "There's a cave out there, past ROUTE\n"
+	.string "106, where the sea runs right through\l"
+	.string "the rock.\p"
+	.string "Folks say it comes out in KANTO. You'd\n"
+	.string "have to SURF the whole way!$"
