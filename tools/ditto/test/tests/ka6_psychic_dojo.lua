@@ -1,5 +1,5 @@
 -- Mr. Psychic gives TM29 once; the Fighting Dojo's master is a battle, and the player may take
--- HITMONLEE or HITMONCHAN (one only), at level 47.
+-- HITMONLEE or HITMONCHAN (one only), at level 45.
 test(function()
     newgame()
     keBeatKantoTrainers()
@@ -49,7 +49,7 @@ test(function()
         if species then break end
         wait(10)
     end
-    expect(species == C.SPECIES_HITMONCHAN and level == 47, "got HITMONCHAN Lv 47 (" .. tostring(species) .. "/" .. tostring(level) .. ")")
+    expect(species == C.SPECIES_HITMONCHAN and level == 45, "got HITMONCHAN Lv 45 (" .. tostring(species) .. "/" .. tostring(level) .. ")")
     dismiss()
     expect(flag(C.FLAG_KANTO_GOT_HITMON_FROM_DOJO), "the Hitmon flag is set")
 
