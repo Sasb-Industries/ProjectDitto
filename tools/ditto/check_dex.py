@@ -212,7 +212,7 @@ class Maps:
             except KeyError:
                 continue
             if mod is kanto_levels:
-                # Islands 1-3 are the trip after Blaine; 4-7 need the Indigo league cleared (ditto_seagallop.inc)
+                # Islands 1-3 are the trip after Blaine; 4-7 (and the Ruby Path) come after Indigo (ditto_seagallop.inc)
                 if stage == "sevii_4567":
                     return 4
                 return 4 if stage in ("return_road", "viridian_gym", "indigo", "cerulean_cave") else 2

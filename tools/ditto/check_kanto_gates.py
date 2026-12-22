@@ -410,8 +410,11 @@ STATES = [
     ("johto", "Johto finished: eight Johto badges, Whirlpool, Rock Climb (Dragon's Den). Back in Kanto.", dict(
         add_flags=[f"FLAG_BADGE_JOHTO_{i}_GET" for i in range(1, 9)], add_hms=["WHIRLPOOL", "ROCK_CLIMB"])),
     ("viridian", "Earth Badge (Viridian Gym, Kanto badge 8).", dict(add_flags=["FLAG_BADGE_KANTO_8_GET"])),
-    ("indigo", "The Indigo league beaten (FLAG_DITTO_INDIGO_CLEARED): Islands 4-7 on the ferry; Dig HM.", dict(
+    ("indigo", "The Indigo league beaten (FLAG_DITTO_INDIGO_CLEARED); Dig HM.", dict(
         add_flags=["FLAG_DITTO_INDIGO_CLEARED"], add_hms=["DIG_SPOT"])),
+    ("ruby", "CELIO's errand: asked (the Ruby Path opens), Mt. Ember's Rockets gone, the RUBY handed over: Islands 4-7.", dict(
+        add_flags=["FLAG_DITTO_RUBY_ASKED", "FLAG_KANTO_HIDE_MT_EMBER_EXTERIOR_ROCKETS", "FLAG_DITTO_SEVII_4567_OPEN"],
+        add_items=["ITEM_RAINBOW_PASS"])),
     ("sevii_late", "Islands 4-7 played: Lorelei helped (the Ruin Valley scientist leaves), Articuno met.", dict(
         add_flags=["FLAG_KANTO_HIDE_ICEFALL_CAVE_ROCKETS", "FLAG_KANTO_HIDE_RUIN_VALLEY_SCIENTIST",
                    "FLAG_KANTO_STORY_FOUGHT_ARTICUNO"])),
@@ -458,7 +461,7 @@ def ferry_dests(story):
     """{map name: (sailor x, sailor y, [(destination map, x, y)])} for this story state."""
     harbor = {n: (f"{n}Island_Harbor", 8, 5) for n in ISLANDS}
     harbor["Vermilion"] = ("VermilionCity", 23, 32)
-    all_open = story.flag("FLAG_DITTO_INDIGO_CLEARED")
+    all_open = story.flag("FLAG_DITTO_SEVII_4567_OPEN")
     offered = (lambda here: ["Vermilion"] + ISLANDS) if all_open else (lambda here: ["Vermilion"] + ISLANDS[:3])
     out = {}
     for n in ISLANDS:
@@ -635,8 +638,8 @@ ROADBLOCKS = [
       lambda s: not s.flag("FLAG_KANTO_HIDE_THREE_ISLAND_BIKERS"),
       targets=["ThreeIsland_BondBridge", "ThreeIsland_BerryForest"]),
     R("seagallop_islands_4567",
-      "Seagallop: Islands 4-7 are offered only after the Indigo league (no walking or surfing link from Islands 1-3).",
-      "data/scripts/ditto_seagallop.inc (FLAG_DITTO_INDIGO_CLEARED)", lambda s: not s.flag("FLAG_DITTO_INDIGO_CLEARED"),
+      "Seagallop: Islands 4-7 are offered only once CELIO has the RUBY (no walking or surfing link from Islands 1-3).",
+      "data/scripts/ditto_seagallop.inc (FLAG_DITTO_SEVII_4567_OPEN)", lambda s: not s.flag("FLAG_DITTO_SEVII_4567_OPEN"),
       targets=["FourIsland", "FiveIsland", "SixIsland", "SevenIsland"]),
 ]
 RULE = {r.key: r for r in ROADBLOCKS}
@@ -777,6 +780,12 @@ def build_doors():
                     story_open=lambda s: s.flag("FLAG_KANTO_STORY_CUT_RUIN_VALLEY_DOOR"),
                     targets=["SixIsland_DottedHole_1F", "SixIsland_DottedHole_SapphireRoom"], opens_at="sevii_late"))
     sapphire = object_xy("SixIsland_DottedHole_SapphireRoom", "Sapphire")
+    out.append(Door("ruby_path",
+                    "Mt. Ember: the Ruby Path's mouth at (42,39) is rock until CELIO asks for the gemstone.",
+                    "MtEmber_Exterior scripts (OnLoad OpenCave)",
+                    closed={("MtEmber_Exterior", 42, 39): 1}, opened={("MtEmber_Exterior", 42, 39): 0},
+                    behs={("MtEmber_Exterior", 42, 39): DOOR_WARP}, trig=[[]],
+                    story_open=lambda s: s.flag("FLAG_DITTO_RUBY_ASKED"), targets=["MtEmber_RubyPath_1F"], opens_at="ruby"))
     out.append(Door("sevii_warehouse",
                     "Five Island Meadow: the Rocket Warehouse's door at (12,21) needs the second password, which the thief in the "
                     "Dotted Hole's Sapphire room gives away.",
@@ -803,6 +812,11 @@ def elevator_floors():
     for name in ELEVATORS:
         text = read(f"data/maps/{name}/scripts.inc")
         out[name] = [(mid, int(x), int(y)) for mid, x, y in re.findall(r"setdynamicwarp (MAP_\w+), (\d+), (\d+)", text)]
+    # Trainer Tower's lift has no floor to pick but the lobby: it returns the rider to the warp they came in by
+    for mapname in ("TrainerTower_Roof",):   # (8F's elevator warp is walled in, so no one gets on there)
+        ev = json.loads((REPO / "data/maps" / mapname / "map.json").read_text())
+        out["TrainerTower_Elevator"] += [(ev["id"], w["x"], w["y"]) for w in ev["warp_events"]
+                                         if w["dest_map"] == "MAP_TRAINER_TOWER_ELEVATOR"]
     return out
 
 
@@ -1638,8 +1652,8 @@ def self_check_sevii(world, check):
     chk("ksst_ferry: without the Tri-Pass no island is reached; with it Islands 1-3 are, and not 4-7",
         not has(before, "OneIsland") and all(has(trip, f"{n}Island") for n in ("One", "Two", "Three"))
         and not any(has(trip, f"{n}Island") for n in ("Four", "Five", "Six", "Seven")))
-    late = run_state(world, "indigo")
-    chk("ksst_ferry: after Indigo all seven are", all(has(late, f"{n}Island") for n in ISLANDS))
+    late = run_state(world, "ruby")
+    chk("ksst_ferry: with the RUBY handed over all seven are", all(has(late, f"{n}Island") for n in ISLANDS))
     chk("ksst_quest: the bikers bar the road north on Three Island until beaten (nothing north of y = 23 before)",
         min(y for _, y in trip.tiles("ThreeIsland")) > 23 and min(y for _, y in run_state(world, "sevii_quest").tiles("ThreeIsland")) < 23)
     sl = story_at("sevii_late")
@@ -1652,6 +1666,10 @@ def self_check_sevii(world, check):
     w = search(world, sl)
     chk("kslt_paths: Lost Cave's tenth room and the Sapphire room are reached", has(w, "FiveIsland_LostCave_Room10")
         and has(w, "SixIsland_DottedHole_SapphireRoom"))
+    chk("ksrb_ruby: the Ruby Path is shut until CELIO asks, then reaches the RUBY's room",
+        not has(run_state(world, "indigo"), "MtEmber_RubyPath_1F") and has(run_state(world, "ruby"), "MtEmber_RubyPath_B5F"))
+    chk("ksrb_ferry: Islands 4-7 are not reached on INDIGO alone, and are once the RUBY is handed over",
+        not has(run_state(world, "indigo"), "FourIsland") and has(run_state(world, "ruby"), "FourIsland"))
     chk("kret_route23: the Rock Climb face is the only way to Victory Road: not reached without Rock Climb",
         not has(run_state(world, "viridian", drop=["ROCK_CLIMB"]), "Kanto_VictoryRoad_1F")
         and has(run_state(world, "viridian"), "IndigoPlateau_Exterior"))
@@ -1978,7 +1996,7 @@ def self_check_trapped(world, check):
         ok &= bool(cond)
     for fr in (False, True):
         mode = "FireRed HMs" if fr else "this game's HMs"
-        for name in ("brock", "surge", "koga", "card_key", "silph", "blaine", "sevii_trip", "indigo", "sevii_late"):
+        for name in ("brock", "surge", "koga", "card_key", "silph", "blaine", "sevii_trip", "indigo", "ruby", "sevii_late"):
             s = run_state(world, name, fr)
             got = find_trapped(world, s, safe, centers)
             bad = [c for c in got if not set(c["tiles"]) <= KNOWN_TRAPS]

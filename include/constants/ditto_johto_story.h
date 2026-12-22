@@ -338,6 +338,12 @@
 #define FLAG_DITTO_KURT_CHECKING_GS_BALL         FLAG_UNUSED_0x953
 
 // ---- Postgame, reserved (flags 396-440) ----
+// Sevii Islands, Celio's Ruby and Sapphire (421-440; the Kanto story block is full). The RUBY itself is
+// FLAG_KANTO_HIDE_RUBY.
+#define FLAG_DITTO_RUBY_ASKED           JOHTO_STORY_FLAG(421) // CELIO asked for the gemstone (after INDIGO)
+#define FLAG_DITTO_MT_EMBER_PASSWORD    JOHTO_STORY_FLAG(422) // the Rockets on Mt. Ember were overheard
+#define FLAG_DITTO_SEVII_4567_OPEN      JOHTO_STORY_FLAG(423) // RUBY handed over: the ferry goes to Islands 4-7
+#define FLAG_DITTO_SAPPHIRE_DELIVERED   JOHTO_STORY_FLAG(424) // the quest is over
 
 // ---- Groundwork: town map and Fly (flags 441-470), other systems (471-480) ----
 // Fly: set on entering the town's map (DittoSetVisitedFlagForCurrentMap in region_map.c, called on every

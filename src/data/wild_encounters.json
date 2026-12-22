@@ -18874,63 +18874,63 @@
             "encounter_rate": 13,
             "mons": [
               {
-                "min_level": 50,
-                "max_level": 50,
+                "min_level": 74,
+                "max_level": 74,
                 "species": "SPECIES_GOLEM"
               },
               {
-                "min_level": 51,
-                "max_level": 51,
+                "min_level": 74,
+                "max_level": 74,
                 "species": "SPECIES_MACHAMP"
               },
               {
-                "min_level": 49,
-                "max_level": 49,
+                "min_level": 72,
+                "max_level": 72,
                 "species": "SPECIES_GOLEM"
               },
               {
-                "min_level": 50,
-                "max_level": 50,
+                "min_level": 73,
+                "max_level": 73,
                 "species": "SPECIES_GRAVELER"
               },
               {
-                "min_level": 50,
-                "max_level": 50,
+                "min_level": 73,
+                "max_level": 73,
                 "species": "SPECIES_MACHOKE"
               },
               {
-                "min_level": 50,
-                "max_level": 50,
+                "min_level": 74,
+                "max_level": 74,
                 "species": "SPECIES_MACHOP"
               },
               {
-                "min_level": 51,
-                "max_level": 51,
+                "min_level": 74,
+                "max_level": 74,
                 "species": "SPECIES_GEODUDE"
               },
               {
-                "min_level": 51,
-                "max_level": 51,
+                "min_level": 75,
+                "max_level": 75,
                 "species": "SPECIES_MACHAMP"
               },
               {
-                "min_level": 51,
-                "max_level": 51,
+                "min_level": 75,
+                "max_level": 75,
                 "species": "SPECIES_GEODUDE"
               },
               {
-                "min_level": 52,
-                "max_level": 52,
+                "min_level": 76,
+                "max_level": 76,
                 "species": "SPECIES_MACHAMP"
               },
               {
-                "min_level": 51,
-                "max_level": 51,
+                "min_level": 75,
+                "max_level": 75,
                 "species": "SPECIES_GEODUDE"
               },
               {
-                "min_level": 52,
-                "max_level": 52,
+                "min_level": 76,
+                "max_level": 76,
                 "species": "SPECIES_MACHOKE"
               }
             ]
@@ -18939,28 +18939,28 @@
             "encounter_rate": 90,
             "mons": [
               {
-                "min_level": 49,
-                "max_level": 50,
+                "min_level": 72,
+                "max_level": 74,
                 "species": "SPECIES_GOLEM"
               },
               {
-                "min_level": 50,
-                "max_level": 51,
+                "min_level": 73,
+                "max_level": 75,
                 "species": "SPECIES_GOLEM"
               },
               {
-                "min_level": 50,
-                "max_level": 52,
+                "min_level": 74,
+                "max_level": 76,
                 "species": "SPECIES_GRAVELER"
               },
               {
-                "min_level": 50,
-                "max_level": 51,
+                "min_level": 73,
+                "max_level": 74,
                 "species": "SPECIES_GRAVELER"
               },
               {
-                "min_level": 50,
-                "max_level": 51,
+                "min_level": 73,
+                "max_level": 74,
                 "species": "SPECIES_GEODUDE"
               }
             ]
@@ -18973,63 +18973,63 @@
             "encounter_rate": 13,
             "mons": [
               {
-                "min_level": 51,
-                "max_level": 51,
+                "min_level": 75,
+                "max_level": 75,
                 "species": "SPECIES_GOLEM"
               },
               {
-                "min_level": 51,
-                "max_level": 51,
+                "min_level": 75,
+                "max_level": 75,
                 "species": "SPECIES_GOLEM"
               },
               {
-                "min_level": 51,
-                "max_level": 51,
+                "min_level": 74,
+                "max_level": 74,
                 "species": "SPECIES_GOLEM"
               },
               {
-                "min_level": 52,
-                "max_level": 52,
+                "min_level": 76,
+                "max_level": 76,
                 "species": "SPECIES_GRAVELER"
               },
               {
-                "min_level": 49,
-                "max_level": 49,
+                "min_level": 72,
+                "max_level": 72,
                 "species": "SPECIES_MAGCARGO"
               },
               {
-                "min_level": 49,
-                "max_level": 49,
+                "min_level": 72,
+                "max_level": 72,
                 "species": "SPECIES_MAGCARGO"
               },
               {
-                "min_level": 52,
-                "max_level": 52,
+                "min_level": 76,
+                "max_level": 76,
                 "species": "SPECIES_GEODUDE"
               },
               {
-                "min_level": 50,
-                "max_level": 50,
+                "min_level": 73,
+                "max_level": 73,
                 "species": "SPECIES_MAGCARGO"
               },
               {
-                "min_level": 52,
-                "max_level": 52,
+                "min_level": 76,
+                "max_level": 76,
                 "species": "SPECIES_GEODUDE"
               },
               {
-                "min_level": 50,
-                "max_level": 50,
+                "min_level": 73,
+                "max_level": 73,
                 "species": "SPECIES_SLUGMA"
               },
               {
-                "min_level": 52,
-                "max_level": 52,
+                "min_level": 76,
+                "max_level": 76,
                 "species": "SPECIES_GEODUDE"
               },
               {
-                "min_level": 50,
-                "max_level": 50,
+                "min_level": 73,
+                "max_level": 73,
                 "species": "SPECIES_SLUGMA"
               }
             ]
@@ -19038,28 +19038,28 @@
             "encounter_rate": 90,
             "mons": [
               {
-                "min_level": 49,
-                "max_level": 50,
+                "min_level": 72,
+                "max_level": 74,
                 "species": "SPECIES_GOLEM"
               },
               {
-                "min_level": 50,
-                "max_level": 51,
+                "min_level": 73,
+                "max_level": 75,
                 "species": "SPECIES_GOLEM"
               },
               {
-                "min_level": 50,
-                "max_level": 52,
+                "min_level": 74,
+                "max_level": 76,
                 "species": "SPECIES_GRAVELER"
               },
               {
-                "min_level": 50,
-                "max_level": 51,
+                "min_level": 73,
+                "max_level": 74,
                 "species": "SPECIES_GRAVELER"
               },
               {
-                "min_level": 50,
-                "max_level": 51,
+                "min_level": 73,
+                "max_level": 74,
                 "species": "SPECIES_GEODUDE"
               }
             ]
@@ -19072,63 +19072,63 @@
             "encounter_rate": 13,
             "mons": [
               {
-                "min_level": 51,
-                "max_level": 51,
+                "min_level": 75,
+                "max_level": 75,
                 "species": "SPECIES_GOLEM"
               },
               {
-                "min_level": 50,
-                "max_level": 50,
+                "min_level": 73,
+                "max_level": 73,
                 "species": "SPECIES_MAGCARGO"
               },
               {
-                "min_level": 52,
-                "max_level": 52,
+                "min_level": 76,
+                "max_level": 76,
                 "species": "SPECIES_GOLEM"
               },
               {
-                "min_level": 49,
-                "max_level": 49,
+                "min_level": 72,
+                "max_level": 72,
                 "species": "SPECIES_MAGCARGO"
               },
               {
-                "min_level": 50,
-                "max_level": 50,
+                "min_level": 73,
+                "max_level": 73,
                 "species": "SPECIES_MAGCARGO"
               },
               {
-                "min_level": 50,
-                "max_level": 50,
+                "min_level": 73,
+                "max_level": 73,
                 "species": "SPECIES_MAGCARGO"
               },
               {
-                "min_level": 52,
-                "max_level": 52,
+                "min_level": 76,
+                "max_level": 76,
                 "species": "SPECIES_GRAVELER"
               },
               {
-                "min_level": 50,
-                "max_level": 50,
+                "min_level": 74,
+                "max_level": 74,
                 "species": "SPECIES_SLUGMA"
               },
               {
-                "min_level": 52,
-                "max_level": 52,
+                "min_level": 76,
+                "max_level": 76,
                 "species": "SPECIES_GEODUDE"
               },
               {
-                "min_level": 49,
-                "max_level": 49,
+                "min_level": 72,
+                "max_level": 72,
                 "species": "SPECIES_SLUGMA"
               },
               {
-                "min_level": 52,
-                "max_level": 52,
+                "min_level": 76,
+                "max_level": 76,
                 "species": "SPECIES_GEODUDE"
               },
               {
-                "min_level": 49,
-                "max_level": 49,
+                "min_level": 72,
+                "max_level": 72,
                 "species": "SPECIES_SLUGMA"
               }
             ]
@@ -19137,28 +19137,28 @@
             "encounter_rate": 90,
             "mons": [
               {
-                "min_level": 49,
-                "max_level": 50,
+                "min_level": 72,
+                "max_level": 74,
                 "species": "SPECIES_GOLEM"
               },
               {
-                "min_level": 50,
-                "max_level": 51,
+                "min_level": 73,
+                "max_level": 75,
                 "species": "SPECIES_GOLEM"
               },
               {
-                "min_level": 50,
-                "max_level": 52,
+                "min_level": 74,
+                "max_level": 76,
                 "species": "SPECIES_GRAVELER"
               },
               {
-                "min_level": 50,
-                "max_level": 51,
+                "min_level": 73,
+                "max_level": 74,
                 "species": "SPECIES_GRAVELER"
               },
               {
-                "min_level": 50,
-                "max_level": 51,
+                "min_level": 73,
+                "max_level": 74,
                 "species": "SPECIES_GEODUDE"
               }
             ]
@@ -19171,63 +19171,63 @@
             "encounter_rate": 13,
             "mons": [
               {
-                "min_level": 50,
-                "max_level": 50,
+                "min_level": 74,
+                "max_level": 74,
                 "species": "SPECIES_MAGCARGO"
               },
               {
-                "min_level": 51,
-                "max_level": 51,
+                "min_level": 74,
+                "max_level": 74,
                 "species": "SPECIES_MAGCARGO"
               },
               {
-                "min_level": 51,
-                "max_level": 51,
+                "min_level": 75,
+                "max_level": 75,
                 "species": "SPECIES_MAGCARGO"
               },
               {
-                "min_level": 51,
-                "max_level": 51,
+                "min_level": 75,
+                "max_level": 75,
                 "species": "SPECIES_MAGCARGO"
               },
               {
-                "min_level": 50,
-                "max_level": 50,
+                "min_level": 73,
+                "max_level": 73,
                 "species": "SPECIES_MAGCARGO"
               },
               {
-                "min_level": 50,
-                "max_level": 50,
+                "min_level": 73,
+                "max_level": 73,
                 "species": "SPECIES_MAGCARGO"
               },
               {
-                "min_level": 49,
-                "max_level": 49,
+                "min_level": 72,
+                "max_level": 72,
                 "species": "SPECIES_SLUGMA"
               },
               {
-                "min_level": 52,
-                "max_level": 52,
+                "min_level": 76,
+                "max_level": 76,
                 "species": "SPECIES_SLUGMA"
               },
               {
-                "min_level": 52,
-                "max_level": 52,
+                "min_level": 76,
+                "max_level": 76,
                 "species": "SPECIES_SLUGMA"
               },
               {
-                "min_level": 49,
-                "max_level": 49,
+                "min_level": 72,
+                "max_level": 72,
                 "species": "SPECIES_SLUGMA"
               },
               {
-                "min_level": 52,
-                "max_level": 52,
+                "min_level": 76,
+                "max_level": 76,
                 "species": "SPECIES_SLUGMA"
               },
               {
-                "min_level": 49,
-                "max_level": 49,
+                "min_level": 72,
+                "max_level": 72,
                 "species": "SPECIES_SLUGMA"
               }
             ]
@@ -19236,28 +19236,28 @@
             "encounter_rate": 90,
             "mons": [
               {
-                "min_level": 49,
-                "max_level": 50,
+                "min_level": 72,
+                "max_level": 73,
                 "species": "SPECIES_MAGCARGO"
               },
               {
-                "min_level": 50,
-                "max_level": 51,
+                "min_level": 73,
+                "max_level": 75,
                 "species": "SPECIES_SLUGMA"
               },
               {
-                "min_level": 51,
-                "max_level": 52,
+                "min_level": 75,
+                "max_level": 76,
                 "species": "SPECIES_MAGCARGO"
               },
               {
-                "min_level": 51,
-                "max_level": 52,
+                "min_level": 75,
+                "max_level": 76,
                 "species": "SPECIES_MAGCARGO"
               },
               {
-                "min_level": 50,
-                "max_level": 51,
+                "min_level": 73,
+                "max_level": 75,
                 "species": "SPECIES_MAGCARGO"
               }
             ]
@@ -19270,63 +19270,63 @@
             "encounter_rate": 13,
             "mons": [
               {
-                "min_level": 51,
-                "max_level": 51,
+                "min_level": 75,
+                "max_level": 75,
                 "species": "SPECIES_GOLEM"
               },
               {
-                "min_level": 50,
-                "max_level": 50,
+                "min_level": 73,
+                "max_level": 73,
                 "species": "SPECIES_MAGCARGO"
               },
               {
-                "min_level": 52,
-                "max_level": 52,
+                "min_level": 76,
+                "max_level": 76,
                 "species": "SPECIES_GOLEM"
               },
               {
-                "min_level": 49,
-                "max_level": 49,
+                "min_level": 72,
+                "max_level": 72,
                 "species": "SPECIES_MAGCARGO"
               },
               {
-                "min_level": 50,
-                "max_level": 50,
+                "min_level": 73,
+                "max_level": 73,
                 "species": "SPECIES_MAGCARGO"
               },
               {
-                "min_level": 50,
-                "max_level": 50,
+                "min_level": 73,
+                "max_level": 73,
                 "species": "SPECIES_MAGCARGO"
               },
               {
-                "min_level": 52,
-                "max_level": 52,
+                "min_level": 76,
+                "max_level": 76,
                 "species": "SPECIES_GRAVELER"
               },
               {
-                "min_level": 50,
-                "max_level": 50,
+                "min_level": 74,
+                "max_level": 74,
                 "species": "SPECIES_SLUGMA"
               },
               {
-                "min_level": 52,
-                "max_level": 52,
+                "min_level": 76,
+                "max_level": 76,
                 "species": "SPECIES_GEODUDE"
               },
               {
-                "min_level": 49,
-                "max_level": 49,
+                "min_level": 72,
+                "max_level": 72,
                 "species": "SPECIES_SLUGMA"
               },
               {
-                "min_level": 52,
-                "max_level": 52,
+                "min_level": 76,
+                "max_level": 76,
                 "species": "SPECIES_GEODUDE"
               },
               {
-                "min_level": 49,
-                "max_level": 49,
+                "min_level": 72,
+                "max_level": 72,
                 "species": "SPECIES_SLUGMA"
               }
             ]
@@ -19335,28 +19335,28 @@
             "encounter_rate": 90,
             "mons": [
               {
-                "min_level": 49,
-                "max_level": 50,
+                "min_level": 72,
+                "max_level": 74,
                 "species": "SPECIES_GOLEM"
               },
               {
-                "min_level": 50,
-                "max_level": 51,
+                "min_level": 73,
+                "max_level": 75,
                 "species": "SPECIES_GOLEM"
               },
               {
-                "min_level": 50,
-                "max_level": 52,
+                "min_level": 74,
+                "max_level": 76,
                 "species": "SPECIES_GRAVELER"
               },
               {
-                "min_level": 50,
-                "max_level": 51,
+                "min_level": 73,
+                "max_level": 74,
                 "species": "SPECIES_GRAVELER"
               },
               {
-                "min_level": 50,
-                "max_level": 51,
+                "min_level": 73,
+                "max_level": 74,
                 "species": "SPECIES_GEODUDE"
               }
             ]
@@ -19369,63 +19369,63 @@
             "encounter_rate": 13,
             "mons": [
               {
-                "min_level": 51,
-                "max_level": 51,
+                "min_level": 75,
+                "max_level": 75,
                 "species": "SPECIES_GOLEM"
               },
               {
-                "min_level": 51,
-                "max_level": 51,
+                "min_level": 75,
+                "max_level": 75,
                 "species": "SPECIES_GOLEM"
               },
               {
-                "min_level": 51,
-                "max_level": 51,
+                "min_level": 74,
+                "max_level": 74,
                 "species": "SPECIES_GOLEM"
               },
               {
-                "min_level": 52,
-                "max_level": 52,
+                "min_level": 76,
+                "max_level": 76,
                 "species": "SPECIES_GRAVELER"
               },
               {
-                "min_level": 49,
-                "max_level": 49,
+                "min_level": 72,
+                "max_level": 72,
                 "species": "SPECIES_MAGCARGO"
               },
               {
-                "min_level": 49,
-                "max_level": 49,
+                "min_level": 72,
+                "max_level": 72,
                 "species": "SPECIES_MAGCARGO"
               },
               {
-                "min_level": 52,
-                "max_level": 52,
+                "min_level": 76,
+                "max_level": 76,
                 "species": "SPECIES_GEODUDE"
               },
               {
-                "min_level": 50,
-                "max_level": 50,
+                "min_level": 73,
+                "max_level": 73,
                 "species": "SPECIES_MAGCARGO"
               },
               {
-                "min_level": 52,
-                "max_level": 52,
+                "min_level": 76,
+                "max_level": 76,
                 "species": "SPECIES_GEODUDE"
               },
               {
-                "min_level": 50,
-                "max_level": 50,
+                "min_level": 73,
+                "max_level": 73,
                 "species": "SPECIES_SLUGMA"
               },
               {
-                "min_level": 52,
-                "max_level": 52,
+                "min_level": 76,
+                "max_level": 76,
                 "species": "SPECIES_GEODUDE"
               },
               {
-                "min_level": 50,
-                "max_level": 50,
+                "min_level": 73,
+                "max_level": 73,
                 "species": "SPECIES_SLUGMA"
               }
             ]
@@ -19434,28 +19434,28 @@
             "encounter_rate": 90,
             "mons": [
               {
-                "min_level": 49,
-                "max_level": 50,
+                "min_level": 72,
+                "max_level": 74,
                 "species": "SPECIES_GOLEM"
               },
               {
-                "min_level": 50,
-                "max_level": 51,
+                "min_level": 73,
+                "max_level": 75,
                 "species": "SPECIES_GOLEM"
               },
               {
-                "min_level": 50,
-                "max_level": 52,
+                "min_level": 74,
+                "max_level": 76,
                 "species": "SPECIES_GRAVELER"
               },
               {
-                "min_level": 50,
-                "max_level": 51,
+                "min_level": 73,
+                "max_level": 74,
                 "species": "SPECIES_GRAVELER"
               },
               {
-                "min_level": 50,
-                "max_level": 51,
+                "min_level": 73,
+                "max_level": 74,
                 "species": "SPECIES_GEODUDE"
               }
             ]
