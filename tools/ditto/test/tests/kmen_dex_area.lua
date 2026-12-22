@@ -5,6 +5,9 @@ local function cb2() return emu:read32(sym("gMain") + 4) & ~1 end
 test(function()
     newgame()
     kmenNationalDex()
+    -- every region and Sevii page must have been visited to be on the screen
+    for _, f in ipairs({C.FLAG_KANTO_VISITED_PALLET_TOWN, C.FLAG_JOHTO_VISITED_NEW_BARK_TOWN, C.FLAG_KANTO_VISITED_ONE_ISLAND,
+            C.FLAG_KANTO_VISITED_FOUR_ISLAND, C.FLAG_KANTO_VISITED_SIX_ISLAND}) do setflag(f) end
     local species = {
         {"rattata", C.SPECIES_RATTATA, 19}, {"zubat", C.SPECIES_ZUBAT, 41},
         {"hoothoot", C.SPECIES_HOOTHOOT, 163}, {"mew", C.SPECIES_MEW, 151},
