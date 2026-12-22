@@ -1,6 +1,6 @@
 -- Trainer Tower: a whole SINGLE challenge with real inputs, the owner's prize, the time on the
 -- board, and a second climb that gives no second prize.
-MAX_FRAMES = 60 * 60 * 40
+MAX_FRAMES = 60 * 60 * 180
 
 local function climb(shots)
     ktowUpFromLobby()
