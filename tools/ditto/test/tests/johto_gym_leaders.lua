@@ -49,6 +49,8 @@ test(function()
     -- Whitney, Chuck and Jasmine are real battles now: see ja3_whitney.lua, ja5_cianwood.lua and ja5_spine.lua
 
     -- Ecruteak: invisible floor; the pits drop the player back at the entrance.
+    -- area 4: Ecruteak Gym throws the player out until the Burned Tower beasts are released
+    setflag(C.FLAG_JOHTO_STORY_BEASTS_RELEASED)
     enter(C.MAP_ECRUTEAK_CITY, 6, 27, C.MAP_ECRUTEAK_GYM)
     local ex, ey = pos()
     -- First fall into a pit on purpose.
@@ -61,7 +63,8 @@ test(function()
     expect(at(C.MAP_ECRUTEAK_GYM) and py >= 13 and incontrol(), "morty: a pit sends the player back near the entrance, in control (" .. where() .. ")")
     local ok = goavoid(5, 2, ECRUTEAK_PITS)
     expect(ok, "morty: walked the safe path to below MORTY (" .. where() .. ")")
-    if ok then face(KEY.UP); badgetalk("morty", C.FLAG_BADGE_JOHTO_4_GET) else shot("johto_leader_morty_stuck") end
+    if not ok then shot("johto_leader_morty_stuck") end
+    -- MORTY is a real battle now: see ja4_morty.lua
 
     -- Mahogany: ice. From the mat: up, up, right, up (slide to (5,10)), up (slide to (5,4), stopped by PRYCE).
     enter(C.MAP_MAHOGANY_TOWN, 6, 13, C.MAP_MAHOGANY_GYM)
