@@ -181,6 +181,7 @@ enum
     DITTO_TEST_READ_MOVES, // 17: party slot -> args[1..4] the four moves
     DITTO_TEST_LEVEL_CAP, // 18: args[0] 1 = cap on, 0 = off, else unchanged -> args[1] cap, args[2] disobeyed, args[3] obedience checks
     DITTO_TEST_SET_LOCAL_TIME, // 19: days, hours, minutes: sets the real local clock (days as VAR_DAYS counts them)
+    DITTO_TEST_READ_MON_DATA, // 20: party slot, MON_DATA_* -> args[2] value
     DITTO_TEST_NEW_GAME = 0xFF, // handled at the copyright screen
 };
 

@@ -1724,6 +1724,9 @@ static void DittoTestRunCommand(void)
         gDittoClockForced = FALSE;
         RtcCalcLocalTimeOffset(a[0], a[1], a[2], 0);
         break;
+    case DITTO_TEST_READ_MON_DATA:
+        a[2] = GetMonData(&gPlayerParty[a[0]], a[1]);
+        break;
     case DITTO_TEST_SET_CLOCK:
         gDittoClockForced = (a[0] != 0xFFFF);
         gDittoForcedClockHours = a[0] % 168;
