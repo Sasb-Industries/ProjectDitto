@@ -794,7 +794,8 @@ GATES = ROADBLOCKS + DOORS
 
 # Elevators (MAP_DYNAMIC warps): the floors the panel offers, from each elevator's scripts.inc (setdynamicwarp);
 # the lift also needs a door key to be open (a capability).
-ELEVATORS = {"GoldenrodDeptStoreElevator": None, "SilphCo_Elevator": None, "CeladonCity_DepartmentStore_Elevator": None, "RocketHideout_Elevator": "hideout_lift"}
+ELEVATORS = {"GoldenrodDeptStoreElevator": None, "SilphCo_Elevator": None, "CeladonCity_DepartmentStore_Elevator": None, "RocketHideout_Elevator": "hideout_lift",
+             "TrainerTower_Elevator": None}
 
 
 def elevator_floors():
@@ -1960,7 +1961,7 @@ def cmd_trapped(world, args):
     return 0
 
 
-KNOWN_TRAPS = {"TrainerTower_Elevator"}
+KNOWN_TRAPS = set()
 
 
 def self_check_trapped(world, check):
@@ -1980,8 +1981,6 @@ def self_check_trapped(world, check):
         for name in ("brock", "surge", "koga", "card_key", "silph", "blaine", "sevii_trip", "indigo", "sevii_late"):
             s = run_state(world, name, fr)
             got = find_trapped(world, s, safe, centers)
-            # TrainerTower_Elevator: its only warp leads to itself and its floor menu is a placeholder (a real softlock,
-            # reported 2026-12-22; drop it from KNOWN_TRAPS when fixed)
             bad = [c for c in got if not set(c["tiles"]) <= KNOWN_TRAPS]
             chk(f"trapped ({mode}, {name}): no enter-but-never-leave tiles but the known ones", not bad,
                 f"{sum(len(c['states']) for c in bad)} states {sorted(m for c in bad for m in c['tiles'])}")

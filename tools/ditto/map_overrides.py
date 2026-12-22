@@ -82,6 +82,8 @@ WARP_DESTINATIONS = {
     ("PokemonMansion_1F", 7): ("MAP_POKEMON_MANSION_3F", "2"),
     ("PokemonMansion_1F", 8): ("MAP_POKEMON_MANSION_3F", "2"),
     ("PokemonMansion_2F", 4): ("MAP_POKEMON_MANSION_3F", "2"),
+    # Trainer Tower's elevator (it warped to itself and trapped the player)
+    ("TrainerTower_Elevator", 0): ("MAP_DYNAMIC", "WARP_ID_DYNAMIC"),
     # the Silph Co. elevator (area 6)
     ("SilphCo_Elevator", 0): ("MAP_DYNAMIC", "WARP_ID_DYNAMIC"),
     # Goldenrod Dept. Store's elevator (Johto area 3), same idea
