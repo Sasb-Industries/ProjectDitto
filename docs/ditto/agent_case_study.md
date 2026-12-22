@@ -10,7 +10,7 @@ Sasha asked for Sonnet to be given more, and harder, tasks to see where its limi
 ## Setup here
 
 - **Lead:** one Opus 5.5 session. It writes briefs, merges, builds, runs the full in-game test suite, looks at screenshots, keeps status.md and talks to Sasha.
-- **Workers:** at most five at once (Sasha's machine), each in its own git worktree off `kanto-first-visit`.
+- **Workers:** at most five at once until 2026-12-21, six since, Sonnet only at low effort from then (Sasha's call), each in its own git worktree off `kanto-first-visit`.
 - **The check.** Every task is judged by the same gate: `make modern` builds, the importer re-run is a no-op, the full headless test suite passes (`tools/ditto/test/run.py`), and the lead looks at the new screenshots. Unlike the NHL project there is no differential oracle against the original game: "faithful to FireRed" is checked by reading FireRed's script beside ours, and "works" by a scripted play-through. So most tasks here are of the kind where the worker must write its own check (the test) as well as the work.
 - **Cost.** API-price proxy from each transcript's tokens (the NHL project's `agent_usage.py`), Opus $4/$20 per million in/out, Sonnet half. Not the bill.
 
@@ -73,6 +73,7 @@ One row per task. "First pass" means merged without the lead changing the worker
 | JA5 | Sonnet | S3 | Johto area 5: lighthouse and Amphy, Jasmine, Chuck, Suicune scene, Silver Wing, trade, Shuckle, photo screen | 243 | n/m | yes | none | merged 2026-12-21; 175/175; edited `johto_levels.py` against the ground rules but for a sound reason and said so; listed each untested branch |
 | JA1 | Sonnet | S4 | Johto area 1: home, Elm's lab, theft and errand, Route 30 gate, Falkner, egg, trade, Sprout Tower | 256 | n/m | yes | merge only: same trade id and the same importer rule as JA5, written independently; a missing comma at the join | merged; 183/183; **refuted the brief** (Crystal opens Route 30 at the egg hand-in, not the starter) and followed the source; did not re-run the full suite after its last test edits (the lead did) |
 | JA3 | Sonnet | S4 | Johto area 3: Whitney, SquirtBottle and Sudowoodo, Day-Care and Odd Egg, Department Store and lift, Game Corner with slots, raters, takeover swap | 288 | n/m | yes | trade id clash again (third area to take id 5) | merged; found an existing test passing on a stale buffer and replaced its assertion; passed two mis-assigned pieces back instead of building them |
+| JA6 | Sonnet | S4 | Johto area 6: Lake of Rage, Rocket base (cameras, traps, passwords), Pryce, Suicune, toll gate | n/m | n/m | yes | none | merged 2026-12-21; 203/203; cut off by the usage limit before it could report, so the lead reviewed it from the commits |
 
 Costs marked n/m were not measured (2026-12-20 onward, Johto: the lead is Fable 5.2).
 
