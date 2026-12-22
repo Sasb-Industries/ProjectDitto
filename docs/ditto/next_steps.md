@@ -36,9 +36,13 @@ The decision is in design.md. What is known: "Hoenn return begun" is `FLAG_DITTO
 
 Show each move's category (physical, special, status) on the MOVES page: there is room right of the type icon in `DrawMoveRow` (`src/pokedex_data.c`); the data is `gBattleMoves[].category`.
 
-## The Fast Ship, and Johto's Battle Tower
+## Johto's Battle Tower
 
-Not started. The rows in design.md and route.md are the specification. Flags from Johto story slot 590. The ship must not be a way round a gate: teach it to the three reach checkers.
+Not started. The rows in design.md and route.md are the specification.
+
+## The Fast Ship (done, branch `fast-ship`)
+
+S.S. AQUA sails once the Hoenn league is beaten (`FLAG_SYS_GAME_CLEAR`): Olivine Mondays and Fridays, Vermilion Wednesdays and Sundays, the first voyage from Olivine on any day. Vermilion's side is the pier's ferry sailor (FireRed's harbour, the S.S. Anne gone), who offers it before the Seagallop. No S.S. Ticket. Johto flags 590-596, var 86; `HEAL_LOCATION_DITTO_FAST_SHIP`; tests `kship_*`; all three reach checkers know it.
 
 ## Link cable
 
