@@ -203,6 +203,22 @@ LakeOfRage_Text_WesleyNotWednesdayText:
 LakeOfRage_Text_FishingGurusHouseSignText:
 	.string "FISHING GURU'S HOUSE$"
 
+LakeOfRage_EventScript_MewObject::
+	end
+
+
+@ Project Ditto: Mew, glimpsed once, then gone.
+LakeOfRage_EventScript_MewGlimpse::
+	lockall
+	goto_if_set FLAG_DITTO_MEW_SEEN_JOHTO, DittoMew_EventScript_NoGlimpse
+	getplayerxy VAR_0x8004, VAR_0x8005
+	subvar VAR_0x8005, 3
+	setvar VAR_0x8006, LOCALID_DITTO_MEW_JOHTO
+	call DittoMew_EventScript_Glimpse
+	setflag FLAG_DITTO_MEW_SEEN_JOHTO
+	goto DittoMew_EventScript_NoGlimpse
+	end
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for LakeOfRage, translated by tools/ditto/import_crystal_events.py.
 @ Crystal scene script not ported (story state): LakeOfRageNoop1Scene
@@ -313,15 +329,3 @@ LakeOfRage_SignText:
 	.string "LAKE OF RAGE, also known as GYARADOS\n"
 	.string "LAKE.$"
 @ END ditto:import_crystal_events
-
-@ Project Ditto: Mew, glimpsed once, then gone.
-LakeOfRage_EventScript_MewGlimpse::
-	lockall
-	goto_if_set FLAG_DITTO_MEW_SEEN_JOHTO, DittoMew_EventScript_NoGlimpse
-	getplayerxy VAR_0x8004, VAR_0x8005
-	subvar VAR_0x8005, 3
-	setvar VAR_0x8006, LOCALID_DITTO_MEW_JOHTO
-	call DittoMew_EventScript_Glimpse
-	setflag FLAG_DITTO_MEW_SEEN_JOHTO
-	goto DittoMew_EventScript_NoGlimpse
-	end

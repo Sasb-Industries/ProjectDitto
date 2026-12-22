@@ -75,10 +75,9 @@ SSAnne_Exterior_Movement_WalkDown:
 	walk_down
 	step_end
 
-@ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
-@ FireRed's events for SSAnne_Exterior, translated by tools/ditto/import_frlg_events.py.
-@ FireRed map scripts not ported (story state): MAP_SCRIPT_ON_TRANSITION SSAnne_Exterior_OnTransition; MAP_SCRIPT_ON_FRAME_TABLE SSAnne_Exterior_OnFrame
-@ END ditto:import_frlg_events
+SSAnne_Exterior_EventScript_MewObject::
+	end
+
 
 @ Project Ditto: Mew, glimpsed once, then gone.
 SSAnne_Exterior_EventScript_MewGlimpse::
@@ -100,3 +99,8 @@ SSAnne_Exterior_EventScript_MewWest::
 	setvar VAR_0x8004, 49
 	goto SSAnne_Exterior_EventScript_MewShow
 	end
+
+@ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
+@ FireRed's events for SSAnne_Exterior, translated by tools/ditto/import_frlg_events.py.
+@ FireRed map scripts not ported (story state): MAP_SCRIPT_ON_TRANSITION SSAnne_Exterior_OnTransition; MAP_SCRIPT_ON_FRAME_TABLE SSAnne_Exterior_OnFrame
+@ END ditto:import_frlg_events

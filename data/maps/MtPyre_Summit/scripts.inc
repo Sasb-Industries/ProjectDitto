@@ -612,3 +612,6 @@ MtPyre_Summit_EventScript_MewGlimpse::
 	setflag FLAG_DITTO_MEW_SEEN_HOENN
 	goto DittoMew_EventScript_NoGlimpse
 	end
+
+MtPyre_Summit_EventScript_MewObject::
+	end
