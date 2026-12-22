@@ -320,6 +320,17 @@
 #define VAR_JOHTO_CELEBI_CHAIN                   JOHTO_STORY_VAR(59)
 // Set only by catching CELEBI. Lost, it waits at the shrine again after the Hoenn league (decided by Sasha).
 #define FLAG_JOHTO_STORY_CAUGHT_CELEBI           JOHTO_STORY_FLAG(360)
+// The legendaries (Sasha, 2026-12-21). CAUGHT is set only by catching; one that was fought but not caught can
+// be met again after the Hoenn league (FLAG_SYS_GAME_CLEAR), as often as it takes.
+#define FLAG_JOHTO_STORY_CAUGHT_SUICUNE          JOHTO_STORY_FLAG(361)
+#define FLAG_JOHTO_STORY_CAUGHT_HO_OH            JOHTO_STORY_FLAG(362)
+#define FLAG_JOHTO_STORY_CAUGHT_LUGIA            JOHTO_STORY_FLAG(363)
+#define FLAG_JOHTO_STORY_CAUGHT_RAIKOU           JOHTO_STORY_FLAG(364)
+#define FLAG_JOHTO_STORY_CAUGHT_ENTEI            JOHTO_STORY_FLAG(365)
+#define FLAG_JOHTO_STORY_FOUGHT_RAIKOU           JOHTO_STORY_FLAG(366) // met once in Mt. Mortar, however it ended
+#define FLAG_JOHTO_STORY_FOUGHT_ENTEI            JOHTO_STORY_FLAG(367) // met once in the Burned Tower's basement
+#define FLAG_JOHTO_STORY_HIDE_RAIKOU             JOHTO_STORY_FLAG(368) // hide flag, set on map load
+#define FLAG_JOHTO_STORY_HIDE_ENTEI              JOHTO_STORY_FLAG(369) // hide flag, set on map load
 // Set when KURT takes the BALL; ClearDailyFlags clears it when the in-game day changes (no save space).
 #define FLAG_DITTO_KURT_CHECKING_GS_BALL         FLAG_UNUSED_0x953
 
