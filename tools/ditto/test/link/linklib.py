@@ -252,6 +252,9 @@ def setup(L, centers, parties, names=("ANN", "BOB")):
     pokedex = C("FLAG_SYS_POKEDEX_GET")
     for p, name in enumerate(names):
         L.set_name(p, name, 0x1000 + p * 0x111)
+        # MID text (new games start on FAST): the key presses here are timed for it
+        options = L.u(p, L.sym["gSaveBlock2Ptr"]) + 0x14
+        L.write(p, options, bytes([L.u(p, options, 1) & ~7 | 1]))
         L.cmd(p, "SET_FLAG", pokedex)
         for mon in parties[p]:
             L.cmd(p, "GIVE_MON", *mon)
