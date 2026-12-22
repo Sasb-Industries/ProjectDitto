@@ -15,6 +15,7 @@ Other files to read before working:
 | [johto_scripting.md](johto_scripting.md) | The brief for hand-scripting Johto's story: shared rules, groundwork, and ten areas (nine plus the Bug-Catching Contest). The current work |
 | [agent_case_study.md](agent_case_study.md) | How Sonnet and Opus workers do on this project: ledger, levels, stop rules, findings |
 | [agent_rules.md](agent_rules.md) | The rules every agent's brief points to |
+| [next_steps.md](next_steps.md) | Unfinished steps with the detail a brief needs |
 | [questions.md](questions.md) | What waits for Sasha |
 | [ideas.md](ideas.md) | Ideas liked but not committed. Do not build from these |
 | [tools/ditto/test/README.md](../../tools/ditto/test/README.md) | The in-game test harness: setup, helpers, how to write a test |
@@ -26,8 +27,8 @@ Sasha's usage was running out, so the running work was closed out. How to go on:
 1. `git worktree list` and `git log --oneline -3 <branch>` for each branch below; look for uncommitted work in a worktree before removing it. Agents from the old session no longer run.
 2. **Tested and on `main`:** everything on `kanto-first-visit` up to `merge15` (and `merge16`, if the list of merges below says so).
 3. **`merge16`** is merged, on `kanto-first-visit` and `main`: 439 of 442 passed, the other three were test faults, fixed and passing.
-4. **`merge17`** = `merge16` + `phys-split` + `pokedex-2` (moves, evolutions, types, type chart; still to show: each move's category) + `trap-scan` (`check_script_traps.py`; two freezes fixed) + `incubator` (six eggs, `kinc_*`; SaveBlock1 is now 14604 of 15872 bytes; not played: the Day-Care, Odd Egg, Lavaridge and Five Island eggs with a full party). Builds, targeted tests pass; full suite not run. Of `trap-scan`'s brief, the Fast Ship and Johto's Battle Tower were not started.
-5. **Branches that may be unfinished**, each to be merged on top of `merge17` once its own tests pass: `story-small`, `link-cable` (both from merge16), `fairy` (from merge17). What each should contain is in "Next, as slots free up" and design.md.
+4. **`merge17`** holds everything else that was finished: `phys-split`, `pokedex-2`, `trap-scan`, `incubator`, `story-small`, `fairy` (types only) and `link-cable`. It builds, and its targeted tests and the four two-console link tests pass. Its full suite was started last (`suite_m17`; log in `.claude/worktrees/merge17/build/lead/`). If this file does not say it is merged: read that log, re-run what failed or never ran, then merge it. Sasha asked on 2026-12-22 for that session's finished work to go to `main`; ask again for anything later.
+5. **No agent is running and no branch is half-done.** What the closed-out branches did not get to, in detail: [next_steps.md](next_steps.md).
 6. **How the lead works:** one agent per piece, each in its own worktree and branch, Sonnet at low effort, at most six; rules for them in [agent_rules.md](agent_rules.md). Merge each into a new `mergeN`, build, run its tests, look at the screenshots (`tools/ditto/lead/shots.py <dir> <out.png> <prefix>`), run the full suite, merge into `kanto-first-visit`, update docs, push. Ask Sasha before merging into `main`.
 7. **Not before the first real playthrough:** boxes, TMs, incubator and Fairy TMs change the save. Tell Sasha when it is safe.
 

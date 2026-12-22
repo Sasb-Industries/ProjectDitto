@@ -99,6 +99,9 @@ One row per task. "First pass" means merged without the lead changing the worker
 | PD | Sonnet, low | S4 | Pokédex pages and type chart | 75 | 344k tokens | yes | none | on merge17 |
 | TS | Sonnet, low | S4 | Script trap checker (part 1 of 2) | 54 | 262k tokens | yes | none; found two more real freezes; Fast Ship not started | on merge17 |
 | IN | Sonnet, low | S4 | Egg incubator in every Pokémon Center | 59 (last run) | 233k tokens | yes | one conflict in a test helper | on merge17 |
+| SS | Sonnet, low | S4 | Sleeping, Lapras, SILVER, Mewtwo, Hoenn rival (Latis not started) | 85 | 349k tokens | yes | one conflict in the test runner | on merge17 |
+| FY | Sonnet, low | S4 | Fairy type and Gen 6 chart (step 1 of 5, stopped early) | 30 | 173k tokens | yes | an old guard in both trainer importers refused Fairy moves; found at the merge | on merge17 |
+| LC | Sonnet, low | S4 | Cable trades and battles, tested with two emulated consoles | 121 (last run) | 157k tokens | yes | same object slot as the incubator on 11 maps | on merge17 |
 | SV2 | Sonnet, low | S4 | Sevii 1–3: ferry, quest, Moltres, Sevii map and Fly | 98 | n/m | yes | menu numbers clashed with Johto's at the merge | merged; found why map scripts sometimes did not rebuild; raised the Waterfall lock-in |
 | SV3 | Sonnet, low | S4 | Sevii 4–7: Lorelei, warehouse, sapphire, Tanoby, Unown letters | 119 | n/m | yes | one of SV2's tests met its rival scene | merged; both together 308/308 |
 | KR | Sonnet, low | S5 | Kanto return: Giovanni's gym, Route 23, Victory Road, Indigo, Articuno, Mewtwo | 144 | n/m | yes | none | merged; its league test took 25 minutes and is being split |
