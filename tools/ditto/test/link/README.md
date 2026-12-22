@@ -6,7 +6,7 @@
 make modern -j3
 export DITTO_MGBA=<mgba>/build/mgba-headless
 python3 tools/ditto/test/link/test_trade.py     # trade, both saves reloaded
-python3 tools/ditto/test/link/test_battle.py    # single Lv. 50 and open double, to the end
+python3 tools/ditto/test/link/test_battle.py    # single and double to the end, no level limit
 python3 tools/ditto/test/link/test_mismatch.py  # different data version refused
 python3 tools/ditto/test/link/test_unplug.py    # cable pulled mid-trade and mid-battle
 ```

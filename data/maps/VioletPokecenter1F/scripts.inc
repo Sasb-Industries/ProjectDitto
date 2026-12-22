@@ -34,7 +34,7 @@ VioletPokecenter1F_EventScript_AideAnswer::
 	message VioletPokecenter1F_Text_ReceivedEgg
 	waitmessage
 	waitfanfare
-	call DittoIncubator_EventScript_TellIfSent
+	call DittoIncubator_EventScript_TellWhereSent
 	setflag FLAG_JOHTO_A1_GOT_TOGEPI_EGG
 	clearflag FLAG_JOHTO_HIDE_ELMS_AIDE_IN_LAB
 @ Project Ditto: NEW LINE for Sasha's review (Crystal: "Please call PROF. ELM when that EGG hatches!", no phones here)

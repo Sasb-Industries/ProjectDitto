@@ -24,10 +24,6 @@ DittoTower_Text_Owner::
 	.string "enjoy the view.$"
 
 @ Project Ditto: NEW LINE for Sasha's review
-DittoLink_Text_WhichLevel::
-	.string "Which level rule would you like?$"
-
-@ Project Ditto: NEW LINE for Sasha's review
 DittoLink_Text_WrongGame::
 	.string "The other game doesn't match this\n"
 	.string "one, so we can't link you.\p"

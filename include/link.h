@@ -95,8 +95,6 @@
 #define LINKTYPE_BATTLE_TOWER_50       0x2266
 #define LINKTYPE_BATTLE_TOWER_OPEN     0x2277
 #define LINKTYPE_BATTLE_TOWER          0x2288
-// Project Ditto: the Colosseum's Lv. 50 rule
-#define LINKTYPE_LEVEL_50              0x1000
 #define LINKTYPE_RECORD_MIX_BEFORE     0x3311
 #define LINKTYPE_RECORD_MIX_AFTER      0x3322
 #define LINKTYPE_BERRY_BLENDER_SETUP   0x4411
