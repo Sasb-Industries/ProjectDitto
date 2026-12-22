@@ -53,13 +53,35 @@ function kretWin(stop)
             emu:write8(mon + 0x24, 10)
             if emu:read16(mon + 0x28) > 0 then emu:write16(mon + 0x28, emu:read16(mon + 0x2C)) end
         end
-        hold(KEY.A, 4); wait(16)
+        -- A in battle; outside it B, which advances text but never talks to the beaten trainer again
+        hold(ktrInBattle() and KEY.A or KEY.B, 4); wait(16)
         if not stop and not ktrInBattle() then
-            for _ = 1, 3 do hold(KEY.A, 4); wait(16) end
+            for _ = 1, 3 do hold(KEY.B, 4); wait(16) end
             if hascontrol() then return true end
         end
     end
     return false
+end
+
+-- One Elite Four room: entered (the way back shut, the far door shut), the member fought from the
+-- tile (tx, ty), and out through the door at (doorx, doory) to nextMap.
+function kretLeagueFight(mapName, mapConst, tx, ty, doorx, doory, nextMap, name)
+    expect(at(mapConst), name .. ": in the room (" .. where() .. ")")
+    kretAdvance(100)
+    shot("kret_league_" .. name .. "_entered")
+    walk(KEY.DOWN, 6)
+    local _, y = pos()
+    expect(at(mapConst) and y <= 10, name .. ": no way back, the entry is shut (" .. where() .. ")")
+    expect(not (go(doorx, doory, {replans = 2}) and at(nextMap)), name .. ": the far door is shut before the win")
+    expect(go(tx, ty), name .. ": walked up (" .. where() .. ")")
+    face(KEY.UP)
+    hold(KEY.A, 4); wait(100)
+    shot("kret_league_" .. name .. "_intro")
+    expect(kretFight("kret_league_" .. name .. "_battle"), name .. " battles")
+    kretAdvance(200)
+    shot("kret_league_" .. name .. "_after")
+    go(doorx, doory + 1)
+    expect(pushwarp(KEY.UP, 200) and at(nextMap), name .. ": door opened, through (" .. where() .. ")")
 end
 
 -- Presses A until control returns.
