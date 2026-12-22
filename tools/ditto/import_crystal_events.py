@@ -126,6 +126,8 @@ HAND_OVERRIDES = {
 # sprite it will show. AzaleaTown's "ObjectEvent" is the rival, drawn as a Rocket until the Well is cleared.
 GFX_OVERRIDES = {
     "AzaleaTown": {"ObjectEvent": "OBJ_EVENT_GFX_BOY_3"},
+    # Crystal's Mom is the player's grandmother here (Sasha, 2026-12-21).
+    "PlayersHouse1F": {"MomScript": "OBJ_EVENT_GFX_OLD_WOMAN"},
 }
 
 # Crystal objects that are not placed because the hand-made design replaces them (by Crystal
