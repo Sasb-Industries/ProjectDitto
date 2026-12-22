@@ -202,7 +202,7 @@ static void Print(u32 font, const u8 *str, u32 x, u32 y, u32 fg)
 
     color[0] = TEXT_COLOR_TRANSPARENT;
     color[1] = fg;
-    color[2] = (fg == COL_DARK) ? COL_PALE : COL_DARK;
+    color[2] = (fg == COL_WHITE) ? COL_DARK : COL_PALE;
     AddTextPrinterParameterized4(0, font, x, y, 0, 0, color, TEXT_SKIP_DRAW, str);
 }
 
@@ -384,7 +384,7 @@ static void DrawMovesPage(void)
         Rect(i == sDexData->list ? COL_PINK : COL_GREEN, x, 18, 42, 12);
         Print(FONT_NARROW, sListNames[i], x + (42 - GetStringWidth(FONT_NARROW, sListNames[i], 0)) / 2, 17, COL_WHITE);
     }
-    Print(FONT_SMALL, sText_Buttons, 182, 18, COL_WHITE);
+    Print(FONT_SMALL, sText_Buttons, 179, 18, COL_WHITE);
     Rect(COL_GRAY, 0, 98, 240, 1);
     if (sDexData->count == 0)
     {
@@ -506,12 +506,12 @@ static void DrawEvolutionPage(void)
         if (!seen)
             gSprites[spriteId].oam.paletteNum = IndexOfSpritePaletteTag(TAG_SILHOUETTE);
         sDexData->iconIds[i] = spriteId + 1;
-        Print(FONT_NARROW, seen ? gSpeciesNames[member->species] : sText_Unknown, x + 38, y, COL_DARK);
+        Print(FONT_NARROW, seen ? gSpeciesNames[member->species] : sText_Unknown, x + 38, y - 1, COL_DARK);
         if (member->depth != 0)
             DescribeEvolution(sDexData->text, member->method, member->param);
         else
             StringCopy(sDexData->text, sDexData->familyCount == 1 ? sText_NoEvolution : sText_FirstStage);
-        Print(FONT_NARROW, sDexData->text, x + 38, y + 11, member->depth != 0 ? COL_NAVY : COL_GRAY);
+        Print(FONT_NARROW, sDexData->text, x + 38, y + 9, member->depth != 0 ? COL_NAVY : COL_GRAY);
     }
 }
 
