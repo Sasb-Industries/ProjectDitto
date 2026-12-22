@@ -576,7 +576,7 @@
         .items = {},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_CUSTOM_MOVES(sParty_JohtoCarrie),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_JohtoCarrie),
     },
 
     [TRAINER_JOHTO_LASS_BRIDGET] =
@@ -2832,7 +2832,7 @@
         .items = {},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_CUSTOM_MOVES(sParty_JohtoTiffany4),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_JohtoTiffany4),
     },
 
     [TRAINER_JOHTO_CAMPER_ROLAND] =

@@ -24,7 +24,8 @@ MossdeepCity_GameCorner_1F_EventScript_InfoMan::
 MossdeepCity_GameCorner_1F_EventScript_OldMan::
 	lock
 	faceplayer
-	goto MossdeepCity_GameCorner_1F_EventScript_OldMan2
+	@ Project Ditto: the wireless minigames are closed
+	msgbox DittoLink_Text_MinigamesClosed, MSGBOX_DEFAULT
 	release
 	end
 

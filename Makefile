@@ -25,6 +25,11 @@ endif
 # Default make rule
 all: rom
 
+# Project Ditto: the link handshake's data fingerprint, rewritten only when it changes
+ifneq ($(shell python3 tools/ditto/link_fingerprint.py && echo ok),ok)
+  $(error tools/ditto/link_fingerprint.py failed)
+endif
+
 # Toolchain selection
 TOOLCHAIN := $(DEVKITARM)
 # don't use dkP's base_tools anymore

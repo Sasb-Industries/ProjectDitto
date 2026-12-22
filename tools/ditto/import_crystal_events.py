@@ -95,7 +95,7 @@ except ImportError:
 
 REPO = Path(__file__).resolve().parents[2]
 # Scripts defined once for many maps (data/scripts/): objects that run them are hand-made and kept.
-SHARED_HAND_LABELS = {"DittoIncubator_EventScript"}
+SHARED_HAND_LABELS = {"DittoLink_EventScript_JohtoCounter", "DittoIncubator_EventScript"}
 
 BEGIN = "@ BEGIN ditto:import_crystal_events (generated, do not edit by hand)"
 END = "@ END ditto:import_crystal_events"

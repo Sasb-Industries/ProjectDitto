@@ -797,12 +797,11 @@ static const struct TrainerMonNoItemCustomMoves sParty_JohtoJose3[] = {
     },
 };
 
-static const struct TrainerMonNoItemCustomMoves sParty_JohtoCarrie[] = {
+static const struct TrainerMonNoItemDefaultMoves sParty_JohtoCarrie[] = {
     {
     .iv = 123,
     .lvl = 58,
     .species = SPECIES_GRANBULL,
-    .moves = {MOVE_SCARY_FACE, MOVE_CHARM, MOVE_BITE, MOVE_LICK},
     },
 };
 
@@ -3477,12 +3476,11 @@ static const struct TrainerMonNoItemCustomMoves sParty_JohtoTiffany3[] = {
     },
 };
 
-static const struct TrainerMonNoItemCustomMoves sParty_JohtoTiffany4[] = {
+static const struct TrainerMonNoItemDefaultMoves sParty_JohtoTiffany4[] = {
     {
     .iv = 144,
     .lvl = 68,
     .species = SPECIES_CLEFABLE,
-    .moves = {MOVE_METRONOME, MOVE_ENCORE, MOVE_MOONLIGHT, MOVE_MINIMIZE},
     },
 };
 
