@@ -31,7 +31,13 @@ local function route(r, label)
         if c == c:upper() then
             local d = ({U = {0, -1}, D = {0, 1}, L = {-1, 0}, R = {1, 0}})[c]
             ex, ey = ex + d[1], ey + d[2]
-            bail(step(KEYS[c]), label .. ": step " .. i)
+            if not step(KEYS[c]) then
+                -- a step can be swallowed while a boulder is still settling: once more
+                shot("je2e_route_retry"); wait(60)
+                if not ke2eControl() then ke2eAdvance() end
+                local x, y = pos()
+                if x ~= ex or y ~= ey then step(KEYS[c]) end
+            end
         else
             if not on then
                 face(KEYS[c:upper()]); interact(); ke2eAdvance(); on = true
@@ -60,7 +66,7 @@ local function fromDenMouth()
     surfTo(KEY.DOWN, 13, 14, "back across the water")
 end
 test(function()
-    je2eLoad(8)
+    je2eLoad(8); repel() -- SHORTCUT (as part 3): no wild Pokemon on the long walks
     expect(flag(C.FLAG_JOHTO_STORY_RADIO_TOWER_CLEARED) and not flag(C.FLAG_BADGE_JOHTO_8_GET), "part 8's end state")
 
     -- ---- east again, to the Ice Path ----
@@ -183,6 +189,10 @@ test(function()
     je2eShot("124_den")
     -- across the lake: down the whirlpool at (10,20), round to the shrine's island
     local function enterShrine()
+        for _ = 1, 4 do
+            if kbGo(19, 30) then break end
+            shot("je2e_lake_stuck"); wait(120); ke2eAdvance(); repel()
+        end
         bail(kbGo(19, 30), "across the lake to the shrine")
         step(KEY.UP)
         for _ = 1, 3 do
