@@ -129,3 +129,44 @@ function he2eBrineySlateport()
     press(KEY.UP, 1, 20); press(KEY.A, 1, 60)
     return true
 end
+
+-- Loads part n-1's save for the late parts: khrRun's battle aid (the lead is healed each turn) needs
+-- the party lead to be able to hit anything.
+function he2eLate(n)
+    he2eLoad(n)
+    ke2eAdvanceLimit = 2500
+    repel()
+end
+
+-- The Kanto, Sevii and Johto story as a player has it on walking back into Hoenn (test aid).
+function he2eKantoJohtoDone()
+    for i = 1, 8 do setflag(C["FLAG_BADGE_KANTO_" .. i .. "_GET"]); setflag(C["FLAG_BADGE_JOHTO_" .. i .. "_GET"]) end
+    setflag(C.FLAG_DITTO_INDIGO_CLEARED)
+    setflag(C.FLAG_KANTO_STORY_SEVII_QUEST_DONE)
+    setflag(C.FLAG_DITTO_RECEIVED_HM11)
+    giveitem(C.ITEM_HM07); giveitem(C.ITEM_HM11)
+end
+
+function he2eCheck(what, cond)
+    expect(cond, what .. " (" .. where() .. ")")
+end
+
+-- partymove() for a save with the Pokedex: START, down to POKéMON, then the same.
+function he2ePartyMove(slot, index)
+    hold(KEY.START, 4); wait(40)
+    hold(KEY.DOWN, 4); wait(16)
+    hold(KEY.A, 4); wait(100)
+    for _ = 1, slot do hold(KEY.DOWN, 4); wait(16) end
+    hold(KEY.A, 4); wait(50)
+    for _ = 1, index + 1 do hold(KEY.DOWN, 4); wait(16) end
+    hold(KEY.A, 4); wait(90)
+end
+
+-- Test aid: swaps party Pokemon a and b (0-based) in memory, so a sturdy one leads.
+function he2eSwap(a, b)
+    local p = sym("gPlayerParty")
+    for i = 0, 99, 4 do
+        local x, y = emu:read32(p + a * 100 + i), emu:read32(p + b * 100 + i)
+        emu:write32(p + a * 100 + i, y); emu:write32(p + b * 100 + i, x)
+    end
+end
