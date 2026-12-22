@@ -42,6 +42,11 @@ DittoBugContest_EventScript_ToResults::
 	waitstate
 	end
 
+DittoBugContest_EventScript_Fainted::
+	lockall
+	msgbox DittoBugContest_Text_ContestIsOver, MSGBOX_DEFAULT
+	goto DittoBugContest_EventScript_ToResults
+
 DittoBugContest_Text_TimeUp:
 	.string "ANNOUNCER: BEEEP!\p"
 	.string "Time's up!$"

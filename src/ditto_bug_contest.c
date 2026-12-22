@@ -22,23 +22,27 @@
 // Project Ditto: Crystal's Bug-Catching Contest (Area 3b), playable on any day, once a day.
 //
 // How it works (the player-visible rules are Crystal's; the engine parts are ours):
-// - The contest is a normal wild battle with the player's first Pokemon. VAR_JOHTO_BUG_CONTEST_PHASE
-//   is 1 while it runs (saved, so a save and reset in the middle of the contest carry on).
-// - The other party members never leave the party. For the length of a battle only, the party count
-//   is masked to 1 (sRealPartyCount keeps the real one, restored when the battle ends on every exit).
-//   Nothing in a save is ever masked, so no Pokemon can be lost.
+// - The contest is a normal wild battle. VAR_JOHTO_BUG_CONTEST_PHASE is 1 while it runs. As in Crystal
+//   the start menu has RETIRE in place of SAVE, so a contest is never saved halfway.
+// - Only the Pokemon that was first in the party at the start competes (found again by its personality
+//   if the party is reordered). The others never leave the save block: for the length of a battle only
+//   they are moved to EWRAM and their slots emptied, then put back on every exit. A battle cannot be
+//   saved, so nothing is ever lost.
 // - 20 PARK BALLS are 20 SAFARI BALLS in the bag; the bag is limited to them in a contest battle. The
-//   ball count is the bag's count, so it is saved. The contest ends after a battle if none are left.
+//   ball count is the bag's count. The contest ends after a battle if none are left.
 // - The time limit is steps (BUG_CONTEST_STEPS, in a saved var), the way the Safari Zone's is, because a
-//   real-time limit would not survive a save and reset or a pinned test clock.
-// - A caught Pokemon is not given to the player. It is written into the first free PC slot at once (so
-//   a save keeps it), with its Crystal score worked out from the live stats and HP, and the player is
-//   asked whether to swap it for the one already kept. At the end the kept Pokemon goes to the party if
+//   real-time limit would not work with a pinned test clock.
+// - A caught Pokemon is not given to the player. It is written into the first free PC slot at once, with
+//   its Crystal score, and the player is asked whether to swap it for the one already kept. At the end the kept Pokemon goes to the party if
 //   there is room, otherwise it stays in the box.
 // - Wild Pokemon come from sContestMons, Crystal's data/wild/bug_contest_mons.asm, levels scaled into
 //   Whitney's wild band (56-59) the way import_crystal_wild.py scales a table: the table's lowest level
 //   (7) becomes 56 and its highest (18) 59.
+// - The computer contestants keep Crystal's scores (226 to 368), made for Pokemon of level 9 to 18. So
+//   the player's catch is scored at the level it would have had in Crystal (ScoringCopy).
 
+#define CATCH_BOX  (VarGet(VAR_JOHTO_BUG_CONTEST_CATCH) / IN_BOX_COUNT)
+#define CATCH_SLOT (VarGet(VAR_JOHTO_BUG_CONTEST_CATCH) % IN_BOX_COUNT)
 #define BUG_CONTEST_BALLS       20
 #define BUG_CONTEST_STEPS       1500
 #define NUM_CONTESTANTS         10
@@ -47,7 +51,8 @@
 #define BUG_CONTEST_ENCOUNTER_RATE (36 * 16)
 
 EWRAM_DATA u8 gDittoBugContestBattle = FALSE;
-static EWRAM_DATA u8 sRealPartyCount = 0;
+static EWRAM_DATA u8 sEntrantSlot = 0;
+static EWRAM_DATA struct Pokemon sEntrantRest[PARTY_SIZE] = {0}; // the party while a contest battle runs
 static EWRAM_DATA u16 sCandidateScore = 0;
 
 // Results of DittoBugContestCheckEntry
@@ -131,6 +136,11 @@ static const u8 *const sWeekdayNames[] =
 };
 
 extern const u8 DittoBugContest_EventScript_TimeUp[];
+extern const u8 DittoBugContest_EventScript_Fainted[];
+extern const u8 DittoBugContest_EventScript_Retire[];
+
+static u8 EntrantSlot(void);
+static bool8 EntrantCanBattle(void);
 extern const u8 DittoBugContest_EventScript_AfterBattle[];
 
 // Contestant n's hide flags (generated, contiguous): the A objects in the park, the B ones in the gate.
@@ -154,12 +164,22 @@ bool8 DittoBugContestTakeStep(void)
     if (steps > 0)
         steps--;
     VarSet(VAR_JOHTO_BUG_CONTEST_STEPS, steps);
+    if (!EntrantCanBattle()) // poison in the field: the contest is over for the player
+    {
+        ScriptContext_SetupScript(DittoBugContest_EventScript_Fainted);
+        return TRUE;
+    }
     if (steps == 0)
     {
         ScriptContext_SetupScript(DittoBugContest_EventScript_TimeUp);
         return TRUE;
     }
     return FALSE;
+}
+
+void DittoBugContestRetirePrompt(void)
+{
+    ScriptContext_SetupScript(DittoBugContest_EventScript_Retire);
 }
 
 // ---- Wild Pokemon ----
@@ -181,29 +201,61 @@ void DittoBugContestPickWildMon(u16 *species, u8 *level)
     *level = mon->minLevel + Random() % (mon->maxLevel - mon->minLevel + 1);
 }
 
+static u8 EntrantSlot(void)
+{
+    u16 id = VarGet(VAR_JOHTO_BUG_CONTEST_ENTRANT);
+    u8 i;
+
+    for (i = 0; i < PARTY_SIZE; i++)
+        if (GetMonData(&gPlayerParty[i], MON_DATA_SPECIES) != SPECIES_NONE
+         && (u16)GetMonData(&gPlayerParty[i], MON_DATA_PERSONALITY) == id)
+            return i;
+    return 0;
+}
+
+static bool8 EntrantCanBattle(void)
+{
+    return GetMonData(&gPlayerParty[EntrantSlot()], MON_DATA_HP) != 0;
+}
+
 bool8 DittoBugContestEncounterRoll(void)
 {
+    if (!EntrantCanBattle())
+        return FALSE;
     return (Random() % 2880) < BUG_CONTEST_ENCOUNTER_RATE;
 }
 
 // ---- Battle ----
 
-// Called when a wild battle begins in a contest: only the first Pokemon takes part.
+// Called when a wild battle begins in a contest: the competing Pokemon is left alone in slot 0.
 void DittoBugContestStartBattle(void)
 {
+    u8 i;
+
     gDittoBugContestBattle = TRUE;
-    sRealPartyCount = gPlayerPartyCount;
-    gPlayerPartyCount = 1;
+    sEntrantSlot = EntrantSlot();
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        sEntrantRest[i] = gPlayerParty[i];
+        if (i != 0)
+            ZeroMonData(&gPlayerParty[i]);
+    }
+    gPlayerParty[0] = sEntrantRest[sEntrantSlot];
+    CalculatePlayerPartyCount();
 }
 
 // Called when a contest battle ends, on every exit (before anything else reads the party).
 void DittoBugContestEndBattle(void)
 {
-    if (gDittoBugContestBattle)
-    {
-        gDittoBugContestBattle = FALSE;
-        gPlayerPartyCount = sRealPartyCount;
-    }
+    u8 i;
+
+    if (!gDittoBugContestBattle)
+        return;
+    gDittoBugContestBattle = FALSE;
+    sEntrantRest[sEntrantSlot] = gPlayerParty[0]; // its HP, experience and level from the battle
+    for (i = 0; i < PARTY_SIZE; i++)
+        gPlayerParty[i] = sEntrantRest[i];
+    CalculatePlayerPartyCount();
 }
 
 const u8 *DittoBugContestAfterBattleScript(void)
@@ -213,13 +265,33 @@ const u8 *DittoBugContestAfterBattleScript(void)
 
 // ---- Scores ----
 
-static u16 ComputeScore(struct Pokemon *mon)
+// The catch as Crystal would have had it: level 56..59 goes back to 9, 11, 14, 17, HP in proportion.
+static void ScoringCopy(struct Pokemon *mon, struct Pokemon *copy)
 {
+    u8 level = 9 + (GetMonData(mon, MON_DATA_LEVEL) - 56) * 8 / 3;
+    u32 exp = gExperienceTables[gSpeciesInfo[GetMonData(mon, MON_DATA_SPECIES)].growthRate][level];
+    u32 hp = GetMonData(mon, MON_DATA_HP);
+    u32 maxHp = GetMonData(mon, MON_DATA_MAX_HP);
+    u16 scaledHp;
+
+    *copy = *mon;
+    SetMonData(copy, MON_DATA_EXP, &exp);
+    CalculateMonStats(copy);
+    scaledHp = hp * GetMonData(copy, MON_DATA_MAX_HP) / maxHp;
+    SetMonData(copy, MON_DATA_HP, &scaledHp);
+}
+
+static u16 ComputeScore(struct Pokemon *caught)
+{
+    struct Pokemon scoring, *mon = &scoring;
     u32 score = 0;
-    u8 atkDv = GetMonData(mon, MON_DATA_ATK_IV) >> 1;
-    u8 defDv = GetMonData(mon, MON_DATA_DEF_IV) >> 1;
-    u8 spdDv = GetMonData(mon, MON_DATA_SPEED_IV) >> 1;
-    u8 spcDv = GetMonData(mon, MON_DATA_SPATK_IV) >> 1;
+    u8 atkDv, defDv, spdDv, spcDv;
+
+    ScoringCopy(caught, &scoring);
+    atkDv = GetMonData(mon, MON_DATA_ATK_IV) >> 1;
+    defDv = GetMonData(mon, MON_DATA_DEF_IV) >> 1;
+    spdDv = GetMonData(mon, MON_DATA_SPEED_IV) >> 1;
+    spcDv = GetMonData(mon, MON_DATA_SPATK_IV) >> 1;
 
     // Crystal's ContestScore: Max HP x4, the five other stats, one point or more for the DVs'
     // second bit (Gen 3 IVs halved make a DV), remaining HP / 8 and one for a held item.
@@ -295,8 +367,8 @@ void DittoBugContestBegin(void)
 {
     AddBagItem(ITEM_SAFARI_BALL, BUG_CONTEST_BALLS);
     VarSet(VAR_JOHTO_BUG_CONTEST_STEPS, BUG_CONTEST_STEPS);
-    VarSet(VAR_JOHTO_BUG_CONTEST_BOX, 0);
-    VarSet(VAR_JOHTO_BUG_CONTEST_SLOT, 0);
+    VarSet(VAR_JOHTO_BUG_CONTEST_CATCH, 0);
+    VarSet(VAR_JOHTO_BUG_CONTEST_ENTRANT, GetMonData(&gPlayerParty[0], MON_DATA_PERSONALITY));
     VarSet(VAR_JOHTO_BUG_CONTEST_SCORE, 0);
     FlagClear(FLAG_JOHTO_STORY_BUG_CONTEST_HAS_MON);
     VarSet(VAR_JOHTO_BUG_CONTEST_PHASE, BUG_CONTEST_PHASE_RUNNING);
@@ -333,8 +405,7 @@ void DittoBugContestAfterBattle(void)
         }
         if (box == TOTAL_BOXES_COUNT)
             return; // cannot happen: the officer checked for room
-        VarSet(VAR_JOHTO_BUG_CONTEST_BOX, box);
-        VarSet(VAR_JOHTO_BUG_CONTEST_SLOT, slot);
+        VarSet(VAR_JOHTO_BUG_CONTEST_CATCH, box * IN_BOX_COUNT + slot);
         VarSet(VAR_JOHTO_BUG_CONTEST_SCORE, sCandidateScore);
         DittoBugContestStoreCandidate();
         FlagSet(FLAG_JOHTO_STORY_BUG_CONTEST_HAS_MON);
@@ -346,7 +417,7 @@ void DittoBugContestAfterBattle(void)
         u8 *str;
 
         // gStringVar1: the kept one's name; 2: "<name> Lv. n" for the kept one; 3: the same for the new one
-        BoxMonAtToMon(VarGet(VAR_JOHTO_BUG_CONTEST_BOX), VarGet(VAR_JOHTO_BUG_CONTEST_SLOT), &kept);
+        BoxMonAtToMon(CATCH_BOX, CATCH_SLOT, &kept);
         GetMonData(&kept, MON_DATA_NICKNAME, gStringVar1);
         StringGet_Nickname(gStringVar1);
         str = StringCopy(gStringVar2, gStringVar1);
@@ -368,7 +439,7 @@ void DittoBugContestStoreCandidate(void)
     SetMonData(&mon, MON_DATA_OT_NAME, gSaveBlock2Ptr->playerName);
     SetMonData(&mon, MON_DATA_OT_GENDER, &gSaveBlock2Ptr->playerGender);
     SetMonData(&mon, MON_DATA_OT_ID, gSaveBlock2Ptr->playerTrainerId);
-    SetBoxMonAt(VarGet(VAR_JOHTO_BUG_CONTEST_BOX), VarGet(VAR_JOHTO_BUG_CONTEST_SLOT), &mon.box);
+    SetBoxMonAt(CATCH_BOX, CATCH_SLOT, &mon.box);
 }
 
 // The player chose to swap: the new Pokemon replaces the kept one in the same slot.
@@ -486,7 +557,7 @@ void DittoBugContestJudge(void)
     {
         struct Pokemon kept;
 
-        BoxMonAtToMon(VarGet(VAR_JOHTO_BUG_CONTEST_BOX), VarGet(VAR_JOHTO_BUG_CONTEST_SLOT), &kept);
+        BoxMonAtToMon(CATCH_BOX, CATCH_SLOT, &kept);
         ConsiderPlace(0, GetMonData(&kept, MON_DATA_SPECIES), VarGet(VAR_JOHTO_BUG_CONTEST_SCORE));
     }
     gSpecialVar_Result = PlaceOfPlayer();
@@ -516,8 +587,8 @@ void DittoBugContestDeliver(void)
     gSpecialVar_Result = 0;
     if (!FlagGet(FLAG_JOHTO_STORY_BUG_CONTEST_HAS_MON))
         return;
-    box = VarGet(VAR_JOHTO_BUG_CONTEST_BOX);
-    slot = VarGet(VAR_JOHTO_BUG_CONTEST_SLOT);
+    box = CATCH_BOX;
+    slot = CATCH_SLOT;
     count = CalculatePlayerPartyCount();
     if (count >= PARTY_SIZE)
     {
@@ -542,8 +613,8 @@ void DittoBugContestCleanup(void)
         FlagSet(CONTESTANT_FLAG_B(i));
     }
     FlagClear(FLAG_JOHTO_STORY_BUG_CONTEST_HAS_MON);
-    VarSet(VAR_JOHTO_BUG_CONTEST_BOX, 0);
-    VarSet(VAR_JOHTO_BUG_CONTEST_SLOT, 0);
+    VarSet(VAR_JOHTO_BUG_CONTEST_CATCH, 0);
+    VarSet(VAR_JOHTO_BUG_CONTEST_ENTRANT, 0);
     VarSet(VAR_JOHTO_BUG_CONTEST_SCORE, 0);
     VarSet(VAR_JOHTO_BUG_CONTEST_STEPS, 0);
     VarSet(VAR_JOHTO_BUG_CONTEST_PHASE, BUG_CONTEST_PHASE_NONE);

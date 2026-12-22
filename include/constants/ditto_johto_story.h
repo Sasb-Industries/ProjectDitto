@@ -109,8 +109,8 @@
 #define FLAG_DITTO_BUG_CONTEST_DONE_TODAY          FLAG_UNUSED_0x952
 // Vars: 62, 63, 73, 74, 75 (all used)
 #define VAR_JOHTO_BUG_CONTEST_STEPS                JOHTO_STORY_VAR(62)   // steps left in the running contest
-#define VAR_JOHTO_BUG_CONTEST_BOX                  JOHTO_STORY_VAR(63)   // PC box of the kept contest Pokemon
-#define VAR_JOHTO_BUG_CONTEST_SLOT                 JOHTO_STORY_VAR(73)   // its slot in that box
+#define VAR_JOHTO_BUG_CONTEST_CATCH                JOHTO_STORY_VAR(63)   // PC position of the kept Pokemon: box * IN_BOX_COUNT + slot
+#define VAR_JOHTO_BUG_CONTEST_ENTRANT              JOHTO_STORY_VAR(73)   // low half of the competing Pokemon's personality
 #define VAR_JOHTO_BUG_CONTEST_SCORE                JOHTO_STORY_VAR(74)   // its Crystal contest score
 #define VAR_JOHTO_BUG_CONTEST_PHASE                JOHTO_STORY_VAR(75)   // BUG_CONTEST_PHASE_*
 #define BUG_CONTEST_PHASE_NONE     0

@@ -743,6 +743,18 @@ bool8 SweetScentWildEncounter(void)
     u16 headerId;
 
     PlayerGetDestCoords(&x, &y);
+    if (DittoBugContestActive()) // Project Ditto: Sweet Scent draws a contest Pokemon
+    {
+        u16 species;
+        u8 level;
+
+        if (!MetatileBehavior_IsLandWildEncounter(MapGridGetMetatileBehaviorAt(x, y)))
+            return FALSE;
+        DittoBugContestPickWildMon(&species, &level);
+        CreateWildMon(species, level);
+        BattleSetup_StartWildBattle();
+        return TRUE;
+    }
     headerId = GetCurrentMapWildMonHeaderId();
     if (headerId == HEADER_NONE)
     {

@@ -53,6 +53,14 @@ Route36NationalParkGate_Results::
 	releaseall
 	end
 
+@ RETIRE in the start menu (in place of Crystal's QUIT)
+DittoBugContest_EventScript_Retire::
+	lockall
+	call DittoBugContest_AskToFinish
+	goto_if_eq VAR_RESULT, YES, DittoBugContest_EventScript_ToResults
+	releaseall
+	end
+
 DittoBugContest_AskToFinish::
 	buffernumberstring STR_VAR_1, VAR_JOHTO_BUG_CONTEST_STEPS
 	msgbox DittoBugContest_Text_WantToFinish, MSGBOX_YESNO

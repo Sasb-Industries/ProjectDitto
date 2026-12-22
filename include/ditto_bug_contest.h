@@ -7,6 +7,7 @@ extern u8 gDittoBugContestBattle; // TRUE during a contest battle (read by the b
 
 bool8 DittoBugContestActive(void);
 bool8 DittoBugContestTakeStep(void);
+void DittoBugContestRetirePrompt(void);
 void DittoBugContestPickWildMon(u16 *species, u8 *level);
 bool8 DittoBugContestEncounterRoll(void);
 void DittoBugContestStartBattle(void);
