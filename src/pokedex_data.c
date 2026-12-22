@@ -511,7 +511,7 @@ static void DrawEvolutionPage(void)
             DescribeEvolution(sDexData->text, member->method, member->param);
         else
             StringCopy(sDexData->text, sDexData->familyCount == 1 ? sText_NoEvolution : sText_FirstStage);
-        Print(FONT_NARROW, sDexData->text, x + 38, y + 9, member->depth != 0 ? COL_NAVY : COL_GRAY);
+        Print(FONT_NARROW, sDexData->text, x + 38, y + 9, COL_NAVY);
     }
 }
 
@@ -683,45 +683,77 @@ static void DrawCell(u32 attack, u32 defend, u32 x, u32 y)
     }
 }
 
-static void DrawChartPage(void)
+static void DrawChartLabels(u32 attack, u32 defend)
 {
-    u32 a, d, n = sDexData->typeCount;
+    bool32 onRow = (attack == sDexData->chartAttack);
+    bool32 onColumn = (defend == sDexData->chartDefend);
+
+    Rect(onColumn ? COL_PINK : COL_WHITE, CHART_X + defend * CELL_W, 16, CELL_W - 1, 17);
+    TinyTypeName(sDexData->types[defend], CHART_X + 3 + defend * CELL_W, 16, TRUE, onColumn ? COL_WHITE : COL_DARK);
+    Rect(onRow ? COL_PINK : COL_WHITE, 0, CHART_Y + attack * CELL_H, CHART_X - 2, CELL_H - 1);
+    TinyTypeName(sDexData->types[attack], 3, CHART_Y + attack * CELL_H, FALSE, onRow ? COL_WHITE : COL_DARK);
+}
+
+static void DrawCellBorder(u32 attack, u32 defend, u32 color)
+{
+    u32 x = CHART_X - 1 + defend * CELL_W;
+    u32 y = CHART_Y - 1 + attack * CELL_H;
+
+    Rect(color, x, y, CELL_W + 1, 1);
+    Rect(color, x, y + CELL_H, CELL_W + 1, 1);
+    Rect(color, x, y, 1, CELL_H + 1);
+    Rect(color, x + CELL_W, y, 1, CELL_H + 1);
+}
+
+static void DrawChartPanel(void)
+{
     u32 attack = sDexData->types[sDexData->chartAttack];
     u32 defend = sDexData->types[sDexData->chartDefend];
     u32 value = Effectiveness(attack, defend, defend);
     const u8 *mult = value == 8 ? sText_2x : value == 2 ? sText_Half : value == 0 ? sText_0x : sText_1x;
 
+    TypeIcon(attack, 204, 48);
+    TypeIcon(defend, 204, 82);
+    Rect(value == 8 ? COL_GREEN : value == 2 ? COL_RED : value == 0 ? COL_DARK : COL_NAVY, 204, 104, 32, 16);
+    Print(FONT_NORMAL, mult, 220 - GetStringWidth(FONT_NORMAL, mult, 0) / 2, 104, COL_WHITE);
+}
+
+static void DrawChartPage(void)
+{
+    u32 a, d, n = sDexData->typeCount;
+
     Rect(COL_NAVY, 0, 0, 240, 15);
     Print(FONT_NARROW, sText_TypeChart, 6, 1, COL_WHITE);
-    Rect(COL_PINK, CHART_X + sDexData->chartDefend * CELL_W, 16, CELL_W - 1, 18);
-    Rect(COL_PINK, 0, CHART_Y + sDexData->chartAttack * CELL_H, CHART_X - 2, CELL_H);
     for (a = 0; a <= n; a++)
         Rect(COL_GRAY, CHART_X - 1, CHART_Y - 1 + a * CELL_H, n * CELL_W + 1, 1);
     for (d = 0; d <= n; d++)
         Rect(COL_GRAY, CHART_X - 1 + d * CELL_W, CHART_Y - 1, 1, n * CELL_H + 1);
     for (a = 0; a < n; a++)
     {
-        TinyTypeName(sDexData->types[a], 3, CHART_Y + a * CELL_H, FALSE, a == sDexData->chartAttack ? COL_WHITE : COL_DARK);
-        TinyTypeName(sDexData->types[a], CHART_X + 3 + a * CELL_W, 16, TRUE, a == sDexData->chartDefend ? COL_WHITE : COL_DARK);
+        DrawChartLabels(a, a);
         for (d = 0; d < n; d++)
             DrawCell(sDexData->types[a], sDexData->types[d], CHART_X + d * CELL_W, CHART_Y + a * CELL_H);
     }
-    // the cursor
-    {
-        u32 x = CHART_X - 1 + sDexData->chartDefend * CELL_W;
-        u32 y = CHART_Y - 1 + sDexData->chartAttack * CELL_H;
-
-        Rect(COL_PINK, x, y, CELL_W + 1, 1);
-        Rect(COL_PINK, x, y + CELL_H, CELL_W + 1, 1);
-        Rect(COL_PINK, x, y, 1, CELL_H + 1);
-        Rect(COL_PINK, x + CELL_W, y, 1, CELL_H + 1);
-    }
+    DrawCellBorder(sDexData->chartAttack, sDexData->chartDefend, COL_PINK);
     Print(FONT_SMALL, sText_Attack, 204, 34, COL_DARK);
-    TypeIcon(attack, 204, 48);
     Print(FONT_SMALL, sText_Defend, 204, 68, COL_DARK);
-    TypeIcon(defend, 204, 82);
-    Rect(value == 8 ? COL_GREEN : value == 2 ? COL_RED : value == 0 ? COL_DARK : COL_NAVY, 204, 104, 32, 16);
-    Print(FONT_NORMAL, mult, 220 - GetStringWidth(FONT_NORMAL, mult, 0) / 2, 104, COL_WHITE);
+    DrawChartPanel();
+}
+
+// Redraws only what a move of the chart's cursor changes; the whole grid is too slow for that
+static void MoveChartCursor(u32 attack, u32 defend)
+{
+    u32 oldAttack = sDexData->chartAttack;
+    u32 oldDefend = sDexData->chartDefend;
+
+    DrawCellBorder(oldAttack, oldDefend, COL_GRAY);
+    sDexData->chartAttack = attack;
+    sDexData->chartDefend = defend;
+    DrawChartLabels(oldAttack, oldDefend);
+    DrawChartLabels(attack, defend);
+    DrawCellBorder(attack, defend, COL_PINK);
+    DrawChartPanel();
+    CopyWindowToVram(0, COPYWIN_GFX);
 }
 
 // ---- the screen ----
@@ -796,7 +828,8 @@ static void Setup(void)
     if (sDexData->mode == DEXDATA_ENTRY)
     {
         AddFamily(GetFirstStage(sDexData->species), 0, 0, 0);
-        BuildMoveList();
+        if (sDexData->caught)
+            BuildMoveList();
     }
 }
 
@@ -828,24 +861,30 @@ static bool32 HandleInput(void)
 
     if (sDexData->mode == DEXDATA_CHART || sDexData->showingChart)
     {
+        u32 attack = sDexData->chartAttack;
+        u32 defend = sDexData->chartDefend;
+
         if (JOY_NEW(B_BUTTON))
         {
             if (!sDexData->showingChart)
                 return TRUE;
             sDexData->showingChart = FALSE;
+            PlaySE(SE_SELECT);
+            Draw();
+            return FALSE;
         }
-        else if (JOY_REPEAT(DPAD_UP))
-            sDexData->chartAttack = (sDexData->chartAttack + n - 1) % n;
+        if (JOY_REPEAT(DPAD_UP))
+            attack = (attack + n - 1) % n;
         else if (JOY_REPEAT(DPAD_DOWN))
-            sDexData->chartAttack = (sDexData->chartAttack + 1) % n;
+            attack = (attack + 1) % n;
         else if (JOY_REPEAT(DPAD_LEFT))
-            sDexData->chartDefend = (sDexData->chartDefend + n - 1) % n;
+            defend = (defend + n - 1) % n;
         else if (JOY_REPEAT(DPAD_RIGHT))
-            sDexData->chartDefend = (sDexData->chartDefend + 1) % n;
+            defend = (defend + 1) % n;
         else
             return FALSE;
         PlaySE(SE_SELECT);
-        Draw();
+        MoveChartCursor(attack, defend);
         return FALSE;
     }
 
