@@ -76,7 +76,7 @@ static EWRAM_DATA u16 sTrainerId = 0;
 static void UpdateLinkAndCallCallbacks(void);
 static void InitMainCallbacks(void);
 static void CallCallbacks(void);
-#ifdef BUGFIX
+#if defined(BUGFIX) && !defined(DITTO_TEST_HOOKS)
 static void SeedRngWithRtc(void);
 #endif
 static void ReadKeys(void);
@@ -105,9 +105,9 @@ void AgbMain(void)
     CheckForFlashMemory();
     InitMainCallbacks();
     InitMapMusic();
-#ifdef BUGFIX
+#if defined(BUGFIX) && !defined(DITTO_TEST_HOOKS)
     SeedRngWithRtc(); // see comment at SeedRngWithRtc definition below
-#endif
+#endif // Project Ditto: test builds keep the fixed seed, so a test plays the same way every run
     ClearDma3Requests();
     ResetBgs();
     SetDefaultFontsPointer();
@@ -226,7 +226,7 @@ void EnableVCountIntrAtLine150(void)
 }
 
 // FRLG commented this out to remove RTC, however Emerald didn't undo this!
-#ifdef BUGFIX
+#if defined(BUGFIX) && !defined(DITTO_TEST_HOOKS)
 static void SeedRngWithRtc(void)
 {
     u32 seed = RtcGetMinuteCount();

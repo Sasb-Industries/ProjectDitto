@@ -1,7 +1,7 @@
 -- The second Lati: the lookout only offers the flight with the caught roamer in the party. LATIAS waits
 -- at Lv 90 with a SOUL DEW; running or knocking it out leaves it there for the next visit; caught, it is gone.
 test(function()
-    kmytReady()
+    kmytReady(C.SPECIES_MEWTWO, C.MOVE_PSYCHIC) -- faster than the Lv 90 LATIAS, so running never fails
     giveitem(C.ITEM_MASTER_BALL)
     local text = kmytLookout(false, "kmyt_lookout_none")
     expect(text:find("SOUTHERN LOOKOUT", 1, true) and map() == C.MAP_ROUTE115, "a plain sign before the catch")

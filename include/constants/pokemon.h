@@ -91,7 +91,7 @@
 #define MAX_STAT_STAGE    12
 
 // Shiny odds
-#define SHINY_ODDS 8 // Actual probability is SHINY_ODDS/65536
+#define SHINY_ODDS 16 // Project Ditto: 1/4096 (Gen 3 is 8, 1/8192). Actual probability is SHINY_ODDS/65536
 
 // Number of bits used to store each contest ribbon (the highest rank achieved)
 #define CONTEST_RIBBON_BITS 3

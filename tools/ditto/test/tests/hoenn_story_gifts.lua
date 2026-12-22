@@ -2,6 +2,7 @@
 -- Kanto, Norman's reminder, and Granite Cave's lower floors no longer needing Flash.
 test(function()
     newgame()
+    giveitem(C.ITEM_HM06)
     givemon(C.SPECIES_GEODUDE, 50, C.MOVE_ROCK_SMASH)
 
     -- Granite Cave 1F: the Hiker gives an Escape Rope instead of HM05 Flash.

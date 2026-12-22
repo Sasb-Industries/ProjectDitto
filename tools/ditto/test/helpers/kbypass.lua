@@ -8,6 +8,7 @@ function kbStart()
     newgame()
     setflag(C.FLAG_SYS_POKEMON_GET)
     givemon(C.SPECIES_MEWTWO, 100, C.MOVE_CUT, C.MOVE_SURF, C.MOVE_ROCK_SMASH)
+    giveitem(C.ITEM_HM01); giveitem(C.ITEM_HM03); giveitem(C.ITEM_HM06) -- a field move needs its HM in the bag
     ktrSetBattleStyle()
     repel()
     for _, f in ipairs({C.FLAG_BADGE01_GET, C.FLAG_BADGE02_GET, C.FLAG_BADGE03_GET, C.FLAG_BADGE04_GET, C.FLAG_BADGE05_GET}) do

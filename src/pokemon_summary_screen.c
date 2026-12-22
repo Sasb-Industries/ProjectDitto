@@ -165,6 +165,8 @@ static EWRAM_DATA struct PokemonSummaryScreenData
         u8 sanity; // 0x35
         u8 OTName[17]; // 0x36
         u32 OTID; // 0x48
+        u8 ivs[NUM_STATS]; // Project Ditto
+        u8 evs[NUM_STATS];
     } summary;
     u16 bgTilemapBuffers[PSS_PAGE_COUNT][2][0x400];
     u8 mode;
@@ -186,6 +188,7 @@ static EWRAM_DATA struct PokemonSummaryScreenData
     bool8 handleDeoxys;
     s16 switchCounter; // Used for various switch statement cases that decompress/load graphics or Pokémon data
     u8 unk_filler4[6];
+    u8 statView; // Project Ditto: STAT_VIEW_*, what the skills page shows (A cycles)
 } *sMonSummaryScreen = NULL;
 EWRAM_DATA u8 gLastViewedMonIndex = 0;
 static EWRAM_DATA u8 sMoveSlotToReplace = 0;
@@ -276,6 +279,7 @@ static void PrintLeftColumnStats(void);
 static void BufferRightColumnStats(void);
 static void PrintRightColumnStats(void);
 static void PrintExpPointsNextLevel(void);
+static void CycleStatView(void);
 static void PrintBattleMoves(void);
 static void Task_PrintBattleMoves(u8);
 static void PrintMoveNameAndPP(u8);
@@ -747,6 +751,15 @@ static const u8 sMemoNatureTextColor[] = _("{COLOR LIGHT_RED}{SHADOW GREEN}");
 static const u8 sMemoMiscTextColor[] = _("{COLOR WHITE}{SHADOW DARK_GRAY}"); // This is also affected by palettes, apparently
 static const u8 sStatsLeftColumnLayout[] = _("{DYNAMIC 0}/{DYNAMIC 1}\n{DYNAMIC 2}\n{DYNAMIC 3}");
 static const u8 sStatsRightColumnLayout[] = _("{DYNAMIC 0}\n{DYNAMIC 1}\n{DYNAMIC 2}");
+
+// Project Ditto: IVs and EVs on the skills page, and stats coloured by nature.
+enum { STAT_VIEW_STATS, STAT_VIEW_IVS, STAT_VIEW_EVS, STAT_VIEW_COUNT };
+static const u8 sStatsIvEvLayout[] = _("{DYNAMIC 0}\n{DYNAMIC 2}\n{DYNAMIC 3}");
+static const u8 sStatColorRaised[] = _("{COLOR LIGHT_RED}");
+static const u8 sStatColorLowered[] = _("{COLOR BLUE}");
+static const u8 sStatColorNormal[] = _("{COLOR WHITE}"); // index 1 of the page's palette, black
+static const u8 sText_ShowingIVs[] = _("IVs  (A: EVs)");
+static const u8 sText_ShowingEVs[] = _("EVs  (A: back)");
 static const u8 sMovesPPLayout[] = _("{PP}{DYNAMIC 0}/{DYNAMIC 1}");
 
 #define TAG_MOVE_SELECTOR 30000
@@ -1453,6 +1466,11 @@ static bool8 ExtractMonDataToSummaryStruct(struct Pokemon *mon)
         }
         break;
     case 3:
+        for (i = 0; i < NUM_STATS; i++) // Project Ditto
+        {
+            sum->ivs[i] = GetMonData(mon, MON_DATA_HP_IV + i);
+            sum->evs[i] = GetMonData(mon, MON_DATA_HP_EV + i);
+        }
         GetMonData(mon, MON_DATA_OT_NAME, sum->OTName);
         ConvertInternationalString(sum->OTName, GetMonData(mon, MON_DATA_LANGUAGE));
         sum->ailment = GetMonAilment(mon);
@@ -1551,7 +1569,12 @@ static void Task_HandleInput(u8 taskId)
         }
         else if (JOY_NEW(A_BUTTON))
         {
-            if (sMonSummaryScreen->currPageIndex != PSS_PAGE_SKILLS)
+            if (sMonSummaryScreen->currPageIndex == PSS_PAGE_SKILLS)
+            {
+                PlaySE(SE_SELECT);
+                CycleStatView();
+            }
+            else
             {
                 if (sMonSummaryScreen->currPageIndex == PSS_PAGE_INFO)
                 {
@@ -3373,7 +3396,15 @@ static void PrintRibbonCount(void)
     const u8 *text;
     int x;
 
-    if (sMonSummaryScreen->summary.ribbonCount == 0)
+    if (sMonSummaryScreen->statView == STAT_VIEW_IVS)
+    {
+        text = sText_ShowingIVs;
+    }
+    else if (sMonSummaryScreen->statView == STAT_VIEW_EVS)
+    {
+        text = sText_ShowingEVs;
+    }
+    else if (sMonSummaryScreen->summary.ribbonCount == 0)
     {
         text = gText_None;
     }
@@ -3388,24 +3419,53 @@ static void PrintRibbonCount(void)
     PrintTextOnWindow(AddWindowFromTemplateList(sPageSkillsTemplate, PSS_DATA_WINDOW_SKILLS_RIBBON_COUNT), text, x, 1, 0, 0);
 }
 
+// Writes `value` into `dest`, right aligned to `digits`, red if the nature raises the stat
+// `stat` (STAT_*) and blue if it lowers it. STAT_HP is never coloured.
+static void BufferStatValue(u8 *dest, u32 stat, u32 value, u32 digits)
+{
+    s32 effect = stat == STAT_HP ? 0 : gNatureStatTable[sMonSummaryScreen->summary.nature][stat - 1];
+
+    if (effect > 0)
+        dest = StringCopy(dest, sStatColorRaised);
+    else if (effect < 0)
+        dest = StringCopy(dest, sStatColorLowered);
+    dest = ConvertIntToDecimalStringN(dest, value, STR_CONV_MODE_RIGHT_ALIGN, digits);
+    if (effect != 0)
+        StringCopy(dest, sStatColorNormal);
+}
+
+// The value shown for `stat` in the current view; `stats` is the Pokemon's actual stat.
+static u32 GetStatViewValue(u32 stat, u32 value)
+{
+    if (sMonSummaryScreen->statView == STAT_VIEW_IVS)
+        return sMonSummaryScreen->summary.ivs[stat];
+    if (sMonSummaryScreen->statView == STAT_VIEW_EVS)
+        return sMonSummaryScreen->summary.evs[stat];
+    return value;
+}
+
 static void BufferLeftColumnStats(void)
 {
-    u8 *currentHPString = Alloc(8);
-    u8 *maxHPString = Alloc(8);
-    u8 *attackString = Alloc(8);
-    u8 *defenseString = Alloc(8);
+    u8 *currentHPString = Alloc(16);
+    u8 *maxHPString = Alloc(16);
+    u8 *attackString = Alloc(16);
+    u8 *defenseString = Alloc(16);
+    bool32 plain = sMonSummaryScreen->statView == STAT_VIEW_STATS;
 
-    ConvertIntToDecimalStringN(currentHPString, sMonSummaryScreen->summary.currentHP, STR_CONV_MODE_RIGHT_ALIGN, 3);
+    if (plain)
+        ConvertIntToDecimalStringN(currentHPString, sMonSummaryScreen->summary.currentHP, STR_CONV_MODE_RIGHT_ALIGN, 3);
+    else
+        ConvertIntToDecimalStringN(currentHPString, GetStatViewValue(STAT_HP, 0), STR_CONV_MODE_RIGHT_ALIGN, 7);
     ConvertIntToDecimalStringN(maxHPString, sMonSummaryScreen->summary.maxHP, STR_CONV_MODE_RIGHT_ALIGN, 3);
-    ConvertIntToDecimalStringN(attackString, sMonSummaryScreen->summary.atk, STR_CONV_MODE_RIGHT_ALIGN, 7);
-    ConvertIntToDecimalStringN(defenseString, sMonSummaryScreen->summary.def, STR_CONV_MODE_RIGHT_ALIGN, 7);
+    BufferStatValue(attackString, STAT_ATK, GetStatViewValue(STAT_ATK, sMonSummaryScreen->summary.atk), 7);
+    BufferStatValue(defenseString, STAT_DEF, GetStatViewValue(STAT_DEF, sMonSummaryScreen->summary.def), 7);
 
     DynamicPlaceholderTextUtil_Reset();
     DynamicPlaceholderTextUtil_SetPlaceholderPtr(0, currentHPString);
     DynamicPlaceholderTextUtil_SetPlaceholderPtr(1, maxHPString);
     DynamicPlaceholderTextUtil_SetPlaceholderPtr(2, attackString);
     DynamicPlaceholderTextUtil_SetPlaceholderPtr(3, defenseString);
-    DynamicPlaceholderTextUtil_ExpandPlaceholders(gStringVar4, sStatsLeftColumnLayout);
+    DynamicPlaceholderTextUtil_ExpandPlaceholders(gStringVar4, plain ? sStatsLeftColumnLayout : sStatsIvEvLayout);
 
     Free(currentHPString);
     Free(maxHPString);
@@ -3420,9 +3480,9 @@ static void PrintLeftColumnStats(void)
 
 static void BufferRightColumnStats(void)
 {
-    ConvertIntToDecimalStringN(gStringVar1, sMonSummaryScreen->summary.spatk, STR_CONV_MODE_RIGHT_ALIGN, 3);
-    ConvertIntToDecimalStringN(gStringVar2, sMonSummaryScreen->summary.spdef, STR_CONV_MODE_RIGHT_ALIGN, 3);
-    ConvertIntToDecimalStringN(gStringVar3, sMonSummaryScreen->summary.speed, STR_CONV_MODE_RIGHT_ALIGN, 3);
+    BufferStatValue(gStringVar1, STAT_SPATK, GetStatViewValue(STAT_SPATK, sMonSummaryScreen->summary.spatk), 3);
+    BufferStatValue(gStringVar2, STAT_SPDEF, GetStatViewValue(STAT_SPDEF, sMonSummaryScreen->summary.spdef), 3);
+    BufferStatValue(gStringVar3, STAT_SPEED, GetStatViewValue(STAT_SPEED, sMonSummaryScreen->summary.speed), 3);
 
     DynamicPlaceholderTextUtil_Reset();
     DynamicPlaceholderTextUtil_SetPlaceholderPtr(0, gStringVar1);
@@ -3434,6 +3494,24 @@ static void BufferRightColumnStats(void)
 static void PrintRightColumnStats(void)
 {
     PrintTextOnWindow(AddWindowFromTemplateList(sPageSkillsTemplate, PSS_DATA_WINDOW_SKILLS_STATS_RIGHT), gStringVar4, 2, 1, 0, 0);
+}
+
+// Project Ditto: A on the skills page: stats, then IVs, then EVs.
+static void CycleStatView(void)
+{
+    static const u8 sWindows[] = {PSS_DATA_WINDOW_SKILLS_RIBBON_COUNT, PSS_DATA_WINDOW_SKILLS_STATS_LEFT, PSS_DATA_WINDOW_SKILLS_STATS_RIGHT};
+    u32 i;
+
+    sMonSummaryScreen->statView = (sMonSummaryScreen->statView + 1) % STAT_VIEW_COUNT;
+    for (i = 0; i < ARRAY_COUNT(sWindows); i++)
+        FillWindowPixelBuffer(AddWindowFromTemplateList(sPageSkillsTemplate, sWindows[i]), PIXEL_FILL(0));
+    PrintRibbonCount();
+    BufferLeftColumnStats();
+    PrintLeftColumnStats();
+    BufferRightColumnStats();
+    PrintRightColumnStats();
+    for (i = 0; i < ARRAY_COUNT(sWindows); i++)
+        CopyWindowToVram(AddWindowFromTemplateList(sPageSkillsTemplate, sWindows[i]), COPYWIN_GFX);
 }
 
 static void PrintExpPointsNextLevel(void)

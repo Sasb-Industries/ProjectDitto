@@ -2,6 +2,7 @@
 -- west through the gap in the rocks onto Route21_TidalIsle, land, and enter the cave.
 test(function()
     newgame()
+    giveitem(C.ITEM_HM03)
     givemon(C.SPECIES_LAPRAS, 40, C.MOVE_SURF)
     repel() -- Route 21's wild Pokemon are levels 28-31
     setflag(C.FLAG_BADGE05_GET)

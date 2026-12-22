@@ -1,9 +1,10 @@
 -- FireRed's field obstacles as Emerald objects: the cut tree in south Viridian City falls
--- to Cut and grows back after leaving; the boulder in the Fuchsia warden's house moves
+-- to Cut and stays gone after leaving; the boulder in the Fuchsia warden's house moves
 -- with Strength.
 test(function()
     newgame()
     setflag(C.FLAG_SYS_POKEMON_GET)
+    giveitem(C.ITEM_HM01); giveitem(C.ITEM_HM04)
     givemon(C.SPECIES_TROPIUS, 50, C.MOVE_CUT, C.MOVE_STRENGTH)
     setflag(C.FLAG_BADGE01_GET); setflag(C.FLAG_BADGE_KANTO_5_GET)
 
@@ -18,7 +19,7 @@ test(function()
     expect(step(KEY.UP) and at(C.MAP_VIRIDIAN_CITY, 11, 24), "and walked through (" .. where() .. ")")
     warp(C.MAP_VIRIDIAN_CITY_POKEMON_CENTER_1F, 7, 6)
     warp(C.MAP_VIRIDIAN_CITY, 11, 27); wait(30)
-    expect(keObjectAt(11, 24) ~= nil, "the tree grows back after leaving the city")
+    expect(keObjectAt(11, 24) == nil, "the cut tree stays gone after leaving the city")
 
     -- Strength: the boulder at (11,6), pushed west from (12,6).
     warp(C.MAP_FUCHSIA_CITY_WARDENS_HOUSE, 12, 7)

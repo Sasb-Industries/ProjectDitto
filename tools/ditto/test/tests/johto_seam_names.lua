@@ -3,6 +3,7 @@
 test(function()
     newgame()
     givemon(C.SPECIES_GYARADOS, 50, C.MOVE_SURF)
+    giveitem(C.ITEM_HM03) -- a field move needs its HM in the bag
     setflag(C.FLAG_BADGE05_GET)
 
     warp(C.MAP_NEW_BARK_TOWN, 17, 7)

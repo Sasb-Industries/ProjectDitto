@@ -7,6 +7,7 @@ function ja3bReady()
     setflag(C.FLAG_SYS_POKEMON_GET)
     givemon(C.SPECIES_MEWTWO, 100, C.MOVE_SWIFT, C.MOVE_PSYCHIC)
     givemon(C.SPECIES_BLISSEY, 100, C.MOVE_SURF, C.MOVE_CUT)
+    giveitem(C.ITEM_HM01); giveitem(C.ITEM_HM03) -- a field move needs its HM in the bag
     kclkSet(1, 12)
 end
 

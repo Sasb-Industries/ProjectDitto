@@ -17,6 +17,7 @@ function ja5Ready()
     setflag(C.FLAG_SYS_POKEMON_GET)
     ja5Lead()
     givemon(C.SPECIES_BLISSEY, 100, C.MOVE_SURF, C.MOVE_CUT, C.MOVE_STRENGTH, C.MOVE_FLASH)
+    giveitem(C.ITEM_HM01); giveitem(C.ITEM_HM03); giveitem(C.ITEM_HM04); giveitem(C.ITEM_HM05) -- a field move needs its HM in the bag
     kjtBeatAll()
     clearflag(ktrFlag(kjtId("TRAINER_JOHTO_JASMINE1")))
     clearflag(ktrFlag(kjtId("TRAINER_JOHTO_CHUCK1")))

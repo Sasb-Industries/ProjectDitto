@@ -2,6 +2,7 @@
 test(function()
     newgame()
     givemon(C.SPECIES_FARFETCHD, 100, C.MOVE_CUT, C.MOVE_FLY)
+    giveitem(C.ITEM_HM01); giveitem(C.ITEM_HM02) -- a field move needs its HM in the bag
 
     -- Ilex Forest cut tree at (8,25), approached from (8,26).
     warp(C.MAP_ILEX_FOREST, 8, 26)
@@ -22,7 +23,7 @@ test(function()
     warp(C.MAP_AZALEA_TOWN, 15, 10)
     warp(C.MAP_ILEX_FOREST, 8, 26)
     face(KEY.UP)
-    expect(not step(KEY.UP), "the tree grows back after leaving the forest")
+    expect(step(KEY.UP), "the cut tree stays gone after leaving the forest")
 
     -- Route 29 headbutt tree at (19,2), from (19,3). First with nobody who knows Headbutt.
     warp(C.MAP_ROUTE_29, 19, 3)

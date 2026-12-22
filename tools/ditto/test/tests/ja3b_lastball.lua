@@ -14,6 +14,8 @@ test(function()
     for i = 5, 27 do emu:write8(sym("gBagPosition") + i, 0) end
     press(KEY.RIGHT, 1, 20); hold(KEY.A, 4); wait(90); press(KEY.RIGHT, 1, 24)
     hold(KEY.A, 4); wait(40); hold(KEY.A, 4); wait(500); shot("ja3b_lastball")
+    -- whether the ball holds depends on the RNG; after a miss, running ends the battle
+    if kitmWaitBattleMenu() then ja9Run() end
     local seen = ja3bFinish()
     expect(seen:find("Contest is over", 1, true) ~= nil, "announced over")
     expect(var(C.VAR_JOHTO_BUG_CONTEST_PHASE) == 0 and ja3bBalls() == 0 and ja3bPartyCount() >= 2, "cleared")

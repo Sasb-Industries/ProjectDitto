@@ -14,6 +14,7 @@ end
 test(function()
     newgame()
     -- fast enough to always escape; knows Surf for the water half
+    giveitem(C.ITEM_HM03)
     givemon(C.SPECIES_LAPRAS, 100, C.MOVE_SURF)
     setflag(C.FLAG_BADGE05_GET)
 

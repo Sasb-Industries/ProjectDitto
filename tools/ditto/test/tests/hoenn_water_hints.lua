@@ -4,6 +4,7 @@ test(function()
     newgame()
     givemon(C.SPECIES_GYARADOS, 50, C.MOVE_SURF, C.MOVE_WATERFALL, C.MOVE_DIVE)
     repel()
+    giveitem(C.ITEM_HM03); giveitem(C.ITEM_HM07); giveitem(C.ITEM_HM08)
 
     -- Dewford's pier: Mr. Briney stands at (12,9) beside his boat; water east of (13,9).
     -- A new game hides him there, so show him.
@@ -20,10 +21,10 @@ test(function()
     expect(inscript("DewfordTown_EventScript_ReturnToPetalburgPrompt"), "Mr. Briney, beside the water, still talks")
     dismiss()
 
-    -- The badge but no Pokemon that knows Surf: still the hint.
+    -- The badge but no Pokemon that can learn Surf: still the hint.
     setflag(C.FLAG_BADGE05_GET)
     clearparty()
-    givemon(C.SPECIES_RHYDON, 50)
+    givemon(C.SPECIES_SCYTHER, 50)
     face(KEY.RIGHT); interact()
     expect(inscript("EventScript_CannotUseSurf"), "with the badge but no Surf user, the Surf hint shows")
     dismiss()

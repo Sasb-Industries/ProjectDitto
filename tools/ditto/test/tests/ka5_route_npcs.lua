@@ -32,12 +32,12 @@ test(function()
 
     -- TM27 girl
     warp(C.MAP_ROUTE12_NORTH_ENTRANCE_2F, 6, 7)
-    talkto(7, 5)
+    kqolTalkWanderer(7, 5)
     wait(100)
     dismiss(200)
     shot("ka5_tm27")
     expect(ka5Count(C.ITEM_TM27) == 1 and flag(C.FLAG_KANTO_GOT_TM27), "tm27: given once")
-    interact(); expect(dismiss() > 0 and ka5Count(C.ITEM_TM27) == 1, "tm27: a second talk only explains")
+    kqolTalkWanderer(7, 5); expect(dismiss() > 0 and ka5Count(C.ITEM_TM27) == 1, "tm27: a second talk only explains")
 
     -- Route 15 aide: 50 caught needed
     warp(C.MAP_ROUTE15_WEST_ENTRANCE_2F, 6, 7)

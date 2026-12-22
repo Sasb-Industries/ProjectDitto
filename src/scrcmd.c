@@ -11,6 +11,7 @@
 #include "decoration.h"
 #include "decoration_inventory.h"
 #include "ditto_bag.h"
+#include "ditto_field_moves.h"
 #include "event_data.h"
 #include "field_door.h"
 #include "field_effect.h"
@@ -1715,6 +1716,14 @@ bool8 ScrCmd_checkpartymove(struct ScriptContext *ctx)
     u16 move = ScriptReadHalfword(ctx);
 
     gSpecialVar_Result = PARTY_SIZE;
+    // Project Ditto: HM field moves need the HM and badge, not a Pokemon that carries the move.
+    if (DittoIsHmFieldMove(move))
+    {
+        gSpecialVar_Result = DittoFindHmUser(move);
+        if (gSpecialVar_Result != PARTY_SIZE)
+            gSpecialVar_0x8004 = GetMonData(&gPlayerParty[gSpecialVar_Result], MON_DATA_SPECIES, NULL);
+        return FALSE;
+    }
     for (i = 0; i < PARTY_SIZE; i++)
     {
         u16 species = GetMonData(&gPlayerParty[i], MON_DATA_SPECIES, NULL);

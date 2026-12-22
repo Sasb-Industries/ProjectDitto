@@ -2172,6 +2172,10 @@ static void Cmd_waitmessage(void)
         else
         {
             u16 toWait = T2_READ_16(gBattlescriptCurrInstr + 1);
+            // Project Ditto: battle messages stay half as long. Link and recorded battles
+            // keep Gen 3's timing.
+            if (!(gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED)))
+                toWait /= 2;
             if (++gPauseCounterBattle >= toWait)
             {
                 gPauseCounterBattle = 0;

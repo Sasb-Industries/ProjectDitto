@@ -7,6 +7,7 @@ function kmapRoot() return (OUT:gsub("/build/ditto%-test/*$", "")) end
 function kmapFlyKit()
     setflag(C.FLAG_SYS_POKEMON_GET)
     givemon(C.SPECIES_PIDGEOT, 40, C.MOVE_FLY)
+    giveitem(C.ITEM_HM02) -- a field move needs its HM in the bag
     giveitem(C.ITEM_HM02)
     setflag(C.FLAG_BADGE_KANTO_3_GET)
 end
