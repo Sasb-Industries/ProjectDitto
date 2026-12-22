@@ -1,6 +1,5 @@
 -- Fuchsia City's buildings: the Good Rod brother (and his Net Ball substitute), the Move
--- Deleter, the Safari Zone entrance (welcome stub, info attendant, an open way through
--- to the Safari Zone) and the Secret House attendant (HM03, or PP Ups if Surf is owned).
+-- Deleter, the Safari Zone's info attendant (the Safari game itself: tests/ksaf_*) and the Secret House attendant (HM03, or PP Ups if Surf is owned).
 test(function()
     newgame()
     ka5FastText()
@@ -39,16 +38,6 @@ test(function()
     dismiss(100)
     expect(hascontrol(), "deleter: backing out of the party menu ends cleanly (" .. where() .. ")")
 
-    -- Safari entrance: the welcome stub fires once at the counter, then the way north is open
-    warp(C.MAP_FUCHSIA_CITY_SAFARI_ZONE_ENTRANCE, 4, 5)
-    expect(walk(KEY.UP, 2) >= 1, "safari: walked up to the counter")
-    wait(60)
-    shot("ka5_safari_welcome")
-    dismiss(100)
-    expect(hascontrol() and var(C.VAR_TEMP_1) == 1, "safari: the welcome stub ran and set its once-only var")
-    expect(go(4, 2) or true, "safari: moved on")
-    expect(pushwarp(KEY.UP) and at(C.MAP_SAFARI_ZONE_CENTER), "safari: the north door leads into the Safari Zone (" .. where() .. ")")
-    shot("ka5_safari_center")
     -- info attendant (1,6): first-time YES
     warp(C.MAP_FUCHSIA_CITY_SAFARI_ZONE_ENTRANCE, 2, 6)
     face(KEY.LEFT); interact()

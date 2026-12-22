@@ -39,6 +39,7 @@
 #include "random.h"
 #include "roamer.h"
 #include "safari_zone.h"
+#include "ditto_safari.h"
 #include "scanline_effect.h"
 #include "sound.h"
 #include "sprite.h"
@@ -2755,6 +2756,12 @@ static void BattleStartClearSetData(void)
     gBattleStruct->safariPkblThrowCounter = 0;
     *(&gBattleStruct->safariCatchFactor) = gSpeciesInfo[GetMonData(&gEnemyParty[0], MON_DATA_SPECIES)].catchRate * 100 / 1275;
     gBattleStruct->safariEscapeFactor = 3;
+    if (IsDittoKantoSafari())
+    {
+        gBattleStruct->safariEscapeFactor = DittoSafariFleeRate(GetMonData(&gEnemyParty[0], MON_DATA_SPECIES)) * 100 / 1275;
+        if (gBattleStruct->safariEscapeFactor <= 1)
+            gBattleStruct->safariEscapeFactor = 2;
+    }
     gBattleStruct->wildVictorySong = 0;
     gBattleStruct->moneyMultiplier = 1;
 
@@ -3929,6 +3936,8 @@ static void HandleTurnActionSelectionState(void)
                     }
                     break;
                 case B_ACTION_SAFARI_POKEBLOCK:
+                    if (IsDittoKantoSafari()) // BAIT: nothing to choose
+                        break;
                     BtlController_EmitChooseItem(B_COMM_TO_CONTROLLER, gBattleStruct->battlerPartyOrders[gActiveBattler]);
                     MarkBattlerForControllerExec(gActiveBattler);
                     break;
@@ -4063,7 +4072,7 @@ static void HandleTurnActionSelectionState(void)
                     gBattleCommunication[gActiveBattler]++;
                     break;
                 case B_ACTION_SAFARI_POKEBLOCK:
-                    if ((gBattleBufferB[gActiveBattler][1] | (gBattleBufferB[gActiveBattler][2] << 8)) != 0)
+                    if (IsDittoKantoSafari() || (gBattleBufferB[gActiveBattler][1] | (gBattleBufferB[gActiveBattler][2] << 8)) != 0)
                         gBattleCommunication[gActiveBattler]++;
                     else
                         gBattleCommunication[gActiveBattler] = STATE_BEFORE_ACTION_CHOSEN;
