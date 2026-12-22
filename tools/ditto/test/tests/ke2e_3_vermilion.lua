@@ -10,8 +10,13 @@ end
 -- presses A on trash can n, from whichever side is free (below it, else beside it)
 local function pressCan(n)
     local x, y = canXY(n)
-    expect(ke2eTalk(x, y), "pressed trash can " .. n .. " (" .. where() .. ")")
-    wait(30)
+    -- the cans are random, so the way to one may cross a gym trainer's sight: fight, then press it
+    for _ = 1, 4 do
+        expect(ke2eTalk(x, y), "pressed trash can " .. n .. " (" .. where() .. ")")
+        wait(30)
+        if keMessage():find("electric lock") then return end
+        ke2eAdvance()
+    end
 end
 
 test(function()
