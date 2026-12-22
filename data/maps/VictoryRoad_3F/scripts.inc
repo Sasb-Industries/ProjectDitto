@@ -1,10 +1,38 @@
+@ Project Ditto: FireRed's boulder switches. A Strength boulder pushed onto a switch (the coord
+@ events with value 99, run by DittoBoulderCheckSwitch) lifts a rock barrier until Route 23 is entered
+@ again. FireRed's state vars are flags here.
+VictoryRoad_3F_MapScripts::
+	map_script MAP_SCRIPT_ON_LOAD, VictoryRoad_3F_OnLoad
+	.byte 0
+
+VictoryRoad_3F_OnLoad::
+	call_if_unset FLAG_KANTO_STORY_VR_SWITCH_3F, VictoryRoad_3F_EventScript_SetBarrier
+	end
+
+VictoryRoad_3F_EventScript_FloorSwitch::
+	lockall
+	goto_if_set FLAG_KANTO_STORY_VR_SWITCH_3F, VictoryRoad_3F_EventScript_SwitchPressed
+	setmetatile 12, 12, 0x2D1, 0 @ FireRed's METATILE_Cave_Floor_Ledge_Top
+	setmetatile 12, 13, 0x2E1, 0 @ ..._Bottom
+	playse SE_ICE_BREAK
+	special DrawWholeMapView
+	waitse
+	copyobjectxytoperm LOCALID_VICTORY_ROAD_3F_BOULDER1
+	copyobjectxytoperm LOCALID_VICTORY_ROAD_3F_BOULDER2
+	setflag FLAG_KANTO_STORY_VR_SWITCH_3F
+VictoryRoad_3F_EventScript_SwitchPressed::
+	releaseall
+	end
+
+VictoryRoad_3F_EventScript_SetBarrier::
+	setmetatile 12, 12, 0x307, 1 @ FireRed's METATILE_Cave_RockBarrier_Top
+	setmetatile 12, 13, 0x317, 1 @ ..._Bottom
+	return
+
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for VictoryRoad_3F, translated by tools/ditto/import_frlg_events.py.
 @ FireRed map scripts not ported (story state): MAP_SCRIPT_ON_LOAD VictoryRoad_3F_OnLoad
 @ FireRed trigger not placed: (7, 7) VAR_MAP_SCENE_VICTORY_ROAD_3F == 99 -> VictoryRoad_3F_EventScript_FloorSwitch
-
-VictoryRoad_3F_MapScripts::
-	.byte 0
 
 VictoryRoad_3F_EventScript_George::
 	trainerbattle_single TRAINER_KANTO_COOLTRAINER_GEORGE, VictoryRoad_3F_Text_GeorgeIntro, VictoryRoad_3F_Text_GeorgeDefeat

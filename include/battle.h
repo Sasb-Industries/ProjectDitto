@@ -240,7 +240,6 @@ struct BattleResults
     u8 numRevivesUsed;        // 0x4
     u8 playerMonWasDamaged:1; // 0x5
     u8 usedMasterBall:1;      // 0x5
-    u8 caughtMonBall:4;       // 0x5
     u8 shinyWildMon:1;        // 0x5
     u16 playerMon1Species;    // 0x6
     u8 playerMon1Name[POKEMON_NAME_LENGTH + 1];    // 0x8
@@ -254,7 +253,8 @@ struct BattleResults
     u16 caughtMonSpecies;     // 0x28
     u8 caughtMonNick[POKEMON_NAME_LENGTH + 1];     // 0x2A
     u8 filler35;           // 0x35
-    u8 catchAttempts[POKEBALL_COUNT - 1];     // 0x36 Doesn't include Master ball
+    u8 catchAttempts[EMERALD_BALL_COUNT - 1];     // 0x36 Doesn't include Master ball
+    u16 caughtMonBall;       // Project Ditto: Kurt's ball ids do not fit in 4 bits
 };
 
 struct BattleTv_Side

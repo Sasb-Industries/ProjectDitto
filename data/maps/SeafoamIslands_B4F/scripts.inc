@@ -14,9 +14,14 @@ SeafoamIslands_B4F_MapScripts::
 	.byte 0
 
 SeafoamIslands_B4F_OnTransition::
+	call_if_unset FLAG_KANTO_STORY_FOUGHT_ARTICUNO, SeafoamIslands_B4F_EventScript_ShowArticuno
 	call_if_unset FLAG_KANTO_STORY_STOPPED_SEAFOAM_B4F_CURRENT, SeafoamIslands_B4F_EventScript_CheckStoppedCurrent
 	call_if_set FLAG_KANTO_STORY_STOPPED_SEAFOAM_B4F_CURRENT, SeafoamIslands_B4F_EventScript_SetNoCurrentLayout
 	end
+
+SeafoamIslands_B4F_EventScript_ShowArticuno::
+	clearflag FLAG_KANTO_HIDE_ARTICUNO
+	return
 
 SeafoamIslands_B4F_EventScript_CheckStoppedCurrent::
 	setvar NUM_BOULDERS_PRESENT, 0
@@ -153,17 +158,51 @@ SeafoamIslands_B4F_Movement_WalkUp::
 	walk_up
 	step_end
 
+@ Project Ditto: ARTICUNO, from FireRed, on the ice ledge above the water, reached with ROCK CLIMB
+@ (tools/ditto/map_overrides.py and src/data/ditto_rock_climb_spots.h). A legendary's level is FireRed's
+@ 50 or the area band's top + 5, whichever is higher (kanto_scripting.md): 55. Gone once beaten or caught;
+@ run from, it is back the next time you come.
+SeafoamIslands_B4F_EventScript_Articuno::
+	lock
+	faceplayer
+	seteventmon SPECIES_ARTICUNO, 55
+	waitse
+	playmoncry SPECIES_ARTICUNO, CRY_MODE_ENCOUNTER
+	message SeafoamIslands_B4F_Text_Gyaoo
+	waitmessage
+	waitmoncry
+	delay 10
+	playbgm MUS_RG_ENCOUNTER_GYM_LEADER, FALSE
+	waitbuttonpress
+	special BattleSetup_StartLegendaryBattle
+	waitstate
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_RAN, SeafoamIslands_B4F_EventScript_Articuno_Ran
+	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, SeafoamIslands_B4F_EventScript_Articuno_Ran
+	setflag FLAG_KANTO_STORY_FOUGHT_ARTICUNO
+	setflag FLAG_KANTO_HIDE_ARTICUNO
+	goto_if_eq VAR_RESULT, B_OUTCOME_WON, SeafoamIslands_B4F_EventScript_Articuno_Won
+	removeobject VAR_LAST_TALKED
+	release
+	end
+
+SeafoamIslands_B4F_EventScript_Articuno_Won::
+	goto Common_EventScript_RemoveStaticPokemon
+
+SeafoamIslands_B4F_EventScript_Articuno_Ran::
+	setvar VAR_0x8004, SPECIES_ARTICUNO
+	setflag FLAG_KANTO_HIDE_ARTICUNO
+	goto Common_EventScript_LegendaryFlewAway
+
+SeafoamIslands_B4F_Text_Gyaoo:
+	.string "Gyaoo!$"
+
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for SeafoamIslands_B4F, translated by tools/ditto/import_frlg_events.py.
 @ FireRed map scripts not ported (story state): MAP_SCRIPT_ON_TRANSITION SeafoamIslands_B4F_OnTransition; MAP_SCRIPT_ON_RESUME SeafoamIslands_B4F_OnResume; MAP_SCRIPT_ON_LOAD SeafoamIslands_B4F_OnLoad; MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE SeafoamIslands_B4F_OnWarp; MAP_SCRIPT_ON_FRAME_TABLE SeafoamIslands_B4F_OnFrame
 @ FireRed trigger not placed: (26, 19) VAR_MAP_SCENE_SEAFOAM_ISLANDS_B4F == 0 -> SeafoamIslands_B4F_EventScript_UpwardCurrent
 @ FireRed trigger not placed: (27, 19) VAR_MAP_SCENE_SEAFOAM_ISLANDS_B4F == 0 -> SeafoamIslands_B4F_EventScript_UpwardCurrent
 @ FireRed trigger not placed: (28, 19) VAR_MAP_SCENE_SEAFOAM_ISLANDS_B4F == 0 -> SeafoamIslands_B4F_EventScript_UpwardCurrent
-
-@ Project Ditto placeholder: needs hand script (static encounter: setwildbattle; FireRed SeafoamIslands_B4F_EventScript_Articuno)
-SeafoamIslands_B4F_EventScript_Articuno::
-	msgbox SeafoamIslands_B4F_Text_Gyaoo_Placeholder, MSGBOX_NPC
-	end
 
 SeafoamIslands_B4F_EventScript_ItemUltraBall::
 	finditem ITEM_ULTRA_BALL
@@ -176,9 +215,6 @@ SeafoamIslands_B4F_EventScript_FastCurrentSign::
 SeafoamIslands_B4F_EventScript_BoulderHintSign::
 	msgbox SeafoamIslands_B4F_Text_BouldersMightChangeWaterFlow, MSGBOX_SIGN
 	end
-
-SeafoamIslands_B4F_Text_Gyaoo_Placeholder:
-	.string "Gyaoo!$"
 
 SeafoamIslands_B4F_Text_DangerFastCurrent:
 	.string "DANGER\n"

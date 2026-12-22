@@ -422,6 +422,28 @@ static const struct FlyDest *GetFlyDestForMapSec(mapsec_u16_t mapSecId)
     return NULL;
 }
 
+u8 DittoGetNumRegionMaps(void)
+{
+    return NUM_REGIONMAPS;
+}
+
+void DittoGetRegionMapPicture(u8 regionType, const u32 **gfx, const u32 **tilemap, const u16 **pal)
+{
+    *gfx = sRegionDefs[regionType].gfx;
+    *tilemap = sRegionDefs[regionType].tilemap;
+    *pal = sRegionDefs[regionType].pal;
+}
+
+bool32 DittoGetRegionMapBox(u8 regionType, mapsec_u16_t mapSecId, u16 *x, u16 *y, u16 *width, u16 *height)
+{
+    sRegionMapType = regionType;
+    if (!GetMapSecBox(mapSecId, x, y, width, height))
+        return FALSE;
+    *x += sRegionDef->xMin;
+    *y += sRegionDef->yMin;
+    return TRUE;
+}
+
 // Marks a town as visited (and so a Fly destination) when its map loads. Emerald does this in
 // each town's OnTransition script; here one table does it for Kanto and Johto, so the maps'
 // generated scripts need no edits. Called from RunOnTransitionMapScript.
@@ -884,10 +906,12 @@ void InitRegionMapData(struct RegionMap *regionMap, const struct BgTemplate *tem
     }
 }
 
-void ShowRegionMapForPokedexAreaScreen(struct RegionMap *regionMap)
+void ShowRegionMapForPokedexAreaScreen(struct RegionMap *regionMap, u8 regionType, bool8 playerIsThere)
 {
     sRegionMap = regionMap;
-    sRegionMapType = REGIONMAP_HOENN; // the Pokedex area screen has only Hoenn's picture
+    sRegionMapType = regionType;
+    if (!playerIsThere)
+        return;
     InitMapBasedOnPlayerLocation();
     sRegionMap->playerIconSpritePosX = sRegionMap->cursorPosX;
     sRegionMap->playerIconSpritePosY = sRegionMap->cursorPosY;

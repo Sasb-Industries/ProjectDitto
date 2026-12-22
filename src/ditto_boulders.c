@@ -46,6 +46,8 @@ static const struct BoulderHole sBoulderHoles[] =
     { MAP_SEAFOAM_ISLANDS_B3F,  6, 17, FLAG_KANTO_HIDE_SEAFOAM_B4F_BOULDER_1 },
     { MAP_SEAFOAM_ISLANDS_B4F,  8, 18, 0 },
     { MAP_SEAFOAM_ISLANDS_B4F,  9, 18, 0 },
+    // Victory Road 3F's boulder falls onto the 2F switch room.
+    { MAP_VICTORY_ROAD_3F, 33, 18, FLAG_KANTO_HIDE_VICTORY_ROAD_2F_BOULDER },
 };
 
 // Johto's holes (Crystal's stone tables): each boulder falls only through its own hole. The
@@ -115,7 +117,8 @@ static bool8 IsHole(s16 x, s16 y)
     for (i = 0; i < gMapHeader.events->warpCount; i++)
     {
         if (warps[i].x == x - MAP_OFFSET && warps[i].y == y - MAP_OFFSET)
-            return warps[i].mapGroup == MAP_GROUP(MAP_SEAFOAM_ISLANDS_1F) && warps[i].mapNum != MAP_NUM(MAP_ROUTE20);
+            return (warps[i].mapGroup == MAP_GROUP(MAP_SEAFOAM_ISLANDS_1F) && warps[i].mapNum != MAP_NUM(MAP_ROUTE20))
+                || (warps[i].mapGroup == MAP_GROUP(MAP_VICTORY_ROAD_2F) && warps[i].mapNum == MAP_NUM(MAP_VICTORY_ROAD_2F));
     }
     return FALSE;
 }

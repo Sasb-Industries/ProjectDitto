@@ -3,6 +3,7 @@
 #include "menu.h"
 #include "bg.h"
 #include "malloc.h"
+#include "decompress.h"
 #include "palette.h"
 #include "pokedex_area_region_map.h"
 
@@ -43,6 +44,24 @@ void LoadPokedexAreaMapGfx(const struct PokedexAreaMapTemplate *template)
     SetBgAttribute(template->bg, BG_ATTR_PALETTEMODE, 1);
     CpuCopy32(sPokedexAreaMap_Pal, &gPlttBufferUnfaded[BG_PLTT_ID(7)], sizeof(sPokedexAreaMap_Pal));
     *sPokedexAreaMapBgNum = template->bg;
+}
+
+// Project Ditto: Kanto's, Johto's and Sevii's pictures are the wall map's affine backgrounds
+// (64x64 one-byte entries, 8bpp tiles, colours at palette 7), so the top-left 32x32 entries
+// make a text background for this screen.
+void DittoLoadPokedexAreaRegion(const u32 *gfx, const u32 *tilemap, const u16 *pal, u16 *buffer)
+{
+    u32 x, y;
+    u8 *affine = Alloc(64 * 64);
+
+    LZ77UnCompWram(tilemap, affine);
+    for (y = 0; y < 32; y++)
+        for (x = 0; x < 32; x++)
+            buffer[y * 32 + x] = affine[y * 64 + x];
+    Free(affine);
+    DecompressAndCopyTileDataToVram(*sPokedexAreaMapBgNum, gfx, 0, 0, 0);
+    LoadBgTilemap(*sPokedexAreaMapBgNum, buffer, 32 * 32 * sizeof(u16), 0);
+    CpuCopy32(pal, &gPlttBufferUnfaded[BG_PLTT_ID(7)], 3 * PLTT_SIZE_4BPP);
 }
 
 bool32 TryShowPokedexAreaMap(void)

@@ -956,7 +956,7 @@ void GabbyAndTyBeforeInterview(void)
 
     if (!gBattleResults.usedMasterBall)
     {
-        for (i = 0; i < POKEBALL_COUNT - 1; i++)
+        for (i = 0; i < EMERALD_BALL_COUNT - 1; i++)
         {
             if (gBattleResults.catchAttempts[i])
             {
@@ -1127,7 +1127,7 @@ void TryPutPokemonTodayOnAir(void)
             sCurTVShowSlot = FindFirstEmptyRecordMixTVShowSlot(gSaveBlock1Ptr->tvShows);
             if (sCurTVShowSlot != -1 && IsRecordMixShowAlreadySpawned(TVSHOW_POKEMON_TODAY_CAUGHT, FALSE) != TRUE)
             {
-                for (i = 0; i < POKEBALL_COUNT - 1; i++)
+                for (i = 0; i < EMERALD_BALL_COUNT - 1; i++)
                     ballsUsed += gBattleResults.catchAttempts[i];
 
                 if (ballsUsed != 0 || gBattleResults.usedMasterBall)
@@ -1143,7 +1143,7 @@ void TryPutPokemonTodayOnAir(void)
                     }
                     else
                     {
-                        for (i = 0; i < POKEBALL_COUNT - 1; i++)
+                        for (i = 0; i < EMERALD_BALL_COUNT - 1; i++)
                             ballsUsed += gBattleResults.catchAttempts[i];
                         if (ballsUsed > 255)
                             ballsUsed = 255;
@@ -1190,7 +1190,7 @@ static void TryPutPokemonTodayFailedOnTheAir(void)
 
     if (!rbernoulli(1, 1))
     {
-        for (i = 0, ballsUsed = 0; i < POKEBALL_COUNT - 1; i++)
+        for (i = 0, ballsUsed = 0; i < EMERALD_BALL_COUNT - 1; i++)
             ballsUsed += gBattleResults.catchAttempts[i];
         if (ballsUsed > 255)
             ballsUsed = 255;
@@ -2131,7 +2131,7 @@ void TryPutBreakingNewsOnAir(void)
         show->breakingNews.kind = TVSHOW_BREAKING_NEWS;
         show->breakingNews.active = FALSE; // NOTE: Show is not active until passed via Record Mix.
         balls = 0;
-        for (i = 0; i < POKEBALL_COUNT - 1; i++)
+        for (i = 0; i < EMERALD_BALL_COUNT - 1; i++)
             balls += gBattleResults.catchAttempts[i];
 
         if (gBattleResults.usedMasterBall)

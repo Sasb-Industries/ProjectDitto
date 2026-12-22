@@ -1,7 +1,7 @@
 -- Each of Kurt's balls (Level, Lure, Moon, Friend, Fast, Heavy, Love) is thrown in a real wild
--- battle, catches the Pokemon, is used up, and the caught Pokemon is stored in a plain Poke
--- Ball (the 4-bit ball field has no room); the Friend Ball sets friendship to 200.
--- Screenshots: kitm_ball_<name>_*.png, and the caught Pokemon's summary screen.
+-- battle, catches the Pokemon, is used up, and the caught Pokemon keeps that ball: its summary
+-- screen and its send-out show it. The Friend Ball sets friendship to 200.
+-- Screenshots: kitm_ball_<name>_*.png.
 test(function()
     newgame()
     for i, b in ipairs(KITM_BALLS) do
@@ -22,23 +22,13 @@ test(function()
         expect(kitmCount("balls", ball) == 0, name .. ": the ball was used up")
         local mon = kitmMon(1)
         expect(mon.species == C.SPECIES_RATTATA, name .. ": the caught Pokemon is a Rattata (" .. mon.species .. ")")
-        expect(mon.ball == C.ITEM_POKE_BALL, name .. ": it is stored in a plain Poke Ball (" .. mon.ball .. ")")
+        expect(mon.ball == ball, name .. ": it keeps its ball (" .. mon.ball .. ")")
         if name == "FRIEND_BALL" then
             expect(mon.friendship == 200, name .. ": friendship is 200 (" .. mon.friendship .. ")")
-            -- The caught Rattata's summary screen shows the stored ball (a Poke Ball).
-            setflag(C.FLAG_SYS_POKEMON_GET)
-            hold(KEY.START, 4); wait(40)
-            hold(KEY.A, 4); wait(120)          -- POKEMON: the party
-            press(KEY.DOWN, 1, 12)
-            hold(KEY.A, 4); wait(30)           -- the Rattata's menu
-            hold(KEY.A, 4); wait(120)          -- SUMMARY
-            shot("kitm_ball_friend_summary")
-            press(KEY.RIGHT, 1, 30)
-            shot("kitm_ball_friend_summary_2")
-            for _ = 1, 9 do hold(KEY.B, 4); wait(50) end
-            clearflag(C.FLAG_SYS_POKEMON_GET)
         else
             expect(mon.friendship ~= 200, name .. ": friendship is not 200 (" .. mon.friendship .. ")")
         end
+        kmenSummary(2, "kitm_ball_" .. name:lower() .. "_summary")
+        kmenSendOut("kitm_ball_" .. name:lower() .. "_sendout")
     end
 end)

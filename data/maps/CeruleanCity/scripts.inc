@@ -6,6 +6,7 @@ CeruleanCity_MapScripts::
 
 CeruleanCity_OnTransition::
 	call_if_unset FLAG_KANTO_GOT_SS_TICKET, CeruleanCity_EventScript_BlockExits
+	call CeruleanCity_EventScript_CheckCaveGuard
 	end
 
 @ Until Bill's S.S. TICKET: the policeman stands in front of the robbed house, and the
@@ -411,6 +412,16 @@ CeruleanCity_Text_SlowbroTurnedAway:
 
 CeruleanCity_Text_SlowbroIgnoredOrders:
 	.string "SLOWBRO ignored orders…$"
+
+@ Project Ditto: CERULEAN CAVE opens after the INDIGO league, the SEVII quest and ARTICUNO (route.md).
+@ The SEVII quest is not built, so nothing sets FLAG_KANTO_STORY_SEVII_QUEST_DONE yet: set it where
+@ that quest ends. FireRed's guard on (1, 13) steps aside once all three hold.
+CeruleanCity_EventScript_CheckCaveGuard::
+	goto_if_unset FLAG_DITTO_INDIGO_CLEARED, Common_EventScript_NopReturn
+	goto_if_unset FLAG_KANTO_STORY_SEVII_QUEST_DONE, Common_EventScript_NopReturn
+	goto_if_unset FLAG_KANTO_STORY_FOUGHT_ARTICUNO, Common_EventScript_NopReturn
+	setflag FLAG_KANTO_HIDE_CERULEAN_CAVE_GUARD
+	return
 
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for CeruleanCity, translated by tools/ditto/import_frlg_events.py.
