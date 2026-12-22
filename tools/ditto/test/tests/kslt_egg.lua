@@ -1,0 +1,15 @@
+-- The Water Labyrinth: a Togepi egg only for a lead at full friendship, once.
+test(function()
+    ksltReady()
+    warp(C.MAP_FIVE_ISLAND_WATER_LABYRINTH, 14, 12)
+    face(KEY.UP); interact(); ksltPlay()
+    expect(not flag(C.FLAG_KANTO_GOT_TOGEPI_EGG), "no egg at low friendship")
+    -- full friendship: boost the lead with the party-data byte via a fresh, loved Pokemon
+    ksltFriend()
+    face(KEY.UP); interact(); wait(60); shot("kslt_egg_offer")
+    expect(ksltPlay(), "egg given")
+    expect(flag(C.FLAG_KANTO_GOT_TOGEPI_EGG), "flag set")
+    expect(emu:read8(sym("gPlayerPartyCount")) == 2, "party has two")
+    face(KEY.UP); interact(); ksltPlay()
+    expect(emu:read8(sym("gPlayerPartyCount")) == 2, "only once")
+end)

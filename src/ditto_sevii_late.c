@@ -9,6 +9,7 @@
 #include "random.h"
 #include "script.h"
 #include "string_util.h"
+#include "wild_encounter.h"
 #include "ditto_sevii_late.h"
 #include "constants/items.h"
 #include "constants/maps.h"
@@ -124,4 +125,38 @@ bool8 DittoCanCutDottedDoor(void)
 void FieldCallback_DittoCutDottedDoor(void)
 {
     ScriptContext_SetupScript(EventScript_DittoCutDottedDoor);
+}
+
+// ---- Unown: FireRed's letters for each chamber's twelve grass slots (its sUnownLetterSlots) ----
+
+// The letter for a wild Unown of this slot on this map, plus 1; 0 outside the chambers.
+u8 DittoUnownLetterForSlot(u8 slot)
+{
+    static const u16 sChambers[] =
+    {
+        MAP_SEVEN_ISLAND_TANOBY_RUINS_MONEAN_CHAMBER, MAP_SEVEN_ISLAND_TANOBY_RUINS_LIPTOO_CHAMBER,
+        MAP_SEVEN_ISLAND_TANOBY_RUINS_WEEPTH_CHAMBER, MAP_SEVEN_ISLAND_TANOBY_RUINS_DILFORD_CHAMBER,
+        MAP_SEVEN_ISLAND_TANOBY_RUINS_SCUFIB_CHAMBER, MAP_SEVEN_ISLAND_TANOBY_RUINS_RIXY_CHAMBER,
+        MAP_SEVEN_ISLAND_TANOBY_RUINS_VIAPOIS_CHAMBER,
+    };
+    // Letters as 0 = A .. 25 = Z, 26 = !, 27 = ?
+    static const u8 sLetters[ARRAY_COUNT(sChambers)][12] =
+    {
+        { 0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0, 27}, // A and ?
+        { 2,  2,  2,  3,  3,  3,  7,  7,  7, 20, 20, 14}, // C D H U O
+        {13, 13, 13, 13, 18, 18, 18, 18,  8,  8,  4,  4}, // N S I E
+        {15, 15, 11, 11,  9,  9, 17, 17, 17, 16, 16, 16}, // P L J R Q
+        {24, 24, 19, 19,  6,  6,  6,  5,  5,  5, 10, 10}, // Y T G F K
+        {21, 21, 21, 22, 22, 22, 23, 23, 12, 12,  1,  1}, // V W X M B
+        {25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 26}, // Z and !
+    };
+    u16 map = (gSaveBlock1Ptr->location.mapGroup << 8) | gSaveBlock1Ptr->location.mapNum;
+    u32 i;
+
+    for (i = 0; i < ARRAY_COUNT(sChambers); i++)
+    {
+        if (map == sChambers[i] && slot < 12)
+            return sLetters[i][slot] + 1;
+    }
+    return 0;
 }

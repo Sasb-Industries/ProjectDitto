@@ -476,6 +476,16 @@ static bool8 TryGenerateWildMon(const struct WildPokemonInfo *wildMonInfo, u8 ar
     if (gMapHeader.mapLayoutId != LAYOUT_BATTLE_FRONTIER_BATTLE_PIKE_ROOM_WILD_MONS && flags & WILD_CHECK_KEEN_EYE && !IsAbilityAllowingEncounter(level))
         return FALSE;
 
+    // Project Ditto: the Tanoby chambers give their own Unown letters, as in FireRed.
+    if (area == WILD_AREA_LAND && wildMonInfo->wildPokemon[wildMonIndex].species == SPECIES_UNOWN
+     && DittoUnownLetterForSlot(wildMonIndex) != 0)
+    {
+        ZeroEnemyPartyMons();
+        CreateMonWithGenderNatureLetter(&gEnemyParty[0], SPECIES_UNOWN, level, USE_RANDOM_IVS, MON_GENDERLESS,
+                                        PickWildMonNature(), DittoUnownLetterForSlot(wildMonIndex));
+        return TRUE;
+    }
+
     CreateWildMon(wildMonInfo->wildPokemon[wildMonIndex].species, level);
     return TRUE;
 }
