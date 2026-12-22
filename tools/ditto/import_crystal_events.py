@@ -969,7 +969,7 @@ class Importer:
         scripts_path = d / "scripts.inc"
         scripts_text = scripts_path.read_text()
         outside = strip_block(scripts_text)
-        hand = defined_labels(outside)
+        hand = defined_labels(outside) | {"DittoLink_EventScript_JohtoCounter"}  # shared, in data/scripts
         # hand scripts that open with a trainerbattle: the engine reads a trainer object's script as one when it
         # spots the player, so only these may keep Crystal's sight
         battlers = set(re.findall(r"^(\w+)::?[ \t]*\n(?:[ \t]*(?:@[^\n]*)?\n)*[ \t]+trainerbattle", outside, re.M))
