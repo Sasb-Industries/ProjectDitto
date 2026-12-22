@@ -231,6 +231,9 @@ ElmsLab_EventScript_GiveThird::
 	givemon VAR_0x8005, 40, ITEM_ORAN_BERRY
 	goto_if_eq VAR_RESULT, MON_CANT_GIVE, ElmsLab_EventScript_ThirdNoRoom
 	setflag FLAG_JOHTO_A8_GOT_THIRD_STARTER
+	call_if_eq VAR_JOHTO_STARTER, SPECIES_CHIKORITA, ElmsLab_EventScript_TakeTotodileBall
+	call_if_eq VAR_JOHTO_STARTER, SPECIES_CYNDAQUIL, ElmsLab_EventScript_TakeChikoritaBall
+	call_if_eq VAR_JOHTO_STARTER, SPECIES_TOTODILE, ElmsLab_EventScript_TakeCyndaquilBall
 	playfanfare MUS_OBTAIN_ITEM
 	message ElmsLab_Text_ReceivedStarter
 	waitmessage
@@ -239,6 +242,21 @@ ElmsLab_EventScript_GiveThird::
 	msgbox ElmsLab_Text_ThirdStarterAfter, MSGBOX_DEFAULT
 	release
 	end
+
+ElmsLab_EventScript_TakeTotodileBall::
+	removeobject LOCALID_ELMS_LAB_BALL_TOTODILE
+	setflag FLAG_JOHTO_HIDE_TOTODILE_POKEBALL_IN_ELMS_LAB
+	return
+
+ElmsLab_EventScript_TakeChikoritaBall::
+	removeobject LOCALID_ELMS_LAB_BALL_CHIKORITA
+	setflag FLAG_JOHTO_HIDE_CHIKORITA_POKEBALL_IN_ELMS_LAB
+	return
+
+ElmsLab_EventScript_TakeCyndaquilBall::
+	removeobject LOCALID_ELMS_LAB_BALL_CYNDAQUIL
+	setflag FLAG_JOHTO_HIDE_CYNDAQUIL_POKEBALL_IN_ELMS_LAB
+	return
 
 ElmsLab_EventScript_ThirdNoRoom::
 @ Project Ditto: NEW LINE for Sasha's review
