@@ -6,7 +6,7 @@ test(function()
     local key = emu:read32(emu:read32(SYM.gSaveBlock2Ptr) + 0xAC) & 0xFFFF
     local found = false
     for i = 0, 18 do
-        if emu:read16(sb1 + 0x69C + i * 4) == C.ITEM_SAFARI_BALL then emu:write16(sb1 + 0x69E + i * 4, 1 ~ key); found = true end
+        if emu:read16(sb1 + 0x6AC + i * 4) == C.ITEM_SAFARI_BALL then emu:write16(sb1 + 0x6AE + i * 4, 1 ~ key); found = true end
     end
     expect(found and ja3bBalls() == 1, "one ball left")
     expect(ja3bGrass(), "battle")

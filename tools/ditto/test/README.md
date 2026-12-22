@@ -36,10 +36,21 @@ One local patch is needed before building, or screenshots come out empty: in `sr
 
 ## How it works
 
-- `DITTO_TEST_HOOKS` in `include/config.h` compiles a small mailbox into the game (`gDittoTest`, in `src/overworld.c`). It does nothing unless an emulator script writes a magic value into it. Comment the define out for a release build.
+- `DITTO_TEST_HOOKS` in `include/config.h` compiles a small mailbox into the game (`gDittoTest`, in `src/overworld.c`). It does nothing unless an emulator script writes a magic value into it. `make release` leaves it out.
 - `lib.lua` is the test library: `newgame()`, `warp()`, `setflag()`, `giveitem()`, `givemon()`, `flag()`, `step()`, `walk()`, `go()` (path planning), `interact()`, `dismiss()`, `shot()`, `expect()`.
 - `helpers/*.lua` are loaded after `lib.lua`, for helpers shared by several tests.
 - `tests/*.lua` each call `test(function() ... end)`. Game constants are written as `C.NAME` (`C.MAP_ROUTE118`, `C.FLAG_BADGE05_GET`, `C.ITEM_HM11`, `C.SPECIES_RHYDON`, `C.MOVE_SURF`); `run.py` resolves them from the game's own headers.
+
+## The player's build
+
+`make release` builds `pokeemerald_release.gba` without the hooks, so the tests above cannot drive it. A separate runner plays it with button presses and memory reads only (new game, clock, first battle, save, soft reset, continue, midnight on the real clock, a flat clock battery):
+
+```bash
+make release -j3
+python3 tools/ditto/test/release/run_release.py   # about 2 minutes; screenshots in build/ditto-test-release/
+```
+
+It has not been run on real hardware. Removing the clock chip altogether could not be emulated.
 
 ## Text speed
 

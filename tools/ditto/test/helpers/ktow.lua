@@ -3,7 +3,7 @@
 
 -- SaveBlock1's dittoTower (the last 24 bytes): best times, timer, mode, floors, state bits.
 function ktowSave()
-    local p = emu:read32(SYM.gSaveBlock1Ptr) + 14612
+    local p = emu:read32(SYM.gSaveBlock1Ptr) + 14628
     local bits = emu:read8(p + 22)
     return {
         best = {emu:read32(p), emu:read32(p + 4), emu:read32(p + 8), emu:read32(p + 12)},
