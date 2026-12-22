@@ -967,6 +967,9 @@ class Importer:
         scripts_text = scripts_path.read_text()
         outside = strip_block(scripts_text)
         hand = defined_labels(outside)
+        # hand scripts that open with a trainerbattle: the engine reads a trainer object's script as one when it
+        # spots the player, so only these may keep Crystal's sight
+        battlers = set(re.findall(r"^(\w+)::?[ \t]*\n(?:[ \t]*(?:@[^\n]*)?\n)*[ \t]+trainerbattle", outside, re.M))
         overrides = HAND_OVERRIDES.get(name, {})
         override_labels = {v["label"] for v in overrides.values() if not v.get("keep")}
         hand = hand | {v["label"] for v in overrides.values() if v.get("keep")}
@@ -1022,7 +1025,7 @@ class Importer:
             if our_label in hand:
                 obj["script"] = our_label
                 obj["flag"] = self.event_flag(flag_const, "HIDE") if flag_const else "0"
-                if otype == "OBJECTTYPE_TRAINER":
+                if otype == "OBJECTTYPE_TRAINER" and our_label in battlers:
                     # a hand-scripted trainer (scripted outcome) keeps Crystal's sight, as Kanto's does
                     obj["trainer_type"] = "TRAINER_TYPE_NORMAL"
                     obj["trainer_sight_or_berry_tree_id"] = str(int(sight))
