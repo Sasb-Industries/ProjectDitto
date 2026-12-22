@@ -1,0 +1,63 @@
+-- Helpers for the Hoenn-return tests (khr_*). Names start with khr.
+
+-- A new game as a player is when they walk back into Hoenn on leg 5: badges 1-5, the Kanto and Johto
+-- moves, and a strong party (level 100 Kyogre and Rayquaza so every fight ends). Only the party and the
+-- badge flags are set up; story flags and vars are what a new game gives, plus what each test sets.
+function khrStart()
+    newgame()
+    for _, f in ipairs({C.FLAG_BADGE01_GET, C.FLAG_BADGE02_GET, C.FLAG_BADGE03_GET, C.FLAG_BADGE04_GET,
+                        C.FLAG_BADGE05_GET, C.FLAG_SYS_POKEMON_GET, C.FLAG_SYS_POKEDEX_GET, C.FLAG_SYS_B_DASH,
+                        C.FLAG_DITTO_EAST_HOENN_OPEN, C.FLAG_DITTO_RETURNED_TO_HOENN, C.FLAG_DITTO_SEA_LINK_VISITED}) do
+        setflag(f)
+    end
+    ktrSetBattleStyle()
+    givemon(C.SPECIES_KYOGRE, 100, C.MOVE_SURF, C.MOVE_WATERFALL, C.MOVE_DIVE, C.MOVE_STRENGTH)
+    givemon(C.SPECIES_RAYQUAZA, 100, C.MOVE_DRAGON_CLAW, C.MOVE_FLY, C.MOVE_CUT, C.MOVE_ROCK_SMASH)
+    repel()
+end
+
+-- The cursor, the first move and HP: swaps the lead so Rayquaza (slot 2) fights first is not needed.
+
+-- Plays whatever is running (dialogue, battles) until the player has control, pressing A in battle and
+-- B outside it (B advances text and answers NO, e.g. to nicknames). Returns how many battles it fought.
+function khrRun(limit, yes)
+    local battles, inb, calm = 0, false, 0
+    for i = 1, (limit or 900) do
+        if ktrInBattle() then
+            if not inb then inb = true; battles = battles + 1 end
+            hold(KEY.A, 4); wait(14)
+            calm = 0
+        else
+            inb = false
+            if hascontrol() then
+                calm = calm + 1
+                if calm >= 3 then return battles end
+                wait(20)
+            else
+                calm = 0
+                hold(yes and KEY.A or KEY.B, 4); wait(14)
+            end
+        end
+    end
+    log("khrRun gave up at " .. where()); shot("khr_stuck")
+    error("never got control back")
+end
+
+-- Steps `dir` until a script takes over, then plays it out.
+function khrStepInto(dir, n)
+    for _ = 1, (n or 3) do
+        step(dir)
+        if not hascontrol() then break end
+    end
+    return khrRun()
+end
+
+-- Walks next to the object and talks, fighting trainers that stop the player on the way, until cond().
+function khrTalk(nx, ny, cond)
+    for _ = 1, 8 do
+        if cond() then return true end
+        if talkto(nx, ny) then khrRun() else khrRun() end
+        if cond() then return true end
+    end
+    return cond()
+end
