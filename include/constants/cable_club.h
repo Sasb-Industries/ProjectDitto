@@ -27,6 +27,12 @@
 #define LINKUP_FAILED_CONTEST_GMODE 10
 #define LINKUP_FAILED_BATTLE_TOWER  11
 #define LINKUP_FOREIGN_GAME         12
+#define LINKUP_WRONG_GAME           13 // Project Ditto
+
+// Project Ditto: GetDittoCableCounterStyle
+#define DITTO_COUNTER_HOENN 0
+#define DITTO_COUNTER_KANTO 1
+#define DITTO_COUNTER_JOHTO 2
 
 #define CABLE_SEAT_WAITING 0
 #define CABLE_SEAT_SUCCESS 1

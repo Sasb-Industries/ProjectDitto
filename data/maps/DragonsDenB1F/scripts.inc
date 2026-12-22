@@ -1,7 +1,7 @@
 @ Project Ditto: Dragon's Den, hand-scripted from Crystal (johto_scripting.md, area 8). Clair catches
-@ the player at the shrine door with the DragonBreath TM; SILVER trains here on Tuesdays and
-@ Thursdays once the player has the RISINGBADGE. His last battle is long past (Goldenrod), so this is
-@ also where he hands over the EGG of the starter his team used; the offer stays until taken.
+@ the player at the shrine door with the DragonBreath TM. Once the player has the RISINGBADGE,
+@ SILVER is here every day until the EGG of the starter his team used has been taken from him, and
+@ on Tuesdays, Thursdays and Saturdays afterwards, when he battles once a day.
 DragonsDenB1F_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, DragonsDenB1F_OnTransition
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, DragonsDenB1F_OnFrame
@@ -10,9 +10,11 @@ DragonsDenB1F_MapScripts::
 DragonsDenB1F_OnTransition:
 	setflag FLAG_JOHTO_HIDE_RIVAL_DRAGONS_DEN
 	goto_if_unset FLAG_BADGE_JOHTO_8_GET, DragonsDenB1F_OnTransition_Done
+	goto_if_unset FLAG_JOHTO_STORY_GOT_RIVAL_EGG, DragonsDenB1F_ShowRival
 	getweekday
 	goto_if_eq VAR_RESULT, WEEKDAY_TUESDAY, DragonsDenB1F_ShowRival
 	goto_if_eq VAR_RESULT, WEEKDAY_THURSDAY, DragonsDenB1F_ShowRival
+	goto_if_eq VAR_RESULT, WEEKDAY_SATURDAY, DragonsDenB1F_ShowRival
 DragonsDenB1F_OnTransition_Done::
 	end
 
@@ -82,15 +84,63 @@ DragonsDenB1F_RivalScript::
 	goto_if_eq VAR_JOHTO_STARTER, SPECIES_CYNDAQUIL, DragonsDenB1F_EggTotodile
 	goto_if_eq VAR_JOHTO_STARTER, SPECIES_TOTODILE, DragonsDenB1F_EggChikorita
 DragonsDenB1F_RivalTalk::
-	goto_if_set FLAG_TEMP_1, DragonsDenB1F_RivalAgain
-	msgbox DragonsDenB1F_Text_Training1, MSGBOX_DEFAULT
-	setflag FLAG_TEMP_1
+	goto_if_set FLAG_DITTO_BEAT_SILVER_TODAY, DragonsDenB1F_RivalAgain
+	getweekday
+	goto_if_eq VAR_RESULT, WEEKDAY_TUESDAY, DragonsDenB1F_RivalChallenge
+	goto_if_eq VAR_RESULT, WEEKDAY_THURSDAY, DragonsDenB1F_RivalChallenge
+	goto_if_eq VAR_RESULT, WEEKDAY_SATURDAY, DragonsDenB1F_RivalChallenge
+DragonsDenB1F_RivalAgain::
+	msgbox DragonsDenB1F_Text_Training2, MSGBOX_DEFAULT
 	fadedefaultbgm
 	release
 	end
 
-DragonsDenB1F_RivalAgain::
-	msgbox DragonsDenB1F_Text_Training2, MSGBOX_DEFAULT
+@ Once a day. VAR_JOHTO_STARTER is the player's; SILVER's starter is the one strong against it.
+DragonsDenB1F_RivalChallenge::
+@ Project Ditto: NEW LINE for Sasha's review
+	msgbox DragonsDenB1F_Text_RematchOffer, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, DragonsDenB1F_RivalRefused
+@ Project Ditto: NEW LINE for Sasha's review
+	msgbox DragonsDenB1F_Text_RematchStart, MSGBOX_DEFAULT
+	goto_if_set FLAG_DITTO_RETURNED_TO_HOENN, DragonsDenB1F_RematchLate
+	goto_if_eq VAR_JOHTO_STARTER, SPECIES_CHIKORITA, DragonsDenB1F_BattleCyndaquil
+	goto_if_eq VAR_JOHTO_STARTER, SPECIES_CYNDAQUIL, DragonsDenB1F_BattleTotodile
+	trainerbattle_no_intro TRAINER_DITTO_SILVER_DEN_CHIKORITA, DragonsDenB1F_Text_RematchLost
+	goto DragonsDenB1F_AfterRematch
+
+DragonsDenB1F_BattleCyndaquil::
+	trainerbattle_no_intro TRAINER_DITTO_SILVER_DEN_CYNDAQUIL, DragonsDenB1F_Text_RematchLost
+	goto DragonsDenB1F_AfterRematch
+
+DragonsDenB1F_BattleTotodile::
+	trainerbattle_no_intro TRAINER_DITTO_SILVER_DEN_TOTODILE, DragonsDenB1F_Text_RematchLost
+	goto DragonsDenB1F_AfterRematch
+
+DragonsDenB1F_RematchLate::
+	goto_if_eq VAR_JOHTO_STARTER, SPECIES_CHIKORITA, DragonsDenB1F_BattleLateCyndaquil
+	goto_if_eq VAR_JOHTO_STARTER, SPECIES_CYNDAQUIL, DragonsDenB1F_BattleLateTotodile
+	trainerbattle_no_intro TRAINER_DITTO_SILVER_DEN_LATE_CHIKORITA, DragonsDenB1F_Text_RematchLost
+	goto DragonsDenB1F_AfterRematch
+
+DragonsDenB1F_BattleLateCyndaquil::
+	trainerbattle_no_intro TRAINER_DITTO_SILVER_DEN_LATE_CYNDAQUIL, DragonsDenB1F_Text_RematchLost
+	goto DragonsDenB1F_AfterRematch
+
+DragonsDenB1F_BattleLateTotodile::
+	trainerbattle_no_intro TRAINER_DITTO_SILVER_DEN_LATE_TOTODILE, DragonsDenB1F_Text_RematchLost
+	goto DragonsDenB1F_AfterRematch
+
+DragonsDenB1F_AfterRematch::
+	setflag FLAG_DITTO_BEAT_SILVER_TODAY
+@ Project Ditto: NEW LINE for Sasha's review
+	msgbox DragonsDenB1F_Text_RematchAfter, MSGBOX_DEFAULT
+	fadedefaultbgm
+	release
+	end
+
+DragonsDenB1F_RivalRefused::
+@ Project Ditto: NEW LINE for Sasha's review
+	msgbox DragonsDenB1F_Text_RematchRefused, MSGBOX_DEFAULT
 	fadedefaultbgm
 	release
 	end
@@ -121,6 +171,7 @@ DragonsDenB1F_OfferEgg::
 	message DragonsDenB1F_Text_ReceivedEgg
 	waitmessage
 	waitfanfare
+	call DittoIncubator_EventScript_TellIfSent
 	call_if_eq VAR_TEMP_3, MON_GIVEN_TO_PC, DragonsDenB1F_EggToPC
 @ Project Ditto: NEW LINE for Sasha's review
 	msgbox DragonsDenB1F_Text_EggGiven
@@ -168,7 +219,7 @@ DragonsDenB1F_Text_EggGiven:
 
 DragonsDenB1F_Text_EggLater:
 	.string "SILVER: Hmph. Suit yourself.\n"
-	.string "I train here. You know the days.$"
+	.string "I'm not going anywhere yet.$"
 
 DragonsDenB1F_Text_EggNoRoom:
 	.string "SILVER: You can't even carry an EGG?\n"
@@ -224,13 +275,25 @@ DragonsDenB1F_Text_League:
 	.string "having lost to you!\p"
 	.string "Give it everything you've got.$"
 
-DragonsDenB1F_Text_Training1:
-	.string "… What? {PLAYER}?\p"
-	.string "…No, I won't battle you now…\p"
-	.string "My POKéMON aren't ready to beat you.\p"
-	.string "I can't push them too hard now.\p"
-	.string "I have to be disciplined to become the\n"
-	.string "greatest POKéMON trainer…$"
+DragonsDenB1F_Text_RematchOffer:
+	.string "SILVER: … {PLAYER}.\p"
+	.string "I've been pushing my POKéMON hard.\n"
+	.string "I want to see if it's paid off.\p"
+	.string "You'll battle me, won't you?$"
+
+DragonsDenB1F_Text_RematchStart:
+	.string "SILVER: Don't you dare hold back!$"
+
+DragonsDenB1F_Text_RematchLost:
+	.string "…Still not enough…$"
+
+DragonsDenB1F_Text_RematchAfter:
+	.string "SILVER: … I know what we lack now.\p"
+	.string "Next time will be different.$"
+
+DragonsDenB1F_Text_RematchRefused:
+	.string "SILVER: Hmph. Then don't waste my\n"
+	.string "time.$"
 
 DragonsDenB1F_Text_Training2:
 	.string "…\p"

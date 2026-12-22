@@ -32,5 +32,6 @@ bool8 DayNight_PrimaryTilesetPaletteIsStale(const struct MapLayout *mapLayout);
 void DayNight_ClearObjectPaletteRecords(void);
 void DayNight_OnObjectPaletteLoaded(u8 paletteSlot, const u16 *src, u16 tag);
 void DayNight_UpdateOverworld(void);
+void DayNight_ReloadBehindBlackScreen(void);
 
 #endif // GUARD_DAY_NIGHT_H

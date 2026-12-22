@@ -556,6 +556,11 @@ BerryBlender_EventScript_LinkBlenderNoBerries:
 	end
 
 BerryBlender_EventScript_TryDoLinkBlender:
+	@ Project Ditto: link blending is closed
+	msgbox DittoLink_Text_LinkBlenderClosed, MSGBOX_DEFAULT
+	releaseall
+	end
+
 	call Common_EventScript_SaveGame
 	goto_if_eq VAR_RESULT, FALSE, BerryBlender_EventScript_CancelLinkBlender
 	specialvar VAR_RESULT, IsWirelessAdapterConnected

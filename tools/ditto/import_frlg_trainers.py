@@ -650,8 +650,6 @@ def hand_party(dex, t, team, stage):
                 err(f"unknown move {mv}")
             elif mv not in legal or mv in DISALLOWED_MOVES:
                 err(f"{sp} cannot have {mv} at level {lvl} in Gen 3")
-            elif dex.moves[mv][0] == "TYPE_FAIRY":
-                err(f"Fairy moves are not decided yet ({mv})")
         if len(set(mvs) - {"MOVE_NONE"}) != len([m for m in mvs if m != "MOVE_NONE"]):
             err(f"{sp} has a move twice")
         it = "ITEM_" + item if item else None

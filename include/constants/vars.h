@@ -274,6 +274,7 @@
 #define VAR_UNUSED_0x40FD                                0x40FD // Unused Var
 #define VAR_UNUSED_0x40FE                                0x40FE // Unused Var
 #define VAR_UNUSED_0x40FF                                0x40FF // Unused Var
+#define VAR_DITTO_SLEPT_DAYS                             VAR_UNUSED_0x40FF // Project Ditto: weekdays slept through (src/ditto_clock.c)
 
 // Project Ditto: 96 more saved vars (64, then 32 more for Johto on 2026-12-20) for story state in the new regions, after
 // Emerald's so no existing var moves. Unnamed here, like DITTO_FLAGS_START in

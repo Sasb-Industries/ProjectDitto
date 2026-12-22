@@ -13,6 +13,10 @@ PalletTown_PlayersHouse_2F_EventScript_PC::
 PalletTown_PlayersHouse_2F_Text_PlayerBootedUpPC:
 	.string "{PLAYER} booted up the PC.$"
 
+PalletTown_PlayersHouse_2F_EventScript_Bed::
+	goto DittoBed_EventScript_Bed
+	end
+
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for PalletTown_PlayersHouse_2F, translated by tools/ditto/import_frlg_events.py.
 @ FireRed map scripts not ported (story state): MAP_SCRIPT_ON_TRANSITION PalletTown_PlayersHouse_2F_OnTransition; MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE PalletTown_PlayersHouse_2F_OnWarp

@@ -381,3 +381,10 @@ RivalsHouse_2F_Text_BrendanWhereShouldIGoNext:
 	.string "Hey, {PLAYER}, if I see you while I'm out\n"
 	.string "catching POKéMON, I can pitch you a\l"
 	.string "battle if you'd like.$"
+
+LittlerootTown_MaysHouse_2F_EventScript_MaysBed::
+@ Project Ditto: only in the player's own house
+	checkplayergender
+	goto_if_eq VAR_RESULT, MALE, DittoBed_EventScript_Nothing
+	goto DittoBed_EventScript_Bed
+	end

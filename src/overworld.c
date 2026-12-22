@@ -1,6 +1,7 @@
 #include "global.h"
 #include "ditto_bug_contest.h"
 #include "overworld.h"
+#include "rtc.h"
 #ifdef DITTO_TEST_HOOKS
 #include "item.h"
 #include "string_util.h"
@@ -1718,6 +1719,13 @@ static void DittoTestRunCommand(void)
         a[1] = GetDittoLevelCap();
         a[2] = gDittoTestDisobeyed;
         a[3] = gDittoTestObedienceChecks;
+        break;
+    case DITTO_TEST_SET_LOCAL_TIME: // through the same offset the wall clock sets
+        gDittoClockForced = FALSE;
+        RtcCalcLocalTimeOffset(a[0], a[1], a[2], 0);
+        break;
+    case DITTO_TEST_READ_MON_DATA:
+        a[2] = GetMonData(&gPlayerParty[a[0]], a[1]);
         break;
     case DITTO_TEST_SET_CLOCK:
         gDittoClockForced = (a[0] != 0xFFFF);

@@ -597,7 +597,10 @@ LilycoveCity_ContestLobby_EventScript_LinkContestReceptionist::
 	special ClearLinkContestFlags
 	lock
 	faceplayer
-	msgbox LilycoveCity_ContestLobby_Text_LinkContestReception, MSGBOX_DEFAULT
+	@ Project Ditto: link contests are closed
+	msgbox DittoLink_Text_LinkContestClosed, MSGBOX_DEFAULT
+	release
+	end
 	goto LilycoveCity_ContestLobby_EventScript_AskEnterLinkContest
 	end
 

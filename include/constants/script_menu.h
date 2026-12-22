@@ -199,4 +199,13 @@
 #define STDSTRING_BATTLE_PIKE      28
 #define STDSTRING_BATTLE_PYRAMID   29
 
+// Project Ditto: the egg incubator
+#define MULTI_DITTO_INCUBATOR                         167
+#define MULTI_DITTO_INCUBATOR_1                       168
+#define MULTI_DITTO_INCUBATOR_2                       169
+#define MULTI_DITTO_INCUBATOR_3                       170
+#define MULTI_DITTO_INCUBATOR_4                       171
+#define MULTI_DITTO_INCUBATOR_5                       172
+#define MULTI_DITTO_INCUBATOR_6                       173
+
 #endif //GUARD_SCRIPT_MENU_CONSTANTS_H

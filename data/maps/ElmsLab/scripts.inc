@@ -864,8 +864,8 @@ ElmsLab_Text_ThirdStarterAfter:
 
 ElmsLab_Text_HintSilver:
 	.string "ELM: Oh! That red-haired boy trains\n"
-	.string "in the DRAGON'S DEN on Tuesdays and\l"
-	.string "Thursdays. He was asking about EGGS.$"
+	.string "in the DRAGON'S DEN these days.\l"
+	.string "He was asking about EGGS.$"
 
 ElmsLab_Text_ThirdStarterNoRoom:
 	.string "ELM: You have no room for it.\n"

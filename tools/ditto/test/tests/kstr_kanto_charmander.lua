@@ -1,8 +1,9 @@
--- Kanto, player chose CHARMANDER: party and PC full, so nothing is given and both offers stay
+-- Kanto, player chose CHARMANDER: party, incubator and PC full, so nothing is given and both offers stay
 -- open; after making room the SQUIRTLE egg and (asked at the ball) Ivysaur Lv30 arrive.
 test(function()
     kstrKantoStart(C.KANTO_STARTER_CHARMANDER)
     kstrFillParty()
+    kincFill()
     kstrFillBoxes()
     warp(C.MAP_PALLET_TOWN_PROFESSOR_OAKS_LAB, 5, 5)
     face(KEY.UP)

@@ -1019,11 +1019,10 @@ const u8 *GetObjectEventScriptPointerPlayerFacing(void)
 
 int SetCableClubWarp(void)
 {
-    struct MapPosition position;
-
-    GetPlayerMovementDirection();  //unnecessary
-    GetPlayerPosition(&position);
-    MapGridGetMetatileBehaviorAt(position.x, position.y);  //unnecessary
-    SetupWarp(&gMapHeader, GetWarpEventAtMapPosition(&gMapHeader, &position), &position);
+    // Project Ditto: record the way back from where the player stands. Emerald
+    // took it from a warp to the link room under the player's feet, which the
+    // Kanto and Johto counters do not have.
+    SetDynamicWarpWithCoords(0, gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum,
+                             WARP_ID_NONE, gSaveBlock1Ptr->pos.x, gSaveBlock1Ptr->pos.y);
     return 0;
 }

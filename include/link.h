@@ -95,6 +95,8 @@
 #define LINKTYPE_BATTLE_TOWER_50       0x2266
 #define LINKTYPE_BATTLE_TOWER_OPEN     0x2277
 #define LINKTYPE_BATTLE_TOWER          0x2288
+// Project Ditto: the Colosseum's Lv. 50 rule
+#define LINKTYPE_LEVEL_50              0x1000
 #define LINKTYPE_RECORD_MIX_BEFORE     0x3311
 #define LINKTYPE_RECORD_MIX_AFTER      0x3322
 #define LINKTYPE_BERRY_BLENDER_SETUP   0x4411
@@ -149,7 +151,8 @@ enum
     EXCHANGE_PLAYER_NOT_READY,
     EXCHANGE_PARTNER_NOT_READY,
     EXCHANGE_WRONG_NUM_PLAYERS,
-    EXCHANGE_STAT_7
+    EXCHANGE_STAT_7,
+    EXCHANGE_WRONG_GAME, // Project Ditto: not this game, or different data
 };
 
 enum
@@ -186,6 +189,12 @@ struct LinkPlayerBlock
     char magic1[16];
     struct LinkPlayer linkPlayer;
     char magic2[16];
+    // Project Ditto: this game's identity (include/constants/ditto_link.h).
+    // It follows the fields an original game reads, which ignores it.
+    u32 dittoMagic;
+    u32 dittoFingerprint;
+    u16 dittoVersion;
+    u16 dittoUnused;
 };
 
 // circular queues

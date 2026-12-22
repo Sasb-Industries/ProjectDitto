@@ -27,6 +27,8 @@
 #include "link_rfu.h"
 #include "constants/rgb.h"
 #include "constants/trade.h"
+#include "constants/ditto_link.h"
+#include "constants/ditto_link_fingerprint.h"
 
 // Window IDs for the link error screens
 enum {
@@ -122,6 +124,8 @@ static EWRAM_DATA struct {
     bool8 disconnected;
 } sLinkErrorBuffer = {};
 static EWRAM_DATA u16 sReadyCloseLinkAttempts = 0; // never read
+// Project Ditto: players (one bit each) who are not a matching copy of this game
+static EWRAM_DATA u8 sDittoWrongGame = 0;
 static EWRAM_DATA void *sLinkErrorBgTilemapBuffer = NULL;
 
 static void InitLocalLinkPlayer(void);
@@ -234,19 +238,10 @@ static const struct WindowTemplate sLinkErrorWindowTemplates[] = {
 static const u8 sTextColors[] = { TEXT_COLOR_TRANSPARENT, TEXT_COLOR_WHITE, TEXT_COLOR_DARK_GRAY };
 static const u8 sUnusedData[] = {0x00, 0xFF, 0xFE, 0xFF, 0x00};
 
+// Project Ditto: only the cable is supported, so no wireless adapter is ever
+// looked for.
 bool8 IsWirelessAdapterConnected(void)
 {
-    SetWirelessCommType1();
-    InitRFUAPI();
-    if (rfu_LMAN_REQBN_softReset_and_checkID() == RFU_ID)
-    {
-        rfu_REQ_stopMode();
-        rfu_waitREQComplete();
-        return TRUE;
-    }
-    SetWirelessCommType0_Internal();
-    CloseLink();
-    RestoreSerialTimer3IntrHandlers();
     return FALSE;
 }
 
@@ -378,6 +373,7 @@ void OpenLink(void)
         gSuppressLinkErrorMessage = FALSE;
         ResetBlockReceivedFlags();
         ResetBlockSend();
+        sDittoWrongGame = 0;
         sDummy1 = FALSE;
         gLinkDummy2 = FALSE;
         gLinkDummy1 = FALSE;
@@ -545,6 +541,11 @@ static void ProcessRecvCmds(u8 unused)
                 block->linkPlayer = gLocalLinkPlayer;
                 memcpy(block->magic1, sASCIIGameFreakInc, sizeof(block->magic1) - 1);
                 memcpy(block->magic2, sASCIIGameFreakInc, sizeof(block->magic2) - 1);
+                block->linkPlayer.linkType |= DITTO_LINKTYPE_TAG;
+                block->dittoMagic = DITTO_LINK_MAGIC;
+                block->dittoFingerprint = DITTO_LINK_FINGERPRINT;
+                block->dittoVersion = DITTO_LINK_VERSION;
+                block->dittoUnused = 0;
                 InitBlockSend(block, sizeof(*block));
                 break;
             }
@@ -616,6 +617,15 @@ static void ProcessRecvCmds(u8 unused)
                         }
                         else
                         {
+                            // The size check keeps an earlier exchange's
+                            // bytes from passing for a shorter block.
+                            if (sBlockRecv[i].size == sizeof(*block)
+                             && block->dittoMagic == DITTO_LINK_MAGIC
+                             && block->dittoFingerprint == DITTO_LINK_FINGERPRINT
+                             && block->dittoVersion == DITTO_LINK_VERSION)
+                                linkPlayer->linkType &= ~DITTO_LINKTYPE_TAG;
+                            else
+                                sDittoWrongGame |= 1 << i;
                             HandleReceiveRemoteLinkPlayer(i);
                         }
                     }
@@ -827,7 +837,11 @@ u8 GetLinkPlayerDataExchangeStatusTimed(int minPlayers, int maxPlayers)
     if (gReceivedRemoteLinkPlayers == TRUE)
     {
         numPlayers = GetLinkPlayerCount_2();
-        if (minPlayers > numPlayers || numPlayers > maxPlayers)
+        if (sDittoWrongGame != 0)
+        {
+            sPlayerDataExchangeStatus = EXCHANGE_WRONG_GAME;
+        }
+        else if (minPlayers > numPlayers || numPlayers > maxPlayers)
         {
             sPlayerDataExchangeStatus = EXCHANGE_WRONG_NUM_PLAYERS;
             return sPlayerDataExchangeStatus;

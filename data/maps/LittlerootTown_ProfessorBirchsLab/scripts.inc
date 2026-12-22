@@ -425,6 +425,7 @@ LittlerootTown_ProfessorBirchsLab_EventScript_TryRivalEgg::
 	message LittlerootTown_ProfessorBirchsLab_Text_ReceivedEgg
 	waitmessage
 	waitfanfare
+	call DittoIncubator_EventScript_TellIfSent
 	call_if_eq VAR_TEMP_3, MON_GIVEN_TO_PC, LittlerootTown_ProfessorBirchsLab_EventScript_EggToPC
 @ Project Ditto: NEW LINE for Sasha's review
 	msgbox LittlerootTown_ProfessorBirchsLab_Text_EggGiven

@@ -94,6 +94,9 @@ except ImportError:
              "import_crystal_trainers.py first")
 
 REPO = Path(__file__).resolve().parents[2]
+# Scripts defined once for many maps (data/scripts/): objects that run them are hand-made and kept.
+SHARED_HAND_LABELS = {"DittoLink_EventScript_JohtoCounter", "DittoIncubator_EventScript"}
+
 BEGIN = "@ BEGIN ditto:import_crystal_events (generated, do not edit by hand)"
 END = "@ END ditto:import_crystal_events"
 PLACEHOLDER = "@ Project Ditto placeholder:"
@@ -842,6 +845,8 @@ class Importer:
             lines.append(f"\tmsgbox {after_l}, MSGBOX_AUTOCLOSE")
         else:
             self.stats["trainers with no after-battle text"] += 1
+            # the engine locked before jumping back here, so a beaten trainer must still release
+            lines.append("\trelease")
         lines.append("\tend")
         self.emit(ours, mapname, "script", lines)
         self.trainers_used.add(ours_id)
@@ -969,7 +974,7 @@ class Importer:
         scripts_path = d / "scripts.inc"
         scripts_text = scripts_path.read_text()
         outside = strip_block(scripts_text)
-        hand = defined_labels(outside)
+        hand = defined_labels(outside) | SHARED_HAND_LABELS
         # hand scripts that open with a trainerbattle: the engine reads a trainer object's script as one when it
         # spots the player, so only these may keep Crystal's sight
         battlers = set(re.findall(r"^(\w+)::?[ \t]*\n(?:[ \t]*(?:@[^\n]*)?\n)*[ \t]+trainerbattle", outside, re.M))

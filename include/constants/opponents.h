@@ -868,9 +868,24 @@
 // One past the highest trainer id in use; gTrainers is sized by it. Kanto and Sevii
 // ids (constants/opponents_kanto.h, generated) run from MAX_EMERALD_TRAINERS_COUNT;
 // a new region's ids go after them and move this up.
-#define TRAINERS_COUNT                      (TRAINERS_JOHTO_END + 1)
+#define TRAINERS_COUNT                      (TRAINERS_JOHTO_END + 13)
 // Project Ditto: hand-made, after the generated Johto trainers (area 7: Giovanni at the Radio Tower).
 #define TRAINER_DITTO_GIOVANNI_TOWER        TRAINERS_JOHTO_END
+// Project Ditto: SILVER's rematches in the Dragon's Den, named for the starter he uses
+// (src/data/trainer_parties_ditto.h). _LATE once the player has come back to Hoenn.
+#define TRAINER_DITTO_SILVER_DEN_CHIKORITA       (TRAINERS_JOHTO_END + 1)
+#define TRAINER_DITTO_SILVER_DEN_CYNDAQUIL       (TRAINERS_JOHTO_END + 2)
+#define TRAINER_DITTO_SILVER_DEN_TOTODILE        (TRAINERS_JOHTO_END + 3)
+#define TRAINER_DITTO_SILVER_DEN_LATE_CHIKORITA  (TRAINERS_JOHTO_END + 4)
+#define TRAINER_DITTO_SILVER_DEN_LATE_CYNDAQUIL  (TRAINERS_JOHTO_END + 5)
+#define TRAINER_DITTO_SILVER_DEN_LATE_TOTODILE   (TRAINERS_JOHTO_END + 6)
+// The Hoenn rival's last battle, in Victory Road; the suffix is the PLAYER's starter, as in Emerald.
+#define TRAINER_DITTO_BRENDAN_FINAL_TREECKO  (TRAINERS_JOHTO_END + 7)
+#define TRAINER_DITTO_BRENDAN_FINAL_TORCHIC  (TRAINERS_JOHTO_END + 8)
+#define TRAINER_DITTO_BRENDAN_FINAL_MUDKIP   (TRAINERS_JOHTO_END + 9)
+#define TRAINER_DITTO_MAY_FINAL_TREECKO  (TRAINERS_JOHTO_END + 10)
+#define TRAINER_DITTO_MAY_FINAL_TORCHIC  (TRAINERS_JOHTO_END + 11)
+#define TRAINER_DITTO_MAY_FINAL_MUDKIP   (TRAINERS_JOHTO_END + 12)
 #define EMERALD_TRAINERS_COUNT              855
 #define MAX_EMERALD_TRAINERS_COUNT          864
 #define MAX_TRAINERS_COUNT                  (MAX_EMERALD_TRAINERS_COUNT + 1408) // 2272

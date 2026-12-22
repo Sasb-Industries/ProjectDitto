@@ -11,7 +11,7 @@ CeladonCity_Condominiums_1F_EventScript_TeaWoman::
 	msgbox CeladonCity_Condominiums_1F_Text_TryThisDrinkInstead, MSGBOX_DEFAULT
 	setflag FLAG_KANTO_GOT_TEA
 	giveitem ITEM_TEA
-	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_BagIsFull
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	msgbox CeladonCity_Condominiums_1F_Text_NothingBeatsThirstLikeTea, MSGBOX_DEFAULT
 	release
 	end

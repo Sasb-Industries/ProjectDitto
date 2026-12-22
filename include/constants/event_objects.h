@@ -389,7 +389,9 @@
 // Project Ditto: Johto's fruit trees (drawn for this game in Emerald's npc_3 palette).
 #define OBJ_EVENT_GFX_JOHTO_FRUIT_TREE           (OBJ_EVENT_GFX_KANTO_LAST + 1)
 
-#define NUM_OBJ_EVENT_GFX                        (OBJ_EVENT_GFX_JOHTO_FRUIT_TREE + 1)
+#define OBJ_EVENT_GFX_DITTO_INCUBATOR            (OBJ_EVENT_GFX_JOHTO_FRUIT_TREE + 1)
+
+#define NUM_OBJ_EVENT_GFX                        (OBJ_EVENT_GFX_DITTO_INCUBATOR + 1)
 
 
 // These are dynamic object gfx ids.

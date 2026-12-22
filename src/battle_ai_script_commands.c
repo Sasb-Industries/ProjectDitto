@@ -131,8 +131,8 @@ static void Cmd_get_move_type_from_result(void);
 static void Cmd_get_move_power_from_result(void);
 static void Cmd_get_move_effect_from_result(void);
 static void Cmd_get_protect_count(void);
-static void Cmd_nop_52(void);
-static void Cmd_nop_53(void);
+static void Cmd_get_move_category_from_result(void);
+static void Cmd_get_target_lean(void);
 static void Cmd_nop_54(void);
 static void Cmd_nop_55(void);
 static void Cmd_nop_56(void);
@@ -240,8 +240,8 @@ static const BattleAICmdFunc sBattleAICmdTable[] =
     Cmd_get_move_power_from_result,                 // 0x4F
     Cmd_get_move_effect_from_result,                // 0x50
     Cmd_get_protect_count,                          // 0x51
-    Cmd_nop_52,                                     // 0x52
-    Cmd_nop_53,                                     // 0x53
+    Cmd_get_move_category_from_result,              // 0x52
+    Cmd_get_target_lean,                            // 0x53
     Cmd_nop_54,                                     // 0x54
     Cmd_nop_55,                                     // 0x55
     Cmd_nop_56,                                     // 0x56
@@ -2152,6 +2152,36 @@ static void Cmd_get_move_type_from_result(void)
     gAIScriptPtr += 1;
 }
 
+static void Cmd_get_move_category_from_result(void)
+{
+    AI_THINKING_STRUCT->funcResult = gBattleMoves[AI_THINKING_STRUCT->funcResult].category;
+
+    gAIScriptPtr += 1;
+}
+
+// Project Ditto: whether the target attacks more physically or specially. The damaging moves
+// it has shown in this battle decide; with none shown, or as many of each, its species' base
+// Attack against Sp. Atk (physical on a tie).
+static void Cmd_get_target_lean(void)
+{
+    const struct SpeciesInfo *info = &gSpeciesInfo[gBattleMons[gBattlerTarget].species];
+    s32 i, lean = 0;
+
+    for (i = 0; i < MAX_MON_MOVES; i++)
+    {
+        u16 move = BATTLE_HISTORY->usedMoves[gBattlerTarget].moves[i];
+
+        if (move == MOVE_NONE || move >= MOVES_COUNT || gBattleMoves[move].power == 0)
+            continue;
+        lean += IS_MOVE_PHYSICAL(move) ? 1 : -1;
+    }
+    if (lean == 0)
+        lean = (info->baseAttack >= info->baseSpAttack) ? 1 : -1;
+    AI_THINKING_STRUCT->funcResult = (lean > 0) ? MOVE_CATEGORY_PHYSICAL : MOVE_CATEGORY_SPECIAL;
+
+    gAIScriptPtr += 1;
+}
+
 static void Cmd_get_move_power_from_result(void)
 {
     AI_THINKING_STRUCT->funcResult = gBattleMoves[AI_THINKING_STRUCT->funcResult].power;
@@ -2184,14 +2214,6 @@ static void Cmd_get_protect_count(void)
         AI_THINKING_STRUCT->funcResult = 0;
 
     gAIScriptPtr += 2;
-}
-
-static void Cmd_nop_52(void)
-{
-}
-
-static void Cmd_nop_53(void)
-{
 }
 
 static void Cmd_nop_54(void)

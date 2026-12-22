@@ -418,7 +418,7 @@ STATES = [
     ("sevii_late", "Islands 4-7 played: Lorelei helped (the Ruin Valley scientist leaves), Articuno met.", dict(
         add_flags=["FLAG_KANTO_HIDE_ICEFALL_CAVE_ROCKETS", "FLAG_KANTO_HIDE_RUIN_VALLEY_SCIENTIST",
                    "FLAG_KANTO_STORY_FOUGHT_ARTICUNO"])),
-    ("cerulean_cave", "All three of Cerulean Cave's conditions met: the guard on (1,13) has gone.", dict(
+    ("cerulean_cave", "Cerulean Cave's conditions met (INDIGO, CELIO has the SAPPHIRE): the guard on (1,13) has gone.", dict(
         add_flags=["FLAG_KANTO_HIDE_CERULEAN_CAVE_GUARD"])),
 ]
 STATE_NAMES = [s[0] for s in STATES]
@@ -629,7 +629,7 @@ ROADBLOCKS = [
       lambda s: not (s.flag("FLAG_BADGE_JOHTO_8_GET") and all(s.flag(f"FLAG_BADGE_KANTO_{i}_GET") for i in range(1, 9))),
       targets=["PokemonLeague_LoreleisRoom"]),
     R("cerulean_cave_guard",
-      "Cerulean Cave: the guard at (1,13) until the Indigo league, the Sevii 1-3 quest and Articuno.",
+      "Cerulean Cave: the guard at (1,13) until the Indigo league and Celio's Ruby and Sapphire.",
       "CeruleanCity scripts (CheckCaveGuard)", lambda s: not s.flag("FLAG_KANTO_HIDE_CERULEAN_CAVE_GUARD"),
       targets=["CeruleanCave_1F"]),
     R("three_island_bikers",

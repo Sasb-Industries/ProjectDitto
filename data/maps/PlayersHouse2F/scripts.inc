@@ -65,6 +65,10 @@ PlayersHouse2F_Radio3:
 PlayersHouse2F_Radio4:
 	.string "POKéMON! POKéMON CHANNEL…$"
 
+PlayersHouse2F_EventScript_Bed::
+	goto DittoBed_EventScript_Bed
+	end
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for PlayersHouse2F, translated by tools/ditto/import_crystal_events.py.
 @ Crystal map callback not ported: MAPCALLBACK_NEWMAP, PlayersHouse2FInitializeRoomCallback
