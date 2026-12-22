@@ -460,7 +460,7 @@ def build(crystal_root):
             sp0 = species_by.get(norm(m["species"]))
             if sp0 is None:
                 die(f"{c}: species {m['species']} is not a Gen 1-3 species here")
-            sp = kt.evolve(dex, sp0, lvl, False)
+            sp = kt.evolve(dex, sp0, lvl, False, info[key]["map"])
             if lvl < dex.min_level(sp):
                 problems.append(f"{c}: {sp} cannot be level {lvl}")
             item = resolve_item(dex, m["item"])
