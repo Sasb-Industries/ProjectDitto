@@ -121,8 +121,8 @@ Open questions are listed in [questions.md](questions.md). **Answered 2026-12-21
   - **Merged 2026-12-21: `johto-fruit-trees`.** All 23 Johto fruit trees give Crystal's fruit (berries mapped to Gen 3's by effect, and the seven Apricorns) once a day, using Emerald's daily flags: no save space. 169 of 169 tests pass. Two trees were picked in play; the other 21 are covered by a static check. Open for Sasha: the trees use a stand-in picture that shows as a faint brown mound and are hard to see.
   - **Running again since 2026-12-21 (evening)**, Sonnet agents at low effort (see "How the work is done"). Worktrees under `.claude/worktrees/`; each agent commits after every set piece, so if one is cut off start a fresh Sonnet agent on its branch with the brief and "continue from the commits":
     - **Merged 2026-12-21 (night): Celebi and the GS Ball, the Sevii maps, `kanto-extras`, `trade-evolutions`, `level-cap`**, 287 of 287 tests. `run.py -j 4` now runs the suite four tests at a time.
-    - **On branch `merge5`, full suite running:** `sevii-story` (Seagallop ferry, Islands 1–3, Waterfall as their reward, Moltres, Sevii's own map and Fly) and `sevii-late` (Islands 4–7).
-    - **On branch `merge6` (merge5 plus these, tested after it):** `kanto-return` (Viridian Gym, Route 22 rival, Route 23, Victory Road, Indigo, Articuno, Mewtwo) and `menus` (Town Map item, times and regions on the Pokédex area screen, Kurt's balls keep their look, stored in spare bits of the Pokémon data).
+    - **Merged 2026-12-21 (night): the Sevii story** (Seagallop ferry, Islands 1–7, Waterfall as the reward of 1–3, Moltres, Sevii's own map and Fly), 308 of 308 tests. Left: the island move tutors (`kanto-answers`), Trainer Tower, the Heracross size record.
+    - **On branch `merge6` (full suite running):** `kanto-return` (Viridian Gym, Route 22 rival, Route 23, Victory Road, Indigo, Articuno, Mewtwo) and `menus` (Town Map item, times and regions on the Pokédex area screen, Kurt's balls keep their look, stored in spare bits of the Pokémon data).
     - **Checks being written, cut from `merge6`:** `gate-check` (route checkers for Sevii, the Kanto return and all of Johto) and `kanto-e2e-2` (chained playthrough: Sevii, Indigo, Islands 4–7).
     - **Being written, one agent and branch each:** `johto-answers` (Sasha's 2026-12-21 answers for Johto; cut from `merge4`), `kanto-answers` (Sasha's 2026-12-21 answers for Kanto and the wild and trainer evolution rule; cut from `merge5`), `johto-e2e-2` (the chained Johto playthrough from Route 32 to the eighth badge; cut from `johto-merge3`), `hoenn-return` (late Hoenn's levels and story order; cut from `merge4`).
   - **Merged 2026-12-21 (evening): areas 2, 3b, 4, 7, 8, 9a and playthrough parts 1–2**, 262 of 262 tests. This includes wild Pokémon on cave and tower floors.
@@ -179,7 +179,7 @@ Content:
 Systems:
 - The Pokédex area screen and the Pokénav map show only Hoenn. The Town Map bag item does nothing.
 - Kanto's Safari Zone game, Game Corner, fossil revival, Vs. Seeker and other FireRed-only mechanics are not ported.
-- 386 coverage: see [dex_coverage.md](dex_coverage.md) (regenerate after each merge). Without a source: the five Ruby and Sapphire families (`hoenn-return` is placing them), Murkrow and Porygon2 (until the Sevii ferry merges).
+- 386 coverage: see [dex_coverage.md](dex_coverage.md) (regenerate after each merge). Without a source: the five Ruby and Sapphire families (`hoenn-return` is placing them); the checker does not count Islands 4–7 yet (`gate-check` is adding them).
 - The in-game tests have no general battle helper.
 - The Rock Climb learner list was written from memory and needs checking. TM28 is a Rock Slide placeholder.
 
