@@ -25,6 +25,9 @@ Questions 29-88 are answered or tabled; the answers are in design.md. Read as ag
 - Fuchsia's Safari Game comes back with its fee, balls and step limit (Faithfulness row); it had been a free walk-in.
 - The story now explains the Devon research: ROCKET had SILPH CO. build two machines that stir ancient POKéMON and sold them to AQUA and MAGMA; testing them caused the storms. Every line is in story_thread.md.
 
+- Mew: glimpsed at Vermilion's truck, the Lake of Rage and Mt. Pyre's summit, in any order; met on Faraway Island at level 85; it comes back if it flees or faints. The pale stones hide a MOON STONE (Mt. Moon), LEFTOVERS (Ilex Forest) and a PP MAX (Petalburg Woods). The Mt. Moon tutor teaches MOONLIGHT to moon-like Pokémon only (the Clefairy, Jigglypuff, Nidoran, Oddish, Exeggcute and Skitty families, Umbreon, Dustox, Volbeat, Illumise, Sableye, Lunatone).
+- Trainer Tower is level 74 throughout, with FireRed's four prizes, once each: Up-Grade, Dragon Scale, Metal Coat, King's Rock.
+
 **Bring up again BEFORE Sasha starts the real playthrough:**
 
 79. Navel Rock: who or what is there. Sasha will say when ready to discuss it.
