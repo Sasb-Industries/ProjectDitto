@@ -357,6 +357,7 @@ def finish(L):
 
 def choose_colosseum(L, tag, level50=True, double=False, players=(0, 1)):
     """From the first menu: COLOSSEUM, the battle mode, the level rule."""
+    L.press("A", players=players, gap=400)
     L.press("DOWN", players=players, gap=30)
     L.press("A", players=players, gap=200)
     if double:
@@ -377,3 +378,18 @@ def enter_battle(L, tag):
         walk(L, 1, direction1, b)
     L.shot(f"{tag}_spots")
     L.press("A", gap=300)
+
+
+def leave_colosseum(L, tag):
+    """Both walk from their battle spots to the door and end the link."""
+    for direction0, direction1, a, b in (("DOWN", "DOWN", (3, 7), (10, 7)), ("RIGHT", "LEFT", (6, 7), (7, 7)),
+                                         ("DOWN", "DOWN", (6, 8), (7, 8))):
+        walk(L, 0, direction0, a)
+        walk(L, 1, direction1, b)
+    for _ in range(2):
+        L.hold("DOWN", frames=12, gap=60)
+    L.run(200)
+    L.shot(f"{tag}_leave")
+    L.press("A", gap=300)
+    L.run(1200)
+    L.shot(f"{tag}_home")

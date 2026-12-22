@@ -38,10 +38,13 @@ def battle(tag, centers, parties, level50, double):
             L.shot(f"{tag}_fighting")
     L.shot(f"{tag}_end")
     outcome = [L.u(p, L.sym["gBattleOutcome"], 1) & 0x7F for p in (0, 1)]
-    for _ in range(12):
-        L.press("A", gap=120)
+    for _ in range(6):
+        L.press("A", gap=200)
     L.run(900)
     L.shot(f"{tag}_after")
+    leave_colosseum(L, tag)
+    for p, (home, _) in enumerate(centers):
+        L.expect(L.map(p) == home, f"console {p} is back in its own Center")
     return before, levels, outcome
 
 
