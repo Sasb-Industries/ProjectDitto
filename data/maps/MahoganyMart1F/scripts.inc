@@ -170,15 +170,16 @@ MahoganyMart1F_Text_LanceSplitUpText:
 	.string "LANCE: {PLAYER}, we should split up to\n"
 	.string "check this place. I'll go first.$"
 
+@ Crystal assigns this object's script at run time: it is shown only during cutscenes, when nothing can
+@ be talked to (hidden otherwise), so there is no script of its own.
+MahoganyMart1F_ObjectEvent::
+	end
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for MahoganyMart1F, translated by tools/ditto/import_crystal_events.py.
 @ Crystal scene script not ported (story state): MahoganyMart1FNoopScene, SCENE_MAHOGANYMART1F_NOOP
 @ Crystal scene script not ported (story state): MahoganyMart1FLanceUncoversStairsScene, SCENE_MAHOGANYMART1F_LANCE_UNCOVERS_STAIRS
 @ Crystal map callback not ported: MAPCALLBACK_TILES, MahoganyMart1FStaircaseCallback
-
-@ Project Ditto placeholder: needs hand script (script assigned at run time (Crystal's ObjectEvent); Crystal ObjectEvent)
-MahoganyMart1F_ObjectEvent::
-	end
 
 @ Crystal's stock also had RAGECANDYBAR, FLOWER_MAIL, which this game does not have.
 MahoganyMart1F_GrannyScript::

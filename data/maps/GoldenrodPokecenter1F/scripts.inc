@@ -134,6 +134,21 @@ GoldenrodPokecenter1F_Text_GsBallNoRoom:
 	.string "Your BAG is full. I will hold on to it\n"
 	.string "until you have room.$"
 
+@ Project Ditto: Crystal asks for EON MAIL, which this game does not have, so there is no trade.
+GoldenrodPokecenter1F_PokefanF::
+	msgbox GoldenrodPokecenter1F_Text_PokefanF, MSGBOX_NPC
+	end
+
+@ Project Ditto: NEW LINE for Sasha's review
+GoldenrodPokecenter1F_Text_PokefanF:
+	.string "Oh my, your pack looks so heavy!\p"
+	.string "My daughter wanted some EON MAIL, but\n"
+	.string "it can't be found anywhere these days.$"
+
+@ Crystal assigns this object's script at run time (cutscene only); nothing to talk to.
+GoldenrodPokecenter1F_ObjectEvent::
+	end
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for GoldenrodPokecenter1F, translated by tools/ditto/import_crystal_events.py.
 @ Crystal trigger not placed: (3, 7) SCENE_GOLDENRODPOKECENTER1F_GS_BALL -> GoldenrodPokecenter1F_GSBallSceneLeft
@@ -147,21 +162,12 @@ GoldenrodPokecenter1F_NurseScript::
 	release
 	end
 
-@ Project Ditto placeholder: needs hand script (script assigned at run time (Crystal's ObjectEvent); Crystal ObjectEvent)
-GoldenrodPokecenter1F_ObjectEvent::
-	end
-
 GoldenrodPokecenter1F_GameboyKidScript::
 	msgbox GoldenrodPokecenter1F_GameboyKidText, MSGBOX_NPC
 	end
 
 GoldenrodPokecenter1F_LassScript::
 	msgbox GoldenrodPokecenter1F_LassText, MSGBOX_NPC
-	end
-
-@ Project Ditto placeholder: needs hand script (gives or checks items: giveitem; Crystal GoldenrodPokecenter1FPokefanF)
-GoldenrodPokecenter1F_PokefanF::
-	msgbox GoldenrodPokecenter1F_PokefanFDoYouHaveEonMailText_Placeholder, MSGBOX_NPC
 	end
 
 GoldenrodPokecenter1F_GameboyKidText:
@@ -177,7 +183,4 @@ GoldenrodPokecenter1F_LassText:
 	.string "disadvantage.\p"
 	.string "I don't think there is a single POKéMON\n"
 	.string "that is the toughest.$"
-
-GoldenrodPokecenter1F_PokefanFDoYouHaveEonMailText_Placeholder:
-	.string "Oh my, your pack looks so heavy!$"
 @ END ditto:import_crystal_events

@@ -46,6 +46,16 @@ CinnabarIsland_PokemonCenter_1F_Text_LetsGo:
 CinnabarIsland_PokemonCenter_1F_Text_OhNotDoneYet:
 	.string "Oh, you're still not done yet?$"
 
+@ Project Ditto: NEW LINE for Sasha's review
+CinnabarIsland_PokemonCenter_1F_EventScript_Gentleman::
+	msgbox CinnabarIsland_PokemonCenter_1F_Gentleman_Line, MSGBOX_NPC
+	end
+
+CinnabarIsland_PokemonCenter_1F_Gentleman_Line:
+	.string "Do you have lots of friends?\p"
+	.string "It's worth taking the time to make new\n"
+	.string "ones.$"
+
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for CinnabarIsland_PokemonCenter_1F, translated by tools/ditto/import_frlg_events.py.
 
@@ -59,10 +69,6 @@ CinnabarIsland_PokemonCenter_1F_EventScript_Nurse::
 
 CinnabarIsland_PokemonCenter_1F_EventScript_CooltrainerF::
 	msgbox CinnabarIsland_PokemonCenter_1F_Text_CinnabarGymLocked, MSGBOX_NPC
-	end
-
-CinnabarIsland_PokemonCenter_1F_EventScript_Gentleman::
-	msgbox CinnabarIsland_PokemonCenter_1F_Text_VisitUnionRoom, MSGBOX_NPC
 	end
 
 CinnabarIsland_PokemonCenter_1F_EventScript_Youngster::
@@ -85,17 +91,6 @@ CinnabarIsland_PokemonCenter_1F_Text_CinnabarGymLocked:
 	.string "mansion?\p"
 	.string "The GYM LEADER's friend used to\n"
 	.string "live there, they say.$"
-
-CinnabarIsland_PokemonCenter_1F_Text_VisitUnionRoom:
-	.string "Do you have lots of friends?\p"
-	.string "Linking up with the usual friends\n"
-	.string "is fun, of course.\p"
-	.string "But how about visiting the\n"
-	.string "UNION ROOM every so often?\p"
-	.string "Who knows, you may end up making\n"
-	.string "new friends.\p"
-	.string "I think it would be worth your time\n"
-	.string "to check the UNION ROOM.$"
 
 CinnabarIsland_PokemonCenter_1F_Text_EvolutionCanWaitForNewMoves:
 	.string "POKéMON can still learn techniques\n"

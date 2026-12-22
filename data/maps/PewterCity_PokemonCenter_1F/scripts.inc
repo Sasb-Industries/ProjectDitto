@@ -15,6 +15,15 @@ PewterCity_PokemonCenter_1F_EventScript_Jigglypuff::
 PewterCity_PokemonCenter_1F_Text_Jigglypuff:
 	.string "JIGGLYPUFF: Puu pupuu!$"
 
+@ Project Ditto: NEW LINE for Sasha's review
+PewterCity_PokemonCenter_1F_MysteryEventClub_EventScript_Woman::
+	msgbox PewterCity_PokemonCenter_1F_MysteryEventClub_Woman_Line, MSGBOX_NPC
+	end
+
+PewterCity_PokemonCenter_1F_MysteryEventClub_Woman_Line:
+	.string "Hi, glad to meet you!\n"
+	.string "Our club isn't meeting any more.$"
+
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for PewterCity_PokemonCenter_1F, translated by tools/ditto/import_frlg_events.py.
 
@@ -42,11 +51,6 @@ PewterCity_PokemonCenter_1F_EventScript_Youngster::
 	msgbox PewterCity_PokemonCenter_1F_Text_WhenJiggylypuffSingsMonsGetDrowsy, MSGBOX_NPC
 	end
 
-@ Project Ditto placeholder: needs hand script (FireRed special: special ShowEasyChatScreen; FireRed MysteryEventClub_EventScript_Woman)
-PewterCity_PokemonCenter_1F_MysteryEventClub_EventScript_Woman::
-	msgbox PewterCity_PokemonCenter_1F_Text_IdLoveToHearYourProfile_Placeholder, MSGBOX_NPC
-	end
-
 PewterCity_PokemonCenter_1F_EventScript_GBAKid1::
 	lock
 	msgbox PewterCity_PokemonCenter_1F_Text_TradingMyClefairyForPikachu
@@ -70,9 +74,6 @@ PewterCity_PokemonCenter_1F_Text_WhenJiggylypuffSingsMonsGetDrowsy:
 	.string "drowsy…\p"
 	.string "…Me, too…\n"
 	.string "Snore…$"
-
-PewterCity_PokemonCenter_1F_Text_IdLoveToHearYourProfile_Placeholder:
-	.string "Hi, glad to meet you!$"
 
 PewterCity_PokemonCenter_1F_Text_TradingMyClefairyForPikachu:
 	.string "I really want a PIKACHU, so I'm\n"

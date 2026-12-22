@@ -30,8 +30,4 @@ CeruleanCity_House1_Text_Fields:
 
 CeruleanCity_House1_MapScripts::
 	.byte 0
-
-CeruleanCity_House1_Text_AnyInterestInBerries_Placeholder:
-	.string "I concoct a variety of medicine\n"
-	.string "from BERRY POWDER.$"
 @ END ditto:import_frlg_events

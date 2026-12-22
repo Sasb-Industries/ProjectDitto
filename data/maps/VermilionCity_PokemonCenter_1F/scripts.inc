@@ -1,3 +1,13 @@
+@ Project Ditto: NEW LINE for Sasha's review
+VermilionCity_PokemonCenter_1F_EventScript_VSSeekerWoman::
+	msgbox VermilionCity_PokemonCenter_1F_VSSeekerWoman_Line, MSGBOX_NPC
+	end
+
+VermilionCity_PokemonCenter_1F_VSSeekerWoman_Line:
+	.string "The urge to battle someone you've\n"
+	.string "tangled with before…\p"
+	.string "Ah, well. It passes.$"
+
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for VermilionCity_PokemonCenter_1F, translated by tools/ditto/import_frlg_events.py.
 
@@ -29,11 +39,6 @@ VermilionCity_PokemonCenter_1F_EventScript_Youngster::
 	msgbox VermilionCity_PokemonCenter_1F_Text_AllMonWeakToSpecificTypes, MSGBOX_NPC
 	end
 
-@ Project Ditto placeholder: needs hand script (gives or checks items: giveitem; FireRed VermilionCity_PokemonCenter_1F_EventScript_VSSeekerWoman)
-VermilionCity_PokemonCenter_1F_EventScript_VSSeekerWoman::
-	msgbox VermilionCity_PokemonCenter_1F_Text_UrgeToBattleSomeoneAgain_Placeholder, MSGBOX_NPC
-	end
-
 VermilionCity_PokemonCenter_1F_EventScript_PokemonJournalLtSurge::
 	lockall
 	msgbox VermilionCity_PokemonCenter_1F_PokemonJournal_Text_SpecialFeatureLtSurge
@@ -58,10 +63,6 @@ VermilionCity_PokemonCenter_1F_Text_AllMonWeakToSpecificTypes:
 	.string "points against specific types.\p"
 	.string "So, there appears to be no\n"
 	.string "universally strong POKéMON.$"
-
-VermilionCity_PokemonCenter_1F_Text_UrgeToBattleSomeoneAgain_Placeholder:
-	.string "The urge to battle with someone\n"
-	.string "you've tangled with before…$"
 
 VermilionCity_PokemonCenter_1F_PokemonJournal_Text_SpecialFeatureLtSurge:
 	.string "POKéMON JOURNAL\p"

@@ -274,6 +274,11 @@ CherrygroveCity_GGNo:
 	.string "Oh… It's something I enjoy doing…\p"
 	.string "Fine. Come see me when you like.$"
 
+@ Crystal assigns this object's script at run time: it is shown only during cutscenes, when nothing can
+@ be talked to (hidden otherwise), so there is no script of its own.
+CherrygroveCity_ObjectEvent::
+	end
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for CherrygroveCity, translated by tools/ditto/import_crystal_events.py.
 @ Crystal scene script not ported (story state): CherrygroveCityNoop1Scene, SCENE_CHERRYGROVECITY_NOOP
@@ -284,10 +289,6 @@ CherrygroveCity_GGNo:
 
 CherrygroveCity_MapScripts::
 	.byte 0
-
-@ Project Ditto placeholder: needs hand script (script assigned at run time (Crystal's ObjectEvent); Crystal ObjectEvent)
-CherrygroveCity_ObjectEvent::
-	end
 
 CherrygroveCity_Sign::
 	msgbox CherrygroveCity_SignText, MSGBOX_SIGN

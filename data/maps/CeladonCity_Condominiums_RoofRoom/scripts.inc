@@ -49,6 +49,15 @@ CeladonCity_Condominiums_RoofRoom_EventScript_GotEevee::
 CeladonCity_Condominiums_RoofRoom_Text_ObtainedAnEevee:
 	.string "{PLAYER} obtained an EEVEE!$"
 
+@ Project Ditto: NEW LINE for Sasha's review
+CeladonCity_Condominiums_RoofRoom_EventScript_Blackboard::
+	msgbox CeladonCity_Condominiums_RoofRoom_Blackboard_Line, MSGBOX_SIGN
+	end
+
+CeladonCity_Condominiums_RoofRoom_Blackboard_Line:
+	.string "A lecture about link play was written\n"
+	.string "here. It has been half rubbed out.$"
+
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for CeladonCity_Condominiums_RoofRoom, translated by tools/ditto/import_frlg_events.py.
 
@@ -57,11 +66,6 @@ CeladonCity_Condominiums_RoofRoom_MapScripts::
 
 CeladonCity_Condominiums_RoofRoom_EventScript_BlackBelt::
 	msgbox CeladonCity_Condominiums_RoofRoom_Text_TheresNothingIDontKnow, MSGBOX_NPC
-	end
-
-@ Project Ditto placeholder: needs hand script (sets story state: setvar; FireRed CeladonCity_Condominiums_RoofRoom_EventScript_Blackboard)
-CeladonCity_Condominiums_RoofRoom_EventScript_Blackboard::
-	msgbox CeladonCity_Condominiums_RoofRoom_Text_WirelessAdapterLecture_Placeholder, MSGBOX_SIGN
 	end
 
 CeladonCity_Condominiums_RoofRoom_EventScript_TMsPamphlet::
@@ -75,9 +79,6 @@ CeladonCity_Condominiums_RoofRoom_Text_TheresNothingIDontKnow:
 	.string "in your GAME BOY ADVANCE!\p"
 	.string "Get together with your friends and\n"
 	.string "enjoy trading POKéMON!$"
-
-CeladonCity_Condominiums_RoofRoom_Text_WirelessAdapterLecture_Placeholder:
-	.string "POKéMON Lecture$"
 
 CeladonCity_Condominiums_RoofRoom_Text_PamphletOnTMs:
 	.string "It's a pamphlet on TMs.\p"

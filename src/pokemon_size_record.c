@@ -168,6 +168,26 @@ void CompareSeedotSize(void)
     gSpecialVar_Result = CompareMonSize(SPECIES_SEEDOT, sizeRecord);
 }
 
+// Project Ditto: Six Island's HERACROSS record. An unused var holds it; 0 (never set) is the default.
+static u16 *HeracrossSizeRecord(void)
+{
+    u16 *sizeRecord = GetVarPointer(VAR_HERACROSS_SIZE_RECORD);
+
+    if (*sizeRecord == 0)
+        *sizeRecord = DEFAULT_MAX_SIZE;
+    return sizeRecord;
+}
+
+void GetHeracrossSizeRecordInfo(void)
+{
+    GetMonSizeRecordInfo(SPECIES_HERACROSS, HeracrossSizeRecord());
+}
+
+void CompareHeracrossSize(void)
+{
+    gSpecialVar_Result = CompareMonSize(SPECIES_HERACROSS, HeracrossSizeRecord());
+}
+
 void InitLotadSizeRecord(void)
 {
     VarSet(VAR_LOTAD_SIZE_RECORD, DEFAULT_MAX_SIZE);

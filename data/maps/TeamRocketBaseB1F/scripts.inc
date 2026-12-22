@@ -621,6 +621,11 @@ TeamRocketBaseB1F_Text_SecretSwitchText:
 TeamRocketBaseB1F_Text_SwitchOffText:
 	.string "The switch is turned off.$"
 
+@ Crystal assigns this object's script at run time: it is shown only during cutscenes, when nothing can
+@ be talked to (hidden otherwise), so there is no script of its own.
+TeamRocketBaseB1F_ObjectEvent::
+	end
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for TeamRocketBaseB1F, translated by tools/ditto/import_crystal_events.py.
 @ Crystal scene script not ported (story state): TeamRocketBaseB1FNoopScene, SCENE_TEAMROCKETBASEB1F_TRAPS
@@ -655,10 +660,6 @@ TeamRocketBaseB1F_Text_SwitchOffText:
 @ Crystal trigger not placed: (3, 13) SCENE_TEAMROCKETBASEB1F_TRAPS -> ExplodingTrap20
 @ Crystal trigger not placed: (4, 13) SCENE_TEAMROCKETBASEB1F_TRAPS -> ExplodingTrap21
 @ Crystal trigger not placed: (5, 13) SCENE_TEAMROCKETBASEB1F_TRAPS -> ExplodingTrap22
-
-@ Project Ditto placeholder: needs hand script (script assigned at run time (Crystal's ObjectEvent); Crystal ObjectEvent)
-TeamRocketBaseB1F_ObjectEvent::
-	end
 
 TeamRocketBaseB1F_TrainerGruntM16::
 	trainerbattle_single TRAINER_JOHTO_GRUNTM_16, TeamRocketBaseB1F_GruntM16SeenText, TeamRocketBaseB1F_GruntM16BeatenText
