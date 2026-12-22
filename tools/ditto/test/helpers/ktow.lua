@@ -104,8 +104,12 @@ function ktowFight(limit)
             for b = 0, 3 do
                 -- the player's side stays on its feet: the climb is under test, not the fights
                 local mon = sym("gBattleMons") + b * 0x58
-                if b % 2 == 0 and emu:read16(mon + 0x28) > 0 then emu:write16(mon + 0x28, emu:read16(mon + 0x2C)) end
-                for m = 0, 3 do emu:write8(sym("gBattleMons") + b * 0x58 + 0x24 + m, 5) end
+                if b % 2 == 0 and emu:read16(mon + 0x28) > 0 then
+                    emu:write16(mon + 0x28, emu:read16(mon + 0x2C)); emu:write32(mon + 0x4C, 0)
+                    for m = 0, 3 do emu:write8(mon + 0x24 + m, 5) end
+                elseif b % 2 == 1 and i % 300 == 0 and emu:read16(mon + 0x28) > 1 then
+                    emu:write16(mon + 0x28, 1) -- a foe that heals itself for ever
+                end
                 emu:write8(sym("gActionSelectionCursor") + b, 0)
                 emu:write8(sym("gMoveSelectionCursor") + b, (i // 80) % 2)
             end
