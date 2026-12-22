@@ -4120,7 +4120,7 @@ static const struct TrainerMonNoItemCustomMoves sParty_JohtoRed1[] = {
     {
     .iv = 234,
     .lvl = 100,
-    .species = SPECIES_RAICHU,
+    .species = SPECIES_PIKACHU,
     .moves = {MOVE_CHARM, MOVE_QUICK_ATTACK, MOVE_THUNDERBOLT, MOVE_THUNDER},
     },
     {
@@ -4133,7 +4133,7 @@ static const struct TrainerMonNoItemCustomMoves sParty_JohtoRed1[] = {
     .iv = 234,
     .lvl = 94,
     .species = SPECIES_SNORLAX,
-    .moves = {MOVE_AMNESIA, MOVE_HYPER_BEAM, MOVE_REST, MOVE_BODY_SLAM},
+    .moves = {MOVE_AMNESIA, MOVE_SNORE, MOVE_REST, MOVE_BODY_SLAM},
     },
     {
     .iv = 234,
@@ -4145,7 +4145,7 @@ static const struct TrainerMonNoItemCustomMoves sParty_JohtoRed1[] = {
     .iv = 234,
     .lvl = 96,
     .species = SPECIES_CHARIZARD,
-    .moves = {MOVE_FLAMETHROWER, MOVE_WING_ATTACK, MOVE_SLASH, MOVE_EMBER},
+    .moves = {MOVE_FLAMETHROWER, MOVE_WING_ATTACK, MOVE_SLASH, MOVE_FIRE_SPIN},
     },
     {
     .iv = 234,

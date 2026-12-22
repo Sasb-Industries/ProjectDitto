@@ -374,4 +374,6 @@
 #define FLAG_JOHTO_LEFTOVER_GOT_STEEL_WING       JOHTO_STORY_FLAG(502) // Route 28's Celebrity
 #define FLAG_JOHTO_LEFTOVER_GOT_HERACROSS_BALL   JOHTO_STORY_FLAG(503) // Six Island's measurer gave the NEST BALL
 
+// ---- Postgame: Mt. Silver and Red (flags 425-440; none used) ----
+
 #endif // GUARD_CONSTANTS_DITTO_JOHTO_STORY_H

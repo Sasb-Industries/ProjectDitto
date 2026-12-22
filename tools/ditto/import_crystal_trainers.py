@@ -101,7 +101,7 @@ CLASS_MAP = {
     "CHUCK": (L + "LEADER", P + "LEADER_NORMAN"),
     "CLAIR": (L + "LEADER", P + "LEADER_ROXANNE"),
     "RIVAL1": (L + "RIVAL", P + "WALLY"),
-    "RED": ("new:POKéMON TRAINER:25", P + "RED"),
+    "RED": ("new:{PKMN} TRAINER:25", P + "RED"),
     "SCIENTIST": (L + "KANTO_SCIENTIST", P + "KANTO_SCIENTIST"),
     "YOUNGSTER": (L + "YOUNGSTER", P + "YOUNGSTER"),
     "SCHOOLBOY": (L + "SCHOOL_KID", P + "SCHOOL_KID_M"),
@@ -469,7 +469,8 @@ def build(crystal_root):
             sp0 = species_by.get(norm(m["species"]))
             if sp0 is None:
                 die(f"{c}: species {m['species']} is not a Gen 1-3 species here")
-            sp = kt.evolve(dex, sp0, lvl, False, info[key]["map"])
+            verbatim = bool(boss and boss.get("verbatim"))  # Crystal's species and moves as they are
+            sp = sp0 if verbatim else kt.evolve(dex, sp0, lvl, False, info[key]["map"])
             if lvl < dex.min_level(sp):
                 problems.append(f"{c}: {sp} cannot be level {lvl}")
             item = resolve_item(dex, m["item"])
@@ -484,7 +485,7 @@ def build(crystal_root):
                         or any(dex.moves[w][0] == "TYPE_FAIRY" for w in real):
                     stats["Pokemon on default moves (a Crystal move is not legal in Gen 3)"] += 1
                 else:
-                    mv = kt.update_moves(dex, sp0, m["lvl"], sp, lvl, [w for w in want])
+                    mv = [w for w in want] if verbatim else kt.update_moves(dex, sp0, m["lvl"], sp, lvl, [w for w in want])
                     # fill empty slots with the default level-up moves not already known
                     fill = [x for x in reversed(default_moves(dex, sp, lvl)) if x not in mv]
                     mv = [x if x != "MOVE_NONE" else (fill.pop(0) if fill else "MOVE_NONE") for x in mv]

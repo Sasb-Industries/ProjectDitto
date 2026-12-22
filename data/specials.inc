@@ -602,3 +602,4 @@ gSpecials::
 	def_special DittoHandOverSelectedMon
 	def_special GetHeracrossSizeRecordInfo
 	def_special CompareHeracrossSize
+	def_special DittoRedCredits, waitstate=1 @ Project Ditto: after Red on Mt. Silver
