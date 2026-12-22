@@ -195,6 +195,32 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "MtMoon_1F_EventScript_BaldingMan",
       "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_KANTO_METEORITE",
+      "x": 45,
+      "y": 2,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MtMoon_1F_EventScript_Moonstone",
+      "flag": "FLAG_DITTO_MOON_SECRET_KANTO"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_KANTO_OLD_MAN_1",
+      "x": 17,
+      "y": 33,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MtMoon_1F_EventScript_MoonlightTutor",
+      "flag": "0"
     }
   ],
   "warp_events": [

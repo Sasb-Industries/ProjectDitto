@@ -600,3 +600,15 @@ MtPyre_Summit_Text_HoennTrioTale:
 	.string "Then, its duty done, the green POKéMON\n"
 	.string "flew off into the wild blue yonder…$"
 
+
+@ Project Ditto: Mew, glimpsed once, then gone.
+MtPyre_Summit_EventScript_MewGlimpse::
+	lockall
+	goto_if_set FLAG_DITTO_MEW_SEEN_HOENN, DittoMew_EventScript_NoGlimpse
+	getplayerxy VAR_0x8004, VAR_0x8005
+	subvar VAR_0x8005, 4
+	setvar VAR_0x8006, LOCALID_DITTO_MEW_HOENN
+	call DittoMew_EventScript_Glimpse
+	setflag FLAG_DITTO_MEW_SEEN_HOENN
+	goto DittoMew_EventScript_NoGlimpse
+	end

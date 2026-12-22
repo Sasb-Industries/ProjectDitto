@@ -3,8 +3,19 @@
 @ off with DoSSAnneDepartureCutscene (src/ditto_ss_anne.c), then the player is put back in
 @ Vermilion City at the foot of the pier.
 SSAnne_Exterior_MapScripts::
+	map_script MAP_SCRIPT_ON_LOAD, SSAnne_Exterior_OnLoad
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, SSAnne_Exterior_OnFrame
 	.byte 0
+
+@ Project Ditto: the gangplank's doors lead nowhere once the ship has sailed.
+SSAnne_Exterior_OnLoad:
+	call_if_ge VAR_KANTO_STORY_VERMILION_SCENE, 2, SSAnne_Exterior_EventScript_ShutGangplank
+	end
+
+SSAnne_Exterior_EventScript_ShutGangplank::
+	setmetatile 32, 14, 737, TRUE
+	setmetatile 33, 15, 800, TRUE
+	return
 
 SSAnne_Exterior_OnFrame:
 	map_script_2 VAR_KANTO_STORY_VERMILION_SCENE, 1, SSAnne_Exterior_ExitSSAnne
@@ -68,3 +79,15 @@ SSAnne_Exterior_Movement_WalkDown:
 @ FireRed's events for SSAnne_Exterior, translated by tools/ditto/import_frlg_events.py.
 @ FireRed map scripts not ported (story state): MAP_SCRIPT_ON_TRANSITION SSAnne_Exterior_OnTransition; MAP_SCRIPT_ON_FRAME_TABLE SSAnne_Exterior_OnFrame
 @ END ditto:import_frlg_events
+
+@ Project Ditto: Mew, glimpsed once, then gone.
+SSAnne_Exterior_EventScript_MewGlimpse::
+	lockall
+	goto_if_set FLAG_DITTO_MEW_SEEN_KANTO, DittoMew_EventScript_NoGlimpse
+	setvar VAR_0x8004, 54
+	setvar VAR_0x8005, 2
+	setvar VAR_0x8006, LOCALID_DITTO_MEW_KANTO
+	call DittoMew_EventScript_Glimpse
+	setflag FLAG_DITTO_MEW_SEEN_KANTO
+	goto DittoMew_EventScript_NoGlimpse
+	end

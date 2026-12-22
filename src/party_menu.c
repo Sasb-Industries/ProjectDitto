@@ -2066,6 +2066,20 @@ static u8 CanMonLearnTMTutor(struct Pokemon *mon, u16 item, u8 tutor)
 // Project Ditto: the coin tutor's TMs, in TUTOR_MOVE_COIN_* order
 static const u16 sCoinTutorTms[] = {ITEM_TM35, ITEM_TM24, ITEM_TM13};
 
+// Project Ditto: who Mt. Moon's tutor can teach MOONLIGHT: the families that learn it and
+// those of the MOON STONE, plus LUNATONE. (check_moves.py reads this list.)
+static const u16 sMoonlightTutorSpecies[] =
+{
+    SPECIES_CLEFFA, SPECIES_CLEFAIRY, SPECIES_CLEFABLE,
+    SPECIES_IGGLYBUFF, SPECIES_JIGGLYPUFF, SPECIES_WIGGLYTUFF,
+    SPECIES_NIDORAN_F, SPECIES_NIDORINA, SPECIES_NIDOQUEEN,
+    SPECIES_NIDORAN_M, SPECIES_NIDORINO, SPECIES_NIDOKING,
+    SPECIES_ODDISH, SPECIES_GLOOM, SPECIES_VILEPLUME, SPECIES_BELLOSSOM,
+    SPECIES_EXEGGCUTE, SPECIES_EXEGGUTOR, SPECIES_SKITTY, SPECIES_DELCATTY,
+    SPECIES_UMBREON, SPECIES_DUSTOX, SPECIES_VOLBEAT, SPECIES_ILLUMISE,
+    SPECIES_SABLEYE, SPECIES_LUNATONE,
+};
+
 static u16 GetTutorMove(u8 tutor)
 {
     switch (tutor) // Project Ditto
@@ -2076,6 +2090,8 @@ static u16 GetTutorMove(u8 tutor)
         return MOVE_BLAST_BURN;
     case TUTOR_MOVE_HYDRO_CANNON:
         return MOVE_HYDRO_CANNON;
+    case TUTOR_MOVE_MOONLIGHT:
+        return MOVE_MOONLIGHT;
     }
     if (tutor >= TUTOR_MOVE_COIN_FLAMETHROWER)
         return ItemIdToBattleMoveId(sCoinTutorTms[tutor - TUTOR_MOVE_COIN_FLAMETHROWER]);
@@ -2092,6 +2108,17 @@ static bool8 CanLearnTutorMove(u16 species, u8 tutor)
         return species == SPECIES_CHARIZARD;
     case TUTOR_MOVE_HYDRO_CANNON:
         return species == SPECIES_BLASTOISE;
+    case TUTOR_MOVE_MOONLIGHT:
+    {
+        u32 i;
+
+        for (i = 0; i < ARRAY_COUNT(sMoonlightTutorSpecies); i++)
+        {
+            if (sMoonlightTutorSpecies[i] == species)
+                return TRUE;
+        }
+        return FALSE;
+    }
     }
     if (tutor >= TUTOR_MOVE_COIN_FLAMETHROWER)
         return CanSpeciesLearnTMHM(species, ITEM_TO_TMHM_INDEX(sCoinTutorTms[tutor - TUTOR_MOVE_COIN_FLAMETHROWER])) != 0;

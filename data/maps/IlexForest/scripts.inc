@@ -951,3 +951,8 @@ IlexForest_SignpostText:
 	.string "Please watch out for items that may\n"
 	.string "have been dropped.$"
 @ END ditto:import_crystal_events
+
+@ Project Ditto: a MOONLIGHT spot (src/data/ditto_moonlight_spots.h).
+IlexForest_EventScript_Moonstone::
+	goto DittoMoonlight_EventScript_Spot
+	end

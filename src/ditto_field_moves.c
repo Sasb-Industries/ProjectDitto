@@ -562,3 +562,25 @@ void DittoFieldCallback_DigSpot(void)
     gFieldEffectArguments[0] = GetCursorSelectionMonId();
     FieldEffectStart(FLDEFF_USE_DIG);
 }
+
+// MOONLIGHT: not an HM. Secrets at marked spots, at night.
+
+#include "data/ditto_moonlight_spots.h"
+
+// VAR_0x8008 = the item of the spot the player faces (ITEM_NONE for Mirage Island's).
+void DittoFindMoonlightSpot(void)
+{
+    s16 x, y;
+    u32 i;
+
+    gSpecialVar_0x8008 = ITEM_NONE;
+    GetXYCoordsOneStepInFrontOfPlayer(&x, &y);
+    for (i = 0; i < ARRAY_COUNT(sMoonlightSpots); i++)
+    {
+        if (sMoonlightSpots[i].mapGroup == gSaveBlock1Ptr->location.mapGroup
+         && sMoonlightSpots[i].mapNum == gSaveBlock1Ptr->location.mapNum
+         && sMoonlightSpots[i].x + MAP_OFFSET == x
+         && sMoonlightSpots[i].y + MAP_OFFSET == y)
+            gSpecialVar_0x8008 = sMoonlightSpots[i].item;
+    }
+}

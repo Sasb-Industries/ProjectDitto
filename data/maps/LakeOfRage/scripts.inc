@@ -313,3 +313,15 @@ LakeOfRage_SignText:
 	.string "LAKE OF RAGE, also known as GYARADOS\n"
 	.string "LAKE.$"
 @ END ditto:import_crystal_events
+
+@ Project Ditto: Mew, glimpsed once, then gone.
+LakeOfRage_EventScript_MewGlimpse::
+	lockall
+	goto_if_set FLAG_DITTO_MEW_SEEN_JOHTO, DittoMew_EventScript_NoGlimpse
+	getplayerxy VAR_0x8004, VAR_0x8005
+	subvar VAR_0x8005, 4
+	setvar VAR_0x8006, LOCALID_DITTO_MEW_JOHTO
+	call DittoMew_EventScript_Glimpse
+	setflag FLAG_DITTO_MEW_SEEN_JOHTO
+	goto DittoMew_EventScript_NoGlimpse
+	end

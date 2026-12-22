@@ -48,3 +48,16 @@ Route130_EventScript_Santiago::
 	msgbox Route130_Text_SantiagoPostBattle, MSGBOX_AUTOCLOSE
 	end
 
+
+@ Project Ditto: a MOONLIGHT spot (src/data/ditto_moonlight_spots.h).
+Route130_EventScript_Moonstone::
+	goto DittoMoonlight_EventScript_Spot
+	end
+
+@ Project Ditto: the far side of MIRAGE ISLAND. (Water lies here until the island is solid.)
+Route130_EventScript_ToFaraway::
+	lockall
+	goto_if_unset FLAG_DITTO_MIRAGE_SOLID, DittoMew_EventScript_NoGlimpse
+	releaseall
+	goto DittoMew_EventScript_AskFaraway
+	end

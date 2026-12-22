@@ -418,4 +418,17 @@
 // 1: just boarded; 2: the grandfather will run into the player; 3, 4: leaving the ship at Olivine, Vermilion
 #define VAR_JOHTO_SHIP_SCENE                     JOHTO_STORY_VAR(86)
 
+// ---- Mew and Moonlight (flags 452-470) ----
+#define FLAG_DITTO_MEW_SEEN_KANTO                JOHTO_STORY_FLAG(452) // by the truck at Vermilion's harbor
+#define FLAG_DITTO_MEW_SEEN_JOHTO                JOHTO_STORY_FLAG(453) // Lake of Rage
+#define FLAG_DITTO_MEW_SEEN_HOENN                JOHTO_STORY_FLAG(454) // Mt. Pyre's summit
+#define FLAG_DITTO_MIRAGE_SOLID                  JOHTO_STORY_FLAG(455) // MOONLIGHT made MIRAGE ISLAND solid
+#define FLAG_DITTO_HIDE_MEW_GLIMPSE              JOHTO_STORY_FLAG(456) // the glimpse's Mew; set except while it shows
+#define FLAG_DITTO_HIDE_FARAWAY_SHIP             JOHTO_STORY_FLAG(457) // no ship or sailor at FARAWAY ISLAND
+#define FLAG_DITTO_TUTOR_MOONLIGHT               JOHTO_STORY_FLAG(458) // lesson count, low bit
+#define FLAG_DITTO_TUTOR2_MOONLIGHT              JOHTO_STORY_FLAG(459) // lesson count, high bit
+#define FLAG_DITTO_MOON_SECRET_KANTO             JOHTO_STORY_FLAG(460) // Mt. Moon
+#define FLAG_DITTO_MOON_SECRET_JOHTO             JOHTO_STORY_FLAG(461) // Ilex Forest
+#define FLAG_DITTO_MOON_SECRET_HOENN             JOHTO_STORY_FLAG(462) // Petalburg Woods
+
 #endif // GUARD_CONSTANTS_DITTO_JOHTO_STORY_H
