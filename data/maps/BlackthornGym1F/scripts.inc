@@ -196,6 +196,25 @@ BlackthornGym1F_Text_StatueWon:
 	.string "WINNING TRAINERS:\n"
 	.string "{PLAYER}$"
 
+
+@ Project Ditto: story thread
+@ After GIOVANNI is beaten in VIRIDIAN, the news is old.
+BlackthornGym1F_Text_LeagueAfterViridian:
+	.string "What's the matter?\p"
+	.string "Aren't you headed to the POKéMON\n"
+	.string "LEAGUE?\p"
+	.string "Don't you know where it is?\p"
+	.string "From here, go to NEW BARK TOWN, and SURF\n"
+	.string "east to KANTO.\p"
+	.string "The route there is very tough.\p"
+	.string "The LEAGUE wants all eight of KANTO's\n"
+	.string "BADGES, too.\p"
+	.string "Don't you dare lose at the POKéMON\n"
+	.string "LEAGUE!\p"
+	.string "If you do, I'll feel even worse about\n"
+	.string "having lost to you!\p"
+	.string "Give it everything you've got.$"
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for BlackthornGym1F, translated by tools/ditto/import_crystal_events.py.
 @ Crystal map callback not ported: MAPCALLBACK_TILES, BlackthornGym1FBouldersCallback
@@ -250,21 +269,3 @@ BlackthornGym1F_CooltrainerfLolaAfterBattleText:
 	.string "Dragons are weak against dragontype\n"
 	.string "moves.$"
 @ END ditto:import_crystal_events
-
-@ Project Ditto: story thread
-@ After GIOVANNI is beaten in VIRIDIAN, the news is old.
-BlackthornGym1F_Text_LeagueAfterViridian:
-	.string "What's the matter?\p"
-	.string "Aren't you headed to the POKéMON\n"
-	.string "LEAGUE?\p"
-	.string "Don't you know where it is?\p"
-	.string "From here, go to NEW BARK TOWN, and SURF\n"
-	.string "east to KANTO.\p"
-	.string "The route there is very tough.\p"
-	.string "The LEAGUE wants all eight of KANTO's\n"
-	.string "BADGES, too.\p"
-	.string "Don't you dare lose at the POKéMON\n"
-	.string "LEAGUE!\p"
-	.string "If you do, I'll feel even worse about\n"
-	.string "having lost to you!\p"
-	.string "Give it everything you've got.$"
