@@ -1,4 +1,5 @@
 #include "global.h"
+#include "ditto_bug_contest.h"
 #include "item_use.h"
 #include "battle.h"
 #include "battle_pyramid.h"
@@ -912,6 +913,8 @@ static void ItemUseOnFieldCB_EscapeRope(u8 taskId)
 
 bool8 CanUseDigOrEscapeRopeOnCurMap(void)
 {
+    if (DittoBugContestActive())
+        return FALSE;
     if (gMapHeader.allowEscaping)
         return TRUE;
     else

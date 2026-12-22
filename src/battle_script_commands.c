@@ -1,4 +1,5 @@
 #include "global.h"
+#include "ditto_bug_contest.h"
 #include "berry.h"
 #include "battle.h"
 #include "ditto_ghost.h"
@@ -9963,7 +9964,7 @@ static void Cmd_handleballthrow(void)
         u32 odds;
         u8 catchRate;
 
-        if (gLastUsedItem == ITEM_SAFARI_BALL)
+        if (gLastUsedItem == ITEM_SAFARI_BALL && !gDittoBugContestBattle)
             catchRate = gBattleStruct->safariCatchFactor * 1275 / 100;
         else
             catchRate = gSpeciesInfo[gBattleMons[gBattlerTarget].species].catchRate;
@@ -10018,6 +10019,10 @@ static void Cmd_handleballthrow(void)
                 ballMultiplier = 10;
                 break;
             }
+        }
+        else if (gLastUsedItem == ITEM_SAFARI_BALL && gDittoBugContestBattle)
+        {
+            ballMultiplier = 15; // Project Ditto: a PARK BALL is as good as a GREAT BALL (Crystal's ParkBallMultiplier)
         }
         else
         {
@@ -10094,6 +10099,15 @@ static void Cmd_handleballthrow(void)
 
 static void Cmd_givecaughtmon(void)
 {
+    if (gDittoBugContestBattle)
+    {
+        // Project Ditto: a contest catch is filed by the script after the battle, not given.
+        gBattleResults.caughtMonSpecies = GetMonData(&gEnemyParty[0], MON_DATA_SPECIES, NULL);
+        GetMonData(&gEnemyParty[0], MON_DATA_NICKNAME, gBattleResults.caughtMonNick);
+        gBattleResults.caughtMonBall = GetMonData(&gEnemyParty[0], MON_DATA_POKEBALL, NULL);
+        gBattlescriptCurrInstr++;
+        return;
+    }
     if (GiveMonToPlayer(&gEnemyParty[gBattlerPartyIndexes[BATTLE_OPPOSITE(gBattlerAttacker)]]) != MON_GIVEN_TO_PARTY)
     {
         if (!ShouldShowBoxWasFullMessage())

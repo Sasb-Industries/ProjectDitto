@@ -17,6 +17,7 @@
 #include "script.h"
 #include "tv.h"
 #include "wild_encounter.h"
+#include "ditto_bug_contest.h"
 #include "constants/abilities.h"
 #include "constants/game_stat.h"
 #include "constants/items.h"
@@ -581,6 +582,24 @@ bool8 StandardWildEncounter(u16 curMetatileBehavior, u16 prevMetatileBehavior)
     if (sWildEncountersDisabled == TRUE)
         return FALSE;
 
+    // Project Ditto: in the Bug-Catching Contest the grass has Crystal's contest table.
+    if (DittoBugContestActive() && MetatileBehavior_IsLandWildEncounter(curMetatileBehavior) == TRUE)
+    {
+        u16 species;
+        u8 level;
+
+        if (prevMetatileBehavior != curMetatileBehavior && !AllowWildCheckOnNewMetatile())
+            return FALSE;
+        if (!DittoBugContestEncounterRoll())
+            return FALSE;
+        DittoBugContestPickWildMon(&species, &level);
+        if (!IsWildLevelAllowedByRepel(level))
+            return FALSE;
+        CreateWildMon(species, level);
+        BattleSetup_StartWildBattle();
+        return TRUE;
+    }
+
     headerId = GetCurrentMapWildMonHeaderId();
     if (headerId == HEADER_NONE)
     {
@@ -724,6 +743,18 @@ bool8 SweetScentWildEncounter(void)
     u16 headerId;
 
     PlayerGetDestCoords(&x, &y);
+    if (DittoBugContestActive()) // Project Ditto: Sweet Scent draws a contest Pokemon
+    {
+        u16 species;
+        u8 level;
+
+        if (!MetatileBehavior_IsLandWildEncounter(MapGridGetMetatileBehaviorAt(x, y)))
+            return FALSE;
+        DittoBugContestPickWildMon(&species, &level);
+        CreateWildMon(species, level);
+        BattleSetup_StartWildBattle();
+        return TRUE;
+    }
     headerId = GetCurrentMapWildMonHeaderId();
     if (headerId == HEADER_NONE)
     {
