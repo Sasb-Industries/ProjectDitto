@@ -375,5 +375,8 @@
 #define FLAG_JOHTO_LEFTOVER_GOT_HERACROSS_BALL   JOHTO_STORY_FLAG(503) // Six Island's measurer gave the NEST BALL
 
 // ---- Postgame: Mt. Silver and Red (flags 425-440; none used) ----
+// Sasha's answers of 2026-12-21 use 426-427 of this range (the Kanto story block is full).
+#define FLAG_DITTO_SECOND_FOSSIL        JOHTO_STORY_FLAG(426) // Pewter's scientist gave the other Mt. Moon fossil
+#define FLAG_DITTO_GOT_TOWN_MAP         JOHTO_STORY_FLAG(427) // the parent in Littleroot gave the TOWN MAP
 
 #endif // GUARD_CONSTANTS_DITTO_JOHTO_STORY_H
