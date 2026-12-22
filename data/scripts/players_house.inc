@@ -128,10 +128,19 @@ PlayersHouse_2F_Movement_MomExitsFemale:
 	delay_8
 	step_end
 
+@ Project Ditto: the TOWN MAP (decided 2026-12-21). The TV scene runs once and cannot be
+@ walked past, so it needs no flag.
 PlayersHouse_1F_EventScript_SetWatchedBroadcast::
+	msgbox PlayersHouse_1F_Text_TakeThisTownMap, MSGBOX_DEFAULT
+	giveitem ITEM_TOWN_MAP
 	setvar VAR_LITTLEROOT_INTRO_STATE, 7
 	releaseall
 	end
+
+@ Project Ditto: NEW LINE for Sasha's review
+PlayersHouse_1F_Text_TakeThisTownMap:
+	.string "MOM: Oh, {PLAYER}, one more thing.\n"
+	.string "Take this TOWN MAP with you.$"
 
 PlayersHouse_1F_EventScript_PetalburgGymReportMale::
 	applywaitmovement VAR_0x8005, Common_Movement_WalkInPlaceFasterRight
