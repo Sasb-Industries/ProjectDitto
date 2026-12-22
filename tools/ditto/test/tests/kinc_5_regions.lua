@@ -1,0 +1,13 @@
+-- The one incubator, from a Kanto and a Sevii Center's upper floor.
+test(function()
+    kincReady(C.MAP_VIRIDIAN_CITY_POKEMON_CENTER_2F, false, true)
+    kincEgg(C.SPECIES_WYNAUT, 8)
+    kincUse(); shot("kinc_viridian")
+    expect(kincPutIn(2), "asks which")
+    expect(kincSee("put the EGG"), "in: " .. kincText())
+    expect(kincClose() and kincCount() == 1, "stored")
+    kincGoTo(C.MAP_ONE_ISLAND_POKEMON_CENTER_2F, false, true)
+    kincUse(); shot("kinc_one_island"); kincLook(1)
+    expect(kincSee("should hatch soon"), "the same egg on One Island: " .. kincText())
+    expect(kincClose(), "closes")
+end)

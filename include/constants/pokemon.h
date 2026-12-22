@@ -156,6 +156,7 @@
 #define MON_GIVEN_TO_PARTY      0
 #define MON_GIVEN_TO_PC         1
 #define MON_CANT_GIVE           2
+#define MON_GIVEN_TO_INCUBATOR  3 // Project Ditto: eggs only
 
 #define PLAYER_HAS_TWO_USABLE_MONS     0
 #define PLAYER_HAS_ONE_MON             1

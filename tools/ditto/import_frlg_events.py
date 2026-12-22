@@ -107,6 +107,9 @@ KANTO_RIVAL = "{KANTO_RIVAL}"
 RIVAL_FALLBACK = "BLUE"
 TEXT_WIDTH = 208  # pixels of text on one line of the field message box
 
+# Scripts defined once for many maps (data/scripts/): objects that run them are hand-made and kept.
+SHARED_HAND_LABELS = {"DittoIncubator_EventScript"}
+
 # Exceptions to the general hand-script rule (see the module docstring), per FireRed script label:
 # map -> {FireRed label: {"label": hand-written label if it differs from FireRed's,
 #                         "keep_flag": False to drop FireRed's hide flag (default: kept),
@@ -762,7 +765,7 @@ class Importer:
         scripts_path = d / "scripts.inc"
         scripts_text = scripts_path.read_text()
         outside = strip_block(scripts_text)
-        hand = defined_labels(outside)
+        hand = defined_labels(outside) | SHARED_HAND_LABELS
         overrides = HAND_OVERRIDES.get(name, {})
         override_labels = {v.get("label", k) for k, v in overrides.items()}
         header = [f"@ FireRed's events for {fr['name']}, translated by tools/ditto/import_frlg_events.py."]

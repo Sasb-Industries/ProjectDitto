@@ -386,7 +386,13 @@ def johto(crystal, valid):
     if unclaimed:
         print("johto: roads not reached from a route landmark, left empty:", unclaimed)
 
-    # Routes 26 and 27 (not on Crystal's Johto map): two placeholder roads in the right margin
+    # Routes 26 and 27 (not on Crystal's Johto map): two placeholder roads in the right margin,
+    # inside a small panel with Crystal's own frame and grass, so that the Pokedex's glows over
+    # them sit on a picture and not on the bare border
+    for r in range(3, 13):
+        left, fill, right = (0x06, 0x07, 0x17) if r == 3 else (0x26, 0x07, 0x27) if r == 12 else (0x16, 0x11, 0x16)
+        for c, t in ((25, left), (26, fill), (27, right)):
+            tm[r][c] = tile(t)
     margin = {"MAPSEC_ROUTE_26": [(4, 26), (5, 26), (6, 26)], "MAPSEC_ROUTE_27": [(9, 26), (10, 26), (11, 26)]}
     for sec, cells in margin.items():
         for r, c in cells:

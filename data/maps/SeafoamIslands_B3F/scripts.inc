@@ -131,6 +131,8 @@ SeafoamIslands_B3F_EventScript_CurrentCarriesDown::
 	waitstate
 	releaseall
 SeafoamIslands_B3F_EventScript_CurrentCarriesDownEnd::
+	@ a coord event that does nothing must still release, or it fires again every frame and no input gets through
+	releaseall
 	end
 
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
