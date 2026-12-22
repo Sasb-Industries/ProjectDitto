@@ -322,16 +322,26 @@ def self_check(w):
           "FLAG_JOHTO_HIDE_ROUTE_30_BATTLE" not in hide_flags() and all((5, y) in cg.objects[r30.id] for y in (24, 25, 26)))
     check("jbypass_5: the cut tree at (8,6) closes the eastern road's north end",
           [o.kind for o in r30.objs if (o.x, o.y) == (8, 6)] == ["cut"])
-    check("jbypass_5: with Cut Cherrygrove reaches Route 30's north end (6,1) and Route 31", has(cg, "Route30", 6, 1) and "Route31" in maps(cg))
-    check("jbypass_5 (search): without Cut (even with the other five arrival moves) Cherrygrove reaches neither Route 30's north end (6,1) nor Route 31, Violet or Azalea: Cut is the only way past Joey",
-          not has(cn, "Route30", 6, 1) and not ({"Route31", "VioletCity", "AzaleaTown"} & maps(cn)) and not ({"Route31"} & maps(cs)))
+    # Route 30 is shut at new game (area 1): Joey's corridor and a blocker at (9,6) on the eastern road
+    # share FLAG_JOHTO_HIDE_ROUTE_30_BATTLE, which the lab sets when Prof. Elm has the Mystery Egg.
+    R30 = ["FLAG_JOHTO_HIDE_ROUTE_30_BATTLE"]
+    co = reach(("CherrygroveCity", 30, 8), A, R30)
+    check("jbypass_5: the Route 30 blocker (9,6) stands at new game and is gone once the flag is set",
+          (9, 6) in cg.objects[r30.id] and (9, 6) not in co.objects[r30.id])
+    check("jbypass_5: SHUT at new game: with all six arrival moves Cherrygrove does not reach Route 30's north end (6,1), Route 31, Violet or Azalea",
+          not has(cg, "Route30", 6, 1) and not ({"Route31", "VioletCity", "AzaleaTown"} & maps(cg)))
+    check("jbypass_5: OPEN once the egg is handed over (flag set): Cherrygrove reaches (6,1) and Route 31, with or without Cut (the west corridor is clear)",
+          has(co, "Route30", 6, 1) and "Route31" in maps(co)
+          and has(reach(("CherrygroveCity", 30, 8), [a for a in A if a != "CUT"], R30), "Route30", 6, 1))
     w30 = reach(("Route30", 5, 27), A, confine=True)
     check("jbypass_5: in the west corridor (5,27) the player reaches (4,26) but not (5,26) or (4,25) (Joey; the south-only ledge)",
           has(w30, "Route30", 5, 27) and has(w30, "Route30", 4, 26) and not has(w30, "Route30", 5, 26) and not has(w30, "Route30", 4, 25))
     e30 = reach(("Route30", 12, 31), A, confine=True)
-    e30n = reach(("Route30", 12, 31), [a for a in A if a != "CUT"], confine=True)
-    check("jbypass_5: the eastern road reaches the tree's south side (9,6), and with Cut (6,1); without Cut not (7,6) or (6,1)",
-          has(e30, "Route30", 9, 6) and has(e30, "Route30", 6, 1) and has(e30n, "Route30", 9, 6) and not has(e30n, "Route30", 7, 6) and not has(e30n, "Route30", 6, 1))
+    check("jbypass_5: the eastern road reaches the blocker's south side (10,6) but not the tree (8,6)'s side (7,6) or the north end (6,1)",
+          has(e30, "Route30", 10, 6) and not has(e30, "Route30", 9, 6) and not has(e30, "Route30", 7, 6) and not has(e30, "Route30", 6, 1))
+    e30o = reach(("Route30", 12, 31), A, R30, confine=True)
+    check("jbypass_5: with the flag set the eastern road reaches (9,6), and with Cut (6,1)",
+          has(e30o, "Route30", 9, 6) and has(e30o, "Route30", 6, 1))
 
     # -- other tests ------------------------------------------------------------------------------------
     sp = stepper(w, A)
@@ -378,10 +388,11 @@ def self_check(w):
     nb = ("NewBarkTown", 12, 10)
     r26 = ("Route26", 7, 5)
     sudo_flag = ["FLAG_JOHTO_HIDE_ROUTE_36_SUDOWOODO"]
-    got = [count(nb, []), count(r26, [], arrive=True), count(nb, A), count(r26, A, arrive=True),
-           count(nb, A + ["WHIRLPOOL", "ROCK_CLIMB"]), count(nb, A, sudo_flag), count(nb, A + ["WHIRLPOOL", "ROCK_CLIMB"], sudo_flag)]
+    rf = ["FLAG_JOHTO_HIDE_ROUTE_30_BATTLE"]  # the doc's numbers are terrain only: Route 30 open
+    got = [count(nb, []), count(r26, [], arrive=True), count(nb, A, rf), count(r26, A, rf, arrive=True),
+           count(nb, A + ["WHIRLPOOL", "ROCK_CLIMB"], rf), count(nb, A, sudo_flag + rf), count(nb, A + ["WHIRLPOOL", "ROCK_CLIMB"], sudo_flag + rf)]
     check("doc numbers: maps reached (New Bark none / Route 26 none / New Bark six / Route 26 six / + Whirlpool, Rock Climb / Sudowoodo cleared / and + both)"
-          " = 18 / 5 / 71 / 71 / 71 / 186 / 194 (the Ilex woodcutter shuts the forest, so Goldenrod is no longer reached from New Bark)", got == [18, 5, 71, 71, 71, 186, 194], str(got))
+          " = 18 / 5 / 71 / 71 / 71 / 187 / 195 (the Ilex woodcutter shuts the forest, so Goldenrod is no longer reached from New Bark)", got == [18, 5, 71, 71, 71, 187, 195], str(got))
     print(f"{ok[0]} passed, {ok[1]} failed")
     return ok[1] == 0
 

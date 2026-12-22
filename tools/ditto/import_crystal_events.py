@@ -943,7 +943,11 @@ class Importer:
         at = next((i for i, h in enumerate(cur) if mine(h)), len(cur))
         before = [h for h in cur[:at] if not mine(h)]
         after = [h for h in cur[at:] if not mine(h)]
-        data["heal_locations"] = before + list(self.heal.values()) + after
+        mine_new = list(self.heal.values())
+        # the player's house in New Bark is the respawn point before any Johto Pokemon Center
+        # (area 1; PlayersHouse1F's script calls setrespawn on arrival): hand-made, kept here
+        mine_new.append({"id": "HEAL_LOCATION_JOHTO_PLAYERS_HOUSE", "map": "MAP_PLAYERS_HOUSE_1F", "x": 7, "y": 5})
+        data["heal_locations"] = before + mine_new + after
         HEAL_JSON.write_text(json.dumps(data, indent=2) + "\n")
 
     def layout_size(self, mj):
@@ -971,8 +975,8 @@ class Importer:
         mapid = self.map_const[name][len("MAP_"):]
         existing_trees = [o for o in (mj.get("object_events") or []) if o.get("script") == "EventScript_CutTree"]
         # an object keeps the local_id its map.json entry was given by hand (scripts name it), when the
-        # regenerated object has the same script label and tile
-        old_local_ids = {(o["script"], o["x"], o["y"]): o["local_id"]
+        # regenerated object has the same script label, tile and hide flag (time-of-day copies share the first two)
+        old_local_ids = {(o["script"], o["x"], o["y"], o.get("flag")): o["local_id"]
                          for o in (mj.get("object_events") or []) if o.get("local_id")}
         next_temp = 0x11 + len(existing_trees)
 
@@ -1151,7 +1155,7 @@ class Importer:
             final.append(o)
         objects = final
         for o in objects:
-            lid = old_local_ids.get((o["script"], o["x"], o["y"]))
+            lid = old_local_ids.get((o["script"], o["x"], o["y"], o.get("flag")))
             if lid and "local_id" not in o:
                 o["local_id"] = lid
 

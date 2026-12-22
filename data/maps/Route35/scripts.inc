@@ -1,3 +1,36 @@
+@ Hand-written (Project Ditto, Johto area 3): Officer Dirk fights only at night (Crystal's TrainerOfficerDirk).
+Route35_TrainerOfficerDirk::
+	lock
+	faceplayer
+	gettimeofday
+	goto_if_ne VAR_RESULT, TIME_NIGHT, Route35_OfficerDirk_NotNight
+	goto_if_defeated TRAINER_JOHTO_OFFICER_DIRK, Route35_OfficerDirk_After
+	trainerbattle_single TRAINER_JOHTO_OFFICER_DIRK, Route35_Text_OfficerDirkSeen, Route35_Text_OfficerDirkBeaten
+Route35_OfficerDirk_After::
+	msgbox Route35_Text_OfficerDirkAfter, MSGBOX_DEFAULT
+	release
+	end
+
+Route35_OfficerDirk_NotNight::
+	msgbox Route35_Text_OfficerDirkPrettyTough, MSGBOX_DEFAULT
+	release
+	end
+
+Route35_Text_OfficerDirkSeen:
+	.string "Danger lurks in the night!$"
+
+Route35_Text_OfficerDirkBeaten:
+	.string "Whoops!$"
+
+Route35_Text_OfficerDirkAfter:
+	.string "You know, night-time is fun in its own\n"
+	.string "ways.\p"
+	.string "But don't overdo it, OK?$"
+
+Route35_Text_OfficerDirkPrettyTough:
+	.string "Your POKéMON look pretty tough.\p"
+	.string "You could go anywhere safely.$"
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for Route35, translated by tools/ditto/import_crystal_events.py.
 
@@ -42,11 +75,6 @@ Route35_TrainerBugCatcherArnie::
 Route35_TrainerJugglerIrwin::
 	trainerbattle_single TRAINER_JOHTO_JUGGLER_IRWIN1, Route35_JugglerIrwin1SeenText, Route35_JugglerIrwin1BeatenText
 	msgbox Route35_JugglerIrwinAfterBattleText, MSGBOX_AUTOCLOSE
-	end
-
-@ Project Ditto placeholder: needs hand script (static encounter: startbattle; Crystal TrainerOfficerDirk)
-Route35_TrainerOfficerDirk::
-	msgbox Route35_OfficerDirkSeenText_Placeholder, MSGBOX_NPC
 	end
 
 Route35_FruitTree::
@@ -160,9 +188,6 @@ Route35_JugglerIrwinAfterBattleText:
 	.string "I was going to dazzle you with my prize\n"
 	.string "POKéMON.\p"
 	.string "But your prowess electrified me!$"
-
-Route35_OfficerDirkSeenText_Placeholder:
-	.string "Danger lurks in the night!$"
 
 Route35_SignText:
 	.string "ROUTE 35$"

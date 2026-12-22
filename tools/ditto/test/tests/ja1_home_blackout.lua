@@ -1,0 +1,30 @@
+-- AREA 1: the player's New Bark house is the respawn point until a Johto POKéMON CENTER is used.
+-- Arriving on Route 26 (the League gate's south side) sets it; a blackout then wakes the player in
+-- the house in front of the relative, who speaks her blackout line and heals; using the Violet
+-- POKéMON CENTER replaces it.
+test(function()
+    ja1Start()
+    warp(C.MAP_ROUTE_26, 7, 6)
+    wait(40)
+    expect(flag(C.FLAG_JOHTO_A1_ARRIVED), "arrival flag set on Route 26")
+    local money0 = ktrMoney()
+    kphBlackout(300)
+    shot("ja1_home_1_wake")
+    expect(map() == C.MAP_PLAYERS_HOUSE_1F, "woke in the New Bark house (" .. where() .. ")")
+    local x, y = pos()
+    expect(x == 7 and y == 5, "at (7, 5) (" .. where() .. ")")
+    wait(120)
+    local msg = keMessage()
+    expect(msg ~= "", "the relative speaks: " .. msg)
+    ja1Mash("ja1_home_2_talk", 40, 4)
+    expect(keHp(1) > 0, "the party is healed")
+    expect(ktrMoney() <= money0, "money not gained")
+    shot("ja1_home_3_after")
+    -- a Pokémon Center overrides the house
+    warp(C.MAP_VIOLET_POKECENTER_1F, 3, 6)
+    wait(40)
+    kphBlackout(300)
+    shot("ja1_home_4_violet")
+    expect(map() == C.MAP_VIOLET_CITY, "woke at Violet City after using its Center (" .. where() .. ")")
+    expect(keHp(1) > 0, "healed")
+end)

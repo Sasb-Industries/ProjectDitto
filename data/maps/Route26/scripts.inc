@@ -1,8 +1,20 @@
+@ Project Ditto: Route 26 (johto_scripting.md, area 1). The first arrival in Johto, over the League gate,
+@ makes the New Bark house the blackout respawn. Johto's Pokemon Centers replace it on entry.
+Route26_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, Route26_OnTransition
+	.byte 0
+
+Route26_OnTransition:
+	call_if_unset FLAG_JOHTO_A1_ARRIVED, Route26_EventScript_SetHomeRespawn
+	setflag FLAG_JOHTO_A1_ARRIVED
+	end
+
+Route26_EventScript_SetHomeRespawn::
+	setrespawn HEAL_LOCATION_JOHTO_PLAYERS_HOUSE
+	return
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for Route26, translated by tools/ditto/import_crystal_events.py.
-
-Route26_MapScripts::
-	.byte 0
 
 Route26_TrainerCooltrainermJake::
 	trainerbattle_single TRAINER_JOHTO_COOLTRAINERM_JAKE, Route26_CooltrainermJakeSeenText, Route26_CooltrainermJakeBeatenText

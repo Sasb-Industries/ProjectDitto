@@ -103,7 +103,8 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "SproutTower3F_ObjectEvent",
-      "flag": "FLAG_JOHTO_HIDE_RIVAL_SPROUT_TOWER"
+      "flag": "FLAG_JOHTO_HIDE_RIVAL_SPROUT_TOWER",
+      "local_id": "LOCALID_SPROUT_TOWER_3F_RIVAL"
     }
   ],
   "warp_events": [
@@ -115,7 +116,17 @@
       "dest_warp_id": "3"
     }
   ],
-  "coord_events": [],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 11,
+      "y": 9,
+      "elevation": 3,
+      "var": "VAR_TEMP_F",
+      "var_value": "0",
+      "script": "SproutTower3F_RivalScene"
+    }
+  ],
   "bg_events": [
     {
       "type": "sign",

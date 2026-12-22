@@ -1,12 +1,65 @@
+@ Project Ditto: Route 27 (johto_scripting.md, area 1). Arriving from Kanto (over Route 26, or by surf from
+@ Kanto's side) sets the New Bark house as the respawn once; the fisher's "first step" speech
+@ (Crystal: first step into Kanto) is the first step into JOHTO here.
+Route27_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, Route27_OnTransition
+	.byte 0
+
+Route27_OnTransition:
+	call_if_unset FLAG_JOHTO_A1_ARRIVED, Route26_EventScript_SetHomeRespawn
+	setflag FLAG_JOHTO_A1_ARRIVED
+	end
+
+Route27_FirstStepIntoJohtoLeft::
+	lockall
+	goto_if_set FLAG_JOHTO_A1_SEEN_ROUTE27_FISHER, Route27_EventScript_FirstStepDone
+	applymovement LOCALID_ROUTE27_FISHER, Common_Movement_FaceLeft
+	waitmovement 0
+	goto Route27_EventScript_FirstStep
+	end
+
+Route27_FirstStepIntoJohtoRight::
+	lockall
+	goto_if_set FLAG_JOHTO_A1_SEEN_ROUTE27_FISHER, Route27_EventScript_FirstStepDone
+	applymovement LOCALID_ROUTE27_FISHER, Common_Movement_FaceLeft
+	waitmovement 0
+	goto Route27_EventScript_FirstStep
+	end
+
+Route27_EventScript_FirstStepDone::
+	setvar VAR_TEMP_F, 1
+	releaseall
+	end
+
+Route27_EventScript_FirstStep::
+	setvar VAR_TEMP_F, 1
+	setflag FLAG_JOHTO_A1_SEEN_ROUTE27_FISHER
+	playse SE_PIN
+	applymovement LOCALID_ROUTE27_FISHER, Common_Movement_ExclamationMark
+	waitmovement 0
+	applymovement LOCALID_PLAYER, Common_Movement_FaceRight
+	waitmovement 0
+	msgbox Route27_FisherHey, MSGBOX_DEFAULT
+@ Project Ditto: NEW LINE for Sasha's review (Crystal says "first step into KANTO ... check your POKeGEAR MAP")
+	msgbox Route27_Text_FirstStepIntoJohto, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Route27_Text_FirstStepIntoJohto:
+	.string "Do you know what you just did?\p"
+	.string "You've taken your first step into\n"
+	.string "JOHTO.\p"
+	.string "Check the TOWN MAP and see.$"
+
+Route27_FisherHey:
+	.string "Hey!$"
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for Route27, translated by tools/ditto/import_crystal_events.py.
 @ Crystal scene script not ported (story state): Route27Noop1Scene, SCENE_ROUTE27_FIRST_STEP_INTO_KANTO
 @ Crystal scene script not ported (story state): Route27Noop2Scene, SCENE_ROUTE27_NOOP
 @ Crystal trigger not placed: (18, 10) SCENE_ROUTE27_FIRST_STEP_INTO_KANTO -> FirstStepIntoKantoLeftScene
 @ Crystal trigger not placed: (19, 10) SCENE_ROUTE27_FIRST_STEP_INTO_KANTO -> FirstStepIntoKantoRightScene
-
-Route27_MapScripts::
-	.byte 0
 
 Route27_TrainerCooltrainermBlake::
 	trainerbattle_single TRAINER_JOHTO_COOLTRAINERM_BLAKE, Route27_CooltrainermBlakeSeenText, Route27_CooltrainermBlakeBeatenText

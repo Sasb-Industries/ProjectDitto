@@ -1,4 +1,4 @@
--- Each Johto placeholder gym leader, reached on foot from the gym door: talking gives the
+-- Each Johto placeholder gym leader (not Falkner: a real battle since area 1), reached on foot from the gym door: talking gives the
 -- badge once, and a second talk only says the player already has it.
 -- The pit tiles (MB_LADDER) of Ecruteak Gym. Crystal also lists a warp at (6,7), but that
 -- tile is floor there and here: it is the one way through.
@@ -44,10 +44,9 @@ end
 test(function()
     newgame()
     kjtBeatAll()
-    simple("falkner", C.MAP_VIOLET_CITY, 18, 17, C.MAP_VIOLET_GYM, 5, 1, C.FLAG_BADGE_JOHTO_1_GET)
+    -- Falkner is a real battle now: kjt_gym_trainer and ja1_violet_falkner play it
     simple("bugsy", C.MAP_AZALEA_TOWN, 10, 15, C.MAP_AZALEA_GYM, 5, 7, C.FLAG_BADGE_JOHTO_2_GET)
-    simple("whitney", C.MAP_GOLDENROD_CITY, 24, 7, C.MAP_GOLDENROD_GYM, 8, 3, C.FLAG_BADGE_JOHTO_3_GET)
-    -- Chuck and Jasmine are real battles now: see ja5_cianwood.lua and ja5_spine.lua
+    -- Whitney, Chuck and Jasmine are real battles now: see ja3_whitney.lua, ja5_cianwood.lua and ja5_spine.lua
 
     -- Ecruteak: invisible floor; the pits drop the player back at the entrance.
     enter(C.MAP_ECRUTEAK_CITY, 6, 27, C.MAP_ECRUTEAK_GYM)
@@ -77,7 +76,8 @@ test(function()
     end
     shot("johto_leader_pryce_ice")
     warp(C.MAP_MAHOGANY_GYM, 5, 4); wait(30) -- BRAD (5,9) shuts column 5 for good; the rest of the ice maze is not solved here
-    face(KEY.UP); badgetalk("pryce", C.FLAG_BADGE_JOHTO_7_GET)
+    -- PRYCE is a real battle now (ja6_pryce); the badge is not handed over by a talk.
+    face(KEY.UP); shot("johto_leader_pryce_front")
 
     -- Blackthorn: 1F ladder (1,7) -> 2F -> ladder (7,9) -> 1F beside CLAIR.
     enter(C.MAP_BLACKTHORN_CITY, 18, 11, C.MAP_BLACKTHORN_GYM_1F)

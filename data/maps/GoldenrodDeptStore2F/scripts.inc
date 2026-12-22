@@ -1,3 +1,7 @@
+GoldenrodDeptStore2F_ElevatorButton::
+	goto GoldenrodDeptStoreElevator_ButtonScript
+	end
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for GoldenrodDeptStore2F, translated by tools/ditto/import_crystal_events.py.
 
@@ -39,10 +43,6 @@ GoldenrodDeptStore2F_GentlemanScript::
 
 GoldenrodDeptStore2F_Directory::
 	msgbox GoldenrodDeptStore2F_DirectoryText, MSGBOX_SIGN
-	end
-
-@ Project Ditto placeholder: needs hand script (standard script ElevatorButtonScript; Crystal GoldenrodDeptStore2FElevatorButton)
-GoldenrodDeptStore2F_ElevatorButton::
 	end
 
 GoldenrodDeptStore2F_Items_Goldenrod2F1:

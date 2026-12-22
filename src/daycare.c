@@ -1296,3 +1296,62 @@ void ChooseSendDaycareMon(void)
     ChooseMonForDaycare();
     gMain.savedCallback = CB2_ReturnToField;
 }
+
+// Project Ditto: the Day-Care man's ODD EGG on Route 34 (Crystal's engine/events/odd_egg.asm).
+// Crystal picks one of seven babies by these percentages (normal, then shiny); the egg takes 20 egg
+// cycles to hatch and is an ordinary egg of the player's. Crystal's special moves are not kept (no
+// Gen 2 moves): the baby has its level-5 moves. A shiny one is made by choosing the personality's
+// high half so that it XORs with the trainer id to under 8. VAR_RESULT: 1 if the egg was given, 0 if
+// the party was full.
+static const struct { u16 species; u8 normalPercent; u8 shinyPercent; } sOddEggs[] =
+{
+    { SPECIES_PICHU,     8, 1 },
+    { SPECIES_CLEFFA,   16, 3 },
+    { SPECIES_IGGLYBUFF,16, 3 },
+    { SPECIES_SMOOCHUM, 14, 2 },
+    { SPECIES_MAGBY,    10, 2 },
+    { SPECIES_ELEKID,   12, 2 },
+    { SPECIES_TYROGUE,  10, 1 },
+};
+
+void GiveOddEgg(void)
+{
+    struct Pokemon egg;
+    u32 roll = Random() % 100;
+    u32 acc = 0, i, personality = 0;
+    bool8 shiny = FALSE;
+    u16 species = sOddEggs[0].species;
+    u16 ball = ITEM_POKE_BALL;
+    u8 metLevel = 0, language = LANGUAGE_JAPANESE, isEgg = TRUE, cycles = 20;
+
+    for (i = 0; i < ARRAY_COUNT(sOddEggs); i++)
+    {
+        acc += sOddEggs[i].normalPercent;
+        if (roll < acc) { species = sOddEggs[i].species; break; }
+        acc += sOddEggs[i].shinyPercent;
+        if (roll < acc) { species = sOddEggs[i].species; shiny = TRUE; break; }
+    }
+
+    if (CalculatePlayerPartyCount() >= PARTY_SIZE)
+    {
+        gSpecialVar_Result = 0;
+        return;
+    }
+
+    if (shiny)
+    {
+        u16 lo = Random();
+        u32 otId = T1_READ_32(gSaveBlock2Ptr->playerTrainerId);
+        u16 trainerXor = (otId >> 16) ^ (otId & 0xFFFF);
+        personality = ((u32)(trainerXor ^ lo ^ (Random() & 7)) << 16) | lo;
+    }
+    CreateMon(&egg, species, EGG_HATCH_LEVEL, USE_RANDOM_IVS, shiny, personality, OT_ID_PLAYER_ID, 0);
+    SetMonData(&egg, MON_DATA_POKEBALL, &ball);
+    SetMonData(&egg, MON_DATA_NICKNAME, sJapaneseEggNickname);
+    SetMonData(&egg, MON_DATA_FRIENDSHIP, &cycles);
+    SetMonData(&egg, MON_DATA_MET_LEVEL, &metLevel);
+    SetMonData(&egg, MON_DATA_LANGUAGE, &language);
+    SetMonData(&egg, MON_DATA_IS_EGG, &isEgg);
+    GiveMonToPlayer(&egg);
+    gSpecialVar_Result = 1;
+}
