@@ -5,12 +5,17 @@
     python3 tools/ditto/test/run.py storm dig    # tests whose file name contains a word
     python3 tools/ditto/test/run.py -v           # print every log line, not only failures
     python3 tools/ditto/test/run.py --out DIR    # where screenshots go (default: build/ditto-test)
+    python3 tools/ditto/test/run.py -j 4         # run 4 tests at a time (default 1)
+
+Every test runs on its own copy of the ROM, so in-game saves never meet. The chained
+playthroughs (CHAINS) load the state the part before them saved: each chain runs in order.
 
 Needs pokeemerald_modern.gba built with DITTO_TEST_HOOKS (include/config.h) and an
 mgba-headless binary with Lua scripting; see README.md beside this file. The path to
 it comes from $DITTO_MGBA, else ../.ditto-tools/mgba/build/mgba-headless.
 """
-import argparse, os, re, subprocess, sys, tempfile
+import argparse, functools, os, re, shutil, subprocess, sys, tempfile
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[3]
@@ -25,6 +30,10 @@ HEADERS = ["constants/flags.h", "constants/vars.h", "constants/items.h", "consta
            "constants/opponents.h"]
 
 
+CHAINS = ("ke2e_", "je2e_")  # files with these prefixes run one after another, in name order
+
+
+@functools.lru_cache(maxsize=None)
 def symbols():
     out = subprocess.run([NM, ELF], capture_output=True, text=True, check=True).stdout
     table = {name: int(addr, 16) for addr, _, name in (l.split() for l in out.splitlines() if len(l.split()) == 3)}
@@ -51,7 +60,7 @@ def constants(names):
     return dict(l.split("=") for l in out.splitlines())
 
 
-def run(test, outdir):
+def run(test, outdir, rom):
     text = test.read_text()
     helper_text = "".join(h.read_text() for h in (HERE / "helpers").glob("*.lua"))
     consts = constants(set(re.findall(r"\bC\.([A-Z][A-Z0-9_]+)", text + helper_text)))
@@ -63,7 +72,7 @@ def run(test, outdir):
         helpers = "".join(h.read_text() + "\n" for h in sorted((HERE / "helpers").glob("*.lua")))
         script.write_text(pre + (HERE / "lib.lua").read_text() + "\n" + helpers + text)
         try:
-            r = subprocess.run([MGBA, "--script", script, ROM], capture_output=True, text=True, timeout=2400)
+            r = subprocess.run([MGBA, "--script", script, rom], capture_output=True, text=True, timeout=2400)
             output = r.stdout + r.stderr
         except subprocess.TimeoutExpired as e:
             output = (e.stdout or b"").decode(errors="replace") + "\n[ditto] FAIL emulator timed out"
@@ -76,6 +85,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("words", nargs="*")
     ap.add_argument("-v", "--verbose", action="store_true", help="print every log line, not only failures")
+    ap.add_argument("-j", "--jobs", type=int, default=1, help="tests to run at the same time")
     ap.add_argument("--out", default=str(REPO / "build/ditto-test"))
     args = ap.parse_args()
     for need in (ROM, ELF, MGBA):
@@ -83,14 +93,36 @@ def main():
             sys.exit(f"missing {need}")
     outdir = Path(args.out); outdir.mkdir(parents=True, exist_ok=True)
     tests = sorted(t for t in (HERE / "tests").glob("*.lua") if not args.words or any(w in t.name for w in args.words))
-    failed = 0
+    groups = {}  # chain prefix or file name -> its tests, in order
     for t in tests:
-        ok, lines = run(t, outdir)
-        print(("ok   " if ok else "FAIL ") + t.name)
-        for l in lines:
-            if args.verbose or not ok or l.startswith("FAIL"):
-                print("       " + l)
-        failed += not ok
+        groups.setdefault(next((c for c in CHAINS if t.name.startswith(c)), t.name), []).append(t)
+    symbols()
+    failed = 0
+
+    def run_group(group):
+        """One chain (or one test) on its own ROM copy; prints each result as it comes."""
+        bad = 0
+        with tempfile.TemporaryDirectory() as d:
+            rom = Path(d) / ROM.name
+            shutil.copyfile(master, rom)
+            for t in group:
+                try:
+                    ok, lines = run(t, outdir, rom)
+                except BaseException as e:  # a broken test must count as a failure, not vanish
+                    ok, lines = False, [f"FAIL the runner stopped: {e!r}"]
+                out = [("ok   " if ok else "FAIL ") + t.name]
+                out += ["       " + l for l in lines if args.verbose or not ok or l.startswith("FAIL")]
+                print("\n".join(out) + "\n", end="", flush=True)
+                bad += not ok
+        return bad
+
+    with tempfile.TemporaryDirectory() as d:
+        master = Path(d) / ROM.name  # a rebuild during the run must not change the ROM under test
+        shutil.copyfile(ROM, master)
+        # Longest first, so a chain does not start last and run alone.
+        order = sorted(groups.values(), key=lambda g: -len(g))
+        with ThreadPoolExecutor(max(1, args.jobs)) as pool:
+            failed = sum(pool.map(run_group, order))
     print(f"{len(tests) - failed}/{len(tests)} passed; screenshots in {outdir}")
     sys.exit(1 if failed else 0)
 

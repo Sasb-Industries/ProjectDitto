@@ -261,6 +261,31 @@ PewterCity_Museum_1F_Text_KabutopsFossil:
 	.string "KABUTOPS Fossil\n"
 	.string "A primitive and rare POKéMON.$"
 
+
+@ FireRed's one-time SeismicToss tutor (Emerald's tutor system; texts in data/scripts/ditto_kanto_tutors.inc).
+PewterCity_Museum_1F_EventScript_SeismicTossTutor::
+	lock
+	faceplayer
+	goto_if_set FLAG_KANTO_TUTOR_SEISMIC_TOSS, PewterCity_Museum_1F_EventScript_SeismicTossTutor_Taught
+	msgbox DittoKanto_Tutor_Text_SeismicTossTeach, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, PewterCity_Museum_1F_EventScript_SeismicTossTutor_Declined
+	call MoveTutor_EventScript_CanOnlyBeLearnedOnce
+	goto_if_eq VAR_RESULT, NO, PewterCity_Museum_1F_EventScript_SeismicTossTutor_Declined
+	msgbox DittoKanto_Tutor_Text_SeismicTossWhichMon, MSGBOX_DEFAULT
+	setvar VAR_0x8005, TUTOR_MOVE_SEISMIC_TOSS
+	call MoveTutor_EventScript_OpenPartyMenu
+	goto_if_eq VAR_RESULT, 0, PewterCity_Museum_1F_EventScript_SeismicTossTutor_Declined
+	setflag FLAG_KANTO_TUTOR_SEISMIC_TOSS
+PewterCity_Museum_1F_EventScript_SeismicTossTutor_Taught::
+	msgbox DittoKanto_Tutor_Text_SeismicTossTaught, MSGBOX_DEFAULT
+	release
+	end
+
+PewterCity_Museum_1F_EventScript_SeismicTossTutor_Declined::
+	msgbox DittoKanto_Tutor_Text_SeismicTossDeclined, MSGBOX_DEFAULT
+	release
+	end
+
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for PewterCity_Museum_1F, translated by tools/ditto/import_frlg_events.py.
 @ FireRed trigger not placed: (12, 5) VAR_MAP_SCENE_PEWTER_CITY_MUSEUM_1F == 0 -> PewterCity_Museum_1F_EventScript_EntranceTriggerLeft
@@ -270,20 +295,11 @@ PewterCity_Museum_1F_Text_KabutopsFossil:
 PewterCity_Museum_1F_MapScripts::
 	.byte 0
 
-@ Project Ditto placeholder: needs hand script (move tutor: special ChooseMonForMoveTutor; FireRed PewterCity_Museum_1F_EventScript_SeismicTossTutor)
-PewterCity_Museum_1F_EventScript_SeismicTossTutor::
-	msgbox PewterCity_Museum_1F_Text_SeismicTossTeach_Placeholder, MSGBOX_NPC
-	end
-
 PewterCity_Museum_1F_EventScript_PokemonJournalBrock::
 	lockall
 	msgbox PewterCity_Museum_1F_PokemonJournal_Text_SpecialFeatureBrock
 	releaseall
 	end
-
-PewterCity_Museum_1F_Text_SeismicTossTeach_Placeholder:
-	.string "The secrets of space…\n"
-	.string "The mysteries of earth…$"
 
 PewterCity_Museum_1F_PokemonJournal_Text_SpecialFeatureBrock:
 	.string "POKéMON JOURNAL\p"

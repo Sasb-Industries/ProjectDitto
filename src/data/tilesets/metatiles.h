@@ -215,6 +215,9 @@ const u16 gMetatileAttributes_KantoBuilding[] = INCBIN_U16("data/tilesets/primar
 const u16 gMetatiles_KantoGeneral[] = INCBIN_U16("data/tilesets/primary/kanto_general/metatiles.bin");
 const u16 gMetatileAttributes_KantoGeneral[] = INCBIN_U16("data/tilesets/primary/kanto_general/metatile_attributes.bin");
 
+const u16 gMetatiles_KantoBerryForest[] = INCBIN_U16("data/tilesets/secondary/kanto_berry_forest/metatiles.bin");
+const u16 gMetatileAttributes_KantoBerryForest[] = INCBIN_U16("data/tilesets/secondary/kanto_berry_forest/metatile_attributes.bin");
+
 const u16 gMetatiles_KantoBikeShop[] = INCBIN_U16("data/tilesets/secondary/kanto_bike_shop/metatiles.bin");
 const u16 gMetatileAttributes_KantoBikeShop[] = INCBIN_U16("data/tilesets/secondary/kanto_bike_shop/metatile_attributes.bin");
 
@@ -278,6 +281,9 @@ const u16 gMetatileAttributes_KantoHallOfFame[] = INCBIN_U16("data/tilesets/seco
 const u16 gMetatiles_KantoIndigoPlateau[] = INCBIN_U16("data/tilesets/secondary/kanto_indigo_plateau/metatiles.bin");
 const u16 gMetatileAttributes_KantoIndigoPlateau[] = INCBIN_U16("data/tilesets/secondary/kanto_indigo_plateau/metatile_attributes.bin");
 
+const u16 gMetatiles_KantoIslandHarbor[] = INCBIN_U16("data/tilesets/secondary/kanto_island_harbor/metatiles.bin");
+const u16 gMetatileAttributes_KantoIslandHarbor[] = INCBIN_U16("data/tilesets/secondary/kanto_island_harbor/metatile_attributes.bin");
+
 const u16 gMetatiles_KantoLab[] = INCBIN_U16("data/tilesets/secondary/kanto_lab/metatiles.bin");
 const u16 gMetatileAttributes_KantoLab[] = INCBIN_U16("data/tilesets/secondary/kanto_lab/metatile_attributes.bin");
 
@@ -287,8 +293,14 @@ const u16 gMetatileAttributes_KantoLavenderTown[] = INCBIN_U16("data/tilesets/se
 const u16 gMetatiles_KantoMart[] = INCBIN_U16("data/tilesets/secondary/kanto_mart/metatiles.bin");
 const u16 gMetatileAttributes_KantoMart[] = INCBIN_U16("data/tilesets/secondary/kanto_mart/metatile_attributes.bin");
 
+const u16 gMetatiles_KantoMtEmber[] = INCBIN_U16("data/tilesets/secondary/kanto_mt_ember/metatiles.bin");
+const u16 gMetatileAttributes_KantoMtEmber[] = INCBIN_U16("data/tilesets/secondary/kanto_mt_ember/metatile_attributes.bin");
+
 const u16 gMetatiles_KantoMuseum[] = INCBIN_U16("data/tilesets/secondary/kanto_museum/metatiles.bin");
 const u16 gMetatileAttributes_KantoMuseum[] = INCBIN_U16("data/tilesets/secondary/kanto_museum/metatile_attributes.bin");
+
+const u16 gMetatiles_KantoNavelRock[] = INCBIN_U16("data/tilesets/secondary/kanto_navel_rock/metatiles.bin");
+const u16 gMetatileAttributes_KantoNavelRock[] = INCBIN_U16("data/tilesets/secondary/kanto_navel_rock/metatile_attributes.bin");
 
 const u16 gMetatiles_KantoPalletTown[] = INCBIN_U16("data/tilesets/secondary/kanto_pallet_town/metatiles.bin");
 const u16 gMetatileAttributes_KantoPalletTown[] = INCBIN_U16("data/tilesets/secondary/kanto_pallet_town/metatile_attributes.bin");
@@ -338,11 +350,29 @@ const u16 gMetatileAttributes_KantoSchool[] = INCBIN_U16("data/tilesets/secondar
 const u16 gMetatiles_KantoSeaCottage[] = INCBIN_U16("data/tilesets/secondary/kanto_sea_cottage/metatiles.bin");
 const u16 gMetatileAttributes_KantoSeaCottage[] = INCBIN_U16("data/tilesets/secondary/kanto_sea_cottage/metatile_attributes.bin");
 
+const u16 gMetatiles_KantoSeafoamIslands_Building[] = INCBIN_U16("data/tilesets/secondary/kanto_seafoam_islands_building/metatiles.bin");
+const u16 gMetatileAttributes_KantoSeafoamIslands_Building[] = INCBIN_U16("data/tilesets/secondary/kanto_seafoam_islands_building/metatile_attributes.bin");
+
 const u16 gMetatiles_KantoSeafoamIslands[] = INCBIN_U16("data/tilesets/secondary/kanto_seafoam_islands/metatiles.bin");
 const u16 gMetatileAttributes_KantoSeafoamIslands[] = INCBIN_U16("data/tilesets/secondary/kanto_seafoam_islands/metatile_attributes.bin");
 
+const u16 gMetatiles_KantoSeviiIslands123[] = INCBIN_U16("data/tilesets/secondary/kanto_sevii_islands_123/metatiles.bin");
+const u16 gMetatileAttributes_KantoSeviiIslands123[] = INCBIN_U16("data/tilesets/secondary/kanto_sevii_islands_123/metatile_attributes.bin");
+
+const u16 gMetatiles_KantoSeviiIslands45[] = INCBIN_U16("data/tilesets/secondary/kanto_sevii_islands_45/metatiles.bin");
+const u16 gMetatileAttributes_KantoSeviiIslands45[] = INCBIN_U16("data/tilesets/secondary/kanto_sevii_islands_45/metatile_attributes.bin");
+
+const u16 gMetatiles_KantoSeviiIslands67[] = INCBIN_U16("data/tilesets/secondary/kanto_sevii_islands_67/metatiles.bin");
+const u16 gMetatileAttributes_KantoSeviiIslands67[] = INCBIN_U16("data/tilesets/secondary/kanto_sevii_islands_67/metatile_attributes.bin");
+
 const u16 gMetatiles_KantoSilphCo[] = INCBIN_U16("data/tilesets/secondary/kanto_silph_co/metatiles.bin");
 const u16 gMetatileAttributes_KantoSilphCo[] = INCBIN_U16("data/tilesets/secondary/kanto_silph_co/metatile_attributes.bin");
+
+const u16 gMetatiles_KantoTanobyRuins[] = INCBIN_U16("data/tilesets/secondary/kanto_tanoby_ruins/metatiles.bin");
+const u16 gMetatileAttributes_KantoTanobyRuins[] = INCBIN_U16("data/tilesets/secondary/kanto_tanoby_ruins/metatile_attributes.bin");
+
+const u16 gMetatiles_KantoTrainerTower[] = INCBIN_U16("data/tilesets/secondary/kanto_trainer_tower/metatiles.bin");
+const u16 gMetatileAttributes_KantoTrainerTower[] = INCBIN_U16("data/tilesets/secondary/kanto_trainer_tower/metatile_attributes.bin");
 
 const u16 gMetatiles_KantoUndergroundPath[] = INCBIN_U16("data/tilesets/secondary/kanto_underground_path/metatiles.bin");
 const u16 gMetatileAttributes_KantoUndergroundPath[] = INCBIN_U16("data/tilesets/secondary/kanto_underground_path/metatile_attributes.bin");

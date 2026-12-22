@@ -99,5 +99,12 @@ void ClearFuryCutterDestinyBondGrudge(u8 battler);
 void HandleAction_RunBattleScript(void);
 u8 GetMoveTarget(u16 move, u8 setTarget);
 u8 IsMonDisobedient(void);
+u8 GetDittoLevelCap(void);
+#ifdef DITTO_TEST_HOOKS
+// Tests run with the level cap off unless they turn it on (DITTO_TEST_LEVEL_CAP).
+extern bool8 gDittoTestLevelCapOff;
+extern u16 gDittoTestObedienceChecks;
+extern u16 gDittoTestDisobeyed;
+#endif
 
 #endif // GUARD_BATTLE_UTIL_H

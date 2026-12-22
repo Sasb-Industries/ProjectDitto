@@ -6430,7 +6430,7 @@ void ClearBattleMonForms(void)
 // Project Ditto: Kanto (and Sevii) trainers and maps use FireRed's own music.
 // Kanto trainer ids run from TRAINERS_KANTO_START up to (not including) TRAINERS_SEVII_END,
 // where Johto's begin; Kanto map groups
-// are gMapGroup_Kanto* (map_groups.json lists them together).
+// are gMapGroup_Kanto* and the Sevii Islands' gMapGroup_Sevii* (each listed together).
 bool8 IsKantoTrainerId(u16 trainerId)
 {
     return trainerId >= TRAINERS_KANTO_START && trainerId < TRAINERS_SEVII_END;
@@ -6475,7 +6475,8 @@ static bool8 IsOnKantoMap(void)
 {
     u8 group = gSaveBlock1Ptr->location.mapGroup;
 
-    return group >= MAP_GROUP(MAP_PALLET_TOWN) && group <= MAP_GROUP(MAP_ROUTE25_SEA_COTTAGE);
+    return (group >= MAP_GROUP(MAP_PALLET_TOWN) && group <= MAP_GROUP(MAP_ROUTE25_SEA_COTTAGE))
+        || (group >= MAP_GROUP(MAP_ONE_ISLAND) && group <= MAP_GROUP(MAP_SEVEN_ISLAND_SEVAULT_CANYON_HOUSE));
 }
 
 // FireRed's GetBattleBGM for a trainer battle: only champion and leaders/Elite Four differ.

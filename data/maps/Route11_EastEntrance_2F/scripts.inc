@@ -109,16 +109,45 @@ Route11_EastEntrance_2F_Text_DontHaveAnyRoomForItem:
 	.string "Oh! I see you don't have any\n"
 	.string "room for the {STR_VAR_2}.$"
 
+
+@ In-game trade (FireRed Route11_EastEntrance_2F_EventScript_Turner), INGAME_TRADE_NIDORINOA; subroutines in data/scripts/ditto_kanto_trades.inc.
+Route11_EastEntrance_2F_EventScript_Turner::
+	lock
+	faceplayer
+	setvar VAR_0x8008, INGAME_TRADE_NIDORINOA
+	call DittoKanto_Trade_GetInfo
+	goto_if_set FLAG_KANTO_STORY_TRADE_NINA, Route11_EastEntrance_2F_EventScript_Turner_Done
+	msgbox DittoKanto_Trade_Text_LookingFor, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Route11_EastEntrance_2F_EventScript_Turner_Declined
+	call DittoKanto_Trade_Try
+	goto_if_eq VAR_RESULT, DITTO_TRADE_NONE, Route11_EastEntrance_2F_EventScript_Turner_Declined
+	goto_if_eq VAR_RESULT, DITTO_TRADE_WRONG, Route11_EastEntrance_2F_EventScript_Turner_Wrong
+	msgbox DittoKanto_Trade_Text_HeyThanks, MSGBOX_DEFAULT
+	setflag FLAG_KANTO_STORY_TRADE_NINA
+	release
+	end
+
+Route11_EastEntrance_2F_EventScript_Turner_Declined::
+	msgbox DittoKanto_Trade_Text_AwwOhWell, MSGBOX_DEFAULT
+	release
+	end
+
+Route11_EastEntrance_2F_EventScript_Turner_Wrong::
+	bufferspeciesname STR_VAR_1, VAR_0x8009
+	msgbox DittoKanto_Trade_Text_WhatThatsNoMon, MSGBOX_DEFAULT
+	release
+	end
+
+Route11_EastEntrance_2F_EventScript_Turner_Done::
+	msgbox DittoKanto_Trade_Text_IsntMyOldMonGreat, MSGBOX_DEFAULT
+	release
+	end
+
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for Route11_EastEntrance_2F, translated by tools/ditto/import_frlg_events.py.
 
 Route11_EastEntrance_2F_MapScripts::
 	.byte 0
-
-@ Project Ditto placeholder: needs hand script (in-game trade: special CreateInGameTradePokemon; FireRed Route11_EastEntrance_2F_EventScript_Turner)
-Route11_EastEntrance_2F_EventScript_Turner::
-	msgbox Route11_EastEntrance_2F_Trade_Text_LookingForMonWannaTradeForMon_Placeholder, MSGBOX_NPC
-	end
 
 Route11_EastEntrance_2F_EventScript_LeftBinoculars::
 	lockall
@@ -135,10 +164,6 @@ Route11_EastEntrance_2F_EventScript_LeftBinocularsSnorlaxGone::
 Route11_EastEntrance_2F_EventScript_RightBinoculars::
 	msgbox Route11_EastEntrance_2F_Text_RockTunnelGoodRouteToLavender, MSGBOX_SIGN
 	end
-
-Route11_EastEntrance_2F_Trade_Text_LookingForMonWannaTradeForMon_Placeholder:
-	.string "I'm looking for the POKéMON\n"
-	.string "…!$"
 
 Route11_EastEntrance_2F_Text_BigMonAsleepOnRoad:
 	.string "Let's see what the binoculars have\n"

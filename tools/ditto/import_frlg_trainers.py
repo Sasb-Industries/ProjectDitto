@@ -16,8 +16,7 @@ Every FireRed trainer that a Kanto mainland map or its scripts uses: map scripts
 trainer scripts in data/scripts/*.inc (placed by the map whose object event runs them), the
 Vs. Seeker rematch table (src/vs_seeker.c) and the Pokemon League's Elite Four and champion
 (first and rematch variants). The Sevii Islands' trainers come after them in a second
-contiguous run, so the Sevii import later finds them ready; their levels are provisional
-(SEVII_STAGES below) because kanto_levels.py has no Sevii stages yet. FireRed's unused
+contiguous run, so ids stay stable; their levels come from kanto_levels.py's Sevii stages. FireRed's unused
 Ruby/Sapphire trainers are not imported.
 
 Ids are TRAINER_KANTO_<FireRed name without TRAINER_>, from MAX_EMERALD_TRAINERS_COUNT
@@ -83,8 +82,10 @@ from pathlib import Path
 from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import import_frlg  # noqa: E402
 import kanto_levels  # noqa: E402
 import kanto_trainer_teams  # noqa: E402
+from trade_evolutions import original_method  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[2]
 TAG = "ditto:import_frlg_trainers"
@@ -98,17 +99,6 @@ JOHTO_RESERVE = 600     # ids that must stay free for Johto
 MAX_SPECIES = 411
 
 # ------------------------------------------------------------------ tunable rules
-
-# Sevii stages are provisional until kanto_levels.py (or a Sevii module) has them.
-# route.md: Sevii 1-3 belong to the first Kanto visit (after Blaine), 4-7 to the return.
-SEVII_STAGES = {
-    "sevii_123": ((48, 51), (50, 53), 55),
-    "sevii_4567": ((72, 76), (74, 78), 80),
-}
-SEVII_STAGE_MAPS = {
-    "sevii_123": ["OneIsland*", "TwoIsland*", "ThreeIsland*", "MtEmber*"],
-    "sevii_4567": ["FourIsland*", "FiveIsland*", "SixIsland*", "SevenIsland*"],
-}
 
 # FireRed trainer -> stage, for fights whose map's stage is not where they happen here.
 STAGE_OVERRIDES = {
@@ -268,6 +258,7 @@ class Dex:
         parts = re.split(r"\[(SPECIES_\w+)\]\s*=", ev_text)
         for src, body in zip(parts[1::2], parts[2::2]):
             for kind, p, t in re.findall(r"\{(EVO_\w+),\s*(\w+),\s*(SPECIES_\w+)\}", body):
+                kind, p = original_method(src, kind, p)  # Project Ditto
                 self.evos[src].append((kind, p, t))
                 self.prevo.setdefault(t, src)
 
@@ -454,17 +445,7 @@ def our_map(name, ours):
     return None
 
 
-def sevii_stage(fr_map):
-    from fnmatch import fnmatchcase
-    for st, pats in SEVII_STAGE_MAPS.items():
-        if any(fnmatchcase(fr_map, p) for p in pats):
-            return st
-    return None
-
-
 def stage_levels(stage):
-    if stage in SEVII_STAGES:
-        return SEVII_STAGES[stage]
     return kanto_levels.STAGES[stage]
 
 
@@ -516,6 +497,8 @@ def build(frlg):
     fr = FireRed(frlg)
     dex = Dex()
     ours = set(json.loads((REPO / "tools/ditto/import_frlg.manifest.json").read_text())["maps"])
+    chosen, fr_maps, map_name, _ = import_frlg.choose_maps(frlg)
+    sevii_ours = {map_name[i] for i, m in fr_maps.items() if m["name"] in import_frlg.sevii_names(chosen)}
     hand = kanto_trainer_teams.TEAMS
 
     # ---- which trainers, which map, which stage
@@ -524,13 +507,13 @@ def build(frlg):
     for t in sorted(fr.trainer_maps, key=lambda t: fr.ids[t]):
         maps = sorted(fr.trainer_maps[t])
         ourmaps = [our_map(m, ours) for m in maps if our_map(m, ours)]
-        if ourmaps:
+        if ourmaps and ourmaps[0] not in sevii_ours:
             stage = STAGE_OVERRIDES.get(t) or kanto_levels.stage_of(ourmaps[0])
             mainland.append(t)
             info[t] = dict(map=ourmaps[0], fr_map=maps[0], stage=stage, region="kanto")
         else:
-            stages = {sevii_stage(m) for m in maps} - {None}
-            if len(stages) != 1:
+            stages = {kanto_levels.stage_of(m) for m in ourmaps}
+            if len(stages) != 1 or any(m not in sevii_ours for m in ourmaps):
                 die(f"{t}: cannot place {maps}")
             sevii.append(t)
             info[t] = dict(map=None, fr_map=maps[0], stage=STAGE_OVERRIDES.get(t) or stages.pop(), region="sevii")

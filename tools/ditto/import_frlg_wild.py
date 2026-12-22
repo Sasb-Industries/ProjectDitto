@@ -10,9 +10,8 @@ the maps, species and levels written.
 
 Rules (design calls already made; change them here, not by hand in the JSON):
 
-* Scope: land, water, rock-smash and fishing tables of every Kanto mainland map that has
-  them in FireRed (66 maps). The Sevii Islands are not imported yet, so their tables are
-  skipped. Map names follow tools/ditto/import_frlg.py (Kanto_SafariZone_North and
+* Scope: land, water, rock-smash and fishing tables of every Kanto mainland and Sevii
+  Islands map that has them in FireRed. Altering Cave uses its first table. Map names follow tools/ditto/import_frlg.py (Kanto_SafariZone_North and
   Kanto_VictoryRoad_1F are renamed there to avoid clashing with Hoenn).
 * Both versions: FireRed keeps separate FireRed and LeafGreen tables. They are merged so
   both games' exclusives appear in this single game. FireRed's table is the base. Each
@@ -69,7 +68,9 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import import_frlg  # noqa: E402
 import kanto_levels  # noqa: E402
+from trade_evolutions import original_method  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[2]
 WILD_JSON = REPO / "src/data/wild_encounters.json"
@@ -99,7 +100,9 @@ def load_level_evolutions():
     evos = {}
     for m in re.finditer(r"\[(SPECIES_\w+)\]\s*=\s*\{(.*?)\},?\s*$", text, re.M | re.S):
         entries = re.findall(r"\{(EVO_\w+),\s*(\w+),\s*(SPECIES_\w+)\}", m.group(2))
-        level = [(int(p), t) for kind, p, t in entries if kind == "EVO_LEVEL"]
+        # Project Ditto: the four that now evolve by level still count as trade evolutions here
+        level = [(int(p), t) for kind, p, t in entries
+                 if original_method(m.group(1), kind, p)[0] == "EVO_LEVEL"]
         others = [kind for kind, _, _ in entries if kind.startswith("EVO_LEVEL_")]
         if len(level) == 1 and not others:
             evos[m.group(1)] = level[0]
@@ -239,9 +242,10 @@ def build(frlg):
         version = e["base_label"].rsplit("_", 1)[1]
         if e["map"] not in tables:
             order.append(e["map"])
-        tables.setdefault(e["map"], {})[version] = e
+        # Altering Cave has one table per Mystery Gift setting (cut); the first is used.
+        tables.setdefault(e["map"], {}).setdefault(version, e)
 
-    def run(turn_for):
+    def run(turn_for, order):
         entries, report, log = [], [], []
         seen_species, skipped = set(), []
         for fr_map in order:
@@ -292,6 +296,10 @@ def build(frlg):
 
     # Pass 1 finds the pairs of exclusives that cannot share a slot, and on which maps;
     # pass 2 lets those maps take turns (first map FireRed's species, next LeafGreen's, ...).
+    chosen, fr_maps, _, _ = import_frlg.choose_maps(frlg)
+    sevii_fr = import_frlg.sevii_names(chosen)
+    main_order = [m for m in order if fr_names[m] not in sevii_fr]
+    sevii_order = [m for m in order if fr_names[m] in sevii_fr]
     pairs = defaultdict(list)
 
     def record(map_name):
@@ -309,8 +317,18 @@ def build(frlg):
             return maps.index(map_name) % 2 == 1
         return turn
 
-    run(record)
-    entries, report, log, seen_species, skipped = run(alternate)
+    # The mainland and Sevii are settled separately, so Sevii maps never change the
+    # turns the mainland's maps take.
+    entries, report, log, seen_species, skipped = [], [], [], set(), []
+    for part in (main_order, sevii_order):
+        pairs.clear()
+        run(record, part)
+        e, r, l, seen, skip = run(alternate, part)
+        entries += e
+        report += r
+        log += l
+        seen_species |= seen
+        skipped += skip
     return em_json, em_group, entries, report, log, seen_species, skipped
 
 

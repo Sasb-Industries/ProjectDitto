@@ -1,3 +1,28 @@
+
+@ FireRed's one-time Substitute tutor (Emerald's tutor system; texts in data/scripts/ditto_kanto_tutors.inc).
+FuchsiaCity_EventScript_SubstituteTutor::
+	lock
+	faceplayer
+	goto_if_set FLAG_KANTO_TUTOR_SUBSTITUTE, FuchsiaCity_EventScript_SubstituteTutor_Taught
+	msgbox DittoKanto_Tutor_Text_SubstituteTeach, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, FuchsiaCity_EventScript_SubstituteTutor_Declined
+	call MoveTutor_EventScript_CanOnlyBeLearnedOnce
+	goto_if_eq VAR_RESULT, NO, FuchsiaCity_EventScript_SubstituteTutor_Declined
+	msgbox DittoKanto_Tutor_Text_SubstituteWhichMon, MSGBOX_DEFAULT
+	setvar VAR_0x8005, TUTOR_MOVE_SUBSTITUTE
+	call MoveTutor_EventScript_OpenPartyMenu
+	goto_if_eq VAR_RESULT, 0, FuchsiaCity_EventScript_SubstituteTutor_Declined
+	setflag FLAG_KANTO_TUTOR_SUBSTITUTE
+FuchsiaCity_EventScript_SubstituteTutor_Taught::
+	msgbox DittoKanto_Tutor_Text_SubstituteTaught, MSGBOX_DEFAULT
+	release
+	end
+
+FuchsiaCity_EventScript_SubstituteTutor_Declined::
+	msgbox DittoKanto_Tutor_Text_SubstituteDeclined, MSGBOX_DEFAULT
+	release
+	end
+
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for FuchsiaCity, translated by tools/ditto/import_frlg_events.py.
 @ FireRed map scripts not ported (story state): MAP_SCRIPT_ON_TRANSITION FuchsiaCity_OnTransition
@@ -19,11 +44,6 @@ FuchsiaCity_EventScript_LittleBoy::
 
 FuchsiaCity_EventScript_OldMan::
 	msgbox FuchsiaCity_Text_SafariZoneZooInFront, MSGBOX_NPC
-	end
-
-@ Project Ditto placeholder: needs hand script (move tutor: special ChooseMonForMoveTutor; FireRed FuchsiaCity_EventScript_SubstituteTutor)
-FuchsiaCity_EventScript_SubstituteTutor::
-	msgbox FuchsiaCity_Text_SubstituteTeach_Placeholder, MSGBOX_NPC
 	end
 
 FuchsiaCity_EventScript_Lass::
@@ -131,10 +151,6 @@ FuchsiaCity_Text_SafariZoneZooInFront:
 	.string "of the entrance.\p"
 	.string "Out back is the SAFARI GAME for\n"
 	.string "catching POKéMON.$"
-
-FuchsiaCity_Text_SubstituteTeach_Placeholder:
-	.string "Aww, I wish I was a KANGASKHAN\n"
-	.string "baby.$"
 
 FuchsiaCity_Text_MyFatherIsGymLeader:
 	.string "My father is the GYM LEADER of\n"

@@ -287,7 +287,9 @@ static u8 GetRegionMapOfCurrentMap(void)
 {
     u8 group = gSaveBlock1Ptr->location.mapGroup;
 
-    if (group >= MAP_GROUP(MAP_PALLET_TOWN) && group <= MAP_GROUP(MAP_ROUTE25_SEA_COTTAGE))
+    // The Sevii Islands count as Kanto too (the Kanto picture does not show them).
+    if ((group >= MAP_GROUP(MAP_PALLET_TOWN) && group <= MAP_GROUP(MAP_ROUTE25_SEA_COTTAGE))
+     || (group >= MAP_GROUP(MAP_ONE_ISLAND) && group <= MAP_GROUP(MAP_SEVEN_ISLAND_SEVAULT_CANYON_HOUSE)))
         return REGIONMAP_KANTO;
     if (group >= MAP_GROUP(MAP_OLIVINE_POKECENTER_1F) && group <= MAP_GROUP(MAP_ROUTE_30))
         return REGIONMAP_JOHTO;

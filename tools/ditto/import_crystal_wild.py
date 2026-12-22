@@ -54,6 +54,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import johto_levels  # noqa: E402
+from trade_evolutions import original_method  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[2]
 WILD_JSON = REPO / "src/data/wild_encounters.json"
@@ -93,7 +94,9 @@ def load_level_evolutions():
     evos = {}
     for m in re.finditer(r"\[(SPECIES_\w+)\]\s*=\s*\{(.*?)\},?\s*$", text, re.M | re.S):
         entries = re.findall(r"\{(EVO_\w+),\s*(\w+),\s*(SPECIES_\w+)\}", m.group(2))
-        level = [(int(p), t) for kind, p, t in entries if kind == "EVO_LEVEL"]
+        # Project Ditto: the four that now evolve by level still count as trade evolutions here
+        level = [(int(p), t) for kind, p, t in entries
+                 if original_method(m.group(1), kind, p)[0] == "EVO_LEVEL"]
         others = [kind for kind, _, _ in entries if kind.startswith("EVO_LEVEL_")]
         if len(level) == 1 and not others:
             evos[m.group(1)] = level[0]

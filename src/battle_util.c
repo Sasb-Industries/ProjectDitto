@@ -5,6 +5,7 @@
 #include "battle_arena.h"
 #include "battle_pyramid.h"
 #include "battle_util.h"
+#include "ditto_bug_contest.h"
 #include "pokemon.h"
 #include "international_string_util.h"
 #include "item.h"
@@ -3932,6 +3933,24 @@ static bool32 IsBattlerModernFatefulEncounter(u8 battler)
     return GetMonData(&gPlayerParty[gBattlerPartyIndexes[battler]], MON_DATA_MODERN_FATEFUL_ENCOUNTER, NULL);
 }
 
+#include "data/ditto_level_cap.h"
+
+#ifdef DITTO_TEST_HOOKS
+EWRAM_DATA bool8 gDittoTestLevelCapOff = FALSE;
+EWRAM_DATA u16 gDittoTestObedienceChecks = 0;
+EWRAM_DATA u16 gDittoTestDisobeyed = 0;
+#endif
+
+// Project Ditto: the highest level that always obeys, from the furthest story step reached.
+u8 GetDittoLevelCap(void)
+{
+    u32 i = ARRAY_COUNT(sDittoLevelCaps) - 1;
+
+    while (i > 0 && !FlagGet(sDittoLevelCaps[i].flag))
+        i--;
+    return sDittoLevelCaps[i].cap;
+}
+
 u8 IsMonDisobedient(void)
 {
     s32 rnd;
@@ -3942,6 +3961,15 @@ u8 IsMonDisobedient(void)
         return DISOBEDIENCE_OBEDIENT;
     if (GetBattlerSide(gBattlerAttacker) == B_SIDE_OPPONENT)
         return DISOBEDIENCE_OBEDIENT;
+    if (gBattleTypeFlags & BATTLE_TYPE_SAFARI)
+        return DISOBEDIENCE_OBEDIENT;
+    if (gDittoBugContestBattle) // Project Ditto: no badge cap in the Bug-Catching Contest
+        return DISOBEDIENCE_OBEDIENT;
+#ifdef DITTO_TEST_HOOKS
+    if (gDittoTestLevelCapOff)
+        return DISOBEDIENCE_OBEDIENT;
+    gDittoTestObedienceChecks++;
+#endif
 
     if (IsBattlerModernFatefulEncounter(gBattlerAttacker)) // only false if illegal Mew or Deoxys
     {
@@ -3951,19 +3979,10 @@ u8 IsMonDisobedient(void)
             return DISOBEDIENCE_OBEDIENT;
         if (gBattleTypeFlags & BATTLE_TYPE_RECORDED)
             return DISOBEDIENCE_OBEDIENT;
-        if (!IsOtherTrainer(gBattleMons[gBattlerAttacker].otId, gBattleMons[gBattlerAttacker].otName))
-            return DISOBEDIENCE_OBEDIENT;
-        if (FlagGet(FLAG_BADGE08_GET))
-            return DISOBEDIENCE_OBEDIENT;
 
-        obedienceLevel = 10;
-
-        if (FlagGet(FLAG_BADGE02_GET))
-            obedienceLevel = 30;
-        if (FlagGet(FLAG_BADGE04_GET))
-            obedienceLevel = 50;
-        if (FlagGet(FLAG_BADGE06_GET))
-            obedienceLevel = 70;
+        // Project Ditto: every one of the player's Pokemon obeys up to the badge level cap,
+        // not just traded ones (docs/ditto/route.md "Level cap").
+        obedienceLevel = GetDittoLevelCap();
     }
 
     if (gBattleMons[gBattlerAttacker].level <= obedienceLevel)
@@ -3974,6 +3993,9 @@ u8 IsMonDisobedient(void)
         return DISOBEDIENCE_OBEDIENT;
 
     // is not obedient
+#ifdef DITTO_TEST_HOOKS
+    gDittoTestDisobeyed++;
+#endif
     if (gCurrentMove == MOVE_RAGE)
         gBattleMons[gBattlerAttacker].status2 &= ~STATUS2_RAGE;
     if (gBattleMons[gBattlerAttacker].status1 & STATUS1_SLEEP && (gCurrentMove == MOVE_SNORE || gCurrentMove == MOVE_SLEEP_TALK))

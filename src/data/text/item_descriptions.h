@@ -753,10 +753,11 @@ static const u8 sChoiceBandDesc[] = _(
     "power, but permits\n"
     "only that move.");
 
+// Project Ditto: NEW LINE for Sasha's review
 static const u8 sKingsRockDesc[] = _(
-    "A hold item that\n"
-    "may cause flinching\n"
-    "when the foe is hit.");
+    "May cause flinching\n"
+    "when held. Some\n"
+    "POKéMON evolve.");
 
 static const u8 sSilverPowderDesc[] = _(
     "A hold item that\n"
@@ -778,15 +779,17 @@ static const u8 sSoulDewDesc[] = _(
     "SP. ATK & SP. DEF of\n"
     "LATIOS & LATIAS.");
 
+// Project Ditto: NEW LINE for Sasha's review
 static const u8 sDeepSeaToothDesc[] = _(
-    "A hold item that\n"
-    "raises the SP. ATK\n"
-    "of CLAMPERL.");
+    "Raises CLAMPERL's\n"
+    "SP. ATK when held.\n"
+    "Makes it evolve.");
 
+// Project Ditto: NEW LINE for Sasha's review
 static const u8 sDeepSeaScaleDesc[] = _(
-    "A hold item that\n"
-    "raises the SP. DEF\n"
-    "of CLAMPERL.");
+    "Raises CLAMPERL's\n"
+    "SP. DEF when held.\n"
+    "Makes it evolve.");
 
 static const u8 sSmokeBallDesc[] = _(
     "A hold item that\n"
@@ -813,20 +816,22 @@ static const u8 sScopeLensDesc[] = _(
     "improves the\n"
     "critical-hit rate.");
 
+// Project Ditto: NEW LINE for Sasha's review
 static const u8 sMetalCoatDesc[] = _(
-    "A hold item that\n"
-    "raises the power of\n"
-    "STEEL-type moves.");
+    "Boosts STEEL moves\n"
+    "when held. Some\n"
+    "POKéMON evolve.");
 
 static const u8 sLeftoversDesc[] = _(
     "A hold item that\n"
     "gradually restores\n"
     "HP in battle.");
 
+// Project Ditto: NEW LINE for Sasha's review
 static const u8 sDragonScaleDesc[] = _(
-    "A strange scale\n"
-    "held by DRAGON-\n"
-    "type POKéMON.");
+    "A strange scale.\n"
+    "Some POKéMON\n"
+    "evolve with it.");
 
 static const u8 sLightBallDesc[] = _(
     "A hold item that\n"
@@ -908,9 +913,11 @@ static const u8 sSilkScarfDesc[] = _(
     "raises the power of\n"
     "NORMAL-type moves.");
 
+// Project Ditto: NEW LINE for Sasha's review
 static const u8 sUpGradeDesc[] = _(
-    "A peculiar box made\n"
-    "by SILPH CO.");
+    "A box by SILPH CO.\n"
+    "Some POKéMON\n"
+    "evolve with it.");
 
 static const u8 sShellBellDesc[] = _(
     "A hold item that\n"

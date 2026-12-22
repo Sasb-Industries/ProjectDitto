@@ -1,14 +1,147 @@
+
+@ Daisy. FireRed gives the TOWN MAP (it does nothing here), so she gives a SOOTHE BELL
+@ instead; after the Hoenn league she rates the lead's friendship as FireRed does. FireRed's
+@ grooming is not ported (no massage effect in this engine).
+PalletTown_RivalsHouse_EventScript_Daisy::
+	lock
+	faceplayer
+	goto_if_set FLAG_KANTO_STORY_GOT_DAISY_GIFT, PalletTown_RivalsHouse_EventScript_After
+	goto_if_unset FLAG_KANTO_STORY_GOT_STARTER, PalletTown_RivalsHouse_EventScript_AtLab
+	@ Project Ditto: NEW LINE for Sasha's review (Daisy's substitute for the TOWN MAP)
+	msgbox PalletTown_RivalsHouse_Text_Gift, MSGBOX_DEFAULT
+	giveitem ITEM_SOOTHE_BELL
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+	setflag FLAG_KANTO_STORY_GOT_DAISY_GIFT
+	release
+	end
+
+PalletTown_RivalsHouse_EventScript_AtLab::
+	msgbox PalletTown_RivalsHouse_Text_AtLab, MSGBOX_DEFAULT
+	release
+	end
+
+PalletTown_RivalsHouse_EventScript_After::
+	goto_if_set FLAG_SYS_GAME_CLEAR, PalletTown_RivalsHouse_EventScript_Rate
+	msgbox PalletTown_RivalsHouse_Text_Rest, MSGBOX_DEFAULT
+	release
+	end
+
+PalletTown_RivalsHouse_EventScript_Rate::
+	msgbox PalletTown_RivalsHouse_Text_MaySee, MSGBOX_DEFAULT
+	specialvar VAR_RESULT, GetLeadMonFriendshipScore
+	switch VAR_RESULT
+	case 0, PalletTown_RivalsHouse_EventScript_Rate0
+	case 1, PalletTown_RivalsHouse_EventScript_Rate1
+	case 2, PalletTown_RivalsHouse_EventScript_Rate2
+	case 3, PalletTown_RivalsHouse_EventScript_Rate3
+	case 4, PalletTown_RivalsHouse_EventScript_Rate4
+	case 5, PalletTown_RivalsHouse_EventScript_Rate5
+	case 6, PalletTown_RivalsHouse_EventScript_Rate6
+	release
+	end
+
+PalletTown_RivalsHouse_EventScript_Rate0::
+	msgbox PalletTown_RivalsHouse_Text_Rate0, MSGBOX_DEFAULT
+	release
+	end
+
+PalletTown_RivalsHouse_EventScript_Rate1::
+	msgbox PalletTown_RivalsHouse_Text_Rate1, MSGBOX_DEFAULT
+	release
+	end
+
+PalletTown_RivalsHouse_EventScript_Rate2::
+	msgbox PalletTown_RivalsHouse_Text_Rate2, MSGBOX_DEFAULT
+	release
+	end
+
+PalletTown_RivalsHouse_EventScript_Rate3::
+	msgbox PalletTown_RivalsHouse_Text_Rate3, MSGBOX_DEFAULT
+	release
+	end
+
+PalletTown_RivalsHouse_EventScript_Rate4::
+	msgbox PalletTown_RivalsHouse_Text_Rate4, MSGBOX_DEFAULT
+	release
+	end
+
+PalletTown_RivalsHouse_EventScript_Rate5::
+	msgbox PalletTown_RivalsHouse_Text_Rate5, MSGBOX_DEFAULT
+	release
+	end
+
+PalletTown_RivalsHouse_EventScript_Rate6::
+	msgbox PalletTown_RivalsHouse_Text_Rate6, MSGBOX_DEFAULT
+	release
+	end
+
+PalletTown_RivalsHouse_Text_AtLab:
+	.string "DAISY: Hi, {PLAYER}!\p"
+	.string "My brother, {KANTO_RIVAL}, is out at\n"
+	.string "Grandpa's LAB.$"
+
+PalletTown_RivalsHouse_Text_Rest:
+	.string "DAISY: Just like people, POKéMON\n"
+	.string "are living things.\p"
+	.string "When they get tired, please give\n"
+	.string "them a rest.$"
+
+PalletTown_RivalsHouse_Text_MaySee:
+	.string "DAISY: Your POKéMON grow to love\n"
+	.string "you if you raise them with love.\p"
+	.string "For example, {PLAYER}, may I see\n"
+	.string "your first POKéMON?$"
+
+PalletTown_RivalsHouse_Text_Rate0:
+	.string "…Um, it's not easy for me to say\n"
+	.string "this, but…\p"
+	.string "Is there some reason why your\n"
+	.string "POKéMON would hate you so much?$"
+
+PalletTown_RivalsHouse_Text_Rate1:
+	.string "{PLAYER}, I don't like the way it\n"
+	.string "glares at you.\p"
+	.string "Could you try being a little nicer\n"
+	.string "to it?$"
+
+PalletTown_RivalsHouse_Text_Rate2:
+	.string "It's not quite familiar with you\n"
+	.string "yet.\p"
+	.string "POKéMON are all quite wary when\n"
+	.string "you first get them.$"
+
+PalletTown_RivalsHouse_Text_Rate3:
+	.string "It's warming up to you.\n"
+	.string "Trust must be growing between you.$"
+
+PalletTown_RivalsHouse_Text_Rate4:
+	.string "It's quite friendly with you.\n"
+	.string "Keep being good to it!$"
+
+PalletTown_RivalsHouse_Text_Rate5:
+	.string "It looks very happy.\p"
+	.string "I wish {KANTO_RIVAL} could see this and\n"
+	.string "learn something from it.$"
+
+PalletTown_RivalsHouse_Text_Rate6:
+	.string "It couldn't possibly love you\n"
+	.string "any more than it does now.\p"
+	.string "Your POKéMON is happy beyond\n"
+	.string "words.$"
+
+PalletTown_RivalsHouse_Text_Gift:
+	.string "DAISY: Hi, {PLAYER}!\p"
+	.string "You already have a map, don't you?\n"
+	.string "Then take this instead.\p"
+	.string "It helps a POKéMON grow fond\n"
+	.string "of you.$"
+
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for PalletTown_RivalsHouse, translated by tools/ditto/import_frlg_events.py.
 @ FireRed map scripts not ported (story state): MAP_SCRIPT_ON_TRANSITION PalletTown_RivalsHouse_OnTransition
 
 PalletTown_RivalsHouse_MapScripts::
 	.byte 0
-
-@ Project Ditto placeholder: needs hand script (party menu service: special ChoosePartyMon; FireRed PalletTown_RivalsHouse_EventScript_Daisy)
-PalletTown_RivalsHouse_EventScript_Daisy::
-	msgbox PalletTown_RivalsHouse_Text_HiBrothersAtLab_Placeholder, MSGBOX_NPC
-	end
 
 PalletTown_RivalsHouse_EventScript_TownMap::
 	msgbox PalletTown_RivalsHouse_Text_ItsBigMapOfKanto, MSGBOX_NPC
@@ -21,9 +154,6 @@ PalletTown_RivalsHouse_EventScript_Bookshelf::
 PalletTown_RivalsHouse_EventScript_Picture::
 	msgbox PalletTown_RivalsHouse_Text_LovelyAndSweetClefairy, MSGBOX_SIGN
 	end
-
-PalletTown_RivalsHouse_Text_HiBrothersAtLab_Placeholder:
-	.string "DAISY: Hi, {PLAYER}!$"
 
 PalletTown_RivalsHouse_Text_ItsBigMapOfKanto:
 	.string "It's a big map of the KANTO region.\n"

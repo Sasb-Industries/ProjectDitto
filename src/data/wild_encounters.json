@@ -18049,6 +18049,5423 @@
           }
         },
         {
+          "map": "MAP_SEVEN_ISLAND_TANOBY_RUINS_MONEAN_CHAMBER",
+          "base_label": "gKanto_SevenIsland_TanobyRuins_MoneanChamber",
+          "land_mons": {
+            "encounter_rate": 13,
+            "mons": [
+              {
+                "min_level": 72,
+                "max_level": 76,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 72,
+                "max_level": 76,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 72,
+                "max_level": 76,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 72,
+                "max_level": 76,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 72,
+                "max_level": 76,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 72,
+                "max_level": 76,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 72,
+                "max_level": 76,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 72,
+                "max_level": 76,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 72,
+                "max_level": 76,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 72,
+                "max_level": 76,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 72,
+                "max_level": 76,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 72,
+                "max_level": 76,
+                "species": "SPECIES_UNOWN"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_SEVEN_ISLAND_TANOBY_RUINS_LIPTOO_CHAMBER",
+          "base_label": "gKanto_SevenIsland_TanobyRuins_LiptooChamber",
+          "land_mons": {
+            "encounter_rate": 13,
+            "mons": [
+              {
+                "min_level": 72,
+                "max_level": 76,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 72,
+                "max_level": 76,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 72,
+                "max_level": 76,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 72,
+                "max_level": 76,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 72,
+                "max_level": 76,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 72,
+                "max_level": 76,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 72,
+                "max_level": 76,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 72,
+                "max_level": 76,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 72,
+                "max_level": 76,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 72,
+                "max_level": 76,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 72,
+                "max_level": 76,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 72,
+                "max_level": 76,
+                "species": "SPECIES_UNOWN"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_SEVEN_ISLAND_TANOBY_RUINS_WEEPTH_CHAMBER",
+          "base_label": "gKanto_SevenIsland_TanobyRuins_WeepthChamber",
+          "land_mons": {
+            "encounter_rate": 13,
+            "mons": [
+              {
+                "min_level": 72,
+                "max_level": 76,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 72,
+                "max_level": 76,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 72,
+                "max_level": 76,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 72,
+                "max_level": 76,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 72,
+                "max_level": 76,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 72,
+                "max_level": 76,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 72,
+                "max_level": 76,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 72,
+                "max_level": 76,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 72,
+                "max_level": 76,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 72,
+                "max_level": 76,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 72,
+                "max_level": 76,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 72,
+                "max_level": 76,
+                "species": "SPECIES_UNOWN"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_SEVEN_ISLAND_TANOBY_RUINS_DILFORD_CHAMBER",
+          "base_label": "gKanto_SevenIsland_TanobyRuins_DilfordChamber",
+          "land_mons": {
+            "encounter_rate": 13,
+            "mons": [
+              {
+                "min_level": 72,
+                "max_level": 76,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 72,
+                "max_level": 76,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 72,
+                "max_level": 76,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 72,
+                "max_level": 76,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 72,
+                "max_level": 76,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 72,
+                "max_level": 76,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 72,
+                "max_level": 76,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 72,
+                "max_level": 76,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 72,
+                "max_level": 76,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 72,
+                "max_level": 76,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 72,
+                "max_level": 76,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 72,
+                "max_level": 76,
+                "species": "SPECIES_UNOWN"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_SEVEN_ISLAND_TANOBY_RUINS_SCUFIB_CHAMBER",
+          "base_label": "gKanto_SevenIsland_TanobyRuins_ScufibChamber",
+          "land_mons": {
+            "encounter_rate": 13,
+            "mons": [
+              {
+                "min_level": 72,
+                "max_level": 76,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 72,
+                "max_level": 76,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 72,
+                "max_level": 76,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 72,
+                "max_level": 76,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 72,
+                "max_level": 76,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 72,
+                "max_level": 76,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 72,
+                "max_level": 76,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 72,
+                "max_level": 76,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 72,
+                "max_level": 76,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 72,
+                "max_level": 76,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 72,
+                "max_level": 76,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 72,
+                "max_level": 76,
+                "species": "SPECIES_UNOWN"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_SEVEN_ISLAND_TANOBY_RUINS_RIXY_CHAMBER",
+          "base_label": "gKanto_SevenIsland_TanobyRuins_RixyChamber",
+          "land_mons": {
+            "encounter_rate": 13,
+            "mons": [
+              {
+                "min_level": 72,
+                "max_level": 76,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 72,
+                "max_level": 76,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 72,
+                "max_level": 76,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 72,
+                "max_level": 76,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 72,
+                "max_level": 76,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 72,
+                "max_level": 76,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 72,
+                "max_level": 76,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 72,
+                "max_level": 76,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 72,
+                "max_level": 76,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 72,
+                "max_level": 76,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 72,
+                "max_level": 76,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 72,
+                "max_level": 76,
+                "species": "SPECIES_UNOWN"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_SEVEN_ISLAND_TANOBY_RUINS_VIAPOIS_CHAMBER",
+          "base_label": "gKanto_SevenIsland_TanobyRuins_ViapoisChamber",
+          "land_mons": {
+            "encounter_rate": 13,
+            "mons": [
+              {
+                "min_level": 72,
+                "max_level": 76,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 72,
+                "max_level": 76,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 72,
+                "max_level": 76,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 72,
+                "max_level": 76,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 72,
+                "max_level": 76,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 72,
+                "max_level": 76,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 72,
+                "max_level": 76,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 72,
+                "max_level": 76,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 72,
+                "max_level": 76,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 72,
+                "max_level": 76,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 72,
+                "max_level": 76,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 72,
+                "max_level": 76,
+                "species": "SPECIES_UNOWN"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_MT_EMBER_EXTERIOR",
+          "base_label": "gKanto_MtEmber_Exterior",
+          "land_mons": {
+            "encounter_rate": 38,
+            "mons": [
+              {
+                "min_level": 49,
+                "max_level": 49,
+                "species": "SPECIES_RAPIDASH"
+              },
+              {
+                "min_level": 51,
+                "max_level": 51,
+                "species": "SPECIES_FEAROW"
+              },
+              {
+                "min_level": 50,
+                "max_level": 50,
+                "species": "SPECIES_RAPIDASH"
+              },
+              {
+                "min_level": 49,
+                "max_level": 49,
+                "species": "SPECIES_FEAROW"
+              },
+              {
+                "min_level": 50,
+                "max_level": 50,
+                "species": "SPECIES_MACHOP"
+              },
+              {
+                "min_level": 50,
+                "max_level": 50,
+                "species": "SPECIES_GEODUDE"
+              },
+              {
+                "min_level": 51,
+                "max_level": 51,
+                "species": "SPECIES_PONYTA"
+              },
+              {
+                "min_level": 51,
+                "max_level": 51,
+                "species": "SPECIES_FEAROW"
+              },
+              {
+                "min_level": 49,
+                "max_level": 49,
+                "species": "SPECIES_SPEAROW"
+              },
+              {
+                "min_level": 51,
+                "max_level": 51,
+                "species": "SPECIES_RAPIDASH"
+              },
+              {
+                "min_level": 51,
+                "max_level": 51,
+                "species": "SPECIES_MAGMAR"
+              },
+              {
+                "min_level": 52,
+                "max_level": 52,
+                "species": "SPECIES_RAPIDASH"
+              }
+            ]
+          },
+          "rock_smash_mons": {
+            "encounter_rate": 90,
+            "mons": [
+              {
+                "min_level": 49,
+                "max_level": 50,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 49,
+                "max_level": 50,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 50,
+                "max_level": 51,
+                "species": "SPECIES_GEODUDE"
+              },
+              {
+                "min_level": 51,
+                "max_level": 52,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 51,
+                "max_level": 52,
+                "species": "SPECIES_GRAVELER"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_MT_EMBER_SUMMIT_PATH_1F",
+          "base_label": "gKanto_MtEmber_SummitPath_1F",
+          "land_mons": {
+            "encounter_rate": 13,
+            "mons": [
+              {
+                "min_level": 50,
+                "max_level": 50,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 51,
+                "max_level": 51,
+                "species": "SPECIES_MACHOKE"
+              },
+              {
+                "min_level": 49,
+                "max_level": 49,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 50,
+                "max_level": 50,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 50,
+                "max_level": 50,
+                "species": "SPECIES_MACHOKE"
+              },
+              {
+                "min_level": 50,
+                "max_level": 50,
+                "species": "SPECIES_MACHOKE"
+              },
+              {
+                "min_level": 51,
+                "max_level": 51,
+                "species": "SPECIES_GEODUDE"
+              },
+              {
+                "min_level": 51,
+                "max_level": 51,
+                "species": "SPECIES_MACHOP"
+              },
+              {
+                "min_level": 51,
+                "max_level": 51,
+                "species": "SPECIES_GEODUDE"
+              },
+              {
+                "min_level": 52,
+                "max_level": 52,
+                "species": "SPECIES_MACHOP"
+              },
+              {
+                "min_level": 51,
+                "max_level": 51,
+                "species": "SPECIES_GEODUDE"
+              },
+              {
+                "min_level": 52,
+                "max_level": 52,
+                "species": "SPECIES_MACHOP"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_MT_EMBER_SUMMIT_PATH_2F",
+          "base_label": "gKanto_MtEmber_SummitPath_2F",
+          "land_mons": {
+            "encounter_rate": 13,
+            "mons": [
+              {
+                "min_level": 50,
+                "max_level": 50,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 51,
+                "max_level": 51,
+                "species": "SPECIES_MACHOKE"
+              },
+              {
+                "min_level": 49,
+                "max_level": 49,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 50,
+                "max_level": 50,
+                "species": "SPECIES_GEODUDE"
+              },
+              {
+                "min_level": 50,
+                "max_level": 50,
+                "species": "SPECIES_MACHOKE"
+              },
+              {
+                "min_level": 50,
+                "max_level": 50,
+                "species": "SPECIES_MACHOP"
+              },
+              {
+                "min_level": 51,
+                "max_level": 51,
+                "species": "SPECIES_MACHOKE"
+              },
+              {
+                "min_level": 51,
+                "max_level": 51,
+                "species": "SPECIES_MACHOKE"
+              },
+              {
+                "min_level": 52,
+                "max_level": 52,
+                "species": "SPECIES_MACHOKE"
+              },
+              {
+                "min_level": 52,
+                "max_level": 52,
+                "species": "SPECIES_MACHOKE"
+              },
+              {
+                "min_level": 52,
+                "max_level": 52,
+                "species": "SPECIES_MACHOKE"
+              },
+              {
+                "min_level": 52,
+                "max_level": 52,
+                "species": "SPECIES_MACHOKE"
+              }
+            ]
+          },
+          "rock_smash_mons": {
+            "encounter_rate": 90,
+            "mons": [
+              {
+                "min_level": 49,
+                "max_level": 50,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 49,
+                "max_level": 50,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 50,
+                "max_level": 51,
+                "species": "SPECIES_GEODUDE"
+              },
+              {
+                "min_level": 51,
+                "max_level": 52,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 51,
+                "max_level": 52,
+                "species": "SPECIES_GRAVELER"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_MT_EMBER_SUMMIT_PATH_3F",
+          "base_label": "gKanto_MtEmber_SummitPath_3F",
+          "land_mons": {
+            "encounter_rate": 13,
+            "mons": [
+              {
+                "min_level": 50,
+                "max_level": 50,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 51,
+                "max_level": 51,
+                "species": "SPECIES_MACHOKE"
+              },
+              {
+                "min_level": 49,
+                "max_level": 49,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 50,
+                "max_level": 50,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 50,
+                "max_level": 50,
+                "species": "SPECIES_MACHOKE"
+              },
+              {
+                "min_level": 50,
+                "max_level": 50,
+                "species": "SPECIES_MACHOKE"
+              },
+              {
+                "min_level": 51,
+                "max_level": 51,
+                "species": "SPECIES_GEODUDE"
+              },
+              {
+                "min_level": 51,
+                "max_level": 51,
+                "species": "SPECIES_MACHOP"
+              },
+              {
+                "min_level": 51,
+                "max_level": 51,
+                "species": "SPECIES_GEODUDE"
+              },
+              {
+                "min_level": 52,
+                "max_level": 52,
+                "species": "SPECIES_MACHOP"
+              },
+              {
+                "min_level": 51,
+                "max_level": 51,
+                "species": "SPECIES_GEODUDE"
+              },
+              {
+                "min_level": 52,
+                "max_level": 52,
+                "species": "SPECIES_MACHOP"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_MT_EMBER_RUBY_PATH_1F",
+          "base_label": "gKanto_MtEmber_RubyPath_1F",
+          "land_mons": {
+            "encounter_rate": 13,
+            "mons": [
+              {
+                "min_level": 50,
+                "max_level": 50,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 51,
+                "max_level": 51,
+                "species": "SPECIES_MACHOKE"
+              },
+              {
+                "min_level": 49,
+                "max_level": 49,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 50,
+                "max_level": 50,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 50,
+                "max_level": 50,
+                "species": "SPECIES_MACHOKE"
+              },
+              {
+                "min_level": 50,
+                "max_level": 50,
+                "species": "SPECIES_MACHOP"
+              },
+              {
+                "min_level": 51,
+                "max_level": 51,
+                "species": "SPECIES_GEODUDE"
+              },
+              {
+                "min_level": 51,
+                "max_level": 51,
+                "species": "SPECIES_MACHOKE"
+              },
+              {
+                "min_level": 51,
+                "max_level": 51,
+                "species": "SPECIES_GEODUDE"
+              },
+              {
+                "min_level": 52,
+                "max_level": 52,
+                "species": "SPECIES_MACHOKE"
+              },
+              {
+                "min_level": 51,
+                "max_level": 51,
+                "species": "SPECIES_GEODUDE"
+              },
+              {
+                "min_level": 52,
+                "max_level": 52,
+                "species": "SPECIES_MACHOKE"
+              }
+            ]
+          },
+          "rock_smash_mons": {
+            "encounter_rate": 90,
+            "mons": [
+              {
+                "min_level": 49,
+                "max_level": 50,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 50,
+                "max_level": 51,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 50,
+                "max_level": 52,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 50,
+                "max_level": 51,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 50,
+                "max_level": 51,
+                "species": "SPECIES_GEODUDE"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_MT_EMBER_RUBY_PATH_B1F",
+          "base_label": "gKanto_MtEmber_RubyPath_B1F",
+          "land_mons": {
+            "encounter_rate": 13,
+            "mons": [
+              {
+                "min_level": 51,
+                "max_level": 51,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 51,
+                "max_level": 51,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 51,
+                "max_level": 51,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 52,
+                "max_level": 52,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 49,
+                "max_level": 49,
+                "species": "SPECIES_MAGCARGO"
+              },
+              {
+                "min_level": 49,
+                "max_level": 49,
+                "species": "SPECIES_MAGCARGO"
+              },
+              {
+                "min_level": 52,
+                "max_level": 52,
+                "species": "SPECIES_GEODUDE"
+              },
+              {
+                "min_level": 50,
+                "max_level": 50,
+                "species": "SPECIES_MAGCARGO"
+              },
+              {
+                "min_level": 52,
+                "max_level": 52,
+                "species": "SPECIES_GEODUDE"
+              },
+              {
+                "min_level": 50,
+                "max_level": 50,
+                "species": "SPECIES_SLUGMA"
+              },
+              {
+                "min_level": 52,
+                "max_level": 52,
+                "species": "SPECIES_GEODUDE"
+              },
+              {
+                "min_level": 50,
+                "max_level": 50,
+                "species": "SPECIES_SLUGMA"
+              }
+            ]
+          },
+          "rock_smash_mons": {
+            "encounter_rate": 90,
+            "mons": [
+              {
+                "min_level": 49,
+                "max_level": 50,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 50,
+                "max_level": 51,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 50,
+                "max_level": 52,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 50,
+                "max_level": 51,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 50,
+                "max_level": 51,
+                "species": "SPECIES_GEODUDE"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_MT_EMBER_RUBY_PATH_B2F",
+          "base_label": "gKanto_MtEmber_RubyPath_B2F",
+          "land_mons": {
+            "encounter_rate": 13,
+            "mons": [
+              {
+                "min_level": 51,
+                "max_level": 51,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 50,
+                "max_level": 50,
+                "species": "SPECIES_MAGCARGO"
+              },
+              {
+                "min_level": 52,
+                "max_level": 52,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 49,
+                "max_level": 49,
+                "species": "SPECIES_MAGCARGO"
+              },
+              {
+                "min_level": 50,
+                "max_level": 50,
+                "species": "SPECIES_MAGCARGO"
+              },
+              {
+                "min_level": 50,
+                "max_level": 50,
+                "species": "SPECIES_MAGCARGO"
+              },
+              {
+                "min_level": 52,
+                "max_level": 52,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 50,
+                "max_level": 50,
+                "species": "SPECIES_SLUGMA"
+              },
+              {
+                "min_level": 52,
+                "max_level": 52,
+                "species": "SPECIES_GEODUDE"
+              },
+              {
+                "min_level": 49,
+                "max_level": 49,
+                "species": "SPECIES_SLUGMA"
+              },
+              {
+                "min_level": 52,
+                "max_level": 52,
+                "species": "SPECIES_GEODUDE"
+              },
+              {
+                "min_level": 49,
+                "max_level": 49,
+                "species": "SPECIES_SLUGMA"
+              }
+            ]
+          },
+          "rock_smash_mons": {
+            "encounter_rate": 90,
+            "mons": [
+              {
+                "min_level": 49,
+                "max_level": 50,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 50,
+                "max_level": 51,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 50,
+                "max_level": 52,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 50,
+                "max_level": 51,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 50,
+                "max_level": 51,
+                "species": "SPECIES_GEODUDE"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_MT_EMBER_RUBY_PATH_B3F",
+          "base_label": "gKanto_MtEmber_RubyPath_B3F",
+          "land_mons": {
+            "encounter_rate": 13,
+            "mons": [
+              {
+                "min_level": 50,
+                "max_level": 50,
+                "species": "SPECIES_MAGCARGO"
+              },
+              {
+                "min_level": 51,
+                "max_level": 51,
+                "species": "SPECIES_MAGCARGO"
+              },
+              {
+                "min_level": 51,
+                "max_level": 51,
+                "species": "SPECIES_MAGCARGO"
+              },
+              {
+                "min_level": 51,
+                "max_level": 51,
+                "species": "SPECIES_MAGCARGO"
+              },
+              {
+                "min_level": 50,
+                "max_level": 50,
+                "species": "SPECIES_MAGCARGO"
+              },
+              {
+                "min_level": 50,
+                "max_level": 50,
+                "species": "SPECIES_MAGCARGO"
+              },
+              {
+                "min_level": 49,
+                "max_level": 49,
+                "species": "SPECIES_SLUGMA"
+              },
+              {
+                "min_level": 52,
+                "max_level": 52,
+                "species": "SPECIES_SLUGMA"
+              },
+              {
+                "min_level": 52,
+                "max_level": 52,
+                "species": "SPECIES_SLUGMA"
+              },
+              {
+                "min_level": 49,
+                "max_level": 49,
+                "species": "SPECIES_SLUGMA"
+              },
+              {
+                "min_level": 52,
+                "max_level": 52,
+                "species": "SPECIES_SLUGMA"
+              },
+              {
+                "min_level": 49,
+                "max_level": 49,
+                "species": "SPECIES_SLUGMA"
+              }
+            ]
+          },
+          "rock_smash_mons": {
+            "encounter_rate": 90,
+            "mons": [
+              {
+                "min_level": 49,
+                "max_level": 50,
+                "species": "SPECIES_MAGCARGO"
+              },
+              {
+                "min_level": 50,
+                "max_level": 51,
+                "species": "SPECIES_SLUGMA"
+              },
+              {
+                "min_level": 51,
+                "max_level": 52,
+                "species": "SPECIES_MAGCARGO"
+              },
+              {
+                "min_level": 51,
+                "max_level": 52,
+                "species": "SPECIES_MAGCARGO"
+              },
+              {
+                "min_level": 50,
+                "max_level": 51,
+                "species": "SPECIES_MAGCARGO"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_MT_EMBER_RUBY_PATH_B1F_STAIRS",
+          "base_label": "gKanto_MtEmber_RubyPath_B1F_Stairs",
+          "land_mons": {
+            "encounter_rate": 13,
+            "mons": [
+              {
+                "min_level": 51,
+                "max_level": 51,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 50,
+                "max_level": 50,
+                "species": "SPECIES_MAGCARGO"
+              },
+              {
+                "min_level": 52,
+                "max_level": 52,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 49,
+                "max_level": 49,
+                "species": "SPECIES_MAGCARGO"
+              },
+              {
+                "min_level": 50,
+                "max_level": 50,
+                "species": "SPECIES_MAGCARGO"
+              },
+              {
+                "min_level": 50,
+                "max_level": 50,
+                "species": "SPECIES_MAGCARGO"
+              },
+              {
+                "min_level": 52,
+                "max_level": 52,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 50,
+                "max_level": 50,
+                "species": "SPECIES_SLUGMA"
+              },
+              {
+                "min_level": 52,
+                "max_level": 52,
+                "species": "SPECIES_GEODUDE"
+              },
+              {
+                "min_level": 49,
+                "max_level": 49,
+                "species": "SPECIES_SLUGMA"
+              },
+              {
+                "min_level": 52,
+                "max_level": 52,
+                "species": "SPECIES_GEODUDE"
+              },
+              {
+                "min_level": 49,
+                "max_level": 49,
+                "species": "SPECIES_SLUGMA"
+              }
+            ]
+          },
+          "rock_smash_mons": {
+            "encounter_rate": 90,
+            "mons": [
+              {
+                "min_level": 49,
+                "max_level": 50,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 50,
+                "max_level": 51,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 50,
+                "max_level": 52,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 50,
+                "max_level": 51,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 50,
+                "max_level": 51,
+                "species": "SPECIES_GEODUDE"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_MT_EMBER_RUBY_PATH_B2F_STAIRS",
+          "base_label": "gKanto_MtEmber_RubyPath_B2F_Stairs",
+          "land_mons": {
+            "encounter_rate": 13,
+            "mons": [
+              {
+                "min_level": 51,
+                "max_level": 51,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 51,
+                "max_level": 51,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 51,
+                "max_level": 51,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 52,
+                "max_level": 52,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 49,
+                "max_level": 49,
+                "species": "SPECIES_MAGCARGO"
+              },
+              {
+                "min_level": 49,
+                "max_level": 49,
+                "species": "SPECIES_MAGCARGO"
+              },
+              {
+                "min_level": 52,
+                "max_level": 52,
+                "species": "SPECIES_GEODUDE"
+              },
+              {
+                "min_level": 50,
+                "max_level": 50,
+                "species": "SPECIES_MAGCARGO"
+              },
+              {
+                "min_level": 52,
+                "max_level": 52,
+                "species": "SPECIES_GEODUDE"
+              },
+              {
+                "min_level": 50,
+                "max_level": 50,
+                "species": "SPECIES_SLUGMA"
+              },
+              {
+                "min_level": 52,
+                "max_level": 52,
+                "species": "SPECIES_GEODUDE"
+              },
+              {
+                "min_level": 50,
+                "max_level": 50,
+                "species": "SPECIES_SLUGMA"
+              }
+            ]
+          },
+          "rock_smash_mons": {
+            "encounter_rate": 90,
+            "mons": [
+              {
+                "min_level": 49,
+                "max_level": 50,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 50,
+                "max_level": 51,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 50,
+                "max_level": 52,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 50,
+                "max_level": 51,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 50,
+                "max_level": 51,
+                "species": "SPECIES_GEODUDE"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_THREE_ISLAND_BERRY_FOREST",
+          "base_label": "gKanto_ThreeIsland_BerryForest",
+          "land_mons": {
+            "encounter_rate": 38,
+            "mons": [
+              {
+                "min_level": 51,
+                "max_level": 51,
+                "species": "SPECIES_PIDGEOTTO"
+              },
+              {
+                "min_level": 51,
+                "max_level": 51,
+                "species": "SPECIES_GLOOM"
+              },
+              {
+                "min_level": 50,
+                "max_level": 50,
+                "species": "SPECIES_PIDGEY"
+              },
+              {
+                "min_level": 49,
+                "max_level": 49,
+                "species": "SPECIES_ODDISH"
+              },
+              {
+                "min_level": 50,
+                "max_level": 50,
+                "species": "SPECIES_VENONAT"
+              },
+              {
+                "min_level": 50,
+                "max_level": 50,
+                "species": "SPECIES_DROWZEE"
+              },
+              {
+                "min_level": 51,
+                "max_level": 51,
+                "species": "SPECIES_EXEGGCUTE"
+              },
+              {
+                "min_level": 49,
+                "max_level": 49,
+                "species": "SPECIES_PSYDUCK"
+              },
+              {
+                "min_level": 51,
+                "max_level": 51,
+                "species": "SPECIES_VENOMOTH"
+              },
+              {
+                "min_level": 51,
+                "max_level": 51,
+                "species": "SPECIES_HYPNO"
+              },
+              {
+                "min_level": 52,
+                "max_level": 52,
+                "species": "SPECIES_VENOMOTH"
+              },
+              {
+                "min_level": 52,
+                "max_level": 52,
+                "species": "SPECIES_HYPNO"
+              }
+            ]
+          },
+          "water_mons": {
+            "encounter_rate": 4,
+            "mons": [
+              {
+                "min_level": 49,
+                "max_level": 50,
+                "species": "SPECIES_GOLDUCK"
+              },
+              {
+                "min_level": 50,
+                "max_level": 52,
+                "species": "SPECIES_SLOWPOKE"
+              },
+              {
+                "min_level": 52,
+                "max_level": 52,
+                "species": "SPECIES_PSYDUCK"
+              },
+              {
+                "min_level": 52,
+                "max_level": 52,
+                "species": "SPECIES_GOLDUCK"
+              },
+              {
+                "min_level": 52,
+                "max_level": 52,
+                "species": "SPECIES_SLOWBRO"
+              }
+            ]
+          },
+          "fishing_mons": {
+            "encounter_rate": 20,
+            "mons": [
+              {
+                "min_level": 49,
+                "max_level": 49,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 49,
+                "max_level": 49,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 49,
+                "max_level": 50,
+                "species": "SPECIES_GOLDEEN"
+              },
+              {
+                "min_level": 49,
+                "max_level": 50,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 49,
+                "max_level": 50,
+                "species": "SPECIES_POLIWAG"
+              },
+              {
+                "min_level": 50,
+                "max_level": 51,
+                "species": "SPECIES_GOLDEEN"
+              },
+              {
+                "min_level": 51,
+                "max_level": 51,
+                "species": "SPECIES_SEAKING"
+              },
+              {
+                "min_level": 50,
+                "max_level": 51,
+                "species": "SPECIES_GYARADOS"
+              },
+              {
+                "min_level": 50,
+                "max_level": 51,
+                "species": "SPECIES_PSYDUCK"
+              },
+              {
+                "min_level": 51,
+                "max_level": 52,
+                "species": "SPECIES_SLOWPOKE"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_FOUR_ISLAND_ICEFALL_CAVE_ENTRANCE",
+          "base_label": "gKanto_FourIsland_IcefallCave_Entrance",
+          "land_mons": {
+            "encounter_rate": 13,
+            "mons": [
+              {
+                "min_level": 73,
+                "max_level": 73,
+                "species": "SPECIES_DEWGONG"
+              },
+              {
+                "min_level": 74,
+                "max_level": 74,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 74,
+                "max_level": 74,
+                "species": "SPECIES_DEWGONG"
+              },
+              {
+                "min_level": 74,
+                "max_level": 74,
+                "species": "SPECIES_SEEL"
+              },
+              {
+                "min_level": 72,
+                "max_level": 72,
+                "species": "SPECIES_ZUBAT"
+              },
+              {
+                "min_level": 75,
+                "max_level": 75,
+                "species": "SPECIES_DEWGONG"
+              },
+              {
+                "min_level": 75,
+                "max_level": 75,
+                "species": "SPECIES_DEWGONG"
+              },
+              {
+                "min_level": 72,
+                "max_level": 72,
+                "species": "SPECIES_SLOWPOKE"
+              },
+              {
+                "min_level": 74,
+                "max_level": 74,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 76,
+                "max_level": 76,
+                "species": "SPECIES_DEWGONG"
+              },
+              {
+                "min_level": 74,
+                "max_level": 74,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 76,
+                "max_level": 76,
+                "species": "SPECIES_DEWGONG"
+              }
+            ]
+          },
+          "water_mons": {
+            "encounter_rate": 4,
+            "mons": [
+              {
+                "min_level": 72,
+                "max_level": 75,
+                "species": "SPECIES_SEEL"
+              },
+              {
+                "min_level": 72,
+                "max_level": 75,
+                "species": "SPECIES_SLOWPOKE"
+              },
+              {
+                "min_level": 75,
+                "max_level": 76,
+                "species": "SPECIES_DEWGONG"
+              },
+              {
+                "min_level": 72,
+                "max_level": 73,
+                "species": "SPECIES_WOOPER"
+              },
+              {
+                "min_level": 72,
+                "max_level": 73,
+                "species": "SPECIES_MARILL"
+              }
+            ]
+          },
+          "fishing_mons": {
+            "encounter_rate": 20,
+            "mons": [
+              {
+                "min_level": 72,
+                "max_level": 72,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 72,
+                "max_level": 72,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 72,
+                "max_level": 73,
+                "species": "SPECIES_POLIWAG"
+              },
+              {
+                "min_level": 72,
+                "max_level": 73,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 72,
+                "max_level": 73,
+                "species": "SPECIES_GOLDEEN"
+              },
+              {
+                "min_level": 73,
+                "max_level": 75,
+                "species": "SPECIES_POLIWAG"
+              },
+              {
+                "min_level": 74,
+                "max_level": 75,
+                "species": "SPECIES_POLIWHIRL"
+              },
+              {
+                "min_level": 73,
+                "max_level": 75,
+                "species": "SPECIES_GYARADOS"
+              },
+              {
+                "min_level": 73,
+                "max_level": 75,
+                "species": "SPECIES_PSYDUCK"
+              },
+              {
+                "min_level": 75,
+                "max_level": 76,
+                "species": "SPECIES_SLOWPOKE"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_FOUR_ISLAND_ICEFALL_CAVE_1F",
+          "base_label": "gKanto_FourIsland_IcefallCave_1F",
+          "land_mons": {
+            "encounter_rate": 13,
+            "mons": [
+              {
+                "min_level": 72,
+                "max_level": 72,
+                "species": "SPECIES_PILOSWINE"
+              },
+              {
+                "min_level": 76,
+                "max_level": 76,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 76,
+                "max_level": 76,
+                "species": "SPECIES_SEEL"
+              },
+              {
+                "min_level": 73,
+                "max_level": 73,
+                "species": "SPECIES_PILOSWINE"
+              },
+              {
+                "min_level": 75,
+                "max_level": 75,
+                "species": "SPECIES_ZUBAT"
+              },
+              {
+                "min_level": 73,
+                "max_level": 73,
+                "species": "SPECIES_PILOSWINE"
+              },
+              {
+                "min_level": 73,
+                "max_level": 73,
+                "species": "SPECIES_DELIBIRD"
+              },
+              {
+                "min_level": 73,
+                "max_level": 73,
+                "species": "SPECIES_SWINUB"
+              },
+              {
+                "min_level": 76,
+                "max_level": 76,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 72,
+                "max_level": 72,
+                "species": "SPECIES_SWINUB"
+              },
+              {
+                "min_level": 76,
+                "max_level": 76,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 72,
+                "max_level": 72,
+                "species": "SPECIES_SWINUB"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_FOUR_ISLAND_ICEFALL_CAVE_B1F",
+          "base_label": "gKanto_FourIsland_IcefallCave_B1F",
+          "land_mons": {
+            "encounter_rate": 13,
+            "mons": [
+              {
+                "min_level": 72,
+                "max_level": 72,
+                "species": "SPECIES_PILOSWINE"
+              },
+              {
+                "min_level": 76,
+                "max_level": 76,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 76,
+                "max_level": 76,
+                "species": "SPECIES_SEEL"
+              },
+              {
+                "min_level": 73,
+                "max_level": 73,
+                "species": "SPECIES_PILOSWINE"
+              },
+              {
+                "min_level": 75,
+                "max_level": 75,
+                "species": "SPECIES_ZUBAT"
+              },
+              {
+                "min_level": 73,
+                "max_level": 73,
+                "species": "SPECIES_PILOSWINE"
+              },
+              {
+                "min_level": 73,
+                "max_level": 73,
+                "species": "SPECIES_SNEASEL"
+              },
+              {
+                "min_level": 73,
+                "max_level": 73,
+                "species": "SPECIES_SWINUB"
+              },
+              {
+                "min_level": 76,
+                "max_level": 76,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 72,
+                "max_level": 72,
+                "species": "SPECIES_SWINUB"
+              },
+              {
+                "min_level": 76,
+                "max_level": 76,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 72,
+                "max_level": 72,
+                "species": "SPECIES_SWINUB"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_FOUR_ISLAND_ICEFALL_CAVE_BACK",
+          "base_label": "gKanto_FourIsland_IcefallCave_Back",
+          "land_mons": {
+            "encounter_rate": 13,
+            "mons": [
+              {
+                "min_level": 73,
+                "max_level": 73,
+                "species": "SPECIES_DEWGONG"
+              },
+              {
+                "min_level": 74,
+                "max_level": 74,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 74,
+                "max_level": 74,
+                "species": "SPECIES_DEWGONG"
+              },
+              {
+                "min_level": 74,
+                "max_level": 74,
+                "species": "SPECIES_SEEL"
+              },
+              {
+                "min_level": 72,
+                "max_level": 72,
+                "species": "SPECIES_ZUBAT"
+              },
+              {
+                "min_level": 75,
+                "max_level": 75,
+                "species": "SPECIES_DEWGONG"
+              },
+              {
+                "min_level": 75,
+                "max_level": 75,
+                "species": "SPECIES_DEWGONG"
+              },
+              {
+                "min_level": 72,
+                "max_level": 72,
+                "species": "SPECIES_PSYDUCK"
+              },
+              {
+                "min_level": 74,
+                "max_level": 74,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 76,
+                "max_level": 76,
+                "species": "SPECIES_DEWGONG"
+              },
+              {
+                "min_level": 74,
+                "max_level": 74,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 76,
+                "max_level": 76,
+                "species": "SPECIES_DEWGONG"
+              }
+            ]
+          },
+          "water_mons": {
+            "encounter_rate": 4,
+            "mons": [
+              {
+                "min_level": 72,
+                "max_level": 74,
+                "species": "SPECIES_TENTACRUEL"
+              },
+              {
+                "min_level": 74,
+                "max_level": 75,
+                "species": "SPECIES_TENTACRUEL"
+              },
+              {
+                "min_level": 75,
+                "max_level": 76,
+                "species": "SPECIES_TENTACOOL"
+              },
+              {
+                "min_level": 75,
+                "max_level": 76,
+                "species": "SPECIES_TENTACRUEL"
+              },
+              {
+                "min_level": 74,
+                "max_level": 76,
+                "species": "SPECIES_LAPRAS"
+              }
+            ]
+          },
+          "fishing_mons": {
+            "encounter_rate": 20,
+            "mons": [
+              {
+                "min_level": 72,
+                "max_level": 72,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 72,
+                "max_level": 72,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 72,
+                "max_level": 73,
+                "species": "SPECIES_HORSEA"
+              },
+              {
+                "min_level": 72,
+                "max_level": 73,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 72,
+                "max_level": 73,
+                "species": "SPECIES_KRABBY"
+              },
+              {
+                "min_level": 73,
+                "max_level": 75,
+                "species": "SPECIES_HORSEA"
+              },
+              {
+                "min_level": 73,
+                "max_level": 75,
+                "species": "SPECIES_SHELLDER"
+              },
+              {
+                "min_level": 73,
+                "max_level": 75,
+                "species": "SPECIES_GYARADOS"
+              },
+              {
+                "min_level": 75,
+                "max_level": 76,
+                "species": "SPECIES_SEADRA"
+              },
+              {
+                "min_level": 75,
+                "max_level": 76,
+                "species": "SPECIES_PSYDUCK"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_SIX_ISLAND_PATTERN_BUSH",
+          "base_label": "gKanto_SixIsland_PatternBush",
+          "land_mons": {
+            "encounter_rate": 38,
+            "mons": [
+              {
+                "min_level": 72,
+                "max_level": 72,
+                "species": "SPECIES_ARIADOS"
+              },
+              {
+                "min_level": 72,
+                "max_level": 72,
+                "species": "SPECIES_KAKUNA"
+              },
+              {
+                "min_level": 73,
+                "max_level": 73,
+                "species": "SPECIES_SPINARAK"
+              },
+              {
+                "min_level": 72,
+                "max_level": 72,
+                "species": "SPECIES_CATERPIE"
+              },
+              {
+                "min_level": 72,
+                "max_level": 72,
+                "species": "SPECIES_WEEDLE"
+              },
+              {
+                "min_level": 74,
+                "max_level": 74,
+                "species": "SPECIES_HERACROSS"
+              },
+              {
+                "min_level": 72,
+                "max_level": 72,
+                "species": "SPECIES_METAPOD"
+              },
+              {
+                "min_level": 74,
+                "max_level": 74,
+                "species": "SPECIES_HERACROSS"
+              },
+              {
+                "min_level": 72,
+                "max_level": 72,
+                "species": "SPECIES_LEDIAN"
+              },
+              {
+                "min_level": 75,
+                "max_level": 75,
+                "species": "SPECIES_HERACROSS"
+              },
+              {
+                "min_level": 73,
+                "max_level": 73,
+                "species": "SPECIES_LEDYBA"
+              },
+              {
+                "min_level": 76,
+                "max_level": 76,
+                "species": "SPECIES_HERACROSS"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_FIVE_ISLAND_LOST_CAVE_ROOM1",
+          "base_label": "gKanto_FiveIsland_LostCave_Room1",
+          "land_mons": {
+            "encounter_rate": 2,
+            "mons": [
+              {
+                "min_level": 74,
+                "max_level": 74,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 74,
+                "max_level": 74,
+                "species": "SPECIES_ZUBAT"
+              },
+              {
+                "min_level": 75,
+                "max_level": 75,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 75,
+                "max_level": 75,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 75,
+                "max_level": 75,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 75,
+                "max_level": 75,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 74,
+                "max_level": 74,
+                "species": "SPECIES_GASTLY"
+              },
+              {
+                "min_level": 75,
+                "max_level": 75,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 76,
+                "max_level": 76,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 72,
+                "max_level": 72,
+                "species": "SPECIES_MURKROW"
+              },
+              {
+                "min_level": 76,
+                "max_level": 76,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 72,
+                "max_level": 72,
+                "species": "SPECIES_MISDREAVUS"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_FIVE_ISLAND_LOST_CAVE_ROOM2",
+          "base_label": "gKanto_FiveIsland_LostCave_Room2",
+          "land_mons": {
+            "encounter_rate": 4,
+            "mons": [
+              {
+                "min_level": 74,
+                "max_level": 74,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 74,
+                "max_level": 74,
+                "species": "SPECIES_ZUBAT"
+              },
+              {
+                "min_level": 75,
+                "max_level": 75,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 75,
+                "max_level": 75,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 75,
+                "max_level": 75,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 75,
+                "max_level": 75,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 74,
+                "max_level": 74,
+                "species": "SPECIES_GASTLY"
+              },
+              {
+                "min_level": 75,
+                "max_level": 75,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 76,
+                "max_level": 76,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 72,
+                "max_level": 72,
+                "species": "SPECIES_MURKROW"
+              },
+              {
+                "min_level": 76,
+                "max_level": 76,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 72,
+                "max_level": 72,
+                "species": "SPECIES_MISDREAVUS"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_FIVE_ISLAND_LOST_CAVE_ROOM3",
+          "base_label": "gKanto_FiveIsland_LostCave_Room3",
+          "land_mons": {
+            "encounter_rate": 5,
+            "mons": [
+              {
+                "min_level": 74,
+                "max_level": 74,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 74,
+                "max_level": 74,
+                "species": "SPECIES_ZUBAT"
+              },
+              {
+                "min_level": 75,
+                "max_level": 75,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 75,
+                "max_level": 75,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 75,
+                "max_level": 75,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 75,
+                "max_level": 75,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 74,
+                "max_level": 74,
+                "species": "SPECIES_GASTLY"
+              },
+              {
+                "min_level": 75,
+                "max_level": 75,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 76,
+                "max_level": 76,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 72,
+                "max_level": 72,
+                "species": "SPECIES_MURKROW"
+              },
+              {
+                "min_level": 76,
+                "max_level": 76,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 72,
+                "max_level": 72,
+                "species": "SPECIES_MISDREAVUS"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_FIVE_ISLAND_LOST_CAVE_ROOM4",
+          "base_label": "gKanto_FiveIsland_LostCave_Room4",
+          "land_mons": {
+            "encounter_rate": 7,
+            "mons": [
+              {
+                "min_level": 74,
+                "max_level": 74,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 74,
+                "max_level": 74,
+                "species": "SPECIES_ZUBAT"
+              },
+              {
+                "min_level": 75,
+                "max_level": 75,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 75,
+                "max_level": 75,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 75,
+                "max_level": 75,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 75,
+                "max_level": 75,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 74,
+                "max_level": 74,
+                "species": "SPECIES_GASTLY"
+              },
+              {
+                "min_level": 75,
+                "max_level": 75,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 76,
+                "max_level": 76,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 72,
+                "max_level": 72,
+                "species": "SPECIES_MURKROW"
+              },
+              {
+                "min_level": 76,
+                "max_level": 76,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 72,
+                "max_level": 72,
+                "species": "SPECIES_MISDREAVUS"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_FIVE_ISLAND_LOST_CAVE_ROOM5",
+          "base_label": "gKanto_FiveIsland_LostCave_Room5",
+          "land_mons": {
+            "encounter_rate": 9,
+            "mons": [
+              {
+                "min_level": 74,
+                "max_level": 74,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 74,
+                "max_level": 74,
+                "species": "SPECIES_ZUBAT"
+              },
+              {
+                "min_level": 75,
+                "max_level": 75,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 75,
+                "max_level": 75,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 75,
+                "max_level": 75,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 75,
+                "max_level": 75,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 74,
+                "max_level": 74,
+                "species": "SPECIES_GASTLY"
+              },
+              {
+                "min_level": 75,
+                "max_level": 75,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 76,
+                "max_level": 76,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 72,
+                "max_level": 72,
+                "species": "SPECIES_MURKROW"
+              },
+              {
+                "min_level": 76,
+                "max_level": 76,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 72,
+                "max_level": 72,
+                "species": "SPECIES_MISDREAVUS"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_FIVE_ISLAND_LOST_CAVE_ROOM6",
+          "base_label": "gKanto_FiveIsland_LostCave_Room6",
+          "land_mons": {
+            "encounter_rate": 11,
+            "mons": [
+              {
+                "min_level": 74,
+                "max_level": 74,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 74,
+                "max_level": 74,
+                "species": "SPECIES_ZUBAT"
+              },
+              {
+                "min_level": 75,
+                "max_level": 75,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 75,
+                "max_level": 75,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 75,
+                "max_level": 75,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 75,
+                "max_level": 75,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 74,
+                "max_level": 74,
+                "species": "SPECIES_GASTLY"
+              },
+              {
+                "min_level": 75,
+                "max_level": 75,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 76,
+                "max_level": 76,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 72,
+                "max_level": 72,
+                "species": "SPECIES_MURKROW"
+              },
+              {
+                "min_level": 76,
+                "max_level": 76,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 72,
+                "max_level": 72,
+                "species": "SPECIES_MISDREAVUS"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_FIVE_ISLAND_LOST_CAVE_ROOM7",
+          "base_label": "gKanto_FiveIsland_LostCave_Room7",
+          "land_mons": {
+            "encounter_rate": 13,
+            "mons": [
+              {
+                "min_level": 74,
+                "max_level": 74,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 74,
+                "max_level": 74,
+                "species": "SPECIES_ZUBAT"
+              },
+              {
+                "min_level": 75,
+                "max_level": 75,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 75,
+                "max_level": 75,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 75,
+                "max_level": 75,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 75,
+                "max_level": 75,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 74,
+                "max_level": 74,
+                "species": "SPECIES_GASTLY"
+              },
+              {
+                "min_level": 75,
+                "max_level": 75,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 76,
+                "max_level": 76,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 72,
+                "max_level": 72,
+                "species": "SPECIES_MURKROW"
+              },
+              {
+                "min_level": 76,
+                "max_level": 76,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 72,
+                "max_level": 72,
+                "species": "SPECIES_MISDREAVUS"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_FIVE_ISLAND_LOST_CAVE_ROOM8",
+          "base_label": "gKanto_FiveIsland_LostCave_Room8",
+          "land_mons": {
+            "encounter_rate": 14,
+            "mons": [
+              {
+                "min_level": 74,
+                "max_level": 74,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 74,
+                "max_level": 74,
+                "species": "SPECIES_ZUBAT"
+              },
+              {
+                "min_level": 75,
+                "max_level": 75,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 75,
+                "max_level": 75,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 75,
+                "max_level": 75,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 75,
+                "max_level": 75,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 74,
+                "max_level": 74,
+                "species": "SPECIES_GASTLY"
+              },
+              {
+                "min_level": 75,
+                "max_level": 75,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 76,
+                "max_level": 76,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 72,
+                "max_level": 72,
+                "species": "SPECIES_MURKROW"
+              },
+              {
+                "min_level": 76,
+                "max_level": 76,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 72,
+                "max_level": 72,
+                "species": "SPECIES_MISDREAVUS"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_FIVE_ISLAND_LOST_CAVE_ROOM9",
+          "base_label": "gKanto_FiveIsland_LostCave_Room9",
+          "land_mons": {
+            "encounter_rate": 16,
+            "mons": [
+              {
+                "min_level": 74,
+                "max_level": 74,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 74,
+                "max_level": 74,
+                "species": "SPECIES_ZUBAT"
+              },
+              {
+                "min_level": 75,
+                "max_level": 75,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 75,
+                "max_level": 75,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 75,
+                "max_level": 75,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 75,
+                "max_level": 75,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 74,
+                "max_level": 74,
+                "species": "SPECIES_GASTLY"
+              },
+              {
+                "min_level": 75,
+                "max_level": 75,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 76,
+                "max_level": 76,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 72,
+                "max_level": 72,
+                "species": "SPECIES_MURKROW"
+              },
+              {
+                "min_level": 76,
+                "max_level": 76,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 72,
+                "max_level": 72,
+                "species": "SPECIES_MISDREAVUS"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_FIVE_ISLAND_LOST_CAVE_ROOM10",
+          "base_label": "gKanto_FiveIsland_LostCave_Room10",
+          "land_mons": {
+            "encounter_rate": 18,
+            "mons": [
+              {
+                "min_level": 74,
+                "max_level": 74,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 74,
+                "max_level": 74,
+                "species": "SPECIES_ZUBAT"
+              },
+              {
+                "min_level": 75,
+                "max_level": 75,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 75,
+                "max_level": 75,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 75,
+                "max_level": 75,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 75,
+                "max_level": 75,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 74,
+                "max_level": 74,
+                "species": "SPECIES_GASTLY"
+              },
+              {
+                "min_level": 75,
+                "max_level": 75,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 76,
+                "max_level": 76,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 72,
+                "max_level": 72,
+                "species": "SPECIES_MURKROW"
+              },
+              {
+                "min_level": 76,
+                "max_level": 76,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 72,
+                "max_level": 72,
+                "species": "SPECIES_MISDREAVUS"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_FIVE_ISLAND_LOST_CAVE_ROOM11",
+          "base_label": "gKanto_FiveIsland_LostCave_Room11",
+          "land_mons": {
+            "encounter_rate": 9,
+            "mons": [
+              {
+                "min_level": 75,
+                "max_level": 75,
+                "species": "SPECIES_GASTLY"
+              },
+              {
+                "min_level": 74,
+                "max_level": 74,
+                "species": "SPECIES_ZUBAT"
+              },
+              {
+                "min_level": 75,
+                "max_level": 75,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 75,
+                "max_level": 75,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 75,
+                "max_level": 75,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 72,
+                "max_level": 72,
+                "species": "SPECIES_MURKROW"
+              },
+              {
+                "min_level": 73,
+                "max_level": 73,
+                "species": "SPECIES_MISDREAVUS"
+              },
+              {
+                "min_level": 76,
+                "max_level": 76,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 76,
+                "max_level": 76,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 73,
+                "max_level": 73,
+                "species": "SPECIES_MURKROW"
+              },
+              {
+                "min_level": 76,
+                "max_level": 76,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 73,
+                "max_level": 73,
+                "species": "SPECIES_MISDREAVUS"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_FIVE_ISLAND_LOST_CAVE_ROOM12",
+          "base_label": "gKanto_FiveIsland_LostCave_Room12",
+          "land_mons": {
+            "encounter_rate": 9,
+            "mons": [
+              {
+                "min_level": 75,
+                "max_level": 75,
+                "species": "SPECIES_GASTLY"
+              },
+              {
+                "min_level": 74,
+                "max_level": 74,
+                "species": "SPECIES_ZUBAT"
+              },
+              {
+                "min_level": 75,
+                "max_level": 75,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 75,
+                "max_level": 75,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 75,
+                "max_level": 75,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 72,
+                "max_level": 72,
+                "species": "SPECIES_MURKROW"
+              },
+              {
+                "min_level": 73,
+                "max_level": 73,
+                "species": "SPECIES_MISDREAVUS"
+              },
+              {
+                "min_level": 76,
+                "max_level": 76,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 76,
+                "max_level": 76,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 73,
+                "max_level": 73,
+                "species": "SPECIES_MURKROW"
+              },
+              {
+                "min_level": 76,
+                "max_level": 76,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 73,
+                "max_level": 73,
+                "species": "SPECIES_MISDREAVUS"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_FIVE_ISLAND_LOST_CAVE_ROOM13",
+          "base_label": "gKanto_FiveIsland_LostCave_Room13",
+          "land_mons": {
+            "encounter_rate": 9,
+            "mons": [
+              {
+                "min_level": 75,
+                "max_level": 75,
+                "species": "SPECIES_GASTLY"
+              },
+              {
+                "min_level": 74,
+                "max_level": 74,
+                "species": "SPECIES_ZUBAT"
+              },
+              {
+                "min_level": 75,
+                "max_level": 75,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 75,
+                "max_level": 75,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 75,
+                "max_level": 75,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 72,
+                "max_level": 72,
+                "species": "SPECIES_MURKROW"
+              },
+              {
+                "min_level": 73,
+                "max_level": 73,
+                "species": "SPECIES_MISDREAVUS"
+              },
+              {
+                "min_level": 76,
+                "max_level": 76,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 76,
+                "max_level": 76,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 73,
+                "max_level": 73,
+                "species": "SPECIES_MURKROW"
+              },
+              {
+                "min_level": 76,
+                "max_level": 76,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 73,
+                "max_level": 73,
+                "species": "SPECIES_MISDREAVUS"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_FIVE_ISLAND_LOST_CAVE_ROOM14",
+          "base_label": "gKanto_FiveIsland_LostCave_Room14",
+          "land_mons": {
+            "encounter_rate": 9,
+            "mons": [
+              {
+                "min_level": 75,
+                "max_level": 75,
+                "species": "SPECIES_GASTLY"
+              },
+              {
+                "min_level": 74,
+                "max_level": 74,
+                "species": "SPECIES_ZUBAT"
+              },
+              {
+                "min_level": 75,
+                "max_level": 75,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 75,
+                "max_level": 75,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 75,
+                "max_level": 75,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 72,
+                "max_level": 72,
+                "species": "SPECIES_MURKROW"
+              },
+              {
+                "min_level": 73,
+                "max_level": 73,
+                "species": "SPECIES_MISDREAVUS"
+              },
+              {
+                "min_level": 76,
+                "max_level": 76,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 76,
+                "max_level": 76,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 73,
+                "max_level": 73,
+                "species": "SPECIES_MURKROW"
+              },
+              {
+                "min_level": 76,
+                "max_level": 76,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 73,
+                "max_level": 73,
+                "species": "SPECIES_MISDREAVUS"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_ONE_ISLAND_KINDLE_ROAD",
+          "base_label": "gKanto_OneIsland_KindleRoad",
+          "land_mons": {
+            "encounter_rate": 38,
+            "mons": [
+              {
+                "min_level": 50,
+                "max_level": 50,
+                "species": "SPECIES_FEAROW"
+              },
+              {
+                "min_level": 50,
+                "max_level": 50,
+                "species": "SPECIES_RAPIDASH"
+              },
+              {
+                "min_level": 51,
+                "max_level": 51,
+                "species": "SPECIES_FEAROW"
+              },
+              {
+                "min_level": 49,
+                "max_level": 49,
+                "species": "SPECIES_PONYTA"
+              },
+              {
+                "min_level": 49,
+                "max_level": 49,
+                "species": "SPECIES_GEODUDE"
+              },
+              {
+                "min_level": 49,
+                "max_level": 49,
+                "species": "SPECIES_MEOWTH"
+              },
+              {
+                "min_level": 49,
+                "max_level": 49,
+                "species": "SPECIES_SPEAROW"
+              },
+              {
+                "min_level": 50,
+                "max_level": 50,
+                "species": "SPECIES_SLOWPOKE"
+              },
+              {
+                "min_level": 51,
+                "max_level": 51,
+                "species": "SPECIES_RAPIDASH"
+              },
+              {
+                "min_level": 51,
+                "max_level": 51,
+                "species": "SPECIES_PERSIAN"
+              },
+              {
+                "min_level": 52,
+                "max_level": 52,
+                "species": "SPECIES_RAPIDASH"
+              },
+              {
+                "min_level": 52,
+                "max_level": 52,
+                "species": "SPECIES_PERSIAN"
+              }
+            ]
+          },
+          "water_mons": {
+            "encounter_rate": 4,
+            "mons": [
+              {
+                "min_level": 49,
+                "max_level": 50,
+                "species": "SPECIES_TENTACRUEL"
+              },
+              {
+                "min_level": 50,
+                "max_level": 52,
+                "species": "SPECIES_TENTACRUEL"
+              },
+              {
+                "min_level": 52,
+                "max_level": 52,
+                "species": "SPECIES_TENTACOOL"
+              },
+              {
+                "min_level": 52,
+                "max_level": 52,
+                "species": "SPECIES_TENTACRUEL"
+              },
+              {
+                "min_level": 52,
+                "max_level": 52,
+                "species": "SPECIES_TENTACRUEL"
+              }
+            ]
+          },
+          "rock_smash_mons": {
+            "encounter_rate": 45,
+            "mons": [
+              {
+                "min_level": 49,
+                "max_level": 50,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 49,
+                "max_level": 50,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 50,
+                "max_level": 51,
+                "species": "SPECIES_GEODUDE"
+              },
+              {
+                "min_level": 51,
+                "max_level": 52,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 51,
+                "max_level": 52,
+                "species": "SPECIES_GRAVELER"
+              }
+            ]
+          },
+          "fishing_mons": {
+            "encounter_rate": 20,
+            "mons": [
+              {
+                "min_level": 49,
+                "max_level": 49,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 49,
+                "max_level": 49,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 49,
+                "max_level": 50,
+                "species": "SPECIES_HORSEA"
+              },
+              {
+                "min_level": 49,
+                "max_level": 50,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 49,
+                "max_level": 50,
+                "species": "SPECIES_KRABBY"
+              },
+              {
+                "min_level": 50,
+                "max_level": 51,
+                "species": "SPECIES_HORSEA"
+              },
+              {
+                "min_level": 50,
+                "max_level": 51,
+                "species": "SPECIES_KRABBY"
+              },
+              {
+                "min_level": 50,
+                "max_level": 51,
+                "species": "SPECIES_GYARADOS"
+              },
+              {
+                "min_level": 51,
+                "max_level": 52,
+                "species": "SPECIES_KINGLER"
+              },
+              {
+                "min_level": 51,
+                "max_level": 52,
+                "species": "SPECIES_SLOWPOKE"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_ONE_ISLAND_TREASURE_BEACH",
+          "base_label": "gKanto_OneIsland_TreasureBeach",
+          "land_mons": {
+            "encounter_rate": 38,
+            "mons": [
+              {
+                "min_level": 49,
+                "max_level": 49,
+                "species": "SPECIES_FEAROW"
+              },
+              {
+                "min_level": 50,
+                "max_level": 50,
+                "species": "SPECIES_TANGELA"
+              },
+              {
+                "min_level": 49,
+                "max_level": 49,
+                "species": "SPECIES_SPEAROW"
+              },
+              {
+                "min_level": 50,
+                "max_level": 50,
+                "species": "SPECIES_TANGELA"
+              },
+              {
+                "min_level": 51,
+                "max_level": 51,
+                "species": "SPECIES_FEAROW"
+              },
+              {
+                "min_level": 49,
+                "max_level": 49,
+                "species": "SPECIES_MEOWTH"
+              },
+              {
+                "min_level": 51,
+                "max_level": 51,
+                "species": "SPECIES_FEAROW"
+              },
+              {
+                "min_level": 49,
+                "max_level": 49,
+                "species": "SPECIES_PSYDUCK"
+              },
+              {
+                "min_level": 52,
+                "max_level": 52,
+                "species": "SPECIES_FEAROW"
+              },
+              {
+                "min_level": 51,
+                "max_level": 51,
+                "species": "SPECIES_PERSIAN"
+              },
+              {
+                "min_level": 52,
+                "max_level": 52,
+                "species": "SPECIES_FEAROW"
+              },
+              {
+                "min_level": 52,
+                "max_level": 52,
+                "species": "SPECIES_PERSIAN"
+              }
+            ]
+          },
+          "water_mons": {
+            "encounter_rate": 4,
+            "mons": [
+              {
+                "min_level": 49,
+                "max_level": 50,
+                "species": "SPECIES_TENTACRUEL"
+              },
+              {
+                "min_level": 50,
+                "max_level": 52,
+                "species": "SPECIES_TENTACRUEL"
+              },
+              {
+                "min_level": 52,
+                "max_level": 52,
+                "species": "SPECIES_TENTACOOL"
+              },
+              {
+                "min_level": 52,
+                "max_level": 52,
+                "species": "SPECIES_TENTACRUEL"
+              },
+              {
+                "min_level": 52,
+                "max_level": 52,
+                "species": "SPECIES_TENTACRUEL"
+              }
+            ]
+          },
+          "fishing_mons": {
+            "encounter_rate": 20,
+            "mons": [
+              {
+                "min_level": 49,
+                "max_level": 49,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 49,
+                "max_level": 49,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 49,
+                "max_level": 50,
+                "species": "SPECIES_HORSEA"
+              },
+              {
+                "min_level": 49,
+                "max_level": 50,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 49,
+                "max_level": 50,
+                "species": "SPECIES_KRABBY"
+              },
+              {
+                "min_level": 50,
+                "max_level": 51,
+                "species": "SPECIES_HORSEA"
+              },
+              {
+                "min_level": 50,
+                "max_level": 51,
+                "species": "SPECIES_KRABBY"
+              },
+              {
+                "min_level": 50,
+                "max_level": 51,
+                "species": "SPECIES_GYARADOS"
+              },
+              {
+                "min_level": 51,
+                "max_level": 52,
+                "species": "SPECIES_SEADRA"
+              },
+              {
+                "min_level": 51,
+                "max_level": 52,
+                "species": "SPECIES_PSYDUCK"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_TWO_ISLAND_CAPE_BRINK",
+          "base_label": "gKanto_TwoIsland_CapeBrink",
+          "land_mons": {
+            "encounter_rate": 38,
+            "mons": [
+              {
+                "min_level": 49,
+                "max_level": 49,
+                "species": "SPECIES_SPEAROW"
+              },
+              {
+                "min_level": 49,
+                "max_level": 49,
+                "species": "SPECIES_ODDISH"
+              },
+              {
+                "min_level": 50,
+                "max_level": 50,
+                "species": "SPECIES_BELLSPROUT"
+              },
+              {
+                "min_level": 51,
+                "max_level": 51,
+                "species": "SPECIES_GLOOM"
+              },
+              {
+                "min_level": 51,
+                "max_level": 51,
+                "species": "SPECIES_FEAROW"
+              },
+              {
+                "min_level": 49,
+                "max_level": 49,
+                "species": "SPECIES_MEOWTH"
+              },
+              {
+                "min_level": 51,
+                "max_level": 51,
+                "species": "SPECIES_WEEPINBELL"
+              },
+              {
+                "min_level": 49,
+                "max_level": 49,
+                "species": "SPECIES_SLOWPOKE"
+              },
+              {
+                "min_level": 51,
+                "max_level": 51,
+                "species": "SPECIES_GOLDUCK"
+              },
+              {
+                "min_level": 51,
+                "max_level": 51,
+                "species": "SPECIES_PERSIAN"
+              },
+              {
+                "min_level": 52,
+                "max_level": 52,
+                "species": "SPECIES_SLOWBRO"
+              },
+              {
+                "min_level": 52,
+                "max_level": 52,
+                "species": "SPECIES_PERSIAN"
+              }
+            ]
+          },
+          "water_mons": {
+            "encounter_rate": 4,
+            "mons": [
+              {
+                "min_level": 49,
+                "max_level": 50,
+                "species": "SPECIES_GOLDUCK"
+              },
+              {
+                "min_level": 50,
+                "max_level": 52,
+                "species": "SPECIES_SLOWPOKE"
+              },
+              {
+                "min_level": 52,
+                "max_level": 52,
+                "species": "SPECIES_PSYDUCK"
+              },
+              {
+                "min_level": 52,
+                "max_level": 52,
+                "species": "SPECIES_GOLDUCK"
+              },
+              {
+                "min_level": 52,
+                "max_level": 52,
+                "species": "SPECIES_SLOWBRO"
+              }
+            ]
+          },
+          "fishing_mons": {
+            "encounter_rate": 20,
+            "mons": [
+              {
+                "min_level": 49,
+                "max_level": 49,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 49,
+                "max_level": 49,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 49,
+                "max_level": 50,
+                "species": "SPECIES_POLIWAG"
+              },
+              {
+                "min_level": 49,
+                "max_level": 50,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 49,
+                "max_level": 50,
+                "species": "SPECIES_GOLDEEN"
+              },
+              {
+                "min_level": 50,
+                "max_level": 51,
+                "species": "SPECIES_POLIWAG"
+              },
+              {
+                "min_level": 51,
+                "max_level": 51,
+                "species": "SPECIES_POLIWHIRL"
+              },
+              {
+                "min_level": 50,
+                "max_level": 51,
+                "species": "SPECIES_GYARADOS"
+              },
+              {
+                "min_level": 50,
+                "max_level": 51,
+                "species": "SPECIES_PSYDUCK"
+              },
+              {
+                "min_level": 51,
+                "max_level": 52,
+                "species": "SPECIES_SLOWPOKE"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_THREE_ISLAND_BOND_BRIDGE",
+          "base_label": "gKanto_ThreeIsland_BondBridge",
+          "land_mons": {
+            "encounter_rate": 38,
+            "mons": [
+              {
+                "min_level": 50,
+                "max_level": 50,
+                "species": "SPECIES_PIDGEOT"
+              },
+              {
+                "min_level": 50,
+                "max_level": 50,
+                "species": "SPECIES_BELLSPROUT"
+              },
+              {
+                "min_level": 49,
+                "max_level": 49,
+                "species": "SPECIES_PIDGEY"
+              },
+              {
+                "min_level": 51,
+                "max_level": 51,
+                "species": "SPECIES_WEEPINBELL"
+              },
+              {
+                "min_level": 50,
+                "max_level": 50,
+                "species": "SPECIES_PIDGEOT"
+              },
+              {
+                "min_level": 50,
+                "max_level": 50,
+                "species": "SPECIES_MEOWTH"
+              },
+              {
+                "min_level": 50,
+                "max_level": 50,
+                "species": "SPECIES_VENONAT"
+              },
+              {
+                "min_level": 50,
+                "max_level": 50,
+                "species": "SPECIES_PSYDUCK"
+              },
+              {
+                "min_level": 51,
+                "max_level": 51,
+                "species": "SPECIES_PIDGEOT"
+              },
+              {
+                "min_level": 51,
+                "max_level": 51,
+                "species": "SPECIES_PERSIAN"
+              },
+              {
+                "min_level": 52,
+                "max_level": 52,
+                "species": "SPECIES_PIDGEOTTO"
+              },
+              {
+                "min_level": 52,
+                "max_level": 52,
+                "species": "SPECIES_PERSIAN"
+              }
+            ]
+          },
+          "water_mons": {
+            "encounter_rate": 4,
+            "mons": [
+              {
+                "min_level": 49,
+                "max_level": 50,
+                "species": "SPECIES_TENTACRUEL"
+              },
+              {
+                "min_level": 50,
+                "max_level": 52,
+                "species": "SPECIES_TENTACRUEL"
+              },
+              {
+                "min_level": 52,
+                "max_level": 52,
+                "species": "SPECIES_TENTACOOL"
+              },
+              {
+                "min_level": 52,
+                "max_level": 52,
+                "species": "SPECIES_TENTACRUEL"
+              },
+              {
+                "min_level": 52,
+                "max_level": 52,
+                "species": "SPECIES_TENTACRUEL"
+              }
+            ]
+          },
+          "fishing_mons": {
+            "encounter_rate": 20,
+            "mons": [
+              {
+                "min_level": 49,
+                "max_level": 49,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 49,
+                "max_level": 49,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 49,
+                "max_level": 50,
+                "species": "SPECIES_HORSEA"
+              },
+              {
+                "min_level": 49,
+                "max_level": 50,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 49,
+                "max_level": 50,
+                "species": "SPECIES_KRABBY"
+              },
+              {
+                "min_level": 50,
+                "max_level": 51,
+                "species": "SPECIES_HORSEA"
+              },
+              {
+                "min_level": 50,
+                "max_level": 51,
+                "species": "SPECIES_KRABBY"
+              },
+              {
+                "min_level": 50,
+                "max_level": 51,
+                "species": "SPECIES_GYARADOS"
+              },
+              {
+                "min_level": 51,
+                "max_level": 52,
+                "species": "SPECIES_KINGLER"
+              },
+              {
+                "min_level": 51,
+                "max_level": 52,
+                "species": "SPECIES_PSYDUCK"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_THREE_ISLAND_PORT",
+          "base_label": "gKanto_ThreeIsland_Port",
+          "land_mons": {
+            "encounter_rate": 2,
+            "mons": [
+              {
+                "min_level": 50,
+                "max_level": 50,
+                "species": "SPECIES_DUNSPARCE"
+              },
+              {
+                "min_level": 50,
+                "max_level": 50,
+                "species": "SPECIES_DUNSPARCE"
+              },
+              {
+                "min_level": 49,
+                "max_level": 49,
+                "species": "SPECIES_DUNSPARCE"
+              },
+              {
+                "min_level": 49,
+                "max_level": 49,
+                "species": "SPECIES_DUNSPARCE"
+              },
+              {
+                "min_level": 51,
+                "max_level": 51,
+                "species": "SPECIES_DUNSPARCE"
+              },
+              {
+                "min_level": 51,
+                "max_level": 51,
+                "species": "SPECIES_DUNSPARCE"
+              },
+              {
+                "min_level": 51,
+                "max_level": 51,
+                "species": "SPECIES_DUNSPARCE"
+              },
+              {
+                "min_level": 51,
+                "max_level": 51,
+                "species": "SPECIES_DUNSPARCE"
+              },
+              {
+                "min_level": 51,
+                "max_level": 51,
+                "species": "SPECIES_DUNSPARCE"
+              },
+              {
+                "min_level": 51,
+                "max_level": 51,
+                "species": "SPECIES_DUNSPARCE"
+              },
+              {
+                "min_level": 49,
+                "max_level": 49,
+                "species": "SPECIES_DUNSPARCE"
+              },
+              {
+                "min_level": 52,
+                "max_level": 52,
+                "species": "SPECIES_DUNSPARCE"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_FIVE_ISLAND_RESORT_GORGEOUS",
+          "base_label": "gKanto_FiveIsland_ResortGorgeous",
+          "water_mons": {
+            "encounter_rate": 4,
+            "mons": [
+              {
+                "min_level": 72,
+                "max_level": 75,
+                "species": "SPECIES_TENTACRUEL"
+              },
+              {
+                "min_level": 72,
+                "max_level": 73,
+                "species": "SPECIES_HOPPIP"
+              },
+              {
+                "min_level": 75,
+                "max_level": 76,
+                "species": "SPECIES_TENTACOOL"
+              },
+              {
+                "min_level": 75,
+                "max_level": 76,
+                "species": "SPECIES_TENTACRUEL"
+              },
+              {
+                "min_level": 75,
+                "max_level": 76,
+                "species": "SPECIES_TENTACRUEL"
+              }
+            ]
+          },
+          "fishing_mons": {
+            "encounter_rate": 20,
+            "mons": [
+              {
+                "min_level": 72,
+                "max_level": 72,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 72,
+                "max_level": 72,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 72,
+                "max_level": 73,
+                "species": "SPECIES_HORSEA"
+              },
+              {
+                "min_level": 72,
+                "max_level": 73,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 72,
+                "max_level": 73,
+                "species": "SPECIES_KRABBY"
+              },
+              {
+                "min_level": 73,
+                "max_level": 75,
+                "species": "SPECIES_KRABBY"
+              },
+              {
+                "min_level": 73,
+                "max_level": 75,
+                "species": "SPECIES_QWILFISH"
+              },
+              {
+                "min_level": 73,
+                "max_level": 75,
+                "species": "SPECIES_GYARADOS"
+              },
+              {
+                "min_level": 75,
+                "max_level": 76,
+                "species": "SPECIES_SEADRA"
+              },
+              {
+                "min_level": 75,
+                "max_level": 76,
+                "species": "SPECIES_SLOWPOKE"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_FIVE_ISLAND_WATER_LABYRINTH",
+          "base_label": "gKanto_FiveIsland_WaterLabyrinth",
+          "water_mons": {
+            "encounter_rate": 4,
+            "mons": [
+              {
+                "min_level": 72,
+                "max_level": 74,
+                "species": "SPECIES_TENTACRUEL"
+              },
+              {
+                "min_level": 72,
+                "max_level": 73,
+                "species": "SPECIES_HOPPIP"
+              },
+              {
+                "min_level": 75,
+                "max_level": 76,
+                "species": "SPECIES_TENTACOOL"
+              },
+              {
+                "min_level": 75,
+                "max_level": 76,
+                "species": "SPECIES_TENTACRUEL"
+              },
+              {
+                "min_level": 75,
+                "max_level": 76,
+                "species": "SPECIES_TENTACRUEL"
+              }
+            ]
+          },
+          "fishing_mons": {
+            "encounter_rate": 20,
+            "mons": [
+              {
+                "min_level": 72,
+                "max_level": 72,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 72,
+                "max_level": 72,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 72,
+                "max_level": 73,
+                "species": "SPECIES_HORSEA"
+              },
+              {
+                "min_level": 72,
+                "max_level": 73,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 72,
+                "max_level": 73,
+                "species": "SPECIES_KRABBY"
+              },
+              {
+                "min_level": 73,
+                "max_level": 75,
+                "species": "SPECIES_HORSEA"
+              },
+              {
+                "min_level": 73,
+                "max_level": 75,
+                "species": "SPECIES_REMORAID"
+              },
+              {
+                "min_level": 73,
+                "max_level": 75,
+                "species": "SPECIES_GYARADOS"
+              },
+              {
+                "min_level": 75,
+                "max_level": 76,
+                "species": "SPECIES_KINGLER"
+              },
+              {
+                "min_level": 75,
+                "max_level": 76,
+                "species": "SPECIES_PSYDUCK"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_FIVE_ISLAND_MEADOW",
+          "base_label": "gKanto_FiveIsland_Meadow",
+          "land_mons": {
+            "encounter_rate": 38,
+            "mons": [
+              {
+                "min_level": 75,
+                "max_level": 75,
+                "species": "SPECIES_PIDGEY"
+              },
+              {
+                "min_level": 72,
+                "max_level": 72,
+                "species": "SPECIES_FURRET"
+              },
+              {
+                "min_level": 76,
+                "max_level": 76,
+                "species": "SPECIES_PIDGEOT"
+              },
+              {
+                "min_level": 72,
+                "max_level": 72,
+                "species": "SPECIES_JUMPLUFF"
+              },
+              {
+                "min_level": 72,
+                "max_level": 72,
+                "species": "SPECIES_SENTRET"
+              },
+              {
+                "min_level": 75,
+                "max_level": 75,
+                "species": "SPECIES_MEOWTH"
+              },
+              {
+                "min_level": 72,
+                "max_level": 72,
+                "species": "SPECIES_HOPPIP"
+              },
+              {
+                "min_level": 75,
+                "max_level": 75,
+                "species": "SPECIES_SLOWPOKE"
+              },
+              {
+                "min_level": 76,
+                "max_level": 76,
+                "species": "SPECIES_PIDGEOT"
+              },
+              {
+                "min_level": 76,
+                "max_level": 76,
+                "species": "SPECIES_PERSIAN"
+              },
+              {
+                "min_level": 76,
+                "max_level": 76,
+                "species": "SPECIES_PIDGEOTTO"
+              },
+              {
+                "min_level": 76,
+                "max_level": 76,
+                "species": "SPECIES_PERSIAN"
+              }
+            ]
+          },
+          "water_mons": {
+            "encounter_rate": 4,
+            "mons": [
+              {
+                "min_level": 72,
+                "max_level": 75,
+                "species": "SPECIES_TENTACRUEL"
+              },
+              {
+                "min_level": 72,
+                "max_level": 73,
+                "species": "SPECIES_HOPPIP"
+              },
+              {
+                "min_level": 75,
+                "max_level": 76,
+                "species": "SPECIES_TENTACOOL"
+              },
+              {
+                "min_level": 75,
+                "max_level": 76,
+                "species": "SPECIES_TENTACRUEL"
+              },
+              {
+                "min_level": 75,
+                "max_level": 76,
+                "species": "SPECIES_TENTACRUEL"
+              }
+            ]
+          },
+          "fishing_mons": {
+            "encounter_rate": 20,
+            "mons": [
+              {
+                "min_level": 72,
+                "max_level": 72,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 72,
+                "max_level": 72,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 72,
+                "max_level": 73,
+                "species": "SPECIES_HORSEA"
+              },
+              {
+                "min_level": 72,
+                "max_level": 73,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 72,
+                "max_level": 73,
+                "species": "SPECIES_KRABBY"
+              },
+              {
+                "min_level": 73,
+                "max_level": 75,
+                "species": "SPECIES_KRABBY"
+              },
+              {
+                "min_level": 73,
+                "max_level": 75,
+                "species": "SPECIES_QWILFISH"
+              },
+              {
+                "min_level": 73,
+                "max_level": 75,
+                "species": "SPECIES_GYARADOS"
+              },
+              {
+                "min_level": 75,
+                "max_level": 76,
+                "species": "SPECIES_SEADRA"
+              },
+              {
+                "min_level": 75,
+                "max_level": 76,
+                "species": "SPECIES_SLOWPOKE"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_FIVE_ISLAND_MEMORIAL_PILLAR",
+          "base_label": "gKanto_FiveIsland_MemorialPillar",
+          "land_mons": {
+            "encounter_rate": 38,
+            "mons": [
+              {
+                "min_level": 74,
+                "max_level": 74,
+                "species": "SPECIES_JUMPLUFF"
+              },
+              {
+                "min_level": 74,
+                "max_level": 74,
+                "species": "SPECIES_JUMPLUFF"
+              },
+              {
+                "min_level": 73,
+                "max_level": 73,
+                "species": "SPECIES_JUMPLUFF"
+              },
+              {
+                "min_level": 75,
+                "max_level": 75,
+                "species": "SPECIES_JUMPLUFF"
+              },
+              {
+                "min_level": 74,
+                "max_level": 74,
+                "species": "SPECIES_JUMPLUFF"
+              },
+              {
+                "min_level": 74,
+                "max_level": 74,
+                "species": "SPECIES_SKIPLOOM"
+              },
+              {
+                "min_level": 76,
+                "max_level": 76,
+                "species": "SPECIES_HOPPIP"
+              },
+              {
+                "min_level": 72,
+                "max_level": 72,
+                "species": "SPECIES_HOPPIP"
+              },
+              {
+                "min_level": 73,
+                "max_level": 73,
+                "species": "SPECIES_HOPPIP"
+              },
+              {
+                "min_level": 75,
+                "max_level": 75,
+                "species": "SPECIES_HOPPIP"
+              },
+              {
+                "min_level": 73,
+                "max_level": 73,
+                "species": "SPECIES_HOPPIP"
+              },
+              {
+                "min_level": 75,
+                "max_level": 75,
+                "species": "SPECIES_HOPPIP"
+              }
+            ]
+          },
+          "water_mons": {
+            "encounter_rate": 4,
+            "mons": [
+              {
+                "min_level": 72,
+                "max_level": 75,
+                "species": "SPECIES_TENTACRUEL"
+              },
+              {
+                "min_level": 72,
+                "max_level": 73,
+                "species": "SPECIES_HOPPIP"
+              },
+              {
+                "min_level": 75,
+                "max_level": 76,
+                "species": "SPECIES_TENTACOOL"
+              },
+              {
+                "min_level": 75,
+                "max_level": 76,
+                "species": "SPECIES_TENTACRUEL"
+              },
+              {
+                "min_level": 75,
+                "max_level": 76,
+                "species": "SPECIES_TENTACRUEL"
+              }
+            ]
+          },
+          "fishing_mons": {
+            "encounter_rate": 20,
+            "mons": [
+              {
+                "min_level": 72,
+                "max_level": 72,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 72,
+                "max_level": 72,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 72,
+                "max_level": 73,
+                "species": "SPECIES_HORSEA"
+              },
+              {
+                "min_level": 72,
+                "max_level": 73,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 72,
+                "max_level": 73,
+                "species": "SPECIES_KRABBY"
+              },
+              {
+                "min_level": 73,
+                "max_level": 75,
+                "species": "SPECIES_HORSEA"
+              },
+              {
+                "min_level": 73,
+                "max_level": 75,
+                "species": "SPECIES_REMORAID"
+              },
+              {
+                "min_level": 73,
+                "max_level": 75,
+                "species": "SPECIES_GYARADOS"
+              },
+              {
+                "min_level": 75,
+                "max_level": 76,
+                "species": "SPECIES_KINGLER"
+              },
+              {
+                "min_level": 75,
+                "max_level": 76,
+                "species": "SPECIES_PSYDUCK"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_SIX_ISLAND_OUTCAST_ISLAND",
+          "base_label": "gKanto_SixIsland_OutcastIsland",
+          "water_mons": {
+            "encounter_rate": 4,
+            "mons": [
+              {
+                "min_level": 72,
+                "max_level": 74,
+                "species": "SPECIES_TENTACRUEL"
+              },
+              {
+                "min_level": 74,
+                "max_level": 75,
+                "species": "SPECIES_TENTACRUEL"
+              },
+              {
+                "min_level": 75,
+                "max_level": 76,
+                "species": "SPECIES_TENTACOOL"
+              },
+              {
+                "min_level": 75,
+                "max_level": 76,
+                "species": "SPECIES_TENTACRUEL"
+              },
+              {
+                "min_level": 75,
+                "max_level": 76,
+                "species": "SPECIES_TENTACRUEL"
+              }
+            ]
+          },
+          "fishing_mons": {
+            "encounter_rate": 20,
+            "mons": [
+              {
+                "min_level": 72,
+                "max_level": 72,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 72,
+                "max_level": 72,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 72,
+                "max_level": 73,
+                "species": "SPECIES_HORSEA"
+              },
+              {
+                "min_level": 72,
+                "max_level": 73,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 72,
+                "max_level": 73,
+                "species": "SPECIES_KRABBY"
+              },
+              {
+                "min_level": 73,
+                "max_level": 75,
+                "species": "SPECIES_KRABBY"
+              },
+              {
+                "min_level": 73,
+                "max_level": 75,
+                "species": "SPECIES_QWILFISH"
+              },
+              {
+                "min_level": 73,
+                "max_level": 75,
+                "species": "SPECIES_GYARADOS"
+              },
+              {
+                "min_level": 75,
+                "max_level": 76,
+                "species": "SPECIES_SEADRA"
+              },
+              {
+                "min_level": 75,
+                "max_level": 76,
+                "species": "SPECIES_SLOWPOKE"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_SIX_ISLAND_GREEN_PATH",
+          "base_label": "gKanto_SixIsland_GreenPath",
+          "water_mons": {
+            "encounter_rate": 4,
+            "mons": [
+              {
+                "min_level": 72,
+                "max_level": 74,
+                "species": "SPECIES_TENTACRUEL"
+              },
+              {
+                "min_level": 74,
+                "max_level": 75,
+                "species": "SPECIES_TENTACRUEL"
+              },
+              {
+                "min_level": 75,
+                "max_level": 76,
+                "species": "SPECIES_TENTACOOL"
+              },
+              {
+                "min_level": 75,
+                "max_level": 76,
+                "species": "SPECIES_TENTACRUEL"
+              },
+              {
+                "min_level": 75,
+                "max_level": 76,
+                "species": "SPECIES_TENTACRUEL"
+              }
+            ]
+          },
+          "fishing_mons": {
+            "encounter_rate": 20,
+            "mons": [
+              {
+                "min_level": 72,
+                "max_level": 72,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 72,
+                "max_level": 72,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 72,
+                "max_level": 73,
+                "species": "SPECIES_HORSEA"
+              },
+              {
+                "min_level": 72,
+                "max_level": 73,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 72,
+                "max_level": 73,
+                "species": "SPECIES_KRABBY"
+              },
+              {
+                "min_level": 73,
+                "max_level": 75,
+                "species": "SPECIES_HORSEA"
+              },
+              {
+                "min_level": 73,
+                "max_level": 75,
+                "species": "SPECIES_REMORAID"
+              },
+              {
+                "min_level": 73,
+                "max_level": 75,
+                "species": "SPECIES_GYARADOS"
+              },
+              {
+                "min_level": 75,
+                "max_level": 76,
+                "species": "SPECIES_KINGLER"
+              },
+              {
+                "min_level": 75,
+                "max_level": 76,
+                "species": "SPECIES_PSYDUCK"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_SIX_ISLAND_WATER_PATH",
+          "base_label": "gKanto_SixIsland_WaterPath",
+          "land_mons": {
+            "encounter_rate": 38,
+            "mons": [
+              {
+                "min_level": 75,
+                "max_level": 75,
+                "species": "SPECIES_SPEAROW"
+              },
+              {
+                "min_level": 72,
+                "max_level": 72,
+                "species": "SPECIES_FURRET"
+              },
+              {
+                "min_level": 75,
+                "max_level": 75,
+                "species": "SPECIES_ODDISH"
+              },
+              {
+                "min_level": 76,
+                "max_level": 76,
+                "species": "SPECIES_FEAROW"
+              },
+              {
+                "min_level": 72,
+                "max_level": 72,
+                "species": "SPECIES_SENTRET"
+              },
+              {
+                "min_level": 75,
+                "max_level": 75,
+                "species": "SPECIES_MEOWTH"
+              },
+              {
+                "min_level": 76,
+                "max_level": 76,
+                "species": "SPECIES_GLOOM"
+              },
+              {
+                "min_level": 75,
+                "max_level": 75,
+                "species": "SPECIES_SLOWPOKE"
+              },
+              {
+                "min_level": 76,
+                "max_level": 76,
+                "species": "SPECIES_FEAROW"
+              },
+              {
+                "min_level": 76,
+                "max_level": 76,
+                "species": "SPECIES_PERSIAN"
+              },
+              {
+                "min_level": 76,
+                "max_level": 76,
+                "species": "SPECIES_FEAROW"
+              },
+              {
+                "min_level": 76,
+                "max_level": 76,
+                "species": "SPECIES_PERSIAN"
+              }
+            ]
+          },
+          "water_mons": {
+            "encounter_rate": 4,
+            "mons": [
+              {
+                "min_level": 72,
+                "max_level": 74,
+                "species": "SPECIES_TENTACRUEL"
+              },
+              {
+                "min_level": 74,
+                "max_level": 75,
+                "species": "SPECIES_TENTACRUEL"
+              },
+              {
+                "min_level": 75,
+                "max_level": 76,
+                "species": "SPECIES_TENTACOOL"
+              },
+              {
+                "min_level": 75,
+                "max_level": 76,
+                "species": "SPECIES_TENTACRUEL"
+              },
+              {
+                "min_level": 75,
+                "max_level": 76,
+                "species": "SPECIES_TENTACRUEL"
+              }
+            ]
+          },
+          "fishing_mons": {
+            "encounter_rate": 20,
+            "mons": [
+              {
+                "min_level": 72,
+                "max_level": 72,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 72,
+                "max_level": 72,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 72,
+                "max_level": 73,
+                "species": "SPECIES_HORSEA"
+              },
+              {
+                "min_level": 72,
+                "max_level": 73,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 72,
+                "max_level": 73,
+                "species": "SPECIES_KRABBY"
+              },
+              {
+                "min_level": 73,
+                "max_level": 75,
+                "species": "SPECIES_KRABBY"
+              },
+              {
+                "min_level": 73,
+                "max_level": 75,
+                "species": "SPECIES_QWILFISH"
+              },
+              {
+                "min_level": 73,
+                "max_level": 75,
+                "species": "SPECIES_GYARADOS"
+              },
+              {
+                "min_level": 75,
+                "max_level": 76,
+                "species": "SPECIES_SEADRA"
+              },
+              {
+                "min_level": 75,
+                "max_level": 76,
+                "species": "SPECIES_SLOWPOKE"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_SIX_ISLAND_RUIN_VALLEY",
+          "base_label": "gKanto_SixIsland_RuinValley",
+          "land_mons": {
+            "encounter_rate": 38,
+            "mons": [
+              {
+                "min_level": 72,
+                "max_level": 72,
+                "species": "SPECIES_XATU"
+              },
+              {
+                "min_level": 75,
+                "max_level": 75,
+                "species": "SPECIES_SPEAROW"
+              },
+              {
+                "min_level": 72,
+                "max_level": 72,
+                "species": "SPECIES_YANMA"
+              },
+              {
+                "min_level": 72,
+                "max_level": 72,
+                "species": "SPECIES_WOOPER"
+              },
+              {
+                "min_level": 76,
+                "max_level": 76,
+                "species": "SPECIES_FEAROW"
+              },
+              {
+                "min_level": 75,
+                "max_level": 75,
+                "species": "SPECIES_MEOWTH"
+              },
+              {
+                "min_level": 73,
+                "max_level": 73,
+                "species": "SPECIES_WOBBUFFET"
+              },
+              {
+                "min_level": 75,
+                "max_level": 75,
+                "species": "SPECIES_PSYDUCK"
+              },
+              {
+                "min_level": 73,
+                "max_level": 73,
+                "species": "SPECIES_XATU"
+              },
+              {
+                "min_level": 76,
+                "max_level": 76,
+                "species": "SPECIES_PERSIAN"
+              },
+              {
+                "min_level": 73,
+                "max_level": 73,
+                "species": "SPECIES_NATU"
+              },
+              {
+                "min_level": 76,
+                "max_level": 76,
+                "species": "SPECIES_MARILL"
+              }
+            ]
+          },
+          "water_mons": {
+            "encounter_rate": 4,
+            "mons": [
+              {
+                "min_level": 72,
+                "max_level": 75,
+                "species": "SPECIES_QUAGSIRE"
+              },
+              {
+                "min_level": 73,
+                "max_level": 75,
+                "species": "SPECIES_AZUMARILL"
+              },
+              {
+                "min_level": 74,
+                "max_level": 76,
+                "species": "SPECIES_QUAGSIRE"
+              },
+              {
+                "min_level": 75,
+                "max_level": 76,
+                "species": "SPECIES_MARILL"
+              },
+              {
+                "min_level": 75,
+                "max_level": 76,
+                "species": "SPECIES_WOOPER"
+              }
+            ]
+          },
+          "fishing_mons": {
+            "encounter_rate": 20,
+            "mons": [
+              {
+                "min_level": 72,
+                "max_level": 72,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 72,
+                "max_level": 72,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 72,
+                "max_level": 73,
+                "species": "SPECIES_POLIWAG"
+              },
+              {
+                "min_level": 72,
+                "max_level": 73,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 72,
+                "max_level": 73,
+                "species": "SPECIES_GOLDEEN"
+              },
+              {
+                "min_level": 73,
+                "max_level": 75,
+                "species": "SPECIES_POLIWAG"
+              },
+              {
+                "min_level": 74,
+                "max_level": 75,
+                "species": "SPECIES_POLIWHIRL"
+              },
+              {
+                "min_level": 73,
+                "max_level": 75,
+                "species": "SPECIES_GYARADOS"
+              },
+              {
+                "min_level": 73,
+                "max_level": 75,
+                "species": "SPECIES_PSYDUCK"
+              },
+              {
+                "min_level": 75,
+                "max_level": 76,
+                "species": "SPECIES_SLOWPOKE"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_SEVEN_ISLAND_TRAINER_TOWER",
+          "base_label": "gKanto_SevenIsland_TrainerTower",
+          "water_mons": {
+            "encounter_rate": 4,
+            "mons": [
+              {
+                "min_level": 72,
+                "max_level": 74,
+                "species": "SPECIES_TENTACRUEL"
+              },
+              {
+                "min_level": 74,
+                "max_level": 75,
+                "species": "SPECIES_TENTACRUEL"
+              },
+              {
+                "min_level": 75,
+                "max_level": 76,
+                "species": "SPECIES_TENTACOOL"
+              },
+              {
+                "min_level": 75,
+                "max_level": 76,
+                "species": "SPECIES_TENTACRUEL"
+              },
+              {
+                "min_level": 75,
+                "max_level": 76,
+                "species": "SPECIES_TENTACRUEL"
+              }
+            ]
+          },
+          "fishing_mons": {
+            "encounter_rate": 20,
+            "mons": [
+              {
+                "min_level": 72,
+                "max_level": 72,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 72,
+                "max_level": 72,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 72,
+                "max_level": 73,
+                "species": "SPECIES_HORSEA"
+              },
+              {
+                "min_level": 72,
+                "max_level": 73,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 72,
+                "max_level": 73,
+                "species": "SPECIES_KRABBY"
+              },
+              {
+                "min_level": 73,
+                "max_level": 75,
+                "species": "SPECIES_HORSEA"
+              },
+              {
+                "min_level": 73,
+                "max_level": 75,
+                "species": "SPECIES_REMORAID"
+              },
+              {
+                "min_level": 73,
+                "max_level": 75,
+                "species": "SPECIES_GYARADOS"
+              },
+              {
+                "min_level": 75,
+                "max_level": 76,
+                "species": "SPECIES_KINGLER"
+              },
+              {
+                "min_level": 75,
+                "max_level": 76,
+                "species": "SPECIES_SLOWPOKE"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_SEVEN_ISLAND_SEVAULT_CANYON_ENTRANCE",
+          "base_label": "gKanto_SevenIsland_SevaultCanyon_Entrance",
+          "land_mons": {
+            "encounter_rate": 38,
+            "mons": [
+              {
+                "min_level": 75,
+                "max_level": 75,
+                "species": "SPECIES_SPEAROW"
+              },
+              {
+                "min_level": 72,
+                "max_level": 72,
+                "species": "SPECIES_FURRET"
+              },
+              {
+                "min_level": 72,
+                "max_level": 72,
+                "species": "SPECIES_DONPHAN"
+              },
+              {
+                "min_level": 76,
+                "max_level": 76,
+                "species": "SPECIES_FEAROW"
+              },
+              {
+                "min_level": 72,
+                "max_level": 72,
+                "species": "SPECIES_SENTRET"
+              },
+              {
+                "min_level": 75,
+                "max_level": 75,
+                "species": "SPECIES_MEOWTH"
+              },
+              {
+                "min_level": 76,
+                "max_level": 76,
+                "species": "SPECIES_FEAROW"
+              },
+              {
+                "min_level": 75,
+                "max_level": 75,
+                "species": "SPECIES_PSYDUCK"
+              },
+              {
+                "min_level": 72,
+                "max_level": 72,
+                "species": "SPECIES_DONPHAN"
+              },
+              {
+                "min_level": 76,
+                "max_level": 76,
+                "species": "SPECIES_PERSIAN"
+              },
+              {
+                "min_level": 72,
+                "max_level": 72,
+                "species": "SPECIES_PHANPY"
+              },
+              {
+                "min_level": 76,
+                "max_level": 76,
+                "species": "SPECIES_PERSIAN"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_SEVEN_ISLAND_SEVAULT_CANYON",
+          "base_label": "gKanto_SevenIsland_SevaultCanyon",
+          "land_mons": {
+            "encounter_rate": 38,
+            "mons": [
+              {
+                "min_level": 75,
+                "max_level": 75,
+                "species": "SPECIES_GEODUDE"
+              },
+              {
+                "min_level": 72,
+                "max_level": 72,
+                "species": "SPECIES_PHANPY"
+              },
+              {
+                "min_level": 75,
+                "max_level": 75,
+                "species": "SPECIES_CUBONE"
+              },
+              {
+                "min_level": 76,
+                "max_level": 76,
+                "species": "SPECIES_FEAROW"
+              },
+              {
+                "min_level": 76,
+                "max_level": 76,
+                "species": "SPECIES_MAROWAK"
+              },
+              {
+                "min_level": 75,
+                "max_level": 75,
+                "species": "SPECIES_MEOWTH"
+              },
+              {
+                "min_level": 76,
+                "max_level": 76,
+                "species": "SPECIES_ONIX"
+              },
+              {
+                "min_level": 74,
+                "max_level": 74,
+                "species": "SPECIES_SKARMORY"
+              },
+              {
+                "min_level": 72,
+                "max_level": 72,
+                "species": "SPECIES_TYRANITAR"
+              },
+              {
+                "min_level": 75,
+                "max_level": 75,
+                "species": "SPECIES_PERSIAN"
+              },
+              {
+                "min_level": 73,
+                "max_level": 73,
+                "species": "SPECIES_LARVITAR"
+              },
+              {
+                "min_level": 76,
+                "max_level": 76,
+                "species": "SPECIES_PERSIAN"
+              }
+            ]
+          },
+          "rock_smash_mons": {
+            "encounter_rate": 45,
+            "mons": [
+              {
+                "min_level": 72,
+                "max_level": 74,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 73,
+                "max_level": 75,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 74,
+                "max_level": 76,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 73,
+                "max_level": 74,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 73,
+                "max_level": 74,
+                "species": "SPECIES_GEODUDE"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_SEVEN_ISLAND_TANOBY_RUINS",
+          "base_label": "gKanto_SevenIsland_TanobyRuins",
+          "water_mons": {
+            "encounter_rate": 4,
+            "mons": [
+              {
+                "min_level": 72,
+                "max_level": 74,
+                "species": "SPECIES_TENTACRUEL"
+              },
+              {
+                "min_level": 74,
+                "max_level": 75,
+                "species": "SPECIES_TENTACOOL"
+              },
+              {
+                "min_level": 75,
+                "max_level": 76,
+                "species": "SPECIES_MANTINE"
+              },
+              {
+                "min_level": 75,
+                "max_level": 76,
+                "species": "SPECIES_TENTACRUEL"
+              },
+              {
+                "min_level": 75,
+                "max_level": 76,
+                "species": "SPECIES_TENTACRUEL"
+              }
+            ]
+          },
+          "fishing_mons": {
+            "encounter_rate": 20,
+            "mons": [
+              {
+                "min_level": 72,
+                "max_level": 72,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 72,
+                "max_level": 72,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 72,
+                "max_level": 73,
+                "species": "SPECIES_HORSEA"
+              },
+              {
+                "min_level": 72,
+                "max_level": 73,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 72,
+                "max_level": 73,
+                "species": "SPECIES_KRABBY"
+              },
+              {
+                "min_level": 73,
+                "max_level": 75,
+                "species": "SPECIES_KRABBY"
+              },
+              {
+                "min_level": 73,
+                "max_level": 75,
+                "species": "SPECIES_QWILFISH"
+              },
+              {
+                "min_level": 73,
+                "max_level": 75,
+                "species": "SPECIES_GYARADOS"
+              },
+              {
+                "min_level": 75,
+                "max_level": 76,
+                "species": "SPECIES_SEADRA"
+              },
+              {
+                "min_level": 75,
+                "max_level": 76,
+                "species": "SPECIES_SLOWPOKE"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_ONE_ISLAND",
+          "base_label": "gKanto_OneIsland",
+          "water_mons": {
+            "encounter_rate": 2,
+            "mons": [
+              {
+                "min_level": 49,
+                "max_level": 50,
+                "species": "SPECIES_TENTACRUEL"
+              },
+              {
+                "min_level": 50,
+                "max_level": 52,
+                "species": "SPECIES_TENTACRUEL"
+              },
+              {
+                "min_level": 52,
+                "max_level": 52,
+                "species": "SPECIES_TENTACOOL"
+              },
+              {
+                "min_level": 52,
+                "max_level": 52,
+                "species": "SPECIES_TENTACRUEL"
+              },
+              {
+                "min_level": 52,
+                "max_level": 52,
+                "species": "SPECIES_TENTACRUEL"
+              }
+            ]
+          },
+          "fishing_mons": {
+            "encounter_rate": 10,
+            "mons": [
+              {
+                "min_level": 49,
+                "max_level": 49,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 49,
+                "max_level": 49,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 49,
+                "max_level": 50,
+                "species": "SPECIES_HORSEA"
+              },
+              {
+                "min_level": 49,
+                "max_level": 50,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 49,
+                "max_level": 50,
+                "species": "SPECIES_KRABBY"
+              },
+              {
+                "min_level": 50,
+                "max_level": 51,
+                "species": "SPECIES_HORSEA"
+              },
+              {
+                "min_level": 50,
+                "max_level": 51,
+                "species": "SPECIES_STARYU"
+              },
+              {
+                "min_level": 50,
+                "max_level": 51,
+                "species": "SPECIES_GYARADOS"
+              },
+              {
+                "min_level": 51,
+                "max_level": 52,
+                "species": "SPECIES_KINGLER"
+              },
+              {
+                "min_level": 51,
+                "max_level": 52,
+                "species": "SPECIES_PSYDUCK"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_FOUR_ISLAND",
+          "base_label": "gKanto_FourIsland",
+          "water_mons": {
+            "encounter_rate": 4,
+            "mons": [
+              {
+                "min_level": 72,
+                "max_level": 73,
+                "species": "SPECIES_QUAGSIRE"
+              },
+              {
+                "min_level": 72,
+                "max_level": 76,
+                "species": "SPECIES_SLOWPOKE"
+              },
+              {
+                "min_level": 73,
+                "max_level": 75,
+                "species": "SPECIES_AZUMARILL"
+              },
+              {
+                "min_level": 73,
+                "max_level": 75,
+                "species": "SPECIES_WOOPER"
+              },
+              {
+                "min_level": 73,
+                "max_level": 75,
+                "species": "SPECIES_MARILL"
+              }
+            ]
+          },
+          "fishing_mons": {
+            "encounter_rate": 20,
+            "mons": [
+              {
+                "min_level": 72,
+                "max_level": 72,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 72,
+                "max_level": 72,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 72,
+                "max_level": 73,
+                "species": "SPECIES_POLIWAG"
+              },
+              {
+                "min_level": 72,
+                "max_level": 73,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 72,
+                "max_level": 73,
+                "species": "SPECIES_GOLDEEN"
+              },
+              {
+                "min_level": 73,
+                "max_level": 75,
+                "species": "SPECIES_POLIWAG"
+              },
+              {
+                "min_level": 74,
+                "max_level": 75,
+                "species": "SPECIES_POLIWHIRL"
+              },
+              {
+                "min_level": 73,
+                "max_level": 75,
+                "species": "SPECIES_GYARADOS"
+              },
+              {
+                "min_level": 73,
+                "max_level": 75,
+                "species": "SPECIES_PSYDUCK"
+              },
+              {
+                "min_level": 75,
+                "max_level": 76,
+                "species": "SPECIES_SLOWPOKE"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_FIVE_ISLAND",
+          "base_label": "gKanto_FiveIsland",
+          "water_mons": {
+            "encounter_rate": 2,
+            "mons": [
+              {
+                "min_level": 72,
+                "max_level": 75,
+                "species": "SPECIES_TENTACRUEL"
+              },
+              {
+                "min_level": 72,
+                "max_level": 73,
+                "species": "SPECIES_HOPPIP"
+              },
+              {
+                "min_level": 75,
+                "max_level": 76,
+                "species": "SPECIES_TENTACOOL"
+              },
+              {
+                "min_level": 75,
+                "max_level": 76,
+                "species": "SPECIES_TENTACRUEL"
+              },
+              {
+                "min_level": 75,
+                "max_level": 76,
+                "species": "SPECIES_TENTACRUEL"
+              }
+            ]
+          },
+          "fishing_mons": {
+            "encounter_rate": 10,
+            "mons": [
+              {
+                "min_level": 72,
+                "max_level": 72,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 72,
+                "max_level": 72,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 72,
+                "max_level": 73,
+                "species": "SPECIES_HORSEA"
+              },
+              {
+                "min_level": 72,
+                "max_level": 73,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 72,
+                "max_level": 73,
+                "species": "SPECIES_KRABBY"
+              },
+              {
+                "min_level": 73,
+                "max_level": 75,
+                "species": "SPECIES_KRABBY"
+              },
+              {
+                "min_level": 73,
+                "max_level": 75,
+                "species": "SPECIES_SHELLDER"
+              },
+              {
+                "min_level": 73,
+                "max_level": 75,
+                "species": "SPECIES_GYARADOS"
+              },
+              {
+                "min_level": 75,
+                "max_level": 76,
+                "species": "SPECIES_SEADRA"
+              },
+              {
+                "min_level": 75,
+                "max_level": 76,
+                "species": "SPECIES_PSYDUCK"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_SIX_ISLAND_ALTERING_CAVE",
+          "base_label": "gKanto_SixIsland_AlteringCave",
+          "land_mons": {
+            "encounter_rate": 9,
+            "mons": [
+              {
+                "min_level": 74,
+                "max_level": 74,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 74,
+                "max_level": 74,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 73,
+                "max_level": 73,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 75,
+                "max_level": 75,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 74,
+                "max_level": 74,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 74,
+                "max_level": 74,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 76,
+                "max_level": 76,
+                "species": "SPECIES_ZUBAT"
+              },
+              {
+                "min_level": 72,
+                "max_level": 72,
+                "species": "SPECIES_ZUBAT"
+              },
+              {
+                "min_level": 73,
+                "max_level": 73,
+                "species": "SPECIES_ZUBAT"
+              },
+              {
+                "min_level": 75,
+                "max_level": 75,
+                "species": "SPECIES_ZUBAT"
+              },
+              {
+                "min_level": 73,
+                "max_level": 73,
+                "species": "SPECIES_ZUBAT"
+              },
+              {
+                "min_level": 75,
+                "max_level": 75,
+                "species": "SPECIES_ZUBAT"
+              }
+            ]
+          }
+        },
+        {
           "map": "MAP_BLACKTHORN_CITY",
           "base_label": "gJohto_BlackthornCity",
           "water_mons": {

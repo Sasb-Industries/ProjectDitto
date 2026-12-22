@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Import Kanto mainland maps and tilesets from a pret/pokefirered checkout.
+"""Import Kanto mainland and Sevii Islands maps and tilesets from a pret/pokefirered checkout.
 
 Usage:
     python3 tools/ditto/import_frlg.py /path/to/pokefirered
@@ -61,6 +61,17 @@ KANTO_MAPSECS = {
     "MAPSEC_KANTO_SAFARI_ZONE", "MAPSEC_CERULEAN_CAVE", "MAPSEC_POKEMON_LEAGUE",
     "MAPSEC_ROCK_TUNNEL", "MAPSEC_SEAFOAM_ISLANDS", "MAPSEC_POKEMON_TOWER", "MAPSEC_POWER_PLANT",
 }
+
+# The Sevii Islands: every other FireRed map outside the link rooms and the unused
+# prototype islands. Their map groups (gMapGroup_Sevii*) and layouts go after everything
+# that already exists, so no existing group number or layout id moves.
+SEVII_PREFIX = "Sevii"
+SEVII_GROUPS = [
+    "TownsAndRoutes", "Dungeons", "SpecialArea", "IndoorOneIsland", "IndoorTwoIsland",
+    "IndoorThreeIsland", "IndoorFourIsland", "IndoorFiveIsland", "IndoorSixIsland",
+    "IndoorSevenIsland", "IndoorThreeIslandRoute", "IndoorFiveIslandRoute",
+    "IndoorTwoIslandRoute", "IndoorSixIslandRoute", "IndoorSevenIslandRoute",
+]
 
 # FireRed metatile behaviours with no same-named Emerald behaviour.
 BEHAVIOR_OVERRIDES = {
@@ -370,14 +381,25 @@ def import_anims(frlg, made):
     return callbacks
 
 
-def import_tilesets(frlg, pairs, bmap):
+def variant_suffix(primary):
+    return "_" + primary[len("gTileset_"):]
+
+
+def import_tilesets(frlg, pairs, bmap, main_pairs):
+    """pairs: every (primary, secondary) in use; main_pairs: those the mainland uses. A
+    secondary used with a second primary (one Sevii house) is built again as a variant
+    named <secondary>_<primary>, so the mainland's tileset is unchanged. Returns the
+    number of tilesets and {(primary, secondary): our secondary symbol}."""
     dirs = parse_tilesets(frlg)
     made = []  # (symbol suffix, repo-relative dir, is_secondary)
     primaries = sorted({p for p, _ in pairs})
-    secondary_primary = {}
-    for p, s in sorted(pairs):
-        if secondary_primary.setdefault(s, p) != p:
-            raise SystemExit(f"{s} is used with two primaries; variants are not supported yet")
+    secondary_primary, names = {}, {}
+    for p, sec in sorted(pairs, key=lambda x: (x not in main_pairs, x)):
+        name = new_tileset_name(sec)
+        if secondary_primary.setdefault(name, (sec, p)) != (sec, p):
+            name += variant_suffix(p)
+            secondary_primary[name] = (sec, p)
+        names[(p, sec)] = name
 
     for p in primaries:
         src = dirs[p]
@@ -391,9 +413,11 @@ def import_tilesets(frlg, pairs, bmap):
         write_palettes(dst, src)
         made.append((new_tileset_name(p)[len("gTileset_"):], dst.relative_to(REPO), False))
 
-    for s, p in sorted(secondary_primary.items()):
+    for name, (s, p) in sorted(secondary_primary.items(), key=lambda kv: (kv[1], kv[0])):
         src, psrc = dirs[s], dirs[p]
-        dst = REPO / "data/tilesets/secondary" / f"kanto_{src.name}"
+        variant = name != new_tileset_name(s)
+        folder = f"kanto_{src.name}" + (variant_suffix(p).lower() if variant else "")
+        dst = REPO / "data/tilesets/secondary" / folder
         dst.mkdir(parents=True, exist_ok=True)
         pimg, simg = read_tiles(psrc.tiles), read_tiles(src.tiles)
         top = EM_PRIMARY // 16 * 8
@@ -405,7 +429,7 @@ def import_tilesets(frlg, pairs, bmap):
         sattr = convert_attrs(src.attributes.read_bytes(), bmap)
         (dst / "metatile_attributes.bin").write_bytes(pad(pattr, OVERFLOW * 2) + sattr)
         write_palettes(dst, src, slot6_from=psrc)
-        made.append((new_tileset_name(s)[len("gTileset_"):], dst.relative_to(REPO), True))
+        made.append((name[len("gTileset_"):], dst.relative_to(REPO), True))
 
     callbacks = import_anims(frlg, made)
     headers, graphics, metatiles = [], [], []
@@ -426,13 +450,26 @@ def import_tilesets(frlg, pairs, bmap):
     replace_block(base / "headers.h", "\n".join(headers))
     replace_block(base / "graphics.h", "\n".join(graphics))
     replace_block(base / "metatiles.h", "\n".join(metatiles))
-    return len(made)
+    return len(made), names
 
 
 # ---------------------------------------------------------------------- maps
 
+def is_our_group(group):
+    return group.startswith(("gMapGroup_" + PREFIX, "gMapGroup_" + SEVII_PREFIX))
+
+
+def sevii_names(chosen):
+    """The FireRed names of the Sevii maps in choose_maps' `chosen`."""
+    return {n for g, names in chosen.items() if g.startswith(SEVII_PREFIX + ":") for n in names}
+
+
 def choose_maps(frlg, fr_groups=None):
-    """The FireRed maps imported as Kanto mainland, and their names here.
+    """The FireRed maps imported (Kanto mainland, then the Sevii Islands), and their names here.
+
+    Mainland maps come first in every dict, so tools that walk them in order treat the
+    mainland exactly as they did before Sevii existed. Sevii groups are keyed
+    "Sevii:<FireRed group>" in chosen (is_sevii_name tells which maps are Sevii).
 
     Returns (chosen, fr_maps, map_name, map_id): chosen is {FireRed group: [map folder
     names]}, fr_maps {FireRed map id: FireRed map.json}, and map_name / map_id give each
@@ -450,10 +487,18 @@ def choose_maps(frlg, fr_groups=None):
                 continue
             chosen.setdefault(group, []).append(name)
             fr_maps[m["id"]] = m
+    mainland_names = {n for names in chosen.values() for n in names}
+    for group in SEVII_GROUPS:
+        for name in fr_groups["gMapGroup_" + group]:
+            if name in mainland_names or name.startswith("Prototype_"):
+                continue
+            m = json.loads((frlg / "data/maps" / name / "map.json").read_text())
+            chosen.setdefault(f"{SEVII_PREFIX}:{group}", []).append(name)
+            fr_maps[m["id"]] = m
 
     # names, avoiding collisions with what Emerald already has
     em_groups = json.loads((REPO / "data/maps/map_groups.json").read_text())
-    ours_groups = {g for g in em_groups["group_order"] if g.startswith("gMapGroup_" + PREFIX)}
+    ours_groups = {g for g in em_groups["group_order"] if is_our_group(g)}
     em_map_names = {n for g in em_groups["group_order"] if g not in ours_groups for n in em_groups[g]}
     map_name, map_id = {}, {}
     for mid, m in fr_maps.items():
@@ -479,8 +524,10 @@ def main():
     em_groups = json.loads(em_groups_path.read_text())
     em_layouts_path = REPO / "data/layouts/layouts.json"
     em_layouts = json.loads(em_layouts_path.read_text())
-    ours_groups = {g for g in em_groups["group_order"] if g.startswith("gMapGroup_" + PREFIX)}
-    ours_maps = {n for g in ours_groups for n in em_groups[g]}
+    ours_groups = {g for g in em_groups["group_order"] if is_our_group(g)}
+    sevii_frnames = sevii_names(chosen)
+    sevii_layout_names = {m["layout"] for m in fr_maps.values() if m["name"] in sevii_frnames}
+    sevii_layout_names -= {m["layout"] for m in fr_maps.values() if m["name"] not in sevii_frnames}
     ours_layout_ids = set(json.loads(MANIFEST.read_text())["layouts"]) if MANIFEST.exists() else set()
     em_layout_ids = {l["id"] for l in em_layouts["layouts"] if l["id"] not in ours_layout_ids}
     em_layout_dirs = {Path(l["blockdata_filepath"]).parent.name for l in em_layouts["layouts"]
@@ -497,7 +544,9 @@ def main():
 
     # 3. tilesets
     pairs = {(fr_layouts[l]["primary_tileset"], fr_layouts[l]["secondary_tileset"]) for l in used_layouts}
-    n_tilesets = import_tilesets(frlg, pairs, bmap)
+    main_pairs = {(fr_layouts[m["layout"]]["primary_tileset"], fr_layouts[m["layout"]]["secondary_tileset"])
+                  for m in fr_maps.values() if m["name"] not in sevii_names(chosen)}
+    n_tilesets, secondary_name = import_tilesets(frlg, pairs, bmap, main_pairs)
 
     # 4. layouts
     new_layouts = []
@@ -519,16 +568,25 @@ def main():
             "id": layout_id[lid], "name": f"{layout_dir[lid]}_Layout",
             "width": l["width"], "height": l["height"],
             "primary_tileset": new_tileset_name(l["primary_tileset"]),
-            "secondary_tileset": new_tileset_name(l["secondary_tileset"]),
+            "secondary_tileset": secondary_name[(l["primary_tileset"], l["secondary_tileset"])],
             "border_filepath": f"data/layouts/{layout_dir[lid]}/border.bin",
             "blockdata_filepath": f"data/layouts/{layout_dir[lid]}/map.bin",
         })
-    # Put our layouts back where they were, so a re-run does not reorder the file.
-    old = em_layouts["layouts"]
-    kept = [l for l in old if l["id"] not in ours_layout_ids]
-    at = next((i for i, l in enumerate(old) if l["id"] in ours_layout_ids), len(old))
-    at = sum(1 for l in old[:at] if l["id"] not in ours_layout_ids)
-    em_layouts["layouts"] = kept[:at] + new_layouts + kept[at:]
+    # Put our layouts back where they were, so a re-run does not reorder the file. Layout
+    # ids are their positions (and are saved), so the Sevii layouts keep a block of their
+    # own at the end rather than joining the mainland's.
+    sevii_ids = {layout_id[l] for l in sevii_layout_names}
+
+    def place(old, mine, new):
+        kept = [l for l in old if l["id"] not in mine]
+        at = next((i for i, l in enumerate(old) if l["id"] in mine), len(old))
+        at = sum(1 for l in old[:at] if l["id"] not in mine)
+        return kept[:at] + new + kept[at:]
+
+    main_new = [l for l in new_layouts if l["id"] not in sevii_ids]
+    sevii_new = [l for l in new_layouts if l["id"] in sevii_ids]
+    layouts = place(em_layouts["layouts"], ours_layout_ids - sevii_ids, main_new)
+    em_layouts["layouts"] = place(layouts, sevii_ids, sevii_new)
     em_layouts_path.write_text(json.dumps(em_layouts, indent=2) + "\n")
 
     # 5. maps
@@ -590,17 +648,25 @@ def main():
 
     new_groups, all_names, conn_names = {}, [], []
     for group, names in chosen.items():
-        key = f"gMapGroup_{PREFIX}{group}"
+        prefix, group = (SEVII_PREFIX, group.split(":")[1]) if ":" in group else (PREFIX, group)
+        key = f"gMapGroup_{prefix}{group}"
         ids = [next(i for i, m in fr_maps.items() if m["name"] == n) for n in names]
         new_groups[key] = [map_name[i] for i in ids]
         all_names += new_groups[key]
         conn_names += [map_name[i] for i in ids if fr_maps[i].get("connections") or map_id[i] in EXTRA_CONNECTIONS]
-    rebuilt = {}
-    for k in splice([k for k in em_groups if k not in ("group_order", "connections_include_order")],
-                    ours_groups, list(new_groups)):
-        rebuilt[k] = new_groups[k] if k in new_groups else em_groups[k]
-    rebuilt = {"group_order": splice(em_groups["group_order"], ours_groups, list(new_groups)), **rebuilt,
-               "connections_include_order": splice(em_groups["connections_include_order"], ours_maps, conn_names)}
+
+    sevii_maps = {map_name[i] for i, m in fr_maps.items() if m["name"] in sevii_frnames}
+    order = em_groups["group_order"]
+    conn_order = em_groups["connections_include_order"]
+    for prefix in (PREFIX, SEVII_PREFIX):
+        head = "gMapGroup_" + prefix
+        order = splice(order, {g for g in order if g.startswith(head)},
+                       [g for g in new_groups if g.startswith(head)])
+        mine = sevii_maps if prefix == SEVII_PREFIX else set(all_names) - sevii_maps
+        conn_order = splice(conn_order, mine, [n for n in conn_names if n in mine])
+    groups = {**{k: v for k, v in em_groups.items() if k not in ours_groups}, **new_groups}
+    rebuilt = {"group_order": order, **{k: groups[k] for k in order},
+               "connections_include_order": conn_order}
     em_groups_path.write_text(json.dumps(rebuilt, indent=2) + "\n")
 
     includes = "\n".join(f'\t.include "data/maps/{n}/scripts.inc"' for n in all_names)

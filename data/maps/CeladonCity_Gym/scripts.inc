@@ -67,7 +67,7 @@ CeladonCity_Gym_Text_ErikaPostBattle:
 @ fifth Kanto badge (include/constants/ditto_field_moves.h), so that line is dropped.
 CeladonCity_Gym_Text_ExplainRainbowBadgeTakeThis:
 	.string "The RAINBOWBADGE will make\n"
-	.string "POKéMON up to Lv. 50 obey.\p"
+	.string "POKéMON up to Lv. 58 obey.\p"
 	.string "Please also take this with you.$"
 
 CeladonCity_Gym_Text_ExplainTM19:
