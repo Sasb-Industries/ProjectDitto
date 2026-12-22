@@ -72,6 +72,7 @@ end
 -- Walks to a map (and tile) with the Kanto router, playing out whatever interrupts, and
 -- fails the run at once if it cannot: everything after would only fail the same way.
 function je2eTo(target, x, y, what)
+    ke2eSurf = surfing() -- a walk that starts on the water has to route over water
     local ok = ke2eTo(target, x, y)
     if not expect(ok and ke2eHere() == target, what or ("walked to " .. target)) then
         je2eShot("lost")
@@ -110,8 +111,31 @@ function je2eBattle(name, what)
     local sp, lv = ktrEnemy(1)
     log(what .. ": enemy species " .. tostring(sp) .. " lv " .. tostring(lv))
     je2eShot(name)
-    ke2eAdvance()
+    je2eFinish(what)
     return sp, lv
+end
+
+-- Plays a battle and its scene to the end. A long fight can faint the lead (a few leaders hit
+-- hard); the party screen that follows is answered with the second Pokemon, MEW.
+function je2eFinish(what)
+    local menu = sym("CB2_UpdatePartyMenu") & ~1
+    local calm = 0
+    for _ = 1, 900 do
+        if ke2eControl() then
+            calm = calm + 1
+            if calm > 3 then break end
+            wait(30)
+        else
+            calm = 0
+            if (emu:read32(SYM.gMain + 4) & ~1) == menu then
+                log(what .. ": the lead fainted, sending out the next Pokemon")
+                wait(30); hold(KEY.DOWN, 4); wait(20); hold(KEY.A, 4); wait(30); hold(KEY.A, 4); wait(60)
+            else
+                hold(KEY.A, 4); wait(16)
+            end
+        end
+    end
+    if not ke2eControl() then ke2eAdvance() end
 end
 
 -- Steps off the current tile and back, and expects no scene: for "it does not replay".
