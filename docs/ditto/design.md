@@ -112,6 +112,29 @@ One Game Boy Advance game on the Emerald engine covering Hoenn, Kanto, the Sevii
 | Map tooling | Porymap for humans, plus our own Python toolkit in `tools/ditto/` that AI agents drive. No custom map editor. |
 | Repo | Public. Started from a snapshot of pokeemerald without its history; we do not merge upstream updates. No ROM files committed. |
 | Workflow | No enforced process. Hand coding, Claude Code and hand editing are all fine. |
+| Former Ruby and Sapphire exclusives | Surskit, Lunatone, Meditite, Roselia and Zangoose live in ordinary wild spots in Hoenn. (decided 2026-12-21) |
+| Raikou and Entei | Raikou stands deep in Mt. Mortar, Entei in the Burned Tower's basement, both after Suicune. Seeing them flee the Burned Tower counts as meeting them for the Rainbow Wing. (decided 2026-12-21) |
+| Lost Johto legendaries | Suicune, Ho-Oh, Lugia and Celebi come back after the Hoenn league if the player lost them. (decided 2026-12-21) |
+| Unown | "!" and "?" are the reward for solving all four Ruins of Alph puzzles. Each Tanoby Ruins chamber has FireRed's own letters. (decided 2026-12-21) |
+| Swarms | None. (decided 2026-12-21) |
+| Draft levels | The Johto, Sevii and late Hoenn levels are accepted; tune by playing. (decided 2026-12-21) |
+| Gift, prize and static levels | The area's level, rounded to a multiple of 5 (Dratini 65, Suicune, Ho-Oh and Lugia 75). Zapdos stays at 55, although it may disobey if caught before the third Kanto badge. (decided 2026-12-21) |
+| Radio Tower | Giovanni's team there is accepted. The Radio Tower and Underground trainers go up to 65–70. (decided 2026-12-21) |
+| High-level Graveler, Machoke, Haunter, Kadabra | Appear evolved only if their pre-evolutions can be caught elsewhere at appropriate levels. (decided 2026-12-21) |
+| Up-Grade and Deep Sea items | Celadon's department store sells the Up-Grade; wild Clamperl sometimes hold a Deep Sea Tooth or a Deep Sea Scale. (decided 2026-12-21) |
+| Johto and Kanto replacement items | Accepted as built: Shell Bell, TM Rest and Quick Claw (Ecruteak area); Rare Candy, TM Rest and PP Max (Blackthorn area); Silk Scarf (DJ Mary); Soothe Bell (Daisy); Scope Lens, Black Belt and Net Balls (Olivine, Cianwood); Rare Candies, Spell Tag, Super Potions and Silk Scarf (Violet area); Focus Band (Goldenrod); White Flute for Sweet Scent. (decided 2026-12-21) |
+| Bug-Catching Contest | 1,500 steps instead of 20 minutes; catches scored at Crystal's levels. (decided 2026-12-21) |
+| SILVER in the Dragon's Den | From the eighth Johto badge, on his Crystal weekdays. (decided 2026-12-21) |
+| New Bark house | The relative there is the player's grandmother. (decided 2026-12-21) |
+| Teaching the new evolutions | One character in an early Kanto Pokémon Center explains them. (decided 2026-12-21) |
+| Route 5 Day-Care | Takes in a Pokémon, as in FireRed (about 140 bytes of save space). (decided 2026-12-21) |
+| After Indigo | The four hidden Saffron Fan Club members appear, and Goldenrod's coin move tutor opens. (decided 2026-12-21) |
+| Left out | Daisy's grooming, the Celadon designer's diploma, Goldenrod's Sunday sale discounts. The Pokéseer says a plain line. (decided 2026-12-21) |
+| Town Map item | Opens the map of the region the player is in. (decided 2026-12-21) |
+| Fly on the Sevii Islands | As in FireRed: the player can fly between the islands but not to Kanto. (decided 2026-12-21) |
+| Pokédex area screen | Shows where a Pokémon lives whatever the time, and marks the time of day it can be found there. (decided 2026-12-21) |
+| Kurt's balls | A Pokémon caught in one shows that ball, with its proper look, not a plain Poké Ball. (decided 2026-12-21) |
+| Johto fruit trees | Get a proper, visible picture. (decided 2026-12-21) |
 
 ## Open — for the group
 
