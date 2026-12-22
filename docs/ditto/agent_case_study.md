@@ -99,6 +99,8 @@ One row per task. "First pass" means merged without the lead changing the worker
 | ST | Sonnet, low | S3 | Rivals' eggs and the professors' last starters | 69 | n/m | yes | three stale checks in the 386 checker | merged, 365/365; found a duplicate Johto starter from Birch |
 | RT | Sonnet, low | S4 | Trial: Kanto in Emerald's tiles, three places | 70 | n/m | trial | not judged by Sasha yet | not merged; its report did not mention Route 1's broken ledges, seen in the pictures |
 | SR | Sonnet, low | S4 | Celio's Ruby and Sapphire, the lift, Kanto gift levels, tutors | 102 | n/m | yes | none | merged, 368/368; said itself that the Ruby Path was not walked |
+| BA | Sonnet, low | S4 | Trainer AI faults, switching, weather boosts | 61 | n/m | yes | two older tests that relied on luck or a time limit | merged, 380/380 |
+| LO | Sonnet, low | S4 | Last placeholders in three regions, renewables, TM and hotel proposals | 110 | n/m | yes | none | merged, 380/380 |
 
 Costs marked n/m were not measured (2026-12-20 onward, Johto: the lead is Fable 5.2).
 
