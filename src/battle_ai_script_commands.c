@@ -2180,6 +2180,12 @@ static void Cmd_get_protect_count(void)
 
     AI_THINKING_STRUCT->funcResult = gDisableStructs[battler].protectUses;
 
+    // protectUses is only cleared at the next Protect, so it is stale after any other move.
+    if (gLastResultingMoves[battler] == MOVE_NONE || gLastResultingMoves[battler] == MOVE_UNAVAILABLE
+     || (gBattleMoves[gLastResultingMoves[battler]].effect != EFFECT_PROTECT
+      && gBattleMoves[gLastResultingMoves[battler]].effect != EFFECT_ENDURE))
+        AI_THINKING_STRUCT->funcResult = 0;
+
     gAIScriptPtr += 2;
 }
 

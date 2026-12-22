@@ -108,6 +108,8 @@ AI_CheckBadMove_CheckEffect:
 	if_effect EFFECT_SYNTHESIS, AI_CBM_Heal
 	if_effect EFFECT_MOONLIGHT, AI_CBM_Heal
 	if_effect EFFECT_REST, AI_CBM_Heal
+	if_effect EFFECT_PROTECT, AI_CBM_Protect
+	if_effect EFFECT_ENDURE, AI_CBM_Protect
 	if_effect EFFECT_SLEEP, AI_CBM_Sleep
 	if_effect EFFECT_EXPLOSION, AI_CBM_Explosion
 	if_effect EFFECT_DREAM_EATER, AI_CBM_DreamEater
@@ -223,6 +225,12 @@ AI_CheckBadMove_CheckEffect:
 AI_CBM_Heal:
 	if_hp_equal AI_USER, 100, Score_Minus10
 	if_hp_more_than AI_USER, 85, Score_Minus8
+	end
+
+@ Never Protect, Detect or Endure twice running.
+AI_CBM_Protect:
+	get_protect_count AI_USER
+	if_not_equal 0, Score_Minus10
 	end
 
 AI_CBM_Sleep:
