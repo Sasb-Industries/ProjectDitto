@@ -13,6 +13,11 @@ Questions 29-88 are answered or tabled; the answers are in design.md. Read as ag
 - 90: the Battle Frontier keeps its LV. 50 choice.
 - The two Fairy TMs are DAZZLING GLEAM (special) and PLAY ROUGH (physical), one shop in Johto and one in Kanto.
 
+- The Fairy moves DAZZLINGLEAM and DRAININGKISS are written without a space (12 letters at most). Who learns the five moves, and when, follows the later games from memory and was not checked against a source. Clefable and Wigglytuff have theirs only through the Move Relearner.
+- The Fast Ship's first voyage starts in Olivine, as in Crystal; a champion who reaches Vermilion first cannot board there yet. The grandfather keeps the METAL COAT until there is room for it.
+- Boss moves: the suggested change was not made for Koga's Ariados, Blaine's Rapidash, Lorelei's Piloswine, Agatha's Crobat and Arbok, the Rocket admins' Muk and Phoebe's Banette (weaker, or off the leader's theme). SILVER's Gengar in his third battle got Shadow Ball too.
+- Trainer Tower's opponents have a fixed level instead of FireRed's scaling, because levels here never scale.
+
 **Bring up again BEFORE Sasha starts the real playthrough:**
 
 79. Navel Rock: who or what is there. Sasha will say when ready to discuss it.

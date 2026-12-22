@@ -28,18 +28,20 @@ Sasha's usage was running out, so the running work was closed out. How to go on:
 2. **`main` and `kanto-first-visit` hold everything finished.** Nothing waits to be merged except `retile-johto` and `retile`, which stay set aside on purpose.
 3. **`merge16`** is merged, on `kanto-first-visit` and `main`: 439 of 442 passed, the other three were test faults, fixed and passing.
 4. **`merge17`** is merged, on `kanto-first-visit` and `main`: physical/special split, Pokédex pages, trap checker, egg incubator, sleeping, Friday's Lapras, SILVER's rematches, Mewtwo, the Hoenn rival's last battle, the Fairy type and chart, cable trades and battles. 462 of 466 tests passed; the other four expected the old behaviour, were updated and pass, and the Kanto playthrough has a new part 15 (MEWTWO after the SAPPHIRE).
-5. **Running since 2026-12-22 (second session)**, one agent each on the branch and worktree of the same name, based on `kanto-first-visit`; nothing of it is merged yet. If an agent was cut off, start a fresh one on its branch with "continue from the commits":
+5. **Second session of 2026-12-22, in flight.** Nothing below is on `kanto-first-visit` yet. If an agent was cut off, start a fresh one on its branch with "continue from the commits".
 
-   | Branch | Piece | Numbers it was given |
-   |---|---|---|
-   | `fairy-moves` | The five Fairy moves, who learns them, TM62 Dazzling Gleam and TM63 Play Rough (changes saves) | |
-   | `boss-moves` | Boss moves after the split; Light Ball | |
-   | `latis` | The TV news and the roaming Lati at the start of the Hoenn return | flags 580-589 |
-   | `small-fixes` | Move category in the Pokédex, no LV. 50 rule in cable battles, closed counters, gift eggs with a full party, Espeon and Umbreon by this game's clock | |
-   | `fast-ship` | The Fast Ship, after the credits | flags 590-604, var 86 |
-   | `jirachi` | The seven wishes | flags 540-579, vars 87-88 |
+   | Branch | State |
+   |---|---|
+   | `merge19` | Holds `fairy-moves`, `small-fixes`, `fast-ship`, `boss-moves`, finished and looked at; the full test run is going |
+   | `merge20` | `merge19` plus `latis`, finished; the next pieces join here |
+   | `jirachi` | The seven wishes (flags 540-579, vars 87-88), running |
+   | `trainer-tower` | The timed challenge (flags 525-539), running |
+   | `evo-level` | Level instead of friendship evolutions, running |
+   | `johto-tower` | Johto's Battle Tower leads to Emerald's (flags 605-614), running |
+   | `mew-moonlight` | Moonlight and Mew's trail (flags 452-470), running |
+   | `qol-2` | Both bikes, fast text, field-move menu, quality-of-life audit (flags 487-492), running |
 
-   **Then:** replace evolving by friendship (question 89), Johto's Battle Tower (flags 605-614), Trainer Tower (flags 525-539), the leftover quality-of-life items, Mew and Moonlight, the writing pass, a list for question 80. Johto's generated flags leave story slots up to about 624.
+   **Then:** the writing pass, question 80 with Sasha ([split_moves.md](split_moves.md)), question 79. Johto's generated flags leave story slots up to about 624.
 6. **How the lead works:** one agent per piece, each in its own worktree and branch, Sonnet at low effort, at most six; rules for them in [agent_rules.md](agent_rules.md). Merge each into a new `mergeN`, build, run its tests, look at the screenshots (`tools/ditto/lead/shots.py <dir> <out.png> <prefix>`), run the full suite, merge into `kanto-first-visit`, update docs, push. Ask Sasha before merging into `main`. **After every batch** run `python3 tools/ditto/lead/agent_cost.py --markdown > docs/ditto/agent_costs.md` and put each agent's cost in its case-study row: Sasha wants costs tracked, the lead's included. If it cannot be measured, tell Sasha.
 7. **Sasha's first real playthrough has to wait** until `fairy-moves` and every other piece that changes the save is merged, and questions 79 and 80 have been discussed. Tell Sasha when it is safe.
 
