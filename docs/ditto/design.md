@@ -156,7 +156,7 @@ One Game Boy Advance game on the Emerald engine covering Hoenn, Kanto, the Sevii
 | Writing | Left to the team: match the originals' tone and voice, make sense on its own, and read as if it had always been part of the games. Sasha need not approve each line. (decided 2026-12-22) |
 | Egg incubator details | Six eggs, hatched by walking. (decided 2026-12-22) |
 | Trainer Tower | Built as FireRed's timed challenge, if it fits. (decided 2026-12-22) |
-| Evolving by friendship | No Pokémon evolves from friendship. This changes Golbat, Chansey, Eevee (Espeon and Umbreon), Pichu, Cleffa, Igglybuff, Togepi and Azurill; what replaces it is question 89. Friendship itself stays for Return, Frustration and the raters. (decided 2026-12-22) |
+| Evolving by friendship | No Pokémon evolves from friendship. This changes Golbat, Chansey, Eevee (Espeon and Umbreon), Pichu, Cleffa, Igglybuff, Togepi and Azurill; they evolve by level instead: Pichu, Cleffa, Igglybuff and Azurill at 15, Togepi at 20, Eevee at 30, Golbat at 36, Chansey at 40 (the lead's numbers, question 89, for Sasha to confirm). Friendship itself stays for Return, Frustration and the raters. (decided 2026-12-22) |
 | Espeon and Umbreon | Whatever replaces friendship, they follow this game's clock: Espeon while it is morning or day (4:00-17:59), Umbreon at night (18:00-3:59). (decided 2026-12-22) |
 | Pokédex, what it shows | Moves only once a Pokémon is caught; types and evolutions once seen. (decided 2026-12-22) |
 | Incubator list | Eggs are numbered, with no hint of what is inside. (decided 2026-12-22) |
