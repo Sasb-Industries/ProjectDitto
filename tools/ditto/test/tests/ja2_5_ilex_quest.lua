@@ -56,8 +56,18 @@ test(function()
     warp(C.MAP_CHARCOAL_KILN, 3, 5)
     wait(30)
     shot("ja2_5_kiln")
+    -- the apprentice wanders a tile either way from (5,3): look for him each time
     local k = ""
-    if talkto(5, 3) then k = ja2Read("ja2_5_kiln_apprentice", 150) end
+    for _ = 1, 6 do
+        for y = 2, 4 do
+            for x = 4, 6 do
+                if ja2Count(C.ITEM_CHARCOAL) == 0 and keObjectAt(x, y) and talkto(x, y) then
+                    k = ja2Read("ja2_5_kiln_apprentice", 150)
+                end
+            end
+        end
+        if ja2Count(C.ITEM_CHARCOAL) > 0 then break end
+    end
     expect(ja2Has(k, "CHARCOAL") or ja2Count(C.ITEM_CHARCOAL) == 1, "apprentice line (got '" .. k:gsub("\n", " / ") .. "')")
     expect(ja2Count(C.ITEM_CHARCOAL) == 1, "the apprentice gave CHARCOAL")
     -- Headbutt TM
