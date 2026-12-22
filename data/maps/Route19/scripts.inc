@@ -1,5 +1,5 @@
-@ Project Ditto: the Team Rocket sea blockade, southern half (new to this game; route.md, "Gates
-@ inside Kanto"; kanto_scripting.md, area 7). Route 19 below Fuchsia opens onto the same sea as
+@ Project Ditto: the Team Rocket sea blockade, southern half (new to this game; route.md,
+@ "Gates inside Kanto"; kanto_scripting.md, area 7). Route 19 below Fuchsia opens onto the same sea as
 @ Route 21, so it is shut the same way as area 1 shut Route 21 South: row y = 12 (the narrowest
 @ line, the sandy beach south of the ledges) has boats on the water at x = 7, 8, 16 and Rocket
 @ grunts on the sand at x = 9-12, 14, 15 (13 is the route sign). All are hidden by

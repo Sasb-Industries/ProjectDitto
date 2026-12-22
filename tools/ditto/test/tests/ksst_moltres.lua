@@ -1,4 +1,4 @@
--- Mt. Ember's summit: the Strength puzzle, one battle at level 57, gone when beaten.
+-- Mt. Ember's summit: the Strength puzzle, one battle at level 55, gone when beaten.
 test(function()
     ksstStart(7)
     clearparty()
@@ -31,7 +31,7 @@ test(function()
     expect(ktrInBattle(), "the battle starts")
     wait(400)
     local sp, lv = ktrEnemy(1)
-    expect(sp == C.SPECIES_MOLTRES and lv == 57, "Moltres at 57 (" .. tostring(sp) .. ", " .. tostring(lv) .. ")")
+    expect(sp == C.SPECIES_MOLTRES and lv == 55, "Moltres at 55 (" .. tostring(sp) .. ", " .. tostring(lv) .. ")")
     shot("ksst_moltres_battle")
     expect(ktrWinBattle(), "won")
     ksstRun("moltres_after", 3)

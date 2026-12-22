@@ -147,6 +147,15 @@
 // 3 the gang can be fought, 4 gone.
 #define VAR_KANTO_SEVII_BIKERS                  (DITTO_VARS_START + 23)
 
+// Fly: the Sevii towns seen (set on map load, src/region_map.c).
+#define FLAG_KANTO_VISITED_ONE_ISLAND       KANTO_STORY_FLAG(411)
+#define FLAG_KANTO_VISITED_TWO_ISLAND       KANTO_STORY_FLAG(412)
+#define FLAG_KANTO_VISITED_THREE_ISLAND     KANTO_STORY_FLAG(413)
+#define FLAG_KANTO_VISITED_FOUR_ISLAND      KANTO_STORY_FLAG(414)
+#define FLAG_KANTO_VISITED_FIVE_ISLAND      KANTO_STORY_FLAG(415)
+#define FLAG_KANTO_VISITED_SIX_ISLAND       KANTO_STORY_FLAG(416)
+#define FLAG_KANTO_VISITED_SEVEN_ISLAND     KANTO_STORY_FLAG(417)
+
 // Saved vars, from the 64 at DITTO_VARS_START. Kanto's hand scripts own the first 32.
 // ---- Shared (0-3) ----
 #define VAR_KANTO_STARTER                       (DITTO_VARS_START + 0)  // 0 none, 1 Bulbasaur, 2 Squirtle, 3 Charmander

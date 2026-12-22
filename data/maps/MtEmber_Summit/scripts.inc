@@ -11,12 +11,12 @@ MtEmber_Summit_EventScript_ShowMoltres::
 	clearflag FLAG_KANTO_HIDE_MOLTRES
 	return
 
-@ Project Ditto: Moltres at FireRed's 50 or the area band's top + 5, whichever is higher: 57. Gone once
+@ Project Ditto: Moltres at FireRed's 50 or the area band's top + 5, whichever is higher, rounded to a multiple of 5 (decided): 55. Gone once
 @ beaten or caught; run from, it is back the next time.
 MtEmber_Summit_EventScript_Moltres::
 	lock
 	faceplayer
-	seteventmon SPECIES_MOLTRES, 57
+	seteventmon SPECIES_MOLTRES, 55
 	waitse
 	playmoncry SPECIES_MOLTRES, CRY_MODE_ENCOUNTER
 	message MtEmber_Summit_Text_Gyaoo
