@@ -450,6 +450,16 @@
 	.byte \battler
 	.endm
 
+	@ Project Ditto: the category (MOVE_CATEGORY_*) of the move in the result.
+	.macro get_move_category_from_result
+	.byte 0x52
+	.endm
+
+	@ Project Ditto: MOVE_CATEGORY_PHYSICAL or _SPECIAL, whichever the target leans to.
+	.macro get_target_lean
+	.byte 0x53
+	.endm
+
 	.macro get_move_type_from_result
 	.byte 0x4e
 	.endm
