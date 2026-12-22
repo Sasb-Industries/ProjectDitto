@@ -26,14 +26,14 @@ Other files to read before working:
 Sasha's usage was running out, so the running work was closed out. How to go on:
 
 1. `git worktree list` and `git log --oneline -3 <branch>` for each branch below; look for uncommitted work in a worktree before removing it. Agents from the old session no longer run.
-2. **`kanto-first-visit` is ahead of `main`**: it has `merge19`, `merge20`, `merge21` and `engine-review-2`. Ask Sasha before merging into `main`. `retile-johto` and `retile` stay set aside on purpose.
+2. **`kanto-first-visit` is ahead of `main`**: it has `merge19`, `merge20`, `merge21`, `engine-review-2` and `ride-checks`. Ask Sasha before merging into `main`. `retile-johto` and `retile` stay set aside on purpose.
 3. **`merge19`** is merged into `kanto-first-visit` (2026-12-22): Fairy moves, smaller fixes, the Fast Ship, boss moves. 484 of 486 passed; the other two looked for the Day-Care at an old place in the save, were fixed and pass.
 4. **`merge20`** is merged too (2026-12-22), 520 of 523; the other three were test faults (two expected the Trainer Tower shut), fixed and passing: Latios and Latias, Jirachi, evolution by level, both bikes and other conveniences, Johto's Battle Tower, Trainer Tower, Moonlight and Mew, four reworded lines. All looked at on screen.
 5. **`merge21`** is merged too (2026-12-22): Fuchsia's Safari Game, `make release` and bigger bag pockets, learnsets and trainer moves checked, the story lines between the regions ([story_thread.md](story_thread.md)). 554 of 557 passed; the other three were test faults, fixed and passing. The two-console link tests pass too.
 
    Then `engine-review-2` (2026-12-22, 564 of 564 passed), which holds `loose-ends` and two reads of our own engine code: SHUCKIE can no longer be handed back as the only usable Pokémon, a HEAVY BALL no longer divides by zero, a clock set back no longer freezes daily events and berries, the MAGIKARP record is in, and lines this game had made untrue are corrected. Only NavelRock still has a placeholder marker.
 
-   Running: `ride-checks`, which plays saves and blackouts in the middle of ferry, train and ship rides, and clears the last phone and wireless lines in Goldenrod.
+   Then `ride-checks` (2026-12-22, 572 of 572): saves and blackouts around the Fast Ship, the Sevii ferry, the railway and the S.S. Tidal, played; no game fault found. No agent is running, and nothing is left that does not need Sasha.
 
 6. **How the lead works:** one agent per piece, each in its own worktree and branch, Sonnet at low effort, at most six; rules for them in [agent_rules.md](agent_rules.md). Merge each into a new `mergeN`, build, run its tests, look at the screenshots (`tools/ditto/lead/shots.py <dir> <out.png> <prefix>`), run the full suite, merge into `kanto-first-visit`, update docs, push. Ask Sasha before merging into `main`. **After every batch** run `python3 tools/ditto/lead/agent_cost.py --markdown > docs/ditto/agent_costs.md` and put each agent's cost in its case-study row: Sasha wants costs tracked, the lead's included. If it cannot be measured, tell Sasha.
 7. **Sasha's first real playthrough** waits only for questions 79 and 80. Before it starts: merge what those decide, run the full suite, `make release`, `run_release.py`, and take the save snapshot (`check_save_layout.py --update`). From then on [save_compat.md](save_compat.md) applies. Tell Sasha when it is safe.
@@ -51,9 +51,7 @@ What stands between here and Sasha's first real playthrough: questions 79 (Navel
 - FireRed's Vs. Seeker and Fame Checker, and the link minigames, are left out on purpose.
 - Levels in all three regions, and most boss teams, are first drafts to be judged by playing. `check_level_curve.py` only estimates.
 - Elm's first starter is lost if the party and all 16 boxes are full (left alone: practically unreachable).
-- By reading, not played: after leaving the Fast Ship, a blackout before entering a Pokémon Center wakes the player aboard, with the exit open.
-- The engine review only read, and did not play, saves and blackouts in the middle of a ferry, train or ship ride; main_menu.c and intro.c were not reviewed.
-- Goldenrod's mobile-office people still mention phones and wireless.
+- Not played: the S.S. Tidal from Lilycove to Slateport with a save or blackout on the way, and a blackout after a railway ride. main_menu.c and intro.c were not reviewed.
 
 A player's build is `make release`: it leaves out the ROUTE TESTER in Littleroot Town and the test hooks.
 
