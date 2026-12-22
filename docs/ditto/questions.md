@@ -18,5 +18,7 @@ The 28 questions listed on 2026-12-21 are answered; the answers are in design.md
 41. Late Hoenn's levels are a first draft: Winona 84, Tate and Liza 86, Juan 88, the Elite Four 87–89, Wallace 90. Deep Sea Scale on 5% of wild Clamperl (Tooth more often). OK?
 42. Deoxys is level 80 and both Lati are 90. Deoxys, once knocked out, comes back only after the Hoenn League, like the other legendaries. OK?
 43. Jirachi's seven wishes, a draft to edit. Quest-giver: an old stargazer in Rustboro. Nothing is used up and nothing can be missed. (1) Route 104's flower shop owner: show a Bellossom. (2) A treehouse child in Fortree: show a Swablu. (3) Mr. Fuji in Lavender: bring a Pokémon that is very fond of you. (4) Pewter's museum scientist: show a revived fossil. (5) DJ Mary in Goldenrod: lead with a Pokémon that knows Sing. (6) A Kimono Girl in Ecruteak: beat her in a rematch. (7) The stargazer's twin in Mossdeep: show Lunatone and Solrock.
+44. SILVER's egg is handed over in the Dragon's Den, where he is only on Tuesdays and Thursdays, after your last battle with him (Goldenrod Underground). Is that good, or should he have one more battle later? Pick: keep it.
+45. Birch's last starter is level 5, like the first, though it comes after the Hoenn League. Pick: keep level 5. (His old reward for a full Hoenn Pokédex, a Johto starter, is gone, because Johto gives all three now.)
 
 **To read, not a yes or no:** every new line of dialogue is marked `NEW LINE for Sasha's review` in the map scripts and item descriptions.
