@@ -132,7 +132,8 @@ DittoTower_EventScript_SingleBattle:
 	ttower TTOWER_SPEECH
 	msgbox gStringVar4
 	closemessage
-	ttower TTOWER_BATTLE
+	setvar VAR_0x8004, TTOWER_BATTLE
+	special DittoTrainerTower
 	waitstate
 	goto_if_ne VAR_RESULT, B_OUTCOME_WON, DittoTower_EventScript_Lost
 	ttower TTOWER_CLEARED_FLOOR
@@ -174,7 +175,8 @@ DittoTower_EventScript_DoubleBattle:
 	ttower TTOWER_SPEECH
 	msgbox gStringVar4
 	closemessage
-	ttower TTOWER_BATTLE
+	setvar VAR_0x8004, TTOWER_BATTLE
+	special DittoTrainerTower
 	waitstate
 	goto_if_ne VAR_RESULT, B_OUTCOME_WON, DittoTower_EventScript_Lost
 	applymovement LOCALID_TOWER_TRAINER_DOUBLES2, DittoTower_Movement_Doubles2Aside
@@ -235,7 +237,8 @@ DittoTower_EventScript_KnockoutBattle:
 	ttower TTOWER_SPEECH
 	msgbox gStringVar4
 	closemessage
-	ttower TTOWER_BATTLE
+	setvar VAR_0x8004, TTOWER_BATTLE
+	special DittoTrainerTower
 	waitstate
 	goto_if_ne VAR_RESULT, B_OUTCOME_WON, DittoTower_EventScript_Lost
 	return
