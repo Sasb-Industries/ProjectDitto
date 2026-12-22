@@ -161,6 +161,30 @@ ViridianCity_Text_GoShoppingInPewterOccasionally:
 	.string "I have to take the winding trail in\n"
 	.string "VIRIDIAN FOREST when I go.$"
 
+@ Project Ditto: FireRed's one-time Dream Eater tutor (Emerald's tutor system, as Kanto's other tutors).
+ViridianCity_EventScript_DreamEaterTutor::
+	lock
+	faceplayer
+	goto_if_set FLAG_KANTO_TUTOR_DREAM_EATER, ViridianCity_EventScript_DreamEaterTutor_Taught
+	msgbox DittoKanto_Tutor_Text_DreamEaterTeach, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, ViridianCity_EventScript_DreamEaterTutor_Declined
+	call MoveTutor_EventScript_CanOnlyBeLearnedOnce
+	goto_if_eq VAR_RESULT, NO, ViridianCity_EventScript_DreamEaterTutor_Declined
+	msgbox DittoKanto_Tutor_Text_DreamEaterWhichMon, MSGBOX_DEFAULT
+	setvar VAR_0x8005, TUTOR_MOVE_DREAM_EATER
+	call MoveTutor_EventScript_OpenPartyMenu
+	goto_if_eq VAR_RESULT, 0, ViridianCity_EventScript_DreamEaterTutor_Declined
+	setflag FLAG_KANTO_TUTOR_DREAM_EATER
+ViridianCity_EventScript_DreamEaterTutor_Taught::
+	msgbox DittoKanto_Tutor_Text_DreamEaterTaught, MSGBOX_DEFAULT
+	release
+	end
+
+ViridianCity_EventScript_DreamEaterTutor_Declined::
+	msgbox DittoKanto_Tutor_Text_DreamEaterDeclined, MSGBOX_DEFAULT
+	release
+	end
+
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for ViridianCity, translated by tools/ditto/import_frlg_events.py.
 @ FireRed map scripts not ported (story state): MAP_SCRIPT_ON_TRANSITION ViridianCity_OnTransition
@@ -168,11 +192,6 @@ ViridianCity_Text_GoShoppingInPewterOccasionally:
 @ FireRed trigger not placed: (36, 11) VAR_MAP_SCENE_VIRIDIAN_CITY_GYM_DOOR == 0 -> ViridianCity_EventScript_GymDoorLocked
 @ FireRed trigger not placed: (20, 8) VAR_MAP_SCENE_VIRIDIAN_CITY_OLD_MAN == 1 -> ViridianCity_EventScript_TutorialTriggerLeft
 @ FireRed trigger not placed: (22, 8) VAR_MAP_SCENE_VIRIDIAN_CITY_OLD_MAN == 1 -> ViridianCity_EventScript_TutorialTriggerRight
-
-@ Project Ditto placeholder: needs hand script (move tutor: special ChooseMonForMoveTutor; FireRed ViridianCity_EventScript_DreamEaterTutor)
-ViridianCity_EventScript_DreamEaterTutor::
-	msgbox ViridianCity_Text_DreamEaterTeach_Placeholder, MSGBOX_NPC
-	end
 
 ViridianCity_EventScript_Boy::
 	msgbox ViridianCity_Text_CanCarryMonsAnywhere, MSGBOX_NPC
@@ -201,10 +220,6 @@ ViridianCity_EventScript_CitySign::
 ViridianCity_EventScript_GymDoor::
 	msgbox ViridianCity_Text_GymDoorsAreLocked, MSGBOX_SIGN
 	end
-
-ViridianCity_Text_DreamEaterTeach_Placeholder:
-	.string "Yawn!\n"
-	.string "I must have dozed off in the sun.$"
 
 ViridianCity_Text_CanCarryMonsAnywhere:
 	.string "Those POKé BALLS at your waist!\n"

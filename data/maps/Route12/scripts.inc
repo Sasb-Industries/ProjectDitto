@@ -27,7 +27,7 @@ Route12_EventScript_Snorlax::
 	waitfanfare
 	msgbox Route12_Text_SnorlaxWokeUp
 	closemessage
-	setwildbattle SPECIES_SNORLAX, 44  @ top of the koga stage's wild band (kanto_levels.py), the brief's rule for static Pokémon
+	setwildbattle SPECIES_SNORLAX, 45  @ the koga stage's wild level (kanto_levels.py), rounded to a multiple of 5 (Sasha, 2026-12-21)
 	waitse
 	playmoncry SPECIES_SNORLAX, CRY_MODE_ENCOUNTER
 	delay 40

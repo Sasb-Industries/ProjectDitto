@@ -1,5 +1,5 @@
 -- Snorlax on Routes 12 and 16: asleep and unmoving without the POKe FLUTE, wakes (after a
--- YES) with it, fights as a Lv 44 wild Pokemon (top of the koga stage's wild band), and is gone for good once beaten.
+-- YES) with it, fights as a Lv 45 wild Pokemon, and is gone for good once beaten.
 local SNORLAXES = {
     -- name, map, snorlax x, y, hide flag, tile to stand on, key that faces Snorlax
     {"route12", C.MAP_ROUTE12, 14, 70, C.FLAG_KANTO_HIDE_ROUTE_12_SNORLAX, 14, 69, KEY.DOWN},
@@ -45,7 +45,7 @@ test(function()
         end
         expect(began, name .. ": a wild battle began")
         local sp, lvl = ktrEnemy(1)
-        expect(sp == C.SPECIES_SNORLAX and lvl == 44, name .. ": it is Snorlax at Lv 44 (" .. tostring(sp) .. " Lv" .. tostring(lvl) .. ")")
+        expect(sp == C.SPECIES_SNORLAX and lvl == 45, name .. ": it is Snorlax at Lv 45 (" .. tostring(sp) .. " Lv" .. tostring(lvl) .. ")")
         expect(ktrWinBattle(600), name .. ": won the battle")
         shot("ka5_" .. name .. "_after")
         wait(60)
