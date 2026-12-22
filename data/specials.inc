@@ -557,6 +557,12 @@ gSpecials::
 	def_special StartMarowakBattle, waitstate=1 @ Project Ditto: FireRed's Marowak ghost
 	def_special DittoForcePlayerToStartSurfing @ Project Ditto: Seafoam Islands currents
 	def_special DittoCurrentDumpsPlayerOnLand
+	def_special DittoMakeScriptedWildMonShiny @ Project Ditto: Lake of Rage's Red Gyarados is always shiny
+	def_special DittoCheckMagikarpLength @ Project Ditto: Lake of Rage's Magikarp length rater
+	def_special DittoBufferMagikarpRecord
+	def_special DittoPartyHasMagikarp
+	def_special DittoTakeAllMoney
+	def_special DittoMakeScriptedWildMonSelfDestruct
 	def_special DittoGiveManiaShuckle @ Project Ditto: area 5, Mania's Shuckle
 	def_special DittoManiaCheckShuckle
 	def_special DittoPhotoStudio, waitstate=1 @ Project Ditto: area 5, Cianwood Photo Studio

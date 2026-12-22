@@ -1,0 +1,42 @@
+-- Rocket base B3F: Lance gets the passwords on arrival, the Murkrow and both tail grunts teach them, the
+-- office door opens only with both, the rival shoves past (no battle), then the executive fight.
+test(function()
+    newgame()
+    kjtBeatAll()
+    ja6Army()
+    setvar(C.VAR_JOHTO_A6_B2F_SCENE, 3)
+    warp(C.MAP_TEAM_ROCKET_BASE_B3F, 4, 3)
+    -- Lance gets the password
+    ja6Mash(70)
+    shot("ja6_b3f_lance")
+    expect(var(C.VAR_JOHTO_A6_B3F_SCENE) == 1, "Lance's scene ran and the rival scene is next")
+    expect(flag(C.FLAG_JOHTO_HIDE_TEAM_ROCKET_BASE_B3F_LANCE_PASSWORDS), "Lance is gone from the east room")
+    -- the locked door
+    warp(C.MAP_TEAM_ROCKET_BASE_B3F, 10, 10)
+    face(KEY.UP)
+    hold(KEY.A, 4); wait(60); ja6Mash(2); dismiss()
+    shot("ja6_b3f_locked")
+    expect(not flag(C.FLAG_JOHTO_A6_OFFICE_DOOR_OPEN), "door stays shut without the passwords")
+    -- the Murkrow and tail grunts teach them
+    setflag(C.FLAG_JOHTO_A6_LEARNED_SLOWPOKETAIL)
+    face(KEY.UP)
+    hold(KEY.A, 4); wait(60); ja6Mash(2); dismiss()
+    expect(not flag(C.FLAG_JOHTO_A6_OFFICE_DOOR_OPEN), "one password is not enough")
+    setflag(C.FLAG_JOHTO_A6_LEARNED_RATICATE_TAIL)
+    hold(KEY.A, 4); wait(60); ja6Mash(4); dismiss()
+    wait(60); shot("ja6_b3f_door_open")
+    expect(flag(C.FLAG_JOHTO_A6_OFFICE_DOOR_OPEN), "both passwords open the door")
+    -- the rival, at (8,10): walk in from the east
+    warp(C.MAP_TEAM_ROCKET_BASE_B3F, 9, 10)
+    emu:setKeys(KEY.LEFT); wait(50); emu:setKeys(0)
+    ja6Mash(90)
+    shot("ja6_b3f_rival")
+    expect(var(C.VAR_JOHTO_A6_B3F_SCENE) == 2, "the rival scene ran, with no battle")
+    -- the executive
+    warp(C.MAP_TEAM_ROCKET_BASE_B3F, 10, 10)
+    emu:setKeys(KEY.UP); wait(60); emu:setKeys(0)
+    local b = ja6Mash(260)
+    shot("ja6_b3f_after_boss")
+    expect(b == 1, "one battle, the executive (" .. b .. ")")
+    expect(var(C.VAR_JOHTO_A6_B3F_SCENE) == 3, "the executive has retreated")
+end)

@@ -123,7 +123,278 @@
       "dest_warp_id": "2"
     }
   ],
-  "coord_events": [],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 24,
+      "y": 2,
+      "elevation": 0,
+      "var": "VAR_JOHTO_A6_B1F_SCENE",
+      "var_value": "0",
+      "script": "TeamRocketBaseB1F_SecurityCamera1a"
+    },
+    {
+      "type": "trigger",
+      "x": 24,
+      "y": 3,
+      "elevation": 0,
+      "var": "VAR_JOHTO_A6_B1F_SCENE",
+      "var_value": "0",
+      "script": "TeamRocketBaseB1F_SecurityCamera1b"
+    },
+    {
+      "type": "trigger",
+      "x": 6,
+      "y": 2,
+      "elevation": 0,
+      "var": "VAR_JOHTO_A6_B1F_SCENE",
+      "var_value": "0",
+      "script": "TeamRocketBaseB1F_SecurityCamera2a"
+    },
+    {
+      "type": "trigger",
+      "x": 6,
+      "y": 3,
+      "elevation": 0,
+      "var": "VAR_JOHTO_A6_B1F_SCENE",
+      "var_value": "0",
+      "script": "TeamRocketBaseB1F_SecurityCamera2b"
+    },
+    {
+      "type": "trigger",
+      "x": 24,
+      "y": 6,
+      "elevation": 0,
+      "var": "VAR_JOHTO_A6_B1F_SCENE",
+      "var_value": "0",
+      "script": "TeamRocketBaseB1F_SecurityCamera3a"
+    },
+    {
+      "type": "trigger",
+      "x": 24,
+      "y": 7,
+      "elevation": 0,
+      "var": "VAR_JOHTO_A6_B1F_SCENE",
+      "var_value": "0",
+      "script": "TeamRocketBaseB1F_SecurityCamera3b"
+    },
+    {
+      "type": "trigger",
+      "x": 22,
+      "y": 16,
+      "elevation": 0,
+      "var": "VAR_JOHTO_A6_B1F_SCENE",
+      "var_value": "0",
+      "script": "TeamRocketBaseB1F_SecurityCamera4"
+    },
+    {
+      "type": "trigger",
+      "x": 8,
+      "y": 16,
+      "elevation": 0,
+      "var": "VAR_JOHTO_A6_B1F_SCENE",
+      "var_value": "0",
+      "script": "TeamRocketBaseB1F_SecurityCamera5"
+    },
+    {
+      "type": "trigger",
+      "x": 2,
+      "y": 7,
+      "elevation": 0,
+      "var": "VAR_JOHTO_A6_B1F_SCENE",
+      "var_value": "0",
+      "script": "TeamRocketBaseB1F_ExplodingTrap1"
+    },
+    {
+      "type": "trigger",
+      "x": 3,
+      "y": 7,
+      "elevation": 0,
+      "var": "VAR_JOHTO_A6_B1F_SCENE",
+      "var_value": "0",
+      "script": "TeamRocketBaseB1F_ExplodingTrap2"
+    },
+    {
+      "type": "trigger",
+      "x": 4,
+      "y": 7,
+      "elevation": 0,
+      "var": "VAR_JOHTO_A6_B1F_SCENE",
+      "var_value": "0",
+      "script": "TeamRocketBaseB1F_ExplodingTrap3"
+    },
+    {
+      "type": "trigger",
+      "x": 1,
+      "y": 8,
+      "elevation": 0,
+      "var": "VAR_JOHTO_A6_B1F_SCENE",
+      "var_value": "0",
+      "script": "TeamRocketBaseB1F_ExplodingTrap4"
+    },
+    {
+      "type": "trigger",
+      "x": 3,
+      "y": 8,
+      "elevation": 0,
+      "var": "VAR_JOHTO_A6_B1F_SCENE",
+      "var_value": "0",
+      "script": "TeamRocketBaseB1F_ExplodingTrap5"
+    },
+    {
+      "type": "trigger",
+      "x": 5,
+      "y": 8,
+      "elevation": 0,
+      "var": "VAR_JOHTO_A6_B1F_SCENE",
+      "var_value": "0",
+      "script": "TeamRocketBaseB1F_ExplodingTrap6"
+    },
+    {
+      "type": "trigger",
+      "x": 3,
+      "y": 9,
+      "elevation": 0,
+      "var": "VAR_JOHTO_A6_B1F_SCENE",
+      "var_value": "0",
+      "script": "TeamRocketBaseB1F_ExplodingTrap7"
+    },
+    {
+      "type": "trigger",
+      "x": 4,
+      "y": 9,
+      "elevation": 0,
+      "var": "VAR_JOHTO_A6_B1F_SCENE",
+      "var_value": "0",
+      "script": "TeamRocketBaseB1F_ExplodingTrap8"
+    },
+    {
+      "type": "trigger",
+      "x": 1,
+      "y": 10,
+      "elevation": 0,
+      "var": "VAR_JOHTO_A6_B1F_SCENE",
+      "var_value": "0",
+      "script": "TeamRocketBaseB1F_ExplodingTrap9"
+    },
+    {
+      "type": "trigger",
+      "x": 2,
+      "y": 10,
+      "elevation": 0,
+      "var": "VAR_JOHTO_A6_B1F_SCENE",
+      "var_value": "0",
+      "script": "TeamRocketBaseB1F_ExplodingTrap10"
+    },
+    {
+      "type": "trigger",
+      "x": 3,
+      "y": 10,
+      "elevation": 0,
+      "var": "VAR_JOHTO_A6_B1F_SCENE",
+      "var_value": "0",
+      "script": "TeamRocketBaseB1F_ExplodingTrap11"
+    },
+    {
+      "type": "trigger",
+      "x": 5,
+      "y": 10,
+      "elevation": 0,
+      "var": "VAR_JOHTO_A6_B1F_SCENE",
+      "var_value": "0",
+      "script": "TeamRocketBaseB1F_ExplodingTrap12"
+    },
+    {
+      "type": "trigger",
+      "x": 2,
+      "y": 11,
+      "elevation": 0,
+      "var": "VAR_JOHTO_A6_B1F_SCENE",
+      "var_value": "0",
+      "script": "TeamRocketBaseB1F_ExplodingTrap13"
+    },
+    {
+      "type": "trigger",
+      "x": 4,
+      "y": 11,
+      "elevation": 0,
+      "var": "VAR_JOHTO_A6_B1F_SCENE",
+      "var_value": "0",
+      "script": "TeamRocketBaseB1F_ExplodingTrap14"
+    },
+    {
+      "type": "trigger",
+      "x": 1,
+      "y": 12,
+      "elevation": 0,
+      "var": "VAR_JOHTO_A6_B1F_SCENE",
+      "var_value": "0",
+      "script": "TeamRocketBaseB1F_ExplodingTrap15"
+    },
+    {
+      "type": "trigger",
+      "x": 2,
+      "y": 12,
+      "elevation": 0,
+      "var": "VAR_JOHTO_A6_B1F_SCENE",
+      "var_value": "0",
+      "script": "TeamRocketBaseB1F_ExplodingTrap16"
+    },
+    {
+      "type": "trigger",
+      "x": 4,
+      "y": 12,
+      "elevation": 0,
+      "var": "VAR_JOHTO_A6_B1F_SCENE",
+      "var_value": "0",
+      "script": "TeamRocketBaseB1F_ExplodingTrap17"
+    },
+    {
+      "type": "trigger",
+      "x": 5,
+      "y": 12,
+      "elevation": 0,
+      "var": "VAR_JOHTO_A6_B1F_SCENE",
+      "var_value": "0",
+      "script": "TeamRocketBaseB1F_ExplodingTrap18"
+    },
+    {
+      "type": "trigger",
+      "x": 1,
+      "y": 13,
+      "elevation": 0,
+      "var": "VAR_JOHTO_A6_B1F_SCENE",
+      "var_value": "0",
+      "script": "TeamRocketBaseB1F_ExplodingTrap19"
+    },
+    {
+      "type": "trigger",
+      "x": 3,
+      "y": 13,
+      "elevation": 0,
+      "var": "VAR_JOHTO_A6_B1F_SCENE",
+      "var_value": "0",
+      "script": "TeamRocketBaseB1F_ExplodingTrap20"
+    },
+    {
+      "type": "trigger",
+      "x": 4,
+      "y": 13,
+      "elevation": 0,
+      "var": "VAR_JOHTO_A6_B1F_SCENE",
+      "var_value": "0",
+      "script": "TeamRocketBaseB1F_ExplodingTrap21"
+    },
+    {
+      "type": "trigger",
+      "x": 5,
+      "y": 13,
+      "elevation": 0,
+      "var": "VAR_JOHTO_A6_B1F_SCENE",
+      "var_value": "0",
+      "script": "TeamRocketBaseB1F_ExplodingTrap22"
+    }
+  ],
   "bg_events": [
     {
       "type": "sign",
