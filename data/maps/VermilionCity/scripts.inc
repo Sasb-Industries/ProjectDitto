@@ -166,28 +166,16 @@ VermilionCity_EventScript_OaksAide::
 
 @ Project Ditto: the S.S. AQUA ties up where the S.S. ANNE did (FireRed's harbour; Crystal's Kanto port
 @ is not imported). Once the HOENN LEAGUE is beaten and the S.S. ANNE has gone, the pier's sailor offers
-@ it before the SEAGALLOP. It sails Wednesdays and Sundays, after its first voyage from OLIVINE.
+@ it before the SEAGALLOP. It is offered only on Wednesdays and Sundays, after its first voyage from OLIVINE.
 @ Returns if the player does not board.
 VermilionCity_EventScript_FastShip::
 	goto_if_ne VAR_KANTO_STORY_VERMILION_SCENE, 3, VermilionCity_EventScript_NoFastShip
 	goto_if_set FLAG_TEMP_1A, VermilionCity_EventScript_NoFastShip
-	goto_if_unset FLAG_JOHTO_SHIP_FIRST_TIME, VermilionCity_EventScript_MaidenVoyage
+	goto_if_unset FLAG_JOHTO_SHIP_FIRST_TIME, VermilionCity_EventScript_NoFastShip
 	getweekday
 	switch VAR_RESULT
 	case WEEKDAY_WEDNESDAY, VermilionCity_EventScript_AskFastShip
 	case WEEKDAY_SUNDAY, VermilionCity_EventScript_AskFastShip
-	case WEEKDAY_MONDAY, VermilionCity_EventScript_NextWednesday
-	case WEEKDAY_TUESDAY, VermilionCity_EventScript_NextWednesday
-	msgbox VermilionCity_Text_VermilionPortSailSundayText
-	return
-
-VermilionCity_EventScript_NextWednesday::
-	msgbox VermilionCity_Text_VermilionPortSailWednesdayText
-	return
-
-VermilionCity_EventScript_MaidenVoyage::
-	@ Project Ditto: NEW LINE for Sasha's review
-	msgbox VermilionCity_Text_DittoMaidenVoyage
 VermilionCity_EventScript_NoFastShip::
 	return
 
@@ -226,8 +214,8 @@ VermilionCity_EventScript_FastShipComeAgain::
 VermilionCity_EventScript_LeaveFastShip::
 	lockall
 	setvar VAR_JOHTO_SHIP_SCENE, 0
-	setflag FLAG_JOHTO_HIDE_FAST_SHIP_CABINS_SE_SSE_CAPTAINS_CABIN_TWIN_1
-	setflag FLAG_JOHTO_HIDE_FAST_SHIP_CABINS_SE_SSE_GENTLEMAN
+	@ the girl and her grandfather stay aboard until the METAL COAT has been handed over
+	call_if_set FLAG_JOHTO_SHIP_GOT_METAL_COAT, VermilionCity_EventScript_GrandpaGoesAshore
 	setflag FLAG_JOHTO_HIDE_FAST_SHIP_PASSENGERS_FIRST_TRIP
 	clearflag FLAG_JOHTO_HIDE_OLIVINE_PORT_PASSAGE_POKEFAN_M
 	setflag FLAG_JOHTO_SHIP_FIRST_TIME
@@ -251,12 +239,6 @@ VermilionCity_Text_VermilionPortDepartingText:
 
 VermilionCity_Text_VermilionPortComeAgainText:
 	.string "We hope to see you again!$"
-
-VermilionCity_Text_VermilionPortSailWednesdayText:
-	.string "The FAST SHIP will sail on Wednesday.$"
-
-VermilionCity_Text_VermilionPortSailSundayText:
-	.string "The FAST SHIP will sail next Sunday.$"
 
 VermilionCity_Text_DidYouSeeSSAnneInHarbor:
 	.string "Did you see the S.S. ANNE moored\n"
@@ -304,6 +286,39 @@ VermilionCity_Text_Route2AideHasPackageForYou:
 	.string "If you're in the ROUTE 2 area,\n"
 	.string "please look for him.$"
 
+VermilionCity_EventScript_GrandpaGoesAshore::
+	setflag FLAG_JOHTO_HIDE_FAST_SHIP_CABINS_SE_SSE_CAPTAINS_CABIN_TWIN_1
+	setflag FLAG_JOHTO_HIDE_FAST_SHIP_CABINS_SE_SSE_GENTLEMAN
+	return
+
+@ The sailor strolling the harbour: once the S.S. AQUA calls here, he gives her sailing days.
+VermilionCity_EventScript_Sailor::
+	lock
+	faceplayer
+	goto_if_set FLAG_SYS_GAME_CLEAR, VermilionCity_EventScript_SailorFastShip
+	msgbox VermilionCity_Text_DittoSSAnneOnceAYear
+	release
+	end
+
+VermilionCity_EventScript_SailorFastShip::
+	@ Project Ditto: NEW LINE for Sasha's review
+	msgbox VermilionCity_Text_DittoSailingDays
+	goto_if_set FLAG_JOHTO_SHIP_FIRST_TIME, VermilionCity_EventScript_SailorDone
+	@ Project Ditto: NEW LINE for Sasha's review
+	msgbox VermilionCity_Text_DittoMaidenVoyage
+VermilionCity_EventScript_SailorDone::
+	release
+	end
+
+VermilionCity_Text_DittoSSAnneOnceAYear:
+	.string "The S.S. ANNE is a famous luxury\n"
+	.string "cruise ship.\p"
+	.string "It visits VERMILION once a year.$"
+
+VermilionCity_Text_DittoSailingDays:
+	.string "The FAST SHIP S.S.AQUA sails for\n"
+	.string "OLIVINE on Wednesdays and Sundays.$"
+
 @ Project Ditto: the gym waits for the S.S. ANNE. A guard stands in front of the door at (14,26), the
 @ only way in (the cut tree and the Surf inlet are bypassed by standing here), until the captain has been
 @ helped (FLAG_KANTO_GOT_HM01 hides him). FireRed's Cut arrives from the ship, so its gym waits the same way.
@@ -344,10 +359,6 @@ VermilionCity_EventScript_Machop::
 	release
 	end
 
-VermilionCity_EventScript_Sailor::
-	msgbox VermilionCity_Text_SSAnneVisitsOnceAYear, MSGBOX_NPC
-	end
-
 VermilionCity_EventScript_CitySign::
 	msgbox VermilionCity_Text_CitySign, MSGBOX_SIGN
 	end
@@ -386,11 +397,6 @@ VermilionCity_Text_Machop:
 
 VermilionCity_Text_MachopStompingLandFlat:
 	.string "A MACHOP is stomping the land flat.$"
-
-VermilionCity_Text_SSAnneVisitsOnceAYear:
-	.string "The S.S. ANNE is a famous luxury\n"
-	.string "cruise ship.\p"
-	.string "It visits VERMILION once a year.$"
 
 VermilionCity_Text_CitySign:
 	.string "VERMILION CITY\n"

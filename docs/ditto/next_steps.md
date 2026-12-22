@@ -42,7 +42,7 @@ Not started. The rows in design.md and route.md are the specification.
 
 ## The Fast Ship (done, branch `fast-ship`)
 
-S.S. AQUA sails once the Hoenn league is beaten (`FLAG_SYS_GAME_CLEAR`): Olivine Mondays and Fridays, Vermilion Wednesdays and Sundays, the first voyage from Olivine on any day. Vermilion's side is the pier's ferry sailor (FireRed's harbour, the S.S. Anne gone), who offers it before the Seagallop. No S.S. Ticket. Johto flags 590-596, var 86; `HEAL_LOCATION_DITTO_FAST_SHIP`; tests `kship_*`; all three reach checkers know it.
+S.S. AQUA sails once the Hoenn league is beaten (`FLAG_SYS_GAME_CLEAR`): Olivine Mondays and Fridays, Vermilion Wednesdays and Sundays, the first voyage from Olivine on any day. Vermilion's side is the pier's ferry sailor (FireRed's harbour, the S.S. Anne gone), who offers it before the Seagallop on its sailing days only; a sailor strolling the harbour gives the days. The grandfather stays aboard until the METAL COAT is handed over. No S.S. Ticket. Johto flags 590-596, var 86; `HEAL_LOCATION_DITTO_FAST_SHIP`; tests `kship_*`; all three reach checkers know it.
 
 ## Link cable
 
