@@ -25,7 +25,7 @@ test(function()
     for _ = 1, 11 do press(KEY.RIGHT, 1, 6) end -- ... GRASS
     shot("kdex_chart_fire_grass")
     local p = emu:read32(sym("sDexData"))
-    local a, d = emu:read8(p + 427), emu:read8(p + 428)
+    local a, d = emu:read8(p + 334), emu:read8(p + 335)
     expect(a == 9 and d == 11, "every press moved the cursor: " .. a .. "," .. d)
     press(KEY.B, 1, 150)
     expect(kdexState() == nil, "B leaves the chart")

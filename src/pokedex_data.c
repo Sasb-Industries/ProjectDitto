@@ -71,13 +71,13 @@ struct DexData
     u16 count;
     u16 moves[MAX_MOVES_LISTED];
     u16 keys[MAX_MOVES_LISTED]; // the level, or the TM/HM index
+    u8 chartAttack;
+    u8 chartDefend;
     u8 familyCount;
     struct FamilyMember family[MAX_FAMILY];
     u8 iconIds[MAX_FAMILY];
     u8 typeCount;
     u8 types[NUMBER_OF_MON_TYPES];
-    u8 chartAttack;
-    u8 chartDefend;
     MainCallback vblank;
     u8 tilemap[BG_SCREEN_SIZE];
     u8 text[128];
