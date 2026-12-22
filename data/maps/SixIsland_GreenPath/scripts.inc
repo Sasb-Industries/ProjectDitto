@@ -1,2 +1,40 @@
+@ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
+@ FireRed's events for SixIsland_GreenPath, translated by tools/ditto/import_frlg_events.py.
+
 SixIsland_GreenPath_MapScripts::
 	.byte 0
+
+SixIsland_GreenPath_EventScript_Jaclyn::
+	trainerbattle_single TRAINER_KANTO_PSYCHIC_JACLYN, SixIsland_GreenPath_Text_JaclynIntro, SixIsland_GreenPath_Text_JaclynDefeat
+	msgbox SixIsland_GreenPath_Text_JaclynPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+SixIsland_GreenPath_EventScript_LeftRouteSign::
+	msgbox SixIsland_GreenPath_Text_RightRouteSign, MSGBOX_SIGN
+	end
+
+SixIsland_GreenPath_EventScript_RightRouteSign::
+	msgbox SixIsland_GreenPath_Text_LeftRouteSign, MSGBOX_SIGN
+	end
+
+SixIsland_GreenPath_Text_JaclynIntro:
+	.string "…Huh?\p"
+	.string "I was envisioning my house, but\n"
+	.string "this is where I TELEPORT?$"
+
+SixIsland_GreenPath_Text_JaclynDefeat:
+	.string "Big boo-boo!$"
+
+SixIsland_GreenPath_Text_JaclynPostBattle:
+	.string "I am so scatterbrained!\p"
+	.string "I need to focus so I can TELEPORT\n"
+	.string "properly to my house!$"
+
+SixIsland_GreenPath_Text_RightRouteSign:
+	.string "GREEN PATH\n"
+	.string "Think Green, Keep Nature Clean!$"
+
+SixIsland_GreenPath_Text_LeftRouteSign:
+	.string "GREEN PATH\n"
+	.string "PATTERN BUSH AHEAD$"
+@ END ditto:import_frlg_events
