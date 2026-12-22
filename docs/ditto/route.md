@@ -98,7 +98,7 @@ Rule: where the original games had a real in-game way to earn one, keep it. Tick
 | Zapdos | Power Plant, as in FireRed | 2 |
 | Moltres | Mt. Ember, as in FireRed | 2 (Sevii 1–3) |
 | Articuno | Seafoam Islands, on an ice ledge visible on the first visit and reached with Rock Climb | 4 |
-| Mewtwo | Cerulean Cave, after Indigo and the Sevii quest, and after Articuno | 4 |
+| Mewtwo | Cerulean Cave, after Indigo and the Sevii quest, and after Articuno (being reconsidered by Sasha 2026-12-21; FireRed: after Celio's Ruby and Sapphire) | 4 |
 | Raikou, Entei | Burned Tower, where they flee. They do not roam (decided 2026-12-20): after Suicune, Raikou stands deep in Mt. Mortar and Entei in the Burned Tower's basement (decided 2026-12-21) | 3 |
 | Suicune | Crystal's chase, ending at the Tin Tower | 3 |
 | Lugia | Whirl Islands with the Silver Wing | 3 |
@@ -124,4 +124,4 @@ Pokémon above the level the player's badges allow sometimes disobey, as traded 
 
 ## Build order
 
-Skeleton first: make the whole route walkable from Littleroot to the credits, with every link, gate and new HM working and the regions otherwise empty. Then fill content region by region. This forces the save-space problem early. The tile converter (everything in Emerald's tiles for 1.0) can run alongside, because it touches different files.
+Skeleton first: make the whole route walkable from Littleroot to the credits, with every link, gate and new HM working and the regions otherwise empty. Then fill content region by region. This forces the save-space problem early. There is no tile converter: each region keeps its own tiles (decided 2026-12-21). Formerly planned to run alongside, because it touches different files.
