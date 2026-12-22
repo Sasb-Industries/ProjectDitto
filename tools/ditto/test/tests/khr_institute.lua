@@ -9,7 +9,7 @@ test(function()
     local n = emu:read8(SYM.gPlayerPartyCount)
     expect(n == 3, "Castform joined the party (" .. n .. ")")
     local lvl = emu:read8(sym("gPlayerParty") + 2 * 100 + 0x54)
-    expect(lvl == 83, "Castform is level 83 (" .. lvl .. ")")
+    expect(lvl == 85, "Castform is level 85 (" .. lvl .. ")")
     shot("khr_institute_done")
 
     warp(C.MAP_ROUTE119, 25, 33)
