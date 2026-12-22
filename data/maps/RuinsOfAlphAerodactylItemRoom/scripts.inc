@@ -5,7 +5,7 @@ RuinsOfAlphAerodactylItemRoom_MapScripts::
 	.byte 0
 
 RuinsOfAlphAerodactylItemRoom_GoldBerry::
-	finditem ITEM_NONE
+	finditem ITEM_SITRUS_BERRY
 	end
 
 RuinsOfAlphAerodactylItemRoom_MoonStone::

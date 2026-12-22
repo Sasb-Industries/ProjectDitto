@@ -158,6 +158,20 @@
       "flag": "FLAG_JOHTO_ITEM_ILEX_FOREST_ETHER"
     },
     {
+      "local_id": "LOCALID_ILEX_FOREST_BLOCKER",
+      "graphics_id": "OBJ_EVENT_GFX_HIKER",
+      "x": 8,
+      "y": 26,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "IlexForest_BlockerScript",
+      "flag": "FLAG_JOHTO_A2_HERDED_FARFETCHD"
+    },
+    {
       "graphics_id": "OBJ_EVENT_GFX_CUTTABLE_TREE",
       "x": 8,
       "y": 25,

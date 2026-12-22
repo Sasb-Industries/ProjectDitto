@@ -5,7 +5,7 @@ RuinsOfAlphOmanyteItemRoom_MapScripts::
 	.byte 0
 
 RuinsOfAlphOmanyteItemRoom_Mysteryberry::
-	finditem ITEM_NONE
+	finditem ITEM_LEPPA_BERRY
 	end
 
 RuinsOfAlphOmanyteItemRoom_MysticWater::

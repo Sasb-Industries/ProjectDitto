@@ -1,3 +1,19 @@
+@ Project Ditto: Crystal's Camper Quentin is a talk-to trainer with no sight line.
+Route45_TrainerCamperQuentin::
+	trainerbattle_single TRAINER_JOHTO_CAMPER_QUENTIN, Route45_Text_QuentinSeen, Route45_Text_QuentinBeaten
+	msgbox Route45_Text_QuentinAfter, MSGBOX_AUTOCLOSE
+	end
+
+Route45_Text_QuentinSeen:
+	.string "I'm really, really tough!$"
+
+Route45_Text_QuentinBeaten:
+	.string "I was tough at the BATTLE TOWER…$"
+
+Route45_Text_QuentinAfter:
+	.string "Have you been to the BATTLE TOWER?\p"
+	.string "I never, ever lose there, but…$"
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for Route45, translated by tools/ditto/import_crystal_events.py.
 
@@ -72,11 +88,6 @@ Route45_Elixer::
 
 Route45_MaxPotion::
 	finditem ITEM_MAX_POTION
-	end
-
-@ Project Ditto placeholder: needs hand script (static encounter: startbattle; Crystal TrainerCamperQuentin)
-Route45_TrainerCamperQuentin::
-	msgbox Route45_CamperQuentinSeenText_Placeholder, MSGBOX_NPC
 	end
 
 Route45_Sign::
@@ -169,9 +180,6 @@ Route45_CooltrainerfKellyAfterBattleText:
 	.string "moves.\p"
 	.string "I want to win, but I also don't want to\n"
 	.string "harm POKéMON.$"
-
-Route45_CamperQuentinSeenText_Placeholder:
-	.string "I'm really, really tough!$"
 
 Route45_SignText:
 	.string "ROUTE 45 MOUNTAIN RD. AHEAD$"

@@ -72,6 +72,7 @@ BattleScript_PrintCaughtMonInfo::
 	setbyte gBattleCommunication, 0
 	displaydexinfo
 BattleScript_TryNicknameCaughtMon::
+	jumpifbyte CMP_EQUAL, gDittoBugContestBattle, 1, BattleScript_GiveCaughtMonEnd
 	printstring STRINGID_GIVENICKNAMECAPTURED
 	waitstate
 	setbyte gBattleCommunication, 0

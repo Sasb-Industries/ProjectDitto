@@ -1,3 +1,78 @@
+@ Project Ditto: the Dance Theater (area 4). The five KIMONO GIRLS are ordinary trainer scripts; once all are
+@ beaten the old man gives a reward. Crystal's is HM03 SURF, which the player holds: SHELL BELL instead.
+DanceTheater_SurfGuy::
+	lock
+	faceplayer
+	msgbox DanceTheater_Text_NeverScratch, MSGBOX_DEFAULT
+	goto_if_set FLAG_JOHTO_STORY_GOT_SURF_SUBSTITUTE, DanceTheater_AlreadyGave
+	goto_if_not_defeated TRAINER_JOHTO_KIMONO_GIRL_NAOKO, DanceTheater_Unbeaten
+	goto_if_not_defeated TRAINER_JOHTO_KIMONO_GIRL_SAYO, DanceTheater_Unbeaten
+	goto_if_not_defeated TRAINER_JOHTO_KIMONO_GIRL_ZUKI, DanceTheater_Unbeaten
+	goto_if_not_defeated TRAINER_JOHTO_KIMONO_GIRL_KUNI, DanceTheater_Unbeaten
+	goto_if_not_defeated TRAINER_JOHTO_KIMONO_GIRL_MIKI, DanceTheater_Unbeaten
+	msgbox DanceTheater_Text_LikeADance, MSGBOX_DEFAULT
+	checkitemspace ITEM_SHELL_BELL
+	goto_if_eq VAR_RESULT, FALSE, DanceTheater_BagFull
+	giveitem ITEM_SHELL_BELL
+	setflag FLAG_JOHTO_STORY_GOT_SURF_SUBSTITUTE
+	msgbox DanceTheater_Text_Explanation, MSGBOX_DEFAULT
+	release
+	end
+
+DanceTheater_Unbeaten:
+	checkplayergender
+	goto_if_eq VAR_RESULT, FEMALE, DanceTheater_UnbeatenLassie
+	msgbox DanceTheater_Text_LadGift, MSGBOX_DEFAULT
+	release
+	end
+
+DanceTheater_UnbeatenLassie:
+	msgbox DanceTheater_Text_LassieGift, MSGBOX_DEFAULT
+	release
+	end
+
+DanceTheater_AlreadyGave:
+	msgbox DanceTheater_Text_Elegant, MSGBOX_DEFAULT
+	release
+	end
+
+DanceTheater_BagFull:
+	msgbox gText_TooBadBagIsFull, MSGBOX_DEFAULT
+	release
+	end
+
+DanceTheater_Text_NeverScratch:
+	.string "Not only are the KIMONO GIRLS great\n"
+	.string "dancers, they're also skilled at\l"
+	.string "POKéMON.\p"
+	.string "I always challenge them, but I've never\n"
+	.string "even left a scratch…$"
+
+DanceTheater_Text_LadGift:
+	.string "Lad! If you can defeat all the KIMONO\n"
+	.string "GIRLS, I'll give you a gift.$"
+
+DanceTheater_Text_LassieGift:
+	.string "Lassie, if you can defeat all the\n"
+	.string "KIMONO GIRLS, I'll give you a gift.$"
+
+DanceTheater_Text_LikeADance:
+	.string "The way you battled, it was like\n"
+	.string "watching a dance.\p"
+	.string "It was a rare treat to see!\p"
+	.string "I want you to have this. Don't worry\n"
+	.string "--take it!$"
+
+@ Project Ditto: NEW LINE for Sasha's review (replaces Crystal's SURF speech; the reward is a SHELL BELL)
+DanceTheater_Text_Explanation:
+	.string "That's a SHELL BELL.\p"
+	.string "A POKéMON holding it heals a little\n"
+	.string "whenever it lands a blow.$"
+
+DanceTheater_Text_Elegant:
+	.string "I wish my POKéMON were as elegant as\n"
+	.string "the KIMONO GIRLS…$"
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for DanceTheater, translated by tools/ditto/import_crystal_events.py.
 
@@ -27,11 +102,6 @@ DanceTheater_TrainerKimonoGirlKuni::
 DanceTheater_TrainerKimonoGirlMiki::
 	trainerbattle_single TRAINER_JOHTO_KIMONO_GIRL_MIKI, DanceTheater_KimonoGirlMikiSeenText, DanceTheater_KimonoGirlMikiBeatenText
 	msgbox DanceTheater_KimonoGirlMikiAfterBattleText, MSGBOX_AUTOCLOSE
-	end
-
-@ Project Ditto placeholder: needs hand script (gives or checks items: verbosegiveitem; Crystal DanceTheaterSurfGuy)
-DanceTheater_SurfGuy::
-	msgbox DanceTheater_SurfGuyNeverLeftAScratchText_Placeholder, MSGBOX_NPC
 	end
 
 DanceTheater_Rhydon::
@@ -109,11 +179,6 @@ DanceTheater_KimonoGirlMikiAfterBattleText:
 	.string "I can keep dancing because there are\n"
 	.string "people who enjoy what I do.\p"
 	.string "My POKéMON keep my spirits up too.$"
-
-DanceTheater_SurfGuyNeverLeftAScratchText_Placeholder:
-	.string "Not only are the KIMONO GIRLS great\n"
-	.string "dancers, they're also skilled at\l"
-	.string "POKéMON.$"
 
 DanceTheater_RhydonText:
 	.string "RHYDON: Gugooh gugogooh!$"

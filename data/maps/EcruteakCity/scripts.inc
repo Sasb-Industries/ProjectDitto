@@ -1,3 +1,52 @@
+@ Project Ditto: area 4. Two talkers change with the story.
+EcruteakCity_Lass2Script::
+	lock
+	faceplayer
+	goto_if_set FLAG_JOHTO_STORY_BEASTS_RELEASED, EcruteakCity_Lass2Released
+	msgbox EcruteakCity_Text_Lass2, MSGBOX_DEFAULT
+	release
+	end
+
+EcruteakCity_Lass2Released:
+	msgbox EcruteakCity_Text_Lass2Released, MSGBOX_DEFAULT
+	release
+	end
+
+EcruteakCity_FisherScript::
+	lock
+	faceplayer
+	goto_if_set FLAG_JOHTO_STORY_AMPHY_CURED, EcruteakCity_FisherCured
+	msgbox EcruteakCity_Text_Fisher, MSGBOX_DEFAULT
+	release
+	end
+
+EcruteakCity_FisherCured:
+	msgbox EcruteakCity_Text_FisherCured, MSGBOX_DEFAULT
+	release
+	end
+
+EcruteakCity_Text_Lass2:
+	.string "The tower that used to be here…\p"
+	.string "My grandma told me it used to be much\n"
+	.string "taller.$"
+
+EcruteakCity_Text_Lass2Released:
+	.string "Three big POKéMON ran off in different\n"
+	.string "directions. What were they?$"
+
+EcruteakCity_Text_Fisher:
+	.string "I heard a rumor about OLIVINE\n"
+	.string "LIGHTHOUSE.\p"
+	.string "The POKéMON that serves as the beacon\n"
+	.string "fell ill. Sounds like they are in\l"
+	.string "trouble.$"
+
+EcruteakCity_Text_FisherCured:
+	.string "The POKéMON at OLIVINE LIGHTHOUSE has\n"
+	.string "been cured.\p"
+	.string "Boats can safely sail out to sea at\n"
+	.string "night again.$"
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for EcruteakCity, translated by tools/ditto/import_crystal_events.py.
 @ Crystal map callback not ported: MAPCALLBACK_NEWMAP, EcruteakCityFlypointCallback
@@ -15,16 +64,6 @@ EcruteakCity_Gramps2Script::
 
 EcruteakCity_Lass1Script::
 	msgbox EcruteakCity_Lass1Text, MSGBOX_NPC
-	end
-
-@ Project Ditto placeholder: needs hand script (depends on story state: checkevent; Crystal EcruteakCityLass2Script)
-EcruteakCity_Lass2Script::
-	msgbox EcruteakCity_Lass2Text_Placeholder, MSGBOX_NPC
-	end
-
-@ Project Ditto placeholder: needs hand script (depends on story state: checkevent; Crystal EcruteakCityFisherScript)
-EcruteakCity_FisherScript::
-	msgbox EcruteakCity_FisherText_Placeholder, MSGBOX_NPC
 	end
 
 EcruteakCity_YoungsterScript::
@@ -75,13 +114,6 @@ EcruteakCity_Gramps2Text:
 EcruteakCity_Lass1Text:
 	.string "I'm going to practice at the DANCE\n"
 	.string "THEATER. Care to join me?$"
-
-EcruteakCity_Lass2Text_Placeholder:
-	.string "The tower that used to be here…$"
-
-EcruteakCity_FisherText_Placeholder:
-	.string "I heard a rumor about OLIVINE\n"
-	.string "LIGHTHOUSE.$"
 
 EcruteakCity_YoungsterText:
 	.string "I hear POKéMON are rampaging at the\n"

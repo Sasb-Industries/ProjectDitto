@@ -1,5 +1,6 @@
 #include "global.h"
 #include "braille_puzzles.h"
+#include "ditto_unown_puzzle.h"
 #include "ditto_field_moves.h"
 #include "field_effect.h"
 #include "field_player_avatar.h"
@@ -39,6 +40,7 @@ bool8 SetUpFieldMove_Dig(void)
 
 static void FieldCallback_Dig(void)
 {
+    DittoUnownOnEscape();
     Overworld_ResetStateAfterDigEscRope();
     FieldEffectStart(FLDEFF_USE_DIG);
     gFieldEffectArguments[0] = GetCursorSelectionMonId();

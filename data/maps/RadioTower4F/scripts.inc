@@ -1,16 +1,59 @@
+@ Hand-written (Project Ditto, Johto area 7). DJ MARY's PINK BOW has no Gen 3 form: a SILK SCARF, as for
+@ Tuscany's (area 1).
+RadioTower4F_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, RadioTower4F_OnTransition
+	.byte 0
+
+RadioTower4F_OnTransition::
+	call RadioTower_EventScript_SetObjects
+	end
+
+RadioTower4F_DJMaryScript::
+	lock
+	faceplayer
+	goto_if_set FLAG_JOHTO_A7_GOT_PINK_BOW, RadioTower4F_EventScript_MaryAfter
+	goto_if_set FLAG_JOHTO_STORY_RADIO_TOWER_CLEARED, RadioTower4F_EventScript_MaryReward
+	msgbox RadioTower4F_Text_RadioTower4FDJMaryText, MSGBOX_DEFAULT
+	release
+	end
+
+RadioTower4F_EventScript_MaryReward::
+	msgbox RadioTower4F_Text_RadioTower4FDJMaryText_ClearedRockets, MSGBOX_DEFAULT
+	giveitem ITEM_SILK_SCARF
+	goto_if_eq VAR_RESULT, FALSE, RadioTower4F_EventScript_MaryNoRoom
+	setflag FLAG_JOHTO_A7_GOT_PINK_BOW
+	msgbox RadioTower4F_Text_RadioTower4FDJMaryText_GivePinkBow, MSGBOX_DEFAULT
+RadioTower4F_EventScript_MaryNoRoom::
+	release
+	end
+
+RadioTower4F_EventScript_MaryAfter::
+	msgbox RadioTower4F_Text_RadioTower4FDJMaryText_After, MSGBOX_DEFAULT
+	release
+	end
+
+RadioTower4F_Text_RadioTower4FDJMaryText:
+	.string "MARY: Why? Why do I have to suffer\n"
+	.string "through this?\p"
+	.string "MEOWTH, help me!$"
+
+RadioTower4F_Text_RadioTower4FDJMaryText_ClearedRockets:
+	.string "MARY: Oh! You're my little savior!\p"
+	.string "Will you take this as my thanks?$"
+
+RadioTower4F_Text_RadioTower4FDJMaryText_GivePinkBow:
+	.string "MARY: It's just right for POKéMON that\n"
+	.string "know normaltype moves.$"
+
+RadioTower4F_Text_RadioTower4FDJMaryText_After:
+	.string "MARY: Please tune into me on PROF.\p"
+	.string "OAK'S POKéMON TALK show.$"
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for RadioTower4F, translated by tools/ditto/import_crystal_events.py.
 
-RadioTower4F_MapScripts::
-	.byte 0
-
 RadioTower4F_FisherScript::
 	msgbox RadioTower4F_FisherText, MSGBOX_NPC
-	end
-
-@ Project Ditto placeholder: needs hand script (gives or checks items: verbosegiveitem; Crystal RadioTower4FDJMaryScript)
-RadioTower4F_DJMaryScript::
-	msgbox RadioTower4F_DJMaryText_Placeholder, MSGBOX_NPC
 	end
 
 RadioTower4F_RadioTowerMeowth::
@@ -53,10 +96,6 @@ RadioTower4F_FisherText:
 	.string "I listened to the radio while I was at\n"
 	.string "the RUINS.\p"
 	.string "I heard a strange broadcast there.$"
-
-RadioTower4F_DJMaryText_Placeholder:
-	.string "MARY: Why? Why do I have to suffer\n"
-	.string "through this?$"
 
 RadioTower4F_RadioTowerMeowthText:
 	.string "MEOWTH: Meowth…$"

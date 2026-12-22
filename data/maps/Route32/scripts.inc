@@ -1,3 +1,241 @@
+
+@ ---- Area 2 hand scripts (Project Ditto). Object numbers are Crystal's object order.
+.set Route32_Obj_Cooltrainer, 8
+.set Route32_Obj_Salesman, 10
+
+Route32_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, Route32_OnTransition
+	.byte 0
+
+@ Crystal's Route32FriedaCallback: FRIEDA appears on Fridays only.
+Route32_OnTransition::
+	getweekday
+	goto_if_eq VAR_RESULT, WEEKDAY_FRIDAY, Route32_OnTransition_Friday
+	setflag FLAG_JOHTO_HIDE_ROUTE_32_FRIEDA_OF_FRIDAY
+	end
+
+Route32_OnTransition_Friday::
+	clearflag FLAG_JOHTO_HIDE_ROUTE_32_FRIEDA_OF_FRIDAY
+	end
+
+@ Crystal's Route32CooltrainerMStopsYouScene: until the Egg has been fetched in Violet (Crystal ends the scene when
+@ Elm's aide gives it) he stops the player at (18,8) and walks them back toward VIOLET CITY.
+Route32_CooltrainerMStopsYouScene::
+	setvar VAR_TEMP_0, 1
+	goto_if_set FLAG_JOHTO_A2_READS_A1_GOT_TOGEPI_EGG, Route32_CooltrainerMStopsYouScene_Done
+	lockall
+	applymovement Route32_Obj_Cooltrainer, Common_Movement_FaceLeft
+	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_FaceRight
+	waitmovement 0
+	msgbox Route32_Text_Route32CooltrainerMText_WhatsTheHurry, MSGBOX_DEFAULT
+	closemessage
+	applymovement OBJ_EVENT_ID_PLAYER, Route32_Movement_PushedBack
+	waitmovement 0
+	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_FaceDown
+	waitmovement 0
+	goto Route32_CooltrainerMContinue
+
+Route32_CooltrainerMStopsYouScene_Done::
+	end
+
+Route32_Movement_PushedBack:
+	lock_facing_direction
+	walk_up
+	walk_up
+	unlock_facing_direction
+	step_end
+
+Route32_CooltrainerMScript::
+	lockall
+	faceplayer
+Route32_CooltrainerMContinue::
+	goto_if_set FLAG_JOHTO_A2_GOT_MIRACLE_SEED, Route32_CooltrainerM_GotSeed
+	goto_if_unset FLAG_BADGE_JOHTO_1_GET, Route32_CooltrainerM_NoBadge
+	goto_if_set FLAG_JOHTO_A2_READS_A1_GOT_TOGEPI_EGG, Route32_CooltrainerM_GiveSeed
+	msgbox Route32_Text_Route32CooltrainerMText_AideIsWaiting, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Route32_CooltrainerM_GiveSeed::
+	msgbox Route32_Text_Route32CooltrainerMText_HaveThisSeed, MSGBOX_DEFAULT
+	checkitemspace ITEM_MIRACLE_SEED
+	goto_if_eq VAR_RESULT, FALSE, Route32_NoRoom
+	giveitem ITEM_MIRACLE_SEED
+	setflag FLAG_JOHTO_A2_GOT_MIRACLE_SEED
+Route32_CooltrainerM_GotSeed::
+	msgbox Route32_Text_Route32CooltrainerMText_ExperiencesShouldBeUseful, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Route32_CooltrainerM_NoBadge::
+	msgbox Route32_Text_Route32CooltrainerMText_VioletGym, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Route32_NoRoom::
+	msgbox Route32_Text_NoRoom, MSGBOX_DEFAULT
+	releaseall
+	end
+
+@ Crystal's offer scene (7,71): once, after the Egg, the SLOWPOKETAIL salesman asks the player to buy one.
+Route32_WannaBuyASlowpokeTailScript::
+	setvar VAR_TEMP_0, 1
+	goto_if_unset FLAG_JOHTO_A2_READS_A1_GOT_TOGEPI_EGG, Route32_WannaBuyASlowpokeTailScript_Done
+	goto_if_set FLAG_JOHTO_A2_SLOWPOKETAIL_OFFERED, Route32_WannaBuyASlowpokeTailScript_Done
+	lockall
+	applymovement Route32_Obj_Salesman, Common_Movement_FaceDown
+	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_FaceUp
+	waitmovement 0
+	goto Route32_OfferToSellSlowpokeTail
+
+Route32_WannaBuyASlowpokeTailScript_Done::
+	end
+
+Route32_SlowpokeTailSalesmanScript::
+	lockall
+	faceplayer
+Route32_OfferToSellSlowpokeTail::
+	setflag FLAG_JOHTO_A2_SLOWPOKETAIL_OFFERED
+	msgbox Route32_Text_Text_MillionDollarSlowpokeTail, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Route32_SlowpokeTailRefused
+	msgbox Route32_Text_Text_ThoughtKidsWereLoaded, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Route32_SlowpokeTailRefused::
+	msgbox Route32_Text_Text_RefusedToBuySlowpokeTail, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Route32_RoarTMGuyScript::
+	lock
+	faceplayer
+	goto_if_set FLAG_JOHTO_A2_GOT_ROAR, Route32_RoarTMGuyScript_Got
+	msgbox Route32_Text_Text_RoarIntro, MSGBOX_DEFAULT
+	checkitemspace ITEM_TM05
+	goto_if_eq VAR_RESULT, FALSE, Route32_RoarTMGuyScript_NoRoom
+	giveitem ITEM_TM05
+	setflag FLAG_JOHTO_A2_GOT_ROAR
+Route32_RoarTMGuyScript_Got::
+	msgbox Route32_Text_Text_RoarOutro, MSGBOX_DEFAULT
+	release
+	end
+
+Route32_RoarTMGuyScript_NoRoom::
+	msgbox Route32_Text_NoRoom, MSGBOX_DEFAULT
+	release
+	end
+
+Route32_FriedaScript::
+	lock
+	faceplayer
+	goto_if_set FLAG_JOHTO_A2_GOT_POISON_BARB, Route32_FriedaScript_Friday
+	getweekday
+	goto_if_ne VAR_RESULT, WEEKDAY_FRIDAY, Route32_FriedaScript_NotFriday
+	goto_if_set FLAG_JOHTO_A2_MET_FRIEDA, Route32_FriedaScript_Met
+	msgbox Route32_Text_MeetFriedaText, MSGBOX_DEFAULT
+	setflag FLAG_JOHTO_A2_MET_FRIEDA
+Route32_FriedaScript_Met::
+	msgbox Route32_Text_FriedaGivesGiftText, MSGBOX_DEFAULT
+	checkitemspace ITEM_POISON_BARB
+	goto_if_eq VAR_RESULT, FALSE, Route32_RoarTMGuyScript_NoRoom
+	giveitem ITEM_POISON_BARB
+	setflag FLAG_JOHTO_A2_GOT_POISON_BARB
+	msgbox Route32_Text_FriedaGaveGiftText, MSGBOX_DEFAULT
+	release
+	end
+
+Route32_FriedaScript_Friday::
+	msgbox Route32_Text_FriedaFridayText, MSGBOX_DEFAULT
+	release
+	end
+
+Route32_FriedaScript_NotFriday::
+	msgbox Route32_Text_FriedaNotFridayText, MSGBOX_DEFAULT
+	release
+	end
+
+@ Project Ditto: NEW LINE for Sasha's review
+Route32_Text_NoRoom:
+	.string "Your BAG is full.\n"
+	.string "Make some room and come back.$"
+
+Route32_Text_Route32CooltrainerMText_WhatsTheHurry:
+	.string "Wait up! What's the hurry?$"
+
+Route32_Text_Route32CooltrainerMText_AideIsWaiting:
+	.string "{PLAYER}, right? Some guy wearing\n"
+	.string "glasses was looking for you.\p"
+	.string "See for yourself. He's waiting for you\n"
+	.string "at the POKéMON CENTER.$"
+
+Route32_Text_Route32CooltrainerMText_VioletGym:
+	.string "Have you gone to the POKéMON GYM?\p"
+	.string "You can test your POKéMON and yourself\n"
+	.string "there.\p"
+	.string "It's a rite of passage for all trainers!$"
+
+Route32_Text_Route32CooltrainerMText_HaveThisSeed:
+	.string "You have some good POKéMON there.\p"
+	.string "It must be from the training you gave\n"
+	.string "them around VIOLET CITY.\p"
+	.string "The training at the GYM must have been\n"
+	.string "especially helpful.\p"
+	.string "As a souvenir of VIOLET CITY, take this.\p"
+	.string "It increases the power of grasstype\n"
+	.string "moves.$"
+
+Route32_Text_Route32CooltrainerMText_ExperiencesShouldBeUseful:
+	.string "Your experiences in VIOLET CITY should\n"
+	.string "be useful for your journey.$"
+
+Route32_Text_Text_MillionDollarSlowpokeTail:
+	.string "How would you like to have this tasty,\n"
+	.string "nutritious SLOWPOKETAIL?\p"
+	.string "For you right now, just ¥1,000,000!\p"
+	.string "You'll want this!$"
+
+Route32_Text_Text_ThoughtKidsWereLoaded:
+	.string "Tch! I thought kids these days were\n"
+	.string "loaded…$"
+
+Route32_Text_Text_RefusedToBuySlowpokeTail:
+	.string "You don't want it? Then scram. Shoo!$"
+
+Route32_Text_Text_RoarIntro:
+	.string "WROOOOAR! PEOPLE RUN WHEN I ROAR! BUT\n"
+	.string "YOU CAME LOOKING!\p"
+	.string "THAT PLEASES ME! NOW TAKE THIS!$"
+
+Route32_Text_Text_RoarOutro:
+	.string "WROOOAR! IT'S ROAR!\p"
+	.string "EVEN POKéMON RUN FROM A GOOD ROAR!$"
+
+Route32_Text_MeetFriedaText:
+	.string "FRIEDA: Yahoo! It's Friday!\p"
+	.string "I'm FRIEDA of Friday!\p"
+	.string "Nice to meet you!$"
+
+Route32_Text_FriedaGivesGiftText:
+	.string "Here's a POISON BARB for you!$"
+
+Route32_Text_FriedaGaveGiftText:
+	.string "FRIEDA: Give it to a POKéMON that has\n"
+	.string "poison-type moves.\p"
+	.string "Oh!\p"
+	.string "It's wicked!\p"
+	.string "You'll be shocked how good it makes\n"
+	.string "poison moves!$"
+
+Route32_Text_FriedaFridayText:
+	.string "FRIEDA: Hiya! What day do you like?\p"
+	.string "I love Friday. No doubt about it!\p"
+	.string "Don't you think it's great too?$"
+
+Route32_Text_FriedaNotFridayText:
+	.string "FRIEDA: Isn't it Friday today?\p"
+	.string "It's so boring when it's not!$"
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for Route32, translated by tools/ditto/import_crystal_events.py.
 @ Crystal scene script not ported (story state): Route32Noop1Scene, SCENE_ROUTE32_COOLTRAINER_M_BLOCKS
@@ -6,9 +244,6 @@
 @ Crystal map callback not ported: MAPCALLBACK_OBJECTS, Route32FriedaCallback
 @ Crystal trigger not placed: (18, 8) SCENE_ROUTE32_COOLTRAINER_M_BLOCKS -> Route32CooltrainerMStopsYouScene
 @ Crystal trigger not placed: (7, 71) SCENE_ROUTE32_OFFER_SLOWPOKETAIL -> Route32WannaBuyASlowpokeTailScript
-
-Route32_MapScripts::
-	.byte 0
 
 Route32_TrainerFisherJustin::
 	trainerbattle_single TRAINER_JOHTO_FISHER_JUSTIN, Route32_FisherJustinSeenText, Route32_FisherJustinBeatenText
@@ -45,33 +280,13 @@ Route32_TrainerPicnickerLiz1::
 	msgbox Route32_PicnickerLiz1AfterText, MSGBOX_AUTOCLOSE
 	end
 
-@ Project Ditto placeholder: needs hand script (gives or checks items: verbosegiveitem; Crystal Route32CooltrainerMScript)
-Route32_CooltrainerMScript::
-	msgbox Route32_CooltrainerMText_AideIsWaiting_Placeholder, MSGBOX_NPC
-	end
-
 Route32_TrainerBirdKeeperPeter::
 	trainerbattle_single TRAINER_JOHTO_BIRD_KEEPER_PETER, Route32_BirdKeeperPeterSeenText, Route32_BirdKeeperPeterBeatenText
 	msgbox Route32_BirdKeeperPeterAfterText, MSGBOX_AUTOCLOSE
 	end
 
-@ Project Ditto placeholder: needs hand script (sets story state: setscene; Crystal SlowpokeTailSalesmanScript)
-Route32_SlowpokeTailSalesmanScript::
-	msgbox Route32_Text_MillionDollarSlowpokeTail_Placeholder, MSGBOX_NPC
-	end
-
 Route32_GreatBall::
 	finditem ITEM_GREAT_BALL
-	end
-
-@ Project Ditto placeholder: needs hand script (gives or checks items: verbosegiveitem; Crystal Route32RoarTMGuyScript)
-Route32_RoarTMGuyScript::
-	msgbox Route32_Text_RoarIntro_Placeholder, MSGBOX_NPC
-	end
-
-@ Project Ditto placeholder: needs hand script (time, day or game state: readvar; Crystal FriedaScript)
-Route32_FriedaScript::
-	msgbox Route32_MeetFriedaText_Placeholder, MSGBOX_NPC
 	end
 
 Route32_Repel::
@@ -170,10 +385,6 @@ Route32_PicnickerLiz1BeatenText:
 Route32_PicnickerLiz1AfterText:
 	.string "I was having a nice chat too.$"
 
-Route32_CooltrainerMText_AideIsWaiting_Placeholder:
-	.string "{PLAYER}, right? Some guy wearing\n"
-	.string "glasses was looking for you.$"
-
 Route32_BirdKeeperPeterSeenText:
 	.string "That BADGE! It's from VIOLET CITY!\p"
 	.string "You beat FALKNER?$"
@@ -184,17 +395,6 @@ Route32_BirdKeeperPeterBeatenText:
 Route32_BirdKeeperPeterAfterText:
 	.string "I should train again at the GYM in\n"
 	.string "VIOLET CITY.$"
-
-Route32_Text_MillionDollarSlowpokeTail_Placeholder:
-	.string "How would you like to have this tasty,\n"
-	.string "nutritious SLOWPOKETAIL?$"
-
-Route32_Text_RoarIntro_Placeholder:
-	.string "WROOOOAR! PEOPLE RUN WHEN I ROAR! BUT\n"
-	.string "YOU CAME LOOKING!$"
-
-Route32_MeetFriedaText_Placeholder:
-	.string "FRIEDA: Yahoo! It's Friday!$"
 
 Route32_SignText:
 	.string "ROUTE 32 VIOLET CITY - AZALEA TOWN$"

@@ -1,3 +1,8 @@
+@ Project Ditto: Crystal's HM07 Waterfall ball: the player has Waterfall from Kanto.
+IcePath1F_EventScript_ItemSubstitute::
+	finditem ITEM_RARE_CANDY
+	end
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for IcePath1F, translated by tools/ditto/import_crystal_events.py.
 

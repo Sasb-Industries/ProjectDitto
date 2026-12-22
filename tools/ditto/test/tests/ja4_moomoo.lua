@@ -1,0 +1,42 @@
+-- Area 4: Moomoo Farm: the sick MILTANK eats seven ORAN BERRIES, then the milk sale and the wife's TM.
+test(function()
+    ja4Ready()
+    warp(C.MAP_ROUTE_39_FARMHOUSE, 4, 4); face(KEY.RIGHT)
+    local t = ja4Talk("ja4_moo_wife_before")
+    expect(ja4Has(t, "trouble") and hmcount(C.ITEM_TM44) == 0, "wife before (" .. t .. ")")
+    warp(C.MAP_ROUTE_39_BARN, 3, 4); face(KEY.UP)
+    t = ja4Talk("ja4_moo_weak_before")
+    expect(ja4Has(t, "weak") and not flag(C.FLAG_JOHTO_STORY_TALKED_TO_FARMER), "no berry offer yet (" .. t .. ")")
+    warp(C.MAP_ROUTE_39_FARMHOUSE, 3, 3); face(KEY.UP)
+    t = ja4Talk("ja4_moo_farmer_sick")
+    expect(flag(C.FLAG_JOHTO_STORY_TALKED_TO_FARMER), "farmer asks for berries (" .. t .. ")")
+    giveitem(C.ITEM_ORAN_BERRY, 8)
+    warp(C.MAP_ROUTE_39_BARN, 3, 4); face(KEY.UP)
+    for i = 1, 7 do
+        expect(not flag(C.FLAG_JOHTO_STORY_HEALED_MOOMOO), "not healed before berry " .. i)
+        t = ja4Talk(i == 1 and "ja4_moo_offer" or nil)
+        if i == 3 then expect(ja4Has(t, "little healthier"), "third berry (" .. t .. ")") end
+        if i == 5 then expect(ja4Has(t, "quite healthy"), "fifth berry (" .. t .. ")") end
+    end
+    expect(flag(C.FLAG_JOHTO_STORY_HEALED_MOOMOO) and ja4Count(C.ITEM_ORAN_BERRY) == 1, "healed after seven, one berry left")
+    t = ja4Talk("ja4_moo_happy")
+    expect(ja4Has(t, "Mooo") and ja4Count(C.ITEM_ORAN_BERRY) == 1, "happy cow takes no more (" .. t .. ")")
+    warp(C.MAP_ROUTE_39_BARN, 2, 4); face(KEY.UP)
+    t = ja4Talk("ja4_moo_twin")
+    expect(ja4Has(t, "feeding MOOMOO"), "twins feed her (" .. t .. ")")
+
+    ja6SetMoney(700)
+    warp(C.MAP_ROUTE_39_FARMHOUSE, 3, 3); face(KEY.UP)
+    hold(KEY.A, 4); wait(60)
+    for _ = 1, 8 do if ja4Has(ja4Msg(), "500") then break end; hold(KEY.A, 4); wait(150) end
+    wait(150); shot("ja4_moo_milk_offer")
+    t = ja4Read(nil, 20)
+    expect(ktrMoney() == 200 and ja4Count(C.ITEM_MOOMOO_MILK) == 1, "bought one milk for 500")
+    t = ja4Talk("ja4_moo_milking")
+    expect(ja4Has(t, "milkin") and ktrMoney() == 200, "no second while holding one (" .. t .. ")")
+    warp(C.MAP_ROUTE_39_FARMHOUSE, 4, 4); face(KEY.RIGHT)
+    t = ja4Talk("ja4_moo_wife_gift")
+    expect(hmcount(C.ITEM_TM44) == 1 and flag(C.FLAG_JOHTO_STORY_GOT_SNORE_SUBSTITUTE), "TM44 (" .. t .. ")")
+    t = ja4Talk("ja4_moo_wife_after")
+    expect(hmcount(C.ITEM_TM44) == 1 and ja4Has(t, "sleeps"), "only once (" .. t .. ")")
+end)

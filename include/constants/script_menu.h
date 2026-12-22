@@ -143,6 +143,11 @@
 #define MULTI_KANTO_GAME_CORNER_TM_PRIZES                      149
 #define MULTI_KANTO_GAME_CORNER_ITEM_PRIZES                    150
 #define MULTI_KANTO_ROCKET_HIDEOUT_ELEVATOR                    151
+#define MULTI_JOHTO_DRAGON_QUIZ_1 152 // Project Ditto: Dragon Shrine quiz
+#define MULTI_JOHTO_DRAGON_QUIZ_2 153 // Project Ditto: Dragon Shrine quiz
+#define MULTI_JOHTO_DRAGON_QUIZ_3 154 // Project Ditto: Dragon Shrine quiz
+#define MULTI_JOHTO_DRAGON_QUIZ_4 155 // Project Ditto: Dragon Shrine quiz
+#define MULTI_JOHTO_DRAGON_QUIZ_5 156 // Project Ditto: Dragon Shrine quiz
 
 // Lilycove SS Tidal Multichoice Selections
 #define SSTIDAL_SELECTION_SLATEPORT        0

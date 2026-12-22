@@ -1,9 +1,51 @@
+
+@ ---- Area 2 hand scripts (Project Ditto). Crystal's Friday LAPRAS: it appears only on Fridays and only once a day
+@ (FLAG_DAILY_JOHTO_A2_UNION_CAVE_LAPRAS, cleared at midnight), gone for the day however the battle ends.
+@ Level 57 = top of the bugsy stage's wild band (johto_levels.py), the brief's rule for static Pokémon.
+UnionCaveB2F_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, UnionCaveB2F_OnTransition
+	map_script MAP_SCRIPT_ON_RESUME, UnionCaveB2F_OnResume
+	.byte 0
+
+UnionCaveB2F_OnTransition::
+	goto_if_set FLAG_DAILY_JOHTO_A2_UNION_CAVE_LAPRAS, UnionCaveB2F_OnTransition_Hide
+	getweekday
+	goto_if_eq VAR_RESULT, WEEKDAY_FRIDAY, UnionCaveB2F_OnTransition_Show
+UnionCaveB2F_OnTransition_Hide::
+	setflag FLAG_JOHTO_HIDE_UNION_CAVE_B2F_LAPRAS
+	end
+
+UnionCaveB2F_OnTransition_Show::
+	clearflag FLAG_JOHTO_HIDE_UNION_CAVE_B2F_LAPRAS
+	end
+
+UnionCaveB2F_OnResume::
+	call_if_set FLAG_SYS_CTRL_OBJ_DELETE, UnionCaveB2F_RemoveLapras
+	end
+
+UnionCaveB2F_RemoveLapras::
+	removeobject VAR_LAST_TALKED
+	return
+
+UnionCaveB2F_UnionCaveLapras::
+	lock
+	faceplayer
+	setwildbattle SPECIES_LAPRAS, 57
+	waitse
+	playmoncry SPECIES_LAPRAS, CRY_MODE_ENCOUNTER
+	delay 40
+	waitmoncry
+	setflag FLAG_DAILY_JOHTO_A2_UNION_CAVE_LAPRAS
+	setflag FLAG_JOHTO_HIDE_UNION_CAVE_B2F_LAPRAS
+	setflag FLAG_SYS_CTRL_OBJ_DELETE
+	dowildbattle
+	clearflag FLAG_SYS_CTRL_OBJ_DELETE
+	release
+	end
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for UnionCaveB2F, translated by tools/ditto/import_crystal_events.py.
 @ Crystal map callback not ported: MAPCALLBACK_OBJECTS, UnionCaveB2FLaprasCallback
-
-UnionCaveB2F_MapScripts::
-	.byte 0
 
 UnionCaveB2F_TrainerCooltrainermNick::
 	trainerbattle_single TRAINER_JOHTO_COOLTRAINERM_NICK, UnionCaveB2F_CooltrainermNickSeenText, UnionCaveB2F_CooltrainermNickBeatenText
@@ -26,10 +68,6 @@ UnionCaveB2F_Elixer::
 
 UnionCaveB2F_HyperPotion::
 	finditem ITEM_HYPER_POTION
-	end
-
-@ Project Ditto placeholder: needs hand script (static encounter: loadwildmon; Crystal UnionCaveLapras)
-UnionCaveB2F_UnionCaveLapras::
 	end
 
 UnionCaveB2F_CooltrainermNickSeenText:

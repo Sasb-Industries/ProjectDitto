@@ -1,16 +1,74 @@
+@ Hand-written (Project Ditto, Johto area 7). Buena's password show is text only (design.md): no BLUE CARD,
+@ no points, no prizes.
+RadioTower2F_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, RadioTower2F_OnTransition
+	.byte 0
+
+RadioTower2F_OnTransition::
+	call RadioTower_EventScript_SetObjects
+	end
+
+RadioTower2F_TeacherScript::
+	lock
+	faceplayer
+	goto_if_set FLAG_JOHTO_STORY_RADIO_TOWER_CLEARED, RadioTower2F_EventScript_TeacherNormal
+	goto_if_set FLAG_JOHTO_STORY_ROCKET_TAKEOVER, RadioTower2F_EventScript_TeacherRockets
+RadioTower2F_EventScript_TeacherNormal::
+	msgbox RadioTower2F_Text_RadioTower2FTeacherText, MSGBOX_DEFAULT
+	release
+	end
+
+RadioTower2F_EventScript_TeacherRockets::
+	msgbox RadioTower2F_Text_RadioTower2FTeacherText_Rockets, MSGBOX_DEFAULT
+	release
+	end
+
+RadioTower2F_Buena::
+	lock
+	faceplayer
+	goto_if_set FLAG_JOHTO_STORY_RADIO_TOWER_CLEARED, RadioTower2F_EventScript_BuenaShow
+	goto_if_set FLAG_JOHTO_STORY_ROCKET_TAKEOVER, RadioTower2F_EventScript_BuenaHelp
+RadioTower2F_EventScript_BuenaShow::
+	msgbox RadioTower2F_Text_Buena, MSGBOX_DEFAULT
+	release
+	end
+
+RadioTower2F_EventScript_BuenaHelp::
+	msgbox RadioTower2F_Text_RadioTower2FBuenaPasswordIsHelpText, MSGBOX_DEFAULT
+	release
+	end
+
+RadioTower2F_RadioTowerBuenaPrizeReceptionist::
+	msgbox RadioTower2F_Text_BuenaReceptionist, MSGBOX_NPC
+	end
+
+@ Project Ditto: NEW LINE for Sasha's review
+RadioTower2F_Text_Buena:
+	.string "BUENA: Hi! I'm BUENA!\p"
+	.string "Tune in to my PASSWORD SHOW!$"
+
+@ Project Ditto: NEW LINE for Sasha's review
+RadioTower2F_Text_BuenaReceptionist:
+	.string "The PASSWORD SHOW is all about fun.\n"
+	.string "We don't give out prizes these days.$"
+
+RadioTower2F_Text_RadioTower2FTeacherText:
+	.string "Lullabies on the radio may make POKéMON\n"
+	.string "sleep.$"
+
+RadioTower2F_Text_RadioTower2FTeacherText_Rockets:
+	.string "Why would they want to take over the\n"
+	.string "RADIO TOWER?$"
+
+RadioTower2F_Text_RadioTower2FBuenaPasswordIsHelpText:
+	.string "BUENA: Huh? Today's password?\p"
+	.string "HELP, of course!$"
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for RadioTower2F, translated by tools/ditto/import_crystal_events.py.
 
-RadioTower2F_MapScripts::
-	.byte 0
-
 RadioTower2F_SuperNerdScript::
 	msgbox RadioTower2F_SuperNerdText, MSGBOX_NPC
-	end
-
-@ Project Ditto placeholder: needs hand script (depends on story state: checkflag; Crystal RadioTower2FTeacherScript)
-RadioTower2F_TeacherScript::
-	msgbox RadioTower2F_TeacherText_Placeholder, MSGBOX_NPC
 	end
 
 RadioTower2F_TrainerGruntM4::
@@ -49,16 +107,6 @@ RadioTower2F_RadioTowerJigglypuff::
 	release
 	end
 
-@ Project Ditto placeholder: needs hand script (Crystal special: special AskRememberPassword; Crystal Buena)
-RadioTower2F_Buena::
-	msgbox RadioTower2F_BuenaDoYouKnowPasswordText_Placeholder, MSGBOX_NPC
-	end
-
-@ Project Ditto placeholder: needs hand script (Crystal special: special BuenaPrize; Crystal RadioTowerBuenaPrizeReceptionist)
-RadioTower2F_RadioTowerBuenaPrizeReceptionist::
-	msgbox RadioTower2F_BuenaReceptionistPointsForPrizesText_Placeholder, MSGBOX_NPC
-	end
-
 RadioTower2F_SalesSign::
 	msgbox RadioTower2F_SalesSignText, MSGBOX_SIGN
 	end
@@ -77,10 +125,6 @@ RadioTower2F_PokemonRadioSign::
 RadioTower2F_SuperNerdText:
 	.string "You can listen to the radio anywhere.\n"
 	.string "Tune in!$"
-
-RadioTower2F_TeacherText_Placeholder:
-	.string "Lullabies on the radio may make POKéMON\n"
-	.string "sleep.$"
 
 RadioTower2F_GruntM4SeenText:
 	.string "Three years ago, TEAM ROCKET was\n"
@@ -144,14 +188,6 @@ RadioTower2F_BlackBelt2Text:
 
 RadioTower2F_RadioTowerJigglypuffText:
 	.string "JIGGLYPUFF: Jiggly…$"
-
-RadioTower2F_BuenaDoYouKnowPasswordText_Placeholder:
-	.string "BUENA: Hi! Did you tune in to my radio\n"
-	.string "show?$"
-
-RadioTower2F_BuenaReceptionistPointsForPrizesText_Placeholder:
-	.string "You can cash in your saved points for a\n"
-	.string "lovely prize of your choice!$"
 
 RadioTower2F_SalesSignText:
 	.string "2F SALES$"

@@ -38,7 +38,8 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "BurnedTower1F_EusineScript",
-      "flag": "FLAG_JOHTO_HIDE_BURNED_TOWER_1F_EUSINE"
+      "flag": "FLAG_JOHTO_HIDE_BURNED_TOWER_1F_EUSINE",
+      "local_id": "LOCALID_BURNED_TOWER_1F_EUSINE"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_BOY_3",
@@ -51,7 +52,8 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "BurnedTower1F_ObjectEvent",
-      "flag": "FLAG_JOHTO_HIDE_RIVAL_BURNED_TOWER"
+      "flag": "FLAG_JOHTO_HIDE_RIVAL_BURNED_TOWER",
+      "local_id": "LOCALID_BURNED_TOWER_1F_RIVAL"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_HEX_MANIAC",
@@ -64,7 +66,8 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "BurnedTower1F_MortyScript",
-      "flag": "FLAG_JOHTO_HIDE_BURNED_TOWER_MORTY"
+      "flag": "FLAG_JOHTO_HIDE_BURNED_TOWER_MORTY",
+      "local_id": "LOCALID_BURNED_TOWER_1F_MORTY"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
@@ -180,7 +183,17 @@
       "dest_warp_id": "5"
     }
   ],
-  "coord_events": [],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 11,
+      "y": 9,
+      "elevation": 3,
+      "var": "VAR_JOHTO_BURNED_TOWER_SCENE",
+      "var_value": "1",
+      "script": "BurnedTower1F_RivalBattle"
+    }
+  ],
   "bg_events": [
     {
       "type": "hidden_item",

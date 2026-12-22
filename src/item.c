@@ -1,4 +1,5 @@
 #include "global.h"
+#include "ditto_bug_contest.h"
 #include "item.h"
 #include "berry.h"
 #include "string_util.h"
@@ -878,8 +879,14 @@ static u16 SanitizeItemId(u16 itemId)
         return itemId;
 }
 
+// Project Ditto: in the Bug-Catching Contest the SAFARI BALLS are Crystal's PARK BALLS
+static const u8 sText_ParkBall[] = _("PARK BALL");
+static const u8 sText_ParkBallDesc[] = _("The BALL for the\nBug-Catching\nContest.");
+
 const u8 *GetItemName(u16 itemId)
 {
+    if (itemId == ITEM_SAFARI_BALL && DittoBugContestActive())
+        return sText_ParkBall;
     return gItems[SanitizeItemId(itemId)].name;
 }
 
@@ -906,6 +913,8 @@ u8 GetItemHoldEffectParam(u16 itemId)
 
 const u8 *GetItemDescription(u16 itemId)
 {
+    if (itemId == ITEM_SAFARI_BALL && DittoBugContestActive())
+        return sText_ParkBallDesc;
     return gItems[SanitizeItemId(itemId)].description;
 }
 
@@ -937,11 +946,16 @@ ItemUseFunc GetItemFieldFunc(u16 itemId)
 
 u8 GetItemBattleUsage(u16 itemId)
 {
+    // Project Ditto: in a Bug-Catching Contest battle only the PARK BALLS can be used.
+    if (gDittoBugContestBattle && itemId != ITEM_SAFARI_BALL)
+        return ITEM_B_USE_NONE;
     return gItems[SanitizeItemId(itemId)].battleUsage;
 }
 
 ItemUseFunc GetItemBattleFunc(u16 itemId)
 {
+    if (gDittoBugContestBattle && itemId != ITEM_SAFARI_BALL)
+        return NULL;
     return gItems[SanitizeItemId(itemId)].battleUseFunc;
 }
 
