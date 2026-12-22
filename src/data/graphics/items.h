@@ -737,3 +737,19 @@ const u32 gItemIconPalette_MagmaEmblem[] = INCGFX_U32("graphics/items/icon_palet
 
 const u32 gItemIcon_OldSeaMap[] = INCGFX_U32("graphics/items/icons/old_sea_map.png", ".4bpp.lz");
 const u32 gItemIconPalette_OldSeaMap[] = INCGFX_U32("graphics/items/icon_palettes/old_sea_map.pal", ".gbapal.lz");
+
+// Project Ditto: Kurt's balls (tools/ditto/make_kurt_balls.py)
+const u32 gItemIcon_LevelBall[] = INCGFX_U32("graphics/items/icons/level_ball.png", ".4bpp.lz");
+const u32 gItemIconPalette_LevelBall[] = INCGFX_U32("graphics/items/icon_palettes/level_ball.pal", ".gbapal.lz");
+const u32 gItemIcon_LureBall[] = INCGFX_U32("graphics/items/icons/lure_ball.png", ".4bpp.lz");
+const u32 gItemIconPalette_LureBall[] = INCGFX_U32("graphics/items/icon_palettes/lure_ball.pal", ".gbapal.lz");
+const u32 gItemIcon_MoonBall[] = INCGFX_U32("graphics/items/icons/moon_ball.png", ".4bpp.lz");
+const u32 gItemIconPalette_MoonBall[] = INCGFX_U32("graphics/items/icon_palettes/moon_ball.pal", ".gbapal.lz");
+const u32 gItemIcon_FriendBall[] = INCGFX_U32("graphics/items/icons/friend_ball.png", ".4bpp.lz");
+const u32 gItemIconPalette_FriendBall[] = INCGFX_U32("graphics/items/icon_palettes/friend_ball.pal", ".gbapal.lz");
+const u32 gItemIcon_FastBall[] = INCGFX_U32("graphics/items/icons/fast_ball.png", ".4bpp.lz");
+const u32 gItemIconPalette_FastBall[] = INCGFX_U32("graphics/items/icon_palettes/fast_ball.pal", ".gbapal.lz");
+const u32 gItemIcon_HeavyBall[] = INCGFX_U32("graphics/items/icons/heavy_ball.png", ".4bpp.lz");
+const u32 gItemIconPalette_HeavyBall[] = INCGFX_U32("graphics/items/icon_palettes/heavy_ball.pal", ".gbapal.lz");
+const u32 gItemIcon_LoveBall[] = INCGFX_U32("graphics/items/icons/love_ball.png", ".4bpp.lz");
+const u32 gItemIconPalette_LoveBall[] = INCGFX_U32("graphics/items/icon_palettes/love_ball.pal", ".gbapal.lz");

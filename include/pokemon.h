@@ -103,7 +103,9 @@ struct PokemonSubstruct0
     u32 experience;
     u8 ppBonuses;
     u8 friendship;
-    u16 filler;
+    // Project Ditto: was `u16 filler`, which the game never wrote (ZeroBoxMonData leaves it 0).
+    u16 kurtBall:3; // 0: the ball in substruct 3; 1-7: ITEM_LEVEL_BALL..ITEM_LOVE_BALL
+    u16 filler:13;
 };
 
 struct PokemonSubstruct1

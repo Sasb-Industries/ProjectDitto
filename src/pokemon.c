@@ -2263,7 +2263,7 @@ void CreateBoxMon(struct BoxPokemon *boxMon, u16 species, u8 level, u8 fixedIV, 
     SetBoxMonData(boxMon, MON_DATA_MET_LEVEL, &level);
     SetBoxMonData(boxMon, MON_DATA_MET_GAME, &gGameVersion);
     value = ITEM_POKE_BALL;
-    SetBoxMonData(boxMon, MON_DATA_POKEBALL, &value);
+    SetBoxMonData(boxMon, MON_DATA_POKEBALL, &value); // reads the low two bytes
     SetBoxMonData(boxMon, MON_DATA_OT_GENDER, &gSaveBlock2Ptr->playerGender);
 
     if (fixedIV < USE_RANDOM_IVS)
@@ -3907,7 +3907,11 @@ u32 GetBoxMonData3(struct BoxPokemon *boxMon, s32 field, u8 *data)
         retVal = substruct3->metGame;
         break;
     case MON_DATA_POKEBALL:
-        retVal = substruct3->pokeball;
+        // Project Ditto: Kurt's balls live outside the 4-bit field, which then holds a Poke Ball
+        if (substruct0->kurtBall != 0)
+            retVal = FIRST_JOHTO_BALL + substruct0->kurtBall - 1;
+        else
+            retVal = substruct3->pokeball;
         break;
     case MON_DATA_OT_GENDER:
         retVal = substruct3->otGender;
@@ -4307,8 +4311,19 @@ void SetBoxMonData(struct BoxPokemon *boxMon, s32 field, const void *dataArg)
         break;
     case MON_DATA_POKEBALL:
     {
-        u8 pokeball = *data;
-        substruct3->pokeball = pokeball;
+        // Project Ditto: takes a u16 ball item id
+        u16 ball = data[0] | (data[1] << 8);
+
+        if (IS_JOHTO_BALL_ITEM(ball))
+        {
+            substruct0->kurtBall = ball - FIRST_JOHTO_BALL + 1;
+            substruct3->pokeball = ITEM_POKE_BALL;
+        }
+        else
+        {
+            substruct0->kurtBall = 0;
+            substruct3->pokeball = ball;
+        }
         break;
     }
     case MON_DATA_OT_GENDER:

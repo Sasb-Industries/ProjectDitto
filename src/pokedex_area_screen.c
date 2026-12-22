@@ -16,6 +16,7 @@
 #include "trig.h"
 #include "pokedex_area_region_map.h"
 #include "wild_encounter.h"
+#include "constants/map_types.h"
 #include "constants/region_map_sections.h"
 #include "constants/rgb.h"
 #include "constants/songs.h"
@@ -28,7 +29,10 @@
 //   have the species. These are circular sprites that flash twice. The positions of the sprites is
 //   determined by the data for the corresponding MAPSEC in gRegionMapEntries.
 
-// Only maps in the following map groups have their encounters considered for the area screen
+// Project Ditto: the screen shows one region at a time (UP and DOWN switch), and signs at the
+// bottom light up the times of day the species can be found in that region.
+
+// In Hoenn, only maps in the following map groups have their encounters considered for the area screen
 #define MAP_GROUP_TOWNS_AND_ROUTES MAP_GROUP(MAP_PETALBURG_CITY)
 #define MAP_GROUP_DUNGEONS MAP_GROUP(MAP_METEOR_FALLS_1F_1R)
 #define MAP_GROUP_SPECIAL_AREA MAP_GROUP(MAP_SAFARI_ZONE_NORTHWEST)
@@ -50,6 +54,16 @@
 
 #define TAG_AREA_MARKER 2
 #define TAG_AREA_UNKNOWN 3
+#define TAG_AREA_LABEL 4
+#define TAG_AREA_LABEL_DIM 5
+
+enum { AREA_REGION_HOENN, AREA_REGION_KANTO, AREA_REGION_JOHTO, AREA_REGION_SEVII };
+
+enum { AREA_TIME_MORNING = 1, AREA_TIME_DAY = 2, AREA_TIME_NIGHT = 4, AREA_TIME_ALL = 7 };
+
+enum { LABEL_MORN, LABEL_DAY, LABEL_NIGHT, LABEL_HOENN, LABEL_KANTO, LABEL_JOHTO, LABEL_SEVII, LABEL_ARROWS };
+
+#define NUM_AREA_LABELS 5 // three times, the region, the arrows
 
 #define MAX_AREA_HIGHLIGHTS 64 // Maximum number of rectangular route highlights
 #define MAX_AREA_MARKERS 32 // Maximum number of circular spot highlights
@@ -89,14 +103,23 @@ struct
     /*0xF70*/ u8 charBuffer[64];
     /*0xFB0*/ struct Sprite *areaUnknownSprites[3];
     /*0xFBC*/ u8 areaUnknownGraphicsBuffer[0x600];
+    u8 region; // AREA_REGION_*, or a later Sevii page
+    u8 playerRegion;
+    u8 timeMask; // AREA_TIME_*
+    struct Sprite *labelSprites[NUM_AREA_LABELS];
+    u16 regionTilemap[32 * 32];
 } static EWRAM_DATA *sPokedexAreaScreen = NULL;
 
 static void FindMapsWithMon(u16);
 static void BuildAreaGlowTilemap(void);
 static void SetAreaHasMon(u16, u16);
-static void SetSpecialMapHasMon(u16, u16);
+static bool32 SetSpecialMapHasMon(u16, u16);
+static bool32 AddMapWithMon(u8, u8);
+static bool32 GetAreaBox(mapsec_u16_t, u16 *, u16 *, u16 *, u16 *);
 static mapsec_u16_t GetRegionMapSectionId(u8, u8);
-static bool8 MapHasSpecies(const struct WildPokemonHeader *, u16);
+static u8 MapSpeciesTimes(const struct WildPokemonHeader *, u16);
+static u8 GetRegionOfMap(u8, u8);
+static void CreateAreaLabelSprites(void);
 static bool8 MonListHasSpecies(const struct WildPokemonInfo *, u16, u16);
 static void DoAreaGlow(void);
 static void Task_ShowPokedexAreaScreen(u8);
@@ -109,6 +132,28 @@ static void DestroyAreaScreenSprites(void);
 
 static const u32 sAreaGlow_Pal[] = INCGFX_U32("graphics/pokedex/area_glow.png", ".gbapal");
 static const u32 sAreaGlow_Gfx[] = INCGFX_U32("graphics/pokedex/area_glow.png", ".4bpp.lz");
+
+static const u32 sAreaLabel_Gfx[] = INCGFX_U32("graphics/pokedex/area_labels.png", ".4bpp");
+static const u16 sAreaLabel_Pal[] = INCGFX_U16("graphics/pokedex/area_labels.png", ".gbapal");
+static const u16 sAreaLabelDim_Pal[16] = {0, RGB(5, 5, 7), RGB(13, 13, 14), RGB(20, 20, 21)};
+
+// Kanto's dungeons have no square of their own on the town map picture, so their markers go
+// where FireRed's map puts them (cells of the Kanto grid).
+static const struct { mapsec_u16_t mapSecId; u8 x, y; } sKantoDungeonCells[] =
+{
+    {MAPSEC_VIRIDIAN_FOREST,   4,  6},
+    {MAPSEC_MT_MOON,           9,  3},
+    {MAPSEC_S_S_ANNE,         10,  8},
+    {MAPSEC_DIGLETTS_CAVE,    15,  9},
+    {MAPSEC_KANTO_VICTORY_ROAD, 2,  4},
+    {MAPSEC_POKEMON_MANSION,   4, 14},
+    {MAPSEC_KANTO_SAFARI_ZONE, 12, 12},
+    {MAPSEC_CERULEAN_CAVE,    14,  3},
+    {MAPSEC_ROCK_TUNNEL,      18,  3},
+    {MAPSEC_SEAFOAM_ISLANDS,   8, 14},
+    {MAPSEC_POKEMON_TOWER,    18,  6},
+    {MAPSEC_POWER_PLANT,      18,  4},
+};
 
 static const u16 sSpeciesHiddenFromAreaScreen[] = { SPECIES_WYNAUT };
 
@@ -242,8 +287,10 @@ static bool8 DrawAreaGlow(void)
 static void FindMapsWithMon(u16 species)
 {
     u16 i;
+    u8 times;
     struct Roamer *roamer;
 
+    sPokedexAreaScreen->timeMask = 0;
     sPokedexAreaScreen->alteringCaveCounter = 0;
     sPokedexAreaScreen->alteringCaveId = VarGet(VAR_ALTERING_CAVE_WILD_SET);
     if (sPokedexAreaScreen->alteringCaveId >= NUM_ALTERING_CAVE_TABLES)
@@ -269,54 +316,125 @@ static void FindMapsWithMon(u16 species)
         // up to allow handling others.
         for (i = 0; sFeebasData[i][0] != NUM_SPECIES; i++)
         {
-            if (species == sFeebasData[i][0])
+            if (species == sFeebasData[i][0] && sPokedexAreaScreen->region == AREA_REGION_HOENN)
             {
-                switch (sFeebasData[i][1])
-                {
-                case MAP_GROUP_TOWNS_AND_ROUTES:
-                    SetAreaHasMon(sFeebasData[i][1], sFeebasData[i][2]);
-                    break;
-                case MAP_GROUP_DUNGEONS:
-                case MAP_GROUP_SPECIAL_AREA:
-                    SetSpecialMapHasMon(sFeebasData[i][1], sFeebasData[i][2]);
-                    break;
-                }
+                if (AddMapWithMon(sFeebasData[i][1], sFeebasData[i][2]))
+                    sPokedexAreaScreen->timeMask = AREA_TIME_ALL;
             }
         }
 
         // Add regular species to the area map
         for (i = 0; gWildMonHeaders[i].mapGroup != MAP_GROUP(MAP_UNDEFINED); i++)
         {
-            if (MapHasSpecies(&gWildMonHeaders[i], species))
-            {
-                switch (gWildMonHeaders[i].mapGroup)
-                {
-                case MAP_GROUP_TOWNS_AND_ROUTES:
-                    SetAreaHasMon(gWildMonHeaders[i].mapGroup, gWildMonHeaders[i].mapNum);
-                    break;
-                case MAP_GROUP_DUNGEONS:
-                case MAP_GROUP_SPECIAL_AREA:
-                    SetSpecialMapHasMon(gWildMonHeaders[i].mapGroup, gWildMonHeaders[i].mapNum);
-                    break;
-                }
-            }
+            // Read every header, so the Altering Cave sets are counted in order.
+            times = MapSpeciesTimes(&gWildMonHeaders[i], species);
+            if (times != 0
+             && GetRegionOfMap(gWildMonHeaders[i].mapGroup, gWildMonHeaders[i].mapNum) == sPokedexAreaScreen->region
+             && AddMapWithMon(gWildMonHeaders[i].mapGroup, gWildMonHeaders[i].mapNum))
+                sPokedexAreaScreen->timeMask |= times;
         }
     }
     else
     {
         // This is the roamer's species, show where the roamer is currently
+        u8 group, num;
+
+        sPokedexAreaScreen->numOverworldAreas = 0;
         sPokedexAreaScreen->numSpecialAreas = 0;
         if (roamer->active)
         {
-            GetRoamerLocation(&sPokedexAreaScreen->overworldAreasWithMons[0].mapGroup, &sPokedexAreaScreen->overworldAreasWithMons[0].mapNum);
-            sPokedexAreaScreen->overworldAreasWithMons[0].regionMapSectionId = Overworld_GetMapHeaderByGroupAndId(sPokedexAreaScreen->overworldAreasWithMons[0].mapGroup, sPokedexAreaScreen->overworldAreasWithMons[0].mapNum)->regionMapSectionId;
-            sPokedexAreaScreen->numOverworldAreas = 1;
-        }
-        else
-        {
-            sPokedexAreaScreen->numOverworldAreas = 0;
+            GetRoamerLocation(&group, &num);
+            if (GetRegionOfMap(group, num) == sPokedexAreaScreen->region && AddMapWithMon(group, num))
+                sPokedexAreaScreen->timeMask = AREA_TIME_ALL;
         }
     }
+}
+
+static u8 GetRegionOfMap(u8 group, u8 num)
+{
+    u8 region;
+    u16 x, y, width, height;
+
+    if (group >= MAP_GROUP(MAP_PALLET_TOWN) && group <= MAP_GROUP(MAP_ROUTE25_SEA_COTTAGE))
+        return AREA_REGION_KANTO;
+    if (group >= MAP_GROUP(MAP_OLIVINE_POKECENTER_1F) && group <= MAP_GROUP(MAP_ROUTE_30))
+        return AREA_REGION_JOHTO;
+    if (group >= MAP_GROUP(MAP_ONE_ISLAND) && group <= MAP_GROUP(MAP_SEVEN_ISLAND_SEVAULT_CANYON_HOUSE))
+    {
+        // The Sevii Islands: whichever of their map pages has this section, if there are any.
+        for (region = AREA_REGION_SEVII; region < DittoGetNumRegionMaps(); region++)
+        {
+            if (DittoGetRegionMapBox(region, GetRegionMapSectionId(group, num), &x, &y, &width, &height))
+                return region;
+        }
+        return 0xFF;
+    }
+    return AREA_REGION_HOENN;
+}
+
+// Where a map section's marker or glow goes on the shown region's picture, in screen tiles.
+static bool32 GetAreaBox(mapsec_u16_t mapSecId, u16 *x, u16 *y, u16 *width, u16 *height)
+{
+    u32 i;
+
+    if (DittoGetRegionMapBox(sPokedexAreaScreen->region, mapSecId, x, y, width, height))
+        return TRUE;
+    if (sPokedexAreaScreen->region == AREA_REGION_KANTO)
+    {
+        for (i = 0; i < ARRAY_COUNT(sKantoDungeonCells); i++)
+        {
+            if (sKantoDungeonCells[i].mapSecId == mapSecId
+             && DittoGetRegionMapBox(AREA_REGION_KANTO, MAPSEC_PALLET_TOWN, x, y, width, height))
+            {
+                // Pallet Town's box is at cell (4, 11): offset from it to the dungeon's cell.
+                *x += sKantoDungeonCells[i].x - 4;
+                *y += sKantoDungeonCells[i].y - 11;
+                return TRUE;
+            }
+        }
+    }
+    return FALSE;
+}
+
+// Adds a map to the glows (a town or route drawn on the picture) or the markers (anything else).
+// FALSE if the screen cannot show it.
+static bool32 AddMapWithMon(u8 mapGroup, u8 mapNum)
+{
+    u16 x, y, width, height;
+    mapsec_u16_t mapSecId;
+
+    if (sPokedexAreaScreen->region == AREA_REGION_HOENN)
+    {
+        switch (mapGroup)
+        {
+        case MAP_GROUP_TOWNS_AND_ROUTES:
+            SetAreaHasMon(mapGroup, mapNum);
+            return TRUE;
+        case MAP_GROUP_DUNGEONS:
+        case MAP_GROUP_SPECIAL_AREA:
+            return SetSpecialMapHasMon(mapGroup, mapNum);
+        }
+        return FALSE;
+    }
+
+    mapSecId = GetRegionMapSectionId(mapGroup, mapNum);
+    if (!GetAreaBox(mapSecId, &x, &y, &width, &height))
+        return FALSE;
+    switch (GetMapTypeByGroupAndId(mapGroup, mapNum))
+    {
+    case MAP_TYPE_TOWN:
+    case MAP_TYPE_CITY:
+    case MAP_TYPE_ROUTE:
+    case MAP_TYPE_OCEAN_ROUTE:
+        // A route drawn on the picture glows. Kanto's forest and Safari Zone have no square.
+        if (DittoGetRegionMapBox(sPokedexAreaScreen->region, mapSecId, &x, &y, &width, &height))
+        {
+            SetAreaHasMon(mapGroup, mapNum);
+            return TRUE;
+        }
+        break;
+    }
+    return SetSpecialMapHasMon(mapGroup, mapNum);
 }
 
 static void SetAreaHasMon(u16 mapGroup, u16 mapNum)
@@ -330,7 +448,7 @@ static void SetAreaHasMon(u16 mapGroup, u16 mapNum)
     }
 }
 
-static void SetSpecialMapHasMon(u16 mapGroup, u16 mapNum)
+static bool32 SetSpecialMapHasMon(u16 mapGroup, u16 mapNum)
 {
     int i;
 
@@ -343,14 +461,14 @@ static void SetSpecialMapHasMon(u16 mapGroup, u16 mapNum)
             for (i = 0; i < ARRAY_COUNT(sMovingRegionMapSections); i++)
             {
                 if (regionMapSectionId == sMovingRegionMapSections[i])
-                    return;
+                    return FALSE;
             }
 
             // Don't highlight the area if it's an undiscovered landmark (e.g. Sky Pillar)
             for (i = 0; sLandmarkData[i][0] != MAPSEC_NONE; i++)
             {
                 if (regionMapSectionId == sLandmarkData[i][0] && !FlagGet(sLandmarkData[i][1]))
-                    return;
+                    return FALSE;
             }
 
             // Check if this special area is already being tracked
@@ -366,8 +484,10 @@ static void SetSpecialMapHasMon(u16 mapGroup, u16 mapNum)
                 sPokedexAreaScreen->specialAreaRegionMapSectionIds[i] = regionMapSectionId;
                 sPokedexAreaScreen->numSpecialAreas++;
             }
+            return TRUE;
         }
     }
+    return FALSE;
 }
 
 static mapsec_u16_t GetRegionMapSectionId(u8 mapGroup, u8 mapNum)
@@ -375,37 +495,37 @@ static mapsec_u16_t GetRegionMapSectionId(u8 mapGroup, u8 mapNum)
     return Overworld_GetMapHeaderByGroupAndId(mapGroup, mapNum)->regionMapSectionId;
 }
 
-static bool8 MapHasSpecies(const struct WildPokemonHeader *info, u16 species)
+// Project Ditto: the times of day (AREA_TIME_*) this map has the species. A missing morning or
+// night table means the plain (day) table; water and Rock Smash are the same all day.
+static u8 MapSpeciesTimes(const struct WildPokemonHeader *info, u16 species)
 {
+    u8 times = 0;
+    const struct WildPokemonInfo *morning = info->landMonsInfoMorning ? info->landMonsInfoMorning : info->landMonsInfo;
+    const struct WildPokemonInfo *night = info->landMonsInfoNight ? info->landMonsInfoNight : info->landMonsInfo;
+    const struct WildPokemonInfo *nightFishing = info->fishingMonsInfoNight ? info->fishingMonsInfoNight : info->fishingMonsInfo;
+
     // If this is a header for Altering Cave, skip it if it's not the current Altering Cave encounter set
     if (GetRegionMapSectionId(info->mapGroup, info->mapNum) == MAPSEC_ALTERING_CAVE)
     {
         sPokedexAreaScreen->alteringCaveCounter++;
         if (sPokedexAreaScreen->alteringCaveCounter != sPokedexAreaScreen->alteringCaveId + 1)
-            return FALSE;
+            return 0;
     }
 
+    if (MonListHasSpecies(morning, species, NUM_LAND_MONS_ENCOUNTER_SLOTS))
+        times |= AREA_TIME_MORNING;
     if (MonListHasSpecies(info->landMonsInfo, species, NUM_LAND_MONS_ENCOUNTER_SLOTS))
-        return TRUE;
-    // Project Ditto: the morning and night land tables count too, so the area shows
-    // everywhere the species can be met at any time of day.
-    if (MonListHasSpecies(info->landMonsInfoMorning, species, NUM_LAND_MONS_ENCOUNTER_SLOTS))
-        return TRUE;
-    if (MonListHasSpecies(info->landMonsInfoNight, species, NUM_LAND_MONS_ENCOUNTER_SLOTS))
-        return TRUE;
-    if (MonListHasSpecies(info->waterMonsInfo, species, NUM_WATER_MONS_ENCOUNTER_SLOTS))
-        return TRUE;
-// When searching the fishing encounters, this incorrectly uses the size of the land encounters.
-// As a result it's reading out of bounds of the fishing encounters tables.
-#ifdef BUGFIX
+        times |= AREA_TIME_DAY;
+    if (MonListHasSpecies(night, species, NUM_LAND_MONS_ENCOUNTER_SLOTS))
+        times |= AREA_TIME_NIGHT;
     if (MonListHasSpecies(info->fishingMonsInfo, species, NUM_FISHING_MONS_ENCOUNTER_SLOTS))
-#else
-    if (MonListHasSpecies(info->fishingMonsInfo, species, NUM_LAND_MONS_ENCOUNTER_SLOTS))
-#endif
-        return TRUE;
-    if (MonListHasSpecies(info->rockSmashMonsInfo, species, NUM_ROCK_SMASH_MONS_ENCOUNTER_SLOTS))
-        return TRUE;
-    return FALSE;
+        times |= AREA_TIME_MORNING | AREA_TIME_DAY;
+    if (MonListHasSpecies(nightFishing, species, NUM_FISHING_MONS_ENCOUNTER_SLOTS))
+        times |= AREA_TIME_NIGHT;
+    if (MonListHasSpecies(info->waterMonsInfo, species, NUM_WATER_MONS_ENCOUNTER_SLOTS)
+     || MonListHasSpecies(info->rockSmashMonsInfo, species, NUM_ROCK_SMASH_MONS_ENCOUNTER_SLOTS))
+        times = AREA_TIME_ALL;
+    return times;
 }
 
 static bool8 MonListHasSpecies(const struct WildPokemonInfo *info, u16 species, u16 size)
@@ -570,7 +690,7 @@ static void DoAreaGlow(void)
             // Flash the marker
             // With a max of 4, the marker will disappear twice
             sPokedexAreaScreen->markerFlashCounter++;
-            for (i = 0; i < sPokedexAreaScreen->numSpecialAreas; i++)
+            for (i = 0; i < sPokedexAreaScreen->numAreaMarkerSprites; i++)
                 sPokedexAreaScreen->areaMarkerSprites[i]->invisible = sPokedexAreaScreen->markerFlashCounter & 1;
 
             if (sPokedexAreaScreen->markerFlashCounter > 4)
@@ -594,6 +714,11 @@ void ShowPokedexAreaScreen(u16 species, u8 *screenSwitchState)
     sPokedexAreaScreen->species = species;
     sPokedexAreaScreen->screenSwitchState = screenSwitchState;
     screenSwitchState[0] = 0;
+    // Open on the player's own region.
+    sPokedexAreaScreen->region = GetRegionOfMap(gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum);
+    if (sPokedexAreaScreen->region >= DittoGetNumRegionMaps())
+        sPokedexAreaScreen->region = AREA_REGION_KANTO; // Sevii, while it has no map
+    sPokedexAreaScreen->playerRegion = sPokedexAreaScreen->region;
     taskId = CreateTask(Task_ShowPokedexAreaScreen, 0);
     gTasks[taskId].tState = 0;
 }
@@ -612,6 +737,14 @@ static void Task_ShowPokedexAreaScreen(u8 taskId)
     case 1:
         SetBgAttribute(3, BG_ATTR_CHARBASEINDEX, 3);
         LoadPokedexAreaMapGfx(&sPokedexAreaMapTemplate);
+        if (sPokedexAreaScreen->region != AREA_REGION_HOENN)
+        {
+            const u32 *gfx, *tilemap;
+            const u16 *pal;
+
+            DittoGetRegionMapPicture(sPokedexAreaScreen->region, &gfx, &tilemap, &pal);
+            DittoLoadPokedexAreaRegion(gfx, tilemap, pal, sPokedexAreaScreen->regionTilemap);
+        }
         StringFill(sPokedexAreaScreen->charBuffer, CHAR_SPACE, 16);
         break;
     case 2:
@@ -627,8 +760,10 @@ static void Task_ShowPokedexAreaScreen(u8 taskId)
             return;
         break;
     case 5:
-        ShowRegionMapForPokedexAreaScreen(&sPokedexAreaScreen->regionMap);
-        CreateRegionMapPlayerIcon(1, 1);
+        ShowRegionMapForPokedexAreaScreen(&sPokedexAreaScreen->regionMap, sPokedexAreaScreen->region,
+                                          sPokedexAreaScreen->region == sPokedexAreaScreen->playerRegion);
+        if (sPokedexAreaScreen->region == sPokedexAreaScreen->playerRegion)
+            CreateRegionMapPlayerIcon(1, 1);
         PokedexAreaScreen_UpdateRegionMapVariablesAndVideoRegs(0, -8);
         break;
     case 6:
@@ -639,6 +774,7 @@ static void Task_ShowPokedexAreaScreen(u8 taskId)
         break;
     case 8:
         CreateAreaUnknownSprites();
+        CreateAreaLabelSprites();
         break;
     case 9:
         BeginNormalPaletteFade(PALETTES_ALL & ~(0x14), 0, 16, 0, RGB_BLACK);
@@ -682,6 +818,14 @@ static void Task_HandlePokedexAreaScreenInput(u8 taskId)
             gTasks[taskId].data[1] = 2;
             PlaySE(SE_DEX_PAGE);
         }
+        else if (JOY_NEW(DPAD_UP | DPAD_DOWN))
+        {
+            u8 count = DittoGetNumRegionMaps();
+
+            sPokedexAreaScreen->region = (sPokedexAreaScreen->region + (JOY_NEW(DPAD_UP) ? count - 1 : 1)) % count;
+            gTasks[taskId].data[1] = 3;
+            PlaySE(SE_DEX_PAGE);
+        }
         else
             return;
         break;
@@ -692,6 +836,15 @@ static void Task_HandlePokedexAreaScreenInput(u8 taskId)
         if (gPaletteFade.active)
             return;
         DestroyAreaScreenSprites();
+        if (gTasks[taskId].data[1] == 3)
+        {
+            // Another region: build the screen again.
+            FreePokedexAreaMapBgNum();
+            gTasks[taskId].data[1] = 0;
+            gTasks[taskId].tState = 0;
+            gTasks[taskId].func = Task_ShowPokedexAreaScreen;
+            return;
+        }
         sPokedexAreaScreen->screenSwitchState[0] = gTasks[taskId].data[1];
         ResetPokedexAreaMapBg();
         DestroyTask(taskId);
@@ -718,6 +871,7 @@ static void CreateAreaMarkerSprites(void)
     static s16 i;
     static mapsec_s16_t mapSecId;
     static s16 numSprites;
+    u16 boxX, boxY, boxWidth, boxHeight;
 
     LoadSpriteSheet(&sAreaMarkerSpriteSheet);
     LoadSpritePalette(&sAreaMarkerSpritePalette);
@@ -725,10 +879,10 @@ static void CreateAreaMarkerSprites(void)
     for (i = 0; i < sPokedexAreaScreen->numSpecialAreas; i++)
     {
         mapSecId = sPokedexAreaScreen->specialAreaRegionMapSectionIds[i];
-        x = 8 * (gRegionMapEntries[mapSecId].x + 1) + 4;
-        y = 8 * (gRegionMapEntries[mapSecId].y) + 28;
-        x += 4 * (gRegionMapEntries[mapSecId].width - 1);
-        y += 4 * (gRegionMapEntries[mapSecId].height - 1);
+        if (!GetAreaBox(mapSecId, &boxX, &boxY, &boxWidth, &boxHeight))
+            continue;
+        x = 8 * boxX + 4 + 4 * (boxWidth - 1);
+        y = 8 * boxY + 12 + 4 * (boxHeight - 1);
         spriteId = CreateSprite(&sAreaMarkerSpriteTemplate, x, y, 0);
         if (spriteId != MAX_SPRITES)
         {
@@ -744,6 +898,15 @@ static void DestroyAreaScreenSprites(void)
 {
     u16 i;
 
+    FreeSpriteTilesByTag(TAG_AREA_LABEL);
+    FreeSpritePaletteByTag(TAG_AREA_LABEL);
+    FreeSpritePaletteByTag(TAG_AREA_LABEL_DIM);
+    for (i = 0; i < NUM_AREA_LABELS; i++)
+    {
+        if (sPokedexAreaScreen->labelSprites[i])
+            DestroySprite(sPokedexAreaScreen->labelSprites[i]);
+    }
+
     // Destroy area marker sprites
     FreeSpriteTilesByTag(TAG_AREA_MARKER);
     FreeSpritePaletteByTag(TAG_AREA_MARKER);
@@ -757,6 +920,50 @@ static void DestroyAreaScreenSprites(void)
     {
         if (sPokedexAreaScreen->areaUnknownSprites[i])
             DestroySprite(sPokedexAreaScreen->areaUnknownSprites[i]);
+    }
+}
+
+static const struct OamData sAreaLabelOamData =
+{
+    .shape = SPRITE_SHAPE(32x16),
+    .size = SPRITE_SIZE(32x16),
+    .priority = 0
+};
+
+static void CreateAreaLabelSprites(void)
+{
+    static const struct SpriteSheet sheet = {sAreaLabel_Gfx, sizeof(sAreaLabel_Gfx), TAG_AREA_LABEL};
+    static const struct SpritePalette lit = {sAreaLabel_Pal, TAG_AREA_LABEL};
+    static const struct SpritePalette dim = {sAreaLabelDim_Pal, TAG_AREA_LABEL_DIM};
+    static const s16 sPos[NUM_AREA_LABELS][2] = {{22, 151}, {56, 151}, {90, 151}, {220, 28}, {195, 28}};
+    struct SpriteTemplate template = {TAG_AREA_LABEL, TAG_AREA_LABEL, &sAreaLabelOamData, gDummySpriteAnimTable, NULL, gDummySpriteAffineAnimTable, SpriteCallbackDummy};
+    u32 i, frame;
+
+    LoadSpriteSheet(&sheet);
+    LoadSpritePalette(&lit);
+    LoadSpritePalette(&dim);
+    for (i = 0; i < NUM_AREA_LABELS; i++)
+    {
+        u8 spriteId;
+
+        template.paletteTag = TAG_AREA_LABEL;
+        if (i < 3)
+        {
+            frame = LABEL_MORN + i;
+            if (!(sPokedexAreaScreen->timeMask & (1 << i)))
+                template.paletteTag = TAG_AREA_LABEL_DIM;
+        }
+        else if (i == 3)
+            frame = LABEL_HOENN + min(sPokedexAreaScreen->region, AREA_REGION_SEVII);
+        else
+            frame = LABEL_ARROWS;
+        spriteId = CreateSprite(&template, sPos[i][0], sPos[i][1], 0);
+        sPokedexAreaScreen->labelSprites[i] = NULL;
+        if (spriteId != MAX_SPRITES)
+        {
+            gSprites[spriteId].oam.tileNum += frame * 8;
+            sPokedexAreaScreen->labelSprites[i] = &gSprites[spriteId];
+        }
     }
 }
 

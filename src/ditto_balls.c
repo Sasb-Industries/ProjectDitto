@@ -98,13 +98,6 @@ u8 DittoAdjustCatchRateForBall(u16 ball, u8 catchRate)
     return catchRate;
 }
 
-u16 DittoStoredBallItem(u16 ball)
-{
-    if (IS_JOHTO_BALL_ITEM(ball))
-        return ITEM_POKE_BALL;
-    return ball;
-}
-
 void DittoOnBallCatch(struct Pokemon *mon, u16 ball)
 {
     if (ball == ITEM_FRIEND_BALL)
