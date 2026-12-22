@@ -9596,7 +9596,7 @@ Move_DAZZLING_GLEAM:
 
 Move_PLAY_ROUGH:
 	loadspritegfx ANIM_TAG_IMPACT
-	loadspritegfx ANIM_TAG_MAGENTA_HEART
+	loadspritegfx ANIM_TAG_RED_HEART
 	createsprite gHorizontalLungeSpriteTemplate, ANIM_ATTACKER, 2, 4, 6
 	delay 6
 	create_basic_hitsplat_sprite ANIM_TARGET, 3, x=-12, y=-8, relative_to=ANIM_TARGET, animation=1
@@ -9605,12 +9605,12 @@ Move_PLAY_ROUGH:
 	delay 7
 	create_basic_hitsplat_sprite ANIM_TARGET, 3, x=14, y=4, relative_to=ANIM_TARGET, animation=1
 	playsewithpan SE_M_COMET_PUNCH, SOUND_PAN_TARGET
-	createsprite gMagentaHeartSpriteTemplate, ANIM_TARGET, 3, -16, 10
+	createsprite gRedHeartBurstSpriteTemplate, ANIM_TARGET, 3, -192, -30
 	delay 7
 	create_basic_hitsplat_sprite ANIM_TARGET, 3, x=-6, y=12, relative_to=ANIM_TARGET, animation=1
 	playsewithpan SE_M_DOUBLE_SLAP, SOUND_PAN_TARGET
 	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 4, 0, 8, 1
-	createsprite gMagentaHeartSpriteTemplate, ANIM_TARGET, 3, 18, 10
+	createsprite gRedHeartBurstSpriteTemplate, ANIM_TARGET, 3, 224, -34
 	delay 8
 	create_basic_hitsplat_sprite ANIM_TARGET, 3, x=4, y=-4, relative_to=ANIM_TARGET, animation=0
 	playsewithpan SE_M_MEGA_KICK2, SOUND_PAN_TARGET
@@ -9621,16 +9621,16 @@ Move_PLAY_ROUGH:
 Move_FAIRY_WIND:
 	loadspritegfx ANIM_TAG_GUST
 	loadspritegfx ANIM_TAG_IMPACT
-	loadspritegfx ANIM_TAG_MAGENTA_HEART
+	loadspritegfx ANIM_TAG_RED_HEART
 	monbg ANIM_DEF_PARTNER
 	splitbgprio ANIM_TARGET
 	setalpha 12, 8
 	playsewithpan SE_M_GUST, SOUND_PAN_TARGET
 	createsprite gEllipticalGustSpriteTemplate, ANIM_ATTACKER, 2, 0, -16
 	createvisualtask AnimTask_AnimateGustTornadoPalette, 5, 1, 70
-	createsprite gMagentaHeartSpriteTemplate, ANIM_TARGET, 3, -18, 24
+	createsprite gRedHeartBurstSpriteTemplate, ANIM_TARGET, 3, -160, -28
 	delay 16
-	createsprite gMagentaHeartSpriteTemplate, ANIM_TARGET, 3, 20, 16
+	createsprite gRedHeartBurstSpriteTemplate, ANIM_TARGET, 3, 192, -36
 	waitforvisualfinish
 	createvisualtask AnimTask_ShakeMon2, 5, ANIM_TARGET, 1, 0, 7, 1
 	create_basic_hitsplat_sprite ANIM_ATTACKER, 2, x=0, y=0, relative_to=ANIM_TARGET, animation=2
