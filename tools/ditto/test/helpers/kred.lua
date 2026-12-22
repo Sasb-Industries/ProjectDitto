@@ -20,3 +20,35 @@ function kredHallOfFame()
     wait(200)
     return kredUntil(C.MAP_LITTLEROOT_TOWN_BRENDANS_HOUSE_2F)
 end
+
+-- The respawn point, as map() would give it (SaveBlock1.lastHealLocation).
+function kredRespawnMap()
+    local sb1 = emu:read32(SYM.gSaveBlock1Ptr)
+    return emu:read8(sb1 + 0x1C) << 8 | emu:read8(sb1 + 0x1D)
+end
+
+-- Stands below Red and talks; presses A until the battle is up. True if it is.
+function kredChallenge()
+    pcall(warp, C.MAP_SILVER_CAVE_ROOM_3, 9, 11)
+    wait(60)
+    face(KEY.UP)
+    interact()
+    kredShot("speech")
+    return kjtToBattle(300)
+end
+
+-- Fights the battle out with the lead's first move, topping up its HP and PP (the test is
+-- about the scene around the battle, not the odds of winning it).
+function kredWinBattle()
+    local mon = sym("gBattleMons")
+    local shots = 0
+    for _ = 1, 3000 do
+        if not ktrInBattle() then return true end
+        emu:write8(mon + 0x24, 10)
+        if emu:read16(mon + 0x28) > 0 then emu:write16(mon + 0x28, emu:read16(mon + 0x2C)) end
+        hold(KEY.A, 4); wait(24)
+        shots = shots + 1
+        if shots == 40 then shot("kred_battle_mid") end
+    end
+    return false
+end
