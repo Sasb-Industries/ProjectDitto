@@ -4715,7 +4715,7 @@ static const struct TrainerMonNoItemCustomMoves sParty_KantoCooltrainerYuji[] = 
     .iv = 100,
     .lvl = 69,
     .species = SPECIES_ONIX,
-    .moves = {MOVE_DRAGON_BREATH, MOVE_SANDSTORM, MOVE_ROCK_THROW, MOVE_DOUBLE_EDGE},
+    .moves = {MOVE_IRON_TAIL, MOVE_SANDSTORM, MOVE_ROCK_THROW, MOVE_DOUBLE_EDGE},
     },
     {
     .iv = 100,
@@ -6497,13 +6497,13 @@ static const struct TrainerMonNoItemCustomMoves sParty_KantoCoolCoupleRayTyra[] 
     .iv = 100,
     .lvl = 70,
     .species = SPECIES_NIDOQUEEN,
-    .moves = {MOVE_SUPERPOWER, MOVE_BODY_SLAM, MOVE_DOUBLE_KICK, MOVE_POISON_STING},
+    .moves = {MOVE_EARTHQUAKE, MOVE_BODY_SLAM, MOVE_DOUBLE_KICK, MOVE_POISON_STING},
     },
     {
     .iv = 100,
     .lvl = 70,
     .species = SPECIES_NIDOKING,
-    .moves = {MOVE_MEGAHORN, MOVE_THRASH, MOVE_DOUBLE_KICK, MOVE_POISON_STING},
+    .moves = {MOVE_EARTHQUAKE, MOVE_THRASH, MOVE_DOUBLE_KICK, MOVE_POISON_STING},
     },
 };
 
