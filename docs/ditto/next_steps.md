@@ -1,6 +1,6 @@
 # Unfinished steps
 
-Written 2026-12-22, when the running work was closed out early. Each part is one agent's brief in short. Base every branch on `merge17` (or on `kanto-first-visit` once that is merged).
+Written 2026-12-22, when the running work was closed out early. Each part is one agent's brief in short. Base every branch on `kanto-first-visit`.
 
 ## Fairy, steps 2 to 5 (step 1, the type and Gen 6's chart, is done)
 
