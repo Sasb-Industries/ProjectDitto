@@ -1,4 +1,4 @@
-@ Project Ditto placeholder: the railway loop joining Goldenrod (Johto), Saffron
+@ Project Ditto: the railway loop joining Goldenrod (Johto), Saffron
 @ (Kanto) and Mauville (Hoenn). FLAG_DITTO_RAILWAY_OPEN is set by Route 135's map
 @ script when the player walks back into Hoenn after the eighth Johto badge and the
 @ Indigo league, so the line never shortens the story before the last leg. After that every ride is free.

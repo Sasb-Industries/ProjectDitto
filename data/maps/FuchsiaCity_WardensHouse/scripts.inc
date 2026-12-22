@@ -1,5 +1,5 @@
 
-@ Project Ditto placeholder: gives HM STRENGTH once.
+@ Project Ditto: gives HM STRENGTH once.
 @ FireRed's Warden spot. The Gold Teeth fetch quest is not built.
 @ No flag: HMs cannot be sold or tossed, so the giver checks the bag and the PC.
 FuchsiaCity_WardensHouse_EventScript_Warden::

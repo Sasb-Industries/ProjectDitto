@@ -158,11 +158,10 @@ EcruteakGym_Text_MortyWin:
 	.string "I'm not good enough yet…\p"
 	.string "All right. This BADGE is yours.$"
 
+@ Project Ditto: NEW LINE for Sasha's review
 EcruteakGym_Text_MortyBadge:
 	.string "By having FOG-BADGE, POKéMON up to L76\n"
 	.string "will obey you.\p"
-	.string "Also, POKéMON that know SURF will be\n"
-	.string "able to use that move anytime.\p"
 	.string "I want you to have this too.$"
 
 EcruteakGym_Text_MortyTM:

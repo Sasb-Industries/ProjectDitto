@@ -88,11 +88,10 @@ PewterCity_Gym_Text_ReceivedBoulderBadge:
 	.string "{PLAYER} received the BOULDERBADGE\n"
 	.string "from BROCK!$"
 
+@ Project Ditto: NEW LINE for Sasha's review
 PewterCity_Gym_Text_ExplainBoulderBadge:
-	.string "Just having the BOULDERBADGE makes\n"
-	.string "your POKéMON more powerful.\p"
-	.string "It also enables the use of the\n"
-	.string "move FLASH outside of battle.\p"
+	.string "With the BOULDERBADGE, you can use\n"
+	.string "the move FLASH outside of battle.\p"
 	.string "Of course, a POKéMON must know the\n"
 	.string "move FLASH to use it.$"
 

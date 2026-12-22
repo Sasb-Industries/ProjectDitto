@@ -477,13 +477,4 @@ DragonShrine_Text_ExplainRockClimb:
 @ Crystal's events for DragonShrine, translated by tools/ditto/import_crystal_events.py.
 @ Crystal scene script not ported (story state): DragonShrineTakeTestScene, SCENE_DRAGONSHRINE_TAKE_TEST
 @ Crystal scene script not ported (story state): DragonShrineNoopScene, SCENE_DRAGONSHRINE_NOOP
-
-@ Project Ditto placeholder: needs hand script (gift Pokemon: givepoke; Crystal DragonShrineElder1Script)
-DragonShrine_Elder1Script::
-	msgbox DragonShrine_ClairsGrandfatherText_Placeholder, MSGBOX_NPC
-	end
-
-DragonShrine_ClairsGrandfatherText_Placeholder:
-	.string "CLAIR appears to have learned an\n"
-	.string "invaluable lesson from you.$"
 @ END ditto:import_crystal_events

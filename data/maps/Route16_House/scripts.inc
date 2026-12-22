@@ -1,5 +1,5 @@
 
-@ Project Ditto placeholder: gives HM FLY once.
+@ Project Ditto: gives HM FLY once.
 @ FireRed's spot for the woman who gives Fly.
 @ No flag: HMs cannot be sold or tossed, so the giver checks the bag and the PC.
 Route16_House_EventScript_FlyWoman::

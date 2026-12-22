@@ -1,3 +1,15 @@
+@ Project Ditto: hand-written so the line fits this game.
+VermilionCity_House3_EventScript_Lass::
+	msgbox VermilionCity_House3_Text_PidgeyMail, MSGBOX_NPC
+	end
+
+@ Project Ditto: NEW LINE for Sasha's review
+VermilionCity_House3_Text_PidgeyMail:
+	.string "I want to exchange MAIL with all\n"
+	.string "sorts of people.\p"
+	.string "I send my PIDGEY far and wide to\n"
+	.string "deliver MAIL for me.$"
+
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for VermilionCity_House3, translated by tools/ditto/import_frlg_events.py.
 
@@ -18,10 +30,6 @@ VermilionCity_House3_EventScript_Pidgey::
 	release
 	end
 
-VermilionCity_House3_EventScript_Lass::
-	msgbox VermilionCity_House3_Text_SendMyPidgeyToUnionRoom, MSGBOX_NPC
-	end
-
 VermilionCity_House3_EventScript_Letter::
 	msgbox VermilionCity_House3_Text_DearPippiLetter, MSGBOX_SIGN
 	end
@@ -32,12 +40,6 @@ VermilionCity_House3_Text_PidgeyFlyLetterToSaffron:
 
 VermilionCity_House3_Text_Pidgey:
 	.string "PIDGEY: Kurukkoo!$"
-
-VermilionCity_House3_Text_SendMyPidgeyToUnionRoom:
-	.string "I want to exchange MAIL with all\n"
-	.string "sorts of people.\p"
-	.string "I send my PIDGEY to a UNION ROOM\n"
-	.string "to exchange MAIL for me.$"
 
 VermilionCity_House3_Text_DearPippiLetter:
 	.string "Dear PIPPI,\n"

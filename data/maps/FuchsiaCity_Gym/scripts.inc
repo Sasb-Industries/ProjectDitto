@@ -69,13 +69,12 @@ FuchsiaCity_Gym_Text_KogaPostBattle:
 	.string "battle wears on!\p"
 	.string "It will surely terrorize foes!$"
 
+@ Project Ditto: NEW LINE for Sasha's review
 FuchsiaCity_Gym_Text_KogaExplainSoulBadge:
 	.string "Now that you have the SOULBADGE,\n"
-	.string "the DEFENSE of your POKéMON rises.\p"
-	.string "It also lets you use STRENGTH\n"
-	.string "outside of battle.\p"
-	.string "Ah!\n"
-	.string "Take this, too!$"
+	.string "you can use STRENGTH outside of\l"
+	.string "battle.\p"
+	.string "Ah! Take this, too!$"
 
 FuchsiaCity_Gym_Text_KogaExplainTM06:
 	.string "Sealed within that TM06 lies\n"

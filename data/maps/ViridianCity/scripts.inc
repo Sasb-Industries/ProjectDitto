@@ -1,5 +1,5 @@
 
-@ Project Ditto placeholder: blocks the gym door until the eighth Johto badge.
+@ Project Ditto: blocks the gym door until the eighth Johto badge.
 @ The object's hide flag is FLAG_BADGE_JOHTO_8_GET, so it disappears once that badge is set.
 @ He stands on (36, 11), the only tile from which the door at (36, 10) can be entered.
 ViridianCity_EventScript_GymDoorGuard::

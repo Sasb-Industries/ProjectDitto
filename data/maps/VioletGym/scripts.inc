@@ -92,11 +92,10 @@ VioletGym_FalknerWinLoss:
 VioletGym_ReceivedBadge:
 	.string "{PLAYER} received ZEPHYRBADGE.$"
 
+@ Project Ditto: NEW LINE for Sasha's review
 VioletGym_FalknerBadgeSpeech:
-	.string "ZEPHYRBADGE raises the attack power\n"
-	.string "of POKéMON.\p"
-	.string "It also enables POKéMON to use FLASH,\n"
-	.string "if they have it, anytime.\p"
+	.string "ZEPHYRBADGE is proof that you beat\n"
+	.string "me.\p"
 	.string "Here--take this too.$"
 
 VioletGym_FalknerTMSpeech:

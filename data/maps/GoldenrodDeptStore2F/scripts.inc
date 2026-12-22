@@ -2,6 +2,18 @@ GoldenrodDeptStore2F_ElevatorButton::
 	goto GoldenrodDeptStoreElevator_ButtonScript
 	end
 
+@ Project Ditto: hand-written so the line fits this game.
+GoldenrodDeptStore2F_YoungsterScript::
+	msgbox GoldenrodDeptStore2F_Text_Numbers, MSGBOX_NPC
+	end
+
+@ Project Ditto: NEW LINE for Sasha's review
+GoldenrodDeptStore2F_Text_Numbers:
+	.string "My POKéNAV keeps the numbers of\n"
+	.string "TRAINERS I meet.\p"
+	.string "It's hard to decide which ones to\n"
+	.string "call.$"
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for GoldenrodDeptStore2F, translated by tools/ditto/import_crystal_events.py.
 
@@ -27,10 +39,6 @@ GoldenrodDeptStore2F_Clerk2Script::
 	pokemart GoldenrodDeptStore2F_Items_Goldenrod2F2
 	msgbox gText_PleaseComeAgain, MSGBOX_DEFAULT
 	release
-	end
-
-GoldenrodDeptStore2F_YoungsterScript::
-	msgbox GoldenrodDeptStore2F_YoungsterText, MSGBOX_NPC
 	end
 
 GoldenrodDeptStore2F_CooltrainerFScript::
@@ -66,12 +74,6 @@ GoldenrodDeptStore2F_Items_Goldenrod2F2:
 	.2byte ITEM_FULL_HEAL
 	.2byte ITEM_POKE_DOLL
 	pokemartlistend
-
-GoldenrodDeptStore2F_YoungsterText:
-	.string "POKéGEAR can store up to ten phone\n"
-	.string "numbers.\p"
-	.string "It's hard to decide which numbers to\n"
-	.string "keep.$"
 
 GoldenrodDeptStore2F_CooltrainerFText:
 	.string "I got my ABRA at the GAME CORNER.\p"

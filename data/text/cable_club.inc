@@ -413,38 +413,26 @@ CableClub_Text_EnjoyUnionRoom:
 	.string "I hope you enjoy your time in\n"
 	.string "the UNION ROOM.$"
 
+@ Project Ditto: NEW LINE for Sasha's review
 CableClub_Text_FirstTimeRightThisWay:
 	.string "Hello!\n"
 	.string "My name is TEALA.\p"
 	.string "This must be your first time\n"
 	.string "up here.\p"
-	.string "I'll show you how the Wireless\n"
-	.string "Communication System works.\p"
+	.string "I'll show you how linking works.\p"
 	.string "First, I need to show you this\n"
 	.string "floor of our POKéMON CENTER.\p"
 	.string "Right this way, please.$"
 
+@ Project Ditto: NEW LINE for Sasha's review
 CableClub_Text_ExplainWirelessClubFirstTime:
-	.string "On the top floor, there are two\n"
-	.string "rooms.\p"
-	.string "First, the room on the left.\n"
-	.string "It's the UNION ROOM.\p"
-	.string "You may link up with TRAINERS\n"
-	.string "around you who have also entered\l"
-	.string "the UNION ROOM.\p"
-	.string "With them, you may do things like\n"
-	.string "chat, battle, and trade.\p"
-	.string "Second, the room on the right is\n"
-	.string "the DIRECT CORNER.\p"
+	.string "This is the DIRECT CORNER.\p"
 	.string "You may trade or battle POKéMON\n"
-	.string "with your friends in this room.\p"
-	.string "If the Wireless Adapter isn't\n"
-	.string "connected, you may still link up\l"
-	.string "using a GBA Game Link cable.\p"
-	.string "If that is the case, you must go\n"
-	.string "to the DIRECT CORNER.\p"
-	.string "I hope you enjoy the Wireless \n"
-	.string "Communication System.$"
+	.string "with your friends here.\p"
+	.string "Connect a GBA Game Link cable\n"
+	.string "first.\p"
+	.string "The other counters on this floor\n"
+	.string "are closed.$"
 
 CableClub_Text_AskAboutLinking:
 	.string "Hello, {PLAYER}!\p"

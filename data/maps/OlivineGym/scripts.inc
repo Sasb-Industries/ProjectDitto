@@ -108,10 +108,10 @@ OlivineGym_Text_JasmineDefeat:
 	.string "In accordance with LEAGUE rules, I\n"
 	.string "confer upon you this BADGE.$"
 
+@ Project Ditto: NEW LINE for Sasha's review
 OlivineGym_Text_BadgeSpeech:
-	.string "MINERALBADGE raises POKéMON's\n"
-	.string "DEFENSE.\p"
-	.string "…Um… Please take this too…$"
+	.string "…Um…\p"
+	.string "Please take this too…$"
 
 OlivineGym_Text_IronTailSpeech:
 	.string "…You could use that TM to teach IRON\n"
