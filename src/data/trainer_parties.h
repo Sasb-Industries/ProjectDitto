@@ -2926,7 +2926,7 @@ static const struct TrainerMonNoItemDefaultMoves sParty_Joshua[] = {
     {
     .iv = 0,
     .lvl = 87,
-    .species = SPECIES_ALAKAZAM,
+    .species = SPECIES_KADABRA,
     },
     {
     .iv = 0,
@@ -6424,7 +6424,7 @@ static const struct TrainerMonNoItemDefaultMoves sParty_Phillip[] = {
     {
     .iv = 0,
     .lvl = 89,
-    .species = SPECIES_MACHAMP,
+    .species = SPECIES_MACHOKE,
     }
 };
 
@@ -6432,7 +6432,7 @@ static const struct TrainerMonNoItemDefaultMoves sParty_Leonard[] = {
     {
     .iv = 0,
     .lvl = 88,
-    .species = SPECIES_MACHAMP,
+    .species = SPECIES_MACHOKE,
     },
     {
     .iv = 0,
@@ -6442,7 +6442,7 @@ static const struct TrainerMonNoItemDefaultMoves sParty_Leonard[] = {
     {
     .iv = 0,
     .lvl = 88,
-    .species = SPECIES_MACHAMP,
+    .species = SPECIES_MACHOKE,
     }
 };
 
@@ -12391,7 +12391,7 @@ static const struct TrainerMonNoItemDefaultMoves sParty_Alvaro[] = {
     {
     .iv = 0,
     .lvl = 87,
-    .species = SPECIES_ALAKAZAM,
+    .species = SPECIES_KADABRA,
     }
 };
 

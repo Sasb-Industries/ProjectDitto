@@ -16,7 +16,8 @@ the current files. A map that can be visited before the return keeps Emerald's l
 who stand where only the return can go.
 
 Species evolve by the Kanto tools' rules: wild slots as import_frlg_wild.py (half the slots of
-a species with two or more evolve), trainers as import_frlg_trainers.py. A boss only evolves a
+a species with two or more evolve), trainers as import_frlg_trainers.py. Graveler, Machoke,
+Haunter and Kadabra evolve only where trade_evolutions.may_evolve() allows it. A boss only evolves a
 Pokemon if the team has no member of the evolved species already, to keep Emerald's team.
 """
 import json
@@ -153,6 +154,17 @@ def rematches():
     return out
 
 
+def trainer_maps():
+    """{trainer: map folder that starts the battle}, for trade_evolutions.may_evolve()."""
+    out = {}
+    for name in sorted(map_folders().values()):
+        p = REPO / "data/maps" / name / "scripts.inc"
+        if p.exists():
+            for t in re.findall(r"trainerbattle\w*[ \t]+(?:TRAINER_BATTLE_\w+, )?TRAINER_(\w+)", p.read_text()):
+                out.setdefault(t, name)
+    return out
+
+
 def late_trainers():
     """{trainer: stage} for every late trainer (the rematch teams are handled apart)."""
     out = {}
@@ -196,13 +208,13 @@ def clamp(x, lo, hi):
     return max(lo, min(hi, x))
 
 
-def build_party(dex, orig, top, spread, boss, floor):
+def build_party(dex, orig, top, spread, boss, floor, map_name):
     """A party raised so that its strongest is `top`."""
     old_top = max(m["lvl"] for m in orig)
     out = []
     for m in orig:
         lvl = clamp(top - min(old_top - m["lvl"], spread), floor, CAP)
-        sp = T.evolve(dex, m["species"], lvl, False)
+        sp = T.evolve(dex, m["species"], lvl, False, map_name)
         if boss and sp != m["species"]:
             family = {sp}
             if any(o["species"] in family for o in orig) or any(o["species"] == sp for o in out):
@@ -216,6 +228,7 @@ def build_party(dex, orig, top, spread, boss, floor):
 
 def plan_parties(dex, snapshot, current):
     party_of = trainers()
+    where = trainer_maps()
     late = late_trainers()
     missing = [t for t in late if t not in party_of]
     if missing:
@@ -244,7 +257,7 @@ def plan_parties(dex, snapshot, current):
             old = max(m["lvl"] for m in orig)
             _, top = kanto_levels.scale_range(old, old, *spans[stage], *STAGES[stage][1])
             spread, boss, floor = MAX_SPREAD, False, 82
-        result[party_of[t]] = build_party(dex, orig, top, spread, boss, floor)
+        result[party_of[t]] = build_party(dex, orig, top, spread, boss, floor, where.get(t))
         tops[t] = top
 
     pairs = {}
@@ -258,7 +271,8 @@ def plan_parties(dex, snapshot, current):
             continue
         top = min(CAP, tops[base] + i)
         boss = base in BOSSES
-        result[party_of[v]] = build_party(dex, original(v), top, BOSS_SPREAD if boss else MAX_SPREAD, boss, 82)
+        result[party_of[v]] = build_party(dex, original(v), top, BOSS_SPREAD if boss else MAX_SPREAD, boss, 82,
+                                          where.get(base))
         tops[v] = top
     return result, tops, late
 
@@ -294,7 +308,7 @@ def plan_wild(snapshot, data):
                 a, b = kanto_levels.scale_range(m["min_level"], m["max_level"], lo, hi, *band)
                 mons.append({"min_level": a, "max_level": b, "species": m["species"]})
             rates = fields[base]["encounter_rates"]
-            mons = W.evolve(mons, rates, W.groups_for(base, fields), evos)
+            mons = W.evolve(mons, rates, W.groups_for(base, fields), evos, e["map"])
             e[etype]["mons"] = mons
         done.append((stage, name, label))
     return done
