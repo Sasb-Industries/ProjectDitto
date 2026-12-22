@@ -422,6 +422,30 @@ static const struct FlyDest *GetFlyDestForMapSec(mapsec_u16_t mapSecId)
     return NULL;
 }
 
+// Whether the player has been to a region, for the Pokedex area screen (decided 2026-12-21).
+// Hoenn is always known. Kanto and Johto count from the first step onto their side, a Sevii
+// page from a visit to one of its islands.
+bool32 DittoIsRegionMapVisited(u8 regionType)
+{
+    u32 i;
+
+    if (regionType == REGIONMAP_HOENN)
+        return TRUE;
+    if (regionType == REGIONMAP_KANTO && FlagGet(FLAG_DITTO_SEA_LINK_VISITED))
+        return TRUE;
+    if (regionType == REGIONMAP_JOHTO && FlagGet(FLAG_JOHTO_A1_ARRIVED))
+        return TRUE;
+    // A region's Fly destinations carry its visited flags.
+    for (i = 0; i < sRegionDefs[regionType].numFlyDests; i++)
+    {
+        u16 flag = sRegionDefs[regionType].flyDests[i].flag;
+
+        if (flag != 0 && FlagGet(flag))
+            return TRUE;
+    }
+    return FALSE;
+}
+
 u8 DittoGetNumRegionMaps(void)
 {
     return NUM_REGIONMAPS;

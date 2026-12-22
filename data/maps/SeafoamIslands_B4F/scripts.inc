@@ -159,13 +159,13 @@ SeafoamIslands_B4F_Movement_WalkUp::
 	step_end
 
 @ Project Ditto: ARTICUNO, from FireRed, on the ice ledge above the water, reached with ROCK CLIMB
-@ (tools/ditto/map_overrides.py and src/data/ditto_rock_climb_spots.h). A legendary's level is FireRed's
-@ 50 or the area band's top + 5, whichever is higher (kanto_scripting.md): 55. Gone once beaten or caught;
+@ (tools/ditto/map_overrides.py and src/data/ditto_rock_climb_spots.h). Level 75
+@ (decided 2026-12-21). Gone once beaten or caught;
 @ run from, it is back the next time you come.
 SeafoamIslands_B4F_EventScript_Articuno::
 	lock
 	faceplayer
-	seteventmon SPECIES_ARTICUNO, 55
+	seteventmon SPECIES_ARTICUNO, 75
 	waitse
 	playmoncry SPECIES_ARTICUNO, CRY_MODE_ENCOUNTER
 	message SeafoamIslands_B4F_Text_Gyaoo

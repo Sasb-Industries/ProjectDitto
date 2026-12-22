@@ -213,7 +213,7 @@ All nine are obtainable. First pick from each professor (`VAR_STARTER_MON`, `VAR
 
 ## Level cap and trade evolutions
 
-- Level cap: any of the player's Pokémon above the cap sometimes disobeys (`IsMonDisobedient`, `GetDittoLevelCap` in `src/battle_util.c`). The table `src/data/ditto_level_cap.h` is written by `python3 tools/ditto/gen_level_cap.py` from the trainer parties (next leader's strongest + 10, never falling); re-run it after re-tuning a leader and correct that gym's badge text. Off in link, Frontier, recorded and Safari battles and the Bug-Catching Contest. Tests start with it off; hook 18 (`DITTO_TEST_LEVEL_CAP`) turns it on.
+- Level cap: any of the player's Pokémon above the cap sometimes disobeys (`IsMonDisobedient`, `GetDittoLevelCap` in `src/battle_util.c`). The table `src/data/ditto_level_cap.h` is written by `python3 tools/ditto/gen_level_cap.py` from the trainer parties (next leader's strongest + 15, never falling); re-run it after re-tuning a leader and correct that gym's badge text. Off in link, Frontier, recorded and Safari battles and the Bug-Catching Contest. Tests start with it off; hook 18 (`DITTO_TEST_LEVEL_CAP`) turns it on.
 - Trade evolutions work without trading: Kadabra and Haunter at 42, Graveler and Machoke at 38, the rest by using the item like a stone. Those four appear evolved in wild tables and trainer parties only if `may_evolve(species, map)` in `tools/ditto/trade_evolutions.py` says the pre-evolution can be caught elsewhere at a suitable level; every content tool asks it.
 - A Mew or Deoxys script must use `seteventmon` or set the fateful-encounter mark, or that Pokémon always disobeys.
 
@@ -231,7 +231,7 @@ The route in [docs/ditto/route.md](docs/ditto/route.md) is wired up end to end w
 
 - Badges: Hoenn's are `FLAG_BADGE01_GET`–`08`; Kanto's and Johto's are `FLAG_BADGE_KANTO_n_GET` and `FLAG_BADGE_JOHTO_n_GET`. Route gates use the `FLAG_DITTO_*` flags. All reuse formerly unused flags.
 - Which badge each field move needs is set in one place, `include/constants/ditto_field_moves.h`.
-- HM10 Rock Climb: mark a wall with a line in `src/data/ditto_rock_climb_spots.h` or the metatile behaviour `MB_ROCK_CLIMB_WALL`. HM11 Dig: link two soft-ground spots with a line in `src/data/ditto_dig_spots.h`. Both files explain their format. The code is in `src/ditto_field_moves.c`.
+- HM10 Rock Climb (a spot may also start in water, as Articuno's ledge does): mark a wall with a line in `src/data/ditto_rock_climb_spots.h` or the metatile behaviour `MB_ROCK_CLIMB_WALL`. HM11 Dig: link two soft-ground spots with a line in `src/data/ditto_dig_spots.h`. Both files explain their format. The code is in `src/ditto_field_moves.c`.
 - Whirlpool, Rock Climb and Dig spots follow the no-HM-slave rule (HM in the bag, the badge, and a Pokémon that knows or could learn the move). The eight original HMs still need a Pokémon that knows the move.
 - Placeholders are marked `@ Project Ditto placeholder:` in their scripts. Grep for the marker to find what still needs real content.
 - The imports brought maps only, so every original roadblock and event in Kanto and Johto (Snorlax, the Saffron guards, Sudowoodo, the Ilex Forest Farfetch'd and so on) is missing. This is not intended: they all go back in with each region's content, faithful to the originals unless one conflicts with the new story.

@@ -4,6 +4,9 @@
 test(function()
     newgame()
     kmenNationalDex()
+    -- every region and Sevii page must have been visited to be on the screen
+    for _, f in ipairs({C.FLAG_KANTO_VISITED_PALLET_TOWN, C.FLAG_JOHTO_VISITED_NEW_BARK_TOWN, C.FLAG_KANTO_VISITED_ONE_ISLAND,
+            C.FLAG_KANTO_VISITED_FOUR_ISLAND, C.FLAG_KANTO_VISITED_SIX_ISLAND}) do setflag(f) end
     givemon(C.SPECIES_MURKROW, 5)
     givemon(C.SPECIES_SLUGMA, 5)
     local pages = {"hoenn", "kanto", "johto", "sevii123", "sevii45", "sevii67"}

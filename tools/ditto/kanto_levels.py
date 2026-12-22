@@ -4,10 +4,10 @@ reads its levels from here, so tune levels in this file and re-run those tools.
 
 Rules (docs/ditto/route.md):
 - Levels are fixed per area, authored along the story route. Never scale at runtime.
-- The player reaches Kanto by sea at Route 21 / Pallet Town at about level 30, after five
+- The player reaches Kanto by sea at Route 21 / Pallet Town at about level 27, after five
   Hoenn gyms, and leaves the first visit at about 55 after seven Kanto gyms (Brock, Misty,
   Surge, Erika, Koga, Sabrina, Blaine). Viridian Gym, Route 23, Victory Road, Indigo and
-  Cerulean Cave belong to the Kanto return (leg 4, levels 72-82).
+  Cerulean Cave belong to the Kanto return (leg 4, levels 66-78).
 - Stages follow FireRed's own order of progress, except that Route 21 and Pallet Town are
   where the player arrives, so they are the lowest stage even though FireRed treats Route 21
   as late game. Route 22 (and the gatehouse on it that leads to Johto later) stays with
@@ -26,24 +26,24 @@ from fnmatch import fnmatchcase
 # Listed in story order. None for wild or trainers: the stage has none of them.
 STAGES = {
     # ---------------------------------------------------------------- leg 2, first visit
-    "arrival":       ((28, 31), (29, 31), None),   # off the sea link from Hoenn
-    "brock":         ((29, 32), (30, 33), 34),
-    "misty":         ((32, 35), (33, 36), 38),
-    "surge":         ((35, 38), (37, 40), 42),
+    "arrival":       ((25, 28), (26, 28), None),   # off the sea link from Hoenn
+    "brock":         ((26, 29), (27, 30), 31),
+    "misty":         ((29, 32), (30, 33), 35),
+    "surge":         ((34, 37), (36, 39), 41),
     "erika":         ((38, 41), (40, 43), 45),
     "koga":          ((41, 44), (43, 46), 48),
     "sabrina":       ((44, 47), (46, 49), 51),
     "blaine":        ((47, 50), (49, 52), 54),
     # ---------------------------------------------------------------- leg 4, Kanto return
-    "return_road":   ((70, 74), (72, 76), None),   # Route 23, Victory Road
-    "viridian_gym":  (None,     (73, 77), 78),     # Giovanni's last stand
-    "indigo":        (None,     (76, 80), 82),     # Elite Four 76-80; the champion's ace 82
-    "cerulean_cave": ((76, 80), None,     None),   # after Indigo
+    "return_road":   ((66, 70), (68, 72), None),   # Route 23, Victory Road
+    "viridian_gym":  (None,     (69, 73), 74),     # Giovanni's last stand
+    "indigo":        (None,     (72, 76), 78),     # Elite Four 73-76; the champion's ace 78
+    "cerulean_cave": ((72, 76), None,     None),   # after Indigo
     # ---------------------------------------------------------------- Sevii Islands
     # FIRST DRAFT for Sasha (docs/ditto/route.md): islands 1-3 sit at the Cinnabar stage of
     # leg 2, islands 4-7 (and Navel Rock, Birth Island, Trainer Tower) in the Kanto return.
     "sevii_123":     ((49, 52), (51, 54), 55),
-    "sevii_4567":    ((72, 76), (74, 78), 80),
+    "sevii_4567":    ((68, 72), (70, 74), 76),
 }
 
 # Maps of each stage. A pattern with * covers a town's or route's interiors; an exact name

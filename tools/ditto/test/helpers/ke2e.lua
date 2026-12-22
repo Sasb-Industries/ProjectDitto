@@ -155,10 +155,10 @@ function ke2eAdvance(limit)
         end
         if ktrInBattle() and not inb then inb = true; ke2eBattles = (ke2eBattles or 0) + 1; if ke2eVerbose then local sp, lv = ktrEnemy(1); log("battle begins: " .. keMessage():sub(1, 80) .. " enemy species " .. tostring(sp) .. " lv " .. tostring(lv)) end end
         if ke2eVerbose and n % 10 == 0 then log("msg: " .. keMessage():sub(1, 100)) end
-        hold(KEY.A, 4); wait(16)
+        if not (ke2eHook and ke2eHook()) then hold(KEY.A, 4); wait(16) end
         n = n + 1
         if n % 100 == 0 then shot("ke2e_progress") end
-        if n > (limit or 600) then shot("ke2e_stuck_scene"); error("scene never ended; " .. where()) end
+        if n > (limit or ke2eAdvanceLimit or 600) then shot("ke2e_stuck_scene"); error("scene never ended; " .. where()) end
     end
     wait(20)
     if ke2eVerbose then log("advance end after " .. n .. " " .. where()) end
@@ -366,7 +366,7 @@ local function gridOf(name)
                         local e1, e2 = elev[c[2] * w + c[1]], nx >= 0 and ny >= 0 and nx < w and ny < h and elev[ny * w + nx]
                         -- the game blocks a step between two different elevations, except onto
                         -- elevation 0 or 15 (stairs, bridges) and water (1: Surf)
-                        local compatible = e2 and (e1 == e2 or e1 == 0 or e2 == 0 or e1 == 1 or e2 == 1)
+                        local compatible = e2 and (e1 == e2 or e1 == 0 or e2 == 0 or e1 == 1 or e2 == 1 or e1 == 15 or e2 == 15)
                         if compatible and g.region[ny * w + nx] == 0 then
                             g.region[ny * w + nx] = g.n
                             stack[#stack + 1] = {nx, ny}

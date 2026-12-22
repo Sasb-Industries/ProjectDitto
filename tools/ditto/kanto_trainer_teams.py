@@ -39,7 +39,7 @@ TEAMS = {
     "TRAINER_LEADER_MISTY": dict(ai=GOOD_AI, bag=["SUPER_POTION", "SUPER_POTION"], iv=100, party=[
         ("SEAKING", -2, "LUM_BERRY", ["WATER_PULSE", "HORN_ATTACK", "FURY_ATTACK", "SUPERSONIC"]),
         ("GOLDUCK", -2, "QUICK_CLAW", ["WATER_PULSE", "CONFUSION", "DISABLE", "SCREECH"]),
-        ("VAPOREON", -1, "MYSTIC_WATER", ["WATER_PULSE", "AURORA_BEAM", "BITE", "QUICK_ATTACK"]),
+        ("VAPOREON", -1, "MYSTIC_WATER", ["WATER_PULSE", "ICY_WIND", "BITE", "QUICK_ATTACK"]),
         ("STARMIE", 0, "SITRUS_BERRY", ["WATER_PULSE", "PSYCHIC", "RECOVER", "RAPID_SPIN"]),
     ]),
     "TRAINER_LEADER_LT_SURGE": dict(ai=GOOD_AI, bag=["HYPER_POTION", "FULL_HEAL"], iv=150, party=[
@@ -219,7 +219,7 @@ RIVAL_VARIANTS = {
 RIVAL_FIGHTS = [
     ("OAKS_LAB", ("ace", "brock"), -2, 0, [("PIDGEOTTO", -2), ("RATICATE", -3), ("STARTER", 0)], []),
     ("ROUTE22_EARLY", ("ace", "brock"), -1, 0, [("PIDGEOTTO", -2), ("KADABRA", -3), ("STARTER", 0)], []),
-    ("CERULEAN", ("ace", "misty"), -1, 1, [("PIDGEOTTO", -2), ("KADABRA", -3), ("RATICATE", -3), ("STARTER", 0)], []),
+    ("CERULEAN", ("ace", "misty"), -1, 0, [("PIDGEOTTO", -2), ("KADABRA", -3), ("RATICATE", -3), ("STARTER", 0)], []),
     ("SS_ANNE", ("ace", "surge"), -1, 1, [("PIDGEOT", -3), ("RATICATE", -4), ("KADABRA", -3), ("A", -3), ("STARTER", 0)],
      ["HYPER_POTION"]),
     ("POKEMON_TOWER", ("ace", "erika"), -1, 1, [("PIDGEOT", -2), ("KADABRA", -3), ("A", -2), ("B", -3), ("STARTER", 0)],

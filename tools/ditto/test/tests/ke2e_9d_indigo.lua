@@ -83,7 +83,7 @@ test(function()
     wait(60)
     expect(flag(C.FLAG_KANTO_STORY_STOPPED_SEAFOAM_B4F_CURRENT), "B4F's current is stopped")
     repel()
-    expect(goany(10, 5), "surfed to the shelf under the ledge (" .. where() .. ")")
+    expect(goany(10, 5), "surfed to the water under the rocks (" .. where() .. ")")
     climb()
     expect(at(C.MAP_SEAFOAM_ISLANDS_B4F, 10, 3), "climbed with ROCK CLIMB (" .. where() .. ")")
     expect(go(9, 3), "to ARTICUNO (" .. where() .. ")")
@@ -99,7 +99,9 @@ test(function()
 
     -- Cerulean Cave: all three conditions are now met
     repel()
+    ke2eSurf = true -- the climb down ends in the water
     expect(ke2eTo("Route20"), "out of Seafoam (" .. where() .. ")")
+    ke2eSurf = false
     expect(ke2e2Fly(KE2E2_FLY.cerulean, C.MAP_CERULEAN_CITY), "flew to Cerulean (" .. where() .. ")")
     expect(ke2eTo("CeruleanCity", 1, 14), "surfed to the cave (" .. where() .. ")")
     expect(objat(1, 13) == nil, "the guard is gone")

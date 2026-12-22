@@ -6,31 +6,31 @@
 
 static const struct { u16 flag; u8 cap; } sDittoLevelCaps[] =
 {
-    {0, 25}, // next: ROXANNE_1, strongest Lv 15
-    {FLAG_BADGE01_GET, 29}, // next: BRAWLY_1, strongest Lv 19
-    {FLAG_BADGE02_GET, 34}, // next: WATTSON_1, strongest Lv 24
-    {FLAG_BADGE03_GET, 39}, // next: FLANNERY_1, strongest Lv 29
-    {FLAG_BADGE04_GET, 41}, // next: NORMAN_1, strongest Lv 31
-    {FLAG_BADGE05_GET, 44}, // next: KANTO_LEADER_BROCK, strongest Lv 34
-    {FLAG_BADGE_KANTO_1_GET, 48}, // next: KANTO_LEADER_MISTY, strongest Lv 38
-    {FLAG_BADGE_KANTO_2_GET, 52}, // next: KANTO_LEADER_LT_SURGE, strongest Lv 42
-    {FLAG_BADGE_KANTO_3_GET, 55}, // next: KANTO_LEADER_ERIKA, strongest Lv 45
-    {FLAG_BADGE_KANTO_4_GET, 58}, // next: KANTO_LEADER_KOGA, strongest Lv 48
-    {FLAG_BADGE_KANTO_5_GET, 61}, // next: KANTO_LEADER_SABRINA, strongest Lv 51
-    {FLAG_BADGE_KANTO_6_GET, 64}, // next: KANTO_LEADER_BLAINE, strongest Lv 54
-    {FLAG_BADGE_KANTO_7_GET, 68}, // next: JOHTO_FALKNER1, strongest Lv 58
-    {FLAG_BADGE_JOHTO_1_GET, 70}, // next: JOHTO_BUGSY1, strongest Lv 60
-    {FLAG_BADGE_JOHTO_2_GET, 72}, // next: JOHTO_WHITNEY1, strongest Lv 62
-    {FLAG_BADGE_JOHTO_3_GET, 74}, // next: JOHTO_MORTY1, strongest Lv 64
-    {FLAG_BADGE_JOHTO_4_GET, 76}, // next: JOHTO_CHUCK1, strongest Lv 66
-    {FLAG_BADGE_JOHTO_5_GET, 78}, // next: JOHTO_JASMINE1, strongest Lv 68
-    {FLAG_BADGE_JOHTO_6_GET, 80}, // next: JOHTO_PRYCE1, strongest Lv 70
-    {FLAG_BADGE_JOHTO_7_GET, 82}, // next: JOHTO_CLAIR1, strongest Lv 72
-    {FLAG_BADGE_JOHTO_8_GET, 88}, // next: KANTO_LEADER_GIOVANNI, strongest Lv 78
-    {FLAG_BADGE_KANTO_8_GET, 92}, // next: Indigo league, strongest Lv 82
-    {FLAG_DITTO_INDIGO_CLEARED, 94}, // next: WINONA_1, strongest Lv 84
-    {FLAG_BADGE06_GET, 96}, // next: TATE_AND_LIZA_1, strongest Lv 86
-    {FLAG_BADGE07_GET, 98}, // next: JUAN_1, strongest Lv 88
+    {0, 30}, // next: ROXANNE_1, strongest Lv 15
+    {FLAG_BADGE01_GET, 34}, // next: BRAWLY_1, strongest Lv 19
+    {FLAG_BADGE02_GET, 39}, // next: WATTSON_1, strongest Lv 24
+    {FLAG_BADGE03_GET, 44}, // next: FLANNERY_1, strongest Lv 29
+    {FLAG_BADGE04_GET, 46}, // next: NORMAN_1, strongest Lv 31
+    {FLAG_BADGE05_GET, 46}, // next: KANTO_LEADER_BROCK, strongest Lv 31
+    {FLAG_BADGE_KANTO_1_GET, 50}, // next: KANTO_LEADER_MISTY, strongest Lv 35
+    {FLAG_BADGE_KANTO_2_GET, 56}, // next: KANTO_LEADER_LT_SURGE, strongest Lv 41
+    {FLAG_BADGE_KANTO_3_GET, 60}, // next: KANTO_LEADER_ERIKA, strongest Lv 45
+    {FLAG_BADGE_KANTO_4_GET, 63}, // next: KANTO_LEADER_KOGA, strongest Lv 48
+    {FLAG_BADGE_KANTO_5_GET, 66}, // next: KANTO_LEADER_SABRINA, strongest Lv 51
+    {FLAG_BADGE_KANTO_6_GET, 69}, // next: KANTO_LEADER_BLAINE, strongest Lv 54
+    {FLAG_BADGE_KANTO_7_GET, 73}, // next: JOHTO_FALKNER1, strongest Lv 58
+    {FLAG_BADGE_JOHTO_1_GET, 75}, // next: JOHTO_BUGSY1, strongest Lv 60
+    {FLAG_BADGE_JOHTO_2_GET, 77}, // next: JOHTO_WHITNEY1, strongest Lv 62
+    {FLAG_BADGE_JOHTO_3_GET, 79}, // next: JOHTO_MORTY1, strongest Lv 64
+    {FLAG_BADGE_JOHTO_4_GET, 81}, // next: JOHTO_CHUCK1, strongest Lv 66
+    {FLAG_BADGE_JOHTO_5_GET, 83}, // next: JOHTO_JASMINE1, strongest Lv 68
+    {FLAG_BADGE_JOHTO_6_GET, 85}, // next: JOHTO_PRYCE1, strongest Lv 70
+    {FLAG_BADGE_JOHTO_7_GET, 87}, // next: JOHTO_CLAIR1, strongest Lv 72
+    {FLAG_BADGE_JOHTO_8_GET, 89}, // next: KANTO_LEADER_GIOVANNI, strongest Lv 74
+    {FLAG_BADGE_KANTO_8_GET, 93}, // next: Indigo league, strongest Lv 78
+    {FLAG_DITTO_INDIGO_CLEARED, 95}, // next: WINONA_1, strongest Lv 80
+    {FLAG_BADGE06_GET, 100}, // next: TATE_AND_LIZA_1, strongest Lv 86
+    {FLAG_BADGE07_GET, 100}, // next: JUAN_1, strongest Lv 88
     {FLAG_BADGE08_GET, 100}, // next: Hoenn league, strongest Lv 90
     {FLAG_SYS_GAME_CLEAR, 100}, // the Hoenn league is beaten: nothing disobeys
 };

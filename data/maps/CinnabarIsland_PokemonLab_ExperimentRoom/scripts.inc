@@ -4,15 +4,14 @@
 @ stage "blaine": 47-50) instead of FireRed's level 5.
 @ Differences from FireRed: the fossil list menu (FireRed's multichoice) is a run of YES/NO boxes, one per
 @ fossil in the bag, because this engine has no dynamic multichoice.
-@ Project Ditto placeholder: only one of the Dome and Helix Fossils can be found in Mt. Moon, and nothing
-@ else gives the other (design question: where does the second one come from?).
+@ The second Mt. Moon fossil comes from Pewter's museum after INDIGO, so both can be revived here.
 CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_FossilScientist::
 	lock
 	faceplayer
 	goto_if_unset FLAG_KANTO_STORY_REVIVED_AMBER, CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_FossilScientistWork
-	goto_if_set FLAG_KANTO_STORY_REVIVED_HELIX, CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_RevivedAllFossils
-	goto_if_set FLAG_KANTO_STORY_REVIVED_DOME, CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_RevivedAllFossils
-	goto CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_FossilScientistWork
+	goto_if_unset FLAG_KANTO_STORY_REVIVED_HELIX, CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_FossilScientistWork
+	goto_if_unset FLAG_KANTO_STORY_REVIVED_DOME, CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_FossilScientistWork
+	goto CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_RevivedAllFossils
 	end
 
 CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_FossilScientistWork::

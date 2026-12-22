@@ -26,7 +26,9 @@
 // two landings are (10, 21) and (10, 17).
 //
 // Rules for a spot:
-//  - Both landing tiles must be walkable (no collision, not water). If one is not, the
+//  - A sixth field, TRUE, lets a run start in the water: the player climbs straight out of
+//    their surf and climbs back down into it.
+//  - Otherwise both landing tiles must be walkable (no collision, not water). If one is not, the
 //    wall only shows its "a POKéMON could climb it" message.
 //  - The wall tiles themselves should have collision, or the player can simply walk over
 //    them. Elevation does not matter: the player takes on the landing tile's elevation.
@@ -41,6 +43,7 @@ struct RockClimbSpot
     s16 y;
     u8 direction;
     u8 length;
+    bool8 fromWater; // the near end is water: climbed while surfing
 };
 
 static const struct RockClimbSpot sRockClimbSpots[] =
@@ -54,7 +57,7 @@ static const struct RockClimbSpot sRockClimbSpots[] =
     {MAP_GROUP(MAP_ROUTE23), MAP_NUM(MAP_ROUTE23), 13, 64, DIR_NORTH, 3},
     {MAP_GROUP(MAP_ROUTE23), MAP_NUM(MAP_ROUTE23), 14, 64, DIR_NORTH, 3},
 
-    // Seafoam Islands B4F: the face below ARTICUNO's ledge, from the ice shelf in the water.
-    {MAP_GROUP(MAP_SEAFOAM_ISLANDS_B4F), MAP_NUM(MAP_SEAFOAM_ISLANDS_B4F), 10, 4, DIR_NORTH, 1},
-    {MAP_GROUP(MAP_SEAFOAM_ISLANDS_B4F), MAP_NUM(MAP_SEAFOAM_ISLANDS_B4F), 11, 4, DIR_NORTH, 1},
+    // Seafoam Islands B4F: the rocks below ARTICUNO's ledge, climbed from the water.
+    {MAP_GROUP(MAP_SEAFOAM_ISLANDS_B4F), MAP_NUM(MAP_SEAFOAM_ISLANDS_B4F), 10, 4, DIR_NORTH, 1, TRUE},
+    {MAP_GROUP(MAP_SEAFOAM_ISLANDS_B4F), MAP_NUM(MAP_SEAFOAM_ISLANDS_B4F), 11, 4, DIR_NORTH, 1, TRUE},
 };

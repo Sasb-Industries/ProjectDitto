@@ -102,7 +102,7 @@ AzaleaGym_Text_BugsyText_ResearchIncomplete:
 AzaleaGym_Text_BugsyText_HiveBadgeSpeech:
 	.string "Do you know the benefits of\n"
 	.string "HIVE-BADGE?\p"
-	.string "If you have it, POKéMON up to L72 will\n"
+	.string "If you have it, POKéMON up to L77 will\n"
 	.string "obey you, even traded ones.\p"
 	.string "Here, I also want you to have this.$"
 

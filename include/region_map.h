@@ -113,6 +113,7 @@ void DittoSetVisitedFlagForCurrentMap(void);
 // 0 Hoenn, 1 Kanto, 2 Johto, then any further pages (the Sevii Islands).
 void ShowRegionMapForPokedexAreaScreen(struct RegionMap *regionMap, u8 regionType, bool8 playerIsThere);
 u8 DittoGetNumRegionMaps(void);
+bool32 DittoIsRegionMapVisited(u8 regionType);
 void DittoGetRegionMapPicture(u8 regionType, const u32 **gfx, const u32 **tilemap, const u16 **pal);
 // Where a map section lies on the shown region's picture, in screen tiles. FALSE: not on it.
 bool32 DittoGetRegionMapBox(u8 regionType, mapsec_u16_t mapSecId, u16 *x, u16 *y, u16 *width, u16 *height);

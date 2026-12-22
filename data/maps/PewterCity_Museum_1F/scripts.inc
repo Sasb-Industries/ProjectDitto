@@ -131,9 +131,46 @@ PewterCity_Museum_1F_Movement_ApproachCounterRight::
 	walk_in_place_right
 	step_end
 
+@ Project Ditto: after INDIGO he hands over the Mt. Moon fossil the player left behind, once
+@ (decided 2026-12-21). FLAG_KANTO_GOT_DOME_FOSSIL is set only when the DOME one was taken.
 PewterCity_Museum_1F_EventScript_Scientist2::
-	msgbox PewterCity_Museum_1F_Text_WeHaveTwoFossilsOnExhibit, MSGBOX_NPC
+	lock
+	faceplayer
+	goto_if_unset FLAG_DITTO_INDIGO_CLEARED, PewterCity_Museum_1F_EventScript_Scientist2Plain
+	goto_if_unset FLAG_KANTO_GOT_FOSSIL_FROM_MT_MOON, PewterCity_Museum_1F_EventScript_Scientist2Plain
+	goto_if_set FLAG_DITTO_SECOND_FOSSIL, PewterCity_Museum_1F_EventScript_Scientist2Plain
+	msgbox PewterCity_Museum_1F_Text_SecondFossilOffer
+	goto_if_set FLAG_KANTO_GOT_DOME_FOSSIL, PewterCity_Museum_1F_EventScript_GiveHelixLater
+	checkitemspace ITEM_DOME_FOSSIL
+	goto_if_eq VAR_RESULT, FALSE, PewterCity_Museum_1F_EventScript_NoRoomForFossil
+	setflag FLAG_DITTO_SECOND_FOSSIL
+	giveitem ITEM_DOME_FOSSIL
+	release
 	end
+
+PewterCity_Museum_1F_EventScript_GiveHelixLater::
+	checkitemspace ITEM_HELIX_FOSSIL
+	goto_if_eq VAR_RESULT, FALSE, PewterCity_Museum_1F_EventScript_NoRoomForFossil
+	setflag FLAG_DITTO_SECOND_FOSSIL
+	giveitem ITEM_HELIX_FOSSIL
+	release
+	end
+
+PewterCity_Museum_1F_EventScript_NoRoomForFossil::
+	msgbox PewterCity_Museum_1F_Text_DontHaveSpaceForThis
+	release
+	end
+
+PewterCity_Museum_1F_EventScript_Scientist2Plain::
+	msgbox PewterCity_Museum_1F_Text_WeHaveTwoFossilsOnExhibit
+	release
+	end
+
+@ Project Ditto: NEW LINE for Sasha's review
+PewterCity_Museum_1F_Text_SecondFossilOffer:
+	.string "You reached the INDIGO LEAGUE!\p"
+	.string "We dug up the other fossil from\n"
+	.string "MT. MOON. Please, take it.$"
 
 PewterCity_Museum_1F_EventScript_OldMan::
 	msgbox PewterCity_Museum_1F_Text_ShouldBeGratefulForLongLife, MSGBOX_NPC
