@@ -264,7 +264,7 @@ static const struct TrainerMonNoItemCustomMoves sParty_JohtoRival13Chikorita[] =
     .iv = 221,
     .lvl = 61,
     .species = SPECIES_GENGAR,
-    .moves = {MOVE_SHADOW_PUNCH, MOVE_SPITE, MOVE_MEAN_LOOK, MOVE_CURSE},
+    .moves = {MOVE_SHADOW_BALL, MOVE_SPITE, MOVE_MEAN_LOOK, MOVE_CURSE},
     },
     {
     .iv = 221,
@@ -292,7 +292,7 @@ static const struct TrainerMonNoItemCustomMoves sParty_JohtoRival13Cyndaquil[] =
     .iv = 221,
     .lvl = 61,
     .species = SPECIES_GENGAR,
-    .moves = {MOVE_SHADOW_PUNCH, MOVE_SPITE, MOVE_MEAN_LOOK, MOVE_CURSE},
+    .moves = {MOVE_SHADOW_BALL, MOVE_SPITE, MOVE_MEAN_LOOK, MOVE_CURSE},
     },
     {
     .iv = 221,
@@ -320,7 +320,7 @@ static const struct TrainerMonNoItemCustomMoves sParty_JohtoRival13Totodile[] = 
     .iv = 221,
     .lvl = 61,
     .species = SPECIES_GENGAR,
-    .moves = {MOVE_SHADOW_PUNCH, MOVE_SPITE, MOVE_MEAN_LOOK, MOVE_CURSE},
+    .moves = {MOVE_SHADOW_BALL, MOVE_SPITE, MOVE_MEAN_LOOK, MOVE_CURSE},
     },
     {
     .iv = 221,
