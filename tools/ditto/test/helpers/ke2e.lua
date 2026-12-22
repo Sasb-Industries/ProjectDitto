@@ -366,7 +366,7 @@ local function gridOf(name)
                         local e1, e2 = elev[c[2] * w + c[1]], nx >= 0 and ny >= 0 and nx < w and ny < h and elev[ny * w + nx]
                         -- the game blocks a step between two different elevations, except onto
                         -- elevation 0 or 15 (stairs, bridges) and water (1: Surf)
-                        local compatible = e2 and (e1 == e2 or e1 == 0 or e2 == 0 or e1 == 1 or e2 == 1)
+                        local compatible = e2 and (e1 == e2 or e1 == 0 or e2 == 0 or e1 == 1 or e2 == 1 or e1 == 15 or e2 == 15)
                         if compatible and g.region[ny * w + nx] == 0 then
                             g.region[ny * w + nx] = g.n
                             stack[#stack + 1] = {nx, ny}
