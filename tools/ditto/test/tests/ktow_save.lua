@@ -1,0 +1,30 @@
+-- Trainer Tower: save and reset between floors; CONTINUE resumes the climb.
+MAX_FRAMES = 60 * 60 * 20
+
+test(function()
+    ktowStart()
+    ktowEnter(0)
+    ktowUpFromLobby()
+    expect(ktowChallenge(10, 13) and ktowFight(), "1F won")
+    ktowStairs()
+    expect(at(C.MAP_TRAINER_TOWER_2F), "2F (" .. where() .. ")")
+    local t = ktowSave().timer
+    ktowSaveContinue()
+    ktrSetBattleStyle()
+    shot("ktow_save_resumed")
+    local s = ktowSave()
+    expect(at(C.MAP_TRAINER_TOWER_2F), "continued on 2F (" .. where() .. ")")
+    expect(s.active and s.floors == 1 and s.mode == 0, "the climb goes on: floors " .. s.floors)
+    expect(s.timer >= t, "the clock kept its time: " .. t .. " " .. s.timer)
+    wait(120)
+    expect(ktowSave().timer >= s.timer + 60, "the clock runs again")
+    expect(ktowChallenge(10, 13), "2F battles")
+    expect(select(2, ktrEnemy(1)) == 74, "level 74")
+    expect(ktowFight(), "2F won")
+    expect(ktowSave().floors == 2, "floors 2")
+    face(KEY.UP)
+    go(16, 6); face(KEY.UP); interact(); wait(60)
+    shot("ktow_monitor")
+    for _ = 1, 5 do hold(KEY.B, 4); wait(40) end
+    expect(hascontrol(), "the monitor closes")
+end)

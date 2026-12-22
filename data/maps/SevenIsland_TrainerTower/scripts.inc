@@ -1,9 +1,16 @@
+@ Project Ditto: stepping outside ends a climb, as in FireRed.
+SevenIsland_TrainerTower_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, SevenIsland_TrainerTower_OnTransition
+	.byte 0
+
+SevenIsland_TrainerTower_OnTransition:
+	setvar VAR_0x8004, 19 @ TTOWER_END
+	special DittoTrainerTower
+	end
+
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for SevenIsland_TrainerTower, translated by tools/ditto/import_frlg_events.py.
 @ FireRed map scripts not ported (story state): MAP_SCRIPT_ON_TRANSITION SevenIsland_TrainerTower_OnTransition
-
-SevenIsland_TrainerTower_MapScripts::
-	.byte 0
 
 SevenIsland_TrainerTower_EventScript_Dario::
 	trainerbattle_single TRAINER_KANTO_PSYCHIC_DARIO, SevenIsland_TrainerTower_Text_DarioIntro, SevenIsland_TrainerTower_Text_DarioDefeat

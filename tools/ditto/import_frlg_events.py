@@ -108,7 +108,10 @@ RIVAL_FALLBACK = "BLUE"
 TEXT_WIDTH = 208  # pixels of text on one line of the field message box
 
 # Scripts defined once for many maps (data/scripts/): objects that run them are hand-made and kept.
-SHARED_HAND_LABELS = {"DittoIncubator_EventScript"}
+SHARED_HAND_LABELS = {"DittoIncubator_EventScript",
+                      # Trainer Tower's triggers (data/scripts/ditto_trainer_tower.inc)
+                      "DittoTower_EventScript_SinglesTrigger", "DittoTower_EventScript_DoubleTriggerTop",
+                      "DittoTower_EventScript_DoubleTriggerBottom", "DittoTower_Lobby_EventScript_Welcome"}
 
 # Exceptions to the general hand-script rule (see the module docstring), per FireRed script label:
 # map -> {FireRed label: {"label": hand-written label if it differs from FireRed's,
@@ -132,10 +135,11 @@ VAR_GFX_DEFAULTS = {
     # and his place, as FireRed's does, so he keeps the var sprite.
     ("ViridianCity", "OBJ_EVENT_GFX_VAR_0"): "OBJ_EVENT_GFX_VAR_0",
     # Sevii: the Deoxys triangle's sprite, and stand-ins for objects whose sprites FireRed
-    # sets from Trainer Tower and Battle-e data this game does not have.
+    # sets from Battle-e data this game does not have.
     ("Kanto_BirthIsland_Exterior", "OBJ_EVENT_GFX_VAR_0"): "OBJ_EVENT_GFX_KANTO_DEOXYS_N",
     ("SevenIsland_House_Room2", "OBJ_EVENT_GFX_VAR_0"): "OBJ_EVENT_GFX_KANTO_OLD_MAN_1",
-    **{(f"TrainerTower_{n}F", f"OBJ_EVENT_GFX_VAR_{i}"): "OBJ_EVENT_GFX_KANTO_COOLTRAINER_M"
+    # Trainer Tower's trainers: the floor's script sets their sprites (src/ditto_trainer_tower.c).
+    **{(f"TrainerTower_{n}F", f"OBJ_EVENT_GFX_VAR_{i}"): f"OBJ_EVENT_GFX_VAR_{i}"
        for n in range(1, 9) for i in range(4)},
 }
 

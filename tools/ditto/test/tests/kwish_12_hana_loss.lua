@@ -1,0 +1,25 @@
+-- Losing to the KIMONO GIRL: the wish still waits, the CHART stays, and she can be challenged again.
+test(function()
+    newgame()
+    setflag(C.FLAG_SYS_POKEMON_GET)
+    givemon(C.SPECIES_MAGIKARP, 5, C.MOVE_SPLASH)
+    setflag(C.FLAG_JOHTO_WISH_STARTED)
+    giveitem(C.ITEM_STAR_CHART)
+    giveitem(C.ITEM_POTION, 3)
+    local function challenge()
+        warp(C.MAP_DANCE_THEATER, 5, 10)
+        face(KEY.UP); interact(); wait(120)
+        for _ = 1, 40 do if ktrInBattle() then break end; hold(KEY.A, 4); wait(60) end
+        expect(ktrInBattle(), "the battle starts")
+    end
+    challenge()
+    for _ = 1, 200 do if not ktrInBattle() and hascontrol() then break end; hold(KEY.A, 4); wait(30) end
+    wait(200); advance(60)
+    shot("kwish_hana_lost")
+    expect(map() ~= C.MAP_DANCE_THEATER, "blacked out (" .. where() .. ")")
+    expect(not flag(C.FLAG_JOHTO_WISH_DONE_BATTLE), "still waiting")
+    expect(kitmCount("key", C.ITEM_STAR_CHART) == 1, "chart kept")
+    expect(kitmCount("items", C.ITEM_POTION) == 3, "items kept")
+    expect(emu:read8(SYM.gPlayerPartyCount) == 1, "party kept")
+    challenge()
+end)

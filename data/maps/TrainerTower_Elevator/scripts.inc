@@ -1,4 +1,4 @@
-@ Project Ditto: hand-scripted from FireRed's elevator for a tower without the challenge. It leaves
+@ Project Ditto: hand-scripted from FireRed's elevator . It leaves
 @ by a dynamic warp (tools/ditto/map_overrides.py), so walking out returns the player to where they
 @ got on; the panel's LOBBY rides down. As in FireRed, ROOFTOP does nothing (the roof is by the stairs).
 TrainerTower_Elevator_EventScript_FloorSelect::

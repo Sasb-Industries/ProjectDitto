@@ -1,5 +1,6 @@
 #include "global.h"
 #include "battle.h"
+#include "ditto_trainer_tower.h"
 #include "ditto_ghost.h"
 #include "battle_ai_script_commands.h"
 #include "battle_anim.h"
@@ -1298,6 +1299,10 @@ static void OpponentHandleDrawTrainerPic(void)
             trainerPicId = GetFrontierTrainerFrontSpriteId(gTrainerBattleOpponent_A);
         }
     }
+    else if (gDittoTowerBattle) // Project Ditto
+    {
+        trainerPicId = DittoTowerOpponentPic();
+    }
     else if (gBattleTypeFlags & BATTLE_TYPE_EREADER_TRAINER)
     {
         trainerPicId = GetEreaderTrainerFrontSpriteId();
@@ -1381,6 +1386,10 @@ static void OpponentHandleTrainerSlide(void)
         {
             trainerPicId = GetFrontierTrainerFrontSpriteId(gTrainerBattleOpponent_A);
         }
+    }
+    else if (gDittoTowerBattle) // Project Ditto
+    {
+        trainerPicId = DittoTowerOpponentPic();
     }
     else if (gBattleTypeFlags & BATTLE_TYPE_EREADER_TRAINER)
     {

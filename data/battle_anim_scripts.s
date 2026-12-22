@@ -419,6 +419,7 @@ gBattleAnims_General::
 	.4byte General_MonScared                @ B_ANIM_MON_SCARED
 	.4byte General_GhostGetOut              @ B_ANIM_GHOST_GET_OUT
 	.4byte General_SilphScoped              @ B_ANIM_SILPH_SCOPED
+	.4byte General_SafariRockThrow          @ B_ANIM_SAFARI_ROCK_THROW
 
 	.align 2
 gBattleAnims_Special::
@@ -10484,6 +10485,19 @@ General_PokeblockThrow:
 	createvisualtask AnimTask_SwayMon, 5, 1, 8, 1536, 2, ANIM_TARGET
 	waitforvisualfinish
 	createvisualtask AnimTask_FreePokeblockGfx, 2
+	end
+
+General_SafariRockThrow:
+	createvisualtask AnimTask_SetAttackerTargetLeftPos, 2, 0
+	loadspritegfx ANIM_TAG_ROCKS
+	loadspritegfx ANIM_TAG_IMPACT
+	delay 0
+	waitplaysewithpan SE_M_JUMP_KICK, SOUND_PAN_ATTACKER, 22
+	createsprite gSafariRockSpriteTemplate, ANIM_TARGET, 3, -18, 12, 0, 8
+	delay 50
+	playsewithpan SE_M_DOUBLE_SLAP, SOUND_PAN_TARGET
+	createsprite gBasicHitSplatSpriteTemplate, ANIM_TARGET, 2, 0, 0, ANIM_TARGET, 2
+	waitforvisualfinish
 	end
 
 General_ItemKnockoff:

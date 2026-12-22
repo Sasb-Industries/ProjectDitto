@@ -197,6 +197,24 @@ BattleScript_ActionThrowPokeblock:
 	waitmessage B_WAIT_TIME_LONG
 	end2
 
+@ Project Ditto: Kanto's Safari Zone (FireRed's BAIT and ROCK).
+BattleScript_KantoSafariWatches::
+	printfromtable gSafariReactionStringIds
+	waitmessage B_WAIT_TIME_LONG
+	end2
+
+BattleScript_KantoSafariBait::
+	printstring STRINGID_THREWBAIT
+	waitmessage B_WAIT_TIME_LONG
+	playanimation BS_ATTACKER, B_ANIM_POKEBLOCK_THROW
+	end2
+
+BattleScript_KantoSafariRock::
+	printstring STRINGID_THREWROCK
+	waitmessage B_WAIT_TIME_LONG
+	playanimation BS_ATTACKER, B_ANIM_SAFARI_ROCK_THROW
+	end2
+
 BattleScript_ActionWallyThrow:
 	printstring STRINGID_RETURNMON
 	waitmessage B_WAIT_TIME_LONG

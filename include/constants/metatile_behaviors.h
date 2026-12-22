@@ -91,7 +91,7 @@ enum {
     MB_SPIN_UP, // Project Ditto (was MB_UNUSED_56)
     MB_SPIN_DOWN, // Project Ditto (was MB_UNUSED_57)
     MB_STOP_SPINNING, // Project Ditto (was MB_UNUSED_58)
-    MB_UNUSED_59,
+    MB_TRAINER_TOWER_MONITOR, // Project Ditto (was MB_UNUSED_59)
     MB_UNUSED_5A,
     MB_UNUSED_5B,
     MB_UNUSED_5C,

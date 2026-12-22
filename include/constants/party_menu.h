@@ -54,6 +54,7 @@
 #define TUTOR_MOVE_COIN_FLAMETHROWER 33
 #define TUTOR_MOVE_COIN_THUNDERBOLT  34
 #define TUTOR_MOVE_COIN_ICE_BEAM     35
+#define TUTOR_MOVE_MOONLIGHT         36 // Project Ditto: Mt. Moon
 
 #define PARTY_LAYOUT_SINGLE          0
 #define PARTY_LAYOUT_DOUBLE          1

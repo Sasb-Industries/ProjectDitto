@@ -156,6 +156,7 @@
 #define MULTI_JOHTO_COIN_TUTOR 164    // Project Ditto: Goldenrod's coin move tutor
 #define MULTI_KANTO_TRAINER_TOWER_ELEVATOR 165
 #define MULTI_KANTO_SEA_VERMILION 166
+#define MULTI_DITTO_TOWER_MODE 174     // Project Ditto: Trainer Tower's four challenges
 
 // Lilycove SS Tidal Multichoice Selections
 #define SSTIDAL_SELECTION_SLATEPORT        0

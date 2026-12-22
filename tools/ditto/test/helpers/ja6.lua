@@ -42,13 +42,17 @@ end
 -- Mashes A through a scripted scene (no mailbox calls, which wait for player control), winning any
 -- battle that starts. Returns how many battles were fought. `n` is the number of A presses.
 function ja6Mash(n)
-    local battles = 0
+    local battles, choosing = 0, false
+    local menu = sym("CB2_UpdatePartyMenu") & ~1
     for _ = 1, n do
         if ktrInBattle() then
-            battles = battles + 1
-            local sp, lvl = ktrEnemy(1)
-            log("battle " .. battles .. ": species " .. tostring(sp) .. " Lv" .. tostring(lvl))
-            wait(120)
+            if not choosing then
+                battles = battles + 1
+                local sp, lvl = ktrEnemy(1)
+                log("battle " .. battles .. ": species " .. tostring(sp) .. " Lv" .. tostring(lvl))
+                wait(120)
+            end
+            choosing = false
             while ktrInBattle() do
                 -- keep the lead's first move usable (gBattleMons[0].pp[0], offset 0x24): long fights run it dry
                 emu:write8(sym("gBattleMons") + 0x24, 10)
@@ -63,6 +67,12 @@ function ja6Mash(n)
                 end
                 hold(KEY.A, 4); wait(16)
             end
+        elseif battles > 0 and (emu:read32(SYM.gMain + 4) & ~1) == menu then
+            -- the lead fainted and the game asks who is next: the same battle goes on
+            choosing = true
+            hold(KEY.B, 4); wait(30); hold(KEY.DOWN, 4); wait(12)
+            for _ = 1, 3 do hold(KEY.A, 4); wait(40) end
+            for _ = 1, 300 do if ktrInBattle() then break end wait(1) end
         else
             hold(KEY.A, 4); wait(14)
         end

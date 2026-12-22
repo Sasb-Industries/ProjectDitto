@@ -516,7 +516,7 @@ static const union AnimCmd *const sAnims_SafariRock[] = {
 };
 
 // Unused, leftover from FRLG
-static const struct SpriteTemplate sSafariRockSpriteTemplate =
+const struct SpriteTemplate gSafariRockSpriteTemplate =
 {
     .tileTag = ANIM_TAG_ROCKS,
     .paletteTag = ANIM_TAG_ROCKS,
