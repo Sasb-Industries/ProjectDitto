@@ -101,6 +101,9 @@ One row per task. "First pass" means merged without the lead changing the worker
 | SR | Sonnet, low | S4 | Celio's Ruby and Sapphire, the lift, Kanto gift levels, tutors | 102 | n/m | yes | none | merged, 368/368; said itself that the Ruby Path was not walked |
 | BA | Sonnet, low | S4 | Trainer AI faults, switching, weather boosts | 61 | n/m | yes | two older tests that relied on luck or a time limit | merged, 380/380 |
 | LO | Sonnet, low | S4 | Last placeholders in three regions, renewables, TM and hotel proposals | 110 | n/m | yes | none | merged, 380/380 |
+| PR | Sonnet, low | S4 | Red, Mt. Silver, Route 28, credits after him | 58 | 227k tokens | yes | merge clash over the Celebrity's house, scripted by two agents | merged |
+| KE2 | Sonnet, low | S4 | Kanto playthrough to Celio's Sapphire | 247 | 263k tokens | yes | `kret_league_c`: its lead could faint and the helper then hung | merged |
+| LC | Sonnet, low | S3 | Level curve checker and report | 26 | 239k tokens | yes | none | merged |
 
 Costs marked n/m were not measured (2026-12-20 onward, Johto: the lead is Fable 5.2).
 
