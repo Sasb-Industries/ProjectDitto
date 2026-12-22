@@ -49,6 +49,7 @@
 #include "pokemon.h"
 #include "pokemon_icon.h"
 #include "pokemon_jump.h"
+#include "pokedex_data.h"
 #include "pokemon_storage_system.h"
 #include "pokemon_summary_screen.h"
 #include "region_map.h"
@@ -2098,6 +2099,17 @@ static bool8 CanLearnTutorMove(u16 species, u8 tutor)
         return TRUE;
     else
         return FALSE;
+}
+
+// Project Ditto: every tutor in the game, for the Pokedex's MOVES page
+u16 DittoGetTutorMoveById(u8 tutor)
+{
+    return GetTutorMove(tutor);
+}
+
+bool8 DittoCanSpeciesLearnTutor(u16 species, u8 tutor)
+{
+    return CanLearnTutorMove(species, tutor);
 }
 
 static void InitPartyMenuWindows(u8 layout)
