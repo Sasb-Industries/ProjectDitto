@@ -11,10 +11,13 @@
 #include "event_object_movement.h"
 #include "fieldmap.h"
 #include "metatile_behavior.h"
+#include "script.h"
 #include "sound.h"
 #include "constants/flags.h"
 #include "constants/maps.h"
 #include "constants/songs.h"
+
+extern const u8 DittoJohto_EventScript_BoulderFell[];
 
 struct BoulderHole
 {
@@ -42,6 +45,48 @@ static const struct BoulderHole sBoulderHoles[] =
     { MAP_SEAFOAM_ISLANDS_B4F,  8, 18, 0 },
     { MAP_SEAFOAM_ISLANDS_B4F,  9, 18, 0 },
 };
+
+// Johto's holes (Crystal's stone tables): each boulder falls only through its own hole. The
+// boulder's own hide flag is set as it goes (RemoveObjectEventByLocalIdAndMap), which is all
+// Blackthorn Gym needs; the Ice Path boulder also appears on the floor below.
+struct JohtoBoulderHole
+{
+    u16 map;
+    u8 x, y;          // the boulder's starting tile
+    u8 holeX, holeY;
+    u16 revealFlag;   // 0: nothing appears
+};
+
+static const struct JohtoBoulderHole sJohtoBoulderHoles[] =
+{
+    { MAP_ICE_PATH_B1F, 11,  7, 11,  2, FLAG_JOHTO_HIDE_BOULDER_IN_ICE_PATH_1A },
+    { MAP_ICE_PATH_B1F,  7,  8,  4,  7, FLAG_JOHTO_HIDE_BOULDER_IN_ICE_PATH_2A },
+    { MAP_ICE_PATH_B1F,  8,  9,  5, 12, FLAG_JOHTO_HIDE_BOULDER_IN_ICE_PATH_3A },
+    { MAP_ICE_PATH_B1F, 17,  7, 12, 13, FLAG_JOHTO_HIDE_BOULDER_IN_ICE_PATH_4A },
+    { MAP_BLACKTHORN_GYM_2F, 8,  2, 8, 3, 0 },
+    { MAP_BLACKTHORN_GYM_2F, 2,  3, 2, 5, 0 },
+    { MAP_BLACKTHORN_GYM_2F, 6, 16, 8, 7, 0 },
+};
+
+static const struct JohtoBoulderHole *FindJohtoBoulder(struct ObjectEvent *boulder)
+{
+    u32 i;
+    u16 map = gSaveBlock1Ptr->location.mapNum | (gSaveBlock1Ptr->location.mapGroup << 8);
+
+    for (i = 0; i < ARRAY_COUNT(sJohtoBoulderHoles); i++)
+    {
+        if (sJohtoBoulderHoles[i].map == map
+         && sJohtoBoulderHoles[i].x == boulder->initialCoords.x - MAP_OFFSET
+         && sJohtoBoulderHoles[i].y == boulder->initialCoords.y - MAP_OFFSET)
+            return &sJohtoBoulderHoles[i];
+    }
+    return NULL;
+}
+
+static bool8 IsJohtoHole(const struct JohtoBoulderHole *hole, s16 x, s16 y)
+{
+    return hole != NULL && x - MAP_OFFSET == hole->holeX && y - MAP_OFFSET == hole->holeY;
+}
 
 static const struct BoulderHole *FindBoulder(struct ObjectEvent *boulder)
 {
@@ -75,15 +120,25 @@ static bool8 IsHole(s16 x, s16 y)
 
 bool8 DittoBoulderCanEnterHole(struct ObjectEvent *boulder, s16 x, s16 y)
 {
-    return FindBoulder(boulder) != NULL && IsHole(x, y);
+    return (FindBoulder(boulder) != NULL && IsHole(x, y))
+        || IsJohtoHole(FindJohtoBoulder(boulder), x, y);
 }
 
 // Called when a pushed boulder has come to rest.
 void DittoBoulderCheckFall(struct ObjectEvent *boulder)
 {
     const struct BoulderHole *hole = FindBoulder(boulder);
+    const struct JohtoBoulderHole *johto = FindJohtoBoulder(boulder);
 
-    if (hole != NULL && IsHole(boulder->currentCoords.x, boulder->currentCoords.y))
+    if (IsJohtoHole(johto, boulder->currentCoords.x, boulder->currentCoords.y))
+    {
+        PlaySE(SE_FALL);
+        RemoveObjectEventByLocalIdAndMap(boulder->localId, gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup);
+        if (johto->revealFlag != 0)
+            FlagClear(johto->revealFlag);
+        ScriptContext_SetupScript(DittoJohto_EventScript_BoulderFell);
+    }
+    else if (hole != NULL && IsHole(boulder->currentCoords.x, boulder->currentCoords.y))
     {
         PlaySE(SE_FALL);
         RemoveObjectEventByLocalIdAndMap(boulder->localId, gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup);

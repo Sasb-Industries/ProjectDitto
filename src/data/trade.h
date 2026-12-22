@@ -1098,6 +1098,23 @@ static const struct InGameTrade sIngameTrades[] =
         .sheen = 10,
         .requestedSpecies = SPECIES_ABRA
     },
+    // Project Ditto: Emy, Blackthorn: a female DRAGONAIR for DORIS the DODRIO (holding a SMOKE BALL).
+    [INGAME_TRADE_EMY] =
+    {
+        .nickname = _("DORIS"),
+        .species = SPECIES_DODRIO,
+        .ivs = {7, 7, 6, 6, 7, 6},
+        .abilityNum = 0,
+        .otId = 283,
+        .conditions = {5, 5, 5, 5, 5},
+        .personality = 0x77,
+        .heldItem = ITEM_SMOKE_BALL,
+        .mailNum = -1,
+        .otName = _("EMY"),
+        .otGender = FEMALE,
+        .sheen = 0,
+        .requestedSpecies = SPECIES_DRAGONAIR
+    },
 };
 
 static const u16 sIngameTradeMail[][MAIL_WORDS_COUNT + 1] =

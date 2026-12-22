@@ -191,6 +191,19 @@
 // ---- Area 7: Radio Tower takeover, Goldenrod Underground (flags 276-315, vars 53-55) ----
 
 // ---- Area 8: Ice Path, Blackthorn, Dragon's Den (flags 316-355, vars 56-58) ----
+#define FLAG_JOHTO_A8_BEAT_CLAIR             JOHTO_STORY_FLAG(316) // Crystal's EVENT_BEAT_CLAIR (the badge comes later, in the Dragon Shrine)
+#define FLAG_JOHTO_A8_GOT_TM55               JOHTO_STORY_FLAG(317) // Clair's DragonBreath TM
+#define FLAG_JOHTO_A8_GOT_BLACKGLASSES       JOHTO_STORY_FLAG(318)
+#define FLAG_JOHTO_A8_ITEM_ICE_1F_SUB        JOHTO_STORY_FLAG(319) // the ball where Crystal keeps HM Waterfall
+#define FLAG_JOHTO_A8_ITEM_ICE_B2F_TM_REST   JOHTO_STORY_FLAG(320)
+#define FLAG_JOHTO_A8_ITEM_DARK_CAVE_SUB     JOHTO_STORY_FLAG(321) // the ball where Crystal keeps TM Snore
+#define FLAG_JOHTO_A8_MET_SANTOS             JOHTO_STORY_FLAG(322)
+#define FLAG_JOHTO_A8_GOT_SPELL_TAG          JOHTO_STORY_FLAG(323)
+#define FLAG_JOHTO_A8_GOT_DRATINI            JOHTO_STORY_FLAG(324)
+#define FLAG_JOHTO_A8_QUIZ_WRONG             JOHTO_STORY_FLAG(325) // any wrong answer: the Dratini has no ExtremeSpeed
+#define FLAG_JOHTO_A8_GOT_THIRD_STARTER      JOHTO_STORY_FLAG(326) // Elm's last Pokemon, after Clair
+#define FLAG_JOHTO_A8_EMY_TRADE_DONE         JOHTO_STORY_FLAG(327)
+#define VAR_JOHTO_A8_DEN_SCENE               JOHTO_STORY_VAR(56)   // 0 nothing, 1 Clair waits outside the shrine with the TM, 2 done
 
 // ---- Area 9: Tin Tower, Whirl Islands, the legendaries (flags 356-395, vars 59-61) ----
 
