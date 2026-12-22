@@ -9,6 +9,8 @@
 #include "ditto_boulders.h"
 #include "event_data.h"
 #include "event_object_movement.h"
+#include "field_player_avatar.h"
+#include "script.h"
 #include "fieldmap.h"
 #include "metatile_behavior.h"
 #include "sound.h"
@@ -89,5 +91,25 @@ void DittoBoulderCheckFall(struct ObjectEvent *boulder)
         RemoveObjectEventByLocalIdAndMap(boulder->localId, gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup);
         if (hole->revealFlag != 0)
             FlagClear(hole->revealFlag);
+    }
+}
+
+// FireRed's Victory Road switches: a boulder that comes to rest on a coord event whose value is 99 runs
+// its script (FireRed's var never reaches 99, so walking there does nothing).
+void DittoBoulderCheckSwitch(struct ObjectEvent *boulder)
+{
+    u32 i;
+    const struct CoordEvent *events = gMapHeader.events->coordEvents;
+
+    for (i = 0; i < gMapHeader.events->coordEventCount; i++)
+    {
+        if (events[i].index == 99
+         && events[i].x == boulder->currentCoords.x - MAP_OFFSET
+         && events[i].y == boulder->currentCoords.y - MAP_OFFSET)
+        {
+            LockPlayerFieldControls();
+            ScriptContext_SetupScript(events[i].script);
+            return;
+        }
     }
 }

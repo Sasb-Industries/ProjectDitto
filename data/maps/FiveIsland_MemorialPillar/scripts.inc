@@ -1,13 +1,147 @@
+@ Project Ditto: hand-scripted from FireRed. A LEMONADE on the memorial gets TM42 from the man.
+FiveIsland_MemorialPillar_EventScript_MemorialMan::
+	lock
+	goto_if_set FLAG_KANTO_GOT_TM42_AT_MEMORIAL_PILLAR, FiveIsland_MemorialPillar_EventScript_AlreadyGotTM42
+	goto_if_set FLAG_KANTO_NO_ROOM_FOR_TM42_AT_MEMORIAL_PILLAR, FiveIsland_MemorialPillar_EventScript_ReturnedForTM42
+	msgbox FiveIsland_MemorialPillar_Text_ScrubScrub
+	closemessage
+	applymovement LOCALID_MEMORIAL_MAN, Common_Movement_FacePlayer
+	waitmovement 0
+	delay 45
+	msgbox FiveIsland_MemorialPillar_Text_YourMonsLookHealthy
+	applymovement LOCALID_MEMORIAL_MAN, Common_Movement_WalkInPlaceFasterUp
+	waitmovement 0
+	msgbox FiveIsland_MemorialPillar_Text_ThisIsWhereIBuriedMyOnix
+	release
+	end
+
+FiveIsland_MemorialPillar_EventScript_AlreadyGotTM42::
+	msgbox FiveIsland_MemorialPillar_Text_ScrubScrubTectonix
+	release
+	end
+
+FiveIsland_MemorialPillar_EventScript_ReturnedForTM42::
+	msgbox FiveIsland_MemorialPillar_Text_StillHaveThingAsMyThanks
+	giveitem ITEM_TM42
+	goto_if_eq VAR_RESULT, FALSE, FiveIsland_MemorialPillar_EventScript_NoRoomForTM42
+	call FiveIsland_MemorialPillar_EventScript_ReceivedTM42
+	release
+	end
+
+FiveIsland_MemorialPillar_EventScript_Memorial::
+	lockall
+	goto_if_set FLAG_KANTO_GOT_TM42_AT_MEMORIAL_PILLAR, FiveIsland_MemorialPillar_EventScript_MemorialLemonadeAlreadyPlaced
+	goto_if_set FLAG_KANTO_NO_ROOM_FOR_TM42_AT_MEMORIAL_PILLAR, FiveIsland_MemorialPillar_EventScript_MemorialLemonadeAlreadyPlaced
+	msgbox FiveIsland_MemorialPillar_Text_HereLiesTectonixLemonadeOffering
+	checkitem ITEM_LEMONADE
+	goto_if_eq VAR_RESULT, TRUE, FiveIsland_MemorialPillar_EventScript_AskPlaceLemonade
+	releaseall
+	end
+
+FiveIsland_MemorialPillar_EventScript_AskPlaceLemonade::
+	msgbox FiveIsland_MemorialPillar_Text_LeaveAnotherLemonadeOffering, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, FiveIsland_MemorialPillar_EventScript_PlaceLemonade
+	releaseall
+	end
+
+FiveIsland_MemorialPillar_EventScript_PlaceLemonade::
+	removeitem ITEM_LEMONADE
+	msgbox FiveIsland_MemorialPillar_Text_PlacedCanOfLemonade
+	closemessage
+	applymovement LOCALID_MEMORIAL_MAN, Common_Movement_WalkInPlaceFasterRight
+	waitmovement 0
+	delay 45
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
+	waitmovement 0
+	msgbox FiveIsland_MemorialPillar_Text_ThankYouPleaseTakeThis
+	giveitem ITEM_TM42
+	goto_if_eq VAR_RESULT, FALSE, FiveIsland_MemorialPillar_EventScript_NoRoomForTM42
+	call FiveIsland_MemorialPillar_EventScript_ReceivedTM42
+	releaseall
+	end
+
+FiveIsland_MemorialPillar_EventScript_ReceivedTM42::
+	msgbox FiveIsland_MemorialPillar_Text_BeGoodToYourMonsToo
+	applymovement LOCALID_MEMORIAL_MAN, Common_Movement_WalkInPlaceFasterUp
+	waitmovement 0
+	setflag FLAG_KANTO_GOT_TM42_AT_MEMORIAL_PILLAR
+	return
+
+FiveIsland_MemorialPillar_EventScript_NoRoomForTM42::
+	setflag FLAG_KANTO_NO_ROOM_FOR_TM42_AT_MEMORIAL_PILLAR
+	msgbox FiveIsland_MemorialPillar_Text_DontHaveRoomForIt
+	releaseall
+	end
+
+FiveIsland_MemorialPillar_EventScript_MemorialLemonadeAlreadyPlaced::
+	msgbox FiveIsland_MemorialPillar_Text_HereLiesTectonix
+	releaseall
+	end
+
+FiveIsland_MemorialPillar_Text_ScrubScrub:
+    .string "Scrub, scrub…$"
+
+FiveIsland_MemorialPillar_Text_YourMonsLookHealthy:
+    .string "Hello…\n"
+    .string "Your POKéMON look healthy…$"
+
+FiveIsland_MemorialPillar_Text_ThisIsWhereIBuriedMyOnix:
+    .string "This is where I buried my ONIX…\n"
+    .string "It was named TECTONIX…$"
+
+FiveIsland_MemorialPillar_Text_ScrubScrubTectonix:
+    .string "Scrub, scrub…\p"
+    .string "… … …\n"
+    .string "TECTONIX…$"
+
+FiveIsland_MemorialPillar_Text_StillHaveThingAsMyThanks:
+    .string "Oh, it's you from that time…\p"
+    .string "I still have that thing I wanted\n"
+    .string "you to have as my thanks.$"
+
+FiveIsland_MemorialPillar_Text_HereLiesTectonixLemonadeOffering:
+    .string "“Here lies TECTONIX” is engraved\n"
+    .string "on a boulder.\p"
+    .string "There is a LEMONADE placed as an\n"
+    .string "offering in front of the grave.$"
+
+FiveIsland_MemorialPillar_Text_LeaveAnotherLemonadeOffering:
+    .string "Would you like to leave another\n"
+    .string "LEMONADE as an offering?$"
+
+FiveIsland_MemorialPillar_Text_PlacedCanOfLemonade:
+    .string "{PLAYER} placed a can of LEMONADE\n"
+    .string "in front of the grave.$"
+
+FiveIsland_MemorialPillar_Text_ThankYouPleaseTakeThis:
+    .string "Th-thank you…\p"
+    .string "That was my TECTONIX's favorite\n"
+    .string "drink…\p"
+    .string "I don't even know you, but your\n"
+    .string "act of kindness…\p"
+    .string "It's uplifted me a little.\p"
+    .string "Can you please take this as my\n"
+    .string "thanks?$"
+
+FiveIsland_MemorialPillar_Text_BeGoodToYourMonsToo:
+    .string "Please be good to your POKéMON,\n"
+    .string "too.$"
+
+FiveIsland_MemorialPillar_Text_DontHaveRoomForIt:
+    .string "If you don't have room for it,\n"
+    .string "I'll hold it for you till next time.$"
+
+FiveIsland_MemorialPillar_Text_HereLiesTectonix:
+    .string "Boulders and rocks are neatly piled\n"
+    .string "up as a cairn.\p"
+    .string "“Here lies TECTONIX” is engraved\n"
+    .string "on a boulder.$"
+
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for FiveIsland_MemorialPillar, translated by tools/ditto/import_frlg_events.py.
 
 FiveIsland_MemorialPillar_MapScripts::
 	.byte 0
-
-@ Project Ditto placeholder: needs hand script (gives or checks items: giveitem; FireRed FiveIsland_MemorialPillar_EventScript_MemorialMan)
-FiveIsland_MemorialPillar_EventScript_MemorialMan::
-	msgbox FiveIsland_MemorialPillar_Text_ScrubScrub_Placeholder, MSGBOX_NPC
-	end
 
 FiveIsland_MemorialPillar_EventScript_Milo::
 	trainerbattle_single TRAINER_KANTO_BIRD_KEEPER_MILO, FiveIsland_MemorialPillar_Text_MiloIntro, FiveIsland_MemorialPillar_Text_MiloDefeat
@@ -27,14 +161,6 @@ FiveIsland_MemorialPillar_EventScript_Harold::
 FiveIsland_MemorialPillar_EventScript_ItemMetalCoat::
 	finditem ITEM_METAL_COAT
 	end
-
-@ Project Ditto placeholder: needs hand script (gives or checks items: giveitem; FireRed FiveIsland_MemorialPillar_EventScript_Memorial)
-FiveIsland_MemorialPillar_EventScript_Memorial::
-	msgbox FiveIsland_MemorialPillar_Text_HereLiesTectonixLemonadeOffering_Placeholder, MSGBOX_SIGN
-	end
-
-FiveIsland_MemorialPillar_Text_ScrubScrub_Placeholder:
-	.string "Scrub, scrub…$"
 
 FiveIsland_MemorialPillar_Text_MiloIntro:
 	.string "I'm the eldest of the BIRD\n"
@@ -75,8 +201,4 @@ FiveIsland_MemorialPillar_Text_HaroldDefeat:
 FiveIsland_MemorialPillar_Text_HaroldPostBattle:
 	.string "It fills me with happiness when\n"
 	.string "bird POKéMON beg playfully…$"
-
-FiveIsland_MemorialPillar_Text_HereLiesTectonixLemonadeOffering_Placeholder:
-	.string "“Here lies TECTONIX” is engraved\n"
-	.string "on a boulder.$"
 @ END ditto:import_frlg_events

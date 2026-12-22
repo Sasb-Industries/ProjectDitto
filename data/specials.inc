@@ -566,3 +566,8 @@ gSpecials::
 	def_special DittoGiveManiaShuckle @ Project Ditto: area 5, Mania's Shuckle
 	def_special DittoManiaCheckShuckle
 	def_special DittoPhotoStudio, waitstate=1 @ Project Ditto: area 5, Cianwood Photo Studio
+	def_special DittoSelphyRequestMon @ Project Ditto: Sevii Islands 4-7
+	def_special DittoSelphyPartyHasRequest
+	def_special DittoSelphyReward
+	def_special DittoPartyHasOwnSpecies
+	def_special DittoSetIcefallCrackedIce

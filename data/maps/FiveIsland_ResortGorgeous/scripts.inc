@@ -1,9 +1,61 @@
+@ Project Ditto: hand-scripted from FireRed. SELPHY walks into her house when brought back.
+FiveIsland_ResortGorgeous_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, FiveIsland_ResortGorgeous_OnTransition
+	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, FiveIsland_ResortGorgeous_OnWarp
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, FiveIsland_ResortGorgeous_OnFrame
+	.byte 0
+
+FiveIsland_ResortGorgeous_OnTransition::
+	setvar VAR_TEMP_1, 0
+	goto_if_set FLAG_KANTO_HIDE_RESORT_GORGEOUS_SELPHY, FiveIsland_ResortGorgeous_EventScript_TransitionEnd
+	setvar VAR_TEMP_1, 1
+FiveIsland_ResortGorgeous_EventScript_TransitionEnd::
+	end
+
+FiveIsland_ResortGorgeous_OnWarp::
+	map_script_2 VAR_TEMP_1, 1, FiveIsland_ResortGorgeous_EventScript_TurnPlayerNorth
+	.2byte 0
+
+FiveIsland_ResortGorgeous_EventScript_TurnPlayerNorth::
+	turnobject LOCALID_PLAYER, DIR_NORTH
+	end
+
+FiveIsland_ResortGorgeous_OnFrame::
+	map_script_2 VAR_TEMP_1, 1, FiveIsland_ResortGorgeous_EventScript_SelphyReturnHomeScene
+	.2byte 0
+
+FiveIsland_ResortGorgeous_EventScript_SelphyReturnHomeScene::
+	lockall
+	msgbox FiveIsland_ResortGorgeous_Text_SelphyThanksYouMayGoNow
+	closemessage
+	applymovement LOCALID_RESORT_GORGEOUS_SELPHY, Common_Movement_WalkInPlaceFasterUp
+	waitmovement 0
+	opendoor 39, 8
+	waitdooranim
+	applymovement LOCALID_RESORT_GORGEOUS_SELPHY, FiveIsland_ResortGorgeous_Movement_SelphyEnterHome
+	waitmovement 0
+	closedoor 39, 8
+	waitdooranim
+	removeobject LOCALID_RESORT_GORGEOUS_SELPHY
+	setflag FLAG_KANTO_HIDE_RESORT_GORGEOUS_SELPHY
+	clearflag FLAG_KANTO_HIDE_RESORT_GORGEOUS_INSIDE_SELPHY
+	clearflag FLAG_KANTO_HIDE_SELPHYS_BUTLER
+	setvar VAR_TEMP_1, 0
+	releaseall
+	end
+
+FiveIsland_ResortGorgeous_Text_SelphyThanksYouMayGoNow:
+    .string "SELPHY: Thank you.\p"
+    .string "You may go now.$"
+
+FiveIsland_ResortGorgeous_Movement_SelphyEnterHome:
+	walk_up
+	set_invisible
+	step_end
+
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for FiveIsland_ResortGorgeous, translated by tools/ditto/import_frlg_events.py.
 @ FireRed map scripts not ported (story state): MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE FiveIsland_ResortGorgeous_OnWarp; MAP_SCRIPT_ON_FRAME_TABLE FiveIsland_ResortGorgeous_OnFrame
-
-FiveIsland_ResortGorgeous_MapScripts::
-	.byte 0
 
 FiveIsland_ResortGorgeous_EventScript_Daisy::
 	trainerbattle_single TRAINER_KANTO_PAINTER_DAISY, FiveIsland_ResortGorgeous_Text_DaisyIntro, FiveIsland_ResortGorgeous_Text_DaisyDefeat

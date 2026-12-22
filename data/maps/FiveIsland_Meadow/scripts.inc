@@ -1,9 +1,63 @@
+@ Project Ditto: hand-scripted from FireRed. The warehouse door wants both passwords: the second
+@ comes from the thief in Dotted Hole (FLAG_KANTO_STORY_LEARNED_YES_NAH_CHANSEY).
+FiveIsland_Meadow_MapScripts::
+	map_script MAP_SCRIPT_ON_LOAD, FiveIsland_Meadow_OnLoad
+	.byte 0
+
+FiveIsland_Meadow_OnLoad::
+	call_if_set FLAG_KANTO_UNLOCKED_ROCKET_WAREHOUSE, FiveIsland_Meadow_EventScript_SetWarehouseDoorUnlocked
+	end
+
+FiveIsland_Meadow_EventScript_WarehouseDoor::
+	lockall
+	goto_if_set FLAG_KANTO_UNLOCKED_ROCKET_WAREHOUSE, FiveIsland_Meadow_EventScript_WarehouseDoorAlreadyOpen
+	goto_if_set FLAG_KANTO_STORY_LEARNED_YES_NAH_CHANSEY, FiveIsland_Meadow_EventScript_OpenWarehouseDoor
+	msgbox FiveIsland_Meadow_Text_EnteredPasswordAnotherNeeded
+	releaseall
+	end
+
+FiveIsland_Meadow_EventScript_OpenWarehouseDoor::
+	setflag FLAG_KANTO_UNLOCKED_ROCKET_WAREHOUSE
+	message FiveIsland_Meadow_Text_EnteredPasswordDoorOpened
+	waitmessage
+	delay 60
+	call FiveIsland_Meadow_EventScript_SetWarehouseDoorUnlocked
+	special DrawWholeMapView
+	playse SE_PIN
+	waitse
+	releaseall
+	end
+
+FiveIsland_Meadow_EventScript_WarehouseDoorAlreadyOpen::
+	msgbox FiveIsland_Meadow_Text_WarehouseDoorAlreadyOpen
+	releaseall
+	end
+
+FiveIsland_Meadow_EventScript_SetWarehouseDoorUnlocked::
+	setmetatile 12, 21, 0x2AF, TRUE  @ METATILE_SeviiIslands45_RocketWarehouseDoor_Unlocked
+	return
+
+FiveIsland_Meadow_Text_EnteredPasswordAnotherNeeded:
+    .string "{PLAYER} entered a password.\p"
+    .string "“GOLDEEN need log.”\p"
+    .string "… …  … …  … …\p"
+    .string "Another password is needed to\n"
+    .string "open the door…$"
+
+FiveIsland_Meadow_Text_EnteredPasswordDoorOpened:
+    .string "{PLAYER} entered two passwords.\p"
+    .string "“GOLDEEN need log.”\n"
+    .string "“Yes, nah, CHANSEY.”\p"
+    .string "… …  … …  … …\p"
+    .string "The WAREHOUSE's door opened!$"
+
+FiveIsland_Meadow_Text_WarehouseDoorAlreadyOpen:
+    .string "The WAREHOUSE's door is already\n"
+    .string "open.$"
+
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for FiveIsland_Meadow, translated by tools/ditto/import_frlg_events.py.
 @ FireRed map scripts not ported (story state): MAP_SCRIPT_ON_LOAD FiveIsland_Meadow_OnLoad
-
-FiveIsland_Meadow_MapScripts::
-	.byte 0
 
 FiveIsland_Meadow_EventScript_Rocket3::
 	trainerbattle_single TRAINER_KANTO_TEAM_ROCKET_GRUNT_51, FiveIsland_Meadow_Text_Rocket3Intro, FiveIsland_Meadow_Text_Rocket3Defeat
@@ -26,11 +80,6 @@ FiveIsland_Meadow_EventScript_ItemMaxPotion::
 
 FiveIsland_Meadow_EventScript_ItemPPUp::
 	finditem ITEM_PP_UP
-	end
-
-@ Project Ditto placeholder: needs hand script (changes the map: special DrawWholeMapView; FireRed FiveIsland_Meadow_EventScript_WarehouseDoor)
-FiveIsland_Meadow_EventScript_WarehouseDoor::
-	msgbox FiveIsland_Meadow_Text_EnteredPasswordAnotherNeeded_Placeholder, MSGBOX_SIGN
 	end
 
 FiveIsland_Meadow_Text_Rocket3Intro:
@@ -68,7 +117,4 @@ FiveIsland_Meadow_Text_Rocket2PostBattle:
 	.string "this WAREHOUSE?\p"
 	.string "It's better you didn't know.\n"
 	.string "For your own sake, I mean.$"
-
-FiveIsland_Meadow_Text_EnteredPasswordAnotherNeeded_Placeholder:
-	.string "{PLAYER} entered a password.$"
 @ END ditto:import_frlg_events
