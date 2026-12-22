@@ -566,3 +566,6 @@ gSpecials::
 	def_special DittoGiveManiaShuckle @ Project Ditto: area 5, Mania's Shuckle
 	def_special DittoManiaCheckShuckle
 	def_special DittoPhotoStudio, waitstate=1 @ Project Ditto: area 5, Cianwood Photo Studio
+	def_special DittoStartUnownPuzzle, waitstate=1 @ Project Ditto: area 2, Ruins of Alph
+	def_special DittoShowUnownWord, waitstate=1
+	def_special DittoUnownWallCheck

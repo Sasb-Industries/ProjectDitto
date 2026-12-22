@@ -1,7 +1,6 @@
 
-@ ---- Area 2 hand scripts (Project Ditto). Crystal starts this scene when the player falls in from a solved puzzle
-@ chamber. The puzzles are not built (their panels stay stubs), so the scene runs on the first visit instead, whichever
-@ way the player gets in. It sets Crystal's EVENT_MADE_UNOWN_APPEAR_IN_RUINS and shows the tourists.
+@ ---- Area 2 hand scripts (Project Ditto). As in Crystal, the scene runs once a puzzle has been solved (the player falls in
+@ from the chamber). It sets Crystal's EVENT_MADE_UNOWN_APPEAR_IN_RUINS and shows the tourist outside.
 RuinsOfAlphInnerChamber_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, RuinsOfAlphInnerChamber_OnTransition
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, RuinsOfAlphInnerChamber_OnFrame
@@ -9,7 +8,13 @@ RuinsOfAlphInnerChamber_MapScripts::
 
 RuinsOfAlphInnerChamber_OnTransition::
 	goto_if_set FLAG_JOHTO_A2_MADE_UNOWN_APPEAR, RuinsOfAlphInnerChamber_OnTransition_Done
-	clearflag FLAG_JOHTO_HIDE_RUINS_OF_ALPH_INNER_CHAMBER_TOURISTS
+	goto_if_set FLAG_JOHTO_A2_SOLVED_KABUTO_PUZZLE, RuinsOfAlphInnerChamber_OnTransition_Arm
+	goto_if_set FLAG_JOHTO_A2_SOLVED_OMANYTE_PUZZLE, RuinsOfAlphInnerChamber_OnTransition_Arm
+	goto_if_set FLAG_JOHTO_A2_SOLVED_AERODACTYL_PUZZLE, RuinsOfAlphInnerChamber_OnTransition_Arm
+	goto_if_set FLAG_JOHTO_A2_SOLVED_HO_OH_PUZZLE, RuinsOfAlphInnerChamber_OnTransition_Arm
+	end
+
+RuinsOfAlphInnerChamber_OnTransition_Arm::
 	setvar VAR_JOHTO_A2_RUINS_SCENE, 2
 RuinsOfAlphInnerChamber_OnTransition_Done::
 	end

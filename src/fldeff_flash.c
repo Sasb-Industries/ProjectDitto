@@ -1,5 +1,6 @@
 #include "global.h"
 #include "braille_puzzles.h"
+#include "ditto_unown_puzzle.h"
 #include "event_data.h"
 #include "event_scripts.h"
 #include "field_effect.h"
@@ -78,6 +79,12 @@ bool8 SetUpFieldMove_Flash(void)
         gSpecialVar_Result = GetCursorSelectionMonId();
         gFieldCallback2 = FieldCallback_PrepareFadeInFromMenu;
         gPostMenuFieldCallback = SetUpPuzzleEffectRegisteel;
+        return TRUE;
+    }
+    else if (DittoCanFlashOpenUnownWall())  // Project Ditto: opens the Aerodactyl Chamber's wall
+    {
+        gFieldCallback2 = FieldCallback_PrepareFadeInFromMenu;
+        gPostMenuFieldCallback = DittoFieldCallback_UnownFlash;
         return TRUE;
     }
     else if (gMapHeader.cave == TRUE && !FlagGet(FLAG_SYS_USE_FLASH))

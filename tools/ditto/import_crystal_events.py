@@ -190,6 +190,9 @@ FRUIT_ITEMS = {
     "GRN_APRICORN": "ITEM_GREEN_APRICORN", "WHT_APRICORN": "ITEM_WHITE_APRICORN", "BLK_APRICORN": "ITEM_BLACK_APRICORN",
     "PNK_APRICORN": "ITEM_PINK_APRICORN",
 }
+# Item balls with a berry (the Ruins of Alph item rooms) give the same Gen 3 berry as the trees do, not nothing.
+ITEM_ALIASES.update({k: v for k, v in FRUIT_ITEMS.items() if "BERRY" in k})
+
 # Fruit tree flags: the 23 Johto trees (Crystal's FRUITTREE ids 1-23, the rest are Kanto's) take Emerald's
 # daily flags DAILY_FLAGS_START + 0x15 ... 0x2B (formerly unused), in Crystal's order. Never move them.
 FRUIT_DAILY_FIRST = 0x15

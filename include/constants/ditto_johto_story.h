@@ -95,6 +95,11 @@
 #define FLAG_JOHTO_A2_MET_RUINS_SCIENTIST       JOHTO_STORY_FLAG(76)  // talked to the scientist outside the Ruins
 #define FLAG_JOHTO_A2_MADE_UNOWN_APPEAR         JOHTO_STORY_FLAG(77)  // Crystal EVENT_MADE_UNOWN_APPEAR_IN_RUINS: the Inner Chamber scene is done
 #define FLAG_JOHTO_A2_TALKED_TO_RUINS_COWARD    JOHTO_STORY_FLAG(78)  // Crystal EVENT_TALKED_TO_RUINS_COWARD (the tourist fisherman outside)
+#define FLAG_JOHTO_A2_OPENED_HO_OH_WALL         JOHTO_STORY_FLAG(79)  // Crystal EVENT_WALL_OPENED_IN_*_CHAMBER
+#define FLAG_JOHTO_A2_OPENED_KABUTO_WALL        JOHTO_STORY_FLAG(80)
+#define FLAG_JOHTO_A2_OPENED_OMANYTE_WALL       JOHTO_STORY_FLAG(81)
+#define FLAG_JOHTO_A2_OPENED_AERODACTYL_WALL    JOHTO_STORY_FLAG(82)
+#define FLAG_JOHTO_A2_GOT_SWEET_SCENT_GIFT      JOHTO_STORY_FLAG(83)  // Route 34 gate teacher (a White Flute)
 // Reads area 1's Togepi-egg flag (FLAG_JOHTO_A1_GOT_TOGEPI_EGG, JOHTO_STORY_FLAG(20)) by value, so this area builds before area 1 merges.
 #define FLAG_JOHTO_A2_READS_A1_GOT_TOGEPI_EGG   JOHTO_STORY_FLAG(20)
 // A daily flag (Emerald's DAILY_FLAGS block, cleared when the in-game day changes; costs no save space):
