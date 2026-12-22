@@ -41,6 +41,8 @@ WiseTriosRoom_CannotEnterTinTower::
 	waitmovement 0
 	releaseall
 WiseTriosRoom_CannotEnterTinTowerEnd:
+	@ a coord event that does nothing must still release, or it fires again every frame and no input gets through
+	releaseall
 	end
 
 WiseTriosRoom_TrainerSageKoji::

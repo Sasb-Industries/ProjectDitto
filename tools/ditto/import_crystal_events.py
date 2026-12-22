@@ -842,6 +842,8 @@ class Importer:
             lines.append(f"\tmsgbox {after_l}, MSGBOX_AUTOCLOSE")
         else:
             self.stats["trainers with no after-battle text"] += 1
+            # the engine locked before jumping back here, so a beaten trainer must still release
+            lines.append("\trelease")
         lines.append("\tend")
         self.emit(ours, mapname, "script", lines)
         self.trainers_used.add(ours_id)
