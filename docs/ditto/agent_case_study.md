@@ -130,7 +130,7 @@ One row per task. "First pass" means merged without the lead changing the worker
 | BT | Sonnet, low | S3 | Johto's Battle Tower leads to Emerald's | 38 | $1.79 | yes | none | merged into `merge20` |
 | MM | Sonnet, low | S4 | Moonlight field move and Mew's trail | 75 | $3.42 | yes | two list conflicts at the merge | merged into `merge20` |
 | AU | Sonnet, low | S2 | Audit of the story between regions | 12 | $0.60 | yes | none | the lead wrote the 21 lines from it |
-| TT | Sonnet, low | S4 | Trainer Tower | 83 so far | $4.30 so far | yes | sent back once: three of four modes had not been climbed | merged into `merge20`; follow-up running |
+| TT | Sonnet, low | S4 | Trainer Tower | 83 so far | $4.30 so far | yes | sent back once: three of four modes had not been climbed | merged into `merge20`; the tests prove the flow, not the difficulty |
 
 Costs from 2026-12-21 on were filled in on 2026-12-22 from the transcripts with `tools/ditto/lead/agent_cost.py`, which reproduces the first night's figures exactly; for those rows Calls counts model calls, for the earlier ones tool calls. Every agent, the lead and the totals per day are in [agent_costs.md](agent_costs.md). The lead stopped measuring on 2026-12-20 and wrote "n/m", later token counts, without saying so to Sasha; nothing had prevented it.
 

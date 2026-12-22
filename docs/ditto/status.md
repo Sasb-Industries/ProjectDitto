@@ -33,7 +33,6 @@ Sasha's usage was running out, so the running work was closed out. How to go on:
 
    | Branch | State |
    |---|---|
-   | `trainer-tower` | Merged; its agent is still playing the other three modes to the roof |
    | `story-thread` | The lines that tie the regions together, `story_thread.md` (flags 493-499) |
    | `safari` | Fuchsia's Safari Game (flags 471-480) |
    | `release-build` | A build without test aids, key-item pocket count, save-layout check |
