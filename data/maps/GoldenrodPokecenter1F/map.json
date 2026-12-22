@@ -118,8 +118,8 @@
       "x": 3,
       "y": 7,
       "elevation": 0,
-      "var": "VAR_JOHTO_CELEBI_CHAIN",
-      "var_value": "0",
+      "var": "VAR_TEMP_1",
+      "var_value": "1",
       "script": "GoldenrodPokecenter1F_GsBallLeft"
     },
     {
@@ -127,8 +127,8 @@
       "x": 4,
       "y": 7,
       "elevation": 0,
-      "var": "VAR_JOHTO_CELEBI_CHAIN",
-      "var_value": "0",
+      "var": "VAR_TEMP_1",
+      "var_value": "1",
       "script": "GoldenrodPokecenter1F_GsBallRight"
     }
   ],

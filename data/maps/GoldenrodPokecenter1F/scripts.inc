@@ -7,30 +7,36 @@ GoldenrodPokecenter1F_MapScripts::
 GoldenrodPokecenter1F_OnTransition:
 	setrespawn HEAL_LOCATION_JOHTO_GOLDENROD_CITY
 	setflag FLAG_TEMP_1
+	@ The door's trigger is armed only when the BALL is due: a trigger that runs and does nothing on an
+	@ arrow-warp tile would keep the player from leaving.
+	goto_if_unset FLAG_JOHTO_STORY_RADIO_TOWER_CLEARED, GoldenrodPokecenter1F_OnTransition_Done
+	goto_if_ne VAR_JOHTO_CELEBI_CHAIN, 0, GoldenrodPokecenter1F_OnTransition_Done
+	setvar VAR_TEMP_1, 1
+GoldenrodPokecenter1F_OnTransition_Done:
 	end
 
 GoldenrodPokecenter1F_GsBallLadyScript::
 	end
 
 GoldenrodPokecenter1F_GsBallLeft::
-	setvar VAR_TEMP_1, 0
+	setvar VAR_TEMP_2, 0
 	goto GoldenrodPokecenter1F_GsBall
 	end
 
 GoldenrodPokecenter1F_GsBallRight::
-	setvar VAR_TEMP_1, 1
+	setvar VAR_TEMP_2, 1
 	goto GoldenrodPokecenter1F_GsBall
 	end
 
 GoldenrodPokecenter1F_GsBall::
-	goto_if_unset FLAG_JOHTO_STORY_RADIO_TOWER_CLEARED, GoldenrodPokecenter1F_GsBallNot
+	setvar VAR_TEMP_1, 0  @ once per visit: with a full BAG it is offered again next time
 	lockall
 	playse SE_EXIT
 	clearflag FLAG_TEMP_1
 	addobject LOCALID_GOLDENROD_GS_BALL_LADY
 	playbgm MUS_GSC_SHOW_ME_AROUND, FALSE
-	call_if_eq VAR_TEMP_1, 0, GoldenrodPokecenter1F_GsBallApproachLeft
-	call_if_eq VAR_TEMP_1, 1, GoldenrodPokecenter1F_GsBallApproachRight
+	call_if_eq VAR_TEMP_2, 0, GoldenrodPokecenter1F_GsBallApproachLeft
+	call_if_eq VAR_TEMP_2, 1, GoldenrodPokecenter1F_GsBallApproachRight
 	applymovement OBJ_EVENT_ID_PLAYER, GoldenrodPokecenter1F_Movement_FaceUp
 	waitmovement 0
 	msgbox GoldenrodPokecenter1F_Text_GsBallAccept, MSGBOX_DEFAULT
@@ -49,15 +55,12 @@ GoldenrodPokecenter1F_GsBallNoRoom::
 
 GoldenrodPokecenter1F_GsBallLeave::
 	closemessage
-	call_if_eq VAR_TEMP_1, 0, GoldenrodPokecenter1F_GsBallExitLeft
-	call_if_eq VAR_TEMP_1, 1, GoldenrodPokecenter1F_GsBallExitRight
+	call_if_eq VAR_TEMP_2, 0, GoldenrodPokecenter1F_GsBallExitLeft
+	call_if_eq VAR_TEMP_2, 1, GoldenrodPokecenter1F_GsBallExitRight
 	removeobject LOCALID_GOLDENROD_GS_BALL_LADY
 	playse SE_EXIT
 	fadedefaultbgm
 	releaseall
-	end
-
-GoldenrodPokecenter1F_GsBallNot::
 	end
 
 GoldenrodPokecenter1F_GsBallApproachLeft::
