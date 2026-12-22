@@ -34,7 +34,8 @@ Sasha's usage was running out, so the running work was closed out. How to go on:
    | Branch | State |
    |---|---|
    | `story-thread` | The lines that tie the regions together, `story_thread.md` (flags 493-499) |
-   | `safari` | Fuchsia's Safari Game (flags 471-480) |
+   | `safari` | Fuchsia's Safari Game: finished, merged into `merge20`, waits for the next full test run |
+   | `move-facts` | Learnsets written from memory checked against a source, impossible trainer moves |
    | `release-build` | A build without test aids, key-item pocket count, save-layout check |
 
 6. **How the lead works:** one agent per piece, each in its own worktree and branch, Sonnet at low effort, at most six; rules for them in [agent_rules.md](agent_rules.md). Merge each into a new `mergeN`, build, run its tests, look at the screenshots (`tools/ditto/lead/shots.py <dir> <out.png> <prefix>`), run the full suite, merge into `kanto-first-visit`, update docs, push. Ask Sasha before merging into `main`. **After every batch** run `python3 tools/ditto/lead/agent_cost.py --markdown > docs/ditto/agent_costs.md` and put each agent's cost in its case-study row: Sasha wants costs tracked, the lead's included. If it cannot be measured, tell Sasha.
