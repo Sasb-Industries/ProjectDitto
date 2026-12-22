@@ -90,11 +90,14 @@ static u8 TypeMultiplier(u16 move, const struct BattlePokemon *def)
 static s32 EstimateDamage(struct BattlePokemon *atk, struct BattlePokemon *def, u16 move, u8 atkId, u8 defId)
 {
     s32 damage;
+    u16 savedMove = gCurrentMove;
 
     if (move == MOVE_NONE || move >= MOVES_COUNT || gBattleMoves[move].power <= 1)
         return 0;
+    gCurrentMove = move; // CalculateBaseDamage reads it for Explosion and Solar Beam
     gBattleStruct->dynamicMoveType = 0;
     damage = CalculateBaseDamage(atk, def, move, gSideStatuses[GET_BATTLER_SIDE(defId)], 0, 0, atkId, defId);
+    gCurrentMove = savedMove;
     if (atk->types[0] == gBattleMoves[move].type || atk->types[1] == gBattleMoves[move].type)
         damage = damage * 15 / 10;
     return damage * TypeMultiplier(move, def) / 40;
