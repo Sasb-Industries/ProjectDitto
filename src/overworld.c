@@ -14,6 +14,7 @@ extern const u8 DittoTest_EventScript_WildBattle[];
 #endif
 #include "battle_pyramid.h"
 #include "battle_setup.h"
+#include "battle_util.h"
 #include "berry.h"
 #include "bg.h"
 #include "cable_club.h"
@@ -1595,6 +1596,7 @@ void CB2_DittoTestNewGame(void)
     StopMapMusic();
     ResetSafariZoneFlag_();
     NewGameInitData();
+    gDittoTestLevelCapOff = TRUE; // older tests fight with level 100 Pokemon
     StringCopy(gSaveBlock2Ptr->playerName, sName);
     SetWarpDestination(MAP_GROUP(MAP_LITTLEROOT_TOWN), MAP_NUM(MAP_LITTLEROOT_TOWN), WARP_ID_NONE, 10, 12);
     WarpIntoMap();
@@ -1694,6 +1696,17 @@ static void DittoTestRunCommand(void)
         CalculateMonStats(&gPlayerParty[a[0]]);
         break;
     }
+    case DITTO_TEST_LEVEL_CAP:
+        if (a[0] <= 1)
+        {
+            gDittoTestLevelCapOff = !a[0];
+            gDittoTestObedienceChecks = 0;
+            gDittoTestDisobeyed = 0;
+        }
+        a[1] = GetDittoLevelCap();
+        a[2] = gDittoTestDisobeyed;
+        a[3] = gDittoTestObedienceChecks;
+        break;
     case DITTO_TEST_SET_CLOCK:
         gDittoClockForced = (a[0] != 0xFFFF);
         gDittoForcedClockHours = a[0] % 168;
