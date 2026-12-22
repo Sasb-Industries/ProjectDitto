@@ -15,9 +15,8 @@ DragonShrine_CheckTest::
 	goto_if_unset FLAG_JOHTO_A8_BEAT_CLAIR, DragonShrine_NoTest
 	lockall
 	getplayerxy VAR_0x8004, VAR_0x8005
-	call_if_eq VAR_0x8004, 4, DragonShrine_StepRight
-	applymovement LOCALID_PLAYER, DragonShrine_Movement_WalkIn
-	waitmovement 0
+	call_if_eq VAR_0x8004, 4, DragonShrine_WalkInFromLeft
+	call_if_eq VAR_0x8004, 5, DragonShrine_WalkInFromRight
 	applymovement LOCALID_JOHTO_DRAGON_ELDER, DragonShrine_Movement_ElderDown
 	waitmovement 0
 	msgbox DragonShrine_Text_Greeting, MSGBOX_DEFAULT
@@ -26,8 +25,13 @@ DragonShrine_CheckTest::
 DragonShrine_NoTest::
 	end
 
-DragonShrine_StepRight::
-	applymovement LOCALID_PLAYER, DragonShrine_Movement_Right
+DragonShrine_WalkInFromLeft::
+	applymovement LOCALID_PLAYER, DragonShrine_Movement_WalkIn
+	waitmovement 0
+	return
+
+DragonShrine_WalkInFromRight::
+	applymovement LOCALID_PLAYER, DragonShrine_Movement_WalkInRight
 	waitmovement 0
 	return
 
@@ -258,8 +262,13 @@ DragonShrine_Elder3Script::
 DragonShrine_ObjectEvent::
 	end
 
-DragonShrine_Movement_Right:
-	walk_right
+DragonShrine_Movement_WalkInRight:
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_up
 	step_end
 
 DragonShrine_Movement_WalkIn:

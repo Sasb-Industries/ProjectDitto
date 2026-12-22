@@ -5,7 +5,7 @@
 function ja8Ready(weekday, hour)
     newgame()
     setflag(C.FLAG_SYS_POKEMON_GET)
-    givemon(C.SPECIES_MEWTWO, 100, C.MOVE_SWIFT, C.MOVE_PSYCHIC)
+    givemon(C.SPECIES_MEWTWO, 100, C.MOVE_ICE_BEAM, C.MOVE_PSYCHIC)
     givemon(C.SPECIES_BLISSEY, 100, C.MOVE_SURF, C.MOVE_CUT, C.MOVE_STRENGTH, C.MOVE_FLASH)
     for _, f in ipairs({C.FLAG_BADGE01_GET, C.FLAG_BADGE02_GET, C.FLAG_BADGE03_GET, C.FLAG_BADGE04_GET, C.FLAG_BADGE05_GET,
                         C.FLAG_BADGE_JOHTO_1_GET, C.FLAG_BADGE_JOHTO_2_GET, C.FLAG_BADGE_JOHTO_3_GET, C.FLAG_BADGE_JOHTO_4_GET,
@@ -57,4 +57,14 @@ function ja8Mash(limit)
         hold(KEY.A, 4); wait(24)
     end
     return hascontrol()
+end
+
+-- True while a multichoice box is taking input.
+function ja8MenuOpen()
+    local fn = sym("Task_HandleMultichoiceInput") | 1
+    for i = 0, 15 do
+        local t = sym("gTasks") + i * 40
+        if emu:read8(t + 4) ~= 0 and emu:read32(t) == fn then return true end
+    end
+    return false
 end
