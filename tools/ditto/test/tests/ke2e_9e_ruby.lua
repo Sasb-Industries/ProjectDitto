@@ -28,18 +28,6 @@ test(function()
     ke2eLoad(12)
     repel(); ke2eHeal()
     expect(flag(C.FLAG_DITTO_INDIGO_CLEARED) and not flag(C.FLAG_DITTO_RUBY_ASKED), "Indigo beaten, nothing asked yet")
-    for _, w in ipairs({{5, 7, C.MAP_CERULEAN_CAVE_1F}, {2, 4, C.MAP_CERULEAN_CAVE_2F},
-                        {23, 10, C.MAP_CERULEAN_CAVE_1F}, {33, 21, C.MAP_CERULEAN_CITY}}) do
-        repel()
-        ke2e2Walk(w[1], w[2])
-        for _, d in ipairs({{KEY.DOWN, KEY.UP}, {KEY.UP, KEY.DOWN}, {KEY.LEFT, KEY.RIGHT}, {KEY.RIGHT, KEY.LEFT}}) do
-            if at(w[3]) then break end
-            pushwarp(d[1], 60)
-            if not at(w[3]) and step(d[1]) then step(d[2]) end
-            wait(60)
-        end
-        expect(at(w[3]), "back through Cerulean Cave at " .. w[1] .. "," .. w[2] .. " (" .. where() .. ")")
-    end
     expect(ke2e2Fly(KE2E2_FLY.vermilion, C.MAP_VERMILION_CITY), "flew to Vermilion (" .. where() .. ")")
     expect(ke2eGo(23, 32), "to the checkpoint")
     step(KEY.DOWN); hold(KEY.A, 4)

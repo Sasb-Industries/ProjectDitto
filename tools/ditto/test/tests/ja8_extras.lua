@@ -39,9 +39,10 @@ test(function()
     end
     log("rival says: " .. tostring(said))
     expect(said, "SILVER talks")
-    ja8Mash(80)
-    log("fang flag before " .. tostring(flag(C.FLAG_JOHTO_HIDE_DRAGONS_DEN_B1F_DRAGON_FANG)) .. " count " .. kitmCount("items", C.ITEM_DRAGON_FANG))
-    at_(C.MAP_DRAGONS_DEN_B1F, 35, 17); wait(60); log("obj " .. tostring(keObjectAt(35, 16) ~= nil) .. " flag " .. tostring(flag(C.FLAG_JOHTO_HIDE_DRAGONS_DEN_B1F_DRAGON_FANG))); log("before fang " .. where()); shot("ja8_fang_before"); interact(); wait(120); shot("ja8_fang"); ja8Mash(40)
+    dismiss(60) -- no to the battle and to the egg (ksml_silver and the kstr tests cover them)
+    expect(not ktrInBattle(), "turned SILVER's battle down")
+    at_(C.MAP_DRAGONS_DEN_B1F, 35, 17); wait(60); face(KEY.UP); wait(20); shot("ja8_fang_before") -- the first turn can be lost on arrival
+    interact(); wait(120); shot("ja8_fang"); ja8Mash(40)
     expect(kitmCount("items", C.ITEM_DRAGON_FANG) == 1, "DRAGON FANG")
 
     setvar(C.VAR_JOHTO_STARTER, C.SPECIES_CHIKORITA)

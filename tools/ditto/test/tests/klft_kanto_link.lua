@@ -1,8 +1,9 @@
--- Link attendants and other link-feature people say a line that promises nothing.
+-- Link attendants whose service is closed say a line that promises nothing; the cable counter is open.
 test(function()
     newgame()
+    setflag(C.FLAG_SYS_POKEDEX_GET) -- the cable counter opens with the Pokédex, as in Emerald
     warp(C.MAP_CELADON_CITY_POKEMON_CENTER_2F, 6, 6); wait(40)
-    for _, t in ipairs({{6, 2, "UNION ROOM is closed"}, {2, 2, "no service"}, {10, 2, "DIRECT CORNER is closed"}}) do
+    for _, t in ipairs({{6, 2, "UNION ROOM is closed"}, {2, 2, "no service"}, {10, 2, "CABLE CLUB"}}) do
         expect(go(t[1], t[2] + 2) or go(t[1], t[2] + 1), "stood before the counter at " .. t[1])
         face(KEY.UP); interact(); wait(90)
         expect(keMessage():gsub("\n", " "):find(t[3]) ~= nil, "says: " .. keMessage():gsub("\n", " "))
