@@ -20,15 +20,22 @@ end
 -- Plays whatever is running (dialogue, battles) until the player has control, pressing A in battle and
 -- B outside it (B advances text and answers NO, e.g. to nicknames). Returns how many battles it fought.
 function khrRun(limit, yes)
-    local battles, inb, calm = 0, false, 0
+    local battles, inb, calm, fainted = 0, false, 0, 0
     for i = 1, (limit or 900) do
         if ktrInBattle() then
             if not inb then inb = true; battles = battles + 1 end
             -- keep the lead's first move from running out of PP (gBattleMons[0].pp[0], offset 0x24)
             emu:write8(sym("gBattleMons") + 0x24, 30)
             local m = sym("gBattleMons")
-            if emu:read16(m + 0x28) > 0 then emu:write16(m + 0x28, emu:read16(m + 0x2C)) end -- and healthy
-            emu:write32(m + 0x50, emu:read32(m + 0x50) & 0x7FFFFFFF) -- no Torment: it only ever picks move 1
+            if emu:read16(m + 0x28) > 0 then -- and healthy, hard to hurt and not confused
+                fainted = 0
+                emu:write16(m + 0x28, emu:read16(m + 0x2C))
+                emu:write16(m + 0x04, 999); emu:write16(m + 0x0A, 999)
+            else
+                fainted = fainted + 1
+                if fainted % 15 == 0 then hold(KEY.DOWN, 4); wait(16) end -- "Choose a POKeMON."
+            end
+            emu:write32(m + 0x50, emu:read32(m + 0x50) & 0x7FFFFFF8) -- no Torment: it only ever picks move 1
             hold(KEY.A, 4); wait(14)
             calm = 0
         else
