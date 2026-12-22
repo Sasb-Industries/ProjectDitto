@@ -9,11 +9,17 @@ Questions 29–57 and 60 were answered on 2026-12-21, except those below; the an
 **Open:**
 
 
-63. Once the egg is taken, SILVER only has two lines about training on his days. Give him a rematch there (Tuesday, Thursday, Saturday), once a day? Pick: yes, with a team that suits the end of the Indigo leg.
 
-65. Moves some Pokémon could learn in Crystal but not here (`docs/ditto/moves.md`): new TMs for Curse, Zap Cannon, Sweet Scent and Detect bring nearly all of them back (room for 28 more TMs). Pick: yes.
-66. Rollout, Swagger and Sleep Talk can each be taught only once by a tutor. Pick: make those tutors repeatable.
-67. Icicle Spear has no source at all (only an egg move, with no father that has it). Pick: Shellder and Cloyster learn it by level.
-68. Twenty TMs, among them Protect and the weather moves, are sold only in Lilycove, which opens on the Hoenn return, late in the game. Pick: move Protect, Sunny Day and Rain Dance to a Kanto or Johto shop, leave the rest.
+
+**Group decisions Sasha offered to answer (2026-12-22):**
+69. Egg incubator (affects the save, so before a real playthrough): how many eggs, and how they hatch. Pick: six, by walking.
+70. Fairy moves. Gen 3 has no attacking Fairy move. Pick: add Moonblast, Dazzling Gleam, Play Rough, Fairy Wind and Draining Kiss, and nothing else from later games.
+71. The rest of Gen 6's type changes: Clefairy, Jigglypuff, Togepi, Snubbull, Marill, Mr. Mime, Ralts and Mawile become Fairy; Steel no longer resists Ghost and Dark. Pick: all, as the real games did.
+72. Moonlight and Mew: a Pokémon that knows Moonlight, used at night at a marked spot, makes Mirage Island solid, and Mew waits there. Pick: yes.
+73. Changing a Pokémon's nature or IVs. Pick: not in 1.0.
+74. Trading and battling between two copies of the game. Pick: not in 1.0; those counters stay closed.
+75. Trainer Tower and Navel Rock. Pick: Trainer Tower as FireRed's timed challenge if it fits, otherwise after 1.0; Navel Rock stays closed for 1.0.
+76. The game's name at 1.0.
+77. Who else helps, and with what (testing, art, music).
 
 **To read, not a yes or no:** every new line of dialogue is marked `NEW LINE for Sasha's review` in the map scripts and item descriptions.
