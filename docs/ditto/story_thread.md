@@ -27,3 +27,6 @@ Written by the lead, 2026-12-22, from the audit of the whole route (writing is l
 | 19 | Seafloor Cavern, Archie, when Kyogre does not obey (one page) | ARCHIE | The machine won't stop! TEAM ROCKET never told us it couldn't be switched off! |
 | 20 | Sootopolis, after Rayquaza, whichever of Archie and Maxie speaks last (one page) | — | We were used, both of us. TEAM ROCKET would have taken whatever we left standing. |
 | 21 | Oak's lab, after the Hoenn League | OAK | HOENN's CHAMPION as well! / There's one trainer who might still give you trouble. He went up MT. SILVER and never came down. / The guard west of VIRIDIAN will let you through now. |
+| 22 | Viridian City, the same man as row 9, once Giovanni is beaten there | the old man | The GYM's gone dark again. / They say the LEADER lost and left that very night. |
+
+As placed (2026-12-22): row 12 plays when the player enters the lab, and drops the pages about the buried road or the man in Diglett's Cave when they no longer apply. HM11 is handed over from Viridian's badge on (it was Johto's eighth). Row 16 leaves out "to HOENN" at Mauville. Flags `JOHTO_STORY_FLAG` 493-496. Tests `kthr_*`.

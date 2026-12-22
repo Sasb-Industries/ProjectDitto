@@ -71,8 +71,12 @@ ViridianCity_EventScript_OldMan::
 	faceplayer
 @ Project Ditto: story thread, from Johto's eighth badge until GIOVANNI is beaten here
 	goto_if_unset FLAG_BADGE_JOHTO_8_GET, ViridianCity_EventScript_OldManUsual
-	goto_if_set FLAG_BADGE_KANTO_8_GET, ViridianCity_EventScript_OldManUsual
+	goto_if_set FLAG_BADGE_KANTO_8_GET, ViridianCity_EventScript_OldManGymDark
 	msgbox ViridianCity_Text_DittoGymLights
+	goto ViridianCity_EventScript_OldManDone
+
+ViridianCity_EventScript_OldManGymDark::
+	msgbox ViridianCity_Text_DittoGymDark
 	goto ViridianCity_EventScript_OldManDone
 
 ViridianCity_EventScript_OldManUsual::
@@ -205,6 +209,12 @@ ViridianCity_Text_DittoGymLights:
 	.string "The LEADER came back in the middle of\n"
 	.string "the night.\p"
 	.string "He didn't say a word to anyone.$"
+
+@ Project Ditto: story thread, after GIOVANNI is beaten here
+ViridianCity_Text_DittoGymDark:
+	.string "The GYM's gone dark again.\p"
+	.string "They say the LEADER lost and left\n"
+	.string "that very night.$"
 
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for ViridianCity, translated by tools/ditto/import_frlg_events.py.

@@ -29,11 +29,11 @@ Sasha's usage was running out, so the running work was closed out. How to go on:
 2. **`kanto-first-visit` is ahead of `main`**: it has `merge19` and `merge20`. Ask Sasha before merging into `main`. `retile-johto` and `retile` stay set aside on purpose.
 3. **`merge19`** is merged into `kanto-first-visit` (2026-12-22): Fairy moves, smaller fixes, the Fast Ship, boss moves. 484 of 486 passed; the other two looked for the Day-Care at an old place in the save, were fixed and pass.
 4. **`merge20`** is merged too (2026-12-22), 520 of 523; the other three were test faults (two expected the Trainer Tower shut), fixed and passing: Latios and Latias, Jirachi, evolution by level, both bikes and other conveniences, Johto's Battle Tower, Trainer Tower, Moonlight and Mew, four reworded lines. All looked at on screen.
-5. **Still with agents.** If one was cut off, start a fresh one on its branch with "continue from the commits".
+5. **Third batch.** All pieces are finished; no agent is running.
 
    | Branch | State |
    |---|---|
-   | `story-thread` | The lines that tie the regions together, `story_thread.md` (flags 493-499) |
+   | `story-thread` | The lines that tie the regions together, [story_thread.md](story_thread.md): finished, joined with `merge20` as `merge21`, waits for its full test run |
    | `safari` | Fuchsia's Safari Game: finished, merged into `merge20`, waits for the next full test run |
    | `move-facts` | Learnsets checked against a source, impossible trainer moves fixed: finished, merged into `merge20`, same test run |
    | `release-build` | `make release`, bigger pockets, save-layout check: finished, merged into `merge20`, waits for the next full test run |

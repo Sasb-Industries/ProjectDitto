@@ -31,6 +31,8 @@ Questions 29-88 are answered or tabled; the answers are in design.md. Read as ag
 - Who can learn ROCK CLIMB now follows Gen 4's own list (63 species; it had been written from memory). Charizard and Linoone can no longer learn it; the other fully grown starters can.
 - The bag has spare slots (key items 53, TMs 78, balls 24), because pocket sizes cannot change once a real playthrough has started.
 
+- DIG is handed over in Diglett's Cave once Viridian's badge is won, the badge its story gate already needed (it was given from Johto's eighth badge).
+
 **Bring up again BEFORE Sasha starts the real playthrough:**
 
 79. Navel Rock: who or what is there. Sasha will say when ready to discuss it.
