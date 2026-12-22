@@ -180,7 +180,7 @@ In the tables, "Top / avg" is the boss's levels, "Cap" the disobedience cap on a
 
 | Boss | Top / avg | Cap | Wild | 6: all / 60% / story | 4: all / 60% / story | 60% + wild (6 / 4) | Gap (60%, 6) |
 |---|---|---|---|---|---|---|---|
-| Red | 100 / 96 | 100 | 78-90 | 94 / 82 / 50 | 100 / 94 / 57 | 93 / 100 | **-18** |
+| Red | 100 / 100 | 100 | 78-90 | 94 / 82 / 50 | 100 / 94 / 57 | 93 / 100 | **-18** |
 
 ## How far to trust it
 

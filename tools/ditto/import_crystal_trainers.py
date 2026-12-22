@@ -493,6 +493,17 @@ def build(crystal_root):
                     stats["Pokemon keeping Crystal's custom moves"] += 1
             else:
                 stats["Pokemon on default moves (Crystal had none)"] += 1
+            if boss and boss.get("all_level"):
+                mon["lvl"] = lvl = target
+            if boss and "sets" in boss:
+                item, moves = boss["sets"][sp]
+                moves = ["MOVE_" + mv for mv in moves]
+                # VOLT TACKLE comes from breeding with a LIGHT BALL (src/daycare.c), not from a learnset.
+                bad = [mv for mv in moves if mv not in dex.legal_moves(sp, lvl)
+                       and (sp, mv) != ("SPECIES_PIKACHU", "MOVE_VOLT_TACKLE")]
+                if bad or item not in dex.items:
+                    die(f"{c}: {sp} cannot have {bad or item} in Gen 3")
+                mon["item"], mon["moves"] = item, moves
             mons.append(mon)
         custom = any(m["moves"] for m in mons)
         has_item = any(m["item"] for m in mons)

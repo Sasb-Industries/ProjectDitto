@@ -20,7 +20,7 @@ test(function()
     expect(kredChallenge(), "Red fights")
     wait(400)
     kredShot("battle_start")
-    kjtCheckParty("TRAINER_JOHTO_RED1", 92, 100)
+    kjtCheckParty("TRAINER_JOHTO_RED1", 100, 100)
     for _ = 1, 1500 do
         if map() == C.MAP_SILVER_CAVE_OUTSIDE and hascontrol() then break end
         hold(KEY.A, 4); wait(24)
