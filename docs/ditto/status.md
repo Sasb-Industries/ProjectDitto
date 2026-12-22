@@ -126,8 +126,8 @@ Open questions are listed in [questions.md](questions.md). **Answered 2026-12-21
     - **On branch `merge11` (full suite next):** `battle-ai` (nine trainer AI faults fixed, better replacement and switching, hail and sandstorm boosts; questions 49–53).
     - **On branch `merge12` (merge11 plus this, suite after merge11's):** `leftovers` (last Johto, Kanto and Sevii placeholders, berry trees that stay, Heracross record, BLUE SHARD; questions 54–57). Still placeholders: Battle Tower, Fast Ship, Red. It also holds two test fixes needed by merge11 (`ja4_burned_tower`, `ka6_sabrina`: longer or unluckier battles against the smarter trainers, not game faults).
     - **On branch `merge13` (merge12 plus this, suite after merge12's):** `postgame-red` (Route 28, Mt. Silver, Red with Crystal's team, credits after him; question 58). Still placeholders: Battle Tower, Fast Ship (question 59).
-    - **Not merged, waiting for Sasha:** `retile-johto` (contains `retile`): tile trials of three Kanto and three Johto places, options `DITTO_RETILE_KANTO` and `DITTO_RETILE_JOHTO`, both off (questions 47 and 60).
-    - **Waiting for Sasha's eye (question 47), not merged:** `retile`, a trial converter (`tools/ditto/retile_kanto.py`, `DITTO_RETILE_KANTO` in `config.h`, off) that draws Pallet, Route 1 and Viridian in Emerald's tiles. Known faults: ledges that cross sand lose their ends on Route 1, Pallet's two-tone lawn is lost, cliffs are only recoloured. Left for all of outdoor Kanto: 1,654 of 1,919 metatiles; Sevii 927; indoors and caves nothing yet.
+    - **Shelved (decided 2026-12-21):** `retile-johto` (contains `retile`). Each region keeps its own tiles; the branch stays in case Sasha changes this after playing. Do not merge.
+    - **Next, as slots free up:** (1) Sasha's answers of 2026-12-21: League guard asks for Waterfall, Articuno 75, Steven 95, Routes 123/134, Pokédex hides unreached regions, museum fossil, Moon and Sun Stones, Town Map from the parent, Tabitha's AI, weather. (2) The physical/special split. (3) Every move obtainable: list moves of Crystal, FRLG and Emerald with no source, TM Nightmare, one shop per TM. (4) Sleeping in a bed: next day, 8:00.
     - **Being written, one agent and branch each:** `level-curve` (a tool and report on whether the player keeps up with the levels; cut from `merge13`), `qol` (the decided quality-of-life features: no HM slaves for the eight original HMs, running indoors, Repel prompt, IV/EV page and the rest; cut from `merge8`), `hoenn-e2e` (chained Hoenn playthrough, start to credits; cut from `merge8`), `bag-and-curve` (bag sorting, overflow to the PC, a study for 16 boxes; cut from `merge13`), `kanto-e2e-2` (chained playthrough: Sevii, Indigo, Islands 4–7; cut from `merge6`), `johto-e2e-2` (chained Johto playthrough from Route 32 on; cut from `johto-merge3`).
     - **Kanto's flag block is nearly full:** 534 generated plus story slots to 482, of 1,024. New story flags go in Johto's block (396–440 reserved for postgame; 501 up free).
   - **Merged 2026-12-21 (evening): areas 2, 3b, 4, 7, 8, 9a and playthrough parts 1–2**, 262 of 262 tests. This includes wild Pokémon on cave and tower floors.
@@ -189,7 +189,7 @@ Systems:
 - The Rock Climb learner list was written from memory and needs checking. TM28 is a Rock Slide placeholder.
 
 Art and sound:
-- Kanto uses FireRed's tilesets and Johto uses Crystal's Game Boy Color tiles. The plan for 1.0 is everything in Emerald's style, by a converter tool that does not exist yet.
+- Kanto uses FireRed's tilesets and Johto uses Crystal's Game Boy Color tiles. They stay that way (decided 2026-12-21).
 - At most 8 NPC colour sets can be on screen at once.
 
 Small known bugs:
