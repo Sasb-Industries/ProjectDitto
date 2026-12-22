@@ -108,7 +108,10 @@ RIVAL_FALLBACK = "BLUE"
 TEXT_WIDTH = 208  # pixels of text on one line of the field message box
 
 # Scripts defined once for many maps (data/scripts/): objects that run them are hand-made and kept.
-SHARED_HAND_LABELS = {"DittoIncubator_EventScript"}
+SHARED_HAND_LABELS = {"DittoIncubator_EventScript",
+                      # Trainer Tower's triggers (data/scripts/ditto_trainer_tower.inc)
+                      "DittoTower_EventScript_SinglesTrigger", "DittoTower_EventScript_DoubleTriggerTop",
+                      "DittoTower_EventScript_DoubleTriggerBottom", "DittoTower_Lobby_EventScript_Welcome"}
 
 # Exceptions to the general hand-script rule (see the module docstring), per FireRed script label:
 # map -> {FireRed label: {"label": hand-written label if it differs from FireRed's,

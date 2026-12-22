@@ -1,0 +1,7 @@
+test(function()
+    ktowStart()
+    warp(C.MAP_TRAINER_TOWER_LOBBY, 9, 9)
+    log(where() .. " v1 " .. var(C.VAR_TEMP_1))
+    log("walked " .. walk(KEY.UP, 2) .. " " .. where() .. " control " .. tostring(hascontrol()))
+    wait(100) shot("ktow_dbg")
+end)
