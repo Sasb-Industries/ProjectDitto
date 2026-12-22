@@ -25,7 +25,8 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "FastShip1F_Sailor1Script",
-      "flag": "0"
+      "flag": "0",
+      "local_id": "LOCALID_SHIP_DOOR_SAILOR"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_SAILOR",
@@ -64,7 +65,8 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "FastShip1F_ObjectEvent",
-      "flag": "FLAG_JOHTO_HIDE_FAST_SHIP_1F_GENTLEMAN"
+      "flag": "FLAG_JOHTO_HIDE_FAST_SHIP_1F_GENTLEMAN",
+      "local_id": "LOCALID_SHIP_RUNNING_GRANDPA"
     }
   ],
   "warp_events": [
@@ -153,6 +155,25 @@
       "dest_warp_id": "1"
     }
   ],
-  "coord_events": [],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 24,
+      "y": 6,
+      "elevation": 0,
+      "var": "VAR_JOHTO_SHIP_SCENE",
+      "var_value": "2",
+      "script": "FastShip1F_EventScript_GrandpaLeft"
+    },
+    {
+      "type": "trigger",
+      "x": 25,
+      "y": 6,
+      "elevation": 0,
+      "var": "VAR_JOHTO_SHIP_SCENE",
+      "var_value": "2",
+      "script": "FastShip1F_EventScript_GrandpaRight"
+    }
+  ],
   "bg_events": []
 }

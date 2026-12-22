@@ -38,7 +38,8 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "FastShipCabins_SE_SSE_CaptainsCabin_SSAquaGrandpa",
-      "flag": "FLAG_JOHTO_HIDE_FAST_SHIP_CABINS_SE_SSE_GENTLEMAN"
+      "flag": "FLAG_JOHTO_HIDE_FAST_SHIP_CABINS_SE_SSE_GENTLEMAN",
+      "local_id": "LOCALID_SHIP_GRANDPA"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_TWIN",
@@ -51,7 +52,8 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "FastShipCabins_SE_SSE_CaptainsCabin_SSAquaGranddaughterAfter",
-      "flag": "FLAG_JOHTO_HIDE_FAST_SHIP_CABINS_SE_SSE_CAPTAINS_CABIN_TWIN_1"
+      "flag": "FLAG_JOHTO_HIDE_FAST_SHIP_CABINS_SE_SSE_CAPTAINS_CABIN_TWIN_1",
+      "local_id": "LOCALID_SHIP_GIRL_WITH_GRANDPA"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_TWIN",
@@ -64,7 +66,8 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "FastShipCabins_SE_SSE_CaptainsCabin_SSAquaGranddaughterBefore",
-      "flag": "FLAG_JOHTO_HIDE_FAST_SHIP_CABINS_SE_SSE_CAPTAINS_CABIN_TWIN_2"
+      "flag": "FLAG_JOHTO_HIDE_FAST_SHIP_CABINS_SE_SSE_CAPTAINS_CABIN_TWIN_2",
+      "local_id": "LOCALID_SHIP_GIRL_WITH_CAPTAIN"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_POKEFAN_M",
