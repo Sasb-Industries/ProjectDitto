@@ -2,7 +2,7 @@
 -- at night with it the item, once. Screenshots: kmoon_*.png.
 local SPOTS = { -- tag, map, player x, y, facing, item, flag
     {"mtmoon", C.MAP_MT_MOON_1F, 45, 3, KEY.UP, C.ITEM_MOON_STONE, C.FLAG_DITTO_MOON_SECRET_KANTO},
-    {"ilex", C.MAP_ILEX_FOREST, 4, 18, KEY.LEFT, C.ITEM_LEFTOVERS, C.FLAG_DITTO_MOON_SECRET_JOHTO},
+    {"ilex", C.MAP_ILEX_FOREST, 2, 18, KEY.RIGHT, C.ITEM_LEFTOVERS, C.FLAG_DITTO_MOON_SECRET_JOHTO},
     {"petalburg", C.MAP_PETALBURG_WOODS, 5, 15, KEY.LEFT, C.ITEM_PP_MAX, C.FLAG_DITTO_MOON_SECRET_HOENN},
 }
 
