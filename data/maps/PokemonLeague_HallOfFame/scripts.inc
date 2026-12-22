@@ -75,7 +75,8 @@ PokemonLeague_HallOfFame_Text_OakCongratulations:
 @ Project Ditto: NEW LINE for Sasha's review
 PokemonLeague_HallOfFame_Text_HomeToPallet:
 	.string "OAK: Go home and rest, {PLAYER}.\n"
-	.string "Your story isn't over yet.$"
+	.string "Your story isn't over yet.\p"
+	.string "Stop by my LAB when you've rested.$"
 
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for PokemonLeague_HallOfFame, translated by tools/ditto/import_frlg_events.py.

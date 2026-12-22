@@ -196,6 +196,10 @@
 #define VAR_KANTO_ROUTE22_LATE                  (DITTO_VARS_START + 17) // 1 GIOVANNI beaten: the rival waits, 2 beaten
 #define VAR_KANTO_ROUTE23                       (DITTO_VARS_START + 18) // highest badge number a Route 23 guard has seen
 
+// ---- Starters (476-482) ----
+#define FLAG_KANTO_STORY_GOT_RIVAL_EGG          KANTO_STORY_FLAG(476) // the rival's starter EGG, after Indigo
+#define FLAG_KANTO_STORY_GOT_THIRD_STARTER      KANTO_STORY_FLAG(477) // Oak's last starter, after Indigo
+
 // Saved vars, from the 64 at DITTO_VARS_START. Kanto's hand scripts own the first 32.
 // ---- Shared (0-3) ----
 #define VAR_KANTO_STARTER                       (DITTO_VARS_START + 0)  // 0 none, 1 Bulbasaur, 2 Squirtle, 3 Charmander
