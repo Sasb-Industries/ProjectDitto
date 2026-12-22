@@ -28,5 +28,9 @@ The 28 questions listed on 2026-12-21 are answered; the answers are in design.md
 51. In a sandstorm Rock types get +50% Sp. Def; in hail Ice types get +50% Defense and Blizzard never misses (as Emerald Legacy). Legacy's own page is unclear whether Ground and Steel share the sandstorm boost. Pick: Rock only.
 52. Weather in the other regions. Rain: Lake of Rage, Route 33. Sandstorm: Sevault Canyon. Snow: outside Silver Cave, the entrance of Icefall Cave. Ash: Mt. Ember. Should snow on the map also start hail in battle? Pick: yes to all.
 53. Emerald Legacy also makes Dark moves physical and Ghost moves special, and strengthens some weak abilities and berries. Any of those? Pick: not for 1.0.
+54. Evolution items that can be bought again and again: a BLUE SHARD was added to Celadon's evolution shop (200), because nothing gave one repeatedly. Moon and Sun Stones today come only from rare held items or the Bug-Catching Contest. Pick: sell both there too, 2100 each.
+55. TMs that cannot be bought again today. Proposed shops: 47 and 51–55 plus 21 and 27 in Goldenrod's store; 01, 02, 07, 11, 18, 19, 22, 26, 36, 37, 40, 50 in Lilycove's; 03, 04, 06, 08, 09, 12, 34, 39, 41, 42, 44, 46, 48, 49 in Celadon's. Pick: yes.
+56. Hotels: the bed makes it morning for colours, wild Pokémon and people until the real time of day next changes; the weekday, berries and daily events keep to the real clock. Pick: yes.
+57. The man on Route 31 waiting for the Kenya mail gave TM Nightmare in Crystal, a move with no TM in Gen 3. He now gives a SPELL TAG. Pick: keep.
 
 **To read, not a yes or no:** every new line of dialogue is marked `NEW LINE for Sasha's review` in the map scripts and item descriptions.
