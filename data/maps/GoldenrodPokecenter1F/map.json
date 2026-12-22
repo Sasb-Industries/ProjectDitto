@@ -66,6 +66,20 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "GoldenrodPokecenter1F_PokefanF",
       "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_GOLDENROD_GS_BALL_LADY",
+      "graphics_id": "OBJ_EVENT_GFX_LINK_RECEPTIONIST",
+      "x": 0,
+      "y": 7,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "GoldenrodPokecenter1F_GsBallLadyScript",
+      "flag": "FLAG_TEMP_1"
     }
   ],
   "warp_events": [
@@ -98,6 +112,25 @@
       "dest_warp_id": "3"
     }
   ],
-  "coord_events": [],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 3,
+      "y": 7,
+      "elevation": 0,
+      "var": "VAR_JOHTO_CELEBI_CHAIN",
+      "var_value": "0",
+      "script": "GoldenrodPokecenter1F_GsBallLeft"
+    },
+    {
+      "type": "trigger",
+      "x": 4,
+      "y": 7,
+      "elevation": 0,
+      "var": "VAR_JOHTO_CELEBI_CHAIN",
+      "var_value": "0",
+      "script": "GoldenrodPokecenter1F_GsBallRight"
+    }
+  ],
   "bg_events": []
 }

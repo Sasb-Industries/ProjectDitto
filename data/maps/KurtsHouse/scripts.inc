@@ -4,7 +4,7 @@
 
 @ Crystal's Kurt1. Before the Slowpoke Well he tells the player to wait, then runs off to the Well (the guard at
 @ its door leaves); after it he gives a LURE BALL once and then makes a BALL from each APRICORN on the spot.
-@ Project Ditto placeholder: Celebi chain (area 9) -- Kurt's GS BALL lines (Kurt2, EVENT_CAN_GIVE_GS_BALL_TO_KURT) are not ported here.
+@ The GS BALL steps (area 9) are further down.
 KurtsHouse_Kurt1::
 	lock
 	faceplayer
@@ -51,6 +51,8 @@ KurtsHouse_Kurt1_NoRoom::
 	end
 
 KurtsHouse_Kurt1_Balls::
+	goto_if_eq VAR_JOHTO_CELEBI_CHAIN, 1, KurtsHouse_Kurt1_GsBall
+	goto_if_eq VAR_JOHTO_CELEBI_CHAIN, 2, KurtsHouse_Kurt1_Checked
 	msgbox KurtsHouse_Text_KurtsHouseKurtBallsFromApricornsText, MSGBOX_DEFAULT
 	goto KurtsHouse_Kurt1_Offer_Red
 	end
@@ -181,6 +183,8 @@ KurtsHouse_Kurt1_Letdown::
 KurtsHouse_KurtsGranddaughter1::
 	lock
 	faceplayer
+	goto_if_eq VAR_JOHTO_CELEBI_CHAIN, 3, KurtsHouse_Granddaughter1_Lonely
+	goto_if_eq VAR_JOHTO_CELEBI_CHAIN, 4, KurtsHouse_Granddaughter1_Lonely
 	goto_if_set FLAG_JOHTO_A2_SLOWPOKE_WELL_CLEARED, KurtsHouse_Granddaughter1_SlowpokeBack
 	goto_if_set FLAG_JOHTO_HIDE_AZALEA_TOWN_SLOWPOKETAIL_ROCKET, KurtsHouse_Granddaughter1_Lonely
 	msgbox KurtsHouse_Text_KurtsGranddaughterSlowpokeGoneText, MSGBOX_DEFAULT
@@ -289,12 +293,126 @@ KurtsHouse_Radio::
 KurtsHouse_Text_Radio:
 	.string "A radio is playing soft music.$"
 
+@ ---- Area 9: the GS BALL (Crystal's Kurt1 .CanGiveGSBallToKurt, Kurt2 and KurtsHouseKurtCallback).
+@ KURT takes the BALL, works at his bench until the day changes, then finds it shaking and runs to AZALEA.
+@ He goes on making APRICORN BALLS all the while. The bench twins and KURT stay hidden outside the check.
+.set KurtsHouse_Obj_Granddaughter1, 2
+.set KurtsHouse_Obj_Kurt2, 4
+
+KurtsHouse_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, KurtsHouse_OnTransition
+	.byte 0
+
+KurtsHouse_OnTransition:
+	call_if_eq VAR_JOHTO_CELEBI_CHAIN, 2, KurtsHouse_ShowCheck
+	call_if_eq VAR_JOHTO_CELEBI_CHAIN, 3, KurtsHouse_ShowGone
+	call_if_eq VAR_JOHTO_CELEBI_CHAIN, 4, KurtsHouse_ShowGone
+	call_if_eq VAR_JOHTO_CELEBI_CHAIN, 5, KurtsHouse_ShowHome
+	end
+
+KurtsHouse_ShowCheck:
+	goto_if_unset FLAG_DITTO_KURT_CHECKING_GS_BALL, KurtsHouse_ShowHome
+	setflag FLAG_JOHTO_HIDE_KURTS_HOUSE_KURT_1
+	setflag FLAG_JOHTO_HIDE_KURTS_HOUSE_GRANDDAUGHTER_1
+	clearflag FLAG_JOHTO_HIDE_KURTS_HOUSE_KURT_2
+	clearflag FLAG_JOHTO_HIDE_KURTS_HOUSE_GRANDDAUGHTER_2
+	return
+
+KurtsHouse_ShowGone:
+	setflag FLAG_JOHTO_HIDE_KURTS_HOUSE_KURT_1
+	clearflag FLAG_JOHTO_HIDE_KURTS_HOUSE_GRANDDAUGHTER_1
+	setflag FLAG_JOHTO_HIDE_KURTS_HOUSE_KURT_2
+	setflag FLAG_JOHTO_HIDE_KURTS_HOUSE_GRANDDAUGHTER_2
+	return
+
+KurtsHouse_ShowHome:
+	clearflag FLAG_JOHTO_HIDE_KURTS_HOUSE_KURT_1
+	clearflag FLAG_JOHTO_HIDE_KURTS_HOUSE_GRANDDAUGHTER_1
+	setflag FLAG_JOHTO_HIDE_KURTS_HOUSE_KURT_2
+	setflag FLAG_JOHTO_HIDE_KURTS_HOUSE_GRANDDAUGHTER_2
+	return
+
+@ Reached from Kurt1's ball menu while the chain is at 1 or 2.
+KurtsHouse_Kurt1_GsBall::
+	checkitem ITEM_GS_BALL
+	goto_if_eq VAR_RESULT, FALSE, KurtsHouse_Kurt1_Offer_Red
+	msgbox KurtsHouse_Text_KurtWhatIsThat, MSGBOX_DEFAULT
+	removeitem ITEM_GS_BALL
+	setflag FLAG_DITTO_KURT_CHECKING_GS_BALL
+	setvar VAR_JOHTO_CELEBI_CHAIN, 2
+	release
+	end
+
+KurtsHouse_Kurt1_Checked::
+	goto_if_set FLAG_DITTO_KURT_CHECKING_GS_BALL, KurtsHouse_Kurt1_StillChecking
+	msgbox KurtsHouse_Text_KurtShook, MSGBOX_DEFAULT
+	closemessage
+	fadeoutbgm 0
+	applymovement KurtsHouse_Obj_Kurt1, Common_Movement_ExclamationMark
+	waitmovement 0
+	delay 20
+	call_if_eq VAR_FACING, DIR_NORTH, KurtsHouse_Kurt1_RunAround
+	call_if_ne VAR_FACING, DIR_NORTH, KurtsHouse_Kurt1_RunStraight
+	playse SE_EXIT
+	removeobject KurtsHouse_Obj_Kurt1
+	setflag FLAG_JOHTO_HIDE_KURTS_HOUSE_KURT_1
+	clearflag FLAG_JOHTO_HIDE_AZALEA_TOWN_KURT
+	setvar VAR_JOHTO_CELEBI_CHAIN, 3
+	waitse
+	fadeinbgm 0
+	release
+	end
+
+KurtsHouse_Kurt1_StillChecking::
+	msgbox KurtsHouse_Text_KurtChecking, MSGBOX_DEFAULT
+	setvar VAR_0x8004, 0
+	goto KurtsHouse_Kurt1_Offer_Red
+	end
+
+KurtsHouse_Kurt2::
+	lock
+	faceplayer
+	msgbox KurtsHouse_Text_KurtChecking, MSGBOX_DEFAULT
+	applymovement KurtsHouse_Obj_Kurt2, Common_Movement_FaceUp
+	waitmovement 0
+	msgbox KurtsHouse_Text_KurtAhHa, MSGBOX_DEFAULT
+	setvar VAR_0x8004, 0
+	goto KurtsHouse_Kurt1_Offer_Red
+	end
+
+KurtsHouse_KurtsGranddaughter2::
+	lock
+	faceplayer
+	msgbox KurtsHouse_Text_GranddaughterGsBall, MSGBOX_DEFAULT
+	release
+	end
+
+KurtsHouse_Text_KurtWhatIsThat:
+	.string "Wh-what is that?\p"
+	.string "I've never seen one before.\p"
+	.string "It looks a lot like a POKé BALL, but it\n"
+	.string "appears to be something else.\p"
+	.string "Let me check it for you.$"
+
+KurtsHouse_Text_KurtChecking:
+	.string "I'm checking it now.$"
+
+KurtsHouse_Text_KurtAhHa:
+	.string "Ah-ha! I see! So…$"
+
+KurtsHouse_Text_KurtShook:
+	.string "{PLAYER}!\p"
+	.string "This BALL started to shake while I was\n"
+	.string "checking it.\p"
+	.string "There must be something to this!$"
+
+KurtsHouse_Text_GranddaughterGsBall:
+	.string "Grandpa's checking a BALL right now.\p"
+	.string "So I'm waiting till he's done.$"
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for KurtsHouse, translated by tools/ditto/import_crystal_events.py.
 @ Crystal map callback not ported: MAPCALLBACK_OBJECTS, KurtsHouseKurtCallback
-
-KurtsHouse_MapScripts::
-	.byte 0
 
 KurtsHouse_Slowpoke::
 	lock
@@ -303,16 +421,6 @@ KurtsHouse_Slowpoke::
 	msgbox KurtsHouse_SlowpokeText, MSGBOX_DEFAULT
 	waitmoncry
 	release
-	end
-
-@ Project Ditto placeholder: needs hand script (cutscene: turnobject; Crystal Kurt2)
-KurtsHouse_Kurt2::
-	msgbox KurtsHouse_KurtImCheckingItNowText_Placeholder, MSGBOX_NPC
-	end
-
-@ Project Ditto placeholder: needs hand script (cutscene: turnobject; Crystal KurtsGranddaughter2)
-KurtsHouse_KurtsGranddaughter2::
-	msgbox KurtsHouse_KurtsGranddaughterHelpText_Placeholder, MSGBOX_NPC
 	end
 
 KurtsHouse_OakPhoto::
@@ -328,12 +436,6 @@ KurtsHouse_CelebiStatue::
 
 KurtsHouse_SlowpokeText:
 	.string "SLOWPOKE: … Yawn?$"
-
-KurtsHouse_KurtImCheckingItNowText_Placeholder:
-	.string "I'm checking it now.$"
-
-KurtsHouse_KurtsGranddaughterHelpText_Placeholder:
-	.string "I get to help Grandpa now!$"
 
 KurtsHouse_OakPhotoText:
 	.string "…A young PROF. OAK?$"

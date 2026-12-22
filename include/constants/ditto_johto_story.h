@@ -315,6 +315,12 @@
 #define FLAG_JOHTO_STORY_FOUGHT_HO_OH            JOHTO_STORY_FLAG(357) // Crystal's EVENT_FOUGHT_HO_OH (gone, however the battle ended)
 #define FLAG_JOHTO_STORY_FOUGHT_LUGIA            JOHTO_STORY_FLAG(358) // Crystal's EVENT_FOUGHT_LUGIA (likewise)
 
+// The GS BALL and CELEBI chain. 0 no GS BALL yet, 1 the BALL was handed out at Goldenrod, 2 KURT is checking it,
+// 3 KURT ran out to AZALEA to give it back, 4 returned: the forest is restless, 5 the shrine took it.
+#define VAR_JOHTO_CELEBI_CHAIN                   JOHTO_STORY_VAR(59)
+// Set when KURT takes the BALL; ClearDailyFlags clears it when the in-game day changes (no save space).
+#define FLAG_DITTO_KURT_CHECKING_GS_BALL         FLAG_UNUSED_0x953
+
 // ---- Postgame, reserved (flags 396-440) ----
 
 // ---- Groundwork: town map and Fly (flags 441-470), other systems (471-480) ----

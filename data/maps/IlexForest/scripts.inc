@@ -748,6 +748,125 @@ IlexForest_Text_Text_HeadbuttOutro:
 	.string "Rattle trees with HEADBUTT. Sometimes,\n"
 	.string "sleeping POKéMON fall out.$"
 
+@ ---- Area 9: the shrine takes the GS BALL (Crystal's IlexForestShrineScript). A short scene from the past (new,
+@ route.md), then CELEBI, Lv 74. Everything is settled before the battle, so however it ends CELEBI is gone,
+@ as HO-OH and LUGIA are.
+.set IlexForest_Obj_Kurt, 6
+.set IlexForest_Obj_Lass, 7
+
+IlexForest_ShrineScript::
+	lockall
+	goto_if_ne VAR_JOHTO_CELEBI_CHAIN, 4, IlexForest_Shrine_Quiet
+	checkitem ITEM_GS_BALL
+	goto_if_eq VAR_RESULT, FALSE, IlexForest_Shrine_Quiet
+	msgbox IlexForest_Text_ShrineHole, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, IlexForest_Shrine_Leave
+	removeitem ITEM_GS_BALL
+	setvar VAR_JOHTO_CELEBI_CHAIN, 5
+	setflag FLAG_JOHTO_HIDE_AZALEA_TOWN_KURT
+	setflag FLAG_JOHTO_HIDE_ILEX_FOREST_LASS
+	clearflag FLAG_JOHTO_HIDE_ROUTE_34_ILEX_FOREST_GATE_LASS
+	msgbox IlexForest_Text_InsertGsBall, MSGBOX_DEFAULT
+	closemessage
+	removeobject IlexForest_Obj_Lass
+	delay 20
+	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_ExclamationMark
+	waitmovement 0
+	fadeoutbgm 0
+	applymovement OBJ_EVENT_ID_PLAYER, IlexForest_Movement_StepBack
+	waitmovement 0
+	delay 30
+	fadescreen FADE_TO_BLACK
+	delay 30
+	msgbox IlexForest_Text_PastScene, MSGBOX_DEFAULT
+	closemessage
+	delay 30
+	fadescreen FADE_FROM_BLACK
+	delay 20
+	playmoncry SPECIES_CELEBI, CRY_MODE_ENCOUNTER
+	delay 15
+	waitmoncry
+	setwildbattle SPECIES_CELEBI, 74
+	dowildbattle
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_ne VAR_RESULT, B_OUTCOME_CAUGHT, IlexForest_Shrine_Leave
+	clearflag FLAG_JOHTO_HIDE_ILEX_FOREST_KURT
+	addobject IlexForest_Obj_Kurt
+	applymovement IlexForest_Obj_Kurt, IlexForest_Movement_KurtUp
+	waitmovement 0
+	msgbox IlexForest_Text_KurtCaught, MSGBOX_DEFAULT
+	closemessage
+	applymovement IlexForest_Obj_Kurt, IlexForest_Movement_KurtDown
+	waitmovement 0
+	removeobject IlexForest_Obj_Kurt
+	setflag FLAG_JOHTO_HIDE_ILEX_FOREST_KURT
+	releaseall
+	end
+
+IlexForest_Shrine_Quiet::
+	msgbox IlexForest_Text_Shrine, MSGBOX_DEFAULT
+	releaseall
+	end
+
+IlexForest_Shrine_Leave::
+	releaseall
+	end
+
+IlexForest_Movement_StepBack:
+	lock_facing_direction
+	walk_slow_down
+	unlock_facing_direction
+	step_end
+
+IlexForest_Movement_KurtUp:
+	walk_up
+	walk_up
+	walk_up
+	step_end
+
+IlexForest_Movement_KurtDown:
+	walk_down
+	walk_down
+	walk_down
+	step_end
+
+IlexForest_Text_Shrine:
+	.string "ILEX FOREST SHRINE…\p"
+	.string "It's in honor of the forest's\n"
+	.string "protector…$"
+
+IlexForest_Text_ShrineHole:
+	.string "ILEX FOREST SHRINE…\p"
+	.string "It's in honor of the forest's\n"
+	.string "protector…\p"
+	.string "Oh? What is this?\p"
+	.string "It's a hole. It looks like the GS BALL\n"
+	.string "would fit inside it.\p"
+	.string "Want to put the GS BALL here?$"
+
+IlexForest_Text_InsertGsBall:
+	.string "{PLAYER} put in the GS BALL.$"
+
+@ Project Ditto: NEW LINE for Sasha's review (the whole scene from the past; route.md's "Giovanni leaving his son")
+IlexForest_Text_PastScene:
+	.string "The forest fades away…\p"
+	.string "A man in a black suit stands at an\n"
+	.string "open door. It is GIOVANNI.\p"
+	.string "A small boy is holding on to his coat.\p"
+	.string "GIOVANNI: Stay here. There is nothing\n"
+	.string "for you where I am going.\p"
+	.string "He takes the little hand from his coat,\n"
+	.string "and does not look back.$"
+
+IlexForest_Text_KurtCaught:
+	.string "Whew, wasn't that something!\p"
+	.string "{PLAYER}, that was fantastic. Thanks!\p"
+	.string "The legends about that SHRINE were\n"
+	.string "real after all.\p"
+	.string "I feel inspired by what I just saw.\p"
+	.string "It motivates me to make better BALLS!\p"
+	.string "I'm going!$"
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for IlexForest, translated by tools/ditto/import_crystal_events.py.
 @ Crystal map callback not ported: MAPCALLBACK_OBJECTS, IlexForestFarfetchdCallback
@@ -785,11 +904,6 @@ IlexForest_Signpost::
 	msgbox IlexForest_SignpostText, MSGBOX_SIGN
 	end
 
-@ Project Ditto placeholder: needs hand script (static encounter: loadwildmon; Crystal IlexForestShrineScript)
-IlexForest_ShrineScript::
-	msgbox IlexForest_Text_IlexForestShrine_Placeholder, MSGBOX_SIGN
-	end
-
 IlexForest_Text_IlexForestLass:
 	.string "Did something happen to the forest's\n"
 	.string "guardian?$"
@@ -812,7 +926,4 @@ IlexForest_SignpostText:
 	.string "that you can't see the sky.\p"
 	.string "Please watch out for items that may\n"
 	.string "have been dropped.$"
-
-IlexForest_Text_IlexForestShrine_Placeholder:
-	.string "ILEX FOREST SHRINE…$"
 @ END ditto:import_crystal_events
