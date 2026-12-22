@@ -39,18 +39,20 @@ test(function()
     check("special hit on a Rock type in a sandstorm", C.SPECIES_GOLEM, C.MOVE_PSYCHIC, SAND, 60, 75)
     check("physical hit on a Rock type in a sandstorm", C.SPECIES_GOLEM, C.MOVE_STRENGTH, SAND, 95, 105)
 
-    kbaiStart({{species = C.SPECIES_WAILORD, level = 100, moves = {C.MOVE_SPLASH}}},
-        {{species = C.SPECIES_ARTICUNO, level = 30, moves = {C.MOVE_BLIZZARD}}}, 34)
     local missed = 0
-    for t = 1, 5 do
-        kbaiMenu()
-        kbaiSetWeather(HAIL)
-        local before = kbaiMon(1, "hp")
-        kbaiTurn(1)
-        kbaiMenu()
-        if kbaiMon(1, "hp") >= before then missed = missed + 1 end
+    for seed = 35, 36 do
+        kbaiStart({{species = C.SPECIES_WAILORD, level = 100, moves = {C.MOVE_SPLASH}}},
+            {{species = C.SPECIES_ARTICUNO, level = 30, moves = {C.MOVE_BLIZZARD}}}, seed)
+        for t = 1, 5 do
+            kbaiMenu()
+            kbaiSetWeather(HAIL)
+            local before = kbaiMon(1, "hp")
+            kbaiTurn(1)
+            kbaiMenu()
+            if kbaiMon(1, "hp") >= before then missed = missed + 1 end
+        end
+        shot("kbai_hail")
+        kbaiEnd()
     end
-    expect(missed == 0, "Blizzard never misses in hail (" .. missed .. " misses in 5)")
-    shot("kbai_hail")
-    kbaiEnd()
+    expect(missed == 0, "Blizzard never misses in hail (" .. missed .. " misses in 10)")
 end)
