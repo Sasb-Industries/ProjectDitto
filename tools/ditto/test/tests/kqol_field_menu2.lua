@@ -8,6 +8,7 @@ end
 
 test(function()
     newgame()
+    kjtBeatAll() -- no trainer should spot the player on Route 27
     repel()
     setflag(C.FLAG_SYS_POKEMON_GET)
     givemon(C.SPECIES_RHYDON, 50, C.MOVE_TACKLE) -- can learn Rock Climb and Dig
@@ -38,7 +39,7 @@ test(function()
     expect(at(C.MAP_ROUTE119), "a learner digs through from the menu (" .. where() .. ")")
 
     -- Whirlpool: facing one while surfing.
-    clearparty(); givemon(C.SPECIES_GYARADOS, 50, C.MOVE_SURF, C.MOVE_WATERFALL)
+    clearparty(); givemon(C.SPECIES_GYARADOS, 100, C.MOVE_SURF, C.MOVE_WATERFALL) -- high, so Repel holds
     giveitem(C.ITEM_HM03); giveitem(C.ITEM_HM07); giveitem(C.ITEM_HM09)
     setflag(C.FLAG_BADGE05_GET); setflag(C.FLAG_BADGE_JOHTO_7_GET)
     repel()

@@ -78,6 +78,9 @@ function newgame()
         if n > 1200 then error("the game never started") end
     end
     wait(120)
+    -- The game starts on FAST text; tests are timed for MID.
+    local options = emu:read32(SYM.gSaveBlock2Ptr) + 0x14
+    emu:write16(options, (emu:read16(options) & ~7) | 1)
 end
 
 -- Warps to a tile and waits for the map to finish fading in.

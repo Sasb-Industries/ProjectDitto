@@ -13,9 +13,10 @@ local function rydel(tag)
 end
 
 local function finishtalk()
-    for _ = 1, 40 do
+    for _ = 1, 60 do
+        wait(60)
         if control() then return end
-        hold(KEY.A, 4); wait(40)
+        hold(KEY.A, 4)
     end
 end
 
