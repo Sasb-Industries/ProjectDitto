@@ -1592,7 +1592,7 @@ static void Cmd_if_status_in_party(void)
         u16 hp = GetMonData(&party[i], MON_DATA_HP);
         u32 status = GetMonData(&party[i], MON_DATA_STATUS);
 
-        if (species != SPECIES_NONE && species != SPECIES_EGG && hp != 0 && status == statusToCompareTo)
+        if (species != SPECIES_NONE && species != SPECIES_EGG && hp != 0 && (status & statusToCompareTo))
         {
             gAIScriptPtr = T1_READ_PTR(gAIScriptPtr + 6);
             return;

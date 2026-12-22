@@ -1227,7 +1227,7 @@ AI_CV_SpeedDown_End:
 	end
 
 AI_CV_SpAtkDown:
-	if_stat_level_equal AI_TARGET, STAT_ATK, DEFAULT_STAT_STAGE, AI_CV_SpAtkDown3
+	if_stat_level_equal AI_TARGET, STAT_SPATK, DEFAULT_STAT_STAGE, AI_CV_SpAtkDown3
 	score -1
 	if_hp_more_than AI_USER, 90, AI_CV_SpAtkDown2
 	score -1
@@ -1914,8 +1914,8 @@ AI_CV_Flail_End:
 	end
 
 AI_CV_HealBell:
-	if_status AI_TARGET, STATUS1_ANY, AI_CV_HealBell_End
-	if_status_in_party AI_TARGET, STATUS1_ANY, AI_CV_HealBell_End
+	if_status AI_USER, STATUS1_ANY, AI_CV_HealBell_End
+	if_status_in_party AI_USER, STATUS1_ANY, AI_CV_HealBell_End
 	score -5
 AI_CV_HealBell_End:
 	end
