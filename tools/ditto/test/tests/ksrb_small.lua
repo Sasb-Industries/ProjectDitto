@@ -1,8 +1,8 @@
--- Small FireRed pieces: Pewter's JIGGLYPUFF sings, and the sailor at Birth Island's and Navel Rock's harbors
--- takes the player back to Vermilion (nothing sails there yet, but no one may be stuck).
+-- Small FireRed pieces: Pewter's JIGGLYPUFF sings, and Navel Rock's sailor takes the player back to
+-- Vermilion (nothing sails there yet, but no one may be stuck).
 test(function()
     ksstStart(1)
-    for i, m in ipairs({C.MAP_KANTO_BIRTH_ISLAND_HARBOR, C.MAP_KANTO_NAVEL_ROCK_HARBOR}) do
+    for i, m in ipairs({C.MAP_KANTO_NAVEL_ROCK_HARBOR}) do
         warp(m, 8, 5)
         face(KEY.DOWN); hold(KEY.A, 4); wait(200)
         shot("ksrb_harbor" .. i)

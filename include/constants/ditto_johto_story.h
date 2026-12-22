@@ -344,6 +344,8 @@
 #define FLAG_DITTO_MT_EMBER_PASSWORD    JOHTO_STORY_FLAG(422) // the Rockets on Mt. Ember were overheard
 #define FLAG_DITTO_SEVII_4567_OPEN      JOHTO_STORY_FLAG(423) // RUBY handed over: the ferry goes to Islands 4-7
 #define FLAG_DITTO_SAPPHIRE_DELIVERED   JOHTO_STORY_FLAG(424) // the quest is over
+// Deoxys: Mossdeep's Space Center has read the signal; the sea beyond Seven Island lets the player through.
+#define FLAG_DITTO_DEOXYS_SIGNAL                 JOHTO_STORY_FLAG(396)
 
 // ---- Groundwork: town map and Fly (flags 441-470), other systems (471-480) ----
 // Fly: set on entering the town's map (DittoSetVisitedFlagForCurrentMap in region_map.c, called on every

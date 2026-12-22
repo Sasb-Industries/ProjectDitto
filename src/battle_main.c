@@ -5256,15 +5256,12 @@ static void ReturnFromBattleToOverworld(void)
     {
         UpdateRoamerHPStatus(&gEnemyParty[0]);
 
-#ifndef BUGFIX
-        // Bug: When Roar is used by a roamer, gBattleOutcome is B_OUTCOME_PLAYER_TELEPORTED (5),
-        // which deactivates the roamer.
-        if ((gBattleOutcome & B_OUTCOME_WON) || gBattleOutcome == B_OUTCOME_CAUGHT)
-#else
-        if ((gBattleOutcome == B_OUTCOME_WON) || gBattleOutcome == B_OUTCOME_CAUGHT ||
-            gBattleOutcome == B_OUTCOME_DREW)
-#endif
+        // Project Ditto: a legendary is never lost (design.md, 2026-12-21). Only catching it ends the
+        // roaming; one that was knocked out is whole again and keeps roaming.
+        if (gBattleOutcome == B_OUTCOME_CAUGHT)
             SetRoamerInactive();
+        else if (gSaveBlock1Ptr->roamer.hp == 0)
+            RestoreRoamer();
     }
 
     m4aSongNumStop(SE_LOW_HEALTH);

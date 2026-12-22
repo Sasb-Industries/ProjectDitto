@@ -1,20 +1,22 @@
-@ Project Ditto: FireRed's sailor, back to Vermilion only. Nothing sails here yet, but whoever
-@ arrives must be able to leave.
+
+@ Project Ditto: the way back from Birth Island, always open.
+@ Project Ditto: NEW LINE for Sasha's review.
 Kanto_BirthIsland_Harbor_EventScript_Sailor::
 	lock
 	faceplayer
-	message DittoSeagallop_Text_WhereTo
-	waitmessage
-	multichoice 17, 8, MULTI_KANTO_SEA_VERMILION, FALSE
-	switch VAR_RESULT
-	case 0, Kanto_BirthIsland_Harbor_EventScript_ToVermilion
+	msgbox Kanto_BirthIsland_Harbor_Text_SailBack, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Kanto_BirthIsland_Harbor_EventScript_Stay
+	setvar VAR_0x8006, DITTO_SEA_SEVEN
+	goto DittoSeagallop_Sail
+	end
+
+Kanto_BirthIsland_Harbor_EventScript_Stay::
 	release
 	end
 
-Kanto_BirthIsland_Harbor_EventScript_ToVermilion::
-	setvar VAR_0x8006, DITTO_SEA_VERMILION
-	goto DittoSeagallop_Sail
-	end
+Kanto_BirthIsland_Harbor_Text_SailBack:
+	.string "Ahoy! Shall I take you back to\n"
+	.string "SEVEN ISLAND?$"
 
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for BirthIsland_Harbor, translated by tools/ditto/import_frlg_events.py.

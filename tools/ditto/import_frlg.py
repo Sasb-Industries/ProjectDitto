@@ -135,8 +135,10 @@ EXTRA_LAYOUTS = (
 TILE_PATCHES = {  # layout id -> [((x, y), raw map.bin value)]
     "LAYOUT_ROUTE21_NORTH": [((x, y), WATER_ROUTE21) for y in (32, 33) for x in (1, 2)],
 }
+HAND_MAPS = ("SevenIsland_BirthSea",)  # tools/ditto/make_birth_sea.py
 EXTRA_CONNECTIONS = {  # map id -> connections appended to the imported ones
     "MAP_ROUTE21_NORTH": [{"map": "MAP_ROUTE21_TIDAL_ISLE", "offset": 22, "direction": "left"}],
+    "MAP_SEVEN_ISLAND_TRAINER_TOWER": [{"map": "MAP_SEVEN_ISLAND_BIRTH_SEA", "offset": 0, "direction": "right"}],
 }
 
 
@@ -653,6 +655,8 @@ def main():
         ids = [next(i for i, m in fr_maps.items() if m["name"] == n) for n in names]
         new_groups[key] = [map_name[i] for i in ids]
         all_names += new_groups[key]
+        # maps made by hand (not in the manifest) stay at the end of their group
+        new_groups[key] += [n for n in em_groups.get(key, []) if n in HAND_MAPS]
         conn_names += [map_name[i] for i in ids if fr_maps[i].get("connections") or map_id[i] in EXTRA_CONNECTIONS]
 
     sevii_maps = {map_name[i] for i, m in fr_maps.items() if m["name"] in sevii_frnames}
