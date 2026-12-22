@@ -17,4 +17,7 @@ Questions 29–57 and 60 were answered on 2026-12-21, except those below; the an
 75. Trainer Tower (Sasha did not comment on this half). Pick: FireRed's timed challenge if it fits.
 79. Navel Rock. Pick: Ho-Oh and Lugia stay in Johto; decide after the legendaries have been played.
 
+80. Moves after the physical/special split: Mudkip's and Totodile's Water moves and Bulbasaur's Razor Leaf now use their weaker attack stat, as in the real Gen 4 games. Pick: leave them, as in Gen 4.
+81. Every commit shows Sasha's Gmail address in a public repository. Pick: use GitHub's private address from now on; old commits only change if the history is rewritten.
+
 **To read, not a yes or no:** every new line of dialogue is marked `NEW LINE for Sasha's review` in the map scripts and item descriptions.
