@@ -48,7 +48,7 @@ EXCLUDED_LABELS = re.compile(r"LittlerootTown_EventScript_(KantoSailor$|Tester)"
 EXCLUDED_FILES = {"data/scripts/cable_club.inc"}  # link play only
 # HAND: ticket-only maps. The tickets came from Mystery Gift / link events, which are cut.
 TICKET_MAPS = {"MAP_NAVEL_ROCK": "MysticTicket", "MAP_BIRTH_ISLAND": "AuroraTicket",
-               "MAP_FARAWAY_ISLAND": "Old Sea Map", "MAP_SOUTHERN_ISLAND": "Eon Ticket"}  # the ditto route there is added at the roamer
+               "MAP_SOUTHERN_ISLAND": "Eon Ticket"}  # the ditto route there is added at the roamer
 # HAND: ways C code moves the player that no map or script records.
 C_WARPS = {"MAP_ROUTE105": ["MAP_UNDERWATER_MARINE_CAVE"]}  # abnormal weather (src/field_specials.c)
 # HAND: exclusive one-of-several choices. Each option is one (map folder, species) or item.
@@ -202,6 +202,8 @@ class Maps:
 
     def leg(self, mid):
         folder = self.name[mid]
+        if folder.startswith("FarawayIsland"):
+            return 5  # reached from Mirage Island (Route 130), on the Hoenn return
         for mod, prefix in ((kanto_levels, "gMapGroup_Kanto"), (johto_levels, "gMapGroup_Johto")):
             sevii = mod is kanto_levels and self.group[folder].startswith("gMapGroup_Sevii")
             if not (self.group[folder].startswith(prefix) or sevii):
@@ -771,7 +773,7 @@ def self_check(r):
     check("Alakazam evolves by level", st["ALAKAZAM"] == "obtainable")
     check("Abra obtainable", st["ABRA"] == "obtainable")
     check("Steelix from a Metal Coat", st["STEELIX"] == "obtainable")
-    check("Mew not built", st["MEW"] == "decided" and "MEW" not in r.all.best)
+    check("Mew on Faraway Island", has("MEW", "static battle", "FarawayIsland_Interior"))
     check("Jirachi on the peak above Meteor Falls", has("JIRACHI", "static", "MeteorSummit"))
     check("Lugia in the Whirl Islands, not from Navel Rock", has("LUGIA", "static", "WhirlIslandLugiaChamber")
           and not has("LUGIA", "static", "NavelRock_Bottom"))

@@ -11,7 +11,7 @@ void OpenDexDataScreen(u8 mode, u16 species, bool8 caught);
 bool8 IsDexDataScreenActive(void);
 
 // party_menu.c and daycare.c, which own the tutor and egg move tables
-#define DEX_TUTOR_COUNT 36 // TUTOR_MOVE_* up to the coin tutor's three
+#define DEX_TUTOR_COUNT 37 // TUTOR_MOVE_* up to Mt. Moon's MOONLIGHT
 u16 DittoGetTutorMoveById(u8 tutor);
 bool8 DittoCanSpeciesLearnTutor(u16 species, u8 tutor);
 u32 DittoGetEggMoves(u16 species, u16 *dest, u32 max);
