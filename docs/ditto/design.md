@@ -64,7 +64,7 @@ One Game Boy Advance game on the Emerald engine covering Hoenn, Kanto, the Sevii
 | Levels | Fixed per area, set along the story route. Early areas stay easy when revisited; late areas are hard if reached early, which acts as a soft wall. No runtime scaling. |
 | Plots | Keep each region's storyline. Change them only where needed for one region to lead into the next, and keep those changes small, but a game that flows well comes first. |
 | Sevii Islands | In 1.0, all seven, working as in FireRed: islands 1–3 after Cinnabar, 4–7 after Indigo. Extra Pokémon can be hidden there. |
-| Art | Each region keeps its own look: Hoenn in Emerald's tiles, Kanto and Sevii in FireRed and LeafGreen's, Johto in Crystal's Game Boy Color tiles. Nothing is converted (decided 2026-12-21; Johto's look is being reconsidered since 2026-12-22, question 60); this replaces the earlier plan of everything in Emerald's tiles. Sasha will judge Johto's look again after playing it. |
+| Art | Each region keeps its own look: Hoenn in Emerald's tiles, Kanto and Sevii in FireRed and LeafGreen's, Johto in Crystal's Game Boy Color tiles. Nothing is converted (decided 2026-12-21; after seeing trial pictures Sasha keeps Johto as it is for now and decides after playing it; a later conversion changes only pictures, never the maps); this replaces the earlier plan of everything in Emerald's tiles. Sasha will judge Johto's look again after playing it. |
 | Kanto and Sevii maps | Ported 1:1 from `pret/pokefirered`. They keep FireRed's tilesets. The player character keeps the Emerald look. |
 | Johto maps | Converted 1:1 from `pret/pokecrystal` by `tools/ditto/import_crystal.py`. They keep Crystal's own tiles. |
 | Completeness | All 386 obtainable in one solo playthrough. Trade evolutions become item or level evolutions. All nine starters, both fossils of each pair and the event-only mythicals are obtainable in-game. |
@@ -141,7 +141,10 @@ One Game Boy Advance game on the Emerald engine covering Hoenn, Kanto, the Sevii
 | After the credits | The Fast Ship sails between Olivine and Vermilion, and Johto's Battle Tower leads to Emerald's. Trainer Tower and Navel Rock wait, and must be brought up with Sasha again. (decided 2026-12-22) |
 | The Hoenn rival's last battle | In Victory Road's last room, after Wally's second fight. (decided 2026-12-22) |
 | Deoxys and the second Lati, if defeated | They return after winning the Hoenn League, as in Emerald. (decided 2026-12-22) |
-| Latios and Latias | As early in the story as makes sense, not after the credits as Emerald does. (decided 2026-12-22; the exact moment and level are question 42) |
+| Latios and Latias | When the player comes home at the start of the Hoenn return, the TV news tells of a mysterious flying Pokémon (Emerald's own scene, which it plays after the League) and that one roams, level 80; people mention sightings. The other is on Southern Island once the first is caught, level 80. (decided 2026-12-22) |
+| Mewtwo's cave | Opens as in FireRed: after the Indigo League and Celio's Ruby and Sapphire. Articuno no longer matters. (decided 2026-12-22) |
+| 16 PC boxes | Use the two spare save areas. The recorded Battle Frontier fight goes, together with every question, menu and line that leads to it, so nothing hints it existed. (decided 2026-12-22) |
+| Sleeping | Only in the evening, not again right after waking: the bed moves the game to 8:00 the next morning. (decided 2026-12-22); the exact limit is question 56. |
 | Articuno's ledge | The bare 2x1 landing goes; the climbing spot must be visible on the cliff. (decided 2026-12-22) |
 | Kurt's balls | Their looks are approved. (decided 2026-12-21) |
 | Teaching the new evolutions | One character in an early Kanto Pokémon Center explains them. (decided 2026-12-21) |
