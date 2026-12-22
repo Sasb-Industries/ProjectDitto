@@ -43,15 +43,26 @@ function kretFight(name, stop)
 end
 
 -- Wins the battle with the lead's first move, keeping its PP and HP up (the lead is a test aid:
--- a level 100 MEWTWO would otherwise run out of PSYCHIC against a long team).
+-- a level 100 MEWTWO would otherwise run out of PSYCHIC against a long team). Its defences are
+-- raised and confusion cleared, and if it faints all the same the next party member is sent in.
 function kretWin(stop)
-    local mon = sym("gBattleMons") -- struct BattlePokemon: pp 0x24, hp 0x28, maxHP 0x2C
+    local mon = sym("gBattleMons") -- struct BattlePokemon: pp 0x24, hp 0x28, maxHP 0x2C, status2 0x50
+    local fainted = 0
     for _ = 1, 2500 do
         if stop and stop() then return true end
         if not ktrInBattle() and hascontrol() then return true end
         if ktrInBattle() then
             emu:write8(mon + 0x24, 10)
-            if emu:read16(mon + 0x28) > 0 then emu:write16(mon + 0x28, emu:read16(mon + 0x2C)) end
+            if emu:read16(mon + 0x28) > 0 then
+                fainted = 0
+                emu:write16(mon + 0x28, emu:read16(mon + 0x2C))
+                emu:write16(mon + 0x04, 999)
+                emu:write16(mon + 0x0A, 999)
+                emu:write32(mon + 0x50, emu:read32(mon + 0x50) & ~7)
+            else
+                fainted = fainted + 1
+                if fainted % 15 == 0 then hold(KEY.DOWN, 4); wait(16) end -- "Choose a POKeMON."
+            end
         end
         -- A in battle; outside it B, which advances text but never talks to the beaten trainer again
         hold(ktrInBattle() and KEY.A or KEY.B, 4); wait(16)
