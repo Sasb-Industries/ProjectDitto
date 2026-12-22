@@ -259,3 +259,9 @@ Findings:
 | Not reached and expected | Navel Rock and Birth Island (maps only), unused houses, Icefall Cave B1F (reached by falling through ice, not modelled). |
 
 Not modelled on Sevii: Icefall Cave's cracking ice, the Rocket Warehouse's arrow barrier and spinners, Tanoby's puzzle (not a gate), Trainer Tower battles.
+
+## Johto and the way back (`check_johto_reach.py --states`)
+
+The Johto checker now has a table of the scripted gates and ten story states. Every Johto gate it names opens at its story state; no bypass among them and no trapped set when a Pokémon Center counts as safe.
+
+**Softlock, confirmed in game (`kgat_johto_stuck`): no way back to Kanto without Waterfall.** The League gate lets a player with seven Kanto badges into Johto with or without HM07 (the Sevii 1-3 reward). Surf alone crosses Crystal's ledge on Route 27 (31,8 → 29,8, or the row above it, (31..35,8) → (31..35,10)) to New Bark Town. From beyond it there is no walking way back: the ledge does not climb, both of Tohjo Falls' waterfalls need HM07, Johto has no other source of it, Fly stays in the region, the ship and the railway are not built or wait for Indigo, and a blackout or Teleport returns to a Johto heal location (Route 26 sets the home respawn). From the League gate 2,404 of 3,684 states (20 maps) are stuck at the start of Johto, and 32,550 (197 maps) once Johto is open. Choices for Sasha: require the quest's flag or HM07 at the Johto guard, hand out a second HM07 in Johto, or wall the ledge until HM07.
