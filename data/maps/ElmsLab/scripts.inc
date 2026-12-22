@@ -204,6 +204,16 @@ ElmsLab_ProfElmScript::
 	goto_if_eq VAR_JOHTO_STARTER, SPECIES_CYNDAQUIL, ElmsLab_EventScript_ThirdChikorita
 	goto_if_eq VAR_JOHTO_STARTER, SPECIES_TOTODILE, ElmsLab_EventScript_ThirdCyndaquil
 ElmsLab_EventScript_ElmNoThird::
+	goto_if_set FLAG_JOHTO_LEFTOVER_GOT_EVERSTONE, ElmsLab_EventScript_ElmNoTogepi
+	goto_if_unset FLAG_JOHTO_A1_GOT_TOGEPI_EGG, ElmsLab_EventScript_ElmNoTogepi
+	setvar VAR_0x8004, 0
+ElmsLab_EventScript_FindTogepi::
+	specialvar VAR_RESULT, ScriptGetPartyMonSpecies
+	goto_if_eq VAR_RESULT, SPECIES_TOGEPI, ElmsLab_EventScript_ShowTogepi
+	goto_if_eq VAR_RESULT, SPECIES_TOGETIC, ElmsLab_EventScript_ShowTogepi
+	addvar VAR_0x8004, 1
+	goto_if_lt VAR_0x8004, PARTY_SIZE, ElmsLab_EventScript_FindTogepi
+ElmsLab_EventScript_ElmNoTogepi::
 	goto_if_ge VAR_JOHTO_A1_PROGRESS, 6, ElmsLab_EventScript_ElmAfterEgg
 	goto_if_eq VAR_JOHTO_A1_PROGRESS, 5, ElmsLab_EventScript_ElmAfterTheft
 	goto_if_eq VAR_JOHTO_A1_PROGRESS, 4, ElmsLab_EventScript_ElmAfterTheft
@@ -779,7 +789,7 @@ ElmsLab_Text_Everstone2:
 	.string "they grow to certain levels.\p"
 	.string "A POKéMON holding the EVERSTONE won't\n"
 	.string "evolve.\p"
-	.string "Give it to a POKé MON you don't want to\n"
+	.string "Give it to a POKéMON you don't want to\n"
 	.string "evolve.$"
 
 ElmsLab_Text_CallYou:
@@ -860,6 +870,27 @@ ElmsLab_Text_HintSilver:
 ElmsLab_Text_ThirdStarterNoRoom:
 	.string "ELM: You have no room for it.\n"
 	.string "Make some and talk to me again.$"
+
+@ Project Ditto (leftovers): Crystal's Togepi showing (no phone, so it is found in the party) and EVERSTONE.
+ElmsLab_EventScript_ShowTogepi::
+	msgbox ElmsLab_Text_ShowTogepi1, MSGBOX_DEFAULT
+	applymovement LOCALID_ELMS_LAB_ELM, Common_Movement_ExclamationMark
+	waitmovement 0
+	msgbox ElmsLab_Text_ShowTogepi2, MSGBOX_DEFAULT
+	msgbox ElmsLab_Text_ShowTogepi3, MSGBOX_DEFAULT
+	msgbox ElmsLab_Text_Everstone1, MSGBOX_DEFAULT
+	checkitemspace ITEM_EVERSTONE
+	goto_if_eq VAR_RESULT, FALSE, ElmsLab_EventScript_EverstoneNoRoom
+	giveitem ITEM_EVERSTONE
+	msgbox ElmsLab_Text_Everstone2, MSGBOX_DEFAULT
+	setflag FLAG_JOHTO_LEFTOVER_GOT_EVERSTONE
+	release
+	end
+
+ElmsLab_EventScript_EverstoneNoRoom::
+	msgbox gText_TooBadBagIsFull, MSGBOX_DEFAULT
+	release
+	end
 
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for ElmsLab, translated by tools/ditto/import_crystal_events.py.

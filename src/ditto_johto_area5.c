@@ -273,3 +273,19 @@ void DittoPhotoStudio(void)
     SetMainCallback2(CB2_PhotoStudioInit);
     LockPlayerFieldControls();
 }
+
+// Route 31: takes the party mon in gSpecialVar_0x8004 (Randy's friend keeps it). Result FALSE, and nothing
+// taken, if it holds an item. The script has already checked that another mon can battle.
+void DittoHandOverSelectedMon(void)
+{
+    u8 i;
+
+    gSpecialVar_Result = FALSE;
+    if (gSpecialVar_0x8004 >= PARTY_SIZE || GetMonData(&gPlayerParty[gSpecialVar_0x8004], MON_DATA_HELD_ITEM, NULL) != ITEM_NONE)
+        return;
+    for (i = gSpecialVar_0x8004; i < PARTY_SIZE - 1; i++)
+        gPlayerParty[i] = gPlayerParty[i + 1];
+    ZeroMonData(&gPlayerParty[PARTY_SIZE - 1]);
+    CalculatePlayerPartyCount();
+    gSpecialVar_Result = TRUE;
+}

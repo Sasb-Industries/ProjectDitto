@@ -1,5 +1,5 @@
 @ Project Ditto: the siblings' note (text only); the siblings give their gifts on their own days elsewhere.
-DayOfWeekSiblingsHouse_DayOfWeekSiblingsHousePokedexScript::
+DayOfWeekSiblingsHouse_PokedexScript::
 	lockall
 	msgbox DayOfWeekSiblingsHouse_T1, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, DayOfWeekSiblingsHouse_EventScript_End
@@ -37,12 +37,4 @@ DayOfWeekSiblingsHouse_T3:
 
 DayOfWeekSiblingsHouse_MapScripts::
 	.byte 0
-
-@ Project Ditto placeholder: needs hand script (depends on story state: iffalse; Crystal DayOfWeekSiblingsHousePokedexScript)
-DayOfWeekSiblingsHouse_PokedexScript::
-	msgbox DayOfWeekSiblingsHouse_PokedexText1_Placeholder, MSGBOX_NPC
-	end
-
-DayOfWeekSiblingsHouse_PokedexText1_Placeholder:
-	.string "There's something written here.$"
 @ END ditto:import_crystal_events
