@@ -6,7 +6,7 @@ Re-run it after any change to Kanto maps, objects, roadblock scripts or the fiel
 
 ## Story states
 
-Cumulative; each adds to the one before. After `blaine` (which no longer gives Waterfall) come `sevii_trip` (Tri-Pass), `sevii_quest` (HM07 Waterfall, bikers gone), `johto` (eight Johto badges, Whirlpool, Rock Climb), `viridian` (Earth Badge), `indigo` (league beaten; Dig; Islands 4-7), `sevii_late` (Lorelei helped, Articuno met) and `cerulean_cave`. Two states were added when areas 6 and 7 landed: `card_key` (after `koga`: the CARD KEY is in the bag) and `secret_key` (after `sabrina`: the SECRET KEY is in the bag). `hideout_tea` now also holds the LIFT KEY and the Game Corner poster flag, and `tower_flute` the rescue of Mr. Fuji. "arrival" is five Hoenn badges, Cut, Surf and Rock Smash, no Kanto badges. After that the Kanto badges come in FireRed's order. Abilities need both the HM and its badge (`include/constants/ditto_field_moves.h`). `tools/ditto/check_kanto_gates.py --list` prints the full definitions.
+Cumulative; each adds to the one before. After `blaine` (which no longer gives Waterfall) come `sevii_trip` (Tri-Pass), `sevii_quest` (HM07 Waterfall, bikers gone), `johto` (eight Johto badges, Whirlpool, Rock Climb), `viridian` (Earth Badge), `indigo` (league beaten; Dig), `ruby` (CELIO's errand: the Ruby Path, Mt. Ember's Rockets gone, Islands 4-7), `sevii_late` (Lorelei helped, Articuno met) and `cerulean_cave`. Two states were added when areas 6 and 7 landed: `card_key` (after `koga`: the CARD KEY is in the bag) and `secret_key` (after `sabrina`: the SECRET KEY is in the bag). `hideout_tea` now also holds the LIFT KEY and the Game Corner poster flag, and `tower_flute` the rescue of Mr. Fuji. "arrival" is five Hoenn badges, Cut, Surf and Rock Smash, no Kanto badges. After that the Kanto badges come in FireRed's order. Abilities need both the HM and its badge (`include/constants/ditto_field_moves.h`). `tools/ditto/check_kanto_gates.py --list` prints the full definitions.
 
 Each state is run twice: with this game's HMs (Cut, Surf, Rock Smash held on arrival) and with FireRed's HM schedule (Cut from Surge, Surf and Strength from Koga, Rock Smash and Waterfall from Blaine, Flash from Brock, Fly from the Flute). The difference is what the early HMs skip.
 
@@ -252,8 +252,8 @@ Findings:
 | What | Verdict |
 |---|---|
 | Story skips to Victory Road, Indigo, Cerulean Cave, Islands 4-7, Viridian Gym | None. Each opens at its story state. |
-| Islands 4-7 before the league | None: no walking or surfing link from Islands 1-3; the ferry offers them only after Indigo. |
-| `TrainerTower_Elevator` | **Real trap, confirmed in game** (`kgat_tower_elevator`): its only warp leads to itself and the floor menu is a placeholder that only asks which floor. Entered from the Tower's lobby or roof; indoors, so no Fly. Self-check lists it in `KNOWN_TRAPS`. |
+| Islands 4-7 before CELIO has the RUBY | None: no walking or surfing link from Islands 1-3; the ferry offers them only with `FLAG_DITTO_SEVII_4567_OPEN`. |
+| `TrainerTower_Elevator` | Was a real trap (its only warp led to itself). Fixed: the warp is dynamic and the panel rides to the lobby (`kgat_tower_elevator` proves the way out). |
 | `MtEmber_Summit` (8,12) and a pocket on `SevenIsland_SevaultCanyon` | Model artifacts: Strength boulders, FireRed's layout. `--trapped` now counts the way back through a boulder tile. |
 | Mt. Ember's Ruby Path (`MtEmber_RubyPath_*`, 8 maps) | Unreachable: nothing sets `FLAG_KANTO_HIDE_MT_EMBER_EXTERIOR_ROCKETS`, so the two grunts at (41..42,40) stand before its door for ever. FireRed's Ruby quest is not built. Read from the data; not walked in game. |
 | Not reached and expected | Navel Rock and Birth Island (maps only), unused houses, Icefall Cave B1F (reached by falling through ice, not modelled). |
