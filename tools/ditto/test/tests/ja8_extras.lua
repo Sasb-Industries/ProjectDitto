@@ -30,8 +30,18 @@ test(function()
     local r
     for _, o in ipairs(keObjects()) do if o.gid == keGfx("KANTO_BLUE") or (o.localId ~= 0xFF and math.abs(o.x - 20) <= 3 and math.abs(o.y - 23) <= 3) then r = o end end
     expect(r, "SILVER is there on a Tuesday")
-    if r then log("rival at " .. r.x .. "," .. r.y); warp(C.MAP_DRAGONS_DEN_B1F, r.x, r.y + 1); face(KEY.UP); interact(); wait(30); shot("ja8_den_rival"); log("rival says: " .. ja3Text():gsub("\n", " ")); ja8Mash(80) end
-    at_(C.MAP_DRAGONS_DEN_B1F, 35, 17); interact(); ja8Mash(40)
+    -- he wanders, so try again wherever he has got to
+    local said
+    for _ = 1, 8 do
+        for _, o in ipairs(keObjects()) do if o.gid == r.gid and o.localId == r.localId then r = o end end
+        warp(C.MAP_DRAGONS_DEN_B1F, r.x, r.y + 1); face(KEY.UP); hold(KEY.A, 4); wait(60)
+        if not hascontrol() then said = ja3Text():gsub("\n", " "); shot("ja8_den_rival"); break end
+    end
+    log("rival says: " .. tostring(said))
+    expect(said, "SILVER talks")
+    ja8Mash(80)
+    log("fang flag before " .. tostring(flag(C.FLAG_JOHTO_HIDE_DRAGONS_DEN_B1F_DRAGON_FANG)) .. " count " .. kitmCount("items", C.ITEM_DRAGON_FANG))
+    at_(C.MAP_DRAGONS_DEN_B1F, 35, 17); wait(60); log("obj " .. tostring(keObjectAt(35, 16) ~= nil) .. " flag " .. tostring(flag(C.FLAG_JOHTO_HIDE_DRAGONS_DEN_B1F_DRAGON_FANG))); log("before fang " .. where()); shot("ja8_fang_before"); interact(); wait(120); shot("ja8_fang"); ja8Mash(40)
     expect(kitmCount("items", C.ITEM_DRAGON_FANG) == 1, "DRAGON FANG")
 
     setvar(C.VAR_JOHTO_STARTER, C.SPECIES_CHIKORITA)
