@@ -135,6 +135,9 @@ One row per task. "First pass" means merged without the lead changing the worker
 | SG | Sonnet, low | S4 | Kanto's Safari Game, BAIT and ROCK | 58 | $2.73 | yes | none; it committed conflict markers once and fixed them itself | merged |
 | RB | Sonnet, low | S4 | `make release`, pocket count, save-layout checker | 57 | $3.27 | yes | lead added spare TM and ball slots | merged; found a contest crash |
 | MF | Sonnet, low | S3 | Learnsets against a source, trainer move checker | 36 | $1.23 | yes | none | merged; 47 of the Rock Climb entries written from memory were wrong |
+| LE | Sonnet, low | S3 | Last placeholders, MAGIKARP record, lines made untrue | 50 | $3.03 | yes | missed Fortree's trade line; lead rewrote three lines | merged |
+| E1 | Sonnet, low | S4 | First read of our engine code for bugs | 36 | $2.00 | partly | left about half the files unread | merged; two real bugs |
+| E2 | Sonnet, low | S4 | Second read: the rest, clock and memory tests | 33 | $1.34 | mostly | link, ferry and field-move code only skimmed | merged; one real bug |
 
 Costs from 2026-12-21 on were filled in on 2026-12-22 from the transcripts with `tools/ditto/lead/agent_cost.py`, which reproduces the first night's figures exactly; for those rows Calls counts model calls, for the earlier ones tool calls. Every agent, the lead and the totals per day are in [agent_costs.md](agent_costs.md). The lead stopped measuring on 2026-12-20 and wrote "n/m", later token counts, without saying so to Sasha; nothing had prevented it.
 
