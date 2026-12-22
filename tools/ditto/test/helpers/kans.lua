@@ -70,3 +70,18 @@ function kansUntil(text, limit)
     end
     return keMessage():find(text) ~= nil
 end
+
+-- A tutor conversation: presses A (answering YES) to the party menu, picks party slot `n`,
+-- then presses A until it is over. False if the menu never opened.
+function kansTeach(n, tag)
+    for _ = 1, 20 do
+        if kansInParty() then break end
+        hold(KEY.A, 4); wait(90)
+    end
+    if not kansInParty() then return false end
+    wait(60)
+    press(KEY.DOWN, n - 1, 20)
+    shot(tag .. "_party")
+    hold(KEY.A, 4); wait(150)
+    return kansPlay(60)
+end

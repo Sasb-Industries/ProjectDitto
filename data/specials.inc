@@ -597,3 +597,4 @@ gSpecials::
 	def_special GetNumLevelsGainedForRoute5DaycareMon
 	def_special GetCostToWithdrawRoute5DaycareMon
 	def_special TakePokemonFromRoute5Daycare
+	def_special DittoCapeBrinkMoveForLead

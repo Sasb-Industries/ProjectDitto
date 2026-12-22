@@ -936,6 +936,11 @@ static const struct MenuAction MultichoiceList_DittoSeaV23[] = {{sText_DittoSeaV
 static const struct MenuAction MultichoiceList_DittoSeaV13[] = {{sText_DittoSeaVermilion}, {sText_DittoSeaOne}, {sText_DittoSeaThree}, {gText_Exit}};
 static const struct MenuAction MultichoiceList_DittoSeaV12[] = {{sText_DittoSeaVermilion}, {sText_DittoSeaOne}, {sText_DittoSeaTwo}, {gText_Exit}};
 static const struct MenuAction MultichoiceList_DittoSeaAllMore[] = {{sText_DittoSeaVermilion}, {sText_DittoSeaOne}, {sText_DittoSeaTwo}, {sText_DittoSeaThree}, {sText_DittoSeaMore}, {gText_Exit}};
+// Project Ditto: Two Island's move maniac (FireRed's payment choice)
+static const u8 sText_DittoTinyMushrooms[] = _("2 TINYMUSHROOMS");
+static const u8 sText_DittoBigMushroom[] = _("1 BIG MUSHROOM");
+static const struct MenuAction MultichoiceList_DittoMushrooms[] = {{sText_DittoTinyMushrooms}, {sText_DittoBigMushroom}};
+
 static const struct MenuAction MultichoiceList_DittoSea4567[] = {{sText_DittoSeaFour}, {sText_DittoSeaFive}, {sText_DittoSeaSix}, {sText_DittoSeaSeven}, {sText_DittoSeaBack}, {gText_Exit}};
 
 static const struct MultichoiceListStruct sMultichoiceLists[] =
@@ -1081,6 +1086,7 @@ static const struct MultichoiceListStruct sMultichoiceLists[] =
     [MULTI_DITTO_SEA_V12] = MULTICHOICE(MultichoiceList_DittoSeaV12),
     [MULTI_DITTO_SEA_ALL_MORE] = MULTICHOICE(MultichoiceList_DittoSeaAllMore),
     [MULTI_DITTO_SEA_4567] = MULTICHOICE(MultichoiceList_DittoSea4567),
+    [MULTI_DITTO_MUSHROOMS] = MULTICHOICE(MultichoiceList_DittoMushrooms),
 };
 
 const u8 *const gStdStrings[] =

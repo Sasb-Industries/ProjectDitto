@@ -155,6 +155,7 @@
 #define MULTI_DITTO_SEA_V12                                    160
 #define MULTI_DITTO_SEA_ALL_MORE                               161
 #define MULTI_DITTO_SEA_4567                                   162
+#define MULTI_DITTO_MUSHROOMS                                  163
 
 // Lilycove SS Tidal Multichoice Selections
 #define SSTIDAL_SELECTION_SLATEPORT        0
