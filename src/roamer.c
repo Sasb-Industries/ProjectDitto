@@ -8,8 +8,8 @@
 // hard-coded to only ever be in map group 0
 #define ROAMER_MAP_GROUP 0
 
-// Project Ditto: the Hoenn league is at 82-90 (docs/ditto/route.md), and the Lati roam after it.
-#define DITTO_ROAMER_LEVEL 90
+// Project Ditto: the Lati roams from the start of the Hoenn return, at level 80 (design.md, 2026-12-22).
+#define DITTO_ROAMER_LEVEL 80
 
 enum
 {
