@@ -1,4 +1,21 @@
 
+SaffronCity_PokemonTrainerFanClub_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, SaffronCity_PokemonTrainerFanClub_OnTransition
+	.byte 0
+
+@ Project Ditto: the four members FireRed hides until the player has fans come in once Indigo
+@ is beaten (Sasha, 2026-12-21).
+SaffronCity_PokemonTrainerFanClub_OnTransition:
+	call_if_set FLAG_DITTO_INDIGO_CLEARED, SaffronCity_PokemonTrainerFanClub_EventScript_ShowMembers
+	end
+
+SaffronCity_PokemonTrainerFanClub_EventScript_ShowMembers:
+	clearflag FLAG_KANTO_HIDE_SAFFRON_FAN_CLUB_WOMAN
+	clearflag FLAG_KANTO_HIDE_SAFFRON_FAN_CLUB_ROCKER
+	clearflag FLAG_KANTO_HIDE_SAFFRON_FAN_CLUB_BEAUTY
+	clearflag FLAG_KANTO_HIDE_SAFFRON_FAN_CLUB_BLACK_BELT
+	return
+
 @ The Trainer Fan Club: FireRed's lines from before the player has fans (the fan counting itself
 @ is not ported; FireRed buffers a famous TRAINER's name, written out here).
 SaffronCity_PokemonTrainerFanClub_EventScript_CrushGirl::
@@ -86,9 +103,6 @@ SaffronCity_PokemonTrainerFanClub_Text_BlackBelt:
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for SaffronCity_PokemonTrainerFanClub, translated by tools/ditto/import_frlg_events.py.
 @ FireRed map scripts not ported (story state): MAP_SCRIPT_ON_FRAME_TABLE SaffronCity_PokemonTrainerFanClub_OnFrame; MAP_SCRIPT_ON_TRANSITION SaffronCity_PokemonTrainerFanClub_OnTransition
-
-SaffronCity_PokemonTrainerFanClub_MapScripts::
-	.byte 0
 
 SaffronCity_PokemonTrainerFanClub_EventScript_PokemonJournalBruno::
 	lock

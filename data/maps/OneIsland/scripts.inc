@@ -1,14 +1,129 @@
+
+OneIsland_MapScripts::
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, OneIsland_OnFrame
+	.byte 0
+
+OneIsland_OnFrame:
+	map_script_2 VAR_KANTO_SEVII, 2, OneIsland_EventScript_FirstArrival
+	.2byte 0
+
+@ Bill walks the player to the Pokemon Center to meet Celio.
+OneIsland_EventScript_FirstArrival::
+	lockall
+	applymovement OBJ_EVENT_ID_PLAYER, OneIsland_Movement_PlayerExitHarbor
+	waitmovement 0
+	msgbox OneIsland_Text_BillLetsGoSeeCelio
+	closemessage
+	applymovement LOCALID_ONE_ISLAND_BILL, OneIsland_Movement_BillToCenter
+	applymovement OBJ_EVENT_ID_PLAYER, OneIsland_Movement_PlayerToCenter
+	waitmovement 0
+	opendoor 14, 5
+	waitdooranim
+	applymovement LOCALID_ONE_ISLAND_BILL, OneIsland_Movement_BillEnter
+	applymovement OBJ_EVENT_ID_PLAYER, OneIsland_Movement_PlayerEnter
+	waitmovement 0
+	closedoor 14, 5
+	waitdooranim
+	removeobject LOCALID_ONE_ISLAND_BILL
+	setvar VAR_KANTO_SEVII, 3
+	warp MAP_ONE_ISLAND_POKEMON_CENTER_1F, 9, 9
+	waitstate
+	releaseall
+	end
+
+OneIsland_Movement_PlayerExitHarbor:
+	walk_up
+	step_end
+
+OneIsland_Movement_PlayerToCenter:
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_right
+	walk_right
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	step_end
+
+OneIsland_Movement_PlayerEnter:
+	walk_up
+	walk_up
+	set_invisible
+	step_end
+
+OneIsland_Movement_BillToCenter:
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_right
+	walk_right
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	step_end
+
+OneIsland_Movement_BillEnter:
+	walk_up
+	set_invisible
+	step_end
+
+OneIsland_EventScript_OldMan::
+	lock
+	faceplayer
+	goto_if_ge VAR_KANTO_SEVII, 10, OneIsland_EventScript_OldManLinked
+	msgbox OneIsland_Text_LuckyToHaveCelioHere
+	release
+	end
+
+OneIsland_EventScript_OldManLinked::
+	msgbox OneIsland_Text_HavePCLinkageWithKanto
+	release
+	end
+
+OneIsland_Text_BillLetsGoSeeCelio:
+	.string "BILL: Here we are!\n"
+	.string "This is ONE ISLAND.\p"
+	.string "There are several islands around\n"
+	.string "here, and this is one of them.\p"
+	.string "My friend CELIO sent the boat to\n"
+	.string "fetch me here.\p"
+	.string "He's in charge of the island's PC\n"
+	.string "network by his lonesome.\p"
+	.string "…Why am I telling you this now?\n"
+	.string "Let's just go see CELIO!$"
+
+OneIsland_Text_LuckyToHaveCelioHere:
+	.string "Here we are on an island smack in\n"
+	.string "the middle of nowhere.\p"
+	.string "We're lucky to have an upstanding\n"
+	.string "young man like CELIO here.\p"
+	.string "My granddaughter was in a tizzy\n"
+	.string "over CELIO's friend.\p"
+	.string "Something about a famous\n"
+	.string "POKéMANIAC?\p"
+	.string "I'm not sure what that means, but\n"
+	.string "CELIO is quite the man!$"
+
+OneIsland_Text_HavePCLinkageWithKanto:
+	.string "My granddaughter was in a tizzy\n"
+	.string "over a new breakthrough.\p"
+	.string "She said we now have PC linkage\n"
+	.string "with people in KANTO.\p"
+	.string "I'm not sure what that means, but\n"
+	.string "CELIO is quite the man!$"
+
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for OneIsland, translated by tools/ditto/import_frlg_events.py.
 @ FireRed map scripts not ported (story state): MAP_SCRIPT_ON_TRANSITION OneIsland_OnTransition; MAP_SCRIPT_ON_FRAME_TABLE OneIsland_OnFrame
-
-OneIsland_MapScripts::
-	.byte 0
-
-@ Project Ditto placeholder: needs hand script (depends on FLAG_SYS_CAN_LINK_WITH_RS; FireRed OneIsland_EventScript_OldMan)
-OneIsland_EventScript_OldMan::
-	msgbox OneIsland_Text_LuckyToHaveCelioHere_Placeholder, MSGBOX_NPC
-	end
 
 OneIsland_EventScript_BaldingMan::
 	msgbox OneIsland_Text_IsntWarmClimateHereGreat, MSGBOX_NPC
@@ -21,10 +136,6 @@ OneIsland_EventScript_IslandSign::
 OneIsland_EventScript_PokemonNetCenterSign::
 	msgbox OneIsland_Text_PokemonNetCenterSign, MSGBOX_SIGN
 	end
-
-OneIsland_Text_LuckyToHaveCelioHere_Placeholder:
-	.string "Here we are on an island smack in\n"
-	.string "the middle of nowhere.$"
 
 OneIsland_Text_IsntWarmClimateHereGreat:
 	.string "Hi, sight-seeing, are you?\n"

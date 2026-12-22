@@ -617,7 +617,7 @@ static const struct TrainerMonNoItemDefaultMoves sParty_KantoSailorEdmond[] = {
     {
     .iv = 0,
     .lvl = 39,
-    .species = SPECIES_MACHOKE,
+    .species = SPECIES_MACHAMP,
     },
     {
     .iv = 0,
@@ -630,7 +630,7 @@ static const struct TrainerMonNoItemDefaultMoves sParty_KantoSailorTrevor[] = {
     {
     .iv = 0,
     .lvl = 39,
-    .species = SPECIES_MACHOKE,
+    .species = SPECIES_MACHAMP,
     },
     {
     .iv = 0,
@@ -700,7 +700,7 @@ static const struct TrainerMonNoItemDefaultMoves sParty_KantoSailorPhillip[] = {
     {
     .iv = 0,
     .lvl = 39,
-    .species = SPECIES_MACHOKE,
+    .species = SPECIES_MACHAMP,
     },
 };
 
@@ -1228,12 +1228,12 @@ static const struct TrainerMonNoItemDefaultMoves sParty_KantoHikerFranklin[] = {
     {
     .iv = 0,
     .lvl = 38,
-    .species = SPECIES_MACHOKE,
+    .species = SPECIES_MACHAMP,
     },
     {
     .iv = 0,
     .lvl = 38,
-    .species = SPECIES_GRAVELER,
+    .species = SPECIES_GOLEM,
     },
 };
 
@@ -1241,22 +1241,22 @@ static const struct TrainerMonNoItemDefaultMoves sParty_KantoHikerNob[] = {
     {
     .iv = 0,
     .lvl = 38,
-    .species = SPECIES_GRAVELER,
+    .species = SPECIES_GOLEM,
     },
     {
     .iv = 0,
     .lvl = 38,
-    .species = SPECIES_GRAVELER,
+    .species = SPECIES_GOLEM,
     },
     {
     .iv = 0,
     .lvl = 38,
-    .species = SPECIES_MACHOKE,
+    .species = SPECIES_MACHAMP,
     },
     {
     .iv = 0,
     .lvl = 38,
-    .species = SPECIES_GRAVELER,
+    .species = SPECIES_GOLEM,
     },
 };
 
@@ -6020,7 +6020,7 @@ static const struct TrainerMonNoItemDefaultMoves sParty_KantoChannelerPatricia[]
     {
     .iv = 0,
     .lvl = 41,
-    .species = SPECIES_GENGAR,
+    .species = SPECIES_HAUNTER,
     },
 };
 
@@ -6065,7 +6065,7 @@ static const struct TrainerMonNoItemDefaultMoves sParty_KantoChannelerJody[] = {
     {
     .iv = 0,
     .lvl = 41,
-    .species = SPECIES_GENGAR,
+    .species = SPECIES_HAUNTER,
     },
 };
 
@@ -6081,7 +6081,7 @@ static const struct TrainerMonNoItemDefaultMoves sParty_KantoChannelerRuth[] = {
     {
     .iv = 0,
     .lvl = 41,
-    .species = SPECIES_GENGAR,
+    .species = SPECIES_HAUNTER,
     },
 };
 
@@ -6097,7 +6097,7 @@ static const struct TrainerMonNoItemDefaultMoves sParty_KantoChannelerJanae[] = 
     {
     .iv = 0,
     .lvl = 41,
-    .species = SPECIES_GENGAR,
+    .species = SPECIES_HAUNTER,
     },
 };
 
@@ -6105,17 +6105,17 @@ static const struct TrainerMonNoItemDefaultMoves sParty_KantoChannelerAngelica[]
     {
     .iv = 0,
     .lvl = 41,
-    .species = SPECIES_GENGAR,
+    .species = SPECIES_HAUNTER,
     },
     {
     .iv = 0,
     .lvl = 41,
-    .species = SPECIES_GENGAR,
+    .species = SPECIES_HAUNTER,
     },
     {
     .iv = 0,
     .lvl = 41,
-    .species = SPECIES_GENGAR,
+    .species = SPECIES_HAUNTER,
     },
 };
 

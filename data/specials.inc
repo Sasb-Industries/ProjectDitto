@@ -566,6 +566,11 @@ gSpecials::
 	def_special DittoGiveManiaShuckle @ Project Ditto: area 5, Mania's Shuckle
 	def_special DittoManiaCheckShuckle
 	def_special DittoPhotoStudio, waitstate=1 @ Project Ditto: area 5, Cianwood Photo Studio
+	def_special DittoSelphyRequestMon @ Project Ditto: Sevii Islands 4-7
+	def_special DittoSelphyPartyHasRequest
+	def_special DittoSelphyReward
+	def_special DittoPartyHasOwnSpecies
+	def_special DittoSetIcefallCrackedIce
 	def_special DittoStartSuicuneBattle, waitstate=1 @ Project Ditto: area 9, no escape
 	def_special DittoBugContestCheckEntry @ Project Ditto: area 3b, the Bug-Catching Contest
 	def_special DittoBugContestWeekdayName
@@ -586,3 +591,10 @@ gSpecials::
 	def_special DittoShowUnownWord, waitstate=1
 	def_special DittoUnownWallCheck
 	def_special DittoHasAllKantoMons @ Project Ditto: Celadon game designer
+	def_special IsSelectedMonHoldingMail
+	def_special IsThereMonInRoute5Daycare
+	def_special PutMonInRoute5Daycare
+	def_special GetNumLevelsGainedForRoute5DaycareMon
+	def_special GetCostToWithdrawRoute5DaycareMon
+	def_special TakePokemonFromRoute5Daycare
+	def_special DittoCapeBrinkMoveForLead

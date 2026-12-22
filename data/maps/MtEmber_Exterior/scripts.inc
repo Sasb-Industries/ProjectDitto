@@ -1,3 +1,55 @@
+
+@ Project Ditto: FireRed's two grunts as they are before Celio's (post-league) errand: talk only, no battle.
+MtEmber_Exterior_EventScript_Grunt1::
+	lock
+	msgbox MtEmber_Exterior_Text_WellTryDiggingHere
+	release
+	end
+
+MtEmber_Exterior_EventScript_Grunt2::
+	lock
+	faceplayer
+	msgbox MtEmber_Exterior_Text_YoureInTheWayGetLost
+	closemessage
+	applymovement LOCALID_MT_EMBER_GRUNT2, Common_Movement_FaceOriginalDirection
+	waitmovement 0
+	release
+	end
+
+MtEmber_Exterior_Text_WellTryDiggingHere:
+	.string "Over here.\n"
+	.string "We'll try digging here.\p"
+	.string "That treasure the ADMINS've been\n"
+	.string "talking about should be here.$"
+
+MtEmber_Exterior_Text_YoureInTheWayGetLost:
+	.string "What the…?\n"
+	.string "You're in the way. Get lost.$"
+
+@ Project Ditto: FireRed's one-time Explosion tutor (Emerald's tutor system, as Kanto's other tutors).
+MtEmber_Exterior_EventScript_ExplosionTutor::
+	lock
+	faceplayer
+	goto_if_set FLAG_KANTO_TUTOR_EXPLOSION, MtEmber_Exterior_EventScript_ExplosionTutor_Taught
+	msgbox DittoKanto_Tutor_Text_ExplosionTeach, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, MtEmber_Exterior_EventScript_ExplosionTutor_Declined
+	call MoveTutor_EventScript_CanOnlyBeLearnedOnce
+	goto_if_eq VAR_RESULT, NO, MtEmber_Exterior_EventScript_ExplosionTutor_Declined
+	msgbox DittoKanto_Tutor_Text_ExplosionWhichMon, MSGBOX_DEFAULT
+	setvar VAR_0x8005, TUTOR_MOVE_EXPLOSION
+	call MoveTutor_EventScript_OpenPartyMenu
+	goto_if_eq VAR_RESULT, 0, MtEmber_Exterior_EventScript_ExplosionTutor_Declined
+	setflag FLAG_KANTO_TUTOR_EXPLOSION
+MtEmber_Exterior_EventScript_ExplosionTutor_Taught::
+	msgbox DittoKanto_Tutor_Text_ExplosionTaught, MSGBOX_DEFAULT
+	release
+	end
+
+MtEmber_Exterior_EventScript_ExplosionTutor_Declined::
+	msgbox DittoKanto_Tutor_Text_ExplosionDeclined, MSGBOX_DEFAULT
+	release
+	end
+
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for MtEmber_Exterior, translated by tools/ditto/import_frlg_events.py.
 @ FireRed map scripts not ported (story state): MAP_SCRIPT_ON_TRANSITION MtEmber_Exterior_OnTransition; MAP_SCRIPT_ON_LOAD MtEmber_Exterior_OnLoad
@@ -7,21 +59,6 @@
 
 MtEmber_Exterior_MapScripts::
 	.byte 0
-
-@ Project Ditto placeholder: needs hand script (move tutor: special ChooseMonForMoveTutor; FireRed MtEmber_Exterior_EventScript_ExplosionTutor)
-MtEmber_Exterior_EventScript_ExplosionTutor::
-	msgbox MtEmber_Exterior_Text_ExplosionTeach_Placeholder, MSGBOX_NPC
-	end
-
-@ Project Ditto placeholder: needs hand script (trainer battle with a scripted outcome: trainerbattle_no_intro; FireRed MtEmber_Exterior_EventScript_Grunt1)
-MtEmber_Exterior_EventScript_Grunt1::
-	msgbox MtEmber_Exterior_Text_WellTryDiggingHere_Placeholder, MSGBOX_NPC
-	end
-
-@ Project Ditto placeholder: needs hand script (trainer battle with a scripted outcome: trainerbattle_no_intro; FireRed MtEmber_Exterior_EventScript_Grunt2)
-MtEmber_Exterior_EventScript_Grunt2::
-	msgbox MtEmber_Exterior_Text_YoureInTheWayGetLost_Placeholder, MSGBOX_NPC
-	end
 
 MtEmber_Exterior_EventScript_Jocelyn::
 	trainerbattle_single TRAINER_KANTO_CRUSH_GIRL_JOCELYN, MtEmber_Exterior_Text_JocelynIntro, MtEmber_Exterior_Text_JocelynDefeat
@@ -49,18 +86,6 @@ MtEmber_Exterior_EventScript_ItemFireStone::
 MtEmber_Exterior_EventScript_ItemDireHit::
 	finditem ITEM_DIRE_HIT
 	end
-
-MtEmber_Exterior_Text_ExplosionTeach_Placeholder:
-	.string "Can you imagine?\n"
-	.string "If this volcano were to erupt?$"
-
-MtEmber_Exterior_Text_WellTryDiggingHere_Placeholder:
-	.string "Over here.\n"
-	.string "We'll try digging here.$"
-
-MtEmber_Exterior_Text_YoureInTheWayGetLost_Placeholder:
-	.string "What the…?\n"
-	.string "You're in the way. Get lost.$"
 
 MtEmber_Exterior_Text_JocelynIntro:
 	.string "I've been in training so I can mend\n"

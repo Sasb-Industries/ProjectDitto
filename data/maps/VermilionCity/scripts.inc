@@ -1,5 +1,5 @@
-@ Project Ditto: Vermilion City's story scripts (FireRed's VermilionCity scripts, minus the Seagallop
-@ ferry, which needs the Sevii Islands). State is in the VAR_KANTO_STORY_* vars
+@ Project Ditto: Vermilion City's story scripts (FireRed's VermilionCity scripts, plus the Seagallop
+@ ferry to the Sevii Islands). State is in the VAR_KANTO_STORY_* vars
 @ (ditto_kanto_story.h): VERMILION_SCENE is FireRed's VAR_MAP_SCENE_VERMILION_CITY.
 VermilionCity_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, VermilionCity_OnTransition
@@ -45,15 +45,41 @@ VermilionCity_EventScript_OldMan1SSAnneLeft::
 	release
 	end
 
-@ Project Ditto placeholder: FireRed's Seagallop ferry to the Sevii Islands (needs the islands) is not
-@ ported; after the S.S. ANNE has sailed he only says that the ship has gone.
+@ Project Ditto: with the Tri-Pass (VAR_KANTO_SEVII 4) he also runs the Seagallop, before or after the
+@ S.S. ANNE has sailed.
 VermilionCity_EventScript_FerrySailor::
 	lock
 	faceplayer
+	goto_if_ge VAR_KANTO_SEVII, 4, VermilionCity_EventScript_FerryTalk
 	goto_if_eq VAR_KANTO_STORY_VERMILION_SCENE, 3, VermilionCity_EventScript_ShipSetSail
 	msgbox VermilionCity_Text_WelcomeToTheSSAnne
 	release
 	end
+
+VermilionCity_EventScript_FerryTalk::
+	call VermilionCity_EventScript_Seagallop
+	goto_if_ne VAR_0x8006, DITTO_SEA_NONE, DittoSeagallop_Go
+	goto_if_eq VAR_KANTO_STORY_VERMILION_SCENE, 3, DittoSeagallop_Cancelled
+	msgbox VermilionCity_Text_WelcomeToTheSSAnne
+	release
+	end
+
+@ Offers the Seagallop; VAR_0x8006 is DITTO_SEA_NONE if the player stays. While the S.S. ANNE is in
+@ port the sailor asks first (a new line).
+VermilionCity_EventScript_Seagallop::
+	setvar VAR_0x8004, DITTO_SEA_VERMILION
+	setvar VAR_0x8006, DITTO_SEA_NONE
+	goto_if_eq VAR_KANTO_STORY_VERMILION_SCENE, 3, VermilionCity_EventScript_SeagallopMenu
+	@ Project Ditto: NEW LINE for Sasha's review
+	msgbox VermilionCity_Text_DittoBoardSeagallop, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, VermilionCity_EventScript_SeagallopNo
+VermilionCity_EventScript_SeagallopMenu::
+	message DittoSeagallop_Text_WhereTo
+	waitmessage
+	call DittoSeagallop_Choose
+	closemessage
+VermilionCity_EventScript_SeagallopNo::
+	return
 
 VermilionCity_EventScript_ShipSetSail::
 	msgbox VermilionCity_Text_TheShipSetSail
@@ -94,12 +120,21 @@ VermilionCity_EventScript_FlashTicket::
 	end
 
 VermilionCity_EventScript_DontHaveSSTicket::
+	goto_if_ge VAR_KANTO_SEVII, 4, VermilionCity_EventScript_CheckFerry
 	msgbox VermilionCity_Text_DontHaveNeededSSTicket
 	closemessage
 	goto VermilionCity_EventScript_WalkUpPier
 	end
 
+@ The pier is shut to walkers without a ship; the Seagallop is boarded from the checkpoint.
+VermilionCity_EventScript_CheckFerry::
+	call VermilionCity_EventScript_Seagallop
+	goto_if_ne VAR_0x8006, DITTO_SEA_NONE, DittoSeagallop_Go
+	goto VermilionCity_EventScript_WalkUpPier
+	end
+
 VermilionCity_EventScript_CheckShipGone::
+	goto_if_ge VAR_KANTO_SEVII, 4, VermilionCity_EventScript_CheckFerry
 	msgbox VermilionCity_Text_TheShipSetSail
 	closemessage
 	goto VermilionCity_EventScript_WalkUpPier
@@ -140,6 +175,10 @@ VermilionCity_Text_WelcomeToTheSSAnne:
 
 VermilionCity_Text_TheShipSetSail:
 	.string "The ship set sail.$"
+
+VermilionCity_Text_DittoBoardSeagallop:
+	.string "Or would you like to take the\n"
+	.string "SEAGALLOP to the SEVII ISLANDS?$"
 
 VermilionCity_Text_DoYouHaveATicket:
 	.string "Welcome to the S.S. ANNE!\p"

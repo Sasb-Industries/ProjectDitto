@@ -1,14 +1,76 @@
+@ Project Ditto: hand-scripted from FireRed. Cut on the dotted door (used facing it, src/ditto_sevii_late.c)
+@ opens Dotted Hole.
+SixIsland_RuinValley_MapScripts::
+	map_script MAP_SCRIPT_ON_LOAD, SixIsland_RuinValley_OnLoad
+	.byte 0
+
+SixIsland_RuinValley_OnLoad::
+	call_if_set FLAG_KANTO_STORY_CUT_RUIN_VALLEY_DOOR, SixIsland_RuinValley_EventScript_OpenDottedHoleDoor
+	end
+
+SixIsland_RuinValley_EventScript_OpenDottedHoleDoor::
+	setmetatile 24, 24, 0x358, FALSE  @ METATILE_SeviiIslands67_DottedHoleDoor_Open
+	return
+
+SixIsland_RuinValley_EventScript_Scientist::
+	lock
+	msgbox SixIsland_RuinValley_Text_CantFigureOutHowToGetInside
+	applymovement LOCALID_RUIN_VALLEY_SCIENTIST, Common_Movement_FacePlayer
+	waitmovement 0
+	msgbox SixIsland_RuinValley_Text_IFoundThisPlace
+	applymovement LOCALID_RUIN_VALLEY_SCIENTIST, Common_Movement_FaceOriginalDirection
+	waitmovement 0
+	release
+	end
+
+SixIsland_RuinValley_EventScript_DottedHoleDoor::
+	lockall
+	goto_if_set FLAG_KANTO_STORY_CUT_RUIN_VALLEY_DOOR, SixIsland_RuinValley_EventScript_DottedHoleDoorOpen
+	msgbox SixIsland_RuinValley_Text_CheckDoorMoreThoroughly, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, SixIsland_RuinValley_EventScript_IgnoreDottedHoleDoor
+	msgbox SixIsland_RuinValley_Text_SeveralDotsOnTheDoor
+	braillemessage Braille_Text_Cut
+	waitbuttonpress
+	closebraillemessage
+	releaseall
+	end
+
+SixIsland_RuinValley_EventScript_DottedHoleDoorOpen::
+	msgbox SixIsland_RuinValley_Text_DoorIsOpen
+	releaseall
+	end
+
+SixIsland_RuinValley_EventScript_IgnoreDottedHoleDoor::
+	msgbox SixIsland_RuinValley_Text_LeftDoorAlone
+	releaseall
+	end
+
+SixIsland_RuinValley_Text_CantFigureOutHowToGetInside:
+    .string "I can't figure out how I'm supposed\n"
+    .string "to get inside.$"
+
+SixIsland_RuinValley_Text_IFoundThisPlace:
+    .string "Let me tell you, I found this\n"
+    .string "place.\p"
+    .string "Don't look so envious, will you?$"
+
+SixIsland_RuinValley_Text_CheckDoorMoreThoroughly:
+    .string "The door doesn't budge at all.\n"
+    .string "Check it more thoroughly?$"
+
+SixIsland_RuinValley_Text_SeveralDotsOnTheDoor:
+    .string "On closer inspection, there are\n"
+    .string "several dots on the door…$"
+
+SixIsland_RuinValley_Text_DoorIsOpen:
+    .string "The door is open.$"
+
+SixIsland_RuinValley_Text_LeftDoorAlone:
+    .string "{PLAYER} left the door alone.$"
+
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for SixIsland_RuinValley, translated by tools/ditto/import_frlg_events.py.
 @ FireRed map scripts not ported (story state): MAP_SCRIPT_ON_LOAD SixIsland_RuinValley_OnLoad
-
-SixIsland_RuinValley_MapScripts::
-	.byte 0
-
-@ Project Ditto placeholder: needs hand script (cutscene: applymovement; FireRed SixIsland_RuinValley_EventScript_Scientist)
-SixIsland_RuinValley_EventScript_Scientist::
-	msgbox SixIsland_RuinValley_Text_CantFigureOutHowToGetInside_Placeholder, MSGBOX_NPC
-	end
 
 SixIsland_RuinValley_EventScript_Stanly::
 	trainerbattle_single TRAINER_KANTO_RUIN_MANIAC_STANLY, SixIsland_RuinValley_Text_StanlyIntro, SixIsland_RuinValley_Text_StanlyDefeat
@@ -46,15 +108,6 @@ SixIsland_RuinValley_EventScript_ItemFullRestore::
 SixIsland_RuinValley_EventScript_ItemSunStone::
 	finditem ITEM_SUN_STONE
 	end
-
-@ Project Ditto placeholder: needs hand script (depends on a story flag: goto_if_set; FireRed SixIsland_RuinValley_EventScript_DottedHoleDoor)
-SixIsland_RuinValley_EventScript_DottedHoleDoor::
-	msgbox SixIsland_RuinValley_Text_CheckDoorMoreThoroughly_Placeholder, MSGBOX_SIGN
-	end
-
-SixIsland_RuinValley_Text_CantFigureOutHowToGetInside_Placeholder:
-	.string "I can't figure out how I'm supposed\n"
-	.string "to get inside.$"
 
 SixIsland_RuinValley_Text_StanlyIntro:
 	.string "There appear to be many secrets\n"
@@ -120,8 +173,4 @@ SixIsland_RuinValley_Text_HectorPostBattle:
 	.string "engraved on the outside.\p"
 	.string "I don't know what they mean,\n"
 	.string "though.$"
-
-SixIsland_RuinValley_Text_CheckDoorMoreThoroughly_Placeholder:
-	.string "The door doesn't budge at all.\n"
-	.string "Check it more thoroughly?$"
 @ END ditto:import_frlg_events

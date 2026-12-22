@@ -148,6 +148,14 @@
 #define MULTI_JOHTO_DRAGON_QUIZ_3 154 // Project Ditto: Dragon Shrine quiz
 #define MULTI_JOHTO_DRAGON_QUIZ_4 155 // Project Ditto: Dragon Shrine quiz
 #define MULTI_JOHTO_DRAGON_QUIZ_5 156 // Project Ditto: Dragon Shrine quiz
+// Project Ditto: the Seagallop ferry (data/scripts/ditto_seagallop.inc)
+#define MULTI_DITTO_SEA_123                                    157
+#define MULTI_DITTO_SEA_V23                                    158
+#define MULTI_DITTO_SEA_V13                                    159
+#define MULTI_DITTO_SEA_V12                                    160
+#define MULTI_DITTO_SEA_ALL_MORE                               161
+#define MULTI_DITTO_SEA_4567                                   162
+#define MULTI_DITTO_MUSHROOMS                                  163
 
 // Lilycove SS Tidal Multichoice Selections
 #define SSTIDAL_SELECTION_SLATEPORT        0
