@@ -41,6 +41,10 @@ One local patch is needed before building, or screenshots come out empty: in `sr
 - `helpers/*.lua` are loaded after `lib.lua`, for helpers shared by several tests.
 - `tests/*.lua` each call `test(function() ... end)`. Game constants are written as `C.NAME` (`C.MAP_ROUTE118`, `C.FLAG_BADGE05_GET`, `C.ITEM_HM11`, `C.SPECIES_RHYDON`, `C.MOVE_SURF`); `run.py` resolves them from the game's own headers.
 
+## Text speed
+
+The game starts on FAST text; `newgame()` sets MID, which the tests are timed for. `kqol_speed` checks the default.
+
 ## Level cap
 
 The badge level cap (disobedience, `src/battle_util.c`) is off in a game started by `newgame()`, so tests can fight with level 100 Pokémon. `kcapOn()` (`helpers/kcap.lua`) turns it on.

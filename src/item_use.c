@@ -62,6 +62,7 @@ static void ItemUseOnFieldCB_Bike(u8);
 static void ItemUseOnFieldCB_Rod(u8);
 static void ItemUseOnFieldCB_Itemfinder(u8);
 static void ItemUseOnFieldCB_Berry(u8);
+static void ItemUseOnFieldCB_StarChart(u8);
 static void ItemUseOnFieldCB_WailmerPailBerry(u8);
 static void ItemUseOnFieldCB_WailmerPailSudowoodo(u8);
 static bool8 TryToWaterSudowoodo(void);
@@ -721,6 +722,20 @@ void ItemUseOutOfBattle_Berry(u8 taskId)
     {
         GetItemFieldFunc(gSpecialVar_ItemId)(taskId);
     }
+}
+
+// Project Ditto: the STAR CHART opens the list of the seven wishes (data/scripts/ditto_wishes.inc).
+void ItemUseOutOfBattle_StarChart(u8 taskId)
+{
+    sItemUseOnFieldCB = ItemUseOnFieldCB_StarChart;
+    SetUpItemUseOnFieldCallback(taskId);
+}
+
+static void ItemUseOnFieldCB_StarChart(u8 taskId)
+{
+    LockPlayerFieldControls();
+    ScriptContext_SetupScript(DittoWish_EventScript_UseChart);
+    DestroyTask(taskId);
 }
 
 static void ItemUseOnFieldCB_Berry(u8 taskId)

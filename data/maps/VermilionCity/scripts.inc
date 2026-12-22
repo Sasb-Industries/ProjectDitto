@@ -132,7 +132,7 @@ VermilionCity_EventScript_DontHaveSSTicket::
 VermilionCity_EventScript_CheckFerry::
 	call VermilionCity_EventScript_Seagallop
 	goto_if_ne VAR_0x8006, DITTO_SEA_NONE, DittoSeagallop_Go
-	goto VermilionCity_EventScript_WalkUpPier
+	goto VermilionCity_EventScript_LookAtHarbor
 	end
 
 VermilionCity_EventScript_CheckShipGone::
@@ -140,7 +140,17 @@ VermilionCity_EventScript_CheckShipGone::
 	goto_if_ge VAR_KANTO_SEVII, 4, VermilionCity_EventScript_CheckFerry
 	msgbox VermilionCity_Text_TheShipSetSail
 	closemessage
-	goto VermilionCity_EventScript_WalkUpPier
+	goto VermilionCity_EventScript_LookAtHarbor
+	end
+
+@ Project Ditto: once the ship has gone, a player who can surf may still look around the harbor.
+VermilionCity_EventScript_LookAtHarbor::
+	goto_if_set FLAG_DITTO_MEW_SEEN_KANTO, VermilionCity_EventScript_WalkUpPier
+	closemessage
+	msgbox VermilionCity_Text_LookAroundHarbor, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, VermilionCity_EventScript_WalkUpPier
+	setvar VAR_KANTO_STORY_VERMILION_TICKET, 1
+	releaseall
 	end
 
 VermilionCity_EventScript_WalkUpPier::
@@ -331,6 +341,11 @@ VermilionCity_Text_GymGuard:
 	.string "aboard the S.S. ANNE right now.\p"
 	.string "Come back once the ship has\n"
 	.string "sailed.$"
+
+@ Project Ditto: NEW LINE for Sasha's review
+VermilionCity_Text_LookAroundHarbor:
+	.string "The harbor's quiet without a ship.\p"
+	.string "Want to take a look around?$"
 
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for VermilionCity, translated by tools/ditto/import_frlg_events.py.

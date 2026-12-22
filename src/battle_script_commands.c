@@ -2,6 +2,7 @@
 #include "ditto_bug_contest.h"
 #include "berry.h"
 #include "battle.h"
+#include "ditto_trainer_tower.h"
 #include "ditto_ghost.h"
 #include "battle_message.h"
 #include "battle_anim.h"
@@ -2731,7 +2732,7 @@ void SetMoveEffect(bool8 primary, u8 certain)
                 break;
             case MOVE_EFFECT_STEAL_ITEM:
                 {
-                    if (gBattleTypeFlags & BATTLE_TYPE_TRAINER_HILL)
+                    if (gBattleTypeFlags & BATTLE_TYPE_TRAINER_HILL || gDittoTowerBattle)
                     {
                         gBattlescriptCurrInstr++;
                         break;
@@ -9200,7 +9201,7 @@ static void Cmd_trysethelpinghand(void)
 static void Cmd_tryswapitems(void)
 {
     // opponent can't swap items with player in regular battles
-    if (gBattleTypeFlags & BATTLE_TYPE_TRAINER_HILL
+    if (gBattleTypeFlags & BATTLE_TYPE_TRAINER_HILL || gDittoTowerBattle
         || (GetBattlerSide(gBattlerAttacker) == B_SIDE_OPPONENT
             && !(gBattleTypeFlags & (BATTLE_TYPE_LINK
                                   | BATTLE_TYPE_EREADER_TRAINER

@@ -4,6 +4,7 @@ test(function()
     newgame()
     kjtBeatAll()
     ja6Lead()
+    setflag(C.FLAG_DITTO_MEW_SEEN_JOHTO) -- the glimpse on the way up is kmew_glimpse_johto_hoenn's
     kclkSet(1, 12) -- a Monday at noon: no Wesley
     warp(C.MAP_LAKE_OF_RAGE, 18, 23)
     face(KEY.UP)

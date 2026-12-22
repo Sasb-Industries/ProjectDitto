@@ -1,12 +1,28 @@
 @ Hand-written. In FireRed the clerk sells a BICYCLE for 1,000,000 or swaps a BIKE VOUCHER for
-@ one. The player arrives with both bikes already, so he only greets them and admires theirs.
+@ one. A player with a bike is only greeted and admired; one without is sent to MAUVILLE.
 CeruleanCity_BikeShop_EventScript_Clerk::
 	lock
 	faceplayer
 	msgbox CeruleanCity_BikeShop_Text_WelcomeToBikeShop, MSGBOX_DEFAULT
+	checkitem ITEM_MACH_BIKE
+	goto_if_eq VAR_RESULT, TRUE, CeruleanCity_BikeShop_EventScript_HaveABike
+	checkitem ITEM_ACRO_BIKE
+	goto_if_eq VAR_RESULT, TRUE, CeruleanCity_BikeShop_EventScript_HaveABike
+	msgbox CeruleanCity_BikeShop_Text_NoBikeForYou, MSGBOX_DEFAULT
+	release
+	end
+
+CeruleanCity_BikeShop_EventScript_HaveABike::
 	msgbox CeruleanCity_BikeShop_Text_YouAlreadyHaveBetter, MSGBOX_DEFAULT
 	release
 	end
+
+@ Project Ditto: NEW LINE for Sasha's review
+CeruleanCity_BikeShop_Text_NoBikeForYou:
+	.string "A BICYCLE is ¥1,000,000.\n"
+	.string "…No? I don't blame you.\p"
+	.string "I hear there's a cycle shop in\n"
+	.string "HOENN that's far more generous.$"
 
 CeruleanCity_BikeShop_Text_WelcomeToBikeShop:
 	.string "Hi!\n"

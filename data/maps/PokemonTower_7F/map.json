@@ -88,6 +88,14 @@
       "elevation": 3,
       "item": "ITEM_SOOTHE_BELL",
       "flag": "FLAG_KANTO_HIDDEN_ITEM_POKEMON_TOWER_7F_SOOTHE_BELL"
+    },
+    {
+      "type": "sign",
+      "x": 11,
+      "y": 2,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "PokemonTower_7F_DittoWishGrave"
     }
   ]
 }

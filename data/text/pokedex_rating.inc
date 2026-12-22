@@ -69,10 +69,11 @@ gBirchDexRatingText_LessThan130::
 	.string "You should get some more POKéMON\n"
 	.string "by trading with others.$"
 
+@ Project Ditto: NEW LINE for Sasha's review
 gBirchDexRatingText_LessThan140::
-	.string "I've heard of POKéMON that evolve\n"
-	.string "when they come to fully love their\l"
-	.string "TRAINERS.$"
+	.string "I've heard that EEVEE can evolve\n"
+	.string "differently by day than it does\l"
+	.string "by night.$"
 
 gBirchDexRatingText_LessThan150::
 	.string "I had no idea that there were so\n"

@@ -1,0 +1,18 @@
+-- A female player who had not been home since the return when the League was won: the ticket scene
+-- plays with the news after it, once.
+test(function()
+    klatReady(true, true)
+    setvar(C.VAR_LITTLEROOT_HOUSES_STATE_MAY, 3)
+    setvar(C.VAR_LITTLEROOT_HOUSES_STATE_BRENDAN, 3)
+    clearflag(C.FLAG_HIDE_PLAYERS_HOUSE_DAD)
+    warp(C.MAP_LITTLEROOT_TOWN_MAYS_HOUSE_1F, 2, 2)
+    expect(klatUntil("S.S. TICKET"), "Dad's ticket first")
+    expect(klatUntil("news flash", "klat_late_female"), "then the news")
+    expect(klatUntil("What color"), "MOM asks the colour")
+    klatPick(true)
+    klatRoamerIs(C.SPECIES_LATIOS)
+    expect(var(C.VAR_LITTLEROOT_HOUSES_STATE_MAY) == 4, "house state 4")
+    warp(C.MAP_LITTLEROOT_TOWN_MAYS_HOUSE_1F, 2, 2)
+    expect(klatQuiet(), "no repeat")
+    shot("klat_late_female_done")
+end)

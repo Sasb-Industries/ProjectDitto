@@ -432,6 +432,8 @@ PlayersHouse_1F_EventScript_GetSSTicketAndSeeLatiTV::
 	delay 20
 	msgbox PlayersHouse_1F_Text_DadShouldStayLonger, MSGBOX_DEFAULT
 	closemessage
+	@ Project Ditto: the news has usually played already, on the way home at the start of the Hoenn return.
+	goto_if_set FLAG_LATIOS_OR_LATIAS_ROAMING, PlayersHouse_1F_EventScript_FinishSSTicket
 	setflag FLAG_SYS_TV_LATIAS_LATIOS
 	special TurnOnTVScreen
 	delay 60
@@ -455,10 +457,53 @@ PlayersHouse_1F_EventScript_GetSSTicketAndSeeLatiTV::
 	copyvar VAR_ROAMER_POKEMON, VAR_RESULT
 	msgbox PlayersHouse_1F_Text_StillUnknownPokemon, MSGBOX_DEFAULT
 	closemessage
+PlayersHouse_1F_EventScript_FinishSSTicket::
 	setvar VAR_LITTLEROOT_HOUSES_STATE_MAY, 4
 	setvar VAR_LITTLEROOT_HOUSES_STATE_BRENDAN, 4
 	releaseall
 	end
+
+@ Project Ditto: the Lati news on its own, at the first visit home on the Hoenn return. Both houses'
+@ OnTransition call this for the player's own house only. After the League with the news still unseen,
+@ the S.S. TICKET scene above plays it instead. No one walks, so it works from the door or the stairs.
+PlayersHouse_1F_EventScript_CheckLatiNews::
+	goto_if_set FLAG_LATIOS_OR_LATIAS_ROAMING, Common_EventScript_NopReturn
+	goto_if_eq VAR_LITTLEROOT_HOUSES_STATE_MAY, 3, Common_EventScript_NopReturn
+	setvar VAR_TEMP_3, 1
+	return
+
+PlayersHouse_1F_EventScript_LatiNews::
+	lockall
+	setvar VAR_TEMP_3, 0
+	playse SE_PIN
+	applywaitmovement LOCALID_PLAYERS_HOUSE_1F_MOM, Common_Movement_ExclamationMark
+	applywaitmovement LOCALID_PLAYERS_HOUSE_1F_MOM, Common_Movement_Delay48
+	applywaitmovement LOCALID_PLAYERS_HOUSE_1F_MOM, Common_Movement_FacePlayer
+	msgbox PlayersHouse_1F_Text_WelcomeHomeLookAtTV, MSGBOX_DEFAULT
+	closemessage
+	setflag FLAG_SYS_TV_LATIAS_LATIOS
+	special TurnOnTVScreen
+	delay 60
+	msgbox PlayersHouse_1F_Text_IsThatABreakingStory, MSGBOX_DEFAULT
+	msgbox PlayersHouse_1F_Text_LatiEmergencyNewsFlash, MSGBOX_DEFAULT
+	closemessage
+	clearflag FLAG_SYS_TV_LATIAS_LATIOS
+	special TurnOffTVScreen
+	msgbox PlayersHouse_1F_Text_WhatColorDidTheySay, MSGBOX_DEFAULT
+	multichoice 22, 8, MULTI_TV_LATI, TRUE
+	copyvar VAR_0x8004, VAR_RESULT
+	special InitRoamer
+	copyvar VAR_ROAMER_POKEMON, VAR_RESULT
+	setflag FLAG_LATIOS_OR_LATIAS_ROAMING
+	msgbox PlayersHouse_1F_Text_StillUnknownPokemon, MSGBOX_DEFAULT
+	closemessage
+	releaseall
+	end
+
+@ Project Ditto: NEW LINE for Sasha's review
+PlayersHouse_1F_Text_WelcomeHomeLookAtTV:
+	.string "MOM: {PLAYER}, welcome home!\p"
+	.string "Quick, come and look at the TV!$"
 
 @ Never called.
 PlayersHouse_1F_EventScript_AirLatiBroadcast::

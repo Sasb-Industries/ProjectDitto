@@ -324,8 +324,20 @@ SlateportCity_EventScript_Woman2::
 	end
 
 SlateportCity_EventScript_Sailor1::
+	specialvar VAR_RESULT, DittoBufferRoamingLatiColor
+	goto_if_eq VAR_RESULT, TRUE, SlateportCity_EventScript_Sailor1Lati
 	msgbox SlateportCity_Text_SeaIsSoWet, MSGBOX_NPC
 	end
+
+SlateportCity_EventScript_Sailor1Lati::
+	msgbox SlateportCity_Text_Sailor1SawLati, MSGBOX_NPC
+	end
+
+@ Project Ditto: NEW LINE for Sasha's review
+SlateportCity_Text_Sailor1SawLati:
+	.string "I saw it from the deck, plain as day.\p"
+	.string "Something {STR_VAR_1} skimmed the waves\n"
+	.string "and was gone before I could blink!$"
 
 SlateportCity_EventScript_Sailor2::
 	msgbox SlateportCity_Text_SinkOldBoats, MSGBOX_NPC

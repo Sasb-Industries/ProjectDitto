@@ -1,5 +1,10 @@
 AbandonedShip_CaptainsOffice_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, AbandonedShip_CaptainsOffice_OnTransition
 	.byte 0
+
+AbandonedShip_CaptainsOffice_OnTransition:
+	call DittoWish_EventScript_SetBell
+	end
 
 AbandonedShip_CaptainsOffice_EventScript_CaptSternAide::
 	lock

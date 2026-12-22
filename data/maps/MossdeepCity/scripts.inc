@@ -49,8 +49,20 @@ MossdeepCity_EventScript_Girl::
 	end
 
 MossdeepCity_EventScript_Woman::
+	specialvar VAR_RESULT, DittoBufferRoamingLatiColor
+	goto_if_eq VAR_RESULT, TRUE, MossdeepCity_EventScript_WomanLati
 	msgbox MossdeepCity_Text_SpecialSpaceCenterRock, MSGBOX_NPC
 	end
+
+MossdeepCity_EventScript_WomanLati::
+	msgbox MossdeepCity_Text_WomanSawLati, MSGBOX_NPC
+	end
+
+@ Project Ditto: NEW LINE for Sasha's review
+MossdeepCity_Text_WomanSawLati:
+	.string "A {STR_VAR_1} POKéMON flew by the\n"
+	.string "SPACE CENTER this morning.\p"
+	.string "Our radar could barely keep up with it.$"
 
 MossdeepCity_EventScript_WhiteRock::
 	msgbox MossdeepCity_Text_ItsAWhiteRock, MSGBOX_SIGN

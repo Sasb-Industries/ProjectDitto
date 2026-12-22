@@ -1,3 +1,59 @@
+
+@ Project Ditto: a MOONLIGHT spot (src/data/ditto_moonlight_spots.h).
+MtMoon_1F_EventScript_Moonstone::
+	goto DittoMoonlight_EventScript_Spot
+	end
+
+@ Project Ditto: Mt. Moon's MOONLIGHT tutor. Three lessons in all.
+MtMoon_1F_EventScript_MoonlightTutor::
+	lock
+	faceplayer
+	setvar VAR_0x8005, TUTOR_MOVE_MOONLIGHT
+	specialvar VAR_RESULT, DittoTutorLessonsLeft
+	goto_if_eq VAR_RESULT, 0, MtMoon_1F_EventScript_MoonlightTutor_Taught
+	msgbox MtMoon_1F_Text_MoonlightTeach, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, MtMoon_1F_EventScript_MoonlightTutor_Declined
+	setvar VAR_0x8005, TUTOR_MOVE_MOONLIGHT
+	call MoveTutor_EventScript_ConfirmLesson
+	goto_if_eq VAR_RESULT, NO, MtMoon_1F_EventScript_MoonlightTutor_Declined
+	msgbox MtMoon_1F_Text_MoonlightWhichMon, MSGBOX_DEFAULT
+	setvar VAR_0x8005, TUTOR_MOVE_MOONLIGHT
+	call MoveTutor_EventScript_OpenPartyMenu
+	goto_if_eq VAR_RESULT, 0, MtMoon_1F_EventScript_MoonlightTutor_Declined
+	setvar VAR_0x8005, TUTOR_MOVE_MOONLIGHT
+	special DittoTutorCountLesson
+MtMoon_1F_EventScript_MoonlightTutor_Taught::
+	msgbox MtMoon_1F_Text_MoonlightTaught, MSGBOX_DEFAULT
+	setvar VAR_0x8005, TUTOR_MOVE_MOONLIGHT
+	call MoveTutor_EventScript_SayIfSpent
+	release
+	end
+
+MtMoon_1F_EventScript_MoonlightTutor_Declined::
+	msgbox MtMoon_1F_Text_MoonlightDeclined, MSGBOX_DEFAULT
+	release
+	end
+
+@ Project Ditto: NEW LINE for Sasha's review (the four texts below)
+MtMoon_1F_Text_MoonlightTeach:
+	.string "I come here to watch the moon.\p"
+	.string "Some things only show themselves\n"
+	.string "in its light, you know.\p"
+	.string "Shall I teach your POKéMON\n"
+	.string "MOONLIGHT?$"
+
+MtMoon_1F_Text_MoonlightWhichMon:
+	.string "Which POKéMON should learn\n"
+	.string "MOONLIGHT?$"
+
+MtMoon_1F_Text_MoonlightTaught:
+	.string "Look for the pale stones after\n"
+	.string "dark. The moon will do the rest.$"
+
+MtMoon_1F_Text_MoonlightDeclined:
+	.string "The moon isn't going anywhere.\n"
+	.string "Come back any time.$"
+
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for MtMoon_1F, translated by tools/ditto/import_frlg_events.py.
 @ FireRed map scripts not ported (story state): MAP_SCRIPT_ON_TRANSITION MtMoon_1F_OnTransition

@@ -272,6 +272,10 @@ PokemonTower_7F_Text_MrFujiThankYouFollowMe:
 	.string "Follow me to my home, POKéMON\n"
 	.string "HOUSE, at the foot of this tower.$"
 
+@ Project Ditto: Jirachi's wishes (data/scripts/ditto_wishes.inc).
+PokemonTower_7F_DittoWishGrave::
+	goto DittoWish_EventScript_Grave
+
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for PokemonTower_7F, translated by tools/ditto/import_frlg_events.py.
 

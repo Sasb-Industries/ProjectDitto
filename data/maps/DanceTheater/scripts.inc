@@ -73,6 +73,10 @@ DanceTheater_Text_Elegant:
 	.string "I wish my POKéMON were as elegant as\n"
 	.string "the KIMONO GIRLS…$"
 
+@ Project Ditto: Jirachi's wishes (data/scripts/ditto_wishes.inc).
+DanceTheater_DittoWishKimono::
+	goto DittoWish_EventScript_Kimono
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for DanceTheater, translated by tools/ditto/import_crystal_events.py.
 

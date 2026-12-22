@@ -1,4 +1,5 @@
-@ Project Ditto: explains how trade evolutions work here (Sasha, 2026-12-21).
+@ Project Ditto: explains how trade evolutions (Sasha, 2026-12-21) and the old friendship
+@ evolutions (2026-12-22) work here.
 ViridianCity_PokemonCenter_1F_EventScript_EvolutionExplainer::
 	msgbox ViridianCity_PokemonCenter_1F_Text_EvolutionExplainer, MSGBOX_NPC
 	end
@@ -8,7 +9,11 @@ ViridianCity_PokemonCenter_1F_Text_EvolutionExplainer:
 	.string "No need to trade to evolve here!\n"
 	.string "Some POKéMON do it by level.\p"
 	.string "Others evolve when you use a certain\n"
-	.string "item on them, like a STONE.$"
+	.string "item on them, like a STONE.\p"
+	.string "Little PICHU and TOGEPI grow up by\n"
+	.string "level, too. So do GOLBAT and CHANSEY.\p"
+	.string "An EEVEE of LV. 30 becomes ESPEON in\n"
+	.string "the daytime, or UMBREON at night.$"
 
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for ViridianCity_PokemonCenter_1F, translated by tools/ditto/import_frlg_events.py.
