@@ -82,6 +82,11 @@ One row per task. "First pass" means merged without the lead changing the worker
 | JA9a | Sonnet, low | S3 | Suicune, Ho-Oh, Lugia | n/m | n/m | yes | a flag defined twice at the merge | merged |
 | JE1 | Sonnet, low | S3 | Johto playthrough parts 1–2 | n/m | n/m | yes | SILVER's name after the first battle | merged; the six areas and this together: 262/262 |
 | DX | Sonnet, low | S2 | Checker that all 386 are obtainable | 24 | n/m | yes | none | merged; found that the trade evolutions decided earlier were never built |
+| JA9b | Sonnet, low | S3 | GS Ball, Kurt, Celebi | 83 | n/m | yes | none | merged; 287/287 with the four below |
+| SV1 | Sonnet, low | S3 | Import all seven Sevii Islands (160 maps) | 56 | n/m | yes | none | merged; no new map sections needed; 12 minutes |
+| KX | Sonnet, low | S3 | Kanto extras: 9 trades, slots, 10 tutors, talkers | 78 | n/m | yes | none | merged; stopped at the Day-Care because it needed save space, as told |
+| TE | Sonnet, low | S2 | Trade evolutions without trading | 34 | n/m | yes | none | merged; measured the side effect on wild tables instead of deciding it |
+| LC | Sonnet, low | S3 | Badge level cap | 32 | n/m | yes | contest exemption and two Johto badge texts added at the merge; its tool did not know the hand-made party file | merged |
 
 Costs marked n/m were not measured (2026-12-20 onward, Johto: the lead is Fable 5.2).
 
