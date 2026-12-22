@@ -130,6 +130,17 @@
 #define FLAG_KANTO_VISITED_ROUTE4_POKECENTER    KANTO_STORY_FLAG(307)
 #define FLAG_KANTO_VISITED_ROUTE10_POKECENTER   KANTO_STORY_FLAG(308)
 
+// ---- Extras: in-game trades, tutors, Game Corner, small talkers (366-405) ----
+#define FLAG_KANTO_STORY_TRADE_MIMIEN                   KANTO_STORY_FLAG(366)  // FireRed's FLAG_DID_MIMIEN_TRADE
+#define FLAG_KANTO_STORY_TRADE_ZYNX                     KANTO_STORY_FLAG(367)  // FireRed's FLAG_DID_ZYNX_TRADE
+#define FLAG_KANTO_STORY_TRADE_MS_NIDO                  KANTO_STORY_FLAG(368)  // FireRed's FLAG_DID_MS_NIDO_TRADE
+#define FLAG_KANTO_STORY_TRADE_CHDING                   KANTO_STORY_FLAG(369)  // FireRed's FLAG_DID_CHDING_TRADE
+#define FLAG_KANTO_STORY_TRADE_NINA                     KANTO_STORY_FLAG(370)  // FireRed's FLAG_DID_NINA_TRADE
+#define FLAG_KANTO_STORY_TRADE_MARC                     KANTO_STORY_FLAG(371)  // FireRed's FLAG_DID_MARC_TRADE
+#define FLAG_KANTO_STORY_TRADE_ESPHERE                  KANTO_STORY_FLAG(372)  // FireRed's FLAG_DID_ESPHERE_TRADE
+#define FLAG_KANTO_STORY_TRADE_TANGENY                  KANTO_STORY_FLAG(373)  // FireRed's FLAG_DID_TANGENY_TRADE
+#define FLAG_KANTO_STORY_TRADE_SEELOR                   KANTO_STORY_FLAG(374)  // FireRed's FLAG_DID_SEELOR_TRADE
+
 // Saved vars, from the 64 at DITTO_VARS_START. Kanto's hand scripts own the first 32.
 // ---- Shared (0-3) ----
 #define VAR_KANTO_STARTER                       (DITTO_VARS_START + 0)  // 0 none, 1 Bulbasaur, 2 Squirtle, 3 Charmander
