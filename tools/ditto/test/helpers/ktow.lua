@@ -20,7 +20,7 @@ local ktowFloors = {
 function ktowStart()
     newgame()
     setflag(C.FLAG_SYS_POKEMON_GET)
-    givemon(C.SPECIES_RAYQUAZA, 100, C.MOVE_DRAGON_CLAW, C.MOVE_EARTHQUAKE)
+    givemon(C.SPECIES_RAYQUAZA, 100, C.MOVE_DRAGON_CLAW, C.MOVE_EARTHQUAKE, C.MOVE_AERIAL_ACE, C.MOVE_CRUNCH)
     givemon(C.SPECIES_MEWTWO, 100, C.MOVE_PSYCHIC)
     givemon(C.SPECIES_KYOGRE, 100, C.MOVE_SURF, C.MOVE_ICE_BEAM)
     givemon(C.SPECIES_GROUDON, 100, C.MOVE_EARTHQUAKE, C.MOVE_ROCK_SLIDE)
@@ -38,15 +38,37 @@ function ktowAdvance(limit)
     end
 end
 
+local function ktowMenuUp()
+    local f = sym("Task_HandleMultichoiceInput") | 1
+    for i = 0, 15 do
+        local t = sym("gTasks") + i * 40
+        if emu:read8(t + 4) == 1 and emu:read32(t) == f then return true end
+    end
+    return false
+end
+
+-- Presses A through the text until a list is on screen.
+local function ktowToMenu()
+    for _ = 1, 20 do
+        for _ = 1, 20 do
+            wait(10)
+            if ktowMenuUp() then wait(20); return true end
+        end
+        hold(KEY.A, 4)
+    end
+    return false
+end
+
 -- From the lobby's door, up to the counter and into a challenge (0 SINGLE, 1 DOUBLE, ...).
 function ktowEnter(mode)
     warp(C.MAP_TRAINER_TOWER_LOBBY, 9, 9)
     walk(KEY.UP, 2)
     wait(60)
     shot("ktow_counter")
-    -- two messages, then YES / NO / INFO
-    for _ = 1, 3 do wait(150); hold(KEY.A, 4) end
-    wait(90)
+    expect(ktowToMenu(), "the YES / NO / INFO list")
+    hold(KEY.A, 4)
+    for _ = 1, 60 do wait(2); if not ktowMenuUp() then break end end
+    expect(ktowToMenu(), "the list of challenges")
     shot("ktow_mode_menu")
     for _ = 1, mode do press(KEY.DOWN, 1, 12) end
     hold(KEY.A, 4)
@@ -61,7 +83,7 @@ end
 -- Fights until the script lets go of the player. A takes move and target; with no damage for a
 -- while the other move is tried.
 function ktowFight(limit)
-    for _ = 1, (limit or 1200) do
+    for i = 1, (limit or 1200) do
         if not ktrInBattle() and hascontrol() then return true end
         -- the next Pokemon after a faint: move down the party until one is taken
         -- (in a double battle slot 2 is the partner already out)
@@ -74,6 +96,8 @@ function ktowFight(limit)
             end
         end
         if ktrInBattle() then emu:write16(sym("gDisableStructs") + 4, 0) end
+        -- a move out of PP would be picked for ever: move the cursor now and then
+        if ktrInBattle() and i % 60 == 0 then press(i % 120 == 0 and KEY.DOWN or KEY.RIGHT, 1, 4) end
         hold(KEY.A, 4); wait(16)
     end
     ktowStuck = (ktowStuck or 0) + 1
@@ -104,3 +128,44 @@ function ktowStairs()
 end
 
 function ktowFloor(n) return ktowFloors[n] end
+
+-- A real save from the START menu, a reset and CONTINUE.
+function ktowSaveContinue()
+    local counter = emu:read32(sym("gSaveCounter"))
+    hold(KEY.START, 4); wait(40)
+    local list, n = sym("sCurrentStartMenuActions"), emu:read8(sym("sNumStartMenuActions"))
+    local cur, want = emu:read8(sym("sStartMenuCursorPos")), nil
+    for i = 0, n - 1 do if emu:read8(list + i) == 5 then want = i end end -- MENU_ACTION_SAVE
+    expect(want ~= nil, "SAVE is in the START menu")
+    press(KEY.DOWN, (want - cur) % n)
+    hold(KEY.A, 4)
+    for _ = 1, 30 do
+        wait(100)
+        if emu:read32(sym("gSaveCounter")) ~= counter then break end
+        press(KEY.UP, 1, 8); hold(KEY.A, 4)
+    end
+    expect(emu:read32(sym("gSaveCounter")) ~= counter, "the game saved")
+    wait(240)
+    for _ = 1, 12 do
+        if hascontrol() then break end
+        hold(KEY.B, 4); wait(60)
+    end
+    wait(120)
+    emu:write32(SYM.gDittoTest, 0); emu:write16(SYM.gDittoTest + 4, 0)
+    emu:reset(); wait(60)
+    local function cb2() return emu:read32(sym("gMain") + 4) & ~1 end
+    for _ = 1, 40 do
+        if cb2() == (sym("CB2_MainMenu") & ~1) then break end
+        hold(KEY.START, 4); wait(40)
+    end
+    wait(90); hold(KEY.A, 4)
+    for _ = 1, 90 do
+        wait(10)
+        if cb2() == (sym("CB2_Overworld") & ~1) then break end
+    end
+    for _ = 1, 120 do if hascontrol() then break end; wait(10) end
+    wait(30)
+end
+
+function ktowHP(i) return emu:read16(sym("gPlayerParty") + i * 100 + 0x56) end
+function ktowMaxHP(i) return emu:read16(sym("gPlayerParty") + i * 100 + 0x58) end

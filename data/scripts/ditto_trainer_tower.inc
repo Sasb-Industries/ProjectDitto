@@ -554,6 +554,7 @@ TrainerTower_Roof_Text_BetterTime:
 	.string "I'm counting on you.\p"
 	.string "Until then, farewell…$"
 
+@ Project Ditto: NEW LINE for Sasha's review
 DittoTower_Text_ObtainedPrize:
 	.string "{PLAYER} obtained the\n"
 	.string "{STR_VAR_2}!$"

@@ -50,6 +50,7 @@ SPECIAL_SIGNALS = {
     'RockSmashWildEncounter', 'ShowScrollableMultichoice', 'ChoosePartyMon', 'BattleSetup_StartLegendaryBattle',
     'NameKantoRival', 'DittoStartUnownPuzzle', 'DittoShowUnownWord', 'ChangePokemonNickname',
     'ChooseSendDaycareMon',
+    'DittoTrainerTower',  # its battle function starts a battle that resumes the script
     'EggHatch',  # resumes through FieldCB_ContinueScriptHandleMusic
 }
 # Specials that leave the game for good (the credits), like a warp.
