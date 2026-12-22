@@ -17,7 +17,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
 OUT = REPO / "src/data/ditto_level_cap.h"
-CAP_MARGIN = 10
+CAP_MARGIN = 15
 NO_CAP = 100
 
 # A step whose team is not at the route's levels yet can be given its planned level here.

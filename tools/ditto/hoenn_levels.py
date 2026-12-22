@@ -43,8 +43,8 @@ BOSS_SPREAD = 4
 
 # stage: (wild band), (ordinary trainers' band), the stage's gym ace (None: no gym). In story order.
 STAGES = {
-    "fortree":      ((82, 83), (82, 83), 84),
-    "mt_pyre":      ((82, 84), (82, 84), None),
+    "fortree":      ((78, 79), (78, 79), 80),
+    "mt_pyre":      ((78, 80), (78, 80), None),
     "lilycove":     ((82, 84), (83, 85), None),
     "mossdeep":     ((83, 85), (84, 86), 86),
     "seafloor":     ((84, 86), (85, 87), 88),
@@ -91,19 +91,19 @@ BOSS_CAPS = {"STEVEN": 95}
 
 # Bosses: trainer -> (stage, level of the strongest Pokemon). Emerald's team, raised.
 BOSSES = {
-    "WINONA_1": ("fortree", 84),
+    "WINONA_1": ("fortree", 80),
     "TATE_AND_LIZA_1": ("mossdeep", 86),
     "JUAN_1": ("seafloor", 88),
     "SIDNEY": ("league", 87), "PHOEBE": ("league", 88), "GLACIA": ("league", 88), "DRAKE": ("league", 89),
     "WALLACE": ("league", 90),
-    "SHELLY_WEATHER_INSTITUTE": ("fortree", 84),
-    "TABITHA_MAGMA_HIDEOUT": ("mt_pyre", 84), "MAXIE_MAGMA_HIDEOUT": ("mt_pyre", 85),
+    "SHELLY_WEATHER_INSTITUTE": ("fortree", 80),
+    "TABITHA_MAGMA_HIDEOUT": ("mt_pyre", 80), "MAXIE_MAGMA_HIDEOUT": ("mt_pyre", 81),
     "MATT": ("lilycove", 85),
     "TABITHA_MOSSDEEP": ("mossdeep", 85), "MAXIE_MOSSDEEP": ("mossdeep", 87),
     "SHELLY_SEAFLOOR_CAVERN": ("seafloor", 87), "ARCHIE": ("seafloor", 88),
     "WALLY_VR_1": ("victory_road", 89),
     "STEVEN": ("postgame", 95),
-    **{f"{r}_ROUTE_119_{s}": ("fortree", 84) for r in ("BRENDAN", "MAY") for s in ("TREECKO", "TORCHIC", "MUDKIP")},
+    **{f"{r}_ROUTE_119_{s}": ("fortree", 80) for r in ("BRENDAN", "MAY") for s in ("TREECKO", "TORCHIC", "MUDKIP")},
     **{f"{r}_LILYCOVE_{s}": ("lilycove", 85) for r in ("BRENDAN", "MAY") for s in ("TREECKO", "TORCHIC", "MUDKIP")},
 }
 # Rematch teams outside gRematchTable: variant -> (base, rematches above it)
@@ -113,6 +113,11 @@ STEVEN_PARTNER_LEVELS = [85, 86, 87]     # Metang, Skarmory, Aggron at the Space
 NEVER_WILD = ("BattlePyramid", "AlteringCave")
 # The Trick House's first four puzzles open with badges 1 to 5, on the first leg.
 EARLY_PUZZLES = tuple(f"Route110_TrickHousePuzzle{i}" for i in range(1, 6))
+
+
+def floor_of(stage):
+    """The lowest level a late trainer's Pokemon is given in a stage."""
+    return 78 if stage in ("fortree", "mt_pyre") else 82
 
 
 def die(msg):
@@ -257,11 +262,11 @@ def plan_parties(dex, snapshot, current):
     for t, stage in late.items():
         orig = original(t)
         if t in BOSSES:
-            top, spread, boss, floor = BOSSES[t][1], BOSS_SPREAD, True, 82
+            top, spread, boss, floor = BOSSES[t][1], BOSS_SPREAD, True, floor_of(stage)
         else:
             old = max(m["lvl"] for m in orig)
             _, top = kanto_levels.scale_range(old, old, *spans[stage], *STAGES[stage][1])
-            spread, boss, floor = MAX_SPREAD, False, 82
+            spread, boss, floor = MAX_SPREAD, False, floor_of(stage)
         result[party_of[t]] = build_party(dex, orig, top, spread, boss, floor, where.get(t), BOSS_CAPS.get(t, CAP))
         tops[t] = top
 
@@ -276,7 +281,7 @@ def plan_parties(dex, snapshot, current):
             continue
         top = min(CAP, tops[base] + i)
         boss = base in BOSSES
-        result[party_of[v]] = build_party(dex, original(v), top, BOSS_SPREAD if boss else MAX_SPREAD, boss, 82,
+        result[party_of[v]] = build_party(dex, original(v), top, BOSS_SPREAD if boss else MAX_SPREAD, boss, floor_of(late[base]),
                                           where.get(base))
         tops[v] = top
     return result, tops, late

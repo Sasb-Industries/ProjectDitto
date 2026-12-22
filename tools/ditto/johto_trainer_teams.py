@@ -53,6 +53,8 @@ BOSSES = {
     # ---------------------------------------------------------------- the rival, first four fights
     # (three starter variants each; one under the stage's best ordinary trainer plus one)
     **{f"RIVAL1_{n}_{s}": dict(_RIVAL) for n in (1, 2, 3, 4) for s in ("CHIKORITA", "CYNDAQUIL", "TOTODILE")},
+    # The Goldenrod Underground fight comes during the takeover, so it sits in that band.
+    **{f"RIVAL1_4_{s}": dict(_RIVAL, base=("fixed", 69), shift=0) for s in ("CHIKORITA", "CYNDAQUIL", "TOTODILE")},
     # ---------------------------------------------------------------- Mt. Silver
     # verbatim: no evolution (his PIKACHU stays one) and no move swaps.
     "RED1": dict(base=("fixed", 100), ai=BEST_AI, bag=["FULL_RESTORE", "FULL_RESTORE"], verbatim=True),
