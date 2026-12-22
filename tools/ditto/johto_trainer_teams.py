@@ -19,6 +19,7 @@ Each entry is keyed by Crystal's trainer constant (FALKNER1, RIVAL1_1_CHIKORITA.
     stage  overrides the stage of the map that uses the trainer (default: that map's stage).
     ai     Emerald AI flags, from Crystal's class attributes. bag: items the trainer can use.
     iv     0-255 (default: Crystal's class DVs, converted).
+    verbatim  keep Crystal's species (no level evolution) and moves (no outgrown-move swaps).
 The importer checks every move is legal for its species in Gen 3 (otherwise the Pokemon uses its
 default level-up moves) and that each species could exist at its level.
 
@@ -53,5 +54,6 @@ BOSSES = {
     # (three starter variants each; one under the stage's best ordinary trainer plus one)
     **{f"RIVAL1_{n}_{s}": dict(_RIVAL) for n in (1, 2, 3, 4) for s in ("CHIKORITA", "CYNDAQUIL", "TOTODILE")},
     # ---------------------------------------------------------------- Mt. Silver
-    "RED1": dict(base=("fixed", 100), ai=BEST_AI, bag=["FULL_RESTORE", "FULL_RESTORE"]),
+    # verbatim: no evolution (his PIKACHU stays one) and no move swaps.
+    "RED1": dict(base=("fixed", 100), ai=BEST_AI, bag=["FULL_RESTORE", "FULL_RESTORE"], verbatim=True),
 }
