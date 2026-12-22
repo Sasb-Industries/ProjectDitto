@@ -79,8 +79,7 @@ STAGE_MAPS = {
 # story only brings out then. Their map's wild table stays early.
 EARLY_MAP_TRAINERS = {
     "mt_pyre": ["WENDY", "BRAXTON", "CAMERON_1", "JACKI_1", "KINDRA", "JONAS", "KAYLEY", "ED", "FERNANDO_1",
-                "ALBERTO", "FREDRICK",                                   # eastern Route 123
-                "GRUNT_JAGGED_PASS"],                                    # the hideout's guard
+                "ALBERTO", "FREDRICK"],                                  # eastern Route 123
     "east_sea": ["JACK", "LAUREL", "AARON", "ALEX", "HITOSHI", "MARLEY", "KELVIN", "REYNA", "HUDSON"],  # Route 134
 }
 

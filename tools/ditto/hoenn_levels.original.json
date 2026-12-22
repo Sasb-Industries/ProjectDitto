@@ -1734,18 +1734,6 @@
     "species": "SPECIES_CARVANHA"
    }
   ],
-  "sParty_GruntJaggedPass": [
-   {
-    "lvl": 22,
-    "moves": null,
-    "species": "SPECIES_POOCHYENA"
-   },
-   {
-    "lvl": 22,
-    "moves": null,
-    "species": "SPECIES_NUMEL"
-   }
-  ],
   "sParty_GruntMagmaHideout1": [
    {
     "lvl": 29,

@@ -64,3 +64,5 @@ function khrTalk(nx, ny, cond)
     end
     return cond()
 end
+
+function khrShot(name) wait(60); shot("khr_" .. name) end
