@@ -64,7 +64,7 @@ One Game Boy Advance game on the Emerald engine covering Hoenn, Kanto, the Sevii
 | Levels | Fixed per area, set along the story route. Early areas stay easy when revisited; late areas are hard if reached early, which acts as a soft wall. No runtime scaling. |
 | Plots | Keep each region's storyline. Change them only where needed for one region to lead into the next, and keep those changes small, but a game that flows well comes first. |
 | Sevii Islands | In 1.0, all seven, working as in FireRed: islands 1–3 after Cinnabar, 4–7 after Indigo. Extra Pokémon can be hidden there. |
-| Art | Each region keeps its own look: Hoenn in Emerald's tiles, Kanto and Sevii in FireRed and LeafGreen's, Johto in Crystal's Game Boy Color tiles. Nothing is converted (decided 2026-12-21); this replaces the earlier plan of everything in Emerald's tiles. Sasha will judge Johto's look again after playing it. |
+| Art | Each region keeps its own look: Hoenn in Emerald's tiles, Kanto and Sevii in FireRed and LeafGreen's, Johto in Crystal's Game Boy Color tiles. Nothing is converted (decided 2026-12-21; Johto's look is being reconsidered since 2026-12-22, question 60); this replaces the earlier plan of everything in Emerald's tiles. Sasha will judge Johto's look again after playing it. |
 | Kanto and Sevii maps | Ported 1:1 from `pret/pokefirered`. They keep FireRed's tilesets. The player character keeps the Emerald look. |
 | Johto maps | Converted 1:1 from `pret/pokecrystal` by `tools/ditto/import_crystal.py`. They keep Crystal's own tiles. |
 | Completeness | All 386 obtainable in one solo playthrough. Trade evolutions become item or level evolutions. All nine starters, both fossils of each pair and the event-only mythicals are obtainable in-game. |
@@ -136,6 +136,13 @@ One Game Boy Advance game on the Emerald engine covering Hoenn, Kanto, the Sevii
 | SILVER's egg, Birch's last starter | The egg is handed over in the Dragon's Den (Tuesdays, Thursdays); Birch's last starter is level 5. (decided 2026-12-21) |
 | The second Mt. Moon fossil | Pewter's museum scientist gives it after Indigo. (decided 2026-12-21) |
 | Moon and Sun Stones | Sold in Celadon's evolution shop, 2100 each. (decided 2026-12-21) |
+| Levels: who they suit | A player raising six Pokémon; hard but fair. Sasha leaves the level tuning to the team. SILVER in Goldenrod Underground goes to 69, Brock and Misty 3 lower, the Kanto return and Indigo 4 lower, Hoenn's return starts 4 lower. The obedience limit is 15 above the next leader; it exists only to stop heavy grinding. (decided 2026-12-22) |
+| Red | He is the last fight of the game: all six at level 100, with held items and stronger moves. (decided 2026-12-22) |
+| After the credits | The Fast Ship sails between Olivine and Vermilion, and Johto's Battle Tower leads to Emerald's. Trainer Tower and Navel Rock wait, and must be brought up with Sasha again. (decided 2026-12-22) |
+| The Hoenn rival's last battle | In Victory Road's last room, after Wally's second fight. (decided 2026-12-22) |
+| Deoxys and the second Lati, if defeated | They return after winning the Hoenn League, as in Emerald. (decided 2026-12-22) |
+| Latios and Latias | As early in the story as makes sense, not after the credits as Emerald does. (decided 2026-12-22; the exact moment and level are question 42) |
+| Articuno's ledge | The bare 2x1 landing goes; the climbing spot must be visible on the cliff. (decided 2026-12-22) |
 | Kurt's balls | Their looks are approved. (decided 2026-12-21) |
 | Teaching the new evolutions | One character in an early Kanto Pokémon Center explains them. (decided 2026-12-21) |
 | Route 5 Day-Care | Takes in a Pokémon, as in FireRed (about 140 bytes of save space). (decided 2026-12-21) |
