@@ -48,14 +48,13 @@ EXCLUDED_LABELS = re.compile(r"LittlerootTown_EventScript_(KantoSailor$|Tester)"
 EXCLUDED_FILES = {"data/scripts/cable_club.inc"}  # link play only
 # HAND: ticket-only maps. The tickets came from Mystery Gift / link events, which are cut.
 TICKET_MAPS = {"MAP_NAVEL_ROCK": "MysticTicket", "MAP_BIRTH_ISLAND": "AuroraTicket",
-               "MAP_FARAWAY_ISLAND": "Old Sea Map", "MAP_SOUTHERN_ISLAND": "Eon Ticket"}
+               "MAP_FARAWAY_ISLAND": "Old Sea Map", "MAP_SOUTHERN_ISLAND": "Eon Ticket"}  # the ditto route there is added at the roamer
 # HAND: ways C code moves the player that no map or script records.
 C_WARPS = {"MAP_ROUTE105": ["MAP_UNDERWATER_MARINE_CAVE"]}  # abnormal weather (src/field_specials.c)
 # HAND: exclusive one-of-several choices. Each option is one (map folder, species) or item.
 # The Hoenn, Kanto and Johto starter options are read from the data below.
 ITEM_CHOICES = {"Mt. Moon fossil": ["ITEM_DOME_FOSSIL", "ITEM_HELIX_FOSSIL"]}
-GIFT_CHOICE_MAPS = {"ElmsLab": "New Bark starter (Elm)", "PalletTown_ProfessorOaksLab": "Kanto starter (Oak)",
-                    "LittlerootTown_ProfessorBirchsLab": "Birch's Johto starter (needs the Hoenn Dex)"}
+GIFT_CHOICE_MAPS = {"ElmsLab": "New Bark starter (Elm)", "PalletTown_ProfessorOaksLab": "Kanto starter (Oak)"}
 # HAND: prize counters can be used again and again.
 REPEATABLE_GIFT_MAPS = {"GoldenrodGameCorner", "CeladonCity_GameCorner_PrizeRoom"}
 # HAND: fossil item -> revived species (checked against a givemon in the named lab map).
@@ -212,7 +211,7 @@ class Maps:
             except KeyError:
                 continue
             if mod is kanto_levels:
-                # Islands 1-3 are the trip after Blaine; 4-7 need the Indigo league cleared (ditto_seagallop.inc)
+                # Islands 1-3 are the trip after Blaine; 4-7 (and the Ruby Path) come after Indigo (ditto_seagallop.inc)
                 if stage == "sevii_4567":
                     return 4
                 return 4 if stage in ("return_road", "viridian_gym", "indigo", "cerulean_cave") else 2
@@ -360,7 +359,11 @@ class Data:
                         self.add(sp, "starter", mid, "5", choice="Hoenn starter")
                 elif cmd == "special" and args[0] == "InitRoamer" and once("roam"):
                     for sp in roamers:
-                        self.add(sp, "roamer (colour chosen)", mid, "40", choice="Latias or Latios")
+                        self.add(sp, "roamer (colour chosen)", mid, "90", choice="Latias or Latios")
+                    if "MAP_SOUTHERN_ISLAND" in read("data/scripts/ditto_mythicals.inc"):
+                        # whichever one roams, the lookout on Route 115 leads to the other
+                        for sp in roamers:
+                            self.add(sp, "static battle (the one that does not roam)", "MAP_ROUTE115", "90")
                 elif cmd == "special" and args[0] == "GiveEggFromDaycare":
                     leg = self.maps.leg(mid)
                     self.daycare_leg = min(leg, self.daycare_leg or leg)
@@ -754,8 +757,9 @@ def self_check(r):
     check("Ditto obtainable", st["DITTO"] == "obtainable")
     check("Lapras gift in Silph Co 7F", has("LAPRAS", "gift", "SilphCo_7F"))
     check("Sudowoodo static", any(s.species == "SUDOWOODO" and s.kind == "static battle" for s in r.d.sources))
-    check("Hoenn starters are a choice", all(s.choice for s in r.d.sources if s.kind == "starter") and st["TREECKO"] != "obtainable")
-    check("Treecko decided", st["TREECKO"] == "decided")
+    check("Hoenn's first starter is a choice", all(s.choice for s in r.d.sources if s.kind == "starter"))
+    check("all nine starters obtainable", all(st[x] == "obtainable" for x in ("BULBASAUR", "CHARMANDER", "SQUIRTLE",
+          "CHIKORITA", "CYNDAQUIL", "TOTODILE", "TREECKO", "TORCHIC", "MUDKIP")))
     check("Dome/Helix from Mt Moon is a choice", st["OMANYTE"] == "decided" and st["KABUTO"] == "decided")
     check("Aerodactyl from Old Amber", st["AERODACTYL"] == "obtainable")
     check("Alakazam evolves by level", st["ALAKAZAM"] == "obtainable")
@@ -774,7 +778,7 @@ def self_check(r):
     check("Murkrow in the Lost Cave", has("MURKROW", "wild", "FiveIsland_LostCave_Room1"))
     check("Regirock static", st["REGIROCK"] == "obtainable")
     check("Kyogre and Rayquaza static", st["KYOGRE"] == st["RAYQUAZA"] == "obtainable")
-    check("Latias only through the colour choice", "LATIAS" in r.all.best and st["LATIAS"] != "obtainable")
+    check("both Lati obtainable", st["LATIAS"] == st["LATIOS"] == "obtainable")
     check("Route tester gives nothing", not any(s.mid == "MAP_LITTLEROOT_TOWN" and s.kind == "gift" for s in r.d.sources))
     check("Ghost Marowak is not a source", not any(s.species == "MAROWAK" and s.kind == "static battle" for s in r.d.sources))
     check("Pichu from breeding or Odd Egg", "PICHU" in r.all.best)
@@ -782,7 +786,7 @@ def self_check(r):
     check("Arcanine obtainable", st["ARCANINE"] == "obtainable")
     check("Kyogre's sea cave reached", "MAP_UNDERWATER_MARINE_CAVE" in r.d.maps.reach)
     check("Hoenn's Safari Zone is not Kanto's", r.d.maps.leg("MAP_SAFARI_ZONE_NORTHEAST") == 6)
-    check("Surskit, Roselia, Meditite have no source", all(st[x] == "missing" for x in ("SURSKIT", "ROSELIA", "MEDITITE")))
+    check("Surskit, Roselia, Meditite have wild spots", all(st[x] == "obtainable" for x in ("SURSKIT", "ROSELIA", "MEDITITE")))
     check("Day-Care works", r.d.daycare_leg == 1)
     for f in fails:
         print("FAIL:", f)

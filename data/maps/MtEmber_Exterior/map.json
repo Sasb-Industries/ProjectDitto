@@ -321,7 +321,35 @@
       "dest_warp_id": "0"
     }
   ],
-  "coord_events": [],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 37,
+      "y": 43,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "0",
+      "script": "MtEmber_Exterior_EventScript_RocketPasswordScene"
+    },
+    {
+      "type": "trigger",
+      "x": 38,
+      "y": 43,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "0",
+      "script": "MtEmber_Exterior_EventScript_RocketPasswordScene"
+    },
+    {
+      "type": "trigger",
+      "x": 39,
+      "y": 43,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "0",
+      "script": "MtEmber_Exterior_EventScript_RocketPasswordScene"
+    }
+  ],
   "bg_events": [
     {
       "type": "hidden_item",

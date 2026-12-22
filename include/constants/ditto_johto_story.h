@@ -337,7 +337,20 @@
 // Set when KURT takes the BALL; ClearDailyFlags clears it when the in-game day changes (no save space).
 #define FLAG_DITTO_KURT_CHECKING_GS_BALL         FLAG_UNUSED_0x953
 
+// ---- Starters (flags 381-395) ----
+#define FLAG_JOHTO_STORY_GOT_RIVAL_EGG           JOHTO_STORY_FLAG(381) // SILVER's starter EGG, in the Dragon's Den
+
+// Hoenn's starters use this slice too (Birch's lab, after the Hoenn league).
+#define FLAG_JOHTO_STORY_HOENN_RIVAL_EGG         JOHTO_STORY_FLAG(382) // May's or Brendan's starter EGG
+#define FLAG_JOHTO_STORY_HOENN_THIRD_STARTER     JOHTO_STORY_FLAG(383) // Birch's last starter
+
 // ---- Postgame, reserved (flags 396-440) ----
+// Sevii Islands, Celio's Ruby and Sapphire (421-440; the Kanto story block is full). The RUBY itself is
+// FLAG_KANTO_HIDE_RUBY.
+#define FLAG_DITTO_RUBY_ASKED           JOHTO_STORY_FLAG(421) // CELIO asked for the gemstone (after INDIGO)
+#define FLAG_DITTO_MT_EMBER_PASSWORD    JOHTO_STORY_FLAG(422) // the Rockets on Mt. Ember were overheard
+#define FLAG_DITTO_SEVII_4567_OPEN      JOHTO_STORY_FLAG(423) // RUBY handed over: the ferry goes to Islands 4-7
+#define FLAG_DITTO_SAPPHIRE_DELIVERED   JOHTO_STORY_FLAG(424) // the quest is over
 // Deoxys: Mossdeep's Space Center has read the signal; the sea beyond Seven Island lets the player through.
 #define FLAG_DITTO_DEOXYS_SIGNAL                 JOHTO_STORY_FLAG(396)
 

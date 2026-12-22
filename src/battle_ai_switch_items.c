@@ -2,21 +2,288 @@
 #include "battle.h"
 #include "battle_anim.h"
 #include "battle_controllers.h"
+#include "battle_ai_script_commands.h"
 #include "battle_main.h"
+#include "battle_setup.h"
+#include "battle_util.h"
 #include "berry.h"
 #include "data.h"
 #include "pokemon.h"
 #include "random.h"
 #include "util.h"
 #include "constants/abilities.h"
+#include "constants/battle_ai.h"
+#include "constants/battle_move_effects.h"
+#include "constants/trainers.h"
 #include "constants/item_effects.h"
 #include "constants/items.h"
 #include "constants/moves.h"
+
+#define BATTLE_HISTORY ((struct BattleHistory *)(gBattleResources->battleHistory))
 
 // this file's functions
 static bool8 HasSuperEffectiveMoveAgainstOpponents(bool8 noRng);
 static bool8 FindMonWithFlagsAndSuperEffective(u8 flags, u8 moduloPercent);
 static bool8 ShouldUseItem(void);
+static bool8 AreStatsRaised(void);
+static void ModulateByTypeEffectiveness(u8 atkType, u8 defType1, u8 defType2, u8 *var);
+
+// Project Ditto: at most this many knock-out or dead-end switches in one battle.
+#define MAX_SMART_SWITCHES 3
+
+static bool8 SwitchedRecently(void)
+{
+    u8 turn = BATTLE_HISTORY->lastSwitchTurn;
+
+    return turn != 0 && gBattleResults.battleTurnCounter + 1 < turn + 2;
+}
+
+// A party Pokemon as it would stand on the field after switching in.
+static void PartyMonToBattleMon(struct Pokemon *mon, struct BattlePokemon *dst)
+{
+    s32 i;
+
+    dst->species = GetMonData(mon, MON_DATA_SPECIES);
+    dst->attack = GetMonData(mon, MON_DATA_ATK);
+    dst->defense = GetMonData(mon, MON_DATA_DEF);
+    dst->speed = GetMonData(mon, MON_DATA_SPEED);
+    dst->spAttack = GetMonData(mon, MON_DATA_SPATK);
+    dst->spDefense = GetMonData(mon, MON_DATA_SPDEF);
+    dst->hp = GetMonData(mon, MON_DATA_HP);
+    dst->maxHP = GetMonData(mon, MON_DATA_MAX_HP);
+    dst->level = GetMonData(mon, MON_DATA_LEVEL);
+    dst->friendship = GetMonData(mon, MON_DATA_FRIENDSHIP);
+    dst->item = GetMonData(mon, MON_DATA_HELD_ITEM);
+    dst->personality = GetMonData(mon, MON_DATA_PERSONALITY);
+    dst->status1 = GetMonData(mon, MON_DATA_STATUS);
+    dst->status2 = 0;
+    dst->types[0] = gSpeciesInfo[dst->species].types[0];
+    dst->types[1] = gSpeciesInfo[dst->species].types[1];
+    dst->ability = GetAbilityBySpecies(dst->species, GetMonData(mon, MON_DATA_ABILITY_NUM));
+    for (i = 0; i < NUM_BATTLE_STATS; i++)
+        dst->statStages[i] = DEFAULT_STAT_STAGE;
+    for (i = 0; i < MAX_MON_MOVES; i++)
+    {
+        dst->moves[i] = GetMonData(mon, MON_DATA_MOVE1 + i);
+        dst->pp[i] = GetMonData(mon, MON_DATA_PP1 + i);
+    }
+}
+
+// Type chart and immunity abilities for a move against a defender, in fortieths (40 = neutral).
+static u8 TypeMultiplier(u16 move, const struct BattlePokemon *def)
+{
+    u8 type = gBattleMoves[move].type;
+    u8 mult = 40;
+
+    if ((type == TYPE_GROUND && def->ability == ABILITY_LEVITATE)
+     || (type == TYPE_FIRE && def->ability == ABILITY_FLASH_FIRE)
+     || (type == TYPE_WATER && def->ability == ABILITY_WATER_ABSORB)
+     || (type == TYPE_ELECTRIC && def->ability == ABILITY_VOLT_ABSORB))
+        return 0;
+    ModulateByTypeEffectiveness(type, def->types[0], def->types[1], &mult);
+    if (def->ability == ABILITY_WONDER_GUARD && mult <= 40)
+        return 0;
+    return mult;
+}
+
+// Full-roll damage of one move, without a critical hit. Fixed-damage moves count as 0.
+static s32 EstimateDamage(struct BattlePokemon *atk, struct BattlePokemon *def, u16 move, u8 atkId, u8 defId)
+{
+    s32 damage;
+    u16 savedMove = gCurrentMove;
+
+    if (move == MOVE_NONE || move >= MOVES_COUNT || gBattleMoves[move].power <= 1)
+        return 0;
+    gCurrentMove = move; // CalculateBaseDamage reads it for Explosion and Solar Beam
+    gBattleStruct->dynamicMoveType = 0;
+    damage = CalculateBaseDamage(atk, def, move, gSideStatuses[GET_BATTLER_SIDE(defId)], 0, 0, atkId, defId);
+    gCurrentMove = savedMove;
+    if (atk->types[0] == gBattleMoves[move].type || atk->types[1] == gBattleMoves[move].type)
+        damage = damage * 15 / 10;
+    return damage * TypeMultiplier(move, def) / 40;
+}
+
+static s32 BestDamage(struct BattlePokemon *atk, struct BattlePokemon *def, u8 atkId, u8 defId)
+{
+    s32 i, damage, best = 0;
+
+    for (i = 0; i < MAX_MON_MOVES; i++)
+    {
+        if (atk->pp[i] == 0)
+            continue;
+        damage = EstimateDamage(atk, def, atk->moves[i], atkId, defId);
+        if (damage > best)
+            best = damage;
+    }
+    return best;
+}
+
+// The i'th move the opponent has been seen to use (MOVE_NONE past the end). Only what has
+// been shown in this battle: the AI does not read the opposing moveset or the chosen move.
+static u16 KnownMove(u8 battler, s32 i)
+{
+    u16 move = (i < MAX_MON_MOVES) ? BATTLE_HISTORY->usedMoves[battler].moves[i] : gLastMoves[battler];
+
+    if (move >= MOVES_COUNT)
+        return MOVE_NONE;
+    return move;
+}
+
+static s32 WorstKnownDamage(struct BattlePokemon *def, u8 opp, u8 defId)
+{
+    s32 i, damage, worst = 0;
+
+    for (i = 0; i <= MAX_MON_MOVES; i++)
+    {
+        damage = EstimateDamage(&gBattleMons[opp], def, KnownMove(opp, i), opp, defId);
+        if (damage > worst)
+            worst = damage;
+    }
+    return worst;
+}
+
+static bool8 IsWeakToTypes(const struct BattlePokemon *mon, const struct BattlePokemon *opp)
+{
+    s32 i;
+
+    for (i = 0; i < 2; i++)
+    {
+        u8 mult = 40;
+
+        ModulateByTypeEffectiveness(opp->types[i], mon->types[0], mon->types[1], &mult);
+        if (opp->types[i] == TYPE_GROUND && mon->ability == ABILITY_LEVITATE)
+            mult = 0;
+        if (mult > 40)
+            return TRUE;
+    }
+    return FALSE;
+}
+
+// TRUE if nothing the active Pokemon can pick would do anything to the opponent.
+static bool8 CannotDoAnything(u8 opp)
+{
+    s32 i;
+    u8 limitations = CheckMoveLimitations(gActiveBattler, 0, MOVE_LIMITATIONS_ALL);
+
+    for (i = 0; i < MAX_MON_MOVES; i++)
+    {
+        u16 move = gBattleMons[gActiveBattler].moves[i];
+
+        if (move == MOVE_NONE || (limitations & gBitTable[i]))
+            continue;
+        if (gBattleMoves[move].power != 0)
+        {
+            if (TypeMultiplier(move, &gBattleMons[opp]) != 0)
+                return FALSE;
+            continue;
+        }
+        switch (gBattleMoves[move].effect)
+        {
+        case EFFECT_SPLASH:
+            break;
+        case EFFECT_SLEEP:
+        case EFFECT_TOXIC:
+        case EFFECT_POISON:
+        case EFFECT_PARALYZE:
+        case EFFECT_WILL_O_WISP:
+        case EFFECT_YAWN:
+            if (!(gBattleMons[opp].status1 & STATUS1_ANY) && !(gBattleMons[opp].status2 & STATUS2_SUBSTITUTE))
+                return FALSE;
+            break;
+        default:
+            return FALSE;
+        }
+    }
+    return TRUE;
+}
+
+// TRUE if a move the opponent has already shown knocks the active Pokemon out even on the
+// lowest roll, and it gets to move first.
+static bool8 FacesCertainKnockOut(u8 opp)
+{
+    s32 i;
+    bool8 slower = (GetWhoStrikesFirst(gActiveBattler, opp, TRUE) == 1);
+
+    if (gBattleMons[gActiveBattler].status2 & STATUS2_SUBSTITUTE)
+        return FALSE;
+    if (gBattleMons[opp].status1 & (STATUS1_SLEEP | STATUS1_FREEZE))
+        return FALSE;
+    for (i = 0; i <= MAX_MON_MOVES; i++)
+    {
+        u16 move = KnownMove(opp, i);
+
+        if (EstimateDamage(&gBattleMons[opp], &gBattleMons[gActiveBattler], move, opp, gActiveBattler) * 85 / 100
+                < gBattleMons[gActiveBattler].hp)
+            continue;
+        if (slower || gBattleMoves[move].priority > 0)
+            return TRUE;
+    }
+    return FALSE;
+}
+
+// Project Ditto: leave when the active Pokemon can do nothing, or (trainers with
+// CHECK_VIABILITY) will certainly be knocked out, and a clearly better one is waiting.
+static bool8 ShouldSwitchIfHopeless(void)
+{
+    u32 aiFlags;
+    u8 opp;
+    bool8 doomed = FALSE;
+    s32 i, firstId = 0, lastId = PARTY_SIZE;
+    s32 best = 0, bestId = PARTY_SIZE;
+    struct Pokemon *party;
+    struct BattlePokemon mon;
+
+    if (gBattleTypeFlags & (BATTLE_TYPE_DOUBLE | BATTLE_TYPE_FRONTIER | BATTLE_TYPE_EREADER_TRAINER
+                          | BATTLE_TYPE_TRAINER_HILL | BATTLE_TYPE_SECRET_BASE | BATTLE_TYPE_RECORDED))
+        return FALSE;
+    if (GetBattlerSide(gActiveBattler) != B_SIDE_OPPONENT || BATTLE_HISTORY->smartSwitches >= MAX_SMART_SWITCHES)
+        return FALSE;
+    aiFlags = gTrainers[gTrainerBattleOpponent_A].aiFlags;
+    if (!(aiFlags & AI_SCRIPT_CHECK_BAD_MOVE))
+        return FALSE;
+
+    opp = GetBattlerAtPosition(BATTLE_OPPOSITE(GetBattlerPosition(gActiveBattler)));
+    if (!CannotDoAnything(opp))
+    {
+        if (!(aiFlags & AI_SCRIPT_CHECK_VIABILITY)
+         || gBattleMons[gActiveBattler].hp < gBattleMons[gActiveBattler].maxHP / 4
+         || AreStatsRaised()
+         || !FacesCertainKnockOut(opp))
+            return FALSE;
+        doomed = TRUE;
+    }
+
+    party = gEnemyParty;
+    for (i = firstId; i < lastId; i++)
+    {
+        s32 dealt, taken;
+
+        if (GetMonData(&party[i], MON_DATA_HP) == 0
+         || GetMonData(&party[i], MON_DATA_SPECIES_OR_EGG) == SPECIES_NONE
+         || GetMonData(&party[i], MON_DATA_SPECIES_OR_EGG) == SPECIES_EGG
+         || i == gBattlerPartyIndexes[gActiveBattler])
+            continue;
+        PartyMonToBattleMon(&party[i], &mon);
+        if (IsWeakToTypes(&mon, &gBattleMons[opp]))
+            continue;
+        dealt = BestDamage(&mon, &gBattleMons[opp], gActiveBattler, opp);
+        taken = WorstKnownDamage(&mon, opp, gActiveBattler);
+        // It must be able to hit back and must take the blow switching in; to replace
+        // a Pokemon that is about to fall, it must take two.
+        if (dealt == 0 || taken * (doomed ? 2 : 1) >= mon.hp)
+            continue;
+        dealt = dealt * (mon.maxHP - min(taken, mon.maxHP - 1)) / mon.maxHP + 1;
+        if (dealt > best)
+            best = dealt, bestId = i;
+    }
+    if (bestId == PARTY_SIZE)
+        return FALSE;
+
+    BATTLE_HISTORY->smartSwitches++;
+    *(gBattleStruct->AI_monToSwitchIntoId + gActiveBattler) = bestId;
+    BtlController_EmitTwoReturnValues(B_COMM_TO_ENGINE, B_ACTION_SWITCH, 0);
+    return TRUE;
+}
 
 static bool8 ShouldSwitchIfPerishSong(void)
 {
@@ -233,7 +500,9 @@ static bool8 ShouldSwitchIfNaturalCure(void)
         BtlController_EmitTwoReturnValues(B_COMM_TO_ENGINE, B_ACTION_SWITCH, 0);
         return TRUE;
     }
-    else if (gBattleMoves[gLastLandedMoves[gActiveBattler]].power == 0
+    else if (gLastLandedMoves[gActiveBattler] != MOVE_NONE
+          && gLastLandedMoves[gActiveBattler] != MOVE_UNAVAILABLE
+          && gBattleMoves[gLastLandedMoves[gActiveBattler]].power == 0
           && Random() & 1)
     {
         *(gBattleStruct->AI_monToSwitchIntoId + gActiveBattler) = PARTY_SIZE;
@@ -443,7 +712,9 @@ static bool8 ShouldSwitch(void)
         return FALSE;
     if (ABILITY_ON_OPPOSING_FIELD(gActiveBattler, ABILITY_SHADOW_TAG))
         return FALSE;
-    if (ABILITY_ON_OPPOSING_FIELD(gActiveBattler, ABILITY_ARENA_TRAP)) // Misses the flying type and Levitate check.
+    if (ABILITY_ON_OPPOSING_FIELD(gActiveBattler, ABILITY_ARENA_TRAP)
+     && !IS_BATTLER_OF_TYPE(gActiveBattler, TYPE_FLYING)
+     && gBattleMons[gActiveBattler].ability != ABILITY_LEVITATE)
         return FALSE;
     if (ABILITY_ON_FIELD2(ABILITY_MAGNET_PULL))
     {
@@ -511,10 +782,15 @@ static bool8 ShouldSwitch(void)
         return TRUE;
     if (ShouldSwitchIfWonderGuard())
         return TRUE;
-    if (FindMonThatAbsorbsOpponentsMove())
+    // The switches below are choices: never two turns running, so no endless shuffle.
+    if (!SwitchedRecently() && FindMonThatAbsorbsOpponentsMove())
         return TRUE;
     if (ShouldSwitchIfNaturalCure())
         return TRUE;
+    if (!SwitchedRecently() && ShouldSwitchIfHopeless())
+        return TRUE;
+    if (SwitchedRecently())
+        return FALSE;
     if (HasSuperEffectiveMoveAgainstOpponents(FALSE))
         return FALSE;
     if (AreStatsRaised())
@@ -543,6 +819,7 @@ void AI_TrySwitchOrUseItem(void)
     {
         if (ShouldSwitch())
         {
+            BATTLE_HISTORY->lastSwitchTurn = gBattleResults.battleTurnCounter + 1;
             if (*(gBattleStruct->AI_monToSwitchIntoId + gActiveBattler) == PARTY_SIZE)
             {
                 s32 monToSwitchId = GetMostSuitableMonToSwitchInto();
@@ -630,19 +907,14 @@ static void ModulateByTypeEffectiveness(u8 atkType, u8 defType1, u8 defType2, u8
 u8 GetMostSuitableMonToSwitchInto(void)
 {
     u8 opposingBattler;
-#ifdef BUGFIX
-    s32 bestDmg;
-#else
-    u8 bestDmg; // Note: should be changed to s32 since it is also used for the actual damage done later
-#endif
-    u8 bestMonId;
+    u8 bestMonId = PARTY_SIZE;
     u8 battlerIn1, battlerIn2;
     s32 firstId;
     s32 lastId; // + 1
     struct Pokemon *party;
     s32 i, j;
-    u8 invalidMons;
-    u16 move;
+    s32 bestScore = -1;
+    struct BattlePokemon mon;
 
     if (*(gBattleStruct->monToSwitchIntoId + gActiveBattler) != PARTY_SIZE)
         return *(gBattleStruct->monToSwitchIntoId + gActiveBattler);
@@ -686,105 +958,42 @@ u8 GetMostSuitableMonToSwitchInto(void)
     else
         party = gEnemyParty;
 
-    invalidMons = 0;
-
-    while (invalidMons != (1 << PARTY_SIZE) - 1) // All mons are invalid.
-    {
-        bestDmg = TYPE_MUL_NO_EFFECT;
-        bestMonId = PARTY_SIZE;
-        // Find the mon whose type is the most suitable offensively.
-        for (i = firstId; i < lastId; i++)
-        {
-            u16 species = GetMonData(&party[i], MON_DATA_SPECIES);
-            if (species != SPECIES_NONE
-                && GetMonData(&party[i], MON_DATA_HP) != 0
-                && !(gBitTable[i] & invalidMons)
-                && gBattlerPartyIndexes[battlerIn1] != i
-                && gBattlerPartyIndexes[battlerIn2] != i
-                && i != *(gBattleStruct->monToSwitchIntoId + battlerIn1)
-                && i != *(gBattleStruct->monToSwitchIntoId + battlerIn2))
-            {
-                u8 type1 = gSpeciesInfo[species].types[0];
-                u8 type2 = gSpeciesInfo[species].types[1];
-                u8 typeDmg = TYPE_MUL_NORMAL;
-                ModulateByTypeEffectiveness(gBattleMons[opposingBattler].types[0], type1, type2, &typeDmg);
-                ModulateByTypeEffectiveness(gBattleMons[opposingBattler].types[1], type1, type2, &typeDmg);
-
-                /* Possible bug: this comparison gives the type that takes the most damage, when
-                a "good" AI would want to select the type that takes the least damage. Unknown if this
-                is a legitimate mistake or if it's an intentional, if weird, design choice */
-                if (bestDmg < typeDmg)
-                {
-                    bestDmg = typeDmg;
-                    bestMonId = i;
-                }
-            }
-            else
-            {
-                invalidMons |= gBitTable[i];
-            }
-        }
-
-        // Ok, we know the mon has the right typing but does it have at least one super effective move?
-        if (bestMonId != PARTY_SIZE)
-        {
-            for (i = 0; i < MAX_MON_MOVES; i++)
-            {
-                move = GetMonData(&party[bestMonId], MON_DATA_MOVE1 + i);
-                if (move != MOVE_NONE && TypeCalc(move, gActiveBattler, opposingBattler) & MOVE_RESULT_SUPER_EFFECTIVE)
-                    break;
-            }
-
-            if (i != MAX_MON_MOVES)
-                return bestMonId; // Has both the typing and at least one super effective move.
-
-            invalidMons |= gBitTable[bestMonId]; // Sorry buddy, we want something better.
-        }
-        else
-        {
-            invalidMons = (1 << PARTY_SIZE) - 1; // No viable mon to switch.
-        }
-    }
-
-    gDynamicBasePower = 0;
-    gBattleStruct->dynamicMoveType = 0;
-    gBattleScripting.dmgMultiplier = 1;
-    gMoveResultFlags = 0;
-    gCritMultiplier = 1;
-    bestDmg = 0;
-    bestMonId = PARTY_SIZE;
-
-    // If we couldn't find the best mon in terms of typing, find the one that deals most damage.
+    // Project Ditto: prefer a Pokemon with a super effective move that takes the least from
+    // the opponent's types; failing that, the one that hits hardest. (Emerald picked the one
+    // weakest to the opponent, and estimated damage from the fainted Pokemon's stats.)
     for (i = firstId; i < lastId; i++)
     {
-        if ((u16)(GetMonData(&party[i], MON_DATA_SPECIES)) == SPECIES_NONE)
-            continue;
-        if (GetMonData(&party[i], MON_DATA_HP) == 0)
-            continue;
-        if (gBattlerPartyIndexes[battlerIn1] == i)
-            continue;
-        if (gBattlerPartyIndexes[battlerIn2] == i)
-            continue;
-        if (i == *(gBattleStruct->monToSwitchIntoId + battlerIn1))
-            continue;
-        if (i == *(gBattleStruct->monToSwitchIntoId + battlerIn2))
+        u8 taken = 40, taken2 = 40;
+        bool8 superEffective = FALSE;
+        s32 score, damage;
+
+        if (GetMonData(&party[i], MON_DATA_SPECIES_OR_EGG) == SPECIES_NONE
+         || GetMonData(&party[i], MON_DATA_SPECIES_OR_EGG) == SPECIES_EGG
+         || GetMonData(&party[i], MON_DATA_HP) == 0
+         || gBattlerPartyIndexes[battlerIn1] == i
+         || gBattlerPartyIndexes[battlerIn2] == i
+         || i == *(gBattleStruct->monToSwitchIntoId + battlerIn1)
+         || i == *(gBattleStruct->monToSwitchIntoId + battlerIn2))
             continue;
 
+        PartyMonToBattleMon(&party[i], &mon);
         for (j = 0; j < MAX_MON_MOVES; j++)
         {
-            move = GetMonData(&party[i], MON_DATA_MOVE1 + j);
-            gBattleMoveDamage = 0;
-            if (move != MOVE_NONE && gBattleMoves[move].power != 1)
-            {
-                AI_CalcDmg(gActiveBattler, opposingBattler);
-                TypeCalc(move, gActiveBattler, opposingBattler);
-            }
-            if (bestDmg < gBattleMoveDamage)
-            {
-                bestDmg = gBattleMoveDamage;
-                bestMonId = i;
-            }
+            if (mon.moves[j] != MOVE_NONE && mon.pp[j] != 0 && gBattleMoves[mon.moves[j]].power != 0
+             && TypeMultiplier(mon.moves[j], &gBattleMons[opposingBattler]) > 40)
+                superEffective = TRUE;
         }
+        ModulateByTypeEffectiveness(gBattleMons[opposingBattler].types[0], mon.types[0], mon.types[1], &taken);
+        ModulateByTypeEffectiveness(gBattleMons[opposingBattler].types[1], mon.types[0], mon.types[1], &taken2);
+        damage = BestDamage(&mon, &gBattleMons[opposingBattler], gActiveBattler, opposingBattler);
+        if (damage > 9999)
+            damage = 9999;
+
+        score = damage;
+        if (superEffective)
+            score += 100000 + (255 - max(taken, taken2)) * 10000;
+        if (score > bestScore)
+            bestScore = score, bestMonId = i;
     }
 
     return bestMonId;

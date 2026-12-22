@@ -106,6 +106,9 @@ STAGE_OVERRIDES = {
     "TRAINER_RIVAL_ROUTE22_LATE_SQUIRTLE": "return_road",
     "TRAINER_RIVAL_ROUTE22_LATE_BULBASAUR": "return_road",
     "TRAINER_RIVAL_ROUTE22_LATE_CHARMANDER": "return_road",
+    # Mt. Ember's two Rockets are fought on CELIO's post-INDIGO errand, not on the first Sevii trip.
+    "TRAINER_TEAM_ROCKET_GRUNT_43": "sevii_4567",
+    "TRAINER_TEAM_ROCKET_GRUNT_44": "sevii_4567",
 }
 
 MAX_SPREAD = 5          # an ordinary party's lower Pokemon sit at most this far below its top
@@ -545,7 +548,8 @@ def build(frlg):
     ordinary = [t for t in order if t not in hand and t not in fr.rematch_tier]
     span = defaultdict(list)
     for t in ordinary:
-        span[info[t]["stage"]].append(top(t))
+        if t not in STAGE_OVERRIDES:    # a fight moved in from another stage must not stretch this one's span
+            span[info[t]["stage"]].append(top(t))
     strong_cut = {}
     for st, tops in span.items():
         tops = sorted(tops)
@@ -555,7 +559,7 @@ def build(frlg):
         st = info[t]["stage"]
         lo, hi = stage_levels(st)[1]
         a, _ = kanto_levels.scale_range(top(t), top(t), min(span[st]), max(span[st]), lo, hi)
-        return a
+        return max(lo, min(hi, a))
 
     parties = {}
     for t in order:

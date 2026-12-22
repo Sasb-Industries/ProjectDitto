@@ -1,6 +1,6 @@
 -- Celadon Game Corner: the clerk sells COINS, a gambler gives some, the Rocket by the
 -- poster battles, the poster's switch opens the stairs to the hideout (they stay open);
--- the prize room trades COINS for a POKeMON (Lv 41) and a TM.
+-- the prize room trades COINS for a POKeMON (Lv 40) and a TM.
 test(function()
     newgame()
     ka4Lead(C.SPECIES_MEWTWO, C.MOVE_PSYCHIC)
@@ -64,7 +64,7 @@ test(function()
     shot("ka4_prize_mon")
     dismiss() -- NO to the nickname
     local sp, lvl = ka4PartyMon(2)
-    expect(sp == C.SPECIES_CLEFAIRY and lvl == 41, "CLEFAIRY Lv 41 joined (" .. tostring(sp) .. " Lv " .. tostring(lvl) .. ")")
+    expect(sp == C.SPECIES_CLEFAIRY and lvl == 40, "CLEFAIRY Lv 40 joined (" .. tostring(sp) .. " Lv " .. tostring(lvl) .. ")")
     expect(ka4Coins() == 0, "it cost 500 COINS (" .. ka4Coins() .. ")")
 
     -- prize room: a TM, then one too dear

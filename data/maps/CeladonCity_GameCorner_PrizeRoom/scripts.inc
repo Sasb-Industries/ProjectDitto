@@ -1,7 +1,7 @@
 @ Project Ditto: hand-scripted from FireRed (kanto_scripting.md, area 4).
 @ FireRed's three prize counters and prices. The coin clerk next door sells COINS, so the
 @ prizes can be had without the slot machines. The POKeMON come at the top of this
-@ area's wild band, Lv 41 (tools/ditto/kanto_levels.py, stage "erika"), not FireRed's
+@ area's wild band, Lv 40 (the area's level rounded to a multiple of 5 (Sasha, 2026-12-21); tools/ditto/kanto_levels.py, stage "erika"), not FireRed's
 @ levels 9-26. A COIN CASE in the bag is required (it may be Emerald's).
 CeladonCity_GameCorner_PrizeRoom_EventScript_PrizeClerkMons::
 	lock
@@ -63,7 +63,7 @@ CeladonCity_GameCorner_PrizeRoom_EventScript_ConfirmPrizeMon::
 	checkcoins VAR_RESULT
 	goto_if_lt VAR_RESULT, VAR_TEMP_2, CeladonCity_GameCorner_PrizeRoom_EventScript_NotEnoughCoins
 	copyvar VAR_TEMP_TRANSFERRED_SPECIES, VAR_TEMP_1
-	givemon VAR_TEMP_1, 41
+	givemon VAR_TEMP_1, 40
 	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PARTY, CeladonCity_GameCorner_PrizeRoom_EventScript_ReceivedMonParty
 	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PC, CeladonCity_GameCorner_PrizeRoom_EventScript_ReceivedMonPC
 	hidecoinsbox 0, 0

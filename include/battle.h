@@ -200,6 +200,8 @@ struct BattleHistory
     u8 itemEffects[MAX_BATTLERS_COUNT];
     u16 trainerItems[MAX_BATTLERS_COUNT];
     u8 itemsNo;
+    u8 lastSwitchTurn; // Project Ditto: turn of the AI's last switch + 1, 0 = none
+    u8 smartSwitches;  // Project Ditto: knock-out and dead-end switches made
 };
 
 struct BattleScriptsStack

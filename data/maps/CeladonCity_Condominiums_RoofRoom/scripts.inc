@@ -1,11 +1,11 @@
 @ Project Ditto: hand-scripted from FireRed (kanto_scripting.md, area 4).
 @ The gift EEVEE, at the top of this area's wild band (tools/ditto/kanto_levels.py,
-@ stage "erika": 38-41) instead of FireRed's level 25.
+@ stage "erika": 38-41), rounded to a multiple of 5 (Sasha, 2026-12-21), instead of FireRed's level 25.
 CeladonCity_Condominiums_RoofRoom_EventScript_EeveeBall::
 	lock
 	faceplayer
 	setvar VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_EEVEE
-	givemon SPECIES_EEVEE, 41
+	givemon SPECIES_EEVEE, 40
 	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PARTY, CeladonCity_Condominiums_RoofRoom_EventScript_GetEeveeParty
 	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PC, CeladonCity_Condominiums_RoofRoom_EventScript_GetEeveePC
 	goto Common_EventScript_NoMoreRoomForPokemon

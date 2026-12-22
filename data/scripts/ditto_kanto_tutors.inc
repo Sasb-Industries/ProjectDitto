@@ -373,3 +373,48 @@ DittoKanto_Tutor_Text_FeelRejuvenated:
     .string "you, I felt so much relief.\p"
     .string "In fact, I feel rejuvenated,\n"
     .string "as if I were younger again!$"
+
+DittoKanto_Tutor_Text_DoubleEdgeTeach:
+	.string "You should be proud of yourself,\n"
+	.string "having battled your way through\l"
+	.string "VICTORY ROAD so courageously.\p"
+	.string "In recognition of your feat,\n"
+	.string "I'll teach you DOUBLE-EDGE.\p"
+	.string "Would you like me to teach that\n"
+	.string "technique?$"
+
+DittoKanto_Tutor_Text_DoubleEdgeDeclined:
+	.string "I'll teach you the technique\n"
+	.string "anytime.$"
+
+DittoKanto_Tutor_Text_DoubleEdgeWhichMon:
+	.string "Which POKéMON should I teach\n"
+	.string "DOUBLE-EDGE?$"
+
+DittoKanto_Tutor_Text_DoubleEdgeTaught:
+	.string "Keep that drive going for the\n"
+	.string "POKéMON LEAGUE!\p"
+	.string "Take a run at them and knock 'em\n"
+	.string "out!$"
+
+DittoKanto_Tutor_Text_DreamEaterTeach:
+	.string "Yawn!\n"
+	.string "I must have dozed off in the sun.\p"
+	.string "I had this weird dream about\n"
+	.string "a DROWZEE eating my dream.\p"
+	.string "And…\n"
+	.string "I learned how to eat dreams…\p"
+	.string "Oogh, this is too spooky!\p"
+	.string "Let me teach it to a POKéMON so\n"
+	.string "I can forget about it!$"
+
+DittoKanto_Tutor_Text_DreamEaterDeclined:
+	.string "…Snore…$"
+
+DittoKanto_Tutor_Text_DreamEaterWhichMon:
+	.string "Which POKéMON wants to learn\n"
+	.string "DREAM EATER?$"
+
+DittoKanto_Tutor_Text_DreamEaterTaught:
+	.string "…ZZZ…\n"
+	.string "I…can't eat…anymore…$"
