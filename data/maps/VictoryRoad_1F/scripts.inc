@@ -3,6 +3,11 @@ VictoryRoad_1F_MapScripts::
 	.byte 0
 
 VictoryRoad_1F_OnTransition:
+@ Project Ditto: the rival waits out of sight in the last passage until the trigger below the exit
+	setflag FLAG_TEMP_11
+	call Common_EventScript_SetupRivalGfxId
+	call_if_set FLAG_DITTO_BEAT_RIVAL_VICTORY_ROAD, VictoryRoad_1F_EventScript_RivalDone
+	call_if_set FLAG_SYS_GAME_CLEAR, VictoryRoad_1F_EventScript_RivalDone
 	call_if_eq VAR_VICTORY_ROAD_1F_STATE, 1, VictoryRoad_1F_EventScript_SetEntranceWallyPos1
 	call_if_eq VAR_VICTORY_ROAD_1F_STATE, 2, VictoryRoad_1F_EventScript_SetEntranceWallyPos2
 	end
@@ -16,6 +21,167 @@ VictoryRoad_1F_EventScript_SetEntranceWallyPos2::
 	setobjectxyperm LOCALID_VICTORY_ROAD_ENTRANCE_WALLY, 3, 24
 	setobjectmovementtype LOCALID_VICTORY_ROAD_ENTRANCE_WALLY, MOVEMENT_TYPE_FACE_DOWN
 	return
+
+VictoryRoad_1F_EventScript_RivalDone::
+	setvar VAR_TEMP_1, 1
+	return
+
+@ Project Ditto: the Hoenn rival's last battle, after WALLY's (design.md, 2026-12-22). VAR_0x8008 is
+@ which of the three tiles across the passage the player is on. Losing is an ordinary blackout and
+@ the trigger is still armed on the way back.
+VictoryRoad_1F_EventScript_RivalTrigger0::
+	lockall
+	setvar VAR_0x8008, 0
+	goto VictoryRoad_1F_EventScript_RivalFinal
+
+VictoryRoad_1F_EventScript_RivalTrigger1::
+	lockall
+	setvar VAR_0x8008, 1
+	goto VictoryRoad_1F_EventScript_RivalFinal
+
+VictoryRoad_1F_EventScript_RivalTrigger2::
+	lockall
+	setvar VAR_0x8008, 2
+	goto VictoryRoad_1F_EventScript_RivalFinal
+
+VictoryRoad_1F_EventScript_RivalFinal::
+	addobject LOCALID_VICTORY_ROAD_RIVAL
+	turnobject LOCALID_PLAYER, DIR_NORTH
+	checkplayergender
+	call_if_eq VAR_RESULT, MALE, VictoryRoad_1F_EventScript_PlayMayMusic
+	call_if_eq VAR_RESULT, FEMALE, VictoryRoad_1F_EventScript_PlayBrendanMusic
+	applymovement LOCALID_VICTORY_ROAD_RIVAL, VictoryRoad_1F_Movement_RivalDown
+	waitmovement 0
+	call_if_eq VAR_0x8008, 0, VictoryRoad_1F_EventScript_RivalLeft
+	call_if_eq VAR_0x8008, 2, VictoryRoad_1F_EventScript_RivalRight
+	checkplayergender
+	goto_if_eq VAR_RESULT, FEMALE, VictoryRoad_1F_EventScript_BrendanFinal
+@ Project Ditto: NEW LINE for Sasha's review
+	msgbox VictoryRoad_1F_Text_MayFinal, MSGBOX_DEFAULT
+	switch VAR_STARTER_MON
+	case 0, VictoryRoad_1F_EventScript_MayTreecko
+	case 1, VictoryRoad_1F_EventScript_MayTorchic
+	trainerbattle_no_intro TRAINER_DITTO_MAY_FINAL_MUDKIP, VictoryRoad_1F_Text_MayFinalDefeat
+	goto VictoryRoad_1F_EventScript_MayFinalAfter
+
+VictoryRoad_1F_EventScript_MayTreecko::
+	trainerbattle_no_intro TRAINER_DITTO_MAY_FINAL_TREECKO, VictoryRoad_1F_Text_MayFinalDefeat
+	goto VictoryRoad_1F_EventScript_MayFinalAfter
+
+VictoryRoad_1F_EventScript_MayTorchic::
+	trainerbattle_no_intro TRAINER_DITTO_MAY_FINAL_TORCHIC, VictoryRoad_1F_Text_MayFinalDefeat
+	goto VictoryRoad_1F_EventScript_MayFinalAfter
+
+VictoryRoad_1F_EventScript_MayFinalAfter::
+@ Project Ditto: NEW LINE for Sasha's review
+	msgbox VictoryRoad_1F_Text_MayFinalAfter, MSGBOX_DEFAULT
+	goto VictoryRoad_1F_EventScript_RivalLeaves
+
+VictoryRoad_1F_EventScript_BrendanFinal::
+@ Project Ditto: NEW LINE for Sasha's review
+	msgbox VictoryRoad_1F_Text_BrendanFinal, MSGBOX_DEFAULT
+	switch VAR_STARTER_MON
+	case 0, VictoryRoad_1F_EventScript_BrendanTreecko
+	case 1, VictoryRoad_1F_EventScript_BrendanTorchic
+	trainerbattle_no_intro TRAINER_DITTO_BRENDAN_FINAL_MUDKIP, VictoryRoad_1F_Text_BrendanFinalDefeat
+	goto VictoryRoad_1F_EventScript_BrendanFinalAfter
+
+VictoryRoad_1F_EventScript_BrendanTreecko::
+	trainerbattle_no_intro TRAINER_DITTO_BRENDAN_FINAL_TREECKO, VictoryRoad_1F_Text_BrendanFinalDefeat
+	goto VictoryRoad_1F_EventScript_BrendanFinalAfter
+
+VictoryRoad_1F_EventScript_BrendanTorchic::
+	trainerbattle_no_intro TRAINER_DITTO_BRENDAN_FINAL_TORCHIC, VictoryRoad_1F_Text_BrendanFinalDefeat
+	goto VictoryRoad_1F_EventScript_BrendanFinalAfter
+
+VictoryRoad_1F_EventScript_BrendanFinalAfter::
+@ Project Ditto: NEW LINE for Sasha's review
+	msgbox VictoryRoad_1F_Text_BrendanFinalAfter, MSGBOX_DEFAULT
+	goto VictoryRoad_1F_EventScript_RivalLeaves
+
+VictoryRoad_1F_EventScript_RivalLeaves::
+	setflag FLAG_DITTO_BEAT_RIVAL_VICTORY_ROAD
+	setvar VAR_TEMP_1, 1
+	closemessage
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_VICTORY_ROAD_RIVAL
+	fadescreen FADE_FROM_BLACK
+	fadedefaultbgm
+	releaseall
+	end
+
+VictoryRoad_1F_EventScript_PlayMayMusic::
+	playbgm MUS_ENCOUNTER_MAY, TRUE
+	return
+
+VictoryRoad_1F_EventScript_PlayBrendanMusic::
+	playbgm MUS_ENCOUNTER_BRENDAN, TRUE
+	return
+
+VictoryRoad_1F_EventScript_RivalLeft::
+	applymovement LOCALID_VICTORY_ROAD_RIVAL, VictoryRoad_1F_Movement_RivalLeft
+	waitmovement 0
+	return
+
+VictoryRoad_1F_EventScript_RivalRight::
+	applymovement LOCALID_VICTORY_ROAD_RIVAL, VictoryRoad_1F_Movement_RivalRight
+	waitmovement 0
+	return
+
+VictoryRoad_1F_Movement_RivalDown:
+	walk_down
+	walk_down
+	step_end
+
+VictoryRoad_1F_Movement_RivalLeft:
+	walk_left
+	walk_in_place_faster_down
+	step_end
+
+VictoryRoad_1F_Movement_RivalRight:
+	walk_right
+	walk_in_place_faster_down
+	step_end
+
+VictoryRoad_1F_Text_MayFinal:
+	.string "MAY: {PLAYER}!\n"
+	.string "I knew you'd come through here.\p"
+	.string "All those places you went… I heard\n"
+	.string "about every one of them, you know?\p"
+	.string "I was busy filling my POKéDEX, but I\n"
+	.string "was training, too!\p"
+	.string "The POKéMON LEAGUE is just ahead.\n"
+	.string "Before you go, battle me one last time!$"
+
+VictoryRoad_1F_Text_MayFinalDefeat:
+	.string "Aww… You're still a step ahead!$"
+
+VictoryRoad_1F_Text_MayFinalAfter:
+	.string "MAY: You know, I'm not even upset.\p"
+	.string "The first time we battled, you'd only\n"
+	.string "just gotten your POKéMON.\p"
+	.string "Now look at you!\p"
+	.string "Go on, {PLAYER}. Show them what a\n"
+	.string "kid from LITTLEROOT can do!$"
+
+VictoryRoad_1F_Text_BrendanFinal:
+	.string "BRENDAN: Hey, {PLAYER}.\n"
+	.string "I figured you'd come this way.\p"
+	.string "You've been all over the place.\n"
+	.string "Me, I stuck with my fieldwork…\p"
+	.string "But I didn't slack off on training.\p"
+	.string "The POKéMON LEAGUE is right up ahead.\n"
+	.string "Let's have one more battle first!$"
+
+VictoryRoad_1F_Text_BrendanFinalDefeat:
+	.string "…Huh. You're really something.$"
+
+VictoryRoad_1F_Text_BrendanFinalAfter:
+	.string "BRENDAN: I gave it everything I had.\p"
+	.string "When you first showed up, I thought\n"
+	.string "I'd be the one showing you the ropes.\p"
+	.string "Go on, {PLAYER}.\n"
+	.string "Don't you dare lose in there!$"
 
 VictoryRoad_1F_EventScript_WallyBattleTrigger1::
 	lockall

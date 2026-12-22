@@ -619,3 +619,6 @@ gSpecials::
 	def_special DittoRememberClearedObstacle
 	def_special DittoTutorLessonsLeft
 	def_special DittoTutorCountLesson
+	def_special DittoCanSleep @ Project Ditto: beds
+	def_special DittoSleep
+	def_special DittoMakeEnemyMonPerfectLapras

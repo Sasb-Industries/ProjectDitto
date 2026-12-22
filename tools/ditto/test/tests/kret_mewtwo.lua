@@ -1,5 +1,5 @@
--- Kanto return: Cerulean Cave's guard stays until the INDIGO league, the SEVII quest and ARTICUNO are
--- all done; MEWTWO then waits in the basement, level 85, and is gone once beaten.
+-- Kanto return: Cerulean Cave's guard stays until the INDIGO league is won and CELIO has the RUBY
+-- and the SAPPHIRE; MEWTWO then waits in the basement, level 85, and is gone once beaten.
 local function guard()
     warp(C.MAP_CERULEAN_CITY, 1, 14)
     return objat(1, 13) ~= nil
@@ -12,12 +12,12 @@ test(function()
     setflag(C.FLAG_DITTO_INDIGO_CLEARED)
     expect(guard(), "INDIGO only: still there")
     setflag(C.FLAG_KANTO_STORY_SEVII_QUEST_DONE)
-    expect(guard(), "INDIGO and SEVII: still there")
-    clearflag(C.FLAG_KANTO_STORY_SEVII_QUEST_DONE)
     setflag(C.FLAG_KANTO_STORY_FOUGHT_ARTICUNO)
-    expect(guard(), "INDIGO and ARTICUNO without SEVII: still there")
-    setflag(C.FLAG_KANTO_STORY_SEVII_QUEST_DONE)
-    expect(not guard(), "all three: he is gone")
+    setflag(C.FLAG_DITTO_SEVII_4567_OPEN)
+    expect(guard(), "the RUBY but no SAPPHIRE, ARTICUNO met: still there")
+    clearflag(C.FLAG_KANTO_STORY_FOUGHT_ARTICUNO)
+    setflag(C.FLAG_DITTO_SAPPHIRE_DELIVERED)
+    expect(not guard(), "INDIGO and the SAPPHIRE, without ARTICUNO: he is gone")
     shot("kret_mewtwo_open")
     expect(go(1, 13) and pushwarp(KEY.UP) and at(C.MAP_CERULEAN_CAVE_1F), "into the cave (" .. where() .. ")")
     warp(C.MAP_CERULEAN_CAVE_B1F, 7, 14)

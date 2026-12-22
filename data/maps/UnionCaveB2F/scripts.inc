@@ -31,6 +31,8 @@ UnionCaveB2F_UnionCaveLapras::
 	lock
 	faceplayer
 	setwildbattle SPECIES_LAPRAS, 55
+@ Project Ditto: Friday's LAPRAS has perfect IVs and full HP and SP. ATK EVs
+	special DittoMakeEnemyMonPerfectLapras
 	waitse
 	playmoncry SPECIES_LAPRAS, CRY_MODE_ENCOUNTER
 	delay 40
