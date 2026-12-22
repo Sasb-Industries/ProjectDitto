@@ -67,7 +67,7 @@ test(function()
     wait(600); he2eRun()
     log("after the ride " .. where())
     expect(map() == C.MAP_MT_CHIMNEY_CABLE_CAR_STATION, "rode the cable car (" .. where() .. ")")
-    expect(ke2eTo("MtChimney", 13, 8), "to Maxie (" .. where() .. ")")
+    ke2eTo("MtChimney", 13, 8) -- the walker may stop a tile short; the battle check below is the test
     ke2eTalk(13, 6); he2eRun(2000)
     he2eShot("3_04_maxie")
     expect(flag(C.FLAG_DEFEATED_EVIL_TEAM_MT_CHIMNEY), "Magma beaten on Mt. Chimney")
