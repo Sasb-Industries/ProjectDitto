@@ -22,6 +22,7 @@
 #include "random.h"
 #include "reshow_battle_screen.h"
 #include "sound.h"
+#include "strings.h"
 #include "string_util.h"
 #include "task.h"
 #include "text.h"
@@ -1497,7 +1498,9 @@ static void MoveSelectionDisplayMoveType(void)
     u8 *txtPtr;
     struct ChooseMoveStruct *moveInfo = (struct ChooseMoveStruct *)(&gBattleBufferA[gActiveBattler][4]);
 
-    txtPtr = StringCopy(gDisplayedStringBattle, gText_MoveInterfaceType);
+    // Project Ditto: the box reads "PHY/DARK" (category, then type) instead of "TYPE/DARK".
+    txtPtr = StringCopy(gDisplayedStringBattle, gMoveCategoryNames[gBattleMoves[moveInfo->moves[gMoveSelectionCursor[gActiveBattler]]].category]);
+    *(txtPtr)++ = CHAR_SLASH;
     *(txtPtr)++ = EXT_CTRL_CODE_BEGIN;
     *(txtPtr)++ = EXT_CTRL_CODE_FONT;
     *(txtPtr)++ = FONT_NORMAL;

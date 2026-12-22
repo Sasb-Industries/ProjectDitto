@@ -3023,4 +3023,7 @@ extern const u8 gText_BoxName[];
 extern const u8 gText_PkmnsNickname[];
 extern const u8 gText_TellHimTheWords[];
 
+// Project Ditto: indexed by MOVE_CATEGORY_*.
+extern const u8 *const gMoveCategoryNames[];
+
 #endif // GUARD_STRINGS_H

@@ -288,3 +288,10 @@ PlayersHouse_2F_Text_ItsAGameCube:
 	.string "It's a Nintendo GameCube.\p"
 	.string "A Game Boy Advance is connected to\n"
 	.string "serve as the Controller.$"
+
+LittlerootTown_BrendansHouse_2F_EventScript_BrendansBed::
+@ Project Ditto: only in the player's own house
+	checkplayergender
+	goto_if_eq VAR_RESULT, FEMALE, DittoBed_EventScript_Nothing
+	goto DittoBed_EventScript_Bed
+	end

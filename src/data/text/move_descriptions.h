@@ -451,7 +451,7 @@ static const u8 sBarrierDescription[] = _(
 
 static const u8 sLightScreenDescription[] = _(
     "Creates a wall of light that\n"
-    "lowers SP. ATK damage.");
+    "weakens special attacks.");
 
 static const u8 sHazeDescription[] = _(
     "Creates a black haze that\n"

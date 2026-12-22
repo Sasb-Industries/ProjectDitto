@@ -778,8 +778,11 @@ static void MoveRelearnerLoadBattleMoveDescription(u32 chosenMove)
         return;
     }
     move = &gBattleMoves[chosenMove];
-    str = gTypeNames[move->type];
-    AddTextPrinterParameterized(RELEARNERWIN_DESC_BATTLE, FONT_NORMAL, str, 4, 25, TEXT_SKIP_DRAW, NULL);
+    // Project Ditto: "PHY/DARK", category then type, as in the battle move box
+    x = StringCopy(buffer, gMoveCategoryNames[move->category]) - buffer;
+    buffer[x] = CHAR_SLASH;
+    StringCopy(&buffer[x + 1], gTypeNames[move->type]);
+    AddTextPrinterParameterized(RELEARNERWIN_DESC_BATTLE, FONT_NARROW, buffer, 4, 25, TEXT_SKIP_DRAW, NULL);
 
     x = 4 + GetStringWidth(FONT_NORMAL, gText_MoveRelearnerPP, 0);
     ConvertIntToDecimalStringN(buffer, move->pp, STR_CONV_MODE_LEFT_ALIGN, 2);

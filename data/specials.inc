@@ -50,6 +50,8 @@ gSpecials::
 	def_special PlayerEnteredTradeSeat, waitstate=1
 	def_special Script_StartWiredTrade
 	def_special CableClubSaveGame
+	def_special DittoSetLinkLevelRule
+	def_special GetDittoCableCounterStyle
 	def_special TryBerryBlenderLinkup, waitstate=1
 	def_special GetLinkPartnerNames
 	def_special SpawnLinkPartnerObjectEvent
@@ -603,6 +605,14 @@ gSpecials::
 	def_special DittoHandOverSelectedMon
 	def_special GetHeracrossSizeRecordInfo
 	def_special CompareHeracrossSize
+	def_special DittoIncubatorEggCount @ Project Ditto
+	def_special DittoIncubatorAnyReady
+	def_special DittoHasRoomForEgg
+	def_special DittoEggWentToIncubator
+	def_special DittoPartyHasEgg
+	def_special DittoIncubatorPutIn
+	def_special DittoIncubatorLook
+	def_special DittoIncubatorTakeOut
 	def_special DittoRedCredits, waitstate=1 @ Project Ditto: after Red on Mt. Silver
 	def_special DittoFindRepel @ Project Ditto
 	def_special DittoUseRepel
@@ -611,3 +621,6 @@ gSpecials::
 	def_special DittoRememberClearedObstacle
 	def_special DittoTutorLessonsLeft
 	def_special DittoTutorCountLesson
+	def_special DittoCanSleep @ Project Ditto: beds
+	def_special DittoSleep
+	def_special DittoMakeEnemyMonPerfectLapras

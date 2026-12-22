@@ -331,6 +331,10 @@ BattleFrontier_BattleTowerLobby_EventScript_ExplainMultisChallenge::
 BattleFrontier_BattleTowerLobby_EventScript_LinkMultisAttendant::
 	lock
 	faceplayer
+	@ Project Ditto: link multi challenges are closed
+	msgbox DittoLink_Text_MultiTowerClosed, MSGBOX_DEFAULT
+	release
+	end
 	setvar VAR_FRONTIER_FACILITY, FRONTIER_FACILITY_TOWER
 	special SavePlayerParty
 	msgbox BattleFrontier_BattleTowerLobby_Text_WelcomeLinkMultiBattle, MSGBOX_DEFAULT

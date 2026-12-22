@@ -21,7 +21,8 @@
 #define TYPE_ICE              15
 #define TYPE_DRAGON           16
 #define TYPE_DARK             17
-#define NUMBER_OF_MON_TYPES   18
+#define TYPE_FAIRY            18 // Project Ditto: Gen 6
+#define NUMBER_OF_MON_TYPES   19
 
 // Pokémon egg groups
 #define EGG_GROUP_NONE                0
@@ -155,6 +156,7 @@
 #define MON_GIVEN_TO_PARTY      0
 #define MON_GIVEN_TO_PC         1
 #define MON_CANT_GIVE           2
+#define MON_GIVEN_TO_INCUBATOR  3 // Project Ditto: eggs only
 
 #define PLAYER_HAS_TWO_USABLE_MONS     0
 #define PLAYER_HAS_ONE_MON             1

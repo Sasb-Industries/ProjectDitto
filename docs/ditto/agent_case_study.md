@@ -95,10 +95,13 @@ One row per task. "First pass" means merged without the lead changing the worker
 | T2 | Sonnet, low | S4 | Four TMs, shops moved, tutors three times | 88 | 341k tokens | yes | none | merged |
 | B16 | Sonnet, low | S4 | 16 boxes, save layout, recorded battles removed | 175 | 347k tokens | yes | none; proved recovery from a damaged save | merged |
 | JE | Sonnet, low | S4 | Chained Johto playthrough, Route 32 to Clair | 506 | 190k tokens | yes | none; found four real bugs, three of them traps, that no area test had caught | merged |
-| PS | Sonnet, low | S4 | Physical/special split, engine, AI, screens | 152 | 309k tokens | yes | none; checked all 354 moves against two sources | on merge17 |
-| PD | Sonnet, low | S4 | Pokédex pages and type chart | 75 | 344k tokens | yes | none | on merge17 |
-| TS | Sonnet, low | S4 | Script trap checker (part 1 of 2) | 54 | 262k tokens | yes | none; found two more real freezes; Fast Ship not started | on merge17 |
-| IN | Sonnet, low | S4 | Egg incubator in every Pokémon Center | 59 (last run) | 233k tokens | yes | one conflict in a test helper | on merge17 |
+| PS | Sonnet, low | S4 | Physical/special split, engine, AI, screens | 152 | 309k tokens | yes | none; checked all 354 moves against two sources | merged |
+| PD | Sonnet, low | S4 | Pokédex pages and type chart | 75 | 344k tokens | yes | none | merged |
+| TS | Sonnet, low | S4 | Script trap checker (part 1 of 2) | 54 | 262k tokens | yes | none; found two more real freezes; Fast Ship not started | merged |
+| IN | Sonnet, low | S4 | Egg incubator in every Pokémon Center | 59 (last run) | 233k tokens | yes | one conflict in a test helper | merged |
+| SS | Sonnet, low | S4 | Sleeping, Lapras, SILVER, Mewtwo, Hoenn rival (Latis not started) | 85 | 349k tokens | yes | one conflict in the test runner | merged |
+| FY | Sonnet, low | S4 | Fairy type and Gen 6 chart (step 1 of 5, stopped early) | 30 | 173k tokens | yes | an old guard in both trainer importers refused Fairy moves; found at the merge | merged |
+| LC | Sonnet, low | S4 | Cable trades and battles, tested with two emulated consoles | 121 (last run) | 157k tokens | yes | same object slot as the incubator on 11 maps | merged |
 | SV2 | Sonnet, low | S4 | Sevii 1–3: ferry, quest, Moltres, Sevii map and Fly | 98 | n/m | yes | menu numbers clashed with Johto's at the merge | merged; found why map scripts sometimes did not rebuild; raised the Waterfall lock-in |
 | SV3 | Sonnet, low | S4 | Sevii 4–7: Lorelei, warehouse, sapphire, Tanoby, Unown letters | 119 | n/m | yes | one of SV2's tests met its rival scene | merged; both together 308/308 |
 | KR | Sonnet, low | S5 | Kanto return: Giovanni's gym, Route 23, Victory Road, Indigo, Articuno, Mewtwo | 144 | n/m | yes | none | merged; its league test took 25 minutes and is being split |

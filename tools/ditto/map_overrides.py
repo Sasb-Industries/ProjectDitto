@@ -52,6 +52,10 @@ LAYOUT_PATCHES = {
     ],
 }
 
+# The New Bark bedroom: Crystal draws the bed there through its decoration system, which is not
+# imported, so the feathery bed is put back where Crystal places it (top and bottom half, solid).
+LAYOUT_PATCHES["PlayersHouse2F"] = [("tiles", 0, 4, [[0x0421], [0x0422]])]
+
 # Seafoam B4F: the ladder up to ARTICUNO's ice ledge (10-11, 4) becomes two rough boulders to
 # climb with ROCK CLIMB, straight out of the water below them (route.md, leg 4; Sasha, 2026-12-21).
 for _layout in ("SeafoamIslands_B4F", "SeafoamIslands_B4F_CurrentStopped"):

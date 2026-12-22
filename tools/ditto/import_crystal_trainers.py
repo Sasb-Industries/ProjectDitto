@@ -481,8 +481,7 @@ def build(crystal_root):
                 want = [resolve_move(dex, mv) for mv in m["moves"]]
                 legal = dex.legal_moves(sp, lvl)
                 real = [w for w in want if w and w != "MOVE_NONE"]
-                if None in want or not real or any(w not in legal or w in kt.DISALLOWED_MOVES for w in real) \
-                        or any(dex.moves[w][0] == "TYPE_FAIRY" for w in real):
+                if None in want or not real or any(w not in legal or w in kt.DISALLOWED_MOVES for w in real):
                     stats["Pokemon on default moves (a Crystal move is not legal in Gen 3)"] += 1
                 else:
                     mv = [w for w in want] if verbatim else kt.update_moves(dex, sp0, m["lvl"], sp, lvl, [w for w in want])

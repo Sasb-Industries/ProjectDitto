@@ -400,6 +400,9 @@
 #define FLAG_JOHTO_TUTOR2_BLAST_BURN             JOHTO_STORY_FLAG(522)
 #define FLAG_JOHTO_TUTOR2_HYDRO_CANNON           JOHTO_STORY_FLAG(523)
 
+// ---- Story pieces of 2026-12-22 (flags 524-) ----
+#define FLAG_DITTO_BEAT_RIVAL_VICTORY_ROAD       JOHTO_STORY_FLAG(524) // the Hoenn rival's last battle
+
 // ---- Postgame: Mt. Silver and Red (flags 425-440; none used) ----
 // Sasha's answers of 2026-12-21 use 426 of this range (the Kanto story block is full).
 #define FLAG_DITTO_SECOND_FOSSIL        JOHTO_STORY_FLAG(426) // Pewter's scientist gave the other Mt. Moon fossil

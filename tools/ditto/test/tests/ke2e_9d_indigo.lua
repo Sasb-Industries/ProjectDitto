@@ -1,5 +1,5 @@
 -- End-to-end playthrough, part 12: the Indigo League to the Hall of Fame and home to Pallet, then
--- ARTICUNO in Seafoam, Cerulean Cave's guard and MEWTWO. The lead's HP and PP are topped up in the
+-- ARTICUNO in Seafoam and Cerulean Cave's guard. The lead's HP and PP are topped up in the
 -- league battles (kretWin, as in kret_league). Loads state 11, saves state 12.
 MAX_FRAMES = 60 * 60 * 600
 
@@ -97,29 +97,13 @@ test(function()
     ksstRun("e2e_climbdown", 3)
     expect(at(C.MAP_SEAFOAM_ISLANDS_B4F, 10, 5), "climbed down (" .. where() .. ")")
 
-    -- Cerulean Cave: all three conditions are now met
+    -- Cerulean Cave stays shut until CELIO has both gemstones (part 15)
     repel()
     ke2eSurf = true -- the climb down ends in the water
     expect(ke2eTo("Route20"), "out of Seafoam (" .. where() .. ")")
     ke2eSurf = false
     expect(ke2e2Fly(KE2E2_FLY.cerulean, C.MAP_CERULEAN_CITY), "flew to Cerulean (" .. where() .. ")")
     expect(ke2eTo("CeruleanCity", 1, 14), "surfed to the cave (" .. where() .. ")")
-    expect(objat(1, 13) == nil, "the guard is gone")
-    pushwarp(KEY.UP, 90); wait(60)
-    expect(at(C.MAP_CERULEAN_CAVE_1F), "into Cerulean Cave (" .. where() .. ")")
-    down(24, 11, C.MAP_CERULEAN_CAVE_2F)
-    down(5, 6, C.MAP_CERULEAN_CAVE_1F)
-    down(1, 7, C.MAP_CERULEAN_CAVE_B1F)
-    repel()
-    expect(ke2e2Walk(7, 13), "down through Cerulean Cave to MEWTWO (" .. where() .. ")")
-    face(KEY.UP); hold(KEY.A, 4); wait(150)
-    ke2eShot("12_05_mewtwo")
-    for _ = 1, 100 do if ktrInBattle() then break end hold(KEY.A, 4); wait(16) end
-    wait(300)
-    local _, level = ktrEnemy(1)
-    expect(level == 85, "MEWTWO at 85 (" .. tostring(level) .. ")")
-    kretWin()
-    kretAdvance()
-    expect(flag(C.FLAG_KANTO_STORY_FOUGHT_MEWTWO) and objat(7, 12) == nil, "beaten and gone")
+    expect(objat(1, 13) ~= nil, "the guard is still there")
     ke2eSave(12)
 end)

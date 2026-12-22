@@ -27,13 +27,14 @@ VioletPokecenter1F_EventScript_AideSecondAsk::
 	msgbox VioletPokecenter1F_AideAskEgg, MSGBOX_YESNO
 VioletPokecenter1F_EventScript_AideAnswer::
 	goto_if_eq VAR_RESULT, NO, VioletPokecenter1F_EventScript_AideRefused
-	getpartysize
-	goto_if_eq VAR_RESULT, PARTY_SIZE, VioletPokecenter1F_EventScript_AidePartyFull
+	specialvar VAR_RESULT, DittoHasRoomForEgg
+	goto_if_eq VAR_RESULT, FALSE, VioletPokecenter1F_EventScript_AidePartyFull
 	giveegg SPECIES_TOGEPI
 	playfanfare MUS_OBTAIN_ITEM
 	message VioletPokecenter1F_Text_ReceivedEgg
 	waitmessage
 	waitfanfare
+	call DittoIncubator_EventScript_TellIfSent
 	setflag FLAG_JOHTO_A1_GOT_TOGEPI_EGG
 	clearflag FLAG_JOHTO_HIDE_ELMS_AIDE_IN_LAB
 @ Project Ditto: NEW LINE for Sasha's review (Crystal: "Please call PROF. ELM when that EGG hatches!", no phones here)

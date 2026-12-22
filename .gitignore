@@ -49,3 +49,4 @@ prefabs.json
 
 # Claude Code agent worktrees
 .claude/worktrees/
+include/constants/ditto_link_fingerprint.h

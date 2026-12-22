@@ -5,6 +5,7 @@
 #include "data.h"
 #include "daycare.h"
 #include "decompress.h"
+#include "ditto_incubator.h"
 #include "event_data.h"
 #include "international_string_util.h"
 #include "link.h"
@@ -22,6 +23,7 @@
 #include "string_util.h"
 #include "tv.h"
 #include "constants/items.h"
+#include "constants/pokemon.h"
 #include "constants/battle_frontier.h"
 
 static void CB2_ReturnFromChooseHalfParty(void);
@@ -93,6 +95,13 @@ u8 ScriptGiveEgg(u16 species)
     isEgg = TRUE;
     SetMonData(&mon, MON_DATA_IS_EGG, &isEgg);
 
+    // Project Ditto: a full party sends the egg to the incubator, and only then to the PC
+    {
+        u8 given = DittoGiveEggMon(&mon);
+
+        if (given != MON_CANT_GIVE)
+            return given;
+    }
     return GiveMonToPlayer(&mon);
 }
 
@@ -146,6 +155,22 @@ void CreateScriptedWildMon(u16 species, u8 level, u16 item)
         heldItem[1] = item >> 8;
         SetMonData(&gEnemyParty[0], MON_DATA_HELD_ITEM, heldItem);
     }
+}
+
+// Project Ditto: Friday's LAPRAS in Union Cave (special). 31 in every IV, and EVs of
+// 252 HP, 252 SP. ATK and 6 SPEED (the 510 the game allows); kept when it is caught.
+void DittoMakeEnemyMonPerfectLapras(void)
+{
+    static const u8 sEvs[NUM_STATS] = {[STAT_HP] = 252, [STAT_SPEED] = 6, [STAT_SPATK] = 252};
+    u8 iv = MAX_PER_STAT_IVS;
+    u32 i;
+
+    for (i = 0; i < NUM_STATS; i++)
+    {
+        SetMonData(&gEnemyParty[0], MON_DATA_HP_IV + i, &iv);
+        SetMonData(&gEnemyParty[0], MON_DATA_HP_EV + i, &sEvs[i]);
+    }
+    CalculateMonStats(&gEnemyParty[0]);
 }
 
 void ScriptSetMonMoveSlot(u8 monIndex, u16 move, u8 slot)

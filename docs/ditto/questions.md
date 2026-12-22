@@ -25,4 +25,9 @@ Questions 29–57 and 60 were answered on 2026-12-21, except those below; the an
 
 84. The incubator's list numbers its eggs (EGG 1 to EGG 6) and does not say what is inside, as the originals never do. Pick: keep.
 
+85. Cable battles at the LV. 50 rule scale stronger Pokémon down to 50 for the battle instead of refusing them. Pick: keep.
+86. Cable trades work from the start and eggs can be traded; Emerald asked for the National Pokédex first. Pick: keep.
+87. The Battle Frontier's rooms for two linked players are closed. Pick: keep closed for 1.0.
+88. SILVER does not battle on the day the player takes his egg, unless it is a Tuesday, Thursday or Saturday. Pick: keep.
+
 **To read, not a yes or no:** every new line of dialogue is marked `NEW LINE for Sasha's review` in the map scripts and item descriptions.
