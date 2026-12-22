@@ -10,7 +10,7 @@ plus any --flag), and nothing else. Two Johto engine rules are added to the shar
 leaves them on the door), and a whirlpool is a wall unless the WHIRLPOOL ability is given.
 
 It does NOT model: any Crystal roadblock that is a coordinate trigger or a script (none are
-placed yet); Fly, Teleport, Dig; Ice Path's sliding (ice is walked on, which over-approximates
+modelled by default; --states adds the ones that gate progress); Fly, Teleport, Dig; Ice Path's sliding (ice is walked on, which over-approximates
 the reach); NPC movement (wandering objects are ignored) or trainer sight; the Ice Path rocks'
 and boulders' pushing beyond Kanto's rules; cut trees growing back (a tree is passable in both
 directions once the player has Cut); Headbutt trees (walls); warps that Crystal's Kanto links turn
@@ -22,6 +22,7 @@ edges, the arrival rule) are the ones that have fooled it, so every "does not ho
 
 Usage:
   python3 tools/ditto/check_johto_reach.py --self-check                     # reproduces what the in-game tests prove (all must pass)
+  python3 tools/ditto/check_johto_reach.py --states                         # story states with the scripted gates: gates, traps, the way back to Kanto
   python3 tools/ditto/check_johto_reach.py --table                          # maps reached per set of field moves, from New Bark and Route 26
   python3 tools/ditto/check_johto_reach.py                                  # from New Bark, no field moves
   python3 tools/ditto/check_johto_reach.py --with CUT,SURF,ROCK_SMASH,STRENGTH,FLASH,WATERFALL
@@ -116,6 +117,169 @@ class JohtoSearch(C.Search):
             if te not in (C.ELEV_ANY, C.ELEV_MULTI):
                 p = te
         return (mid, x, y + 1, e, p)
+
+
+# --------------------------------------------------------------------------------------------
+# The hand-scripted gates (--states): coordinate triggers and map scripts that turn the player back,
+# and the story states in the order docs/ditto/johto_scripting.md gives them. Gates made of standing
+# objects need no rule: a state sets their hide flags.
+# --------------------------------------------------------------------------------------------
+def coord_tiles(mapname, script):
+    ev = json.loads((REPO / "data/maps" / mapname / "map.json").read_text())
+    return [(mapname, c["x"], c["y"]) for c in ev["coord_events"] if c.get("script", "").endswith(script)]
+
+
+def johto_rules():
+    def unless(flag):
+        return lambda s: not s.flag(flag)
+    return [
+        C.R("route32_egg", "Route 32 (18,8): the cooltrainer walks the player back until the Togepi Egg is fetched.",
+            "Route32 scripts (CooltrainerMStopsYouScene)", unless("FLAG_JOHTO_A2_READS_A1_GOT_TOGEPI_EGG"),
+            block=coord_tiles("Route32", "CooltrainerMStopsYouScene"), targets=["UnionCave1F", "AzaleaTown"]),
+        C.R("ecruteak_gym", "Ecruteak Gym: the old man throws the player out until the beasts are released.",
+            "EcruteakGym scripts (ForcedToLeave)", unless("FLAG_JOHTO_STORY_BEASTS_RELEASED"),
+            block=[("EcruteakCity", 6, 27)], targets=["EcruteakGym"]),
+        C.R("mahogany_candy", "Mahogany Town (19,9): the candy seller stops the way east until the Radio Tower is cleared.",
+            "MahoganyTown scripts (TryARageCandyBarScript)", unless("FLAG_JOHTO_STORY_RADIO_TOWER_CLEARED"),
+            block=coord_tiles("MahoganyTown", "TryARageCandyBarScript"), targets=["Route44", "IcePath1F", "BlackthornCity"]),
+        # object gates, named so the table reports them
+        C.R("route30_battle", "Route 30: Joey's battle and the hiker at (9,6) until Elm has the Egg.",
+            "Route30 map.json objects", unless("FLAG_JOHTO_HIDE_ROUTE_30_BATTLE"), targets=["Route31", "VioletCity"]),
+        C.R("ilex_woodcutter", "Ilex Forest (8,26): the woodcutter until the Farfetch'd is herded home.",
+            "IlexForest map.json object", unless("FLAG_JOHTO_A2_HERDED_FARFETCHD"), targets=["Route34"]),
+        C.R("sudowoodo", "Route 36 (35,9): Sudowoodo until watered.", "Route36 map.json object",
+            unless("FLAG_JOHTO_HIDE_ROUTE_36_SUDOWOODO"), targets=["Route37", "EcruteakCity"]),
+        C.R("mahogany_gym", "Mahogany Town (6,14): a man blocks the gym until the Rocket base is cleared.",
+            "MahoganyTown map.json object", unless("FLAG_JOHTO_HIDE_MAHOGANY_TOWN_POKEFAN_M_BLOCKS_GYM"),
+            targets=["MahoganyGym"]),
+        C.R("blackthorn_gym", "Blackthorn City (18,12): a man blocks the gym until the Radio Tower is cleared.",
+            "BlackthornCity map.json object", unless("FLAG_JOHTO_STORY_RADIO_TOWER_CLEARED"), targets=["BlackthornGym1F"]),
+        C.R("dragons_den", "Blackthorn City (20,2): a man blocks the Dragon's Den until Clair is beaten.",
+            "BlackthornCity map.json object", unless("FLAG_JOHTO_A8_BEAT_CLAIR"), targets=["DragonsDen1F"]),
+        C.R("mt_silver", "Victory Road Gate (3,5): the guard to Route 28 until the Hoenn league is beaten.",
+            "VictoryRoadGate map.json object", unless("FLAG_SYS_GAME_CLEAR"), targets=["Route28"]),
+        C.R("league_gate", "Victory Road Gate (10,11): the guard to Route 26 needs seven Kanto badges.",
+            "VictoryRoadGate map.json object", unless("FLAG_DITTO_JOHTO_GATE_OPEN"), targets=["Route26"]),
+    ]
+
+
+# (name, abilities added, flags set (cumulative))
+JOHTO_STATES = [
+    ("arrival", [], ["FLAG_DITTO_JOHTO_GATE_OPEN"]),
+    ("falkner", [], ["FLAG_JOHTO_HIDE_ROUTE_30_BATTLE", "FLAG_JOHTO_A2_READS_A1_GOT_TOGEPI_EGG"]),
+    ("bugsy", [], ["FLAG_JOHTO_HIDE_SLOWPOKE_WELL_ROCKETS", "FLAG_JOHTO_HIDE_SLOWPOKE_WELL_SLOWPOKES",
+                   "FLAG_JOHTO_A2_HERDED_FARFETCHD"]),
+    ("whitney", [], ["FLAG_JOHTO_HIDE_ROUTE_36_SUDOWOODO"]),
+    ("morty", [], ["FLAG_JOHTO_STORY_BEASTS_RELEASED", "FLAG_JOHTO_HIDE_ECRUTEAK_GYM_GRAMPS"]),
+    ("chuck_jasmine", [], ["FLAG_JOHTO_STORY_AMPHY_CURED"]),
+    ("pryce", ["WHIRLPOOL"], ["FLAG_JOHTO_HIDE_MAHOGANY_TOWN_POKEFAN_M_BLOCKS_GYM", "FLAG_JOHTO_HIDE_ROUTE_43_GATE_ROCKETS"]),
+    ("radio_tower", [], ["FLAG_JOHTO_STORY_RADIO_TOWER_CLEARED", "FLAG_JOHTO_HIDE_MAHOGANY_TOWN_POKEFAN_M_BLOCKS_EAST",
+                         "FLAG_JOHTO_HIDE_BLACKTHORN_CITY_SUPER_NERD_BLOCKS_GYM"]),
+    ("clair", ["ROCK_CLIMB"], ["FLAG_JOHTO_A8_BEAT_CLAIR", "FLAG_JOHTO_HIDE_BLACKTHORN_CITY_GRAMPS_BLOCKS_DRAGONS_DEN"]),
+    ("hoenn_league", [], ["FLAG_SYS_GAME_CLEAR"]),
+]
+STATE_EXPECT = {"route32_egg": "falkner", "route30_battle": "falkner", "ilex_woodcutter": "bugsy", "sudowoodo": "whitney",
+                "ecruteak_gym": "morty", "mahogany_candy": "radio_tower", "mahogany_gym": "pryce", "blackthorn_gym": "radio_tower",
+                "dragons_den": "clair", "mt_silver": "hoenn_league", "league_gate": "arrival"}
+NAMES = [n for n, _, _ in JOHTO_STATES]
+
+
+def state_at(name, waterfall=True):
+    abil = [a for a in ARRIVAL if waterfall or a != "WATERFALL"]
+    flags = []
+    for n, ab, fl in JOHTO_STATES:
+        abil += ab
+        flags += fl
+        if n == name:
+            return abil, flags
+    raise KeyError(name)
+
+
+def run_johto(w, name, waterfall=True, start=("VictoryRoadGate", 17, 7), arrive=True):
+    abil, flags = state_at(name, waterfall)
+    C.ROADBLOCKS[:] = johto_rules()
+    try:
+        return search(w, start, abil, flags, arrive=arrive)
+    finally:
+        C.ROADBLOCKS[:] = []
+
+
+def kanto_exits(s):
+    """The Kanto maps the search walks out to (none: no way back)."""
+    return sorted(e for e in s.exits if isinstance(e, str) and e.startswith("MAP_"))
+
+
+def stuck_states(w, s):
+    """States of a search from which no key presses reach an exit to Kanto."""
+    rev, safe = {}, set()
+    for st in s.parent:
+        for ns, note in s.moves_from(st):
+            if ns[0] == "EXIT":
+                if str(ns[1]).startswith("MAP_"):
+                    safe.add(st)
+            else:
+                rev.setdefault(ns, []).append(st)
+    dq = list(safe)
+    while dq:
+        for p in rev.get(dq.pop(), ()):
+            if p not in safe:
+                safe.add(p)
+                dq.append(p)
+    return set(s.parent) - safe
+
+
+def one_ways(w, s, stuck):
+    """The moves from a tile that can still get back into one that cannot, as (from, to, note)."""
+    out = []
+    for st in s.parent:
+        if st in stuck:
+            continue
+        for ns, note in s.moves_from(st):
+            if ns[0] != "EXIT" and ns in stuck:
+                out.append((st, ns, note))
+    return sorted(out, key=lambda e: len(s.path(e[0])))
+
+
+def cmd_states(w):
+    """Per story state: maps reached, the scripted gates, and whether Kanto can be walked back to."""
+    first = {}
+    for wf in (True, False):
+        print(f"== arriving from the League gate, {'with' if wf else 'WITHOUT'} Waterfall ==")
+        for n in NAMES:
+            s = run_johto(w, n, wf)
+            got = reached_names(w, s)
+            print(f"  {n:14} {len(got):3} maps; walk back to Kanto: {', '.join(kanto_exits(s)) or 'NONE'}")
+            if wf:
+                for g in got:
+                    first.setdefault(g, n)
+    print("== stuck: tiles with no walking way back to Kanto, WITHOUT Waterfall ==")
+    for n in ("arrival", "clair", "hoenn_league"):
+        s = run_johto(w, n, False)
+        stuck = stuck_states(w, s)
+        maps = sorted({w.maps[t[0]].name for t in stuck})
+        print(f"  {n}: {len(stuck)} of {len(s.parent)} states, on {len(maps)} maps; one-way steps into them:")
+        for p, q, note in one_ways(w, s, stuck)[:6]:
+            print(f"    {w.maps[p[0]].name} ({p[1]},{p[2]}) -> {w.maps[q[0]].name} ({q[1]},{q[2]}) [{note or 'step'}]")
+    print("== gates (first state each target is reached, with Waterfall) ==")
+    for r in johto_rules():
+        want = STATE_EXPECT[r.key]
+        for t in r.targets:
+            f = first.get(t)
+            verdict = "never" if f is None else ("BYPASS" if NAMES.index(f) < NAMES.index(want) else "holds")
+            print(f"  {r.key:16} {t:16} opens {want:14} first {f or '-':14} {verdict}")
+    print("== trapped sets (safe: the start, a Pokemon Center, or leaving Johto) ==")
+    for wf in (True, False):
+        for n in NAMES:
+            s = run_johto(w, n, wf)
+            root = next(t for t, (par, note) in s.parent.items() if par is None)
+            centers = {m.id for m in w.maps.values() if "Pokecenter1F" in m.name}
+            comps = C.find_trapped(w, s, {root[:3]}, centers)
+            if comps:
+                out = []
+                C.report_trapped(w, s, comps, f"{n} {'with' if wf else 'no'} Waterfall", out)
+                print("\n".join(out[:12]))
+            else:
+                print(f"  {n} {'with' if wf else 'no'} Waterfall: none")
 
 
 def build():
@@ -393,6 +557,18 @@ def self_check(w):
            count(nb, A + ["WHIRLPOOL", "ROCK_CLIMB"], rf), count(nb, A, sudo_flag + rf), count(nb, A + ["WHIRLPOOL", "ROCK_CLIMB"], sudo_flag + rf)]
     check("doc numbers: maps reached (New Bark none / Route 26 none / New Bark six / Route 26 six / + Whirlpool, Rock Climb / Sudowoodo cleared / and + both)"
           " = 18 / 5 / 71 / 71 / 71 / 187 / 195 (the Ilex woodcutter shuts the forest, so Goldenrod is no longer reached from New Bark)", got == [18, 5, 71, 71, 71, 187, 195], str(got))
+    # -- the scripted gates and the way home (--states) ----------------------------------------------------
+    for wf in (True, False):
+        for n in ("arrival", "clair", "hoenn_league"):
+            s = run_johto(w, n, wf, start=("NewBarkTown", 12, 10), arrive=False)
+            back = "MAP_ROUTE22" in kanto_exits(s)
+            check(f"states: {'with' if wf else 'WITHOUT'} Waterfall at {n}, from New Bark Town Kanto is "
+                  f"{'reachable' if wf else 'not reachable'} on foot (kgat_johto_stuck)", back == wf)
+        check(f"states: {'with' if wf else 'WITHOUT'} Waterfall, {'no' if wf else 'some'} tile reached from the League gate is stuck",
+              bool(stuck_states(w, run_johto(w, "arrival", wf))) != wf)
+    got = run_johto(w, "arrival")
+    check("states: at arrival Route 32 (cooltrainer) and Route 30 (Egg) hold: no Azalea, no Violet",
+          not ({"AzaleaTown", "VioletCity"} & reached_names(w, got)))
     print(f"{ok[0]} passed, {ok[1]} failed")
     return ok[1] == 0
 
@@ -431,11 +607,15 @@ def main():
     ap.add_argument("--minimal", nargs="+")
     ap.add_argument("--trapped", action="store_true")
     ap.add_argument("--strict", action="store_true")
+    ap.add_argument("--states", action="store_true", help="story states with the scripted gates: gates, traps, the way back to Kanto")
     ap.add_argument("--self-check", action="store_true")
     ap.add_argument("--table", action="store_true")
     ap.add_argument("--old-arrival", action="store_true", help="the Kanto rule (the player stays ON a door tile after a warp): shows the error this tool used to make")
     a = ap.parse_args()
     w = build()
+    if a.states:
+        cmd_states(w)
+        return
     if a.self_check:
         sys.exit(0 if self_check(w) else 1)
     if a.table:
