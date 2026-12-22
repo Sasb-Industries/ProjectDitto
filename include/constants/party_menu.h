@@ -49,6 +49,12 @@
 #define TUTOR_MOVE_BLAST_BURN      31
 #define TUTOR_MOVE_HYDRO_CANNON    32
 
+// Project Ditto: Goldenrod's coin move tutor. Its moves are TMs, so who can learn them comes from the
+// TM learnsets, not sTutorLearnsets.
+#define TUTOR_MOVE_COIN_FLAMETHROWER 33
+#define TUTOR_MOVE_COIN_THUNDERBOLT  34
+#define TUTOR_MOVE_COIN_ICE_BEAM     35
+
 #define PARTY_LAYOUT_SINGLE          0
 #define PARTY_LAYOUT_DOUBLE          1
 #define PARTY_LAYOUT_MULTI           2

@@ -156,6 +156,7 @@
 #define MULTI_DITTO_SEA_ALL_MORE                               161
 #define MULTI_DITTO_SEA_4567                                   162
 #define MULTI_DITTO_MUSHROOMS                                  163
+#define MULTI_JOHTO_COIN_TUTOR 164    // Project Ditto: Goldenrod's coin move tutor
 
 // Lilycove SS Tidal Multichoice Selections
 #define SSTIDAL_SELECTION_SLATEPORT        0

@@ -29,7 +29,8 @@
 
 extern const u8 RuinsOfAlphAerodactylChamber_FlashOpensWall[];
 
-// ---- Which UNOWN are about: each solved puzzle releases a group of letters (Crystal). ----
+// ---- Which UNOWN are about: each solved puzzle releases a group of letters (Crystal). With all four
+// solved, "!" and "?" join them (Sasha, 2026-12-21). ----
 
 static const u16 sSolvedFlags[] = {
     FLAG_JOHTO_A2_SOLVED_KABUTO_PUZZLE,      // A-K
@@ -46,8 +47,8 @@ static bool8 IsOnMap(u16 map)
 
 u8 DittoRandomUnlockedUnownLetter(void)
 {
-    u8 letters[26];
-    u32 count = 0, i, j;
+    u8 letters[NUM_UNOWN_FORMS];
+    u32 count = 0, solved = 0, i, j;
 
     for (i = 0; i < ARRAY_COUNT(sSolvedFlags); i++)
     {
@@ -55,7 +56,13 @@ u8 DittoRandomUnlockedUnownLetter(void)
         {
             for (j = sGroupFirst[i]; j < sGroupFirst[i + 1]; j++)
                 letters[count++] = j + 1;
+            solved++;
         }
+    }
+    if (solved == ARRAY_COUNT(sSolvedFlags))
+    {
+        for (j = sGroupFirst[ARRAY_COUNT(sSolvedFlags)]; j < NUM_UNOWN_FORMS; j++)
+            letters[count++] = j + 1;
     }
     return count ? letters[Random() % count] : 0;
 }

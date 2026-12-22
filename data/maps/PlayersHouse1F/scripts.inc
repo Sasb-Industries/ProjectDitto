@@ -1,9 +1,9 @@
 @ Project Ditto: the player's old house in New Bark Town (johto_scripting.md, area 1). Crystal's
-@ Mom is a relative who looks after the house (no Bank of Mom, no Pokegear). Like Pallet's aunt,
+@ Mom is the player's GRANDMA, who looks after the house (no Bank of Mom, no Pokegear). Like Pallet's aunt,
 @ she heals the party, and a blackout in Johto before any Johto POKéMON CENTER wakes the player
 @ here: HEAL_LOCATION_JOHTO_PLAYERS_HOUSE (7, 5), set as the respawn on first arrival in Johto
 @ (Route 26 and Route 27, FLAG_JOHTO_A1_ARRIVED). Every Johto center sets its own on entry.
-@ The relative's lines are new; Sasha reviews them.
+@ She is the player's grandmother (decided by Sasha, 2026-12-21). Her lines are new.
 
 PlayersHouse1F_MapScripts::
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, PlayersHouse1F_OnFrame
@@ -84,6 +84,25 @@ PlayersHouse1F_EventScript_NeighborMain::
 	release
 	end
 
+@ Crystal's kitchen signs speak of Mom; here it is Grandma's kitchen.
+PlayersHouse1F_StoveScript::
+	msgbox PlayersHouse1F_Text_GrandmaStove, MSGBOX_SIGN
+	end
+
+PlayersHouse1F_SinkScript::
+	msgbox PlayersHouse1F_Text_GrandmaSink, MSGBOX_SIGN
+	end
+
+@ Project Ditto: NEW LINE for Sasha's review (Crystal's line, with Grandma for Mom)
+PlayersHouse1F_Text_GrandmaStove:
+	.string "Grandma's specialty!\p"
+	.string "CINNABAR VOLCANO BURGER!$"
+
+@ Project Ditto: NEW LINE for Sasha's review (Crystal's line, with Grandma for Mom)
+PlayersHouse1F_Text_GrandmaSink:
+	.string "The sink is spotless. Grandma likes it\n"
+	.string "clean.$"
+
 PlayersHouse1F_Text_Welcome:
 	.string "GRANDMA: {PLAYER}! You came all the\n"
 	.string "way from KANTO!\p"
@@ -129,14 +148,6 @@ PlayersHouse1F_Neighbor:
 @ Crystal trigger not placed: (8, 4) SCENE_PLAYERSHOUSE1F_MEET_MOM -> MeetMomLeftScript
 @ Crystal trigger not placed: (9, 4) SCENE_PLAYERSHOUSE1F_MEET_MOM -> MeetMomRightScript
 
-PlayersHouse1F_StoveScript::
-	msgbox PlayersHouse1F_StoveText, MSGBOX_SIGN
-	end
-
-PlayersHouse1F_SinkScript::
-	msgbox PlayersHouse1F_SinkText, MSGBOX_SIGN
-	end
-
 PlayersHouse1F_FridgeScript::
 	msgbox PlayersHouse1F_FridgeText, MSGBOX_SIGN
 	end
@@ -144,13 +155,6 @@ PlayersHouse1F_FridgeScript::
 PlayersHouse1F_TVScript::
 	msgbox PlayersHouse1F_TVText, MSGBOX_SIGN
 	end
-
-PlayersHouse1F_StoveText:
-	.string "Mom's specialty!\p"
-	.string "CINNABAR VOLCANO BURGER!$"
-
-PlayersHouse1F_SinkText:
-	.string "The sink is spotless. Mom likes it clean.$"
 
 PlayersHouse1F_FridgeText:
 	.string "Let's see what's in the fridge…\p"

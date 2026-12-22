@@ -2061,6 +2061,9 @@ static u8 CanMonLearnTMTutor(struct Pokemon *mon, u16 item, u8 tutor)
         return CAN_LEARN_MOVE;
 }
 
+// Project Ditto: the coin tutor's TMs, in TUTOR_MOVE_COIN_* order
+static const u16 sCoinTutorTms[] = {ITEM_TM35, ITEM_TM24, ITEM_TM13};
+
 static u16 GetTutorMove(u8 tutor)
 {
     switch (tutor) // Project Ditto
@@ -2072,6 +2075,8 @@ static u16 GetTutorMove(u8 tutor)
     case TUTOR_MOVE_HYDRO_CANNON:
         return MOVE_HYDRO_CANNON;
     }
+    if (tutor >= TUTOR_MOVE_COIN_FLAMETHROWER)
+        return ItemIdToBattleMoveId(sCoinTutorTms[tutor - TUTOR_MOVE_COIN_FLAMETHROWER]);
     return gTutorMoves[tutor];
 }
 
@@ -2086,6 +2091,8 @@ static bool8 CanLearnTutorMove(u16 species, u8 tutor)
     case TUTOR_MOVE_HYDRO_CANNON:
         return species == SPECIES_BLASTOISE;
     }
+    if (tutor >= TUTOR_MOVE_COIN_FLAMETHROWER)
+        return CanSpeciesLearnTMHM(species, ITEM_TO_TMHM_INDEX(sCoinTutorTms[tutor - TUTOR_MOVE_COIN_FLAMETHROWER])) != 0;
     if (sTutorLearnsets[species] & (1 << tutor))
         return TRUE;
     else

@@ -1,4 +1,4 @@
--- Tin Tower 1F: walking in plays the meeting and starts Suicune (Lv 74). As in Crystal the player
+-- Tin Tower 1F: walking in plays the meeting and starts Suicune (Lv 75). As in Crystal the player
 -- cannot run, ROAR and TELEPORT fail; beating it brings Eusine and the three sages, hides the other
 -- beasts and ends the sightings.
 local function move(cursorRight, cursorDown)
@@ -13,13 +13,13 @@ end
 test(function()
     newgame()
     setflag(C.FLAG_SYS_POKEMON_GET)
-    givemon(C.SPECIES_MEWTWO, 100, C.MOVE_ROAR, C.MOVE_TELEPORT, C.MOVE_PSYCHIC)
+    givemon(C.SPECIES_MEWTWO, 100, C.MOVE_ROAR, C.MOVE_TELEPORT, C.MOVE_EARTHQUAKE)
     ktrSetBattleStyle(); kjtBeatAll(); repel(); kclkSet(1, 12)
     warp(C.MAP_TIN_TOWER_1F, 9, 15)
     wait(120); shot("ja9_suicune_approach")
     ja9ToBattle()
     local sp, lvl = ktrEnemy(1)
-    expect(sp == C.SPECIES_SUICUNE and lvl == 74, "Suicune Lv 74 (" .. tostring(sp) .. " " .. tostring(lvl) .. ")")
+    expect(sp == C.SPECIES_SUICUNE and lvl == 75, "Suicune Lv 75 (" .. tostring(sp) .. " " .. tostring(lvl) .. ")")
     shot("ja9_suicune_battle")
     expect(not ja9Run(), "RUN does not end the battle")
     shot("ja9_suicune_cant_escape")
@@ -36,7 +36,7 @@ test(function()
     expect(ktrInBattle(), "still in battle after TELEPORT")
     for _ = 1, 12 do
         if not ktrInBattle() then break end
-        move(false, true) -- PSYCHIC
+        move(false, true) -- EARTHQUAKE (physical: MIRROR COAT cannot answer it)
         for _ = 1, 30 do
             hold(KEY.A, 4); wait(16)
             if not ktrInBattle() then break end

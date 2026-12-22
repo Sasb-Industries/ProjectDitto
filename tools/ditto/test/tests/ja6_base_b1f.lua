@@ -1,5 +1,5 @@
 -- Rocket base B1F: a security camera (two Rockets, one fight each, once only), a floor trap (a wild
--- Koffing Lv 64 that knows only Self-Destruct), and the camera switch turning both off.
+-- Koffing Lv 65 that knows only Self-Destruct), and the camera switch turning both off.
 test(function()
     newgame()
     ja6Lead()
@@ -32,7 +32,7 @@ test(function()
     expect(ok, "a trap went off at (2,7)")
     if ok then
         local sp, lvl = ktrEnemy(1)
-        expect(sp == C.SPECIES_KOFFING and lvl == 64, "it is Koffing Lv 64 (" .. tostring(sp) .. " Lv" .. tostring(lvl) .. ")")
+        expect(sp == C.SPECIES_KOFFING and lvl == 65, "it is Koffing Lv 65 (" .. tostring(sp) .. " Lv" .. tostring(lvl) .. ")")
         wait(150); shot("ja6_b1f_trap")
         ktrWinBattle(600)
     end

@@ -827,6 +827,19 @@ static const struct MenuAction MultichoiceList_DittoQuiz5[] =
     {sText_DittoQuiz5_2},
 };
 
+// Project Ditto: Goldenrod's coin move tutor
+static const u8 sText_DittoCoinTutor_Flamethrower[] = _("FLAMETHROWER");
+static const u8 sText_DittoCoinTutor_Thunderbolt[] = _("THUNDERBOLT");
+static const u8 sText_DittoCoinTutor_IceBeam[] = _("ICE BEAM");
+static const u8 sText_DittoCoinTutor_Cancel[] = _("CANCEL");
+static const struct MenuAction MultichoiceList_DittoCoinTutor[] =
+{
+    {sText_DittoCoinTutor_Flamethrower},
+    {sText_DittoCoinTutor_Thunderbolt},
+    {sText_DittoCoinTutor_IceBeam},
+    {sText_DittoCoinTutor_Cancel},
+};
+
 // Project Ditto: railway destinations (data/scripts/ditto_railway.inc)
 static const u8 sText_DittoRailway_Goldenrod[] = _("GOLDENROD");
 static const u8 sText_DittoRailway_Saffron[] = _("SAFFRON");
@@ -950,6 +963,7 @@ static const struct MultichoiceListStruct sMultichoiceLists[] =
     [MULTI_JOHTO_DRAGON_QUIZ_3] = MULTICHOICE(MultichoiceList_DittoQuiz3),
     [MULTI_JOHTO_DRAGON_QUIZ_4] = MULTICHOICE(MultichoiceList_DittoQuiz4),
     [MULTI_JOHTO_DRAGON_QUIZ_5] = MULTICHOICE(MultichoiceList_DittoQuiz5),
+    [MULTI_JOHTO_COIN_TUTOR] = MULTICHOICE(MultichoiceList_DittoCoinTutor),
     [MULTI_BRINEY_ON_DEWFORD]          = MULTICHOICE(MultichoiceList_BrineyOnDewford),
     [MULTI_PC]                         = MULTICHOICE(MultichoiceList_Exit),
     [MULTI_ENTERINFO]                  = MULTICHOICE(MultichoiceList_EnterInfo),

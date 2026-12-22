@@ -19,7 +19,7 @@ local function meet(tag)
     shot("ja9_lugia_" .. tag .. "_cry")
     ja9ToBattle()
     local sp, lvl = ktrEnemy(1)
-    expect(sp == C.SPECIES_LUGIA and lvl == 74, "Lugia Lv 74 (" .. tostring(sp) .. " " .. tostring(lvl) .. ")")
+    expect(sp == C.SPECIES_LUGIA and lvl == 75, "Lugia Lv 75 (" .. tostring(sp) .. " " .. tostring(lvl) .. ")")
     shot("ja9_lugia_" .. tag .. "_battle")
 end
 

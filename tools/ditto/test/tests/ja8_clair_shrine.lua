@@ -84,7 +84,7 @@ test(function()
     expect(hmcount(C.ITEM_HM10) == 1 and flag(C.FLAG_DITTO_RECEIVED_HM10), "HM10 Rock Climb")
     expect(flag(C.FLAG_JOHTO_A8_GOT_DRATINI) and ka2PartyCount() == 3, "and the Dratini (a fresh visit)")
     local sp, lv = ja1Mon(3)
-    expect(sp == C.SPECIES_DRATINI and lv == 66, "level 66 Dratini (" .. tostring(sp) .. " " .. tostring(lv) .. ")")
+    expect(sp == C.SPECIES_DRATINI and lv == 65, "level 65 Dratini (" .. tostring(sp) .. " " .. tostring(lv) .. ")")
     cmd(17, 2)
     local m = {}
     for i = 0, 3 do m[#m + 1] = emu:read16(MB + 10 + i * 2) end
