@@ -48,8 +48,9 @@ OlivineGoodRodHouse_AlreadyGot::
 
 @ Project Ditto: NEW LINE for Sasha's review
 OlivineGoodRodHouse_Text_AlreadyHaveARod:
-	.string "You have a fine ROD already! Then take\n"
-	.string "these NET BALLs, they're good for fish.$"
+	.string "You have a fine ROD already!\p"
+	.string "Then take these NET BALLS. They're just\n"
+	.string "the thing for water POKéMON.$"
 
 OlivineGoodRodHouse_Text_Offer:
 	.string "OLIVINE is on the sea!\p"
