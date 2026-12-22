@@ -12,6 +12,20 @@ TinTower1F_MapScripts::
 	.byte 0
 
 TinTower1F_OnTransition::
+	call TinTower1F_EventScript_BeastsAndSages
+	call TinTower1F_EventScript_SuicuneReturns
+	end
+
+@ Project Ditto (Sasha, 2026-12-21): SUICUNE, if it was not caught, stands here again after the Hoenn league.
+TinTower1F_EventScript_SuicuneReturns::
+	goto_if_unset FLAG_JOHTO_STORY_FOUGHT_SUICUNE, TinTower1F_EventScript_Return
+	goto_if_set FLAG_JOHTO_STORY_CAUGHT_SUICUNE, TinTower1F_EventScript_Return
+	goto_if_unset FLAG_SYS_GAME_CLEAR, TinTower1F_EventScript_Return
+	clearflag FLAG_JOHTO_HIDE_TIN_TOWER_1F_SUICUNE
+	setobjectxyperm LOCALID_TIN_TOWER_1F_SUICUNE, 9, 12  @ outside the ropes, where the player can reach it
+	return
+
+TinTower1F_EventScript_BeastsAndSages::
 	setflag FLAG_JOHTO_HIDE_TIN_TOWER_1F_RAIKOU
 	setflag FLAG_JOHTO_HIDE_TIN_TOWER_1F_ENTEI
 	goto_if_set FLAG_JOHTO_STORY_GOT_RAINBOW_WING, TinTower1F_EventScript_AfterWing
@@ -22,12 +36,12 @@ TinTower1F_OnTransition::
 	goto_if_unset FLAG_JOHTO_STORY_BEASTS_RELEASED, TinTower1F_EventScript_LowerSages
 	setflag FLAG_JOHTO_HIDE_TIN_TOWER_1F_WISE_TRIO_1
 	clearflag FLAG_JOHTO_HIDE_TIN_TOWER_1F_WISE_TRIO_2
-	end
+	return
 
 TinTower1F_EventScript_LowerSages::
 	clearflag FLAG_JOHTO_HIDE_TIN_TOWER_1F_WISE_TRIO_1
 	setflag FLAG_JOHTO_HIDE_TIN_TOWER_1F_WISE_TRIO_2
-	end
+	return
 
 TinTower1F_EventScript_AfterWing::
 	setflag FLAG_JOHTO_HIDE_TIN_TOWER_1F_SUICUNE
@@ -35,7 +49,7 @@ TinTower1F_EventScript_AfterWing::
 	goto_if_unset FLAG_JOHTO_STORY_FOUGHT_HO_OH, TinTower1F_EventScript_Return
 	clearflag FLAG_JOHTO_HIDE_TIN_TOWER_1F_EUSINE
 TinTower1F_EventScript_Return::
-	end
+	return
 
 TinTower1F_EventScript_FaceSuicune::
 	clearflag FLAG_JOHTO_HIDE_TIN_TOWER_1F_SUICUNE
@@ -43,11 +57,12 @@ TinTower1F_EventScript_FaceSuicune::
 	setflag FLAG_JOHTO_HIDE_TIN_TOWER_1F_WISE_TRIO_1
 	setflag FLAG_JOHTO_HIDE_TIN_TOWER_1F_WISE_TRIO_2
 	setvar VAR_TEMP_1, 1
-	end
+	return
 
 TinTower1F_OnLoad::
-	goto_if_set FLAG_JOHTO_STORY_GOT_RAINBOW_WING, TinTower1F_EventScript_Return
+	goto_if_set FLAG_JOHTO_STORY_GOT_RAINBOW_WING, TinTower1F_EventScript_OnLoadDone
 	setmetatile 10, 2, 1, FALSE  @ plain floor over the stairs
+TinTower1F_EventScript_OnLoadDone::
 	end
 
 TinTower1F_OnFrame::
@@ -68,8 +83,10 @@ TinTower1F_EventScript_Suicune::
 	playmoncry SPECIES_SUICUNE, CRY_MODE_ENCOUNTER
 	delay 20
 	waitmoncry
-	setwildbattle SPECIES_SUICUNE, 74  @ top of the clair stage's wild band + 5 (johto_levels.py); Crystal's is 40
+	setwildbattle SPECIES_SUICUNE, 75  @ top of the clair stage's wild band + 5, rounded; Crystal's is 40
 	special DittoStartSuicuneBattle
+	specialvar VAR_RESULT, GetBattleOutcome
+	call_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, TinTower1F_EventScript_CaughtSuicune
 	removeobject LOCALID_TIN_TOWER_1F_SUICUNE
 	setflag FLAG_JOHTO_STORY_FOUGHT_SUICUNE
 	setflag FLAG_JOHTO_A6_SUICUNE_SEEN_42
@@ -177,8 +194,24 @@ TinTower1F_EventScript_Sage6After::
 	release
 	end
 
+@ Only SUICUNE is ever seen standing here (RAIKOU's and ENTEI's objects are always hidden).
 TinTower1F_ObjectEvent::
+	lock
+	faceplayer
+	playmoncry SPECIES_SUICUNE, CRY_MODE_ENCOUNTER
+	delay 15
+	waitmoncry
+	setwildbattle SPECIES_SUICUNE, 75
+	dowildbattle
+	specialvar VAR_RESULT, GetBattleOutcome
+	call_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, TinTower1F_EventScript_CaughtSuicune
+	removeobject LOCALID_TIN_TOWER_1F_SUICUNE
+	release
 	end
+
+TinTower1F_EventScript_CaughtSuicune::
+	setflag FLAG_JOHTO_STORY_CAUGHT_SUICUNE
+	return
 
 TinTower1F_Movement_PlayerEnters:
 	walk_up

@@ -257,3 +257,119 @@ DittoKanto_Tutor_Text_MimicTaughtFemale:
 DittoKanto_Tutor_Text_MimicDeclined:
 	.string "Don't you like MIMIC?$"
 
+
+DittoKanto_Tutor_Text_BodySlamTeach:
+    .string "Ready?\n"
+    .string "Boing!\p"
+    .string "We're having a BODY SLAM match\n"
+    .string "to see who wimps out first.\p"
+    .string "If you were to join us, you'd be\n"
+    .string "squashed like a bug, though…\p"
+    .string "How about I teach BODY SLAM to\n"
+    .string "a POKéMON of yours instead?$"
+
+DittoKanto_Tutor_Text_BodySlamDeclined:
+    .string "Come again!\n"
+    .string "Boing!$"
+
+DittoKanto_Tutor_Text_BodySlamWhichMon:
+    .string "Which POKéMON wants to learn how\n"
+    .string "to BODY SLAM?$"
+
+DittoKanto_Tutor_Text_BodySlamTaught:
+    .string "Boioing!$"
+
+DittoKanto_Tutor_Text_SwordsDanceTeach:
+    .string "Not many people come out here.\p"
+    .string "If I train here, I'm convinced that\n"
+    .string "I'll get stronger and stronger.\p"
+    .string "Yep, stronger and stronger…\p"
+    .string "How would you like to learn a move\n"
+    .string "like that? It's SWORDS DANCE.$"
+
+DittoKanto_Tutor_Text_SwordsDanceDeclined:
+    .string "Well, that's fine, too.$"
+
+DittoKanto_Tutor_Text_SwordsDanceWhichMon:
+    .string "All right, pick which POKéMON\n"
+    .string "I should teach it to.$"
+
+DittoKanto_Tutor_Text_SwordsDanceTaught:
+    .string "If only we could keep getting\n"
+    .string "stronger and stronger, eh?$"
+
+DittoKanto_Tutor_Text_ExplosionTeach:
+    .string "Can you imagine?\n"
+    .string "If this volcano were to erupt?\p"
+    .string "The explosion would be the end of\n"
+    .string "us. How terrifying is that?\p"
+    .string "While we're terrified, would you\n"
+    .string "like me to teach EXPLOSION?$"
+
+DittoKanto_Tutor_Text_ExplosionDeclined:
+    .string "Yeah, you're right.\n"
+    .string "It is too terrifying.$"
+
+DittoKanto_Tutor_Text_ExplosionWhichMon:
+    .string "You're terribly brave!\p"
+    .string "Which POKéMON should I teach\n"
+    .string "EXPLOSION?$"
+
+DittoKanto_Tutor_Text_ExplosionTaught:
+    .string "Using EXPLOSION while on this\n"
+    .string "volcano…\p"
+    .string "What a terrifying thrill!$"
+
+DittoKanto_Tutor_Text_UltimateMoveThatMon:
+    .string "I perfected the ultimate move of\n"
+    .string "its type…\p"
+    .string "But will no one take it for\n"
+    .string "future use?\p"
+    .string "…Hm? Hmmm!\p"
+    .string "Y-you…\n"
+    .string "Th-that {STR_VAR_1}…$"
+
+DittoKanto_Tutor_Text_JustMistaken:
+    .string "…No…\n"
+    .string "I was just mistaken.$"
+
+DittoKanto_Tutor_Text_AllowMeToTeachMonUltimateMove:
+    .string "Oh! This is the one!\n"
+    .string "This is the POKéMON!\p"
+    .string "This {STR_VAR_1} is worthy of\n"
+    .string "learning my ultimate move!\p"
+    .string "Will you allow it?\p"
+    .string "Will you allow your {STR_VAR_1} to\n"
+    .string "learn my {STR_VAR_2}?$"
+
+DittoKanto_Tutor_Text_YouRejectIt:
+    .string "Gaah! You reject it?\n"
+    .string "No, I won't be dissuaded!$"
+
+DittoKanto_Tutor_Text_LetMeConferUltimateMove:
+    .string "You will allow it?\p"
+    .string "Then, let me confer my ultimate\n"
+    .string "{STR_VAR_2} on your {STR_VAR_1}.\p"
+    .string "Ggggrah-awooo!$"
+
+DittoKanto_Tutor_Text_TaughtMove:
+    .string "Gasp, gasp, gasp…\p"
+    .string "I didn't think I could teach that\n"
+    .string "move while I still lived…$"
+
+DittoKanto_Tutor_Text_MakeBestUseOfMove:
+    .string "I implore you to make the best\n"
+    .string "use of that move and gain power!$"
+
+DittoKanto_Tutor_Text_PassedOnEverythingIKnow:
+    .string "Gasp, gasp, gasp…\p"
+    .string "I have no regrets now.\n"
+    .string "I've passed on everything I know.\p"
+    .string "Now I can live out my life knowing\n"
+    .string "my work is done.$"
+
+DittoKanto_Tutor_Text_FeelRejuvenated:
+    .string "After I passed on my knowledge to\n"
+    .string "you, I felt so much relief.\p"
+    .string "In fact, I feel rejuvenated,\n"
+    .string "as if I were younger again!$"

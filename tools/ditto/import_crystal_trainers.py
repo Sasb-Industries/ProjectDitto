@@ -424,7 +424,13 @@ def build(crystal_root):
     for k in ordinary:
         span[info[k]["stage"]].append(top(k))
 
+    takeover = johto_levels.TAKEOVER_GRUNTS
+    takeover_tops = [top(k) for k in ordinary if k[1] in takeover]
+
     def new_top(key):
+        if key[1] in takeover:
+            lo, hi = johto_levels.TAKEOVER_GRUNT_RANGE
+            return johto_levels.scale_range(top(key), top(key), min(takeover_tops), max(takeover_tops), lo, hi)[0]
         st = info[key]["stage"]
         lo, hi = johto_levels.trainer_range(st)
         a, _ = johto_levels.scale_range(top(key), top(key), min(span[st]), max(span[st]), lo, hi)
@@ -451,16 +457,19 @@ def build(crystal_root):
         else:
             target = new_top(key)
             floor_lo = lo
+        least = 1
+        if c in takeover:
+            floor_lo = least = johto_levels.TAKEOVER_GRUNT_RANGE[0]
         fr_top = top(key)
         mons = []
         for m in tr["mons"]:
             lvl = target - (fr_top - m["lvl"]) if boss else max(min(floor_lo, target) - MAX_SPREAD,
                                                               target - min(MAX_SPREAD, fr_top - m["lvl"]))
-            lvl = max(1, min(100, lvl))
+            lvl = max(least, min(100, lvl))
             sp0 = species_by.get(norm(m["species"]))
             if sp0 is None:
                 die(f"{c}: species {m['species']} is not a Gen 1-3 species here")
-            sp = kt.evolve(dex, sp0, lvl, False)
+            sp = kt.evolve(dex, sp0, lvl, False, info[key]["map"])
             if lvl < dex.min_level(sp):
                 problems.append(f"{c}: {sp} cannot be level {lvl}")
             item = resolve_item(dex, m["item"])

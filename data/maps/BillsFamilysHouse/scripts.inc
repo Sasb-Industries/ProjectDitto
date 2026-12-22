@@ -1,5 +1,5 @@
 @ Project Ditto: area 4. BILL is here once he has been met in Ecruteak's Pokemon Center (the scene there
-@ clears FLAG_JOHTO_HIDE_MET_BILL). His EEVEE is given at Lv 59, the stage's wild band (Crystal: Lv 20).
+@ clears FLAG_JOHTO_HIDE_MET_BILL). His EEVEE is given at Lv 60 (gift levels are multiples of 5; the stage's wild band) (Crystal: Lv 20).
 @ The phone number and the radio are gone (no Pokegear).
 BillsFamilysHouse_BillScript::
 	lock
@@ -14,7 +14,7 @@ BillsFamilysHouse_BillScript::
 	waitmessage
 	playfanfare MUS_OBTAIN_ITEM
 	waitfanfare
-	givemon SPECIES_EEVEE, 59
+	givemon SPECIES_EEVEE, 60
 	setflag FLAG_JOHTO_STORY_GOT_EEVEE
 	msgbox BillsFamilysHouse_Text_MayEvolve, MSGBOX_DEFAULT
 	release

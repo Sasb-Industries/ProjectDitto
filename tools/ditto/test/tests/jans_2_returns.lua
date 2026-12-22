@@ -1,0 +1,86 @@
+-- SUICUNE, HO-OH and LUGIA, fought but not caught, can be met again after the Hoenn league until caught.
+-- (RAIKOU and ENTEI: jans_1.)
+local function run(name)
+    ja9ToBattle()
+    local sp, lvl = ktrEnemy(1)
+    expect(lvl == 75, name .. " Lv 75 (" .. tostring(sp) .. " " .. tostring(lvl) .. ")")
+    expect(ja9Run(), "ran from " .. name)
+    expect(ja9BackToField(), "back")
+    wait(30)
+end
+
+local function catch(name, f)
+    ja9ToBattle()
+    ja9Catch()
+    expect(ja9BackToField(), "back")
+    expect(flag(f), name .. " caught")
+end
+
+local function suicune()
+    warp(C.MAP_TIN_TOWER_1F, 9, 13)
+    face(KEY.UP); wait(20)
+end
+local function hooh()
+    warp(C.MAP_TIN_TOWER_ROOF, 9, 6)
+    face(KEY.UP); wait(20)
+end
+
+test(function()
+    ja9Ready()
+    setflag(C.FLAG_JOHTO_STORY_FOUGHT_SUICUNE)
+    setflag(C.FLAG_JOHTO_STORY_FOUGHT_HO_OH)
+    setflag(C.FLAG_JOHTO_STORY_FOUGHT_LUGIA)
+    setflag(C.FLAG_JOHTO_STORY_GOT_RAINBOW_WING)
+    giveitem(C.ITEM_RAINBOW_WING)
+    giveitem(C.ITEM_SILVER_WING)
+
+    suicune()
+    expect(keObjectAt(9, 12) == nil, "no SUICUNE before the league")
+    hooh()
+    expect(keObjectAt(9, 5) == nil, "no HO-OH before the league")
+    warp(C.MAP_WHIRL_ISLAND_LUGIA_CHAMBER, 9, 8)
+    expect(keObjectAt(9, 5) == nil, "no LUGIA before the league")
+
+    setflag(C.FLAG_SYS_GAME_CLEAR)
+    suicune()
+    expect(keObjectAt(9, 12) ~= nil, "SUICUNE is back")
+    shot("jans_suicune_back")
+    interact(); run("suicune")
+    expect(keObjectAt(9, 12) == nil, "gone for this visit")
+    suicune()
+    expect(keObjectAt(9, 12) ~= nil, "and back again")
+    giveitem(C.ITEM_MASTER_BALL, 1); interact(); catch("SUICUNE", C.FLAG_JOHTO_STORY_CAUGHT_SUICUNE)
+    suicune()
+    expect(keObjectAt(9, 12) == nil, "gone once caught")
+
+    hooh()
+    shot("jans_hooh_back")
+    interact(); run("hooh")
+    hooh()
+    giveitem(C.ITEM_MASTER_BALL, 1); interact(); catch("HO-OH", C.FLAG_JOHTO_STORY_CAUGHT_HO_OH)
+    hooh()
+    expect(keObjectAt(9, 5) == nil, "HO-OH gone once caught")
+
+    warp(C.MAP_WHIRL_ISLAND_LUGIA_CHAMBER, 9, 8)
+    expect(keObjectAt(9, 5) ~= nil, "LUGIA is back")
+    givemon(C.SPECIES_GYARADOS, 70, C.MOVE_SURF)
+    setflag(C.FLAG_BADGE05_GET)
+    face(KEY.UP)
+    if not surfing() then
+        jansKeys("U")
+        expect(startsurf(KEY.UP), "surf (" .. where() .. ")")
+    end
+    expect(go(9, 6), "below LUGIA (" .. where() .. ")")
+    face(KEY.UP); interact(); run("lugia")
+    warp(C.MAP_WHIRL_ISLAND_LUGIA_CHAMBER, 9, 8)
+    expect(keObjectAt(9, 5) ~= nil, "LUGIA back again")
+    face(KEY.UP)
+    if not surfing() then
+        jansKeys("U")
+        expect(startsurf(KEY.UP), "surf (" .. where() .. ")")
+    end
+    expect(go(9, 6), "below LUGIA (" .. where() .. ")")
+    face(KEY.UP); giveitem(C.ITEM_MASTER_BALL, 1); interact(); catch("LUGIA", C.FLAG_JOHTO_STORY_CAUGHT_LUGIA)
+    warp(C.MAP_WHIRL_ISLAND_LUGIA_CHAMBER, 9, 8)
+    expect(keObjectAt(9, 5) == nil, "LUGIA gone once caught")
+end)

@@ -165,13 +165,13 @@ TeamRocketBaseB2F_LancesSideScript::
 	releaseall
 	end
 
-@ The three Electrodes are static encounters at Lv 67 (top of the Pryce stage's wild band, 64-67).
+@ The three Electrodes are static encounters at Lv 65 (a multiple of 5; Pryce stage, wild band 64-67).
 @ Each hides its twin (ids 8-10) too. Winning or catching all three ends the scene.
 TeamRocketBaseB2F_RocketElectrode1::
 	lock
 	playmoncry SPECIES_ELECTRODE, CRY_MODE_ENCOUNTER
 	waitmoncry
-	setwildbattle SPECIES_ELECTRODE, 67
+	setwildbattle SPECIES_ELECTRODE, 65
 	setflag FLAG_SYS_CTRL_OBJ_DELETE
 	dowildbattle
 	clearflag FLAG_SYS_CTRL_OBJ_DELETE
@@ -188,7 +188,7 @@ TeamRocketBaseB2F_RocketElectrode2::
 	lock
 	playmoncry SPECIES_ELECTRODE, CRY_MODE_ENCOUNTER
 	waitmoncry
-	setwildbattle SPECIES_ELECTRODE, 67
+	setwildbattle SPECIES_ELECTRODE, 65
 	setflag FLAG_SYS_CTRL_OBJ_DELETE
 	dowildbattle
 	clearflag FLAG_SYS_CTRL_OBJ_DELETE
@@ -205,7 +205,7 @@ TeamRocketBaseB2F_RocketElectrode3::
 	lock
 	playmoncry SPECIES_ELECTRODE, CRY_MODE_ENCOUNTER
 	waitmoncry
-	setwildbattle SPECIES_ELECTRODE, 67
+	setwildbattle SPECIES_ELECTRODE, 65
 	setflag FLAG_SYS_CTRL_OBJ_DELETE
 	dowildbattle
 	clearflag FLAG_SYS_CTRL_OBJ_DELETE

@@ -14,7 +14,7 @@ Route35GoldenrodGate_RandyScript::
 	msgbox Route35GoldenrodGate_Text_RandyThanks, MSGBOX_DEFAULT
 	specialvar VAR_RESULT, CalculatePlayerPartyCount
 	goto_if_eq VAR_RESULT, PARTY_SIZE, Route35GoldenrodGate_Randy_PartyFull
-	givemon SPECIES_SPEAROW, 59
+	givemon SPECIES_SPEAROW, 60
 	message Route35GoldenrodGate_Text_RandyReceived
 	playfanfare MUS_OBTAIN_ITEM
 	waitfanfare

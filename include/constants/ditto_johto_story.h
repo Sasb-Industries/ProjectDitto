@@ -104,7 +104,7 @@
 #define FLAG_JOHTO_A2_READS_A1_GOT_TOGEPI_EGG   JOHTO_STORY_FLAG(20)
 // A daily flag (Emerald's DAILY_FLAGS block, cleared when the in-game day changes; costs no save space):
 // Crystal's ENGINE_UNION_CAVE_LAPRAS, the Friday Lapras was met today.
-#define FLAG_DAILY_JOHTO_A2_UNION_CAVE_LAPRAS   (DAILY_FLAGS_START + 0x3E)
+#define FLAG_DAILY_JOHTO_A2_UNION_CAVE_LAPRAS   (DAILY_FLAGS_START + 0x35)  // FLAG_UNUSED_0x955
 #define VAR_JOHTO_A2_AZALEA_SCENE               JOHTO_STORY_VAR(38)  // 0 nothing, 1 SILVER waits at Azalea's west edge (set when the Well is cleared), 2 fought
 #define VAR_JOHTO_A2_RUINS_SCENE                JOHTO_STORY_VAR(39)  // 1: the scientist has led the player to the Research Center (its Unown Dex scene is due), 0 otherwise
 #define VAR_JOHTO_A2_FARFETCHD_POS              JOHTO_STORY_VAR(37)  // Crystal wFarfetchdPosition: 1-10 (0: not placed yet)
@@ -132,6 +132,9 @@
 // then clears FLAG_JOHTO_HIDE_SAW_SUICUNE_ON_ROUTE_36), 4 = seen on Route 36 (area 3).
 #define JOHTO_SUICUNE_SEEN_ON_ROUTE_42            3   // area 6 writes this; area 3's Route 36 trigger waits for it
 #define JOHTO_SUICUNE_SEEN_ON_ROUTE_36            4   // area 3 writes this
+
+// Goldenrod's coin move tutor has taught today (a daily flag, as Crystal's ENGINE_DAILY_MOVE_TUTOR).
+#define FLAG_DITTO_COIN_TUTOR_TAUGHT_TODAY        FLAG_UNUSED_0x954
 
 // ---- Area 3b: National Park and the Bug-Catching Contest (flags 481-500, vars 62-63 and 73-75) ----
 // Flags (481-486 used, 487-500 free)
@@ -320,6 +323,17 @@
 #define VAR_JOHTO_CELEBI_CHAIN                   JOHTO_STORY_VAR(59)
 // Set only by catching CELEBI. Lost, it waits at the shrine again after the Hoenn league (decided by Sasha).
 #define FLAG_JOHTO_STORY_CAUGHT_CELEBI           JOHTO_STORY_FLAG(360)
+// The legendaries (Sasha, 2026-12-21). CAUGHT is set only by catching; one that was fought but not caught can
+// be met again after the Hoenn league (FLAG_SYS_GAME_CLEAR), as often as it takes.
+#define FLAG_JOHTO_STORY_CAUGHT_SUICUNE          JOHTO_STORY_FLAG(361)
+#define FLAG_JOHTO_STORY_CAUGHT_HO_OH            JOHTO_STORY_FLAG(362)
+#define FLAG_JOHTO_STORY_CAUGHT_LUGIA            JOHTO_STORY_FLAG(363)
+#define FLAG_JOHTO_STORY_CAUGHT_RAIKOU           JOHTO_STORY_FLAG(364)
+#define FLAG_JOHTO_STORY_CAUGHT_ENTEI            JOHTO_STORY_FLAG(365)
+#define FLAG_JOHTO_STORY_FOUGHT_RAIKOU           JOHTO_STORY_FLAG(366) // met once in Mt. Mortar, however it ended
+#define FLAG_JOHTO_STORY_FOUGHT_ENTEI            JOHTO_STORY_FLAG(367) // met once in the Burned Tower's basement
+#define FLAG_JOHTO_STORY_HIDE_RAIKOU             JOHTO_STORY_FLAG(368) // hide flag, set on map load
+#define FLAG_JOHTO_STORY_HIDE_ENTEI              JOHTO_STORY_FLAG(369) // hide flag, set on map load
 // Set when KURT takes the BALL; ClearDailyFlags clears it when the in-game day changes (no save space).
 #define FLAG_DITTO_KURT_CHECKING_GS_BALL         FLAG_UNUSED_0x953
 

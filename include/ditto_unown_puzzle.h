@@ -9,6 +9,6 @@ void DittoUnownOnEscape(void);             // Dig or Escape Rope used on the cur
 bool8 DittoCanFlashOpenUnownWall(void);
 void DittoFieldCallback_UnownFlash(void);
 bool8 DittoUnownEncountersBlocked(void);   // on a map with UNOWN, before any puzzle is solved
-u8 DittoRandomUnlockedUnownLetter(void);   // 1-26 (CreateMonWithGenderNatureLetter's convention), 0 if none
+u8 DittoRandomUnlockedUnownLetter(void);   // 1-28 (CreateMonWithGenderNatureLetter's convention; 27 "!", 28 "?"), 0 if none
 
 #endif // GUARD_DITTO_UNOWN_PUZZLE_H

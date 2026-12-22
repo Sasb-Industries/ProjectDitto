@@ -77,7 +77,7 @@ Route36_EventScript_SudowoodoHaveBottle::
 	waitmovement 0
 	msgbox Route36_Text_SudowoodoAttackedText, MSGBOX_DEFAULT
 	closemessage
-	setwildbattle SPECIES_SUDOWOODO, 59  @ top of the whitney stage's wild band (johto_levels.py); Crystal's is 20
+	setwildbattle SPECIES_SUDOWOODO, 60  @ a multiple of 5 near the whitney stage's wild band; Crystal's is 20
 	waitse
 	playmoncry SPECIES_SUDOWOODO, CRY_MODE_ENCOUNTER
 	delay 40

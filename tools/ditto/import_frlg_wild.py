@@ -35,6 +35,8 @@ Rules (design calls already made; change them here, not by hand in the JSON):
   or more slots the next one takes the middle form of a three-stage line; every
   higher-rate slot takes the most evolved form its minimum level allows. Species with
   one slot are unchanged. (Species in NEVER_EVOLVE are exempt: Magikarp stays Magikarp.)
+  Graveler, Machoke, Haunter and Kadabra evolve here only if tools/ditto/trade_evolutions.py's
+  may_evolve() says the family can be caught elsewhere.
   The evolved forms are the only species added beyond what FireRed and LeafGreen had on a
   map; no other Gen 2/3 placement happens here (that is a later design pass).
 * Only Gen 1-3 species constants that exist in this repo; anything else stops the import.
@@ -70,7 +72,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import import_frlg  # noqa: E402
 import kanto_levels  # noqa: E402
-from trade_evolutions import original_method  # noqa: E402
+from trade_evolutions import LEVEL_SOURCES, may_evolve, original_method  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[2]
 WILD_JSON = REPO / "src/data/wild_encounters.json"
@@ -100,9 +102,10 @@ def load_level_evolutions():
     evos = {}
     for m in re.finditer(r"\[(SPECIES_\w+)\]\s*=\s*\{(.*?)\},?\s*$", text, re.M | re.S):
         entries = re.findall(r"\{(EVO_\w+),\s*(\w+),\s*(SPECIES_\w+)\}", m.group(2))
-        # Project Ditto: the four that now evolve by level still count as trade evolutions here
+        # Project Ditto: the four that now evolve by level are used only where may_evolve() allows
         level = [(int(p), t) for kind, p, t in entries
-                 if original_method(m.group(1), kind, p)[0] == "EVO_LEVEL"]
+                 if original_method(m.group(1), kind, p)[0] == "EVO_LEVEL"
+                 or (m.group(1) in LEVEL_SOURCES and kind == "EVO_LEVEL")]
         others = [kind for kind, _, _ in entries if kind.startswith("EVO_LEVEL_")]
         if len(level) == 1 and not others:
             evos[m.group(1)] = level[0]
@@ -174,13 +177,13 @@ def merge_versions(fr, lg, rates, groups, turn, log):
 NEVER_EVOLVE = {"SPECIES_MAGIKARP"}
 
 
-def evolve(mons, rates, groups, evos):
+def evolve(mons, rates, groups, evos, map_id):
     """Apply the evolution rule (see the module docstring) to already-levelled slots."""
     out = [dict(m) for m in mons]
 
     def line(species, level):
         chain = [species]
-        while chain[-1] in evos and evos[chain[-1]][0] <= level:
+        while chain[-1] in evos and evos[chain[-1]][0] <= level and may_evolve(chain[-1], map_id):
             chain.append(evos[chain[-1]][1])
         return chain
 
@@ -280,7 +283,7 @@ def build(frlg):
                 for s in mons:
                     s["min_level"], s["max_level"] = kanto_levels.scale_range(
                         s["min_level"], s["max_level"], tlo, thi, *lo_hi)
-                mons = evolve(mons, rates[t], groups, evos)
+                mons = evolve(mons, rates[t], groups, evos, our_id[ours_name])
                 for s in mons:
                     if s["species"] not in species_ok:
                         raise SystemExit(f"{ours_name} {t}: {s['species']} is not a Gen 1-3 species in this repo")
