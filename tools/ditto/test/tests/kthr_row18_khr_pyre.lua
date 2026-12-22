@@ -1,0 +1,40 @@
+-- Story thread: row18, played as tests/khr_pyre.lua plays it, with the new pages watched.
+-- Hoenn return: Mt. Pyre (the Magma Emblem), Jagged Pass and Magma Hideout (Maxie), then
+-- Slateport's Stern interview and Team Aqua taking the submarine.
+-- Set up: the story flags the previous steps set (Route 121 Aqua gone, Devon goods delivered on leg 1).
+test(function()
+    kthrWatch({row18 = "machine works"})
+    khrStart()
+    setflag(C.FLAG_DELIVERED_DEVON_GOODS)
+    warp(C.MAP_MT_PYRE_SUMMIT, 23, 8)
+    step(KEY.UP)
+    local b = khrRun(1500)
+    expect(var(C.VAR_MT_PYRE_STATE) == 1, "Aqua took the orb scene ran (state " .. var(C.VAR_MT_PYRE_STATE) .. ", battles " .. b .. ")")
+    expect(flag(C.FLAG_HIDE_JAGGED_PASS_MAGMA_GUARD) == true, "Mt. Pyre's old lady: guard flag as Emerald sets it")
+    khrShot("pyre")
+    
+    warp(C.MAP_JAGGED_PASS, 16, 21)
+    expect(var(C.VAR_JAGGED_PASS_STATE) == 1, "the emblem readies the hideout (state " .. var(C.VAR_JAGGED_PASS_STATE) .. ")")
+    khrShot("jagged")
+    warp(C.MAP_JAGGED_PASS, 14, 16)
+    step(KEY.UP)
+    khrRun()
+    expect(var(C.VAR_JAGGED_PASS_STATE) == 2, "hideout entrance opened (state " .. var(C.VAR_JAGGED_PASS_STATE) .. ")")
+    khrShot("jagged_open")
+
+    warp(C.MAP_MAGMA_HIDEOUT_4F, 15, 21)
+    khrShot("hideout4f")
+    face(KEY.RIGHT); interact(); khrRun(1500)
+    expect(var(C.VAR_SLATEPORT_CITY_STATE) == 1, "Maxie beaten, Groudon wakes")
+    expect(flag(C.FLAG_GROUDON_AWAKENED_MAGMA_HIDEOUT), "Groudon flag")
+    khrShot("hideout_done")
+
+    warp(C.MAP_SLATEPORT_CITY, 28, 15)
+    expect(khrTalk(28, 13, function() return var(C.VAR_SLATEPORT_CITY_STATE) == 2 end), "Stern's interview")
+    expect(at(C.MAP_SLATEPORT_CITY_HARBOR), "Stern takes the player into the harbor (" .. where() .. ")")
+    khrStepInto(KEY.LEFT, 6)
+    expect(var(C.VAR_SLATEPORT_HARBOR_STATE) == 2, "Aqua took the submarine (state " .. var(C.VAR_SLATEPORT_HARBOR_STATE) .. ")")
+    expect(flag(C.FLAG_MET_TEAM_AQUA_HARBOR), "harbor scene flag")
+    khrShot("slateport_done")
+    expect(kthrSaw("row18") > 0, "row18: the line was shown (" .. kthrSaw("row18") .. " pages)")
+end)

@@ -1,0 +1,21 @@
+-- Story thread row 1: Dewford's fisherman speaks of the sea cave from Norman's badge until the
+-- first arrival in Kanto; the OLD ROD is still handed out, and the line never blocks anything.
+test(function()
+    newgame()
+    kthrWatch({row01 = "heading west"})
+    local function talk()
+        kthrForget("row01")
+        warp(C.MAP_DEWFORD_TOWN, 12, 15); wait(30)
+        expect(keTalkToGfx(keGfx("FISHERMAN")), "beside the fisherman (" .. where() .. ")")
+    end
+    talk(); dismiss()
+    expect(kthrSaw("row01") == 0, "before Norman's badge: nothing")
+    setflag(C.FLAG_BADGE05_GET)
+    talk(); advance(40)
+    expect(kthrSaw("row01") > 0, "with it: the line (" .. kthrSaw("row01") .. " pages)")
+    expect(flag(C.FLAG_RECEIVED_OLD_ROD) and hascontrol(), "and the OLD ROD still follows")
+    talk(); dismiss(); expect(kthrSaw("row01") > 0, "with the rod: the line again")
+    setflag(C.FLAG_DITTO_SEA_LINK_VISITED)
+    talk(); dismiss(); expect(kthrSaw("row01") == 0, "after Kanto: the usual talk")
+    expect(hascontrol(), "control back")
+end)
