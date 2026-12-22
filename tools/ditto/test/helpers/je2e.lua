@@ -183,16 +183,22 @@ end
 
 -- Walks to (tx, ty) across ice (the router knows nothing of sliding): a search over the tiles the
 -- player can come to rest on, each move one direction press and whatever slide follows.
-function je2eSlide(tx, ty)
+function je2eSlide(tx, ty, rocks)
+    rocks = rocks or {} -- {["x,y"] = true}: boulders that stop a slide but are not on screen yet
     local w, h = emu:read32(SYM.gBackupMapLayout) - 15, emu:read32(SYM.gBackupMapLayout + 4) - 14
     local grid, stride = emu:read32(SYM.gBackupMapLayout + 8), w + 15
     local function open(x, y)
-        if x < 0 or y < 0 or x >= w or y >= h or keObjectAt(x, y) then return false end
+        if x < 0 or y < 0 or x >= w or y >= h or keObjectAt(x, y) or rocks[x .. "," .. y] then return false end
         return (emu:read16(grid + 2 * ((y + 7) * stride + x + 7)) >> 10) & 3 == 0
     end
-    local dirs = {{0, -1, KEY.UP}, {0, 1, KEY.DOWN}, {-1, 0, KEY.LEFT}, {1, 0, KEY.RIGHT}}
+    -- the last two: the one-sided wall (MB_IMPASSABLE_*) that stops leaving a tile that way, and the one
+    -- that stops coming in
+    local dirs = {{0, -1, KEY.UP, 50, 51}, {0, 1, KEY.DOWN, 51, 50}, {-1, 0, KEY.LEFT, 49, 48}, {1, 0, KEY.RIGHT, 48, 49}}
+    local function can(x, y, d)
+        return open(x + d[1], y + d[2]) and kbBehavior(x, y) ~= d[4] and kbBehavior(x + d[1], y + d[2]) ~= d[5]
+    end
     -- plan again after every move: people only show up once they are near the screen
-    for _ = 1, 40 do
+    for _ = 1, 200 do
     local sx, sy = pos()
     if sx == tx and sy == ty then return true end
     local prev, queue, head = {[sx .. "," .. sy] = false}, {{sx, sy}}, 1
@@ -201,8 +207,8 @@ function je2eSlide(tx, ty)
         if x == tx and y == ty then break end
         for _, d in ipairs(dirs) do
             local nx, ny = x + d[1], y + d[2]
-            if open(nx, ny) then
-                while kbBehavior(nx, ny) == 32 and open(nx + d[1], ny + d[2]) do nx, ny = nx + d[1], ny + d[2] end
+            if can(x, y, d) then
+                while kbBehavior(nx, ny) == 32 and can(nx, ny, d) do nx, ny = nx + d[1], ny + d[2] end
                 local k = nx .. "," .. ny
                 if prev[k] == nil then prev[k] = {x, y, d[3]}; queue[#queue + 1] = {nx, ny} end
             end
