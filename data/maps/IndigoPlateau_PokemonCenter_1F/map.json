@@ -131,7 +131,8 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "IndigoPlateau_PokemonCenter_1F_EventScript_LeagueGuard",
-      "flag": "0"
+      "flag": "0",
+      "local_id": "LOCALID_INDIGO_LEAGUE_GUARD"
     }
   ],
   "warp_events": [

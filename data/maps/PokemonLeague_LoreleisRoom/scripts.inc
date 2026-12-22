@@ -1,16 +1,106 @@
+@ Project Ditto: LORELEI's room, hand-scripted from FireRed. Entering walks you in and shuts the way back;
+@ beating LORELEI opens the far door. VAR_KANTO_LEAGUE_ROOM counts the rooms entered this run.
+PokemonLeague_LoreleisRoom_MapScripts::
+	map_script MAP_SCRIPT_ON_LOAD, PokemonLeague_LoreleisRoom_OnLoad
+	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, PokemonLeague_LoreleisRoom_OnWarp
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, PokemonLeague_LoreleisRoom_OnFrame
+	.byte 0
+
+PokemonLeague_LoreleisRoom_OnLoad::
+	call_if_set FLAG_KANTO_STORY_DEFEATED_LORELEI, PokemonLeague_LoreleisRoom_EventScript_SetDoorOpen
+	call_if_ge VAR_KANTO_LEAGUE_ROOM, 1, PokemonLeague_LoreleisRoom_EventScript_CloseEntry
+	end
+
+PokemonLeague_LoreleisRoom_OnWarp::
+	map_script_2 VAR_TEMP_1, 0, PokemonLeague_LoreleisRoom_EventScript_TurnPlayerNorth
+	.2byte 0
+
+PokemonLeague_LoreleisRoom_EventScript_TurnPlayerNorth::
+	turnobject LOCALID_PLAYER, DIR_NORTH
+	end
+
+PokemonLeague_LoreleisRoom_OnFrame::
+	map_script_2 VAR_KANTO_LEAGUE_ROOM, 0, PokemonLeague_LoreleisRoom_EventScript_EnterRoom
+	.2byte 0
+
+PokemonLeague_LoreleisRoom_EventScript_EnterRoom::
+	lockall
+	applymovement LOCALID_PLAYER, PokemonLeague_LoreleisRoom_Movement_WalkIn
+	waitmovement 0
+	call PokemonLeague_LoreleisRoom_EventScript_CloseEntry
+	playse SE_UNLOCK
+	special DrawWholeMapView
+	setvar VAR_KANTO_LEAGUE_ROOM, 1
+	releaseall
+	end
+
+PokemonLeague_LoreleisRoom_Movement_WalkIn:
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	step_end
+
+PokemonLeague_LoreleisRoom_EventScript_Lorelei::
+	lock
+	faceplayer
+	goto_if_set FLAG_KANTO_STORY_DEFEATED_LORELEI, PokemonLeague_LoreleisRoom_EventScript_PostBattle
+	msgbox PokemonLeague_LoreleisRoom_Text_Intro
+	trainerbattle_no_intro TRAINER_KANTO_ELITE_FOUR_LORELEI, PokemonLeague_LoreleisRoom_Text_Defeat
+	setflag FLAG_KANTO_STORY_DEFEATED_LORELEI
+	call PokemonLeague_LoreleisRoom_EventScript_OpenDoor
+	msgbox PokemonLeague_LoreleisRoom_Text_PostBattle
+	release
+	end
+
+PokemonLeague_LoreleisRoom_EventScript_PostBattle::
+	msgbox PokemonLeague_LoreleisRoom_Text_PostBattle
+	release
+	end
+
+PokemonLeague_LoreleisRoom_EventScript_SetDoorOpen::
+	setmetatile 6, 1, 0x28E, 1 @ METATILE_PokemonLeague_Door_Top_Open
+	setmetatile 6, 2, 0x296, 0 @ METATILE_PokemonLeague_Door_Mid_Open
+	return
+
+PokemonLeague_LoreleisRoom_EventScript_OpenDoor::
+	delay 32
+	playse SE_DOOR
+	call PokemonLeague_LoreleisRoom_EventScript_SetDoorOpen
+	special DrawWholeMapView
+	return
+
+PokemonLeague_LoreleisRoom_EventScript_CloseEntry::
+	setmetatile 5, 11, 0x29d, 1
+	setmetatile 6, 11, 0x29e, 1
+	setmetatile 7, 11, 0x29f, 1
+	setmetatile 5, 12, 0x2a5, 1
+	setmetatile 6, 12, 0x2a6, 1
+	setmetatile 7, 12, 0x2a7, 1
+	return
+
+PokemonLeague_LoreleisRoom_Text_Intro:
+	.string "Welcome to the POKéMON LEAGUE.\p"
+	.string "I am LORELEI of the ELITE FOUR.\p"
+	.string "No one can best me when it comes\n"
+	.string "to icy POKéMON.\p"
+	.string "Freezing moves are powerful.\p"
+	.string "Your POKéMON will be at my mercy\n"
+	.string "when they are frozen solid.\p"
+	.string "Hahaha!\n"
+	.string "Are you ready?$"
+
+PokemonLeague_LoreleisRoom_Text_Defeat:
+	.string "…Things shouldn't be this way!$"
+
+PokemonLeague_LoreleisRoom_Text_PostBattle:
+	.string "You're better than I thought.\n"
+	.string "Go on ahead.\p"
+	.string "You only got a taste of the\n"
+	.string "POKéMON LEAGUE's power.$"
+
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for PokemonLeague_LoreleisRoom, translated by tools/ditto/import_frlg_events.py.
 @ FireRed map scripts not ported (story state): MAP_SCRIPT_ON_RESUME PokemonLeague_LoreleisRoom_OnResume; MAP_SCRIPT_ON_LOAD PokemonLeague_LoreleisRoom_OnLoad; MAP_SCRIPT_ON_TRANSITION PokemonLeague_LoreleisRoom_OnTransition; MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE PokemonLeague_LoreleisRoom_OnWarp; MAP_SCRIPT_ON_FRAME_TABLE PokemonLeague_LoreleisRoom_OnFrame
-
-PokemonLeague_LoreleisRoom_MapScripts::
-	.byte 0
-
-@ Project Ditto placeholder: needs hand script (depends on FLAG_DEFEATED_LORELEI; FireRed PokemonLeague_LoreleisRoom_EventScript_Lorelei)
-PokemonLeague_LoreleisRoom_EventScript_Lorelei::
-	msgbox PokemonLeague_LoreleisRoom_Text_PostBattle_Placeholder, MSGBOX_NPC
-	end
-
-PokemonLeague_LoreleisRoom_Text_PostBattle_Placeholder:
-	.string "You're better than I thought.\n"
-	.string "Go on ahead.$"
 @ END ditto:import_frlg_events

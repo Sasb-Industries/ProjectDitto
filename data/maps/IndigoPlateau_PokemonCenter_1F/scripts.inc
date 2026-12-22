@@ -1,8 +1,33 @@
+@ Project Ditto: the Indigo League's door, from FireRed. The guard on (4, 2) is the only way to the
+@ door at (4, 1): he lets through a player with all eight KANTO badges and the eighth JOHTO badge, and
+@ only once (the league is fought once, route.md). Entering this building resets an unfinished run.
+IndigoPlateau_PokemonCenter_1F_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, IndigoPlateau_PokemonCenter_1F_OnTransition
+	.byte 0
 
-@ Project Ditto placeholder: the ELITE FOUR are not built.
-@ Stands on (4, 2), the only tile in front of the door to LORELEI's room at (4, 1), so the
-@ empty league rooms stay shut. With all eight Kanto badges and the eighth Johto badge he
-@ sets FLAG_DITTO_INDIGO_CLEARED. Replace with FireRed's door guard and the real league.
+IndigoPlateau_PokemonCenter_1F_OnTransition::
+	setrespawn HEAL_LOCATION_KANTO_INDIGO_PLATEAU
+	setvar VAR_KANTO_LEAGUE_ROOM, 0
+	clearflag FLAG_KANTO_STORY_DEFEATED_LORELEI
+	clearflag FLAG_KANTO_STORY_DEFEATED_BRUNO
+	clearflag FLAG_KANTO_STORY_DEFEATED_AGATHA
+	clearflag FLAG_KANTO_STORY_DEFEATED_LANCE
+	call_if_unset FLAG_DITTO_INDIGO_CLEARED, IndigoPlateau_PokemonCenter_1F_EventScript_CheckGuard
+	end
+
+IndigoPlateau_PokemonCenter_1F_EventScript_CheckGuard::
+	goto_if_unset FLAG_BADGE_KANTO_1_GET, Common_EventScript_NopReturn
+	goto_if_unset FLAG_BADGE_KANTO_2_GET, Common_EventScript_NopReturn
+	goto_if_unset FLAG_BADGE_KANTO_3_GET, Common_EventScript_NopReturn
+	goto_if_unset FLAG_BADGE_KANTO_4_GET, Common_EventScript_NopReturn
+	goto_if_unset FLAG_BADGE_KANTO_5_GET, Common_EventScript_NopReturn
+	goto_if_unset FLAG_BADGE_KANTO_6_GET, Common_EventScript_NopReturn
+	goto_if_unset FLAG_BADGE_KANTO_7_GET, Common_EventScript_NopReturn
+	goto_if_unset FLAG_BADGE_KANTO_8_GET, Common_EventScript_NopReturn
+	goto_if_unset FLAG_BADGE_JOHTO_8_GET, Common_EventScript_NopReturn
+	setobjectxyperm LOCALID_INDIGO_LEAGUE_GUARD, 5, 2
+	return
+
 IndigoPlateau_PokemonCenter_1F_EventScript_LeagueGuard::
 	lock
 	faceplayer
@@ -16,27 +41,27 @@ IndigoPlateau_PokemonCenter_1F_EventScript_LeagueGuard::
 	goto_if_unset FLAG_BADGE_KANTO_7_GET, IndigoPlateau_PokemonCenter_1F_EventScript_LeagueGuard_NeedKanto
 	goto_if_unset FLAG_BADGE_KANTO_8_GET, IndigoPlateau_PokemonCenter_1F_EventScript_LeagueGuard_NeedKanto
 	goto_if_unset FLAG_BADGE_JOHTO_8_GET, IndigoPlateau_PokemonCenter_1F_EventScript_LeagueGuard_NeedJohto
-	msgbox IndigoPlateau_PokemonCenter_1F_Text_LeagueGuard_Placeholder, MSGBOX_DEFAULT
-	playfanfare MUS_OBTAIN_BADGE
-	waitfanfare
-	setflag FLAG_DITTO_INDIGO_CLEARED
-	msgbox IndigoPlateau_PokemonCenter_1F_Text_LeagueGuard_Champion, MSGBOX_DEFAULT
+	msgbox IndigoPlateau_PokemonCenter_1F_Text_LeagueGuard_GoAhead
 	release
 	end
 
 IndigoPlateau_PokemonCenter_1F_EventScript_LeagueGuard_NeedKanto::
-	msgbox IndigoPlateau_PokemonCenter_1F_Text_LeagueGuard_NeedKanto, MSGBOX_DEFAULT
+	msgbox IndigoPlateau_PokemonCenter_1F_Text_LeagueGuard_NeedKanto
 	release
 	end
 
 IndigoPlateau_PokemonCenter_1F_EventScript_LeagueGuard_NeedJohto::
-	msgbox IndigoPlateau_PokemonCenter_1F_Text_LeagueGuard_NeedJohto, MSGBOX_DEFAULT
+	msgbox IndigoPlateau_PokemonCenter_1F_Text_LeagueGuard_NeedJohto
 	release
 	end
 
 IndigoPlateau_PokemonCenter_1F_EventScript_LeagueGuard_Cleared::
-	msgbox IndigoPlateau_PokemonCenter_1F_Text_LeagueGuard_Cleared, MSGBOX_DEFAULT
+	msgbox IndigoPlateau_PokemonCenter_1F_Text_LeagueGuard_Cleared
 	release
+	end
+
+IndigoPlateau_PokemonCenter_1F_EventScript_DoorGuard::
+	msgbox IndigoPlateau_PokemonCenter_1F_Text_FaceEliteFourGoodLuck, MSGBOX_NPC
 	end
 
 IndigoPlateau_PokemonCenter_1F_Text_LeagueGuard_NeedKanto:
@@ -52,30 +77,26 @@ IndigoPlateau_PokemonCenter_1F_Text_LeagueGuard_NeedJohto:
 	.string "from JOHTO. Come back with the\l"
 	.string "eighth JOHTO BADGE.$"
 
-IndigoPlateau_PokemonCenter_1F_Text_LeagueGuard_Placeholder:
+@ Project Ditto: NEW LINE for Sasha's review
+IndigoPlateau_PokemonCenter_1F_Text_LeagueGuard_GoAhead:
 	.string "You have every BADGE we ask for.\p"
-	.string "The ELITE FOUR are a placeholder\n"
-	.string "for now, so there are no battles.\p"
-	.string "Consider the INDIGO LEAGUE beaten!$"
+	.string "The ELITE FOUR are waiting.\n"
+	.string "Once you go in, you can't leave!$"
 
-IndigoPlateau_PokemonCenter_1F_Text_LeagueGuard_Champion:
-	.string "Congratulations, CHAMPION!$"
-
+@ Project Ditto: NEW LINE for Sasha's review
 IndigoPlateau_PokemonCenter_1F_Text_LeagueGuard_Cleared:
 	.string "You've already beaten the INDIGO\n"
 	.string "LEAGUE. Congratulations again!$"
 
+IndigoPlateau_PokemonCenter_1F_Text_FaceEliteFourGoodLuck:
+	.string "From here on, you face the\n"
+	.string "ELITE FOUR one by one.\p"
+	.string "If you win, a door opens to the\n"
+	.string "next TRAINER. Good luck!$"
+
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for IndigoPlateau_PokemonCenter_1F, translated by tools/ditto/import_frlg_events.py.
 @ FireRed map scripts not ported (story state): MAP_SCRIPT_ON_TRANSITION IndigoPlateau_PokemonCenter_1F_OnTransition
-
-IndigoPlateau_PokemonCenter_1F_MapScripts::
-	map_script MAP_SCRIPT_ON_TRANSITION, IndigoPlateau_PokemonCenter_1F_OnTransition_Respawn
-	.byte 0
-
-IndigoPlateau_PokemonCenter_1F_OnTransition_Respawn:
-	setrespawn HEAL_LOCATION_KANTO_INDIGO_PLATEAU
-	end
 
 IndigoPlateau_PokemonCenter_1F_EventScript_Clerk::
 	lock
@@ -97,11 +118,6 @@ IndigoPlateau_PokemonCenter_1F_EventScript_Nurse::
 
 IndigoPlateau_PokemonCenter_1F_EventScript_GymGuy::
 	msgbox IndigoPlateau_PokemonCenter_1F_Text_GymGuyAdvice, MSGBOX_NPC
-	end
-
-@ Project Ditto placeholder: needs hand script (FireRed special: specialvar IsNationalPokedexEnabled; FireRed IndigoPlateau_PokemonCenter_1F_EventScript_DoorGuard)
-IndigoPlateau_PokemonCenter_1F_EventScript_DoorGuard::
-	msgbox IndigoPlateau_PokemonCenter_1F_Text_FaceEliteFourGoodLuck_Placeholder, MSGBOX_NPC
 	end
 
 IndigoPlateau_PokemonCenter_1F_EventScript_BlackBelt::
@@ -145,10 +161,6 @@ IndigoPlateau_PokemonCenter_1F_Text_GymGuyAdvice:
 	.string "over again!\p"
 	.string "This is it!\n"
 	.string "Go for it!$"
-
-IndigoPlateau_PokemonCenter_1F_Text_FaceEliteFourGoodLuck_Placeholder:
-	.string "From here on, you face the\n"
-	.string "ELITE FOUR one by one.$"
 
 IndigoPlateau_PokemonCenter_1F_Text_AgathaWhuppedUs:
 	.string "AGATHA's GHOST-type POKéMON are\n"

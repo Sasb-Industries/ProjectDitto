@@ -52,6 +52,11 @@ LAYOUT_PATCHES = {
     ],
 }
 
+# Seafoam B4F: the ladder up to ARTICUNO's ice ledge (10-11, 4) becomes a rock face to climb with
+# ROCK CLIMB, with an ice shelf below it in the water to land on (route.md, leg 4).
+for _layout in ("SeafoamIslands_B4F", "SeafoamIslands_B4F_CurrentStopped"):
+    LAYOUT_PATCHES[_layout] = [("tiles", 10, 4, [[0x0699, 0x0699], [0x32d9, 0x32d9]])]
+
 # Warps added after a map's imported warps, so imported warp ids stay stable.
 EXTRA_WARPS = {
     "Route22": [

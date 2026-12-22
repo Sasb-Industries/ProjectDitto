@@ -1,0 +1,36 @@
+-- Kanto return: Cerulean Cave's guard stays until the INDIGO league, the SEVII quest and ARTICUNO are
+-- all done; MEWTWO then waits in the basement, level 85, and is gone once beaten.
+local function guard()
+    warp(C.MAP_CERULEAN_CITY, 1, 14)
+    return objat(1, 13) ~= nil
+end
+
+test(function()
+    kretStart(8)
+    expect(guard(), "nothing done: the guard is there")
+    face(KEY.UP); interact(); shot("kret_mewtwo_guard"); expect(dismiss() > 0, "he speaks")
+    setflag(C.FLAG_DITTO_INDIGO_CLEARED)
+    expect(guard(), "INDIGO only: still there")
+    setflag(C.FLAG_KANTO_STORY_SEVII_QUEST_DONE)
+    expect(guard(), "INDIGO and SEVII: still there")
+    clearflag(C.FLAG_KANTO_STORY_SEVII_QUEST_DONE)
+    setflag(C.FLAG_KANTO_STORY_FOUGHT_ARTICUNO)
+    expect(guard(), "INDIGO and ARTICUNO without SEVII: still there")
+    setflag(C.FLAG_KANTO_STORY_SEVII_QUEST_DONE)
+    expect(not guard(), "all three: he is gone")
+    shot("kret_mewtwo_open")
+    expect(go(1, 13) and pushwarp(KEY.UP) and at(C.MAP_CERULEAN_CAVE_1F), "into the cave (" .. where() .. ")")
+    warp(C.MAP_CERULEAN_CAVE_B1F, 7, 14)
+    expect(go(7, 13), "up to MEWTWO (" .. where() .. ")")
+    face(KEY.UP); hold(KEY.A, 4); wait(150)
+    shot("kret_mewtwo_cry")
+    for _ = 1, 100 do if ktrInBattle() then break end hold(KEY.A, 4); wait(16) end
+    wait(300); shot("kret_mewtwo_battle")
+    local _, level = ktrEnemy(1)
+    expect(level == 85, "level 85 (" .. tostring(level) .. ")")
+    kretWin()
+    kretAdvance()
+    expect(flag(C.FLAG_KANTO_STORY_FOUGHT_MEWTWO) and objat(7, 12) == nil, "beaten and gone")
+    warp(C.MAP_CERULEAN_CAVE_B1F, 7, 13)
+    expect(objat(7, 12) == nil, "for good")
+end)

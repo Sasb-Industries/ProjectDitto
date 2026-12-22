@@ -8,7 +8,7 @@
 
 #define DITTO_KANTO_FLAGS_START DITTO_FLAGS_START
 #define DITTO_KANTO_FLAGS_BUDGET 1024
-#define DITTO_KANTO_FLAGS_USED 533
+#define DITTO_KANTO_FLAGS_USED 534
 
 #define FLAG_KANTO_HIDE_CELADON_ROCKETS                                          (DITTO_KANTO_FLAGS_START + 0)
 #define FLAG_KANTO_TUTOR_SOFT_BOILED                                             (DITTO_KANTO_FLAGS_START + 1)
@@ -543,6 +543,7 @@
 #define FLAG_KANTO_HIDE_TWO_ISLAND_GAME_CORNER_BIKER                             (DITTO_KANTO_FLAGS_START + 530)
 #define FLAG_KANTO_HIDE_TWO_ISLAND_GAME_CORNER_LOSTELLE                          (DITTO_KANTO_FLAGS_START + 531)
 #define FLAG_KANTO_HIDE_FOUR_ISLAND_ICEFALL_CAVE_1F_HM07                         (DITTO_KANTO_FLAGS_START + 532)
+#define FLAG_KANTO_HIDE_VIRIDIAN_GIOVANNI                                        (DITTO_KANTO_FLAGS_START + 533)
 
 #if DITTO_KANTO_FLAGS_USED > DITTO_KANTO_FLAGS_BUDGET
 #error "Kanto uses more flags than it has room for"
