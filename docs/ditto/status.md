@@ -103,11 +103,9 @@ Merged into `kanto-first-visit` so far (each built, importer re-run a no-op, ful
 ## Decisions waiting on Sasha
 
 Open questions are listed in [questions.md](questions.md). **Answered 2026-12-21:** 28 questions; the answers are the design.md rows marked "decided 2026-12-21" and win over anything older below. Still to build from them (tick off here as they land):
-- Hoenn: wild spots for the five families; Clamperl's held items; late levels (`hoenn-return`).
-- Johto: Raikou and Entei; lost legendaries return; "!" and "?" Unown; round gift, prize and static levels to 5s; Radio Tower trainers 65–70; coin move tutor; GRANDMA; the Pokéseer's line; fruit tree picture.
-- Kanto: Up-Grade in Celadon; the evolution explainer; Route 5 Day-Care; Fan Club members after Indigo.
-- Sevii: FireRed's Fly rule; Unown letters per chamber.
-- Systems: the wild and trainer evolution rule; Town Map item; time of day on the Pokédex area screen; Kurt's balls shown properly.
+- Hoenn: wild spots for the five families; Clamperl's held items; late levels (built, on `merge8`).
+- Kanto: gift, prize and static levels in 5s (`sevii-ruby`).
+- Everything else is built and merged.
 
 **Decided 2026-12-20, being built overnight:** close Kanto's main order gaps; a player home in Pallet (blackout respawn there; who stands in for Mom still open); Seafoam's boulder puzzle on the first visit; next big piece is Johto's people and items (Crystal's NPCs, signs, items, trainers, wild Pokémon). See design.md.
 
@@ -123,8 +121,8 @@ Open questions are listed in [questions.md](questions.md). **Answered 2026-12-21
     - **Merged 2026-12-21 (night): Celebi and the GS Ball, the Sevii maps, `kanto-extras`, `trade-evolutions`, `level-cap`**, 287 of 287 tests. `run.py -j 4` now runs the suite four tests at a time.
     - **Merged 2026-12-21 (night): the Sevii story** (Seagallop ferry, Islands 1–7, Waterfall as the reward of 1–3, Moltres, Sevii's own map and Fly), 308 of 308 tests. Left: the island move tutors (`kanto-answers`), Trainer Tower, the Heracross size record.
     - **Merged 2026-12-21 (night): `kanto-return`** (Viridian Gym, Route 22 rival, Route 23, Victory Road, Indigo, Articuno, Mewtwo) **and `menus`** (Town Map item, times and regions on the Pokédex area screen, Kurt's balls keep their look), 320 of 320 tests. Left: Victory Road's Double-Edge tutor; battle balance is not judged (tests heal the lead).
-    - **On branch `merge7` (full suite running):** `kanto-answers` and `johto-answers`: Sasha's 2026-12-21 answers for both regions (Up-Grade, Route 5 Day-Care, evolution rule, Sevii tutors; Raikou and Entei, returning legendaries, levels in 5s, "!" and "?" Unown, coin tutor, fruit trees).
-    - **On branch `merge8` (merge7 plus these, full suite after it):** `hoenn-return` (late levels 82–90 from `tools/ditto/hoenn_levels.py`, five families' wild spots, the League doors now check badges 6–8), `mythicals` (Deoxys by a sea maze past Seven Island; the second Lati by flight from Route 115's beach) and `gate-check` (route checkers for Sevii, the Kanto return and Johto). It confirmed one way to get stuck for good (question 31) and a lift with no way out in Sevii's Trainer Tower (being fixed).
+    - **Merged 2026-12-21 (night): Sasha's answers** (`kanto-answers`, `johto-answers`), 335 of 335 tests.
+    - **On branch `merge8` (full suite running):** `hoenn-return` (late levels 82–90 from `tools/ditto/hoenn_levels.py`, five families' wild spots, the League doors now check badges 6–8), `mythicals` (Deoxys by a sea maze past Seven Island; the second Lati by flight from Route 115's beach) and `gate-check` (route checkers for Sevii, the Kanto return and Johto). It confirmed one way to get stuck for good (question 31) and a lift with no way out in Sevii's Trainer Tower (being fixed).
     - **Being written, one agent and branch each:** `starters` (rivals' eggs and the professors' last starters; cut from `merge7`), `qol` (the decided quality-of-life features: no HM slaves for the eight original HMs, running indoors, Repel prompt, IV/EV page and the rest; cut from `merge8`), `hoenn-e2e` (chained Hoenn playthrough, start to credits; cut from `merge8`), `sevii-ruby` (Celio's Ruby, the Trainer Tower lift, Kanto gift levels in 5s; cut from `merge8`), `kanto-e2e-2` (chained playthrough: Sevii, Indigo, Islands 4–7; cut from `merge6`), `johto-e2e-2` (chained Johto playthrough from Route 32 on; cut from `johto-merge3`).
     - **Kanto's flag block is nearly full:** 534 generated plus story slots to 482, of 1,024. New story flags go in Johto's block (396–440 reserved for postgame; 501 up free).
   - **Merged 2026-12-21 (evening): areas 2, 3b, 4, 7, 8, 9a and playthrough parts 1–2**, 262 of 262 tests. This includes wild Pokémon on cave and tower floors.

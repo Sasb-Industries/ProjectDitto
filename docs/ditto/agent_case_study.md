@@ -91,6 +91,8 @@ One row per task. "First pass" means merged without the lead changing the worker
 | SV3 | Sonnet, low | S4 | Sevii 4–7: Lorelei, warehouse, sapphire, Tanoby, Unown letters | 119 | n/m | yes | one of SV2's tests met its rival scene | merged; both together 308/308 |
 | KR | Sonnet, low | S5 | Kanto return: Giovanni's gym, Route 23, Victory Road, Indigo, Articuno, Mewtwo | 144 | n/m | yes | none | merged; its league test took 25 minutes and is being split |
 | MN | Sonnet, low | S4 | Town Map item, Pokédex times and regions, Kurt's balls | 72 | n/m | yes | none | merged; found spare bits, so no save space; both together 320/320 |
+| KA | Sonnet, low | S4 | Sasha's Kanto answers: Day-Care, evolution rule, tutors, shop | 83 | n/m | yes | none | merged; used 84 save bytes where 140 were expected |
+| JA | Sonnet, low | S4 | Sasha's Johto answers: beasts, returning legendaries, levels, tutor, trees | 146 | n/m | yes | two scientists' levels; its tutor used the same move numbers as KA's, caught at the merge | merged; both together 335/335 |
 
 Costs marked n/m were not measured (2026-12-20 onward, Johto: the lead is Fable 5.2).
 
