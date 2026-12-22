@@ -1,4 +1,4 @@
--- After the Hoenn league the TV asks the Lati's colour (Emerald's own); BLUE sets LATIOS roaming at Lv 90.
+-- After the Hoenn league the TV asks the Lati's colour (Emerald's own); BLUE sets LATIOS roaming at Lv 80.
 test(function()
     kmytReady()
     setvar(C.VAR_LITTLEROOT_HOUSES_STATE_MAY, 3)
@@ -18,6 +18,6 @@ test(function()
     for _ = 1, 30 do if hascontrol() then break end; hold(KEY.B, 4); wait(30) end
     local r = kmytRoamer()
     expect(r.active and r.species == C.SPECIES_LATIOS, "LATIOS roams (" .. r.species .. ")")
-    expect(r.level == 90, "at level 90 (" .. r.level .. ")")
+    expect(r.level == 80, "at level 80 (" .. r.level .. ")")
     expect(flag(C.FLAG_LATIOS_OR_LATIAS_ROAMING), "the roaming flag is set")
 end)
