@@ -67,6 +67,11 @@ PowerPlant_EventScript_FightElectrode::
 PowerPlant_Text_Gyaoo:
 	.string "Gyaoo!$"
 
+@ Project Ditto: Crystal's Power Plant manager gives ZAP CANNON; here it lies in the plant.
+PowerPlant_EventScript_ItemTM59::
+	finditem ITEM_TM59
+	end
+
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for PowerPlant, translated by tools/ditto/import_frlg_events.py.
 @ FireRed map scripts not ported (story state): MAP_SCRIPT_ON_RESUME PowerPlant_OnResume; MAP_SCRIPT_ON_TRANSITION PowerPlant_OnTransition

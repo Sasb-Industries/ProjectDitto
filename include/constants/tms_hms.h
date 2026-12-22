@@ -64,7 +64,11 @@
 
 // Project Ditto: TMs added after TM56, one block of item ids from ITEM_TM57.
 #define FOREACH_TM_LATE(F) \
-    F(NIGHTMARE)
+    F(NIGHTMARE) \
+    F(CURSE) \
+    F(ZAP_CANNON) \
+    F(SWEET_SCENT) \
+    F(DETECT)
 
 #define FOREACH_HM(F) \
     F(CUT) \

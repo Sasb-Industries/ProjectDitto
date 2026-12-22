@@ -1609,6 +1609,30 @@ static const u8 sTM57Desc[] = _(
     "is hurt every\n"
     "turn by dreams.");
 
+// Project Ditto: NEW LINE for Sasha's review
+static const u8 sTM58Desc[] = _(
+    "A move that works\n"
+    "differently for\n"
+    "GHOST POKéMON.");
+
+// Project Ditto: NEW LINE for Sasha's review
+static const u8 sTM59Desc[] = _(
+    "Powerful and sure\n"
+    "to paralyze, but\n"
+    "it often misses.");
+
+// Project Ditto: NEW LINE for Sasha's review
+static const u8 sTM60Desc[] = _(
+    "Lowers evasion.\n"
+    "Draws out wild\n"
+    "POKéMON.");
+
+// Project Ditto: NEW LINE for Sasha's review
+static const u8 sTM61Desc[] = _(
+    "Evades attack, but\n"
+    "may fail if used\n"
+    "in succession.");
+
 static const u8 sSquirtBottleDesc[] = _(
     "A bottle used for\n"
     "watering plants.");

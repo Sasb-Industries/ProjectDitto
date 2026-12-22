@@ -1,5 +1,4 @@
-@ ---- Area 2: the gate teacher (Crystal Route34IlexForestGateTeacherScript). Gen 3 has no Sweet Scent TM; substitute: the
-@ WHITE FLUTE, which also draws out wild POKéMON. The "forest is restless" turn-back is area 9's, below.
+@ ---- Area 2: the gate teacher (Crystal Route34IlexForestGateTeacherScript). Crystal's TM12 SWEET SCENT is TM60 here. The "forest is restless" turn-back is area 9's, below.
 Route34IlexForestGate_TeacherScript::
 	lock
 	faceplayer
@@ -7,9 +6,9 @@ Route34IlexForestGate_TeacherScript::
 	goto_if_eq VAR_JOHTO_CELEBI_CHAIN, 4, Route34IlexForestGate_TeacherRestless
 	goto_if_set FLAG_JOHTO_A2_GOT_SWEET_SCENT_GIFT, Route34IlexForestGate_TeacherGiven
 	msgbox Route34IlexForestGate_Text_Teacher, MSGBOX_DEFAULT
-	checkitemspace ITEM_WHITE_FLUTE
+	checkitemspace ITEM_TM60
 	goto_if_eq VAR_RESULT, FALSE, Route34IlexForestGate_TeacherNoRoom
-	giveitem ITEM_WHITE_FLUTE
+	giveitem ITEM_TM60
 	setflag FLAG_JOHTO_A2_GOT_SWEET_SCENT_GIFT
 Route34IlexForestGate_TeacherGiven::
 	msgbox Route34IlexForestGate_Text_TeacherGiven, MSGBOX_DEFAULT
@@ -22,15 +21,14 @@ Route34IlexForestGate_TeacherNoRoom::
 	end
 
 Route34IlexForestGate_Text_Teacher:
-	@ Project Ditto: NEW LINE for Sasha's review (the last two sentences replace "Try using this TM.")
 	.string "Oh, honey. You're making a POKéDEX?\p"
 	.string "It must be hard if POKéMON won't\n"
-	.string "appear. Take this FLUTE.$"
+	.string "appear. Try using this TM.$"
 
 Route34IlexForestGate_Text_TeacherGiven:
-	@ Project Ditto: NEW LINE for Sasha's review
-	.string "Blow it, and wild POKéMON will be\n"
-	.string "drawn to you.$"
+	.string "It's SWEET SCENT.\p"
+	.string "Use it wherever POKéMON appear.\p"
+	.string "POKéMON will be enticed by it.$"
 
 Route34IlexForestGate_Text_TeacherNoRoom:
 	@ Project Ditto: NEW LINE for Sasha's review

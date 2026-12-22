@@ -99,7 +99,7 @@
 #define FLAG_JOHTO_A2_OPENED_KABUTO_WALL        JOHTO_STORY_FLAG(80)
 #define FLAG_JOHTO_A2_OPENED_OMANYTE_WALL       JOHTO_STORY_FLAG(81)
 #define FLAG_JOHTO_A2_OPENED_AERODACTYL_WALL    JOHTO_STORY_FLAG(82)
-#define FLAG_JOHTO_A2_GOT_SWEET_SCENT_GIFT      JOHTO_STORY_FLAG(83)  // Route 34 gate teacher (a White Flute)
+#define FLAG_JOHTO_A2_GOT_SWEET_SCENT_GIFT      JOHTO_STORY_FLAG(83)  // Route 34 gate teacher (TM60 Sweet Scent)
 // Reads area 1's Togepi-egg flag (FLAG_JOHTO_A1_GOT_TOGEPI_EGG, JOHTO_STORY_FLAG(20)) by value, so this area builds before area 1 merges.
 #define FLAG_JOHTO_A2_READS_A1_GOT_TOGEPI_EGG   JOHTO_STORY_FLAG(20)
 // A daily flag (Emerald's DAILY_FLAGS block, cleared when the in-game day changes; costs no save space):
@@ -373,6 +373,10 @@
 #define FLAG_JOHTO_LEFTOVER_GOT_EVERSTONE        JOHTO_STORY_FLAG(501) // Elm, for showing the hatched Togepi
 #define FLAG_JOHTO_LEFTOVER_GOT_STEEL_WING       JOHTO_STORY_FLAG(502) // Route 28's Celebrity
 #define FLAG_JOHTO_LEFTOVER_GOT_HERACROSS_BALL   JOHTO_STORY_FLAG(503) // Six Island's measurer gave the NEST BALL
+
+// ---- TMs and tutors (flags 504-) ----
+#define FLAG_JOHTO_TM_GOT_CURSE                  JOHTO_STORY_FLAG(504) // Celadon Mansion's roof house gave TM58
+#define FLAG_JOHTO_TM_POWER_PLANT_ZAP_CANNON     JOHTO_STORY_FLAG(505) // the Power Plant's item ball, TM59
 
 // ---- Postgame: Mt. Silver and Red (flags 425-440; none used) ----
 

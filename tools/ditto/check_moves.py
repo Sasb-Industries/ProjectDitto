@@ -407,7 +407,7 @@ def markdown(game, tables):
     print("# Moves\n\nWritten by `python3 tools/ditto/check_moves.py --markdown`; re-run it rather than editing. "
           "Sources: level-up (also by a pre-evolution), TM, HM, tutor, egg move, gift or event Pokémon, Sketch. "
           "Gates are ignored and every species is taken as obtainable. A \"repeatable tutor\" at the Battle Frontier "
-          "costs BP and opens late. Sasha decides everything proposed here; only TM57 Nightmare is built.\n")
+          "costs BP and opens late. Sasha decides everything proposed here; TM57 Nightmare and TM58-61 (Curse, Zap Cannon, Sweet Scent, Detect) are built.\n")
     none = [m for m in game.moves if not game.sources(m)]
     print("## Moves with no source\n")
     print("| Move | Sketch |\n|---|---|")

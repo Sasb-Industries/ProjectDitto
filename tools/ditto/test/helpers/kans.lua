@@ -23,8 +23,8 @@ end
 function kansInParty() return (emu:read32(sym("gMain") + 4) & ~1) == (sym("CB2_UpdatePartyMenu") & ~1) end
 
 -- Route 5's Day-Care: SaveBlock1's last 84 bytes (the BoxPokemon, then its steps).
-function kansDaycareSteps() return emu:read32(emu:read32(SYM.gSaveBlock1Ptr) + 14100 - 4) end
-function kansSetDaycareSteps(n) emu:write32(emu:read32(SYM.gSaveBlock1Ptr) + 14100 - 4, n) end
+function kansDaycareSteps() return emu:read32(emu:read32(SYM.gSaveBlock1Ptr) + 14120 - 4) end
+function kansSetDaycareSteps(n) emu:write32(emu:read32(SYM.gSaveBlock1Ptr) + 14120 - 4, n) end
 
 -- Makes party slot i (1-based) hold ORANGE MAIL: the held item in the encrypted growth substruct,
 -- the checksum, and the unencrypted mail id.

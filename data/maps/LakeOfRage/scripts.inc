@@ -242,6 +242,10 @@ LakeOfRage_Elixer::
 	finditem ITEM_ELIXIR
 	end
 
+LakeOfRage_TMDetect::
+	finditem ITEM_TM61
+	end
+
 LakeOfRage_Sign::
 	msgbox LakeOfRage_SignText, MSGBOX_SIGN
 	end

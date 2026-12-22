@@ -1,30 +1,16 @@
-@ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
-@ Crystal's events for VioletMart, translated by tools/ditto/import_crystal_events.py.
-
-VioletMart_MapScripts::
-	.byte 0
-
-@ Crystal's stock also had FLOWER_MAIL, which this game does not have.
+@ Project Ditto: one shop sells each TM (design.md, "TMs"): SWEET SCENT is sold here.
 VioletMart_ClerkScript::
 	lock
 	faceplayer
 	message gText_HowMayIServeYou
 	waitmessage
-	pokemart VioletMart_Items_Violet
+	pokemart VioletMart_DittoItems
 	msgbox gText_PleaseComeAgain, MSGBOX_DEFAULT
 	release
 	end
 
-VioletMart_GrannyScript::
-	msgbox VioletMart_GrannyText, MSGBOX_NPC
-	end
-
-VioletMart_CooltrainerMScript::
-	msgbox VioletMart_CooltrainerMText, MSGBOX_NPC
-	end
-
-VioletMart_Items_Violet:
 	.align 2
+VioletMart_DittoItems:
 	.2byte ITEM_POKE_BALL
 	.2byte ITEM_POTION
 	.2byte ITEM_ESCAPE_ROPE
@@ -34,7 +20,22 @@ VioletMart_Items_Violet:
 	.2byte ITEM_X_DEFEND
 	.2byte ITEM_X_ATTACK
 	.2byte ITEM_X_SPEED
+	.2byte ITEM_TM60
 	pokemartlistend
+
+@ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
+@ Crystal's events for VioletMart, translated by tools/ditto/import_crystal_events.py.
+
+VioletMart_MapScripts::
+	.byte 0
+
+VioletMart_GrannyScript::
+	msgbox VioletMart_GrannyText, MSGBOX_NPC
+	end
+
+VioletMart_CooltrainerMScript::
+	msgbox VioletMart_CooltrainerMText, MSGBOX_NPC
+	end
 
 VioletMart_GrannyText:
 	.string "When you first catch a POKéMON, it may\n"
