@@ -37,7 +37,7 @@ open -a mGBA pokeemerald_modern.gba  # play it
 ## Hard rules
 
 - Never commit ROM files (`*.gba`), saves or build output. `.gitignore` already covers them; do not override it.
-- Only Gen 1–3 content: 386 species, no later-gen Pokémon, moves, abilities or Megas. The decided exceptions are the Fairy type and the move Rock Climb (HM10). Which Fairy moves and other Gen 6 type changes come with Fairy is still open in the design doc, so ask before adding any.
+- Only Gen 1–3 content: 386 species, no later-gen Pokémon, moves, abilities or Megas. The decided exceptions are the Fairy type and the move Rock Climb (HM10). With Fairy come exactly five later-gen moves (Moonblast, Dazzling Gleam, Play Rough, Fairy Wind, Draining Kiss) and all of Gen 6's type changes (decided 2026-12-22); add no others.
 - Levels are fixed per area and authored along the story route. Do not add runtime level scaling.
 - One person or agent edits a given map at a time. `map.json` and `map.bin` merge badly.
 - Kanto and Sevii content is ported from `pret/pokefirered`, keeping FireRed's tilesets. Johto is converted from `pret/pokecrystal`, keeping Crystal's own tiles. Each region keeps its own look (decided 2026-12-21); do not convert tiles. Port layouts faithfully; redesign comes later.
