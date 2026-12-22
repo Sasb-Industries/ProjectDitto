@@ -65,8 +65,8 @@ DittoWish_EventScript_UseChart::
 DittoWish_EventScript_ChartMet::
 	msgbox DittoWish_Text_Chart_Met, MSGBOX_DEFAULT
 DittoWish_EventScript_ChartList::
+	closemessage
 	special DittoShowWishList
-	waitstate
 	switch VAR_RESULT
 	case 0, DittoWish_EventScript_Chart1
 	case 1, DittoWish_EventScript_Chart2
@@ -130,13 +130,19 @@ DittoWish_EventScript_Flower::
 	setflag FLAG_JOHTO_WISH_TREE_ASKED
 	checkitem ITEM_PINK_APRICORN
 	goto_if_eq VAR_RESULT, TRUE, DittoWish_EventScript_FlowerPlant
-	goto Route104_PrettyPetalFlowerShop_EventScript_ShopOwnerNormal
+	goto DittoWish_EventScript_FlowerShop
+
+@ Before her berry talk is over she just goes back to her flowers; after, she still sells.
+DittoWish_EventScript_FlowerShop::
+	goto_if_set FLAG_TEMP_1, Route104_PrettyPetalFlowerShop_EventScript_SellDecorations
+	release
+	end
 
 DittoWish_EventScript_FlowerCheck::
 	checkitem ITEM_PINK_APRICORN
 	goto_if_eq VAR_RESULT, TRUE, DittoWish_EventScript_FlowerPlant
 	msgbox DittoWish_Text_Flower_Remind, MSGBOX_DEFAULT
-	goto Route104_PrettyPetalFlowerShop_EventScript_ShopOwnerNormal
+	goto DittoWish_EventScript_FlowerShop
 
 DittoWish_EventScript_FlowerPlant::
 	msgbox DittoWish_Text_Flower_Plant, MSGBOX_DEFAULT
@@ -532,7 +538,6 @@ DittoWish_EventScript_Jirachi::
 	seteventmon SPECIES_JIRACHI, 85
 	setflag FLAG_SYS_CTRL_OBJ_DELETE
 	special StartRegiBattle
-	waitstate
 	clearflag FLAG_SYS_CTRL_OBJ_DELETE
 	specialvar VAR_RESULT, GetBattleOutcome
 	goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, DittoWish_EventScript_JirachiCaught
