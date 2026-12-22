@@ -64,13 +64,13 @@ static const struct TrainerMonNoItemCustomMoves sParty_JohtoMorty1[] = {
     .iv = 200,
     .lvl = 60,
     .species = SPECIES_GENGAR,
-    .moves = {MOVE_SHADOW_PUNCH, MOVE_SPITE, MOVE_MEAN_LOOK, MOVE_CURSE},
+    .moves = {MOVE_SHADOW_BALL, MOVE_SPITE, MOVE_MEAN_LOOK, MOVE_CURSE},
     },
     {
     .iv = 200,
     .lvl = 60,
     .species = SPECIES_GENGAR,
-    .moves = {MOVE_HYPNOSIS, MOVE_MIMIC, MOVE_CURSE, MOVE_SHADOW_PUNCH},
+    .moves = {MOVE_HYPNOSIS, MOVE_MIMIC, MOVE_CURSE, MOVE_SHADOW_BALL},
     },
     {
     .iv = 200,
@@ -82,7 +82,7 @@ static const struct TrainerMonNoItemCustomMoves sParty_JohtoMorty1[] = {
     .iv = 200,
     .lvl = 62,
     .species = SPECIES_GENGAR,
-    .moves = {MOVE_SPITE, MOVE_MEAN_LOOK, MOVE_MIMIC, MOVE_SHADOW_PUNCH},
+    .moves = {MOVE_SPITE, MOVE_MEAN_LOOK, MOVE_MIMIC, MOVE_SHADOW_BALL},
     },
 };
 
@@ -104,7 +104,7 @@ static const struct TrainerMonNoItemCustomMoves sParty_JohtoPryce1[] = {
     .iv = 200,
     .lvl = 70,
     .species = SPECIES_PILOSWINE,
-    .moves = {MOVE_ICY_WIND, MOVE_FURY_ATTACK, MOVE_MIST, MOVE_BLIZZARD},
+    .moves = {MOVE_ICY_WIND, MOVE_FURY_ATTACK, MOVE_MIST, MOVE_EARTHQUAKE},
     },
 };
 
@@ -152,7 +152,7 @@ static const struct TrainerMonNoItemCustomMoves sParty_JohtoClair1[] = {
     .iv = 200,
     .lvl = 69,
     .species = SPECIES_DRAGONITE,
-    .moves = {MOVE_THUNDER_WAVE, MOVE_SURF, MOVE_SLAM, MOVE_DRAGON_BREATH},
+    .moves = {MOVE_THUNDER_WAVE, MOVE_DRAGON_CLAW, MOVE_SLAM, MOVE_DRAGON_BREATH},
     },
     {
     .iv = 200,
@@ -270,7 +270,7 @@ static const struct TrainerMonNoItemCustomMoves sParty_JohtoRival13Chikorita[] =
     .iv = 221,
     .lvl = 59,
     .species = SPECIES_MAGNETON,
-    .moves = {MOVE_TRI_ATTACK, MOVE_SPARK, MOVE_SUPERSONIC, MOVE_TACKLE},
+    .moves = {MOVE_TRI_ATTACK, MOVE_THUNDERBOLT, MOVE_SUPERSONIC, MOVE_TACKLE},
     },
     {
     .iv = 221,
@@ -298,7 +298,7 @@ static const struct TrainerMonNoItemCustomMoves sParty_JohtoRival13Cyndaquil[] =
     .iv = 221,
     .lvl = 59,
     .species = SPECIES_MAGNETON,
-    .moves = {MOVE_TRI_ATTACK, MOVE_SPARK, MOVE_SUPERSONIC, MOVE_TACKLE},
+    .moves = {MOVE_TRI_ATTACK, MOVE_THUNDERBOLT, MOVE_SUPERSONIC, MOVE_TACKLE},
     },
     {
     .iv = 221,
@@ -326,7 +326,7 @@ static const struct TrainerMonNoItemCustomMoves sParty_JohtoRival13Totodile[] = 
     .iv = 221,
     .lvl = 59,
     .species = SPECIES_MAGNETON,
-    .moves = {MOVE_TRI_ATTACK, MOVE_SPARK, MOVE_SUPERSONIC, MOVE_TACKLE},
+    .moves = {MOVE_TRI_ATTACK, MOVE_THUNDERBOLT, MOVE_SUPERSONIC, MOVE_TACKLE},
     },
     {
     .iv = 221,
@@ -338,7 +338,7 @@ static const struct TrainerMonNoItemCustomMoves sParty_JohtoRival13Totodile[] = 
     .iv = 221,
     .lvl = 63,
     .species = SPECIES_FERALIGATR,
-    .moves = {MOVE_LEER, MOVE_SLASH, MOVE_HYDRO_PUMP, MOVE_BITE},
+    .moves = {MOVE_LEER, MOVE_SLASH, MOVE_WATERFALL, MOVE_BITE},
     },
 };
 
@@ -406,7 +406,7 @@ static const struct TrainerMonNoItemCustomMoves sParty_JohtoRival14Cyndaquil[] =
     .iv = 221,
     .lvl = 69,
     .species = SPECIES_TYPHLOSION,
-    .moves = {MOVE_SMOKESCREEN, MOVE_FLAMETHROWER, MOVE_SWIFT, MOVE_FLAME_WHEEL},
+    .moves = {MOVE_SMOKESCREEN, MOVE_FLAMETHROWER, MOVE_SWIFT, MOVE_FIRE_BLAST},
     },
 };
 
@@ -440,7 +440,7 @@ static const struct TrainerMonNoItemCustomMoves sParty_JohtoRival14Totodile[] = 
     .iv = 221,
     .lvl = 69,
     .species = SPECIES_FERALIGATR,
-    .moves = {MOVE_SLASH, MOVE_HYDRO_PUMP, MOVE_BITE, MOVE_SCARY_FACE},
+    .moves = {MOVE_SLASH, MOVE_WATERFALL, MOVE_BITE, MOVE_SCARY_FACE},
     },
 };
 
@@ -3583,7 +3583,7 @@ static const struct TrainerMonNoItemCustomMoves sParty_JohtoExecutivef1[] = {
     .iv = 200,
     .lvl = 69,
     .species = SPECIES_ARBOK,
-    .moves = {MOVE_SPIT_UP, MOVE_ACID, MOVE_BITE, MOVE_GLARE},
+    .moves = {MOVE_BODY_SLAM, MOVE_ACID, MOVE_BITE, MOVE_GLARE},
     },
     {
     .iv = 200,
@@ -3605,7 +3605,7 @@ static const struct TrainerMonNoItemCustomMoves sParty_JohtoExecutivef2[] = {
     .iv = 200,
     .lvl = 68,
     .species = SPECIES_ARBOK,
-    .moves = {MOVE_SPIT_UP, MOVE_LEER, MOVE_ACID, MOVE_BITE},
+    .moves = {MOVE_BODY_SLAM, MOVE_LEER, MOVE_ACID, MOVE_BITE},
     },
     {
     .iv = 200,

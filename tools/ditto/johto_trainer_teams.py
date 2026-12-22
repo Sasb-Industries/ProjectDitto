@@ -31,25 +31,29 @@ Mt. Moon and the Indigo plateau, which this game does not use).
 GOOD_AI = "AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_TRY_TO_FAINT | AI_SCRIPT_CHECK_VIABILITY"
 BEST_AI = GOOD_AI + " | AI_SCRIPT_HP_AWARE"
 
-_RIVAL = dict(base="trainer_max", shift=1, ai=GOOD_AI, bag=[])
+_RIVAL_SWAP = {"SPECIES_MAGNETON": {"SPARK": "THUNDERBOLT"}, "SPECIES_FERALIGATR": {"HYDRO_PUMP": "WATERFALL"},
+               "SPECIES_TYPHLOSION": {"FLAME_WHEEL": "FIRE_BLAST"}}
+_RIVAL = dict(base="trainer_max", shift=1, ai=GOOD_AI, bag=[], swap=_RIVAL_SWAP)
 
 BOSSES = {
     # ---------------------------------------------------------------- gym leaders
     "FALKNER1": dict(base="ace", ai=GOOD_AI, bag=[]),
     "BUGSY1": dict(base="ace", ai=GOOD_AI, bag=[]),
     "WHITNEY1": dict(base="ace", ai=GOOD_AI, bag=[]),
-    "MORTY1": dict(base="ace", ai=GOOD_AI, bag=[]),
+    # swap: {species: {Crystal's move: ours}}, applied to whichever of the boss's Pokemon have it.
+    # These moves sit on the weak attack stat since the physical/special split.
+    "MORTY1": dict(base="ace", ai=GOOD_AI, bag=[], swap={"SPECIES_GENGAR": {"SHADOW_PUNCH": "SHADOW_BALL"}}),
     "CHUCK1": dict(base="ace", ai=GOOD_AI, bag=["FULL_HEAL"]),
     "JASMINE1": dict(base="ace", ai=GOOD_AI, bag=["HYPER_POTION"]),
-    "PRYCE1": dict(base="ace", ai=GOOD_AI, bag=["HYPER_POTION"]),
-    "CLAIR1": dict(base="ace", ai=BEST_AI, bag=["FULL_HEAL", "HYPER_POTION"]),
+    "PRYCE1": dict(base="ace", ai=GOOD_AI, bag=["HYPER_POTION"], swap={"SPECIES_PILOSWINE": {"BLIZZARD": "EARTHQUAKE"}}),
+    "CLAIR1": dict(base="ace", ai=BEST_AI, bag=["FULL_HEAL", "HYPER_POTION"], swap={"SPECIES_DRAGONITE": {"SURF": "DRAGON_CLAW"}}),
     # ---------------------------------------------------------------- Team Rocket executives
     "EXECUTIVEM_1": dict(base=("fixed", 70), ai=GOOD_AI, bag=[]),  # Radio Tower takeover
     "EXECUTIVEM_2": dict(base=("fixed", 68), ai=GOOD_AI, bag=[]),  # Radio Tower takeover
     "EXECUTIVEM_3": dict(base=("fixed", 68), ai=GOOD_AI, bag=[]),  # Radio Tower takeover
     "EXECUTIVEM_4": dict(base="ace", ai=GOOD_AI, bag=[]),
-    "EXECUTIVEF_1": dict(base=("fixed", 69), ai=GOOD_AI, bag=[]),  # Radio Tower takeover
-    "EXECUTIVEF_2": dict(base="ace", ai=GOOD_AI, bag=[]),
+    "EXECUTIVEF_1": dict(base=("fixed", 69), ai=GOOD_AI, bag=[], swap={"SPECIES_ARBOK": {"SPIT_UP": "BODY_SLAM"}}),  # Radio Tower takeover
+    "EXECUTIVEF_2": dict(base="ace", ai=GOOD_AI, bag=[], swap={"SPECIES_ARBOK": {"SPIT_UP": "BODY_SLAM"}}),
     # ---------------------------------------------------------------- the rival, first four fights
     # (three starter variants each; one under the stage's best ordinary trainer plus one)
     **{f"RIVAL1_{n}_{s}": dict(_RIVAL) for n in (1, 2, 3, 4) for s in ("CHIKORITA", "CYNDAQUIL", "TOTODILE")},
