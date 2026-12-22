@@ -67,10 +67,12 @@ struct TreeMonMap
 // The Project Ditto HM rule: a field move can be used if its HM is in the bag, its badge
 // is owned, and a party Pokemon knows the move or could learn it from the HM. Nobody has
 // to carry the move.
-// Returns the first party slot that qualifies, or PARTY_SIZE.
+// Returns the party slot that does it (one that knows the move first, else the first that
+// could learn it), or PARTY_SIZE.
 u8 DittoFindFieldMoveUser(u16 hmItem, u16 move, u16 badgeFlag)
 {
     u32 i;
+    u8 learner = PARTY_SIZE;
 
     if (!CheckBagHasItem(hmItem, 1) || !FlagGet(badgeFlag))
         return PARTY_SIZE;
@@ -81,10 +83,74 @@ u8 DittoFindFieldMoveUser(u16 hmItem, u16 move, u16 badgeFlag)
 
         if (species == SPECIES_NONE || species == SPECIES_EGG)
             continue;
-        if (MonKnowsMove(mon, move) || CanMonLearnTMHM(mon, ITEM_TO_TMHM_INDEX(hmItem)))
+        if (MonKnowsMove(mon, move))
             return i;
+        if (learner == PARTY_SIZE && CanMonLearnTMHM(mon, ITEM_TO_TMHM_INDEX(hmItem)))
+            learner = i;
+    }
+    return learner;
+}
+
+// The HM field moves of Gen 3, with the HM and badge each needs.
+static const struct
+{
+    u16 move;
+    u16 item;
+    u16 badge;
+} sHmFieldMoves[] =
+{
+    {MOVE_CUT,        ITEM_HM01, FIELD_MOVE_BADGE_CUT},
+    {MOVE_FLY,        ITEM_HM02, FIELD_MOVE_BADGE_FLY},
+    {MOVE_SURF,       ITEM_HM03, FIELD_MOVE_BADGE_SURF},
+    {MOVE_STRENGTH,   ITEM_HM04, FIELD_MOVE_BADGE_STRENGTH},
+    {MOVE_FLASH,      ITEM_HM05, FIELD_MOVE_BADGE_FLASH},
+    {MOVE_ROCK_SMASH, ITEM_HM06, FIELD_MOVE_BADGE_ROCK_SMASH},
+    {MOVE_WATERFALL,  ITEM_HM07, FIELD_MOVE_BADGE_WATERFALL},
+    {MOVE_DIVE,       ITEM_HM08, FIELD_MOVE_BADGE_DIVE},
+};
+
+// TRUE if `move` is one of the eight HM field moves.
+bool32 DittoIsHmFieldMove(u16 move)
+{
+    u32 i;
+
+    for (i = 0; i < ARRAY_COUNT(sHmFieldMoves); i++)
+    {
+        if (sHmFieldMoves[i].move == move)
+            return TRUE;
+    }
+    return FALSE;
+}
+
+// DittoFindFieldMoveUser for one of the eight HM field moves; PARTY_SIZE for any other move.
+u8 DittoFindHmUser(u16 move)
+{
+    u32 i;
+
+    for (i = 0; i < ARRAY_COUNT(sHmFieldMoves); i++)
+    {
+        if (sHmFieldMoves[i].move == move)
+            return DittoFindFieldMoveUser(sHmFieldMoves[i].item, move, sHmFieldMoves[i].badge);
     }
     return PARTY_SIZE;
+}
+
+// TRUE if the Pokemon in `mon` can use the HM field move `move`: the HM and badge are owned
+// and it knows the move or could learn it.
+bool32 DittoCanMonUseHm(struct Pokemon *mon, u16 move)
+{
+    u32 i;
+    u16 species = GetMonData(mon, MON_DATA_SPECIES_OR_EGG);
+
+    if (species == SPECIES_NONE || species == SPECIES_EGG)
+        return FALSE;
+    for (i = 0; i < ARRAY_COUNT(sHmFieldMoves); i++)
+    {
+        if (sHmFieldMoves[i].move == move)
+            return CheckBagHasItem(sHmFieldMoves[i].item, 1) && FlagGet(sHmFieldMoves[i].badge)
+                && (MonKnowsMove(mon, move) || CanMonLearnTMHM(mon, ITEM_TO_TMHM_INDEX(sHmFieldMoves[i].item)));
+    }
+    return FALSE;
 }
 
 // VAR_RESULT = the first party slot that can use Whirlpool, or PARTY_SIZE.

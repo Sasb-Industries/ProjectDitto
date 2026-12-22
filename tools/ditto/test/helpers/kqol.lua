@@ -18,3 +18,16 @@ function kqolSummary(slot)
     partymove(slot, -1)
     wait(120)
 end
+
+-- The first four move ids of a party slot (0-based), via test command 17.
+function kqolMoves(slot) return kitmMoves(slot) end
+
+-- Faces the object at (ox, oy) from an open tile beside it. Returns false if none.
+function kqolFaceObject(mapConst, ox, oy)
+    for _, s in ipairs({{0, 1, KEY.UP}, {0, -1, KEY.DOWN}, {-1, 0, KEY.RIGHT}, {1, 0, KEY.LEFT}}) do
+        warp(mapConst, ox + s[1], oy + s[2])
+        local _, col, elev = tile(ox + s[1], oy + s[2])
+        if col == 0 and elev == 3 then face(s[3]); return true end
+    end
+    return false
+end

@@ -2632,6 +2632,19 @@ static void SetPartyMonSelectionActions(struct Pokemon *mons, u8 slotId, u8 acti
     }
 }
 
+// Project Ditto: would this field move work where the player stands? Asks the move's own
+// set-up function and undoes what it queued.
+static bool32 FieldMoveWorksHere(u8 fieldMove)
+{
+    bool8 (*callback2)(void) = gFieldCallback2;
+    void (*postMenu)(void) = gPostMenuFieldCallback;
+    bool32 works = sFieldMoveCursorCallbacks[fieldMove].fieldMoveFunc();
+
+    gFieldCallback2 = callback2;
+    gPostMenuFieldCallback = postMenu;
+    return works;
+}
+
 static void SetPartyMonFieldSelectionActions(struct Pokemon *mons, u8 slotId)
 {
     u8 i, j;
@@ -2650,6 +2663,15 @@ static void SetPartyMonFieldSelectionActions(struct Pokemon *mons, u8 slotId)
                 break;
             }
         }
+    }
+
+    // Project Ditto: an HM move the Pokemon has not learned but could is offered too, where
+    // it would work, while the list has room (summary, 4 field moves, switch, item, cancel).
+    for (j = 0; j < FIELD_MOVES_COUNT && sPartyMenuInternal->numActions < 1 + MAX_MON_MOVES; j++)
+    {
+        if (DittoCanMonUseHm(&mons[slotId], sFieldMoves[j]) && !MonKnowsMove(&mons[slotId], sFieldMoves[j])
+            && FieldMoveWorksHere(j))
+            AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, j + MENU_FIELD_MOVES);
     }
 
     if (!InBattlePike())
@@ -3755,7 +3777,10 @@ static void CursorCb_FieldMove(u8 taskId)
             DisplayPartyMenuMessage(gText_CantUseUntilNewBadge, TRUE);
             gTasks[taskId].func = Task_ReturnToChooseMonAfterText;
         }
-        else if (sFieldMoveCursorCallbacks[fieldMove].fieldMoveFunc() == TRUE)
+        // Project Ditto: an HM field move also needs its HM in the bag.
+        else if ((!DittoIsHmFieldMove(sFieldMoves[fieldMove])
+                  || DittoCanMonUseHm(&gPlayerParty[gPartyMenu.slotId], sFieldMoves[fieldMove]))
+                 && sFieldMoveCursorCallbacks[fieldMove].fieldMoveFunc() == TRUE)
         {
             switch (fieldMove)
             {
@@ -4726,15 +4751,9 @@ u16 ItemIdToBattleMoveId(u16 item)
     return sTMHMMoves[ITEM_TO_TMHM_INDEX(item)];
 }
 
+// Project Ditto: HM moves can be forgotten like any other (see IsHMMove2).
 bool8 IsMoveHm(u16 move)
 {
-    u8 i;
-
-    for (i = 0; i < NUM_HIDDEN_MACHINES; i++)
-    {
-        if (sTMHMMoves[i + NUM_TECHNICAL_MACHINES] == move)
-            return TRUE;
-    }
     return FALSE;
 }
 
