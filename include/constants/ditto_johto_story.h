@@ -100,6 +100,29 @@
 // ---- Area 3b: National Park and the Bug-Catching Contest (flags 481-500, vars 62-63 and 73-75) ----
 
 // ---- Area 4: Ecruteak, Burned Tower, Routes 37-39 (flags 156-195, vars 44-46) ----
+// Flags (156-170 used, 171-195 free). Vars 44-46 and 76-78 are all used.
+#define FLAG_JOHTO_STORY_BURNED_TOWER_HOLE       JOHTO_STORY_FLAG(156) // Crystal's EVENT_HOLE_IN_BURNED_TOWER: the hole in 1F is open
+#define FLAG_JOHTO_STORY_MET_EUSINE              JOHTO_STORY_FLAG(157) // Eusine introduced himself in the Burned Tower (area 4 sets; Eusine's later scenes read)
+#define FLAG_JOHTO_STORY_GOT_TM30_SHADOW_BALL    JOHTO_STORY_FLAG(158) // Morty's TM
+#define FLAG_JOHTO_STORY_GOT_EEVEE               JOHTO_STORY_FLAG(159) // Bill's Eevee (Crystal's EVENT_GOT_EEVEE)
+#define FLAG_JOHTO_STORY_GOT_ITEMFINDER_GIFT     JOHTO_STORY_FLAG(160) // the Itemfinder man's gift (the Itemfinder, or a substitute if the player owns one)
+#define FLAG_JOHTO_STORY_GOT_SURF_SUBSTITUTE     JOHTO_STORY_FLAG(161) // the Dance Theater old man's gift (Crystal: HM03 Surf; substitute)
+#define FLAG_JOHTO_STORY_HEALED_MOOMOO           JOHTO_STORY_FLAG(162) // Crystal's EVENT_HEALED_MOOMOO: the MILTANK ate seven berries
+#define FLAG_JOHTO_STORY_TALKED_TO_FARMER        JOHTO_STORY_FLAG(163) // EVENT_TALKED_TO_FARMER_ABOUT_MOOMOO
+#define FLAG_JOHTO_STORY_GOT_SNORE_SUBSTITUTE    JOHTO_STORY_FLAG(164) // the farmer's wife's gift (Crystal: TM13 Snore; substitute)
+#define FLAG_JOHTO_STORY_MET_SUNNY               JOHTO_STORY_FLAG(165) // EVENT_MET_SUNNY_OF_SUNDAY
+#define FLAG_JOHTO_STORY_GOT_MAGNET              JOHTO_STORY_FLAG(166) // EVENT_GOT_MAGNET_FROM_SUNNY
+#define FLAG_JOHTO_STORY_KOJI_ALLOWS_PASSAGE     JOHTO_STORY_FLAG(167) // EVENT_KOJI_ALLOWS_YOU_PASSAGE_TO_TIN_TOWER: the Wise Trio let the player through
+#define FLAG_JOHTO_STORY_FOUGHT_SUICUNE          JOHTO_STORY_FLAG(168) // Crystal's EVENT_FOUGHT_SUICUNE (area 9 sets at the Tin Tower; the sages and the trio stop blocking)
+#define FLAG_JOHTO_STORY_SAGE_HEARD_BELL         JOHTO_STORY_FLAG(169) // the sage at the Tin Tower entrance heard the Clear Bell and stands aside
+#define FLAG_JOHTO_STORY_BILL_SCENE_DONE         JOHTO_STORY_FLAG(170) // Bill's Time Capsule scene in the Ecruteak Pokemon Center has played
+// Vars
+#define VAR_JOHTO_BURNED_TOWER_SCENE             JOHTO_STORY_VAR(44)  // Burned Tower 1F: 0 Eusine's introduction pending, 1 the rival's trigger armed, 2 done
+#define VAR_JOHTO_RELEASE_SCENE                  JOHTO_STORY_VAR(45)  // Burned Tower B1F: 0 the beasts have not been released, 1 done
+#define VAR_JOHTO_WISE_TRIO_SCENE                JOHTO_STORY_VAR(46)  // Wise Trio's Room (7,4): 0 blocks the way to the Tin Tower, 1 passage allowed
+#define VAR_JOHTO_TIN_TOWER_SAGE_SCENE           JOHTO_STORY_VAR(76)  // Tin Tower entrance (4,7)/(5,7): 0 the sage steps into the player's way, 1 the way is open
+#define VAR_JOHTO_MOOMOO_BERRIES                 JOHTO_STORY_VAR(77)  // Crystal's wMooMooBerries: berries fed to the sick MILTANK (seven heal her)
+#define VAR_JOHTO_GYM_SCENE                      JOHTO_STORY_VAR(78)  // Ecruteak Gym: 0 forced out until the beasts are released (not used as a var scene: see EcruteakGym), reserved
 
 // ---- Area 5: Olivine, Cianwood, Routes 40-41 (flags 196-225, vars 47-48 and 79-81) ----
 // Flags (196-210 used, 211-225 free)

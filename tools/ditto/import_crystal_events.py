@@ -968,8 +968,9 @@ class Importer:
         mapid = self.map_const[name][len("MAP_"):]
         existing_trees = [o for o in (mj.get("object_events") or []) if o.get("script") == "EventScript_CutTree"]
         # an object keeps the local_id its map.json entry was given by hand (scripts name it), when the
-        # regenerated object has the same script label, tile and hide flag (time-of-day copies share the first two)
-        old_local_ids = {(o["script"], o["x"], o["y"], o.get("flag")): o["local_id"]
+        # regenerated object has the same script label, tile and hide flag (two objects can share a script
+        # and a tile: Burned Tower B1F's dormant and awake beasts differ only by their flag)
+        old_local_ids = {(o["script"], o["x"], o["y"], o.get("flag", "0")): o["local_id"]
                          for o in (mj.get("object_events") or []) if o.get("local_id")}
         next_temp = 0x11 + len(existing_trees)
 
@@ -1143,7 +1144,7 @@ class Importer:
             final.append(o)
         objects = final
         for o in objects:
-            lid = old_local_ids.get((o["script"], o["x"], o["y"], o.get("flag")))
+            lid = old_local_ids.get((o["script"], o["x"], o["y"], o.get("flag", "0")))
             if lid and "local_id" not in o:
                 o["local_id"] = lid
 
