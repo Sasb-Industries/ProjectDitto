@@ -93,7 +93,8 @@ u8 DittoFindFieldMoveUser(u16 hmItem, u16 move, u16 badgeFlag)
     return learner;
 }
 
-// The HM field moves of Gen 3, with the HM and badge each needs.
+// The HM field moves of Gen 3, plus Whirlpool and Rock Climb, with the HM and badge each needs.
+// Dig is separate: escaping a cave with a learned DIG needs neither.
 static const struct
 {
     u16 move;
@@ -109,9 +110,11 @@ static const struct
     {MOVE_ROCK_SMASH, ITEM_HM06, FIELD_MOVE_BADGE_ROCK_SMASH},
     {MOVE_WATERFALL,  ITEM_HM07, FIELD_MOVE_BADGE_WATERFALL},
     {MOVE_DIVE,       ITEM_HM08, FIELD_MOVE_BADGE_DIVE},
+    {MOVE_WHIRLPOOL,  ITEM_HM09, FIELD_MOVE_BADGE_WHIRLPOOL},
+    {MOVE_ROCK_CLIMB, ITEM_HM10, FIELD_MOVE_BADGE_ROCK_CLIMB},
 };
 
-// TRUE if `move` is one of the eight HM field moves.
+// TRUE if `move` is in the table above.
 bool32 DittoIsHmFieldMove(u16 move)
 {
     u32 i;
@@ -124,7 +127,7 @@ bool32 DittoIsHmFieldMove(u16 move)
     return FALSE;
 }
 
-// DittoFindFieldMoveUser for one of the eight HM field moves; PARTY_SIZE for any other move.
+// DittoFindFieldMoveUser for a move in the table above; PARTY_SIZE for any other move.
 u8 DittoFindHmUser(u16 move)
 {
     u32 i;
@@ -153,6 +156,41 @@ bool32 DittoCanMonUseHm(struct Pokemon *mon, u16 move)
                 && (MonKnowsMove(mon, move) || CanMonLearnTMHM(mon, ITEM_TO_TMHM_INDEX(sHmFieldMoves[i].item)));
     }
     return FALSE;
+}
+
+// TRUE if the Pokemon could learn DIG from HM11 and the player owns it and the Dig badge,
+// so the party menu offers DIG to one that does not know it.
+bool32 DittoCanMonLearnUseDig(struct Pokemon *mon)
+{
+    u16 species = GetMonData(mon, MON_DATA_SPECIES_OR_EGG);
+
+    return species != SPECIES_NONE && species != SPECIES_EGG
+        && CheckBagHasItem(ITEM_HM11, 1) && FlagGet(FIELD_MOVE_BADGE_DIG_SPOT)
+        && CanMonLearnTMHM(mon, ITEM_TO_TMHM_INDEX(ITEM_HM11));
+}
+
+static bool32 IsWhirlpoolInFront(void)
+{
+    s16 x, y;
+
+    GetXYCoordsOneStepInFrontOfPlayer(&x, &y);
+    return MetatileBehavior_IsWhirlpool(MapGridGetMetatileBehaviorAt(x, y));
+}
+
+static void FieldCallback_Whirlpool(void)
+{
+    gFieldEffectArguments[0] = GetCursorSelectionMonId();
+    ScriptContext_SetupScript(EventScript_UseWhirlpool);
+}
+
+// Whirlpool chosen from the party menu. The badge is checked by the party menu.
+bool8 SetUpFieldMove_Whirlpool(void)
+{
+    if (!TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_SURFING) || !IsWhirlpoolInFront())
+        return FALSE;
+    gFieldCallback2 = FieldCallback_PrepareFadeInFromMenu;
+    gPostMenuFieldCallback = FieldCallback_Whirlpool;
+    return TRUE;
 }
 
 // VAR_RESULT = the first party slot that can use Whirlpool, or PARTY_SIZE.

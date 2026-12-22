@@ -324,6 +324,14 @@ EventScript_Whirlpool::
 	special DittoClearWhirlpool
 	goto EventScript_EndWhirlpool
 
+@ Whirlpool chosen from the party menu
+EventScript_UseWhirlpool::
+	lockall
+	special DittoStartFieldMoveShowMon
+	waitstate
+	special DittoClearWhirlpool
+	goto EventScript_EndWhirlpool
+
 EventScript_CantWhirlpool::
 	msgbox Text_CantWhirlpool, MSGBOX_DEFAULT
 

@@ -544,6 +544,7 @@ extern const u8 EventScript_Whirlpool[];
 extern const u8 EventScript_HeadbuttTree[];
 extern const u8 EventScript_RockClimb[];
 extern const u8 EventScript_UseRockClimb[];
+extern const u8 EventScript_UseWhirlpool[];
 extern const u8 EventScript_DigSpot[];
 extern const u8 EventScript_CannotUseWaterfall[];
 extern const u8 EventScript_UseDive[];
