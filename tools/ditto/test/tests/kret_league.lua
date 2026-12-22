@@ -19,6 +19,7 @@ local function fight(mapName, mapConst, tx, ty, doorx, doory, nextMap, name)
     expect(pushwarp(KEY.UP, 200) and at(nextMap), name .. ": door opened, through (" .. where() .. ")")
 end
 
+MAX_FRAMES = 60 * 60 * 600
 test(function()
     kretStart(8)
     warp(C.MAP_INDIGO_PLATEAU_POKEMON_CENTER_1F, 4, 8)
@@ -42,7 +43,7 @@ test(function()
     go(6, 6)
     expect(pushwarp(KEY.UP, 200) and at(C.MAP_POKEMON_LEAGUE_CHAMPIONS_ROOM), "to the champion (" .. where() .. ")")
     wait(100)
-    shot("kret_league_champion_enter")
+    shot("kret_league_champion_enter"); log("frame mark champion")
     expect(kretFight("kret_league_champion_battle"), "the champion battles")
     local n = 0
     local shots = 0

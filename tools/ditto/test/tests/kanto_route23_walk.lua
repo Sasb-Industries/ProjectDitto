@@ -2,6 +2,7 @@
 -- Waterfall: the approach to Victory Road on the Kanto return.
 test(function()
     newgame()
+    setvar(C.VAR_KANTO_ROUTE23, 8) -- the badge guards have been passed (tested in kret_route23.lua)
     -- level 100 so the Repel keeps Route 23's wild Pokemon (levels 70-74) away
     givemon(C.SPECIES_GYARADOS, 100, C.MOVE_SURF, C.MOVE_WATERFALL)
     repel()

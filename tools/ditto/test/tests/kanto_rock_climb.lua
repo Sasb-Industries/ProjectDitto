@@ -18,6 +18,7 @@ end
 
 test(function()
     newgame()
+    setvar(C.VAR_KANTO_ROUTE23, 8) -- the badge guards have been passed (tested in kret_route23.lua)
     givemon(C.SPECIES_RHYDON, 60) -- can learn HM10; does not know it
     repel() -- the grass below the rock face would otherwise start wild battles
 
@@ -64,6 +65,7 @@ test(function()
     face(KEY.DOWN)
     useclimb("kanto_rock_climb_down")
     expect(at(C.MAP_ROUTE23, 14, 65) and hascontrol(), "climbed down to (14,65) (" .. where() .. ")")
+    repel() -- renewed: the walk to Victory Road used it up
     expect(walk(KEY.DOWN, 1) == 1, "and walks on south (" .. where() .. ")")
     shot("kanto_rock_climb_down_landed")
 
