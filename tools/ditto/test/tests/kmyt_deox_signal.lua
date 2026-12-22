@@ -1,0 +1,16 @@
+-- Mossdeep's Space Center: the signal is heard only once Team Magma has been driven out.
+test(function()
+    newgame()
+    setvar(C.VAR_MOSSDEEP_CITY_STATE, 3)
+    warp(C.MAP_MOSSDEEP_CITY_SPACE_CENTER_1F, 2, 3)
+    face(KEY.UP); interact(); wait(200)
+    expect(not keMessage():find("signal", 1, true), "before the raid ends: the usual line")
+    dismiss()
+    setflag(C.FLAG_DEFEATED_MAGMA_SPACE_CENTER)
+    expect(not flag(C.FLAG_DITTO_DEOXYS_SIGNAL), "no signal yet")
+    face(KEY.UP); interact(); wait(300)
+    shot("kmyt_signal")
+    expect(keMessage():find("Something strange", 1, true), "the signal")
+    for _ = 1, 10 do if hascontrol() then break end; hold(KEY.A, 4); wait(200) end
+    expect(flag(C.FLAG_DITTO_DEOXYS_SIGNAL), "the flag is set")
+end)

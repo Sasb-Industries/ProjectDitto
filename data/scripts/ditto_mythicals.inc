@@ -35,3 +35,19 @@ DittoLati_Text_Gazing:
 	.string "{STR_VAR_1} is gazing out to sea,\n"
 	.string "as if something out there is calling.\p"
 	.string "Let {STR_VAR_1} fly you there?$"
+
+@ Deoxys: once Team Magma has been driven out, the Space Center picks up a signal.
+@ Project Ditto: NEW LINE for Sasha's review (all DittoDeoxys texts).
+DittoDeoxys_EventScript_Signal::
+	msgbox DittoDeoxys_Text_Signal, MSGBOX_DEFAULT
+	setflag FLAG_DITTO_DEOXYS_SIGNAL
+	release
+	end
+
+DittoDeoxys_Text_Signal:
+	.string "Something strange! Our dishes are\n"
+	.string "picking up a signal from the sea.\p"
+	.string "It comes from far in the SEVII\n"
+	.string "ISLANDS, past SEVEN ISLAND's north…\p"
+	.string "East of the TRAINER TOWER, where\n"
+	.string "the currents run wild.$"

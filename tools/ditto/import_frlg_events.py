@@ -116,6 +116,8 @@ HAND_OVERRIDES = {
     "Route2_EastBuilding": {"Route2_EastBuilding_EventScript_Aide": {"label": "Route2_EastBuilding_EventScript_FlashAide"}},
     # The adult in the player's Kanto home is the player's aunt (design.md): keep the sprite, hand-written lines.
     "PalletTown_PlayersHouse_1F": {"PalletTown_PlayersHouse_1F_EventScript_Mom": {"graphics_id": "OBJ_EVENT_GFX_KANTO_WOMAN_1"}},
+    # The Deoxys puzzle uses Emerald's triangle: its palettes are what the puzzle code changes.
+    "Kanto_BirthIsland_Exterior": {"BirthIsland_Exterior_EventScript_Triangle": {"graphics_id": "OBJ_EVENT_GFX_DEOXYS_TRIANGLE"}},
 }
 
 # Objects whose sprite FireRed sets from a var in a map script; the sprite they show here.

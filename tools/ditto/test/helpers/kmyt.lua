@@ -148,3 +148,68 @@ function kmytToLati()
     SYM_BCF = sym("gBattlerControllerFuncs")
     expect(ktrInBattle() and kitmWaitBattleMenu(), "a battle began")
 end
+
+-- Holds a direction until the player leaves the tile, then waits for any current to stop.
+function kmytRide(key)
+    local x0, y0 = pos(); local m0 = map()
+    emu:setKeys(key)
+    for _ = 1, 40 do
+        wait(1)
+        local x, y = pos()
+        if x ~= x0 or y ~= y0 or map() ~= m0 then break end
+    end
+    emu:setKeys(0)
+    local lx, ly, still = -999, -999, 0
+    for _ = 1, 600 do
+        wait(1)
+        local x, y = pos()
+        if x == lx and y == ly then still = still + 1 else lx, ly, still = x, y, 0 end
+        if still > 24 then break end
+    end
+end
+
+function kmytKeys(s)
+    local k = {U = KEY.UP, D = KEY.DOWN, L = KEY.LEFT, R = KEY.RIGHT}
+    for c in s:gmatch(".") do step(k[c]) end
+end
+
+-- The shortest solution of the triangle puzzle from the dock's arrival tile: the walk before each
+-- touch and the way to face for it (computed from the map and the puzzle's step limits).
+KMYT_PUZZLE = {
+    {"UUUUUUUUUU", "U"}, {"LLLL", "D"}, {"UUUURRRR", "U"}, {"DDDDRRRR", "D"}, {"UULLLLLL", "L"},
+    {"RRRR", "R"}, {"DDLL", "D"}, {"DLLL", "L"}, {"RRRRRR", "R"}, {"LLL", "D"}, {"UUU", "U"},
+}
+
+-- Walks and touches the triangle `n` times (all 11 solve it).
+function kmytPuzzle(n)
+    local k = {U = KEY.UP, D = KEY.DOWN, L = KEY.LEFT, R = KEY.RIGHT}
+    for i = 1, n do
+        local walkKeys, facing = KMYT_PUZZLE[i][1], KMYT_PUZZLE[i][2]
+        kmytKeys(walkKeys)
+        face(k[facing]); wait(10)
+        hold(KEY.A, 4)
+        if i < 11 then wait(60) end
+    end
+end
+
+-- After the eleventh touch: waits out the rock's destruction and DEOXYS's approach.
+function kmytToDeoxys()
+    for _ = 1, 100 do
+        wait(20)
+        if ktrInBattle() then break end
+    end
+    SYM_BCF = sym("gBattlerControllerFuncs")
+    expect(ktrInBattle() and kitmWaitBattleMenu(), "a battle began")
+end
+
+function kmytFateful(slot)
+    krvRunScript({0x69, 0xCE, slot, 0, 0x6B, 0x02})
+    wait(30)
+    return emu:read16(sym("gSpecialVar_Result")) ~= 0
+end
+
+-- Stands on the dock's arrival tile of Birth Island, as the maze leaves the player.
+function kmytBirth()
+    warp(C.MAP_KANTO_BIRTH_ISLAND_EXTERIOR, 15, 23)
+    wait(30)
+end
