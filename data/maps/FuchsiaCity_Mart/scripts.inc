@@ -1,4 +1,4 @@
-@ Project Ditto: one shop sells each TM (design.md, "TMs"): DOUBLE TEAM is sold here.
+@ Project Ditto: one shop sells each TM (design.md, "TMs"): DOUBLE TEAM and PLAY ROUGH are sold here.
 FuchsiaCity_Mart_EventScript_Clerk::
 	lock
 	faceplayer
@@ -19,6 +19,7 @@ FuchsiaCity_Mart_DittoItems:
 	.2byte ITEM_MAX_REPEL
 	.2byte ITEM_TM32
 	.2byte ITEM_TM20
+	.2byte ITEM_TM63
 	pokemartlistend
 
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
