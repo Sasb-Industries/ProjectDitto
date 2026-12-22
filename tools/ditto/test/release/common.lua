@@ -73,3 +73,17 @@ function save()
     press(KEY.A, 1, 90); press(KEY.A, 1, 90); wait(400)
     mash(free, 40, KEY.B); expect(free(), "saved")
 end
+
+-- The save sectors on the flash chip that carry the game's signature, read bank by bank.
+function savedSectors()
+    local function cmdFlash(c) emu:write8(0x0E005555, 0xAA); emu:write8(0x0E002AAA, 0x55); emu:write8(0x0E005555, c) end
+    local found = {}
+    for n = 0, 31 do
+        cmdFlash(0xB0); emu:write8(0x0E000000, n // 16); wait(1)
+        local a, sig = 0x0E000000 + (n % 16) * 0x1000 + 0xFF8, 0
+        for i = 3, 0, -1 do sig = (sig << 8) | emu:read8(a + i) end
+        if sig == 0x08012025 then found[#found + 1] = n end
+    end
+    cmdFlash(0xB0); emu:write8(0x0E000000, 0)
+    return found
+end

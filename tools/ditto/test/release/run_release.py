@@ -67,11 +67,6 @@ def main():
                 output = r.stdout + r.stderr
             except subprocess.TimeoutExpired as e:
                 output = (e.stdout or b"").decode(errors="replace") + "\n[ditto] FAIL emulator timed out"
-            sav = rom.with_suffix(".sav")
-            size = sav.stat().st_size if sav.exists() else 0
-            output += f"\n[ditto] {'PASS' if size >= 0x20000 else 'FAIL'} the save chip is 1 Mbit ({size} bytes)"
-            if size < 0x20000:
-                output = output.replace("DONE failures=0", "DONE failures=1")
         lines = [l.split("[ditto] ", 1)[1] for l in output.splitlines() if "[ditto] " in l]
         ok = "DONE failures=0" in lines
         failed += not ok
