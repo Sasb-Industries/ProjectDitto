@@ -28,7 +28,7 @@ end
 
 -- Presses A through text until a battle starts, then wins it with the lead's first move and
 -- clears everything after it. Returns true if a battle happened.
-function kretFight(name)
+function kretFight(name, stop)
     local began = false
     for _ = 1, 400 do
         if ktrInBattle() then began = true; break end
@@ -37,23 +37,24 @@ function kretFight(name)
     if began then
         wait(300)
         if name then shot(name) end
-        kretWin()
+        kretWin(stop)
     end
     return began
 end
 
 -- Wins the battle with the lead's first move, keeping its PP and HP up (the lead is a test aid:
 -- a level 100 MEWTWO would otherwise run out of PSYCHIC against a long team).
-function kretWin()
+function kretWin(stop)
     local mon = sym("gBattleMons") -- struct BattlePokemon: pp 0x24, hp 0x28, maxHP 0x2C
     for _ = 1, 2500 do
+        if stop and stop() then return true end
         if not ktrInBattle() and hascontrol() then return true end
         if ktrInBattle() then
             emu:write8(mon + 0x24, 10)
             if emu:read16(mon + 0x28) > 0 then emu:write16(mon + 0x28, emu:read16(mon + 0x2C)) end
         end
         hold(KEY.A, 4); wait(16)
-        if not ktrInBattle() then
+        if not stop and not ktrInBattle() then
             for _ = 1, 3 do hold(KEY.A, 4); wait(16) end
             if hascontrol() then return true end
         end

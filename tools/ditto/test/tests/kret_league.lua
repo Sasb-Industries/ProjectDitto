@@ -43,14 +43,18 @@ test(function()
     go(6, 6)
     expect(pushwarp(KEY.UP, 200) and at(C.MAP_POKEMON_LEAGUE_CHAMPIONS_ROOM), "to the champion (" .. where() .. ")")
     wait(100)
-    shot("kret_league_champion_enter"); log("frame mark champion")
-    expect(kretFight("kret_league_champion_battle"), "the champion battles")
-    local n = 0
-    local shots = 0
-    while not at(C.MAP_POKEMON_LEAGUE_HALL_OF_FAME) and n < 400 do
-        hold(KEY.A, 4); wait(16); n = n + 1
-        if n % 25 == 0 then shots = shots + 1; shot("kret_league_scene" .. shots) end
+    shot("kret_league_champion_enter")
+    local frames, shots = 0, 0
+    local function inHall()
+        if not ktrInBattle() then
+            frames = frames + 1
+            if frames % 12 == 0 and shots < 40 then shots = shots + 1; shot("kret_league_scene" .. shots) end
+        end
+        return at(C.MAP_POKEMON_LEAGUE_HALL_OF_FAME)
     end
+    expect(kretFight("kret_league_champion_battle", inHall), "the champion battles")
+    local n = 0
+    while not at(C.MAP_POKEMON_LEAGUE_HALL_OF_FAME) and n < 400 do hold(KEY.A, 4); wait(16); n = n + 1 end
     expect(at(C.MAP_POKEMON_LEAGUE_HALL_OF_FAME), "Hall of Fame (" .. where() .. ")")
     expect(flag(C.FLAG_DITTO_INDIGO_CLEARED) == false, "not yet cleared in the hall")
     n = 0
