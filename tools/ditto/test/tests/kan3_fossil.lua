@@ -27,9 +27,14 @@ test(function()
     setflag(C.FLAG_KANTO_STORY_REVIVED_DOME)
     setflag(C.FLAG_KANTO_STORY_REVIVED_AMBER)
     warp(C.MAP_CINNABAR_ISLAND_POKEMON_LAB_EXPERIMENT_ROOM, 12, 5)
-    face(KEY.UP); step(KEY.UP)
-    interact()
-    for _ = 1, 12 do hold(KEY.A, 4); wait(60) end
+    -- he wanders: go to his spot, then try every side until the fossil is handed over
+    go(12, 4)
+    for i = 1, 120 do
+        if ka7Count(C.ITEM_HELIX_FOSSIL) == 0 then break end
+        if hascontrol() then face(({KEY.UP, KEY.LEFT, KEY.DOWN, KEY.RIGHT})[i % 4 + 1]) end
+        hold(KEY.A, 4); wait(60)
+    end
+    dismiss(20)
     wait(100)
     shot("kan3_fossil_handed")
     expect(ka7Count(C.ITEM_HELIX_FOSSIL) == 0 and var(C.VAR_KANTO_STORY_FOSSIL_STATE) == 1
