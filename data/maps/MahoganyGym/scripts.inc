@@ -65,8 +65,9 @@ MahoganyGym_Text_ReceivedGlacierBadge:
 
 @ Project Ditto: NEW LINE for Sasha's review
 MahoganyGym_Text_PryceGlacierBadgeSpeech:
-	.string "That BADGE lets your POKéMON use WHIRL-\n"
-	.string "POOL to get across real whirlpools.\p"
+	.string "That BADGE lets your POKéMON use\n"
+	.string "WHIRLPOOL to get across real\l"
+	.string "whirlpools.\p"
 	.string "And this…\n"
 	.string "This is a gift from me!$"
 
