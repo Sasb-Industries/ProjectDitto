@@ -112,7 +112,44 @@
       "dest_warp_id": "0"
     }
   ],
-  "coord_events": [],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 12,
+      "y": 6,
+      "elevation": 3,
+      "var": "VAR_KANTO_SEVII",
+      "var_value": "8",
+      "script": "OneIsland_PokemonCenter_1F_EventScript_LeaveTop"
+    },
+    {
+      "type": "trigger",
+      "x": 12,
+      "y": 7,
+      "elevation": 3,
+      "var": "VAR_KANTO_SEVII",
+      "var_value": "8",
+      "script": "OneIsland_PokemonCenter_1F_EventScript_LeaveMidTop"
+    },
+    {
+      "type": "trigger",
+      "x": 12,
+      "y": 8,
+      "elevation": 3,
+      "var": "VAR_KANTO_SEVII",
+      "var_value": "8",
+      "script": "OneIsland_PokemonCenter_1F_EventScript_LeaveMidBottom"
+    },
+    {
+      "type": "trigger",
+      "x": 12,
+      "y": 9,
+      "elevation": 3,
+      "var": "VAR_KANTO_SEVII",
+      "var_value": "8",
+      "script": "OneIsland_PokemonCenter_1F_EventScript_LeaveBottom"
+    }
+  ],
   "bg_events": [
     {
       "type": "sign",

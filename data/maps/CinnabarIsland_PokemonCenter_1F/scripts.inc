@@ -1,13 +1,53 @@
-@ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
-@ FireRed's events for CinnabarIsland_PokemonCenter_1F, translated by tools/ditto/import_frlg_events.py.
 
 CinnabarIsland_PokemonCenter_1F_MapScripts::
-	map_script MAP_SCRIPT_ON_TRANSITION, CinnabarIsland_PokemonCenter_1F_OnTransition_Respawn
+	map_script MAP_SCRIPT_ON_TRANSITION, CinnabarIsland_PokemonCenter_1F_OnTransition
 	.byte 0
 
-CinnabarIsland_PokemonCenter_1F_OnTransition_Respawn:
+CinnabarIsland_PokemonCenter_1F_OnTransition:
 	setrespawn HEAL_LOCATION_KANTO_CINNABAR_ISLAND
+	call_if_eq VAR_KANTO_SEVII, 0, CinnabarIsland_PokemonCenter_1F_EventScript_CheckBlaine
 	end
+
+CinnabarIsland_PokemonCenter_1F_EventScript_CheckBlaine::
+	goto_if_unset FLAG_BADGE_KANTO_7_GET, CinnabarIsland_PokemonCenter_1F_EventScript_NoBill
+	setvar VAR_KANTO_SEVII, 1
+	clearflag FLAG_KANTO_HIDE_CINNABAR_POKECENTER_BILL
+CinnabarIsland_PokemonCenter_1F_EventScript_NoBill::
+	return
+
+@ Project Ditto: Bill waits here if the player turned him down outside. FireRed walks both out to the
+@ boat; here the screen just fades.
+CinnabarIsland_PokemonCenter_1F_EventScript_Bill::
+	lock
+	faceplayer
+	msgbox CinnabarIsland_PokemonCenter_1F_Text_ReadyToSailToOneIsland, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, CinnabarIsland_PokemonCenter_1F_EventScript_NotReady
+	msgbox CinnabarIsland_PokemonCenter_1F_Text_LetsGo
+	closemessage
+	setflag FLAG_KANTO_HIDE_CINNABAR_POKECENTER_BILL
+	setvar VAR_KANTO_SEVII, 2
+	setvar VAR_0x8006, DITTO_SEA_ONE
+	goto DittoSeagallop_Sail
+	end
+
+CinnabarIsland_PokemonCenter_1F_EventScript_NotReady::
+	msgbox CinnabarIsland_PokemonCenter_1F_Text_OhNotDoneYet
+	release
+	end
+
+CinnabarIsland_PokemonCenter_1F_Text_ReadyToSailToOneIsland:
+	.string "BILL: Hey, you kept me waiting!\n"
+	.string "Ready to set sail to ONE ISLAND?$"
+
+CinnabarIsland_PokemonCenter_1F_Text_LetsGo:
+	.string "Well, that's it.\n"
+	.string "Let's go!$"
+
+CinnabarIsland_PokemonCenter_1F_Text_OhNotDoneYet:
+	.string "Oh, you're still not done yet?$"
+
+@ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
+@ FireRed's events for CinnabarIsland_PokemonCenter_1F, translated by tools/ditto/import_frlg_events.py.
 
 CinnabarIsland_PokemonCenter_1F_EventScript_Nurse::
 	setvar VAR_0x800B, LOCALID_CINNABAR_NURSE
@@ -34,11 +74,6 @@ CinnabarIsland_PokemonCenter_1F_EventScript_PokemonJournalMrFuji::
 	faceplayer
 	msgbox CinnabarIsland_PokemonCenter_1F_PokemonJournal_Text_SpecialFeatureMrFuji
 	release
-	end
-
-@ Project Ditto placeholder: needs hand script (cutscene: applymovement; FireRed CinnabarIsland_PokemonCenter_1F_EventScript_Bill)
-CinnabarIsland_PokemonCenter_1F_EventScript_Bill::
-	msgbox CinnabarIsland_PokemonCenter_1F_Text_ReadyToSailToOneIsland_Placeholder, MSGBOX_NPC
 	end
 
 CinnabarIsland_PokemonCenter_1F_Text_CinnabarGymLocked:
@@ -76,8 +111,4 @@ CinnabarIsland_PokemonCenter_1F_PokemonJournal_Text_SpecialFeatureMrFuji:
 	.string "down our interview requests.\p"
 	.string "He is a kindly man who is adored\n"
 	.string "and respected in LAVENDER TOWN.$"
-
-CinnabarIsland_PokemonCenter_1F_Text_ReadyToSailToOneIsland_Placeholder:
-	.string "BILL: Hey, you kept me waiting!\n"
-	.string "Ready to set sail to ONE ISLAND?$"
 @ END ditto:import_frlg_events

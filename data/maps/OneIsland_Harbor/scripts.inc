@@ -1,16 +1,42 @@
+
+OneIsland_Harbor_MapScripts::
+	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, OneIsland_Harbor_OnWarp
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, OneIsland_Harbor_OnFrame
+	.byte 0
+
+OneIsland_Harbor_OnWarp:
+	map_script_2 VAR_KANTO_SEVII, 2, OneIsland_Harbor_EventScript_FaceNorth
+	.2byte 0
+
+OneIsland_Harbor_EventScript_FaceNorth::
+	turnobject OBJ_EVENT_ID_PLAYER, DIR_NORTH
+	end
+
+OneIsland_Harbor_OnFrame:
+	map_script_2 VAR_KANTO_SEVII, 2, OneIsland_Harbor_EventScript_FirstArrival
+	.2byte 0
+
+OneIsland_Harbor_EventScript_FirstArrival::
+	lockall
+	applymovement OBJ_EVENT_ID_PLAYER, OneIsland_Harbor_Movement_Ashore
+	waitmovement 0
+	warp MAP_ONE_ISLAND, 12, 18
+	waitstate
+	releaseall
+	end
+
+OneIsland_Harbor_Movement_Ashore:
+	walk_up
+	walk_up
+	walk_up
+	step_end
+
+OneIsland_Harbor_EventScript_Sailor::
+	setvar VAR_0x8004, DITTO_SEA_ONE
+	goto DittoSeagallop_Sailor
+	end
+
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for OneIsland_Harbor, translated by tools/ditto/import_frlg_events.py.
 @ FireRed map scripts not ported (story state): MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE OneIsland_Harbor_OnWarp; MAP_SCRIPT_ON_FRAME_TABLE OneIsland_Harbor_OnFrame
-
-OneIsland_Harbor_MapScripts::
-	.byte 0
-
-@ Project Ditto placeholder: needs hand script (FireRed special: special DrawSeagallopDestinationMenu; FireRed OneIsland_Harbor_EventScript_Sailor)
-OneIsland_Harbor_EventScript_Sailor::
-	msgbox OneIsland_Harbor_Text_WhereDoYouWantToSail_Placeholder, MSGBOX_NPC
-	end
-
-OneIsland_Harbor_Text_WhereDoYouWantToSail_Placeholder:
-	.string "Ahoy, there!\n"
-	.string "Where do you want to sail?$"
 @ END ditto:import_frlg_events
