@@ -378,6 +378,28 @@
 #define FLAG_JOHTO_TM_GOT_CURSE                  JOHTO_STORY_FLAG(504) // Celadon Mansion's roof house gave TM58
 #define FLAG_JOHTO_TM_POWER_PLANT_ZAP_CANNON     JOHTO_STORY_FLAG(505) // the Power Plant's item ball, TM59
 
+// A one-time tutor teaches its move three times in all (src/ditto_tutors.c): each move's count is two
+// flags, the tutor's old "taught" flag (low bit) and one of these (high bit), or both of the old flags
+// where a Hoenn and a Kanto tutor share the move.
+#define FLAG_JOHTO_TUTOR2_SWAGGER                JOHTO_STORY_FLAG(506)
+#define FLAG_JOHTO_TUTOR2_ROLLOUT                JOHTO_STORY_FLAG(507)
+#define FLAG_JOHTO_TUTOR2_FURY_CUTTER            JOHTO_STORY_FLAG(508)
+#define FLAG_JOHTO_TUTOR2_SLEEP_TALK             JOHTO_STORY_FLAG(509)
+#define FLAG_JOHTO_TUTOR2_DYNAMIC_PUNCH          JOHTO_STORY_FLAG(510)
+#define FLAG_JOHTO_TUTOR2_SOFT_BOILED            JOHTO_STORY_FLAG(511)
+#define FLAG_JOHTO_TUTOR2_COUNTER                JOHTO_STORY_FLAG(512)
+#define FLAG_JOHTO_TUTOR2_BODY_SLAM              JOHTO_STORY_FLAG(513)
+#define FLAG_JOHTO_TUTOR2_ROCK_SLIDE             JOHTO_STORY_FLAG(514)
+#define FLAG_JOHTO_TUTOR2_MEGA_PUNCH             JOHTO_STORY_FLAG(515)
+#define FLAG_JOHTO_TUTOR2_MEGA_KICK              JOHTO_STORY_FLAG(516)
+#define FLAG_JOHTO_TUTOR2_SEISMIC_TOSS           JOHTO_STORY_FLAG(517)
+#define FLAG_JOHTO_TUTOR2_THUNDER_WAVE           JOHTO_STORY_FLAG(518)
+#define FLAG_JOHTO_TUTOR2_SWORDS_DANCE           JOHTO_STORY_FLAG(519)
+#define FLAG_JOHTO_TUTOR2_DREAM_EATER            JOHTO_STORY_FLAG(520)
+#define FLAG_JOHTO_TUTOR2_FRENZY_PLANT           JOHTO_STORY_FLAG(521)
+#define FLAG_JOHTO_TUTOR2_BLAST_BURN             JOHTO_STORY_FLAG(522)
+#define FLAG_JOHTO_TUTOR2_HYDRO_CANNON           JOHTO_STORY_FLAG(523)
+
 // ---- Postgame: Mt. Silver and Red (flags 425-440; none used) ----
 
 #endif // GUARD_CONSTANTS_DITTO_JOHTO_STORY_H

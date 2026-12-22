@@ -35,18 +35,24 @@ CeladonCity_Text_Poliwrath:
 CeladonCity_EventScript_SoftboiledTutor::
 	lock
 	faceplayer
-	goto_if_set FLAG_KANTO_TUTOR_SOFT_BOILED, CeladonCity_EventScript_SoftboiledTutor_Taught
+	setvar VAR_0x8005, TUTOR_MOVE_SOFT_BOILED
+	specialvar VAR_RESULT, DittoTutorLessonsLeft
+	goto_if_eq VAR_RESULT, 0, CeladonCity_EventScript_SoftboiledTutor_Taught
 	msgbox DittoKanto_Tutor_Text_SoftboiledTeach, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, CeladonCity_EventScript_SoftboiledTutor_Declined
-	call MoveTutor_EventScript_CanOnlyBeLearnedOnce
+	setvar VAR_0x8005, TUTOR_MOVE_SOFT_BOILED
+	call MoveTutor_EventScript_ConfirmLesson
 	goto_if_eq VAR_RESULT, NO, CeladonCity_EventScript_SoftboiledTutor_Declined
 	msgbox DittoKanto_Tutor_Text_SoftboiledWhichMon, MSGBOX_DEFAULT
 	setvar VAR_0x8005, TUTOR_MOVE_SOFT_BOILED
 	call MoveTutor_EventScript_OpenPartyMenu
 	goto_if_eq VAR_RESULT, 0, CeladonCity_EventScript_SoftboiledTutor_Declined
-	setflag FLAG_KANTO_TUTOR_SOFT_BOILED
+	setvar VAR_0x8005, TUTOR_MOVE_SOFT_BOILED
+	special DittoTutorCountLesson
 CeladonCity_EventScript_SoftboiledTutor_Taught::
 	msgbox DittoKanto_Tutor_Text_SoftboiledTaught, MSGBOX_DEFAULT
+	setvar VAR_0x8005, TUTOR_MOVE_SOFT_BOILED
+	call MoveTutor_EventScript_SayIfSpent
 	release
 	end
 

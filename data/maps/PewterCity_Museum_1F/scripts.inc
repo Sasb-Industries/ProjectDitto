@@ -266,18 +266,24 @@ PewterCity_Museum_1F_Text_KabutopsFossil:
 PewterCity_Museum_1F_EventScript_SeismicTossTutor::
 	lock
 	faceplayer
-	goto_if_set FLAG_KANTO_TUTOR_SEISMIC_TOSS, PewterCity_Museum_1F_EventScript_SeismicTossTutor_Taught
+	setvar VAR_0x8005, TUTOR_MOVE_SEISMIC_TOSS
+	specialvar VAR_RESULT, DittoTutorLessonsLeft
+	goto_if_eq VAR_RESULT, 0, PewterCity_Museum_1F_EventScript_SeismicTossTutor_Taught
 	msgbox DittoKanto_Tutor_Text_SeismicTossTeach, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, PewterCity_Museum_1F_EventScript_SeismicTossTutor_Declined
-	call MoveTutor_EventScript_CanOnlyBeLearnedOnce
+	setvar VAR_0x8005, TUTOR_MOVE_SEISMIC_TOSS
+	call MoveTutor_EventScript_ConfirmLesson
 	goto_if_eq VAR_RESULT, NO, PewterCity_Museum_1F_EventScript_SeismicTossTutor_Declined
 	msgbox DittoKanto_Tutor_Text_SeismicTossWhichMon, MSGBOX_DEFAULT
 	setvar VAR_0x8005, TUTOR_MOVE_SEISMIC_TOSS
 	call MoveTutor_EventScript_OpenPartyMenu
 	goto_if_eq VAR_RESULT, 0, PewterCity_Museum_1F_EventScript_SeismicTossTutor_Declined
-	setflag FLAG_KANTO_TUTOR_SEISMIC_TOSS
+	setvar VAR_0x8005, TUTOR_MOVE_SEISMIC_TOSS
+	special DittoTutorCountLesson
 PewterCity_Museum_1F_EventScript_SeismicTossTutor_Taught::
 	msgbox DittoKanto_Tutor_Text_SeismicTossTaught, MSGBOX_DEFAULT
+	setvar VAR_0x8005, TUTOR_MOVE_SEISMIC_TOSS
+	call MoveTutor_EventScript_SayIfSpent
 	release
 	end
 

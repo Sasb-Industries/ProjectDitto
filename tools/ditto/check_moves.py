@@ -12,7 +12,7 @@ through a TM or tutor that this game no longer does.
 Emerald's own TM and tutor tables are read from this repo's first commit.
 
 What counts as a source (every species is taken as obtainable, see check_dex.py; gates are
-ignored): level-up (also by a pre-evolution), TM/HM, tutor (once or repeatable), breeding
+ignored): level-up (also by a pre-evolution), TM/HM, tutor (three times in all, or repeatable), breeding
 (egg moves, with a father that can really have the move), a gift or event Pokemon (Dratini's
 EXTREMESPEED, the Odd Egg, Volt Tackle by Light Ball) and Sketch (Smeargle copying a move
 some trainer or wild Pokemon uses, which is reported separately and not counted for pairs).
@@ -98,7 +98,7 @@ class Game:
         return out
 
     def load_tutors(self):
-        """self.tutor_kind[move] = 'repeatable' / 'once', self.tutor_places[move] = [map...]."""
+        """self.tutor_kind[move] = 'repeatable' / 'limited' (three lessons in all), self.tutor_places[move] = [map...]."""
         self.tutor_kind, self.tutor_places = {}, {}
 
         def add(move, kind, place):
@@ -111,12 +111,12 @@ class Game:
             place = os.path.basename(os.path.dirname(p))
             for mv in re.findall(r"setvar VAR_0x8005, TUTOR_(MOVE_\w+)", read(p)):
                 if not mv.startswith("MOVE_COIN_"):
-                    add(mv, "once", place)
+                    add(mv, "limited", place)
         shared = read("data/scripts/move_tutors.inc")
         for label, body in re.findall(r"^(\w+_EventScript_\w+Tutor)::(.*?)(?=^\w+::|\Z)", shared, re.S | re.M):
             m = re.search(r"setvar VAR_0x8005, TUTOR_(MOVE_\w+)", body)
             if m and '"%s"' % label in used:
-                add(m.group(1), "once", label.split("_EventScript")[0])
+                add(m.group(1), "limited", label.split("_EventScript")[0])
         for mv in re.findall(r"MOVE_\w+", "".join(re.findall(
                 r"sBattleFrontier_TutorMoves\d\[\] =\s*\{(.*?)\};", read("src/field_specials.c"), re.S))):
             add(mv, "repeatable", "Battle Frontier (BP)")
@@ -125,7 +125,7 @@ class Game:
         # The Cape Brink starter moves are not in the tutor learnsets (party_menu.c).
         for mv, sp in (("MOVE_FRENZY_PLANT", "VENUSAUR"), ("MOVE_BLAST_BURN", "CHARIZARD"),
                        ("MOVE_HYDRO_CANNON", "BLASTOISE")):
-            add(mv, "once", "Cape Brink")
+            add(mv, "limited", "Cape Brink")
             self.tutor.setdefault(sp, set()).add(mv)
         for mv in ("MOVE_FLAMETHROWER", "MOVE_THUNDERBOLT", "MOVE_ICE_BEAM"):  # as the TM (party_menu.c)
             for s in self.tmhm:
@@ -359,7 +359,7 @@ def self_check(game, tables):
         ("FOCUS PUNCH is TM01", game.tm_number("MOVE_FOCUS_PUNCH") == 1),
         ("NIGHTMARE is TM57", game.tm_number("MOVE_NIGHTMARE") == 57),
         ("DIG is an HM, not a TM", "MOVE_DIG" in game.hm_moves and "MOVE_DIG" not in game.tm_moves),
-        ("FRENZY PLANT is a one-time tutor", game.tutor_kind.get("MOVE_FRENZY_PLANT") == "once"),
+        ("FRENZY PLANT is a three-lesson tutor", game.tutor_kind.get("MOVE_FRENZY_PLANT") == "limited"),
         ("SWORDS DANCE is repeatable at the Frontier", game.tutor_kind.get("MOVE_SWORDS_DANCE") == "repeatable"),
         ("ICE BEAM coin tutor is repeatable", game.tutor_kind.get("MOVE_ICE_BEAM") == "repeatable"),
         ("Dratini can have EXTREMESPEED", "MOVE_EXTREME_SPEED" in game.has["DRATINI"]),
@@ -383,14 +383,14 @@ def self_check(game, tables):
 # One proposal per Crystal TM move that is not a TM here (Sasha decides).
 PROPOSALS = {
     "MOVE_CURSE": ("new TM", "no TM or tutor in Gen 3 at all; many species could only get it from Crystal's TM"),
-    "MOVE_ROLLOUT": ("repeatable tutor", "a once-only Mauville tutor today"),
+    "MOVE_ROLLOUT": ("leave", "the Mauville tutor teaches it three times"),
     "MOVE_ZAP_CANNON": ("new TM", "no TM or tutor in Gen 3"),
     "MOVE_PSYCH_UP": ("leave", "Frontier tutor repeats it"),
     "MOVE_SWEET_SCENT": ("new TM", "no TM or tutor in Gen 3, and it is useful in the field"),
     "MOVE_SNORE": ("leave", "Frontier tutor repeats it"),
     "MOVE_ENDURE": ("leave", "Frontier tutor repeats it"),
-    "MOVE_SWAGGER": ("repeatable tutor", "once only today"),
-    "MOVE_SLEEP_TALK": ("repeatable tutor", "once only today"),
+    "MOVE_SWAGGER": ("leave", "the Slateport tutor teaches it three times"),
+    "MOVE_SLEEP_TALK": ("leave", "the Fortree tutor teaches it three times"),
     "MOVE_SWIFT": ("leave", "Frontier tutor repeats it"),
     "MOVE_DEFENSE_CURL": ("leave", "Frontier tutor repeats it"),
     "MOVE_DREAM_EATER": ("leave", "Frontier tutor repeats it"),
@@ -416,10 +416,10 @@ def markdown(game, tables):
     print("\nSTRUGGLE is meant to have none. ICICLE SPEAR is an egg move (Seel, Shellder, Swinub, Corsola) that no "
           "possible father can have here; in Gen 3 it needed Pokémon XD. Proposal: let Shellder's line learn it by "
           "level-up, or give it to a tutor.")
-    once = [m for m in game.moves if game.sources(m) == ["once tutor (%s)" % ", ".join(sorted(set(game.tutor_places.get(m, []))))]]
-    print("\n## Moves that only a one-time tutor gives\n\n%s\n" % names(once))
-    onlyonce = [m for m in game.moves if game.tutor_kind.get(m) == "once" and m not in game.tm_moves]
-    print("## Moves whose tutor works only once (other sources in brackets)\n")
+    once = [m for m in game.moves if game.sources(m) == ["limited tutor (%s)" % ", ".join(sorted(set(game.tutor_places.get(m, []))))]]
+    print("\n## Moves that only a three-lesson tutor gives\n\n%s\n" % names(once))
+    onlyonce = [m for m in game.moves if game.tutor_kind.get(m) == "limited" and m not in game.tm_moves]
+    print("## Moves whose tutor teaches only three times in all (other sources in brackets)\n")
     for m in onlyonce:
         other = [s.split(" (")[0] if not s.startswith("level") else s for s in game.sources(m) if "tutor" not in s]
         print("- %s (%s): %s" % (pretty(m), ", ".join(other) or "nothing else", ", ".join(sorted(set(game.tutor_places[m])))))
@@ -435,7 +435,7 @@ def markdown(game, tables):
     print("\n## Every (Pokémon, move) pair lost\n")
     total = sum(len(v) for v in lost.values())
     print("%d pairs, %d moves. A pair is lost when an original allowed it by TM or tutor and this game has no route "
-          "to it at all (a once-only tutor still counts as a route).\n" % (total, len(lost)))
+          "to it at all (a three-lesson tutor still counts as a route).\n" % (total, len(lost)))
     print("| Move | Species | Allowed by | Species list |\n|---|---|---|---|")
     for m in sorted(lost, key=lambda m: (-len(lost[m]), m)):
         sp = sorted(lost[m], key=game.species.get)
