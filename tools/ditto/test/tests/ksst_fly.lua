@@ -61,6 +61,7 @@ test(function()
     -- after Indigo: pages
     setflag(C.FLAG_DITTO_INDIGO_CLEARED)
     warp(C.MAP_SEVEN_ISLAND, 12, 10)
+    setflag(C.FLAG_KANTO_STORY_FOUR_ISLAND_RIVAL); setflag(C.FLAG_KANTO_STORY_SIX_ISLAND_RIVAL) -- their scenes are kslt_rival's
     warp(C.MAP_FOUR_ISLAND, 12, 20)
     kmapOpenFly()
     shot("ksst_fly_45")
