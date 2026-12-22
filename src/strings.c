@@ -1,5 +1,6 @@
 #include "global.h"
 #include "strings.h"
+#include "constants/battle.h"
 #include "battle_pyramid_bag.h"
 #include "item_menu.h"
 
@@ -1757,6 +1758,17 @@ const u8 gText_MoveRelearnerBattleMoves[] = _("BATTLE MOVES");
 const u8 gText_MoveRelearnerContestMovesTitle[] = _("CONTEST MOVES");
 const u8 gText_MoveRelearnerType[] = _("TYPE/"); // Unused
 const u8 gText_MoveRelearnerPP[] = _("PP/");
+
+// Project Ditto: the physical/special split's names for MOVE_CATEGORY_*.
+static const u8 sText_CategoryPhysical[] = _("PHY");
+static const u8 sText_CategorySpecial[] = _("SPC");
+static const u8 sText_CategoryStatus[] = _("STA");
+const u8 *const gMoveCategoryNames[] =
+{
+    [MOVE_CATEGORY_PHYSICAL] = sText_CategoryPhysical,
+    [MOVE_CATEGORY_SPECIAL] = sText_CategorySpecial,
+    [MOVE_CATEGORY_STATUS] = sText_CategoryStatus,
+};
 const u8 gText_MoveRelearnerPower[] = _("POWER/");
 const u8 gText_MoveRelearnerAccuracy[] = _("ACCURACY/");
 const u8 gText_MoveRelearnerAppeal[] = _("APPEAL");
