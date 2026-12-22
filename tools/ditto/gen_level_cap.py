@@ -20,9 +20,8 @@ OUT = REPO / "src/data/ditto_level_cap.h"
 CAP_MARGIN = 10
 NO_CAP = 100
 
-# Hoenn's late gyms and league still have Emerald's levels (route.md plans 82-90 for leg 5).
-ESTIMATES = {"TRAINER_WINONA_1": 84, "TRAINER_TATE_AND_LIZA_1": 86, "TRAINER_JUAN_1": 88,
-             "TRAINER_WALLACE": 90}
+# A step whose team is not at the route's levels yet can be given its planned level here.
+ESTIMATES = {}
 
 INDIGO = ["TRAINER_KANTO_ELITE_FOUR_%s" % n for n in ("LORELEI", "BRUNO", "AGATHA", "LANCE")] + [
     "TRAINER_KANTO_CHAMPION_FIRST_%s" % n for n in ("BULBASAUR", "CHARMANDER", "SQUIRTLE")]

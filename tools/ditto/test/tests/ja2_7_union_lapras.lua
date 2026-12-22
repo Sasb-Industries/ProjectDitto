@@ -1,4 +1,4 @@
--- Union Cave B2F: the Lapras shows up on Fridays only, once a day, at Lv 57 (top of the bugsy stage's
+-- Union Cave B2F: the Lapras shows up on Fridays only, once a day, at Lv 55 (top of the bugsy stage's
 -- wild band); clearing the daily flag brings it back.
 test(function()
     ja2Start()
@@ -20,7 +20,7 @@ test(function()
     end
     expect(began, "a wild battle began")
     local sp, lvl = ktrEnemy(1)
-    expect(sp == C.SPECIES_LAPRAS and lvl == 57, "Lapras Lv 57 (" .. tostring(sp) .. " Lv" .. tostring(lvl) .. ")")
+    expect(sp == C.SPECIES_LAPRAS and lvl == 55, "Lapras Lv 55 (" .. tostring(sp) .. " Lv" .. tostring(lvl) .. ")")
     expect(ktrWinBattle(600), "won the battle")
     wait(60); dismiss()
     expect(flag(C.FLAG_DAILY_JOHTO_A2_UNION_CAVE_LAPRAS), "today's flag is set")

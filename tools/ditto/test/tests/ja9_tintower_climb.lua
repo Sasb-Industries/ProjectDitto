@@ -30,7 +30,7 @@ local function meetHoOh(tag)
     shot("ja9_hooh_" .. tag .. "_cry")
     ja9ToBattle()
     local sp, lvl = ktrEnemy(1)
-    expect(sp == C.SPECIES_HO_OH and lvl == 74, "Ho-Oh Lv 74 (" .. tostring(sp) .. " " .. tostring(lvl) .. ")")
+    expect(sp == C.SPECIES_HO_OH and lvl == 75, "Ho-Oh Lv 75 (" .. tostring(sp) .. " " .. tostring(lvl) .. ")")
     local p = sym("gEnemyParty")
     shot("ja9_hooh_" .. tag .. "_battle")
 end

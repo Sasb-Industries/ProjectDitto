@@ -96,6 +96,9 @@ STAGE_MAPS = {
     "sevii_4567": [
         "FourIsland*", "FiveIsland*", "SixIsland*", "SevenIsland*", "TrainerTower_*",
         "NavelRock_*", "Kanto_NavelRock_*", "Kanto_BirthIsland_*",
+        # Mt. Ember's RUBY PATH opens only after INDIGO (CELIO's errand), unlike the mountain above it.
+        "MtEmber_RubyPath_1F", "MtEmber_RubyPath_B1F", "MtEmber_RubyPath_B1F_Stairs", "MtEmber_RubyPath_B2F",
+        "MtEmber_RubyPath_B2F_Stairs", "MtEmber_RubyPath_B3F", "MtEmber_RubyPath_B4F", "MtEmber_RubyPath_B5F",
     ],
 }
 

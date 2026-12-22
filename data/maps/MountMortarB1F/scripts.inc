@@ -1,5 +1,5 @@
 @ Hand script (Project Ditto, Johto area 6). Crystal's MountMortarB1FKiyoScript: the Karate King's fight,
-@ then a Tyrogue. Crystal's is Lv 10; here Lv 64, the bottom of the Pryce stage's wild band (64-67).
+@ then a Tyrogue. Crystal's is Lv 10; here Lv 65: gift levels are multiples of 5 (Pryce stage, wild band 64-67).
 @ A full party sends the Tyrogue to the PC, as every gift Pokemon in this game does.
 MountMortarB1F_KiyoScript::
 	lock
@@ -14,7 +14,7 @@ MountMortarB1F_KiyoScript::
 MountMortarB1F_KiyoBeaten::
 	msgbox MountMortarB1F_Text_TyrogueReward, MSGBOX_DEFAULT
 	setvar VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_TYROGUE
-	givemon SPECIES_TYROGUE, 64
+	givemon SPECIES_TYROGUE, 65
 	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PARTY, MountMortarB1F_KiyoTyrogueParty
 	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PC, MountMortarB1F_KiyoTyroguePC
 	msgbox MountMortarB1F_Text_KiyoFullParty, MSGBOX_DEFAULT
@@ -82,11 +82,47 @@ MountMortarB1F_Text_KiyoGotTyrogue:
 MountMortarB1F_Text_KiyoFullParty:
 	.string "You have no room in your party!$"
 
+@ Project Ditto: RAIKOU, deep in Mt. Mortar (Sasha, 2026-12-21); SURF is needed to reach it.
+MountMortarB1F_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, MountMortarB1F_OnTransition
+	.byte 0
+
+MountMortarB1F_OnTransition::
+	call MountMortarB1F_ShowRaikou
+	end
+
+@ RAIKOU is here once SUICUNE's battle at the Tin Tower is over, until it has been met; if it was not caught it
+@ is back after the Hoenn league, as often as it takes.
+MountMortarB1F_ShowRaikou::
+	setflag FLAG_JOHTO_STORY_HIDE_RAIKOU
+	goto_if_unset FLAG_JOHTO_STORY_FOUGHT_SUICUNE, MountMortarB1F_ShowRaikouDone
+	goto_if_set FLAG_JOHTO_STORY_CAUGHT_RAIKOU, MountMortarB1F_ShowRaikouDone
+	goto_if_unset FLAG_JOHTO_STORY_FOUGHT_RAIKOU, MountMortarB1F_ShowRaikouHere
+	goto_if_unset FLAG_SYS_GAME_CLEAR, MountMortarB1F_ShowRaikouDone
+MountMortarB1F_ShowRaikouHere::
+	clearflag FLAG_JOHTO_STORY_HIDE_RAIKOU
+MountMortarB1F_ShowRaikouDone::
+	return
+
+MountMortarB1F_Raikou::
+	lock
+	faceplayer
+	playmoncry SPECIES_RAIKOU, CRY_MODE_ENCOUNTER
+	delay 15
+	waitmoncry
+	setwildbattle SPECIES_RAIKOU, 75
+	dowildbattle
+	setflag FLAG_JOHTO_STORY_FOUGHT_RAIKOU  @ a blackout ends the script first, so it is still there
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_ne VAR_RESULT, B_OUTCOME_CAUGHT, MountMortarB1F_RaikouGone
+	setflag FLAG_JOHTO_STORY_CAUGHT_RAIKOU
+MountMortarB1F_RaikouGone::
+	removeobject LOCALID_MOUNT_MORTAR_RAIKOU
+	release
+	end
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for MountMortarB1F, translated by tools/ditto/import_crystal_events.py.
-
-MountMortarB1F_MapScripts::
-	.byte 0
 
 MountMortarB1F_HyperPotion::
 	finditem ITEM_HYPER_POTION

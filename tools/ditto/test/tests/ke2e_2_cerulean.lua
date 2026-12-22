@@ -15,7 +15,7 @@ test(function()
     for _ = 1, 12 do if ka2PartyCount() > n0 then break end wait(30) end
     ke2eAdvance()
     local sp, lv = ka2Mon(ka2PartyCount())
-    expect(ka2PartyCount() == n0 + 1 and sp == C.SPECIES_MAGIKARP and lv == 32, "bought a level 32 Magikarp (" .. tostring(sp) .. " lv " .. tostring(lv) .. ")")
+    expect(ka2PartyCount() == n0 + 1 and sp == C.SPECIES_MAGIKARP and lv == 30, "bought a level 30 Magikarp (" .. tostring(sp) .. " lv " .. tostring(lv) .. ")")
     ke2eShot("2_05_magikarp")
 
     -- Beat: Mt. Moon, as far as Miguel on B2F

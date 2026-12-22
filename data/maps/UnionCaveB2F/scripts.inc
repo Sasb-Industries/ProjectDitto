@@ -1,7 +1,7 @@
 
 @ ---- Area 2 hand scripts (Project Ditto). Crystal's Friday LAPRAS: it appears only on Fridays and only once a day
 @ (FLAG_DAILY_JOHTO_A2_UNION_CAVE_LAPRAS, cleared at midnight), gone for the day however the battle ends.
-@ Level 57 = top of the bugsy stage's wild band (johto_levels.py), the brief's rule for static Pokémon.
+@ Level 55: static levels are multiples of 5 (the bugsy stage's wild band tops at 57).
 UnionCaveB2F_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, UnionCaveB2F_OnTransition
 	map_script MAP_SCRIPT_ON_RESUME, UnionCaveB2F_OnResume
@@ -30,7 +30,7 @@ UnionCaveB2F_RemoveLapras::
 UnionCaveB2F_UnionCaveLapras::
 	lock
 	faceplayer
-	setwildbattle SPECIES_LAPRAS, 57
+	setwildbattle SPECIES_LAPRAS, 55
 	waitse
 	playmoncry SPECIES_LAPRAS, CRY_MODE_ENCOUNTER
 	delay 40

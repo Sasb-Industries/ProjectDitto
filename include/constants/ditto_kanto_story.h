@@ -142,6 +142,9 @@
 #define FLAG_KANTO_STORY_TRADE_SEELOR                   KANTO_STORY_FLAG(374)  // FireRed's FLAG_DID_SEELOR_TRADE
 #define FLAG_KANTO_STORY_TUTOR_MIMIC            KANTO_STORY_FLAG(375)  // FireRed's FLAG_TUTOR_MIMIC (not in the generated flags)
 #define FLAG_KANTO_STORY_GOT_DAISY_GIFT         KANTO_STORY_FLAG(376)  // Daisy's Soothe Bell (for FireRed's Town Map)
+#define FLAG_KANTO_STORY_TUTOR_FRENZY_PLANT     KANTO_STORY_FLAG(377)  // Cape Brink taught FRENZY PLANT
+#define FLAG_KANTO_STORY_TUTOR_BLAST_BURN       KANTO_STORY_FLAG(378)  // Cape Brink taught BLAST BURN
+#define FLAG_KANTO_STORY_TUTOR_HYDRO_CANNON     KANTO_STORY_FLAG(379)  // Cape Brink taught HYDRO CANNON
 // ---- Sevii Islands 1-3 (406-445) ----
 #define FLAG_KANTO_STORY_GOT_SEVII_FULL_RESTORE KANTO_STORY_FLAG(406) // Three Island: the islander's Full Restore
 #define FLAG_KANTO_STORY_GOT_SEVII_MOON_STONE   KANTO_STORY_FLAG(407) // Two Island: Lostelle's daddy's Moon Stone
@@ -192,6 +195,10 @@
 #define VAR_KANTO_LEAGUE_ROOM                   (DITTO_VARS_START + 16) // rooms entered this league run (0-4)
 #define VAR_KANTO_ROUTE22_LATE                  (DITTO_VARS_START + 17) // 1 GIOVANNI beaten: the rival waits, 2 beaten
 #define VAR_KANTO_ROUTE23                       (DITTO_VARS_START + 18) // highest badge number a Route 23 guard has seen
+
+// ---- Starters (476-482) ----
+#define FLAG_KANTO_STORY_GOT_RIVAL_EGG          KANTO_STORY_FLAG(476) // the rival's starter EGG, after Indigo
+#define FLAG_KANTO_STORY_GOT_THIRD_STARTER      KANTO_STORY_FLAG(477) // Oak's last starter, after Indigo
 
 // Saved vars, from the 64 at DITTO_VARS_START. Kanto's hand scripts own the first 32.
 // ---- Shared (0-3) ----

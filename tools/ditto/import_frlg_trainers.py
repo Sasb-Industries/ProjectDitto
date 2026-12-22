@@ -85,7 +85,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import import_frlg  # noqa: E402
 import kanto_levels  # noqa: E402
 import kanto_trainer_teams  # noqa: E402
-from trade_evolutions import original_method  # noqa: E402
+from trade_evolutions import LEVEL_SOURCES, evolution_level, may_evolve, original_method  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[2]
 TAG = "ditto:import_frlg_trainers"
@@ -106,6 +106,9 @@ STAGE_OVERRIDES = {
     "TRAINER_RIVAL_ROUTE22_LATE_SQUIRTLE": "return_road",
     "TRAINER_RIVAL_ROUTE22_LATE_BULBASAUR": "return_road",
     "TRAINER_RIVAL_ROUTE22_LATE_CHARMANDER": "return_road",
+    # Mt. Ember's two Rockets are fought on CELIO's post-INDIGO errand, not on the first Sevii trip.
+    "TRAINER_TEAM_ROCKET_GRUNT_43": "sevii_4567",
+    "TRAINER_TEAM_ROCKET_GRUNT_44": "sevii_4567",
 }
 
 MAX_SPREAD = 5          # an ordinary party's lower Pokemon sit at most this far below its top
@@ -268,8 +271,10 @@ class Dex:
             return int(param)
         return EVO_THRESHOLDS.get(kind)
 
-    def next_form(self, species):
-        """(level from which trainers use it, evolved species) or None."""
+    def next_form(self, species, map_id=None):
+        """(level from which trainers use it, evolved species) or None. Project Ditto's four
+        level-evolving trade species (LEVEL_SOURCES) evolve at their real level, and only on
+        a map where trade_evolutions.may_evolve() allows it (map_id None: never)."""
         evos = self.evos.get(species, [])
         if not evos:
             return None
@@ -278,6 +283,10 @@ class Dex:
             if want is None:
                 return None
             evos = [e for e in evos if e[2] == want]
+        if species in LEVEL_SOURCES:
+            if map_id is None or not may_evolve(species, map_id):
+                return None
+            return evolution_level(species), evos[0][2]
         usable = [(self.evo_level(k, p), t) for k, p, t in evos if self.evo_level(k, p) is not None]
         if not usable:
             return None
@@ -451,10 +460,10 @@ def stage_levels(stage):
 
 # ------------------------------------------------------------------ party building
 
-def evolve(dex, species, level, cap_middle):
+def evolve(dex, species, level, cap_middle, map_id):
     s = species
     while True:
-        nxt = dex.next_form(s)
+        nxt = dex.next_form(s, map_id)
         if not nxt or nxt[0] > level:
             return s
         if cap_middle:
@@ -516,7 +525,7 @@ def build(frlg):
             if len(stages) != 1 or any(m not in sevii_ours for m in ourmaps):
                 die(f"{t}: cannot place {maps}")
             sevii.append(t)
-            info[t] = dict(map=None, fr_map=maps[0], stage=STAGE_OVERRIDES.get(t) or stages.pop(), region="sevii")
+            info[t] = dict(map=None, evo_map=ourmaps[0], fr_map=maps[0], stage=STAGE_OVERRIDES.get(t) or stages.pop(), region="sevii")
     order = mainland + sevii
     if FIRST_ID + len(order) + len(SKIP_IDS) > MAX_ID - JOHTO_RESERVE:
         die(f"{len(order)} trainers leave fewer than {JOHTO_RESERVE} ids for Johto")
@@ -539,7 +548,8 @@ def build(frlg):
     ordinary = [t for t in order if t not in hand and t not in fr.rematch_tier]
     span = defaultdict(list)
     for t in ordinary:
-        span[info[t]["stage"]].append(top(t))
+        if t not in STAGE_OVERRIDES:    # a fight moved in from another stage must not stretch this one's span
+            span[info[t]["stage"]].append(top(t))
     strong_cut = {}
     for st, tops in span.items():
         tops = sorted(tops)
@@ -549,7 +559,7 @@ def build(frlg):
         st = info[t]["stage"]
         lo, hi = stage_levels(st)[1]
         a, _ = kanto_levels.scale_range(top(t), top(t), min(span[st]), max(span[st]), lo, hi)
-        return a
+        return max(lo, min(hi, a))
 
     parties = {}
     for t in order:
@@ -577,7 +587,7 @@ def build(frlg):
         for m in fr_party:
             lvl = max(min(lo, target) - MAX_SPREAD, target - min(MAX_SPREAD, fr_top - m["lvl"]))
             lvl = max(1, min(100, lvl))
-            sp = evolve(dex, m["species"], lvl, cap)
+            sp = evolve(dex, m["species"], lvl, cap, info[t]["map"] or info[t]["evo_map"])
             mon = dict(iv=m["iv"], lvl=lvl, species=sp, item=m["item"])
             if m["moves"] is not None:
                 mon["moves"] = update_moves(dex, m["species"], m["lvl"], sp, lvl, m["moves"])

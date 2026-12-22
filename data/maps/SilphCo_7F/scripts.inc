@@ -214,14 +214,14 @@ SilphCo_7F_Movement_RivalExitBottom:
 	step_end
 
 @ The gift LAPRAS, at the top of this area's wild band (tools/ditto/kanto_levels.py, stage
-@ "sabrina": 44-47) instead of FireRed's level 25.
+@ "sabrina": 44-47), rounded to a multiple of 5 (Sasha, 2026-12-21), instead of FireRed's level 25.
 SilphCo_7F_EventScript_LaprasGuy::
 	lock
 	faceplayer
 	goto_if_set FLAG_KANTO_GOT_LAPRAS_FROM_SILPH, SilphCo_7F_EventScript_AlreadyGotLapras
 	msgbox SilphCo_7F_Text_HaveMonForSavingUs, MSGBOX_DEFAULT
 	setvar VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_LAPRAS
-	givemon SPECIES_LAPRAS, 47
+	givemon SPECIES_LAPRAS, 45
 	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PARTY, SilphCo_7F_EventScript_ReceiveLaprasParty
 	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PC, SilphCo_7F_EventScript_ReceiveLaprasPC
 	goto Common_EventScript_NoMoreRoomForPokemon

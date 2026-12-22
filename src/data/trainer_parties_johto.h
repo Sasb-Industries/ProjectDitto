@@ -486,17 +486,17 @@ static const struct TrainerMonNoItemDefaultMoves sParty_JohtoJed[] = {
 static const struct TrainerMonNoItemDefaultMoves sParty_JohtoMarc[] = {
     {
     .iv = 140,
-    .lvl = 60,
+    .lvl = 67,
     .species = SPECIES_MAGNETON,
     },
     {
     .iv = 140,
-    .lvl = 60,
+    .lvl = 67,
     .species = SPECIES_MAGNETON,
     },
     {
     .iv = 140,
-    .lvl = 60,
+    .lvl = 67,
     .species = SPECIES_MAGNETON,
     },
 };
@@ -504,7 +504,7 @@ static const struct TrainerMonNoItemDefaultMoves sParty_JohtoMarc[] = {
 static const struct TrainerMonNoItemCustomMoves sParty_JohtoRich[] = {
     {
     .iv = 140,
-    .lvl = 60,
+    .lvl = 68,
     .species = SPECIES_PORYGON,
     .moves = {MOVE_CONVERSION, MOVE_CONVERSION_2, MOVE_RECOVER, MOVE_TRI_ATTACK},
     },
@@ -1560,12 +1560,12 @@ static const struct TrainerMonNoItemDefaultMoves sParty_JohtoGruntm2[] = {
 static const struct TrainerMonNoItemDefaultMoves sParty_JohtoGruntm3[] = {
     {
     .iv = 166,
-    .lvl = 59,
+    .lvl = 65,
     .species = SPECIES_RATICATE,
     },
     {
     .iv = 166,
-    .lvl = 59,
+    .lvl = 65,
     .species = SPECIES_RATICATE,
     },
 };
@@ -1573,17 +1573,17 @@ static const struct TrainerMonNoItemDefaultMoves sParty_JohtoGruntm3[] = {
 static const struct TrainerMonNoItemDefaultMoves sParty_JohtoGruntm4[] = {
     {
     .iv = 166,
-    .lvl = 57,
+    .lvl = 65,
     .species = SPECIES_MUK,
     },
     {
     .iv = 166,
-    .lvl = 57,
+    .lvl = 65,
     .species = SPECIES_MUK,
     },
     {
     .iv = 166,
-    .lvl = 59,
+    .lvl = 66,
     .species = SPECIES_MUK,
     },
 };
@@ -1591,27 +1591,27 @@ static const struct TrainerMonNoItemDefaultMoves sParty_JohtoGruntm4[] = {
 static const struct TrainerMonNoItemDefaultMoves sParty_JohtoGruntm5[] = {
     {
     .iv = 166,
-    .lvl = 57,
+    .lvl = 65,
     .species = SPECIES_RATICATE,
     },
     {
     .iv = 166,
-    .lvl = 57,
+    .lvl = 65,
     .species = SPECIES_RATICATE,
     },
     {
     .iv = 166,
-    .lvl = 59,
+    .lvl = 65,
     .species = SPECIES_RATICATE,
     },
     {
     .iv = 166,
-    .lvl = 59,
+    .lvl = 65,
     .species = SPECIES_RATICATE,
     },
     {
     .iv = 166,
-    .lvl = 59,
+    .lvl = 65,
     .species = SPECIES_RATICATE,
     },
 };
@@ -1619,12 +1619,12 @@ static const struct TrainerMonNoItemDefaultMoves sParty_JohtoGruntm5[] = {
 static const struct TrainerMonNoItemDefaultMoves sParty_JohtoGruntm6[] = {
     {
     .iv = 166,
-    .lvl = 59,
+    .lvl = 66,
     .species = SPECIES_CROBAT,
     },
     {
     .iv = 166,
-    .lvl = 59,
+    .lvl = 66,
     .species = SPECIES_CROBAT,
     },
 };
@@ -1632,22 +1632,22 @@ static const struct TrainerMonNoItemDefaultMoves sParty_JohtoGruntm6[] = {
 static const struct TrainerMonNoItemDefaultMoves sParty_JohtoGruntm7[] = {
     {
     .iv = 166,
-    .lvl = 59,
+    .lvl = 65,
     .species = SPECIES_WEEZING,
     },
     {
     .iv = 166,
-    .lvl = 59,
+    .lvl = 65,
     .species = SPECIES_MUK,
     },
     {
     .iv = 166,
-    .lvl = 59,
+    .lvl = 65,
     .species = SPECIES_CROBAT,
     },
     {
     .iv = 166,
-    .lvl = 59,
+    .lvl = 65,
     .species = SPECIES_RATICATE,
     },
 };
@@ -1655,7 +1655,7 @@ static const struct TrainerMonNoItemDefaultMoves sParty_JohtoGruntm7[] = {
 static const struct TrainerMonNoItemDefaultMoves sParty_JohtoGruntm8[] = {
     {
     .iv = 166,
-    .lvl = 59,
+    .lvl = 66,
     .species = SPECIES_WEEZING,
     },
 };
@@ -1663,12 +1663,12 @@ static const struct TrainerMonNoItemDefaultMoves sParty_JohtoGruntm8[] = {
 static const struct TrainerMonNoItemDefaultMoves sParty_JohtoGruntm9[] = {
     {
     .iv = 166,
-    .lvl = 57,
+    .lvl = 65,
     .species = SPECIES_RATICATE,
     },
     {
     .iv = 166,
-    .lvl = 59,
+    .lvl = 66,
     .species = SPECIES_WEEZING,
     },
 };
@@ -1676,17 +1676,17 @@ static const struct TrainerMonNoItemDefaultMoves sParty_JohtoGruntm9[] = {
 static const struct TrainerMonNoItemDefaultMoves sParty_JohtoGruntm10[] = {
     {
     .iv = 166,
-    .lvl = 57,
+    .lvl = 65,
     .species = SPECIES_CROBAT,
     },
     {
     .iv = 166,
-    .lvl = 59,
+    .lvl = 65,
     .species = SPECIES_CROBAT,
     },
     {
     .iv = 166,
-    .lvl = 57,
+    .lvl = 65,
     .species = SPECIES_MUK,
     },
 };
@@ -1694,17 +1694,17 @@ static const struct TrainerMonNoItemDefaultMoves sParty_JohtoGruntm10[] = {
 static const struct TrainerMonNoItemDefaultMoves sParty_JohtoGruntm11[] = {
     {
     .iv = 166,
-    .lvl = 57,
+    .lvl = 65,
     .species = SPECIES_MUK,
     },
     {
     .iv = 166,
-    .lvl = 57,
+    .lvl = 65,
     .species = SPECIES_WEEZING,
     },
     {
     .iv = 166,
-    .lvl = 59,
+    .lvl = 66,
     .species = SPECIES_RATICATE,
     },
 };
@@ -1712,7 +1712,7 @@ static const struct TrainerMonNoItemDefaultMoves sParty_JohtoGruntm11[] = {
 static const struct TrainerMonNoItemDefaultMoves sParty_JohtoGruntm13[] = {
     {
     .iv = 166,
-    .lvl = 60,
+    .lvl = 67,
     .species = SPECIES_RATICATE,
     },
 };
@@ -1720,12 +1720,12 @@ static const struct TrainerMonNoItemDefaultMoves sParty_JohtoGruntm13[] = {
 static const struct TrainerMonNoItemDefaultMoves sParty_JohtoGruntm14[] = {
     {
     .iv = 166,
-    .lvl = 59,
+    .lvl = 65,
     .species = SPECIES_RATICATE,
     },
     {
     .iv = 166,
-    .lvl = 59,
+    .lvl = 65,
     .species = SPECIES_CROBAT,
     },
 };
@@ -1733,12 +1733,12 @@ static const struct TrainerMonNoItemDefaultMoves sParty_JohtoGruntm14[] = {
 static const struct TrainerMonNoItemDefaultMoves sParty_JohtoGruntm15[] = {
     {
     .iv = 166,
-    .lvl = 59,
+    .lvl = 66,
     .species = SPECIES_MUK,
     },
     {
     .iv = 166,
-    .lvl = 56,
+    .lvl = 65,
     .species = SPECIES_WEEZING,
     },
 };
@@ -1839,12 +1839,12 @@ static const struct TrainerMonNoItemDefaultMoves sParty_JohtoGruntm21[] = {
 static const struct TrainerMonNoItemDefaultMoves sParty_JohtoGruntm24[] = {
     {
     .iv = 166,
-    .lvl = 59,
+    .lvl = 66,
     .species = SPECIES_WEEZING,
     },
     {
     .iv = 166,
-    .lvl = 59,
+    .lvl = 66,
     .species = SPECIES_WEEZING,
     },
 };
@@ -1852,12 +1852,12 @@ static const struct TrainerMonNoItemDefaultMoves sParty_JohtoGruntm24[] = {
 static const struct TrainerMonNoItemDefaultMoves sParty_JohtoGruntm25[] = {
     {
     .iv = 166,
-    .lvl = 59,
+    .lvl = 65,
     .species = SPECIES_WEEZING,
     },
     {
     .iv = 166,
-    .lvl = 59,
+    .lvl = 65,
     .species = SPECIES_MUK,
     },
 };
@@ -3191,19 +3191,19 @@ static const struct TrainerMonNoItemDefaultMoves sParty_JohtoWai[] = {
 static const struct TrainerMonNoItemCustomMoves sParty_JohtoExecutivem1[] = {
     {
     .iv = 200,
-    .lvl = 60,
+    .lvl = 68,
     .species = SPECIES_HOUNDOOM,
     .moves = {MOVE_FLAMETHROWER, MOVE_ROAR, MOVE_CRUNCH, MOVE_FAINT_ATTACK},
     },
     {
     .iv = 200,
-    .lvl = 60,
+    .lvl = 68,
     .species = SPECIES_WEEZING,
     .moves = {MOVE_EXPLOSION, MOVE_SLUDGE, MOVE_SMOKESCREEN, MOVE_HAZE},
     },
     {
     .iv = 200,
-    .lvl = 62,
+    .lvl = 70,
     .species = SPECIES_HOUNDOOM,
     .moves = {MOVE_FLAMETHROWER, MOVE_SMOG, MOVE_CRUNCH, MOVE_FAINT_ATTACK},
     },
@@ -3213,7 +3213,7 @@ static const struct TrainerMonNoItemCustomMoves sParty_JohtoExecutivem1[] = {
 static const struct TrainerMonNoItemCustomMoves sParty_JohtoExecutivem2[] = {
     {
     .iv = 200,
-    .lvl = 62,
+    .lvl = 68,
     .species = SPECIES_CROBAT,
     .moves = {MOVE_LEECH_LIFE, MOVE_BITE, MOVE_CONFUSE_RAY, MOVE_WING_ATTACK},
     },
@@ -3223,37 +3223,37 @@ static const struct TrainerMonNoItemCustomMoves sParty_JohtoExecutivem2[] = {
 static const struct TrainerMonNoItemCustomMoves sParty_JohtoExecutivem3[] = {
     {
     .iv = 200,
-    .lvl = 60,
+    .lvl = 66,
     .species = SPECIES_WEEZING,
     .moves = {MOVE_EXPLOSION, MOVE_SELF_DESTRUCT, MOVE_SLUDGE, MOVE_SMOKESCREEN},
     },
     {
     .iv = 200,
-    .lvl = 60,
+    .lvl = 66,
     .species = SPECIES_WEEZING,
     .moves = {MOVE_EXPLOSION, MOVE_SELF_DESTRUCT, MOVE_SLUDGE, MOVE_SMOKESCREEN},
     },
     {
     .iv = 200,
-    .lvl = 60,
+    .lvl = 66,
     .species = SPECIES_WEEZING,
     .moves = {MOVE_EXPLOSION, MOVE_SELF_DESTRUCT, MOVE_SLUDGE, MOVE_SMOKESCREEN},
     },
     {
     .iv = 200,
-    .lvl = 62,
+    .lvl = 68,
     .species = SPECIES_WEEZING,
     .moves = {MOVE_SELF_DESTRUCT, MOVE_EXPLOSION, MOVE_SLUDGE, MOVE_SMOKESCREEN},
     },
     {
     .iv = 200,
-    .lvl = 60,
+    .lvl = 66,
     .species = SPECIES_WEEZING,
     .moves = {MOVE_EXPLOSION, MOVE_SELF_DESTRUCT, MOVE_SLUDGE, MOVE_SMOKESCREEN},
     },
     {
     .iv = 200,
-    .lvl = 60,
+    .lvl = 66,
     .species = SPECIES_WEEZING,
     .moves = {MOVE_EXPLOSION, MOVE_SMOG, MOVE_SLUDGE, MOVE_SMOKESCREEN},
     },
@@ -3580,19 +3580,19 @@ static const struct TrainerMonNoItemDefaultMoves sParty_JohtoQuentin[] = {
 static const struct TrainerMonNoItemCustomMoves sParty_JohtoExecutivef1[] = {
     {
     .iv = 200,
-    .lvl = 62,
+    .lvl = 69,
     .species = SPECIES_ARBOK,
     .moves = {MOVE_SPIT_UP, MOVE_ACID, MOVE_BITE, MOVE_GLARE},
     },
     {
     .iv = 200,
-    .lvl = 62,
+    .lvl = 69,
     .species = SPECIES_VILEPLUME,
     .moves = {MOVE_PETAL_DANCE, MOVE_SWEET_SCENT, MOVE_SLEEP_POWDER, MOVE_ACID},
     },
     {
     .iv = 200,
-    .lvl = 62,
+    .lvl = 69,
     .species = SPECIES_MURKROW,
     .moves = {MOVE_PECK, MOVE_FAINT_ATTACK, MOVE_HAZE, MOVE_ASTONISH},
     },
@@ -4192,7 +4192,7 @@ static const struct TrainerMonNoItemDefaultMoves sParty_JohtoGruntf1[] = {
 static const struct TrainerMonNoItemDefaultMoves sParty_JohtoGruntf2[] = {
     {
     .iv = 166,
-    .lvl = 59,
+    .lvl = 66,
     .species = SPECIES_ARBOK,
     },
 };
@@ -4200,12 +4200,12 @@ static const struct TrainerMonNoItemDefaultMoves sParty_JohtoGruntf2[] = {
 static const struct TrainerMonNoItemDefaultMoves sParty_JohtoGruntf3[] = {
     {
     .iv = 166,
-    .lvl = 59,
+    .lvl = 66,
     .species = SPECIES_VILEPLUME,
     },
     {
     .iv = 166,
-    .lvl = 59,
+    .lvl = 66,
     .species = SPECIES_VILEPLUME,
     },
 };
@@ -4213,22 +4213,22 @@ static const struct TrainerMonNoItemDefaultMoves sParty_JohtoGruntf3[] = {
 static const struct TrainerMonNoItemDefaultMoves sParty_JohtoGruntf4[] = {
     {
     .iv = 166,
-    .lvl = 56,
+    .lvl = 65,
     .species = SPECIES_ARBOK,
     },
     {
     .iv = 166,
-    .lvl = 58,
+    .lvl = 65,
     .species = SPECIES_VILEPLUME,
     },
     {
     .iv = 166,
-    .lvl = 56,
+    .lvl = 65,
     .species = SPECIES_ARBOK,
     },
     {
     .iv = 166,
-    .lvl = 59,
+    .lvl = 65,
     .species = SPECIES_VILEPLUME,
     },
 };

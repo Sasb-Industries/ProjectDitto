@@ -30,7 +30,7 @@
 // SHUCKLE "SHUCKIE", OT MANIA, ID 518, holding a berry, at the top of its stage's wild band
 // (tools/ditto/johto_levels.py "chuck": 60-63), not Crystal's level 15.
 
-#define MANIA_SHUCKLE_LEVEL 63
+#define MANIA_SHUCKLE_LEVEL 65
 #define MANIA_OT_ID 518
 #define MANIA_HAPPY_FRIENDSHIP 150
 

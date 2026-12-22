@@ -1,4 +1,4 @@
--- Silph Co. 7F: the employee gives a LAPRAS at the top of Saffron's wild band (47), once.
+-- Silph Co. 7F: the employee gives a LAPRAS at the top of Saffron's wild band (45), once.
 test(function()
     newgame()
     repel()
@@ -13,7 +13,7 @@ test(function()
         hold(KEY.A, 4); wait(30)
     end
     local species, level = ka4PartyMon(2)
-    expect(species == C.SPECIES_LAPRAS and level == 47, "got LAPRAS Lv 47 (" .. tostring(species) .. "/" .. tostring(level) .. ")")
+    expect(species == C.SPECIES_LAPRAS and level == 45, "got LAPRAS Lv 45 (" .. tostring(species) .. "/" .. tostring(level) .. ")")
     -- decline the nickname and finish the speech
     dismiss()
     shot("ka6_lapras_after")

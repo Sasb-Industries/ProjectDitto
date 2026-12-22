@@ -65,6 +65,7 @@ RuinsOfAlphKabutoChamber_Puzzle::
 	waitstate
 	goto_if_eq VAR_RESULT, FALSE, RuinsOfAlphKabutoChamber_PuzzleGivenUp
 	setflag FLAG_JOHTO_A2_SOLVED_KABUTO_PUZZLE
+	call RuinsOfAlph_CheckAllPuzzles
 	setflag FLAG_JOHTO_HIDE_RUINS_OF_ALPH_INNER_CHAMBER_TOURISTS
 	setflag FLAG_JOHTO_HIDE_RUINS_OF_ALPH_KABUTO_CHAMBER_RECEPTIONIST
 	delay 20

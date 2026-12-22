@@ -240,8 +240,14 @@ ElmsLab_EventScript_GiveThird::
 	waitfanfare
 @ Project Ditto: NEW LINE for Sasha's review
 	msgbox ElmsLab_Text_ThirdStarterAfter, MSGBOX_DEFAULT
+@ Project Ditto: NEW LINE for Sasha's review (where to find SILVER for his EGG)
+	call_if_unset FLAG_JOHTO_STORY_GOT_RIVAL_EGG, ElmsLab_EventScript_HintSilver
 	release
 	end
+
+ElmsLab_EventScript_HintSilver::
+	msgbox ElmsLab_Text_HintSilver, MSGBOX_DEFAULT
+	return
 
 ElmsLab_EventScript_TakeTotodileBall::
 	removeobject LOCALID_ELMS_LAB_BALL_TOTODILE
@@ -845,6 +851,11 @@ ElmsLab_Text_ThirdStarterOffer:
 
 ElmsLab_Text_ThirdStarterAfter:
 	.string "ELM: Take good care of it!$"
+
+ElmsLab_Text_HintSilver:
+	.string "ELM: Oh! That red-haired boy trains\n"
+	.string "in the DRAGON'S DEN on Tuesdays and\l"
+	.string "Thursdays. He was asking about EGGS.$"
 
 ElmsLab_Text_ThirdStarterNoRoom:
 	.string "ELM: You have no room for it.\n"

@@ -1,5 +1,5 @@
 -- Route 42's Suicune sighting (needs the beasts released, once, writes the chase step) and Mt. Mortar's
--- Karate King: a real fight, then a Lv 64 Tyrogue, once.
+-- Karate King: a real fight, then a Lv 65 Tyrogue, once.
 test(function()
     newgame()
     kjtBeatAll()

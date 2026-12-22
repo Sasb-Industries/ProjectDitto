@@ -1,4 +1,4 @@
--- Celadon gifts: the EEVEE ball (Lv 41, once), the COIN CASE man (an AMULET COIN instead
+-- Celadon gifts: the EEVEE ball (Lv 40, once), the COIN CASE man (an AMULET COIN instead
 -- if the player already has a COIN CASE), and the thirsty girl on the Dept. Store roof,
 -- who trades a TM for a drink from the vending machine, once per drink.
 test(function()
@@ -11,7 +11,7 @@ test(function()
     shot("ka4_eevee")
     dismiss() -- answers NO to the nickname
     local sp, lvl = ka4PartyMon(2)
-    expect(sp == C.SPECIES_EEVEE and lvl == 41, "EEVEE Lv 41 joined the party (" .. tostring(sp) .. " Lv " .. tostring(lvl) .. ")")
+    expect(sp == C.SPECIES_EEVEE and lvl == 40, "EEVEE Lv 40 joined the party (" .. tostring(sp) .. " Lv " .. tostring(lvl) .. ")")
     expect(flag(C.FLAG_KANTO_HIDE_EEVEE_BALL), "the ball is gone for good")
     expect(keObjectAt(7, 3) == nil, "no ball left on the table")
 

@@ -43,11 +43,11 @@ BOSSES = {
     "PRYCE1": dict(base="ace", ai=GOOD_AI, bag=["HYPER_POTION"]),
     "CLAIR1": dict(base="ace", ai=BEST_AI, bag=["FULL_HEAL", "HYPER_POTION"]),
     # ---------------------------------------------------------------- Team Rocket executives
-    "EXECUTIVEM_1": dict(base="ace", ai=GOOD_AI, bag=[]),
-    "EXECUTIVEM_2": dict(base="ace", ai=GOOD_AI, bag=[]),
-    "EXECUTIVEM_3": dict(base="ace", ai=GOOD_AI, bag=[]),
+    "EXECUTIVEM_1": dict(base=("fixed", 70), ai=GOOD_AI, bag=[]),  # Radio Tower takeover
+    "EXECUTIVEM_2": dict(base=("fixed", 68), ai=GOOD_AI, bag=[]),  # Radio Tower takeover
+    "EXECUTIVEM_3": dict(base=("fixed", 68), ai=GOOD_AI, bag=[]),  # Radio Tower takeover
     "EXECUTIVEM_4": dict(base="ace", ai=GOOD_AI, bag=[]),
-    "EXECUTIVEF_1": dict(base="ace", ai=GOOD_AI, bag=[]),
+    "EXECUTIVEF_1": dict(base=("fixed", 69), ai=GOOD_AI, bag=[]),  # Radio Tower takeover
     "EXECUTIVEF_2": dict(base="ace", ai=GOOD_AI, bag=[]),
     # ---------------------------------------------------------------- the rival, first four fights
     # (three starter variants each; one under the stage's best ordinary trainer plus one)

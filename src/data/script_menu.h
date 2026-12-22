@@ -827,6 +827,19 @@ static const struct MenuAction MultichoiceList_DittoQuiz5[] =
     {sText_DittoQuiz5_2},
 };
 
+// Project Ditto: Goldenrod's coin move tutor
+static const u8 sText_DittoCoinTutor_Flamethrower[] = _("FLAMETHROWER");
+static const u8 sText_DittoCoinTutor_Thunderbolt[] = _("THUNDERBOLT");
+static const u8 sText_DittoCoinTutor_IceBeam[] = _("ICE BEAM");
+static const u8 sText_DittoCoinTutor_Cancel[] = _("CANCEL");
+static const struct MenuAction MultichoiceList_DittoCoinTutor[] =
+{
+    {sText_DittoCoinTutor_Flamethrower},
+    {sText_DittoCoinTutor_Thunderbolt},
+    {sText_DittoCoinTutor_IceBeam},
+    {sText_DittoCoinTutor_Cancel},
+};
+
 // Project Ditto: railway destinations (data/scripts/ditto_railway.inc)
 static const u8 sText_DittoRailway_Goldenrod[] = _("GOLDENROD");
 static const u8 sText_DittoRailway_Saffron[] = _("SAFFRON");
@@ -921,7 +934,11 @@ static const struct MenuAction MultichoiceList_KantoGameCornerItemPrizes[] = {
     {sText_KantoMysticWater}, {sText_KantoYellowFlute}, {sText_KantoNoThanks},
 };
 static const struct MenuAction MultichoiceList_KantoRocketHideoutElevator[] = {{sText_KantoB1F}, {sText_KantoB2F}, {sText_KantoB4F}, {gText_Exit}};
+static const u8 sText_KantoTowerRoof[] = _("ROOFTOP");
+static const u8 sText_KantoTowerLobby[] = _("LOBBY");
+static const struct MenuAction MultichoiceList_KantoTrainerTowerElevator[] = {{sText_KantoTowerRoof}, {sText_KantoTowerLobby}, {gText_Exit}};
 static const u8 sText_DittoSeaVermilion[] = _("VERMILION");
+static const struct MenuAction MultichoiceList_KantoSeaVermilion[] = {{sText_DittoSeaVermilion}, {gText_Exit}};
 static const u8 sText_DittoSeaOne[] = _("ONE ISLAND");
 static const u8 sText_DittoSeaTwo[] = _("TWO ISLAND");
 static const u8 sText_DittoSeaThree[] = _("THREE ISLAND");
@@ -936,6 +953,11 @@ static const struct MenuAction MultichoiceList_DittoSeaV23[] = {{sText_DittoSeaV
 static const struct MenuAction MultichoiceList_DittoSeaV13[] = {{sText_DittoSeaVermilion}, {sText_DittoSeaOne}, {sText_DittoSeaThree}, {gText_Exit}};
 static const struct MenuAction MultichoiceList_DittoSeaV12[] = {{sText_DittoSeaVermilion}, {sText_DittoSeaOne}, {sText_DittoSeaTwo}, {gText_Exit}};
 static const struct MenuAction MultichoiceList_DittoSeaAllMore[] = {{sText_DittoSeaVermilion}, {sText_DittoSeaOne}, {sText_DittoSeaTwo}, {sText_DittoSeaThree}, {sText_DittoSeaMore}, {gText_Exit}};
+// Project Ditto: Two Island's move maniac (FireRed's payment choice)
+static const u8 sText_DittoTinyMushrooms[] = _("2 TINYMUSHROOMS");
+static const u8 sText_DittoBigMushroom[] = _("1 BIG MUSHROOM");
+static const struct MenuAction MultichoiceList_DittoMushrooms[] = {{sText_DittoTinyMushrooms}, {sText_DittoBigMushroom}};
+
 static const struct MenuAction MultichoiceList_DittoSea4567[] = {{sText_DittoSeaFour}, {sText_DittoSeaFive}, {sText_DittoSeaSix}, {sText_DittoSeaSeven}, {sText_DittoSeaBack}, {gText_Exit}};
 
 static const struct MultichoiceListStruct sMultichoiceLists[] =
@@ -945,6 +967,7 @@ static const struct MultichoiceListStruct sMultichoiceLists[] =
     [MULTI_JOHTO_DRAGON_QUIZ_3] = MULTICHOICE(MultichoiceList_DittoQuiz3),
     [MULTI_JOHTO_DRAGON_QUIZ_4] = MULTICHOICE(MultichoiceList_DittoQuiz4),
     [MULTI_JOHTO_DRAGON_QUIZ_5] = MULTICHOICE(MultichoiceList_DittoQuiz5),
+    [MULTI_JOHTO_COIN_TUTOR] = MULTICHOICE(MultichoiceList_DittoCoinTutor),
     [MULTI_BRINEY_ON_DEWFORD]          = MULTICHOICE(MultichoiceList_BrineyOnDewford),
     [MULTI_PC]                         = MULTICHOICE(MultichoiceList_Exit),
     [MULTI_ENTERINFO]                  = MULTICHOICE(MultichoiceList_EnterInfo),
@@ -1075,12 +1098,15 @@ static const struct MultichoiceListStruct sMultichoiceLists[] =
     [MULTI_KANTO_GAME_CORNER_TM_PRIZES]                      = MULTICHOICE(MultichoiceList_KantoGameCornerTmPrizes),
     [MULTI_KANTO_GAME_CORNER_ITEM_PRIZES]                    = MULTICHOICE(MultichoiceList_KantoGameCornerItemPrizes),
     [MULTI_KANTO_ROCKET_HIDEOUT_ELEVATOR]                    = MULTICHOICE(MultichoiceList_KantoRocketHideoutElevator),
+    [MULTI_KANTO_TRAINER_TOWER_ELEVATOR] = MULTICHOICE(MultichoiceList_KantoTrainerTowerElevator),
+    [MULTI_KANTO_SEA_VERMILION] = MULTICHOICE(MultichoiceList_KantoSeaVermilion),
     [MULTI_DITTO_SEA_123] = MULTICHOICE(MultichoiceList_DittoSea123),
     [MULTI_DITTO_SEA_V23] = MULTICHOICE(MultichoiceList_DittoSeaV23),
     [MULTI_DITTO_SEA_V13] = MULTICHOICE(MultichoiceList_DittoSeaV13),
     [MULTI_DITTO_SEA_V12] = MULTICHOICE(MultichoiceList_DittoSeaV12),
     [MULTI_DITTO_SEA_ALL_MORE] = MULTICHOICE(MultichoiceList_DittoSeaAllMore),
     [MULTI_DITTO_SEA_4567] = MULTICHOICE(MultichoiceList_DittoSea4567),
+    [MULTI_DITTO_MUSHROOMS] = MULTICHOICE(MultichoiceList_DittoMushrooms),
 };
 
 const u8 *const gStdStrings[] =

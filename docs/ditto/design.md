@@ -81,7 +81,7 @@ One Game Boy Advance game on the Emerald engine covering Hoenn, Kanto, the Sevii
 | Johto's opening | Elm's errand stays (decided 2026-12-20): Elm greets the player as a returning trainer and sends them to Mr. Pokémon about a strange egg, keeping Crystal's first hour, the rival's theft and the Togepi egg. |
 | Johto starter | Given at level 40 in its middle form (Bayleef, Quilava or Croconaw), decided 2026-12-20. |
 | Johto rival's name | Fixed: Silver (decided 2026-12-20). No naming screen, no save space. |
-| The old house in New Bark | A relative looks after it and offers a rest, the same idea as the aunt in Pallet (decided 2026-12-20). Who, and their lines, are written new for Sasha's review. |
+| The old house in New Bark | A relative looks after it and offers a rest, the same idea as the aunt in Pallet (decided 2026-12-20). She is the player's grandmother, GRANDMA (decided 2026-12-21); her lines are new. |
 | Johto's story order | Sudowoodo stays the hard gate to Ecruteak and the east, and the small gaps are closed too (decided 2026-12-20): the Ilex Forest Farfetch'd quest and Route 30's scene are made unavoidable with Crystal-style blockers, so the first three gyms run in Crystal's order. |
 | Johto HM givers | Same rule as Kanto (decided 2026-12-20): where a Johto NPC gives an HM the player already has, they give a held item or TM of similar worth, listed for Sasha's review. |
 | Johto gym TMs and key items | Add them all (decided 2026-12-20): new TMs for the Johto gym moves Emerald lacks and new key items for Crystal's story items (SquirtBottle, Secret Potion, Clear Bell, Silver Wing, Rainbow Wing and the rest), after a check that there is room. |

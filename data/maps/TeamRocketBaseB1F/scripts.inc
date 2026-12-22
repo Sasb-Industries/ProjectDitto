@@ -373,7 +373,7 @@ TeamRocketBaseB1F_Movement_Camera9:
 	step_end
 
 @ The floor traps: a wild Voltorb, Koffing or Geodude that only knows Self-Destruct (Crystal's BATTLETYPE_TRAP).
-@ Level 64, the bottom of the Pryce stage's wild band (Crystal 21-23). Each goes off once.
+@ Level 65 (static levels are multiples of 5; Pryce stage, wild band 64-67; Crystal 21-23). Each goes off once.
 
 TeamRocketBaseB1F_ExplodingTrap1::
 	goto_if_set FLAG_JOHTO_A6_TRAP_1, TeamRocketBaseB1F_NoSecurityCamera
@@ -556,7 +556,7 @@ TeamRocketBaseB1F_VoltorbExplodingTrap::
 	playmoncry SPECIES_VOLTORB, CRY_MODE_ENCOUNTER
 	fadescreen FADE_FROM_WHITE
 	waitmoncry
-	setwildbattle SPECIES_VOLTORB, 64
+	setwildbattle SPECIES_VOLTORB, 65
 	special DittoMakeScriptedWildMonSelfDestruct
 	dowildbattle
 	return
@@ -566,7 +566,7 @@ TeamRocketBaseB1F_KoffingExplodingTrap::
 	playmoncry SPECIES_KOFFING, CRY_MODE_ENCOUNTER
 	fadescreen FADE_FROM_WHITE
 	waitmoncry
-	setwildbattle SPECIES_KOFFING, 64
+	setwildbattle SPECIES_KOFFING, 65
 	special DittoMakeScriptedWildMonSelfDestruct
 	dowildbattle
 	return
@@ -576,7 +576,7 @@ TeamRocketBaseB1F_GeodudeExplodingTrap::
 	playmoncry SPECIES_GEODUDE, CRY_MODE_ENCOUNTER
 	fadescreen FADE_FROM_WHITE
 	waitmoncry
-	setwildbattle SPECIES_GEODUDE, 64
+	setwildbattle SPECIES_GEODUDE, 65
 	special DittoMakeScriptedWildMonSelfDestruct
 	dowildbattle
 	return

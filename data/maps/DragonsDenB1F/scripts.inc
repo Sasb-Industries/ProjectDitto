@@ -1,6 +1,7 @@
 @ Project Ditto: Dragon's Den, hand-scripted from Crystal (johto_scripting.md, area 8). Clair catches
 @ the player at the shrine door with the DragonBreath TM; SILVER trains here on Tuesdays and
-@ Thursdays once the player has the RISINGBADGE.
+@ Thursdays once the player has the RISINGBADGE. His last battle is long past (Goldenrod), so this is
+@ also where he hands over the EGG of the starter his team used; the offer stays until taken.
 DragonsDenB1F_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, DragonsDenB1F_OnTransition
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, DragonsDenB1F_OnFrame
@@ -76,6 +77,11 @@ DragonsDenB1F_RivalScript::
 	lock
 	faceplayer
 	playbgm MUS_GSC_RIVAL_ENCOUNTER, FALSE
+	goto_if_set FLAG_JOHTO_STORY_GOT_RIVAL_EGG, DragonsDenB1F_RivalTalk
+	goto_if_eq VAR_JOHTO_STARTER, SPECIES_CHIKORITA, DragonsDenB1F_EggCyndaquil
+	goto_if_eq VAR_JOHTO_STARTER, SPECIES_CYNDAQUIL, DragonsDenB1F_EggTotodile
+	goto_if_eq VAR_JOHTO_STARTER, SPECIES_TOTODILE, DragonsDenB1F_EggChikorita
+DragonsDenB1F_RivalTalk::
 	goto_if_set FLAG_TEMP_1, DragonsDenB1F_RivalAgain
 	msgbox DragonsDenB1F_Text_Training1, MSGBOX_DEFAULT
 	setflag FLAG_TEMP_1
@@ -88,6 +94,85 @@ DragonsDenB1F_RivalAgain::
 	fadedefaultbgm
 	release
 	end
+
+@ VAR_TEMP_2: the starter SILVER's team used (strong against the player's), in its base form.
+DragonsDenB1F_EggCyndaquil::
+	setvar VAR_TEMP_2, SPECIES_CYNDAQUIL
+	goto DragonsDenB1F_OfferEgg
+
+DragonsDenB1F_EggTotodile::
+	setvar VAR_TEMP_2, SPECIES_TOTODILE
+	goto DragonsDenB1F_OfferEgg
+
+DragonsDenB1F_EggChikorita::
+	setvar VAR_TEMP_2, SPECIES_CHIKORITA
+	goto DragonsDenB1F_OfferEgg
+
+DragonsDenB1F_OfferEgg::
+@ Project Ditto: NEW LINE for Sasha's review
+	msgbox DragonsDenB1F_Text_EggOffer, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, DragonsDenB1F_EggLater
+	giveegg VAR_TEMP_2
+	goto_if_eq VAR_RESULT, MON_CANT_GIVE, DragonsDenB1F_EggNoRoom
+	copyvar VAR_TEMP_3, VAR_RESULT
+	setflag FLAG_JOHTO_STORY_GOT_RIVAL_EGG
+	playfanfare MUS_OBTAIN_ITEM
+@ Project Ditto: NEW LINE for Sasha's review
+	message DragonsDenB1F_Text_ReceivedEgg
+	waitmessage
+	waitfanfare
+	call_if_eq VAR_TEMP_3, MON_GIVEN_TO_PC, DragonsDenB1F_EggToPC
+@ Project Ditto: NEW LINE for Sasha's review
+	msgbox DragonsDenB1F_Text_EggGiven
+	fadedefaultbgm
+	release
+	end
+
+DragonsDenB1F_EggToPC::
+@ Project Ditto: NEW LINE for Sasha's review
+	msgbox DragonsDenB1F_Text_EggSentToPC
+	return
+
+DragonsDenB1F_EggLater::
+@ Project Ditto: NEW LINE for Sasha's review
+	msgbox DragonsDenB1F_Text_EggLater
+	fadedefaultbgm
+	release
+	end
+
+DragonsDenB1F_EggNoRoom::
+@ Project Ditto: NEW LINE for Sasha's review
+	msgbox DragonsDenB1F_Text_EggNoRoom
+	fadedefaultbgm
+	release
+	end
+
+@ Project Ditto: NEW LINE for Sasha's review
+DragonsDenB1F_Text_EggOffer:
+	.string "SILVER: Wait. That POKéMON you let me\n"
+	.string "walk off with…\p"
+	.string "It had an EGG. I've no time for it.\n"
+	.string "You want it?$"
+
+DragonsDenB1F_Text_ReceivedEgg:
+	.string "{PLAYER} received an EGG from\n"
+	.string "SILVER!$"
+
+DragonsDenB1F_Text_EggSentToPC:
+	.string "Your party is full.\n"
+	.string "The EGG was sent to the PC.$"
+
+DragonsDenB1F_Text_EggGiven:
+	.string "SILVER: Don't get the wrong idea.\n"
+	.string "It's not a present.$"
+
+DragonsDenB1F_Text_EggLater:
+	.string "SILVER: Hmph. Suit yourself.\n"
+	.string "I train here. You know the days.$"
+
+DragonsDenB1F_Text_EggNoRoom:
+	.string "SILVER: You can't even carry an EGG?\n"
+	.string "Make room first.$"
 
 DragonsDenB1F_Movement_Down:
 	walk_down

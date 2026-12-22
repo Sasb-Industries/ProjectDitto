@@ -202,7 +202,7 @@ DragonShrine_ElderHaveHM::
 	playfanfare MUS_OBTAIN_ITEM
 	waitfanfare
 	waitbuttonpress
-	givemon SPECIES_DRATINI, 66
+	givemon SPECIES_DRATINI, 65
 	@ moveset by the quiz: Crystal's GiveDratini (slot 7 means the last party member)
 	setmonmove 7, 0, MOVE_WRAP
 	setmonmove 7, 2, MOVE_THUNDER_WAVE

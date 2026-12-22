@@ -2,7 +2,7 @@
 """Can every one of the 386 species be obtained in one solo playthrough of Project Ditto?
 
 Reads the repository's data: wild tables (all kinds and times), Johto's headbutt tables, the
-scripts reachable from the maps (setwildbattle, givemon, giveegg, in-game trades, the Odd Egg,
+scripts reachable from the maps (setwildbattle, seteventmon, givemon, giveegg, in-game trades, the Odd Egg,
 Mania's Shuckle, the roamer, item gifts, marts, hidden items), evolution.h, species_info.h and
 the daycare rules. A source counts only if its map is reached from InsideOfTruck over map
 connections, warps and the warps scripts perform.
@@ -48,14 +48,13 @@ EXCLUDED_LABELS = re.compile(r"LittlerootTown_EventScript_(KantoSailor$|Tester)"
 EXCLUDED_FILES = {"data/scripts/cable_club.inc"}  # link play only
 # HAND: ticket-only maps. The tickets came from Mystery Gift / link events, which are cut.
 TICKET_MAPS = {"MAP_NAVEL_ROCK": "MysticTicket", "MAP_BIRTH_ISLAND": "AuroraTicket",
-               "MAP_FARAWAY_ISLAND": "Old Sea Map", "MAP_SOUTHERN_ISLAND": "Eon Ticket"}
+               "MAP_FARAWAY_ISLAND": "Old Sea Map", "MAP_SOUTHERN_ISLAND": "Eon Ticket"}  # the ditto route there is added at the roamer
 # HAND: ways C code moves the player that no map or script records.
 C_WARPS = {"MAP_ROUTE105": ["MAP_UNDERWATER_MARINE_CAVE"]}  # abnormal weather (src/field_specials.c)
 # HAND: exclusive one-of-several choices. Each option is one (map folder, species) or item.
 # The Hoenn, Kanto and Johto starter options are read from the data below.
 ITEM_CHOICES = {"Mt. Moon fossil": ["ITEM_DOME_FOSSIL", "ITEM_HELIX_FOSSIL"]}
-GIFT_CHOICE_MAPS = {"ElmsLab": "New Bark starter (Elm)", "PalletTown_ProfessorOaksLab": "Kanto starter (Oak)",
-                    "LittlerootTown_ProfessorBirchsLab": "Birch's Johto starter (needs the Hoenn Dex)"}
+GIFT_CHOICE_MAPS = {"ElmsLab": "New Bark starter (Elm)", "PalletTown_ProfessorOaksLab": "Kanto starter (Oak)"}
 # HAND: prize counters can be used again and again.
 REPEATABLE_GIFT_MAPS = {"GoldenrodGameCorner", "CeladonCity_GameCorner_PrizeRoom"}
 # HAND: fossil item -> revived species (checked against a givemon in the named lab map).
@@ -64,6 +63,8 @@ FOSSILS = {"ITEM_HELIX_FOSSIL": ("OMANYTE", "CinnabarIsland_PokemonLab_Experimen
            "ITEM_OLD_AMBER": ("AERODACTYL", "CinnabarIsland_PokemonLab_ExperimentRoom"),
            "ITEM_ROOT_FOSSIL": ("LILEEP", "RustboroCity_DevonCorp_2F"),
            "ITEM_CLAW_FOSSIL": ("ANORITH", "RustboroCity_DevonCorp_2F")}
+# HAND: statics met early but only catchable once a later field move is had (maps: earliest leg).
+LATE_STATICS = {"SeafoamIslands_B4F": 4}  # Articuno's ledge needs Rock Climb (Johto's 8th badge)
 LEGS = {1: "1 Hoenn", 2: "2 Kanto", 3: "3 Johto", 4: "4 Kanto return", 5: "5 Hoenn return", 6: "after the credits"}
 # HAND: Hoenn maps shut during legs 1-4 (route.md: eastern Hoenn, Dive) and after the Hoenn league.
 LEG_HOENN_EAST = re.compile(
@@ -202,13 +203,17 @@ class Maps:
     def leg(self, mid):
         folder = self.name[mid]
         for mod, prefix in ((kanto_levels, "gMapGroup_Kanto"), (johto_levels, "gMapGroup_Johto")):
-            if not self.group[folder].startswith(prefix):
+            sevii = mod is kanto_levels and self.group[folder].startswith("gMapGroup_Sevii")
+            if not (self.group[folder].startswith(prefix) or sevii):
                 continue  # Hoenn's Safari Zone shares names with Kanto's level patterns
             try:
                 stage = mod.stage_of(folder)
             except KeyError:
                 continue
             if mod is kanto_levels:
+                # Islands 1-3 are the trip after Blaine; 4-7 (and the Ruby Path) come after Indigo (ditto_seagallop.inc)
+                if stage == "sevii_4567":
+                    return 4
                 return 4 if stage in ("return_road", "viridian_gym", "indigo", "cerulean_cave") else 2
             return 6 if stage == "postgame" else 3
         if LEG_POST.search(folder):
@@ -323,13 +328,16 @@ class Data:
             for label, x in lines:
                 cmd, _, rest = x.partition(" ")
                 args = [a.strip() for a in rest.split(",")]
-                if cmd == "setwildbattle":
+                if cmd in ("setwildbattle", "seteventmon"):
                     for sp in resolve(args[0]):
                         # the ghost Marowak is never catchable (src/ditto_ghost.c)
                         if sp == "MAROWAK" and "PokemonTower" in folder:
                             continue
                         if once("static", sp):
                             self.add(sp, "static battle", mid, args[1])
+                            if folder in LATE_STATICS:
+                                src = self.sources[-1]
+                                src.leg = max(src.leg, LATE_STATICS[folder])
                 elif cmd == "givemon":
                     species = resolve(args[0])
                     rep = folder in REPEATABLE_GIFT_MAPS
@@ -351,7 +359,11 @@ class Data:
                         self.add(sp, "starter", mid, "5", choice="Hoenn starter")
                 elif cmd == "special" and args[0] == "InitRoamer" and once("roam"):
                     for sp in roamers:
-                        self.add(sp, "roamer (colour chosen)", mid, "40", choice="Latias or Latios")
+                        self.add(sp, "roamer (colour chosen)", mid, "90", choice="Latias or Latios")
+                    if "MAP_SOUTHERN_ISLAND" in read("data/scripts/ditto_mythicals.inc"):
+                        # whichever one roams, the lookout on Route 115 leads to the other
+                        for sp in roamers:
+                            self.add(sp, "static battle (the one that does not roam)", "MAP_ROUTE115", "90")
                 elif cmd == "special" and args[0] == "GiveEggFromDaycare":
                     leg = self.maps.leg(mid)
                     self.daycare_leg = min(leg, self.daycare_leg or leg)
@@ -688,8 +700,6 @@ def markdown(r):
     print("# Pokédex coverage\n")
     print("Generated by `tools/ditto/check_dex.py --markdown` from commit %s. Re-run it after merging content; "
           "do not edit by hand.\n" % commit())
-    print("Branches not merged into that commit (Johto areas 2, 3b, 4, 7, 8, 9a, the Sevii Islands, the Kanto "
-          "return) are not counted.\n")
     print("Limits: map reachability is warps and connections only (no roadblocks, flags, badges or HMs), "
           "story legs are approximate, and a script is assumed to run if its map is reached.\n")
     print("| Result | Species |\n|---|---|")
@@ -747,19 +757,28 @@ def self_check(r):
     check("Ditto obtainable", st["DITTO"] == "obtainable")
     check("Lapras gift in Silph Co 7F", has("LAPRAS", "gift", "SilphCo_7F"))
     check("Sudowoodo static", any(s.species == "SUDOWOODO" and s.kind == "static battle" for s in r.d.sources))
-    check("Hoenn starters are a choice", all(s.choice for s in r.d.sources if s.kind == "starter") and st["TREECKO"] != "obtainable")
-    check("Treecko decided", st["TREECKO"] == "decided")
+    check("Hoenn's first starter is a choice", all(s.choice for s in r.d.sources if s.kind == "starter"))
+    check("all nine starters obtainable", all(st[x] == "obtainable" for x in ("BULBASAUR", "CHARMANDER", "SQUIRTLE",
+          "CHIKORITA", "CYNDAQUIL", "TOTODILE", "TREECKO", "TORCHIC", "MUDKIP")))
     check("Dome/Helix from Mt Moon is a choice", st["OMANYTE"] == "decided" and st["KABUTO"] == "decided")
     check("Aerodactyl from Old Amber", st["AERODACTYL"] == "obtainable")
-    check("Alakazam needs a link trade today", st["ALAKAZAM"] == "decided" and "ALAKAZAM" not in r.all.best)
+    check("Alakazam evolves by level", st["ALAKAZAM"] == "obtainable")
     check("Abra obtainable", st["ABRA"] == "obtainable")
-    check("Steelix decided", st["STEELIX"] == "decided")
+    check("Steelix from a Metal Coat", st["STEELIX"] == "obtainable")
     check("Mew not built", st["MEW"] == "decided" and "MEW" not in r.all.best)
     check("Jirachi not built", "JIRACHI" not in r.all.best)
-    check("Lugia: Navel Rock excluded", "LUGIA" not in r.all.best and st["LUGIA"] == "decided")
+    check("Lugia in the Whirl Islands, not from Navel Rock", has("LUGIA", "static", "WhirlIslandLugiaChamber")
+          and not has("LUGIA", "static", "NavelRock_Bottom"))
+    for sp, mapname in (("MEWTWO", "CeruleanCave_B1F"), ("ZAPDOS", "PowerPlant"), ("MOLTRES", "MtEmber_Summit"),
+                        ("ARTICUNO", "SeafoamIslands_B4F")):
+        check(sp + " static", has(sp, "static", mapname))
+    check("Articuno waits for Rock Climb", r.free.best["ARTICUNO"][0] == 4)
+    check("Mt. Ember is the first Sevii trip", r.d.maps.leg("MAP_MT_EMBER_SUMMIT") == 2)
+    check("Islands 4-7 are the Kanto return", r.d.maps.leg("MAP_FIVE_ISLAND_LOST_CAVE_ROOM1") == 4)
+    check("Murkrow in the Lost Cave", has("MURKROW", "wild", "FiveIsland_LostCave_Room1"))
     check("Regirock static", st["REGIROCK"] == "obtainable")
     check("Kyogre and Rayquaza static", st["KYOGRE"] == st["RAYQUAZA"] == "obtainable")
-    check("Latias only through the colour choice", "LATIAS" in r.all.best and st["LATIAS"] != "obtainable")
+    check("both Lati obtainable", st["LATIAS"] == st["LATIOS"] == "obtainable")
     check("Route tester gives nothing", not any(s.mid == "MAP_LITTLEROOT_TOWN" and s.kind == "gift" for s in r.d.sources))
     check("Ghost Marowak is not a source", not any(s.species == "MAROWAK" and s.kind == "static battle" for s in r.d.sources))
     check("Pichu from breeding or Odd Egg", "PICHU" in r.all.best)
@@ -767,7 +786,7 @@ def self_check(r):
     check("Arcanine obtainable", st["ARCANINE"] == "obtainable")
     check("Kyogre's sea cave reached", "MAP_UNDERWATER_MARINE_CAVE" in r.d.maps.reach)
     check("Hoenn's Safari Zone is not Kanto's", r.d.maps.leg("MAP_SAFARI_ZONE_NORTHEAST") == 6)
-    check("Surskit, Roselia, Meditite have no source", all(st[x] == "missing" for x in ("SURSKIT", "ROSELIA", "MEDITITE")))
+    check("Surskit, Roselia, Meditite have wild spots", all(st[x] == "obtainable" for x in ("SURSKIT", "ROSELIA", "MEDITITE")))
     check("Day-Care works", r.d.daycare_leg == 1)
     for f in fails:
         print("FAIL:", f)
