@@ -88,6 +88,9 @@ One row per task. "First pass" means merged without the lead changing the worker
 | TE | Sonnet, low | S2 | Trade evolutions without trading | 34 | n/m | yes | none | merged; measured the side effect on wild tables instead of deciding it |
 | LC | Sonnet, low | S3 | Badge level cap | 32 | n/m | yes | contest exemption and two Johto badge texts added at the merge; its tool did not know the hand-made party file | merged |
 | HE | Sonnet, low | S4 | Chained Hoenn playthrough, truck to credits | 298 | 194k tokens | yes | none so far; warps past gym puzzles and late travel, said so | on merge15 |
+| BC | Sonnet, low | S4 | Bag sorting, overflow to the PC, 16-box study | 59 | 285k tokens | yes | an older contest test expected the old rule | merged |
+| MT | Sonnet, low | S4 | Move sources, TM Nightmare, one shop per TM | 56 | 267k tokens | yes | missed one hardcoded save offset in a test it did not run | merged |
+| A3b | Sonnet, low | S4 | Sasha's answers, levels, Red, Articuno's ledge | 184 | 236k tokens | yes | empty column in the level report | on merge15 |
 | SV2 | Sonnet, low | S4 | Sevii 1–3: ferry, quest, Moltres, Sevii map and Fly | 98 | n/m | yes | menu numbers clashed with Johto's at the merge | merged; found why map scripts sometimes did not rebuild; raised the Waterfall lock-in |
 | SV3 | Sonnet, low | S4 | Sevii 4–7: Lorelei, warehouse, sapphire, Tanoby, Unown letters | 119 | n/m | yes | one of SV2's tests met its rival scene | merged; both together 308/308 |
 | KR | Sonnet, low | S5 | Kanto return: Giovanni's gym, Route 23, Victory Road, Indigo, Articuno, Mewtwo | 144 | n/m | yes | none | merged; its league test took 25 minutes and is being split |
