@@ -252,5 +252,7 @@ u16 DittoIncubatorTakeOut(void)
 const u32 gDittoTestRoute5StepsOffset = offsetof(struct SaveBlock1, route5Daycare.steps);
 const u32 gDittoTestIncubatorOffset = offsetof(struct SaveBlock1, incubator);
 const u32 gDittoTestDaycareOffset = offsetof(struct SaveBlock1, daycare);
+const u32 gDittoTestTowerOffset = offsetof(struct SaveBlock1, dittoTower);
+const u32 gDittoTestBerryTreesOffset = offsetof(struct SaveBlock1, berryTrees);
 const u32 gDittoTestStepCounterOffset = offsetof(struct SaveBlock1, daycare.stepCounter);
 #endif
