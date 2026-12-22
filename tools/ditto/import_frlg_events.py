@@ -132,10 +132,11 @@ VAR_GFX_DEFAULTS = {
     # and his place, as FireRed's does, so he keeps the var sprite.
     ("ViridianCity", "OBJ_EVENT_GFX_VAR_0"): "OBJ_EVENT_GFX_VAR_0",
     # Sevii: the Deoxys triangle's sprite, and stand-ins for objects whose sprites FireRed
-    # sets from Trainer Tower and Battle-e data this game does not have.
+    # sets from Battle-e data this game does not have.
     ("Kanto_BirthIsland_Exterior", "OBJ_EVENT_GFX_VAR_0"): "OBJ_EVENT_GFX_KANTO_DEOXYS_N",
     ("SevenIsland_House_Room2", "OBJ_EVENT_GFX_VAR_0"): "OBJ_EVENT_GFX_KANTO_OLD_MAN_1",
-    **{(f"TrainerTower_{n}F", f"OBJ_EVENT_GFX_VAR_{i}"): "OBJ_EVENT_GFX_KANTO_COOLTRAINER_M"
+    # Trainer Tower's trainers: the floor's script sets their sprites (src/ditto_trainer_tower.c).
+    **{(f"TrainerTower_{n}F", f"OBJ_EVENT_GFX_VAR_{i}"): f"OBJ_EVENT_GFX_VAR_{i}"
        for n in range(1, 9) for i in range(4)},
 }
 

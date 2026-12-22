@@ -1080,6 +1080,7 @@ Common_EventScript_LegendaryFlewAway::
 	.include "data/scripts/test_signpost.inc"
 	.include "data/scripts/ditto_railway.inc"
 	.include "data/scripts/ditto_test_hooks.inc"
+	.include "data/scripts/ditto_trainer_tower.inc"
 	.include "data/text/frontier_brain.inc"
 	.include "data/text/save.inc"
 	.include "data/text/birch_speech.inc"

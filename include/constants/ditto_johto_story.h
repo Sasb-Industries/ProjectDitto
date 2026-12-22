@@ -403,6 +403,12 @@
 // ---- Story pieces of 2026-12-22 (flags 524-) ----
 #define FLAG_DITTO_BEAT_RIVAL_VICTORY_ROAD       JOHTO_STORY_FLAG(524) // the Hoenn rival's last battle
 
+// ---- Trainer Tower (flags 525-539): each challenge's prize is given once, as in FireRed ----
+#define FLAG_DITTO_TOWER_PRIZE_SINGLE            JOHTO_STORY_FLAG(525)
+#define FLAG_DITTO_TOWER_PRIZE_DOUBLE            JOHTO_STORY_FLAG(526)
+#define FLAG_DITTO_TOWER_PRIZE_KNOCKOUT          JOHTO_STORY_FLAG(527)
+#define FLAG_DITTO_TOWER_PRIZE_MIXED             JOHTO_STORY_FLAG(528)
+
 // ---- Postgame: Mt. Silver and Red (flags 425-440; none used) ----
 // Sasha's answers of 2026-12-21 use 426 of this range (the Kanto story block is full).
 #define FLAG_DITTO_SECOND_FOSSIL        JOHTO_STORY_FLAG(426) // Pewter's scientist gave the other Mt. Moon fossil

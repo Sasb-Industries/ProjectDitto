@@ -624,3 +624,4 @@ gSpecials::
 	def_special DittoCanSleep @ Project Ditto: beds
 	def_special DittoSleep
 	def_special DittoMakeEnemyMonPerfectLapras
+	def_special DittoTrainerTower @ Project Ditto: FireRed's Trainer Tower (VAR_0x8004 picks)
