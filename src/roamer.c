@@ -8,6 +8,9 @@
 // hard-coded to only ever be in map group 0
 #define ROAMER_MAP_GROUP 0
 
+// Project Ditto: the Hoenn league is at 82-90 (docs/ditto/route.md), and the Lati roam after it.
+#define DITTO_ROAMER_LEVEL 90
+
 enum
 {
     MAP_GRP, // map group
@@ -88,8 +91,8 @@ static void CreateInitialRoamerMon(bool16 createLatios)
     else
         ROAMER->species = SPECIES_LATIOS;
 
-    CreateMon(&gEnemyParty[0], ROAMER->species, 40, USE_RANDOM_IVS, FALSE, 0, OT_ID_PLAYER_ID, 0);
-    ROAMER->level = 40;
+    CreateMon(&gEnemyParty[0], ROAMER->species, DITTO_ROAMER_LEVEL, USE_RANDOM_IVS, FALSE, 0, OT_ID_PLAYER_ID, 0);
+    ROAMER->level = DITTO_ROAMER_LEVEL;
     ROAMER->status = 0;
     ROAMER->active = TRUE;
     ROAMER->ivs = GetMonData(&gEnemyParty[0], MON_DATA_IVS);
@@ -232,6 +235,14 @@ void UpdateRoamerHPStatus(struct Pokemon *mon)
     ROAMER->status = GetMonData(mon, MON_DATA_STATUS);
 
     RoamerMoveToOtherLocationSet();
+}
+
+// Project Ditto: full HP and no status after a knock-out.
+void RestoreRoamer(void)
+{
+    CreateRoamerMonInstance();
+    ROAMER->hp = GetMonData(&gEnemyParty[0], MON_DATA_MAX_HP);
+    ROAMER->status = 0;
 }
 
 void SetRoamerInactive(void)

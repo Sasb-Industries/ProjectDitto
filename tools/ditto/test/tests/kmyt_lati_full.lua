@@ -1,0 +1,15 @@
+-- The second Lati with a full party: it goes to the PC and is gone from the island.
+test(function()
+    kmytReady()
+    giveitem(C.ITEM_MASTER_BALL)
+    kmytCaughtRoamer()
+    givemon(C.SPECIES_LATIOS, 90, C.MOVE_PSYCHIC)
+    for _ = 1, 4 do givemon(C.SPECIES_WURMPLE, 5, C.MOVE_TACKLE) end
+    kmytLookout(true)
+    kmytToLati()
+    ja9Catch()
+    expect(kmytToField(), "back in the field")
+    expect(emu:read8(SYM.gPlayerPartyCount) == 6 and not kmytPartyHas(C.SPECIES_LATIAS), "party still six, LATIAS went to the PC")
+    expect(flag(C.FLAG_CAUGHT_LATIAS_OR_LATIOS), "caught")
+    shot("kmyt_full_party")
+end)

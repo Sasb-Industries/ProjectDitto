@@ -1,0 +1,63 @@
+{
+  "id": "MAP_SEVEN_ISLAND_BIRTH_SEA",
+  "name": "SevenIsland_BirthSea",
+  "layout": "LAYOUT_SEVEN_ISLAND_BIRTH_SEA",
+  "music": "MUS_RG_SEVII_ROUTE",
+  "region_map_section": "MAPSEC_SEVEN_ISLAND",
+  "requires_flash": false,
+  "weather": "WEATHER_SUNNY",
+  "map_type": "MAP_TYPE_ROUTE",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": false,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_SEVEN_ISLAND_TRAINER_TOWER",
+      "offset": 0,
+      "direction": "left"
+    }
+  ],
+  "object_events": [],
+  "warp_events": [],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 1,
+      "y": 18,
+      "elevation": 0,
+      "var": "VAR_TEMP_1",
+      "var_value": "0",
+      "script": "SevenIsland_BirthSea_EventScript_Swell"
+    },
+    {
+      "type": "trigger",
+      "x": 1,
+      "y": 19,
+      "elevation": 0,
+      "var": "VAR_TEMP_1",
+      "var_value": "0",
+      "script": "SevenIsland_BirthSea_EventScript_Swell"
+    },
+    {
+      "type": "trigger",
+      "x": 38,
+      "y": 18,
+      "elevation": 0,
+      "var": "VAR_TEMP_1",
+      "var_value": "0",
+      "script": "SevenIsland_BirthSea_EventScript_Ashore"
+    },
+    {
+      "type": "trigger",
+      "x": 38,
+      "y": 19,
+      "elevation": 0,
+      "var": "VAR_TEMP_1",
+      "var_value": "0",
+      "script": "SevenIsland_BirthSea_EventScript_Ashore"
+    }
+  ],
+  "bg_events": []
+}

@@ -16,7 +16,7 @@
   "object_events": [
     {
       "local_id": "LOCALID_KANTO_BIRTH_ISLAND_EXTERIOR_ROCK",
-      "graphics_id": "OBJ_EVENT_GFX_KANTO_METEORITE",
+      "graphics_id": "OBJ_EVENT_GFX_DEOXYS_TRIANGLE",
       "x": 15,
       "y": 12,
       "elevation": 3,
