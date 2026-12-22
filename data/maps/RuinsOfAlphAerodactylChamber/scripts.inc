@@ -65,6 +65,7 @@ RuinsOfAlphAerodactylChamber_Puzzle::
 	waitstate
 	goto_if_eq VAR_RESULT, FALSE, RuinsOfAlphAerodactylChamber_PuzzleGivenUp
 	setflag FLAG_JOHTO_A2_SOLVED_AERODACTYL_PUZZLE
+	call RuinsOfAlph_CheckAllPuzzles
 	setflag FLAG_JOHTO_HIDE_RUINS_OF_ALPH_INNER_CHAMBER_TOURISTS
 	delay 20
 	playse SE_M_ROCK_THROW

@@ -33,6 +33,23 @@ RuinsOfAlphInnerChamber_StrangePresenceScript::
 	releaseall
 	end
 
+@ Project Ditto (Sasha, 2026-12-21): the fourth puzzle brings out the "!" and "?" UNOWN. Called by each chamber
+@ as its puzzle is solved.
+RuinsOfAlph_CheckAllPuzzles::
+	goto_if_unset FLAG_JOHTO_A2_SOLVED_KABUTO_PUZZLE, RuinsOfAlph_CheckAllPuzzles_No
+	goto_if_unset FLAG_JOHTO_A2_SOLVED_OMANYTE_PUZZLE, RuinsOfAlph_CheckAllPuzzles_No
+	goto_if_unset FLAG_JOHTO_A2_SOLVED_AERODACTYL_PUZZLE, RuinsOfAlph_CheckAllPuzzles_No
+	goto_if_unset FLAG_JOHTO_A2_SOLVED_HO_OH_PUZZLE, RuinsOfAlph_CheckAllPuzzles_No
+	msgbox RuinsOfAlph_Text_AllPuzzlesSolved, MSGBOX_DEFAULT
+	closemessage
+RuinsOfAlph_CheckAllPuzzles_No::
+	return
+
+@ Project Ditto: NEW LINE for Sasha's review
+RuinsOfAlph_Text_AllPuzzlesSolved:
+	.string "Two new kinds of UNOWN are stirring\n"
+	.string "in the RUINS!$"
+
 RuinsOfAlphInnerChamber_Text_RuinsOfAlphStrangePresenceText:
 	.string "There is a strange presence here…$"
 
