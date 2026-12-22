@@ -1,3 +1,58 @@
+@ Project Ditto: SAILOR STANLY, asleep in an empty cabin (Crystal heals the party after the battle).
+FastShipCabins_NNW_NNE_NE_FastShipLazySailorScript::
+	lock
+	playbgm MUS_GSC_HIKER_ENCOUNTER, FALSE
+	faceplayer
+	msgbox FastShipLazySailor_Text_SailorStanlySeenText
+	closemessage
+	trainerbattle_no_intro TRAINER_JOHTO_SAILOR_STANLY, FastShipLazySailor_Text_SailorStanlyBeatenText
+	special HealPlayerParty
+	msgbox FastShipLazySailor_Text_SailorStanlyAfterBattleText
+	closemessage
+	setflag FLAG_JOHTO_SHIP_LAZY_SAILOR
+	goto_if_eq VAR_FACING, DIR_EAST, FastShipLazySailor_EventScript_LeaveAround
+	applymovement LOCALID_SHIP_LAZY_SAILOR, FastShipLazySailor_Movement_Leave
+	goto FastShipLazySailor_EventScript_Gone
+
+FastShipLazySailor_EventScript_LeaveAround::
+	applymovement LOCALID_SHIP_LAZY_SAILOR, FastShipLazySailor_Movement_LeaveAround
+FastShipLazySailor_EventScript_Gone::
+	waitmovement 0
+	playse SE_EXIT
+	removeobject LOCALID_SHIP_LAZY_SAILOR
+	release
+	end
+
+FastShipLazySailor_Movement_Leave:
+	walk_left
+	walk_left
+	walk_up
+	walk_up
+	step_end
+
+FastShipLazySailor_Movement_LeaveAround:
+	walk_down
+	walk_left
+	walk_left
+	walk_up
+	walk_up
+	walk_up
+	step_end
+
+FastShipLazySailor_Text_SailorStanlySeenText:
+	.string "Yeah, I'm a sailor, all right.\p"
+	.string "I wasn't goofing off!\p"
+	.string "This cabin was vacant, so I just took a\n"
+	.string "quick nap!\p"
+	.string "Ah, forget it! Let's battle!$"
+
+FastShipLazySailor_Text_SailorStanlyBeatenText:
+	.string "Sorry! It's all my fault!$"
+
+FastShipLazySailor_Text_SailorStanlyAfterBattleText:
+	.string "Being a sailor, I have to do physical\n"
+	.string "labor. It's exhausting!$"
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for FastShipCabins_NNW_NNE_NE, translated by tools/ditto/import_crystal_events.py.
 
@@ -22,11 +77,6 @@ FastShipCabins_NNW_NNE_NE_TrainerPokemaniacEthan::
 FastShipCabins_NNW_NNE_NE_TrainerHikerNoland::
 	trainerbattle_single TRAINER_JOHTO_HIKER_NOLAND, FastShipCabins_NNW_NNE_NE_HikerNolandSeenText, FastShipCabins_NNW_NNE_NE_HikerNolandBeatenText
 	msgbox FastShipCabins_NNW_NNE_NE_HikerNolandAfterBattleText, MSGBOX_AUTOCLOSE
-	end
-
-@ Project Ditto placeholder: needs hand script (static encounter: startbattle; Crystal FastShipLazySailorScript)
-FastShipCabins_NNW_NNE_NE_FastShipLazySailorScript::
-	msgbox FastShipCabins_NNW_NNE_NE_SailorStanlySeenText_Placeholder, MSGBOX_NPC
 	end
 
 FastShipCabins_NNW_NNE_NE_TrainerGentlemanEdward::
@@ -82,9 +132,6 @@ FastShipCabins_NNW_NNE_NE_HikerNolandBeatenText:
 FastShipCabins_NNW_NNE_NE_HikerNolandAfterBattleText:
 	.string "I wonder if there are any mountains\n"
 	.string "worth climbing in KANTO?$"
-
-FastShipCabins_NNW_NNE_NE_SailorStanlySeenText_Placeholder:
-	.string "Yeah, I'm a sailor, all right.$"
 
 FastShipCabins_NNW_NNE_NE_GentlemanEdwardSeenText:
 	.string "Oh, no. I've lost something that's very\n"

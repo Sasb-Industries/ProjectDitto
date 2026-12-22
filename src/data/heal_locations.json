@@ -323,6 +323,12 @@
       "map": "MAP_SIX_ISLAND",
       "x": 11,
       "y": 12
+    },
+    {
+      "id": "HEAL_LOCATION_DITTO_FAST_SHIP",
+      "map": "MAP_FAST_SHIP_CABINS_SW_SSW_NW",
+      "x": 6,
+      "y": 2
     }
   ]
 }

@@ -1,3 +1,102 @@
+@ Project Ditto: hand-scripted from Crystal. One of the two sailors slides over to block the way to the
+@ CAPTAIN's cabin until SAILOR STANLY has been found.
+FastShipB1F_EventScript_BlocksLeft::
+	lockall
+	goto_if_set FLAG_JOHTO_SHIP_LAZY_SAILOR, FastShipB1F_EventScript_BlockDone
+	goto_if_set FLAG_JOHTO_HIDE_FAST_SHIP_B1F_SAILOR_RIGHT, FastShipB1F_EventScript_BlockDone
+	applymovement LOCALID_SHIP_SAILOR_RIGHT, FastShipB1F_Movement_SlideLeft
+	waitmovement 0
+	setobjectxyperm LOCALID_SHIP_SAILOR_LEFT, 30, 6
+	removeobject LOCALID_SHIP_SAILOR_RIGHT
+	addobject LOCALID_SHIP_SAILOR_LEFT
+	releaseall
+	end
+
+FastShipB1F_EventScript_BlocksRight::
+	lockall
+	goto_if_set FLAG_JOHTO_SHIP_LAZY_SAILOR, FastShipB1F_EventScript_BlockDone
+	goto_if_set FLAG_JOHTO_HIDE_FAST_SHIP_B1F_SAILOR_LEFT, FastShipB1F_EventScript_BlockDone
+	applymovement LOCALID_SHIP_SAILOR_LEFT, FastShipB1F_Movement_SlideRight
+	waitmovement 0
+	setobjectxyperm LOCALID_SHIP_SAILOR_RIGHT, 31, 6
+	removeobject LOCALID_SHIP_SAILOR_LEFT
+	addobject LOCALID_SHIP_SAILOR_RIGHT
+	releaseall
+	end
+
+FastShipB1F_EventScript_BlockDone::
+	releaseall
+	end
+
+FastShipB1F_Movement_SlideLeft:
+	lock_facing_direction
+	walk_fast_left
+	unlock_facing_direction
+	face_down
+	step_end
+
+FastShipB1F_Movement_SlideRight:
+	lock_facing_direction
+	walk_fast_right
+	unlock_facing_direction
+	face_down
+	step_end
+
+FastShipB1F_SailorScript::
+	lock
+	faceplayer
+	goto_if_set FLAG_JOHTO_SHIP_FIRST_TIME, FastShipB1F_EventScript_Directions
+	goto_if_set FLAG_JOHTO_SHIP_LAZY_SAILOR, FastShipB1F_EventScript_Thanks
+	goto_if_set FLAG_JOHTO_SHIP_INFORMED_LAZY_SAILOR, FastShipB1F_EventScript_Refused
+	msgbox FastShipB1F_Text_FastShipB1FOnDutySailorText
+	setflag FLAG_JOHTO_SHIP_INFORMED_LAZY_SAILOR
+	clearflag FLAG_JOHTO_HIDE_FAST_SHIP_CABINS_NNW_NNE_NE_SAILOR
+	release
+	end
+
+FastShipB1F_EventScript_Refused::
+	msgbox FastShipB1F_Text_FastShipB1FOnDutySailorRefusedText
+	release
+	end
+
+FastShipB1F_EventScript_Thanks::
+	msgbox FastShipB1F_Text_FastShipB1FOnDutySailorThanksText
+	goto_if_set FLAG_JOHTO_SHIP_FOUND_GIRL, FastShipB1F_EventScript_Release
+	msgbox FastShipB1F_Text_FastShipB1FOnDutySailorSawLittleGirlText
+FastShipB1F_EventScript_Release::
+	release
+	end
+
+FastShipB1F_EventScript_Directions::
+	msgbox FastShipB1F_Text_FastShipB1FOnDutySailorDirectionsText
+	release
+	end
+
+FastShipB1F_Text_FastShipB1FOnDutySailorText:
+	.string "Hey, kid. Could I get you to look for my\n"
+	.string "buddy?\p"
+	.string "He's goofing off somewhere, that lazy\n"
+	.string "bum!\p"
+	.string "I want to go find him, but I'm on duty\n"
+	.string "right now.$"
+
+FastShipB1F_Text_FastShipB1FOnDutySailorRefusedText:
+	.string "Oh, gee…\p"
+	.string "The CAPTAIN will be furious…$"
+
+FastShipB1F_Text_FastShipB1FOnDutySailorThanksText:
+	.string "Thanks, kid! I chewed him out good so\n"
+	.string "he'll quit slacking off!$"
+
+FastShipB1F_Text_FastShipB1FOnDutySailorSawLittleGirlText:
+	.string "A little girl?\p"
+	.string "I may have seen her go by here.$"
+
+FastShipB1F_Text_FastShipB1FOnDutySailorDirectionsText:
+	.string "The dining room is up ahead.\p"
+	.string "The stairs at the end lead to the\n"
+	.string "CAPTAIN's cabin.$"
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for FastShipB1F, translated by tools/ditto/import_crystal_events.py.
 @ Crystal scene script not ported (story state): FastShipB1FNoop1Scene, SCENE_FASTSHIPB1F_SAILOR_BLOCKS
@@ -7,11 +106,6 @@
 
 FastShipB1F_MapScripts::
 	.byte 0
-
-@ Project Ditto placeholder: needs hand script (sets story state: setevent; Crystal FastShipB1FSailorScript)
-FastShipB1F_SailorScript::
-	msgbox FastShipB1F_OnDutySailorText_Placeholder, MSGBOX_NPC
-	end
 
 FastShipB1F_TrainerSailorJeff::
 	trainerbattle_single TRAINER_JOHTO_SAILOR_JEFF, FastShipB1F_SailorJeffSeenText, FastShipB1F_SailorJeffBeatenText
@@ -65,10 +159,6 @@ FastShipB1F_TrainerSchoolboyRicky::
 
 FastShipB1F_Trashcan::
 	goto DittoJohto_EventScript_TrashCan
-
-FastShipB1F_OnDutySailorText_Placeholder:
-	.string "Hey, kid. Could I get you to look for my\n"
-	.string "buddy?$"
 
 FastShipB1F_SailorJeffSeenText:
 	.string "Nothing beats a battle when I'm on my\n"
