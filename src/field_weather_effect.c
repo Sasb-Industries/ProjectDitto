@@ -789,6 +789,9 @@ void Snow_InitAll(void)
 
 void Snow_Main(void)
 {
+    // Project Ditto: Emerald never advances this, so a flake that left the screen never came back.
+    gWeatherPtr->snowflakeTimer++;
+
     if (gWeatherPtr->initStep == 0 && !UpdateVisibleSnowflakeSprites())
     {
         gWeatherPtr->weatherGfxLoaded = TRUE;
@@ -940,7 +943,6 @@ static void InitSnowflakeSpriteMovement(struct Sprite *sprite)
 
 static void WaitSnowflakeSprite(struct Sprite *sprite)
 {
-    // Timer is never incremented
     if (gWeatherPtr->snowflakeTimer > 18)
     {
         sprite->invisible = FALSE;

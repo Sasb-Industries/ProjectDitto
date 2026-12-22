@@ -110,6 +110,18 @@ EXTRA_WARPS["SaffronCity"] = [
 ]
 
 
+# Overworld weather (decided 2026-12-21). Rain, sandstorm and snow carry into battle
+# (snow starts hail); ash does not.
+MAP_WEATHER = {
+    "LakeOfRage": "WEATHER_RAIN",
+    "Route33": "WEATHER_RAIN",
+    "SevenIsland_SevaultCanyon": "WEATHER_SANDSTORM",
+    "SilverCaveOutside": "WEATHER_SNOW",
+    "FourIsland_IcefallCave_Entrance": "WEATHER_SNOW",
+    "MtEmber_Exterior": "WEATHER_VOLCANIC_ASH",
+}
+
+
 def patch_layout(name, cells, width):
     """Apply LAYOUT_PATCHES[name] to a layout's list of map.bin values, in place."""
     height = len(cells) // width

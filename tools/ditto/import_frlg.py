@@ -619,7 +619,7 @@ def main():
             "id": map_id[mid], "name": map_name[mid], "layout": layout_id[m["layout"]],
             "music": music, "region_map_section": m["region_map_section"],
             "requires_flash": m["requires_flash"],
-            "weather": m["weather"], "map_type": m["map_type"],
+            "weather": map_overrides.MAP_WEATHER.get(map_name[mid], m["weather"]), "map_type": m["map_type"],
             "allow_cycling": m["allow_cycling"], "allow_escaping": m["allow_escaping"],
             "allow_running": m["allow_running"], "show_map_name": m["show_map_name"],
             "battle_scene": m["battle_scene"] if m["battle_scene"] in BATTLE_SCENES else "MAP_BATTLE_SCENE_NORMAL",
