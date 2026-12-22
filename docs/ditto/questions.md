@@ -22,5 +22,6 @@ The 28 questions listed on 2026-12-21 are answered; the answers are in design.md
 45. Birch's last starter is level 5, like the first, though it comes after the Hoenn League. Pick: keep level 5. (His old reward for a full Hoenn Pokédex, a Johto starter, is gone, because Johto gives all three now.)
 46. Where does the Mt. Moon fossil you did not take come from? Pick: the scientist in Pewter's museum gives it after Indigo.
 47. Kanto in Emerald's tiles, trial pictures (branch `retile`, `docs/ditto/overview/retile_trial_*.png`: Pallet, Viridian, Route 1). (a) Should Kanto's buildings become Emerald's own buildings, as in the trial, or keep their Kanto shapes redrawn in Emerald's colours? Pick: keep Kanto's shapes for the houses, lab and gyms, Emerald's for Center and Mart. (b) Keep Pallet's two-tone lawn? Pick: yes. (c) Cliffs as Emerald's own? Pick: yes, more handwork. (d) Emerald's darker water? Pick: yes.
+48. Mewtwo's cave opens after Indigo, Sevii 1–3 and Articuno. In FireRed it opens only after Celio's Ruby and Sapphire (Islands 4–7). Pick: keep it as it is.
 
 **To read, not a yes or no:** every new line of dialogue is marked `NEW LINE for Sasha's review` in the map scripts and item descriptions.
