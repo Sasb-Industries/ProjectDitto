@@ -1,4 +1,4 @@
-@ Project Ditto: one shop sells each TM (design.md, "TMs"): PSYCHIC is sold here.
+@ Project Ditto: one shop sells each TM (design.md, "TMs"): PSYCHIC and DETECT are sold here.
 SaffronCity_Mart_EventScript_Clerk::
 	lock
 	faceplayer
@@ -18,6 +18,7 @@ SaffronCity_Mart_DittoItems:
 	.2byte ITEM_ESCAPE_ROPE
 	.2byte ITEM_MAX_REPEL
 	.2byte ITEM_TM29
+	.2byte ITEM_TM61
 	pokemartlistend
 
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)

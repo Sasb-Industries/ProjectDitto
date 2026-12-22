@@ -165,18 +165,24 @@ ViridianCity_Text_GoShoppingInPewterOccasionally:
 ViridianCity_EventScript_DreamEaterTutor::
 	lock
 	faceplayer
-	goto_if_set FLAG_KANTO_TUTOR_DREAM_EATER, ViridianCity_EventScript_DreamEaterTutor_Taught
+	setvar VAR_0x8005, TUTOR_MOVE_DREAM_EATER
+	specialvar VAR_RESULT, DittoTutorLessonsLeft
+	goto_if_eq VAR_RESULT, 0, ViridianCity_EventScript_DreamEaterTutor_Taught
 	msgbox DittoKanto_Tutor_Text_DreamEaterTeach, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, ViridianCity_EventScript_DreamEaterTutor_Declined
-	call MoveTutor_EventScript_CanOnlyBeLearnedOnce
+	setvar VAR_0x8005, TUTOR_MOVE_DREAM_EATER
+	call MoveTutor_EventScript_ConfirmLesson
 	goto_if_eq VAR_RESULT, NO, ViridianCity_EventScript_DreamEaterTutor_Declined
 	msgbox DittoKanto_Tutor_Text_DreamEaterWhichMon, MSGBOX_DEFAULT
 	setvar VAR_0x8005, TUTOR_MOVE_DREAM_EATER
 	call MoveTutor_EventScript_OpenPartyMenu
 	goto_if_eq VAR_RESULT, 0, ViridianCity_EventScript_DreamEaterTutor_Declined
-	setflag FLAG_KANTO_TUTOR_DREAM_EATER
+	setvar VAR_0x8005, TUTOR_MOVE_DREAM_EATER
+	special DittoTutorCountLesson
 ViridianCity_EventScript_DreamEaterTutor_Taught::
 	msgbox DittoKanto_Tutor_Text_DreamEaterTaught, MSGBOX_DEFAULT
+	setvar VAR_0x8005, TUTOR_MOVE_DREAM_EATER
+	call MoveTutor_EventScript_SayIfSpent
 	release
 	end
 

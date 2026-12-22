@@ -1,30 +1,16 @@
-@ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
-@ Crystal's events for AzaleaMart, translated by tools/ditto/import_crystal_events.py.
-
-AzaleaMart_MapScripts::
-	.byte 0
-
-@ Crystal's stock also had FLOWER_MAIL, which this game does not have.
+@ Project Ditto: one shop sells each TM (design.md, "TMs").
 AzaleaMart_ClerkScript::
 	lock
 	faceplayer
 	message gText_HowMayIServeYou
 	waitmessage
-	pokemart AzaleaMart_Items_Azalea
+	pokemart AzaleaMart_DittoItems
 	msgbox gText_PleaseComeAgain, MSGBOX_DEFAULT
 	release
 	end
 
-AzaleaMart_CooltrainerMScript::
-	msgbox AzaleaMart_CooltrainerMText, MSGBOX_NPC
-	end
-
-AzaleaMart_BugCatcherScript::
-	msgbox AzaleaMart_BugCatcherText, MSGBOX_NPC
-	end
-
-AzaleaMart_Items_Azalea:
 	.align 2
+AzaleaMart_DittoItems:
 	.2byte ITEM_CHARCOAL
 	.2byte ITEM_POKE_BALL
 	.2byte ITEM_POTION
@@ -33,7 +19,23 @@ AzaleaMart_Items_Azalea:
 	.2byte ITEM_REPEL
 	.2byte ITEM_ANTIDOTE
 	.2byte ITEM_PARALYZE_HEAL
+	.2byte ITEM_TM19
+	.2byte ITEM_TM36
 	pokemartlistend
+
+@ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
+@ Crystal's events for AzaleaMart, translated by tools/ditto/import_crystal_events.py.
+
+AzaleaMart_MapScripts::
+	.byte 0
+
+AzaleaMart_CooltrainerMScript::
+	msgbox AzaleaMart_CooltrainerMText, MSGBOX_NPC
+	end
+
+AzaleaMart_BugCatcherScript::
+	msgbox AzaleaMart_BugCatcherText, MSGBOX_NPC
+	end
 
 AzaleaMart_CooltrainerMText:
 	.string "There's no GREAT BALL here. POKé BALLS\n"

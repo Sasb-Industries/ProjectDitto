@@ -25,7 +25,7 @@ function kansInParty() return (emu:read32(sym("gMain") + 4) & ~1) == (sym("CB2_U
 
 -- Route 5's Day-Care: SaveBlock1's last 84 bytes (the BoxPokemon, then its steps).
 -- The step count is the last word of SaveBlock1: when the build prints a new SaveBlock1 size, change it here.
-local SB1_SIZE = 14104
+local SB1_SIZE = 14120
 function kansDaycareSteps() return emu:read32(emu:read32(SYM.gSaveBlock1Ptr) + SB1_SIZE - 4) end
 function kansSetDaycareSteps(n) emu:write32(emu:read32(SYM.gSaveBlock1Ptr) + SB1_SIZE - 4, n) end
 

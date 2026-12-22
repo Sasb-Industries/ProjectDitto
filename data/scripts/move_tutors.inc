@@ -1,16 +1,20 @@
 SlateportCity_PokemonFanClub_EventScript_SwaggerTutor::
 	lock
 	faceplayer
-	goto_if_set FLAG_MOVE_TUTOR_TAUGHT_SWAGGER, MoveTutor_EventScript_SwaggerTaught
+	setvar VAR_0x8005, TUTOR_MOVE_SWAGGER
+	specialvar VAR_RESULT, DittoTutorLessonsLeft
+	goto_if_eq VAR_RESULT, 0, MoveTutor_EventScript_SwaggerTaught
 	msgbox MoveTutor_Text_SwaggerTeach, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, MoveTutor_EventScript_SwaggerDeclined
-	call MoveTutor_EventScript_CanOnlyBeLearnedOnce
+	setvar VAR_0x8005, TUTOR_MOVE_SWAGGER
+	call MoveTutor_EventScript_ConfirmLesson
 	goto_if_eq VAR_RESULT, NO, MoveTutor_EventScript_SwaggerDeclined
 	msgbox MoveTutor_Text_SwaggerWhichMon, MSGBOX_DEFAULT
 	setvar VAR_0x8005, TUTOR_MOVE_SWAGGER
 	call MoveTutor_EventScript_OpenPartyMenu
 	goto_if_eq VAR_RESULT, 0, MoveTutor_EventScript_SwaggerDeclined
-	setflag FLAG_MOVE_TUTOR_TAUGHT_SWAGGER
+	setvar VAR_0x8005, TUTOR_MOVE_SWAGGER
+	special DittoTutorCountLesson
 	goto MoveTutor_EventScript_SwaggerTaught
 	end
 
@@ -21,22 +25,28 @@ MoveTutor_EventScript_SwaggerDeclined::
 
 MoveTutor_EventScript_SwaggerTaught::
 	msgbox MoveTutor_Text_SwaggerTaught, MSGBOX_DEFAULT
+	setvar VAR_0x8005, TUTOR_MOVE_SWAGGER
+	call MoveTutor_EventScript_SayIfSpent
 	release
 	end
 
 MauvilleCity_EventScript_RolloutTutor::
 	lock
 	faceplayer
-	goto_if_set FLAG_MOVE_TUTOR_TAUGHT_ROLLOUT, MoveTutor_EventScript_RolloutTaught
+	setvar VAR_0x8005, TUTOR_MOVE_ROLLOUT
+	specialvar VAR_RESULT, DittoTutorLessonsLeft
+	goto_if_eq VAR_RESULT, 0, MoveTutor_EventScript_RolloutTaught
 	msgbox MoveTutor_Text_RolloutTeach, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, MoveTutor_EventScript_RolloutDeclined
-	call MoveTutor_EventScript_CanOnlyBeLearnedOnce
+	setvar VAR_0x8005, TUTOR_MOVE_ROLLOUT
+	call MoveTutor_EventScript_ConfirmLesson
 	goto_if_eq VAR_RESULT, NO, MoveTutor_EventScript_RolloutDeclined
 	msgbox MoveTutor_Text_RolloutWhichMon, MSGBOX_DEFAULT
 	setvar VAR_0x8005, TUTOR_MOVE_ROLLOUT
 	call MoveTutor_EventScript_OpenPartyMenu
 	goto_if_eq VAR_RESULT, 0, MoveTutor_EventScript_RolloutDeclined
-	setflag FLAG_MOVE_TUTOR_TAUGHT_ROLLOUT
+	setvar VAR_0x8005, TUTOR_MOVE_ROLLOUT
+	special DittoTutorCountLesson
 	goto MoveTutor_EventScript_RolloutTaught
 	end
 
@@ -47,22 +57,28 @@ MoveTutor_EventScript_RolloutDeclined::
 
 MoveTutor_EventScript_RolloutTaught::
 	msgbox MoveTutor_Text_RolloutTaught, MSGBOX_DEFAULT
+	setvar VAR_0x8005, TUTOR_MOVE_ROLLOUT
+	call MoveTutor_EventScript_SayIfSpent
 	release
 	end
 
 VerdanturfTown_PokemonCenter_1F_EventScript_FuryCutterTutor::
 	lock
 	faceplayer
-	goto_if_set FLAG_MOVE_TUTOR_TAUGHT_FURY_CUTTER, MoveTutor_EventScript_FuryCutterTaught
+	setvar VAR_0x8005, TUTOR_MOVE_FURY_CUTTER
+	specialvar VAR_RESULT, DittoTutorLessonsLeft
+	goto_if_eq VAR_RESULT, 0, MoveTutor_EventScript_FuryCutterTaught
 	msgbox MoveTutor_Text_FuryCutterTeach, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, MoveTutor_EventScript_FuryCutterDeclined
-	call MoveTutor_EventScript_CanOnlyBeLearnedOnce
+	setvar VAR_0x8005, TUTOR_MOVE_FURY_CUTTER
+	call MoveTutor_EventScript_ConfirmLesson
 	goto_if_eq VAR_RESULT, NO, MoveTutor_EventScript_FuryCutterDeclined
 	msgbox MoveTutor_Text_FuryCutterWhichMon, MSGBOX_DEFAULT
 	setvar VAR_0x8005, TUTOR_MOVE_FURY_CUTTER
 	call MoveTutor_EventScript_OpenPartyMenu
 	goto_if_eq VAR_RESULT, 0, MoveTutor_EventScript_FuryCutterDeclined
-	setflag FLAG_MOVE_TUTOR_TAUGHT_FURY_CUTTER
+	setvar VAR_0x8005, TUTOR_MOVE_FURY_CUTTER
+	special DittoTutorCountLesson
 	goto MoveTutor_EventScript_FuryCutterTaught
 	end
 
@@ -73,22 +89,28 @@ MoveTutor_EventScript_FuryCutterDeclined::
 
 MoveTutor_EventScript_FuryCutterTaught::
 	msgbox MoveTutor_Text_FuryCutterTaught, MSGBOX_DEFAULT
+	setvar VAR_0x8005, TUTOR_MOVE_FURY_CUTTER
+	call MoveTutor_EventScript_SayIfSpent
 	release
 	end
 
 LavaridgeTown_House_EventScript_MimicTutor::
 	lock
 	faceplayer
-	goto_if_set FLAG_MOVE_TUTOR_TAUGHT_MIMIC, MoveTutor_EventScript_MimicTaught
+	setvar VAR_0x8005, TUTOR_MOVE_MIMIC
+	specialvar VAR_RESULT, DittoTutorLessonsLeft
+	goto_if_eq VAR_RESULT, 0, MoveTutor_EventScript_MimicTaught
 	msgbox MoveTutor_MimicTeach, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, MoveTutor_EventScript_MimicDeclined
-	call MoveTutor_EventScript_CanOnlyBeLearnedOnce
+	setvar VAR_0x8005, TUTOR_MOVE_MIMIC
+	call MoveTutor_EventScript_ConfirmLesson
 	goto_if_eq VAR_RESULT, NO, MoveTutor_EventScript_MimicDeclined
 	msgbox MoveTutor_Text_MimicWhichMon, MSGBOX_DEFAULT
 	setvar VAR_0x8005, TUTOR_MOVE_MIMIC
 	call MoveTutor_EventScript_OpenPartyMenu
 	goto_if_eq VAR_RESULT, 0, MoveTutor_EventScript_MimicDeclined
-	setflag FLAG_MOVE_TUTOR_TAUGHT_MIMIC
+	setvar VAR_0x8005, TUTOR_MOVE_MIMIC
+	special DittoTutorCountLesson
 	goto MoveTutor_EventScript_MimicTaught
 	end
 
@@ -99,22 +121,28 @@ MoveTutor_EventScript_MimicDeclined::
 
 MoveTutor_EventScript_MimicTaught::
 	msgbox MoveTutor_Text_MimicTaught, MSGBOX_DEFAULT
+	setvar VAR_0x8005, TUTOR_MOVE_MIMIC
+	call MoveTutor_EventScript_SayIfSpent
 	release
 	end
 
 FallarborTown_Mart_EventScript_MetronomeTutor::
 	lock
 	faceplayer
-	goto_if_set FLAG_MOVE_TUTOR_TAUGHT_METRONOME, MoveTutor_EventScript_MetronomeTaught
+	setvar VAR_0x8005, TUTOR_MOVE_METRONOME
+	specialvar VAR_RESULT, DittoTutorLessonsLeft
+	goto_if_eq VAR_RESULT, 0, MoveTutor_EventScript_MetronomeTaught
 	msgbox MoveTutor_Text_MetronomeTeach, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, MoveTutor_EventScript_MetronomeDeclined
-	call MoveTutor_EventScript_CanOnlyBeLearnedOnce
+	setvar VAR_0x8005, TUTOR_MOVE_METRONOME
+	call MoveTutor_EventScript_ConfirmLesson
 	goto_if_eq VAR_RESULT, NO, MoveTutor_EventScript_MetronomeDeclined
 	msgbox MoveTutor_Text_MetronomeWhichMon, MSGBOX_DEFAULT
 	setvar VAR_0x8005, TUTOR_MOVE_METRONOME
 	call MoveTutor_EventScript_OpenPartyMenu
 	goto_if_eq VAR_RESULT, 0, MoveTutor_EventScript_MetronomeDeclined
-	setflag FLAG_MOVE_TUTOR_TAUGHT_METRONOME
+	setvar VAR_0x8005, TUTOR_MOVE_METRONOME
+	special DittoTutorCountLesson
 	goto MoveTutor_EventScript_MetronomeTaught
 	end
 
@@ -125,22 +153,28 @@ MoveTutor_EventScript_MetronomeDeclined::
 
 MoveTutor_EventScript_MetronomeTaught::
 	msgbox MoveTutor_Text_MetronomeTaught, MSGBOX_DEFAULT
+	setvar VAR_0x8005, TUTOR_MOVE_METRONOME
+	call MoveTutor_EventScript_SayIfSpent
 	release
 	end
 
 FortreeCity_House2_EventScript_SleepTalkTutor::
 	lock
 	faceplayer
-	goto_if_set FLAG_MOVE_TUTOR_TAUGHT_SLEEP_TALK, MoveTutor_EventScript_SleepTalkTaught
+	setvar VAR_0x8005, TUTOR_MOVE_SLEEP_TALK
+	specialvar VAR_RESULT, DittoTutorLessonsLeft
+	goto_if_eq VAR_RESULT, 0, MoveTutor_EventScript_SleepTalkTaught
 	msgbox MoveTutor_Text_SleepTalkTeach, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, MoveTutor_EventScript_SleepTalkDeclined
-	call MoveTutor_EventScript_CanOnlyBeLearnedOnce
+	setvar VAR_0x8005, TUTOR_MOVE_SLEEP_TALK
+	call MoveTutor_EventScript_ConfirmLesson
 	goto_if_eq VAR_RESULT, NO, MoveTutor_EventScript_SleepTalkDeclined
 	msgbox MoveTutor_Text_SleepTalkWhichMon, MSGBOX_DEFAULT
 	setvar VAR_0x8005, TUTOR_MOVE_SLEEP_TALK
 	call MoveTutor_EventScript_OpenPartyMenu
 	goto_if_eq VAR_RESULT, 0, MoveTutor_EventScript_SleepTalkDeclined
-	setflag FLAG_MOVE_TUTOR_TAUGHT_SLEEP_TALK
+	setvar VAR_0x8005, TUTOR_MOVE_SLEEP_TALK
+	special DittoTutorCountLesson
 	goto MoveTutor_EventScript_SleepTalkTaught
 	end
 
@@ -151,22 +185,28 @@ MoveTutor_EventScript_SleepTalkDeclined::
 
 MoveTutor_EventScript_SleepTalkTaught::
 	msgbox MoveTutor_Text_SleepTalkTaught, MSGBOX_DEFAULT
+	setvar VAR_0x8005, TUTOR_MOVE_SLEEP_TALK
+	call MoveTutor_EventScript_SayIfSpent
 	release
 	end
 
 LilycoveCity_DepartmentStoreRooftop_EventScript_SubstituteTutor::
 	lock
 	faceplayer
-	goto_if_set FLAG_MOVE_TUTOR_TAUGHT_SUBSTITUTE, MoveTutor_EventScript_SubstituteTaught
+	setvar VAR_0x8005, TUTOR_MOVE_SUBSTITUTE
+	specialvar VAR_RESULT, DittoTutorLessonsLeft
+	goto_if_eq VAR_RESULT, 0, MoveTutor_EventScript_SubstituteTaught
 	msgbox MoveTutor_Text_SubstituteTeach, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, MoveTutor_EventScript_SubstituteDeclined
-	call MoveTutor_EventScript_CanOnlyBeLearnedOnce
+	setvar VAR_0x8005, TUTOR_MOVE_SUBSTITUTE
+	call MoveTutor_EventScript_ConfirmLesson
 	goto_if_eq VAR_RESULT, NO, MoveTutor_EventScript_SubstituteDeclined
 	msgbox MoveTutor_Text_SubstituteWhichMon, MSGBOX_DEFAULT
 	setvar VAR_0x8005, TUTOR_MOVE_SUBSTITUTE
 	call MoveTutor_EventScript_OpenPartyMenu
 	goto_if_eq VAR_RESULT, 0, MoveTutor_EventScript_SubstituteDeclined
-	setflag FLAG_MOVE_TUTOR_TAUGHT_SUBSTITUTE
+	setvar VAR_0x8005, TUTOR_MOVE_SUBSTITUTE
+	special DittoTutorCountLesson
 	goto MoveTutor_EventScript_SubstituteTaught
 	end
 
@@ -177,22 +217,28 @@ MoveTutor_EventScript_SubstituteDeclined::
 
 MoveTutor_EventScript_SubstituteTaught::
 	msgbox MoveTutor_Text_SubstituteTaught, MSGBOX_DEFAULT
+	setvar VAR_0x8005, TUTOR_MOVE_SUBSTITUTE
+	call MoveTutor_EventScript_SayIfSpent
 	release
 	end
 
 MossdeepCity_EventScript_DynamicPunchTutor::
 	lock
 	faceplayer
-	goto_if_set FLAG_MOVE_TUTOR_TAUGHT_DYNAMICPUNCH, MoveTutor_EventScript_DynamicPunchTaught
+	setvar VAR_0x8005, TUTOR_MOVE_DYNAMIC_PUNCH
+	specialvar VAR_RESULT, DittoTutorLessonsLeft
+	goto_if_eq VAR_RESULT, 0, MoveTutor_EventScript_DynamicPunchTaught
 	msgbox MoveTutor_Text_DynamicPunchTeach, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, MoveTutor_EventScript_DynamicPunchDeclined
-	call MoveTutor_EventScript_CanOnlyBeLearnedOnce
+	setvar VAR_0x8005, TUTOR_MOVE_DYNAMIC_PUNCH
+	call MoveTutor_EventScript_ConfirmLesson
 	goto_if_eq VAR_RESULT, NO, MoveTutor_EventScript_DynamicPunchDeclined
 	msgbox MoveTutor_Text_DynamicPunchWhichMon, MSGBOX_DEFAULT
 	setvar VAR_0x8005, TUTOR_MOVE_DYNAMIC_PUNCH
 	call MoveTutor_EventScript_OpenPartyMenu
 	goto_if_eq VAR_RESULT, 0, MoveTutor_EventScript_DynamicPunchDeclined
-	setflag FLAG_MOVE_TUTOR_TAUGHT_DYNAMICPUNCH
+	setvar VAR_0x8005, TUTOR_MOVE_DYNAMIC_PUNCH
+	special DittoTutorCountLesson
 	goto MoveTutor_EventScript_DynamicPunchTaught
 	end
 
@@ -203,22 +249,28 @@ MoveTutor_EventScript_DynamicPunchDeclined::
 
 MoveTutor_EventScript_DynamicPunchTaught::
 	msgbox MoveTutor_Text_DynamicPunchTaught, MSGBOX_DEFAULT
+	setvar VAR_0x8005, TUTOR_MOVE_DYNAMIC_PUNCH
+	call MoveTutor_EventScript_SayIfSpent
 	release
 	end
 
 SootopolisCity_PokemonCenter_1F_EventScript_DoubleEdgeTutor::
 	lock
 	faceplayer
-	goto_if_set FLAG_MOVE_TUTOR_TAUGHT_DOUBLE_EDGE, MoveTutor_EventScript_DoubleEdgeTaught
+	setvar VAR_0x8005, TUTOR_MOVE_DOUBLE_EDGE
+	specialvar VAR_RESULT, DittoTutorLessonsLeft
+	goto_if_eq VAR_RESULT, 0, MoveTutor_EventScript_DoubleEdgeTaught
 	msgbox MoveTutor_Text_DoubleEdgeTeach, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, MoveTutor_EventScript_DoubleEdgeDeclined
-	call MoveTutor_EventScript_CanOnlyBeLearnedOnce
+	setvar VAR_0x8005, TUTOR_MOVE_DOUBLE_EDGE
+	call MoveTutor_EventScript_ConfirmLesson
 	goto_if_eq VAR_RESULT, NO, MoveTutor_EventScript_DoubleEdgeDeclined
 	msgbox MoveTutor_Text_DoubleEdgeWhichMon, MSGBOX_DEFAULT
 	setvar VAR_0x8005, TUTOR_MOVE_DOUBLE_EDGE
 	call MoveTutor_EventScript_OpenPartyMenu
 	goto_if_eq VAR_RESULT, 0, MoveTutor_EventScript_DoubleEdgeDeclined
-	setflag FLAG_MOVE_TUTOR_TAUGHT_DOUBLE_EDGE
+	setvar VAR_0x8005, TUTOR_MOVE_DOUBLE_EDGE
+	special DittoTutorCountLesson
 	goto MoveTutor_EventScript_DoubleEdgeTaught
 	end
 
@@ -229,22 +281,28 @@ MoveTutor_EventScript_DoubleEdgeDeclined::
 
 MoveTutor_EventScript_DoubleEdgeTaught::
 	msgbox MoveTutor_Text_DoubleEdgeTaught, MSGBOX_DEFAULT
+	setvar VAR_0x8005, TUTOR_MOVE_DOUBLE_EDGE
+	call MoveTutor_EventScript_SayIfSpent
 	release
 	end
 
 PacifidlogTown_PokemonCenter_1F_EventScript_ExplosionTutor::
 	lock
 	faceplayer
-	goto_if_set FLAG_MOVE_TUTOR_TAUGHT_EXPLOSION, MoveTutor_EventScript_ExplosionTaught
+	setvar VAR_0x8005, TUTOR_MOVE_EXPLOSION
+	specialvar VAR_RESULT, DittoTutorLessonsLeft
+	goto_if_eq VAR_RESULT, 0, MoveTutor_EventScript_ExplosionTaught
 	msgbox MoveTutor_Text_ExplosionTeach, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, MoveTutor_EventScript_ExplosionDeclined
-	call MoveTutor_EventScript_CanOnlyBeLearnedOnce
+	setvar VAR_0x8005, TUTOR_MOVE_EXPLOSION
+	call MoveTutor_EventScript_ConfirmLesson
 	goto_if_eq VAR_RESULT, NO, MoveTutor_EventScript_ExplosionDeclined
 	msgbox MoveTutor_Text_ExplosionWhichMon, MSGBOX_DEFAULT
 	setvar VAR_0x8005, TUTOR_MOVE_EXPLOSION
 	call MoveTutor_EventScript_OpenPartyMenu
 	goto_if_eq VAR_RESULT, 0, MoveTutor_EventScript_ExplosionDeclined
-	setflag FLAG_MOVE_TUTOR_TAUGHT_EXPLOSION
+	setvar VAR_0x8005, TUTOR_MOVE_EXPLOSION
+	special DittoTutorCountLesson
 	goto MoveTutor_EventScript_ExplosionTaught
 	end
 
@@ -255,6 +313,8 @@ MoveTutor_EventScript_ExplosionDeclined::
 
 MoveTutor_EventScript_ExplosionTaught::
 	msgbox MoveTutor_Text_ExplosionTaught, MSGBOX_DEFAULT
+	setvar VAR_0x8005, TUTOR_MOVE_EXPLOSION
+	call MoveTutor_EventScript_SayIfSpent
 	release
 	end
 
@@ -264,6 +324,26 @@ MoveTutor_EventScript_OpenPartyMenu::
 	faceplayer
 	return
 
-MoveTutor_EventScript_CanOnlyBeLearnedOnce::
-	msgbox MoveTutor_Text_ThisMoveCanOnlyBeLearnedOnce, MSGBOX_YESNO
+@ Project Ditto: a one-time tutor teaches three times in all (src/ditto_tutors.c). Both helpers
+@ take the tutor move in VAR_0x8005.
+MoveTutor_EventScript_ConfirmLesson::
+	specialvar VAR_RESULT, DittoTutorLessonsLeft
+	goto_if_eq VAR_RESULT, 1, MoveTutor_EventScript_ConfirmLast
+	goto_if_eq VAR_RESULT, 2, MoveTutor_EventScript_ConfirmTwo
+	msgbox MoveTutor_Text_ThreeLessons, MSGBOX_YESNO
+	return
+
+MoveTutor_EventScript_ConfirmTwo::
+	msgbox MoveTutor_Text_TwoLessons, MSGBOX_YESNO
+	return
+
+MoveTutor_EventScript_ConfirmLast::
+	msgbox MoveTutor_Text_OneLesson, MSGBOX_YESNO
+	return
+
+MoveTutor_EventScript_SayIfSpent::
+	specialvar VAR_RESULT, DittoTutorLessonsLeft
+	goto_if_ne VAR_RESULT, 0, MoveTutor_EventScript_NotSpent
+	msgbox MoveTutor_Text_LessonsSpent, MSGBOX_DEFAULT
+MoveTutor_EventScript_NotSpent::
 	return

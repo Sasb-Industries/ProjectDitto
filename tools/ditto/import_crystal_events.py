@@ -171,6 +171,7 @@ ITEM_ALIASES = {
     "PSNCUREBERRY": "ITEM_NONE", "PRZCUREBERRY": "ITEM_NONE", "BURNT_BERRY": "ITEM_NONE",
     "ICE_BERRY": "ITEM_NONE", "BITTER_BERRY": "ITEM_NONE", "MINT_BERRY": "ITEM_NONE",
     "MIRACLEBERRY": "ITEM_NONE", "GOLD_BERRY": "ITEM_NONE",
+    "TM_DETECT": "ITEM_TM61",  # Lake of Rage's ball
 }
 # Crystal move names that differ from Emerald's, for TM and HM items (everything else matches
 # once punctuation is dropped).

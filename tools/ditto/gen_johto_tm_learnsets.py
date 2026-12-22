@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Adds the Johto TMs (TM51-TM56) and TM57 Nightmare to src/data/pokemon/tmhm_learnsets.h.
+"""Adds the Johto TMs (TM51-TM56), TM57 Nightmare and TM58-TM61 (Curse, Zap Cannon, Sweet Scent, Detect) to src/data/pokemon/tmhm_learnsets.h.
 
     python3 tools/ditto/gen_johto_tm_learnsets.py <pokecrystal checkout>
 
 Rule per move (a first draft for Sasha to check, like the Rock Climb list):
   Mud-Slap, Fury Cutter, DynamicPunch, Icy Wind
       exactly Emerald's move-tutor compatibility (src/data/pokemon/tutor_learnsets.h), all 386 species.
-  Headbutt, DragonBreath, Nightmare
+  Headbutt, DragonBreath, Nightmare, Curse, Zap Cannon, Sweet Scent, Detect
       Gen 1-2 species (ids 1-251): Crystal's TM compatibility (data/pokemon/base_stats/*.asm).
       Gen 3 species (ids 277-411): species that learn the move by level-up or as an egg move in
       this repo's learnsets, plus every evolution of a species that can (an evolution inherits
@@ -34,6 +34,10 @@ MOVES = [
     ("DRAGON_BREATH", "MOVE_DRAGON_BREATH", "DRAGONBREATH", False),
     ("HEADBUTT", "MOVE_HEADBUTT", "HEADBUTT", False),
     ("NIGHTMARE", "MOVE_NIGHTMARE", "NIGHTMARE", False),
+    ("CURSE", "MOVE_CURSE", "CURSE", False),
+    ("ZAP_CANNON", "MOVE_ZAP_CANNON", "ZAP_CANNON", False),
+    ("SWEET_SCENT", "MOVE_SWEET_SCENT", "SWEET_SCENT", False),
+    ("DETECT", "MOVE_DETECT", "DETECT", False),
 ]
 FIELDS = [m[0] for m in MOVES]
 

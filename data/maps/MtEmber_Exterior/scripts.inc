@@ -124,18 +124,24 @@ MtEmber_Exterior_EventScript_BattleGrunt2::
 MtEmber_Exterior_EventScript_ExplosionTutor::
 	lock
 	faceplayer
-	goto_if_set FLAG_KANTO_TUTOR_EXPLOSION, MtEmber_Exterior_EventScript_ExplosionTutor_Taught
+	setvar VAR_0x8005, TUTOR_MOVE_EXPLOSION
+	specialvar VAR_RESULT, DittoTutorLessonsLeft
+	goto_if_eq VAR_RESULT, 0, MtEmber_Exterior_EventScript_ExplosionTutor_Taught
 	msgbox DittoKanto_Tutor_Text_ExplosionTeach, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, MtEmber_Exterior_EventScript_ExplosionTutor_Declined
-	call MoveTutor_EventScript_CanOnlyBeLearnedOnce
+	setvar VAR_0x8005, TUTOR_MOVE_EXPLOSION
+	call MoveTutor_EventScript_ConfirmLesson
 	goto_if_eq VAR_RESULT, NO, MtEmber_Exterior_EventScript_ExplosionTutor_Declined
 	msgbox DittoKanto_Tutor_Text_ExplosionWhichMon, MSGBOX_DEFAULT
 	setvar VAR_0x8005, TUTOR_MOVE_EXPLOSION
 	call MoveTutor_EventScript_OpenPartyMenu
 	goto_if_eq VAR_RESULT, 0, MtEmber_Exterior_EventScript_ExplosionTutor_Declined
-	setflag FLAG_KANTO_TUTOR_EXPLOSION
+	setvar VAR_0x8005, TUTOR_MOVE_EXPLOSION
+	special DittoTutorCountLesson
 MtEmber_Exterior_EventScript_ExplosionTutor_Taught::
 	msgbox DittoKanto_Tutor_Text_ExplosionTaught, MSGBOX_DEFAULT
+	setvar VAR_0x8005, TUTOR_MOVE_EXPLOSION
+	call MoveTutor_EventScript_SayIfSpent
 	release
 	end
 

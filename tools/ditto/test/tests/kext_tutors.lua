@@ -1,4 +1,4 @@
--- Every Kanto mainland tutor teaches its move to a Mew once, then only says it has been taught.
+-- Every Kanto mainland tutor teaches its move to a Mew; three lessons are tested in ktm2_tutors.
 -- The first (Counter) is also refused with NO first. The Copycat needs a POKe DOLL and takes it.
 test(function()
     kextStart()
@@ -7,15 +7,15 @@ test(function()
     local t = {
         {"Counter", C.MAP_CELADON_CITY_DEPARTMENT_STORE_3F, 1, 10, 9, C.MOVE_COUNTER, C.FLAG_KANTO_TUTOR_COUNTER},
         {"Softboiled", C.MAP_CELADON_CITY, 7, 26, 19, C.MOVE_SOFT_BOILED, C.FLAG_KANTO_TUTOR_SOFT_BOILED},
-        {"Substitute", C.MAP_FUCHSIA_CITY, 15, 15, 11, C.MOVE_SUBSTITUTE, C.FLAG_KANTO_TUTOR_SUBSTITUTE},
-        {"Metronome", C.MAP_CINNABAR_ISLAND_POKEMON_LAB_RESEARCH_ROOM, 1, 5, 4, C.MOVE_METRONOME, C.FLAG_KANTO_TUTOR_METRONOME},
+        {"Substitute", C.MAP_FUCHSIA_CITY, 15, 15, 11, C.MOVE_SUBSTITUTE, C.FLAG_MOVE_TUTOR_TAUGHT_SUBSTITUTE},
+        {"Metronome", C.MAP_CINNABAR_ISLAND_POKEMON_LAB_RESEARCH_ROOM, 1, 5, 4, C.MOVE_METRONOME, C.FLAG_MOVE_TUTOR_TAUGHT_METRONOME},
         {"SeismicToss", C.MAP_PEWTER_CITY_MUSEUM_1F, 6, 26, 7, C.MOVE_SEISMIC_TOSS, C.FLAG_KANTO_TUTOR_SEISMIC_TOSS},
         {"RockSlide", C.MAP_ROCK_TUNNEL_B1F, 9, 2, 29, C.MOVE_ROCK_SLIDE, C.FLAG_KANTO_TUTOR_ROCK_SLIDE},
         {"ThunderWave", C.MAP_SILPH_CO_2F, 5, 10, 4, C.MOVE_THUNDER_WAVE, C.FLAG_KANTO_TUTOR_THUNDER_WAVE},
         {"MegaPunch", C.MAP_ROUTE4, 5, 47, 3, C.MOVE_MEGA_PUNCH, C.FLAG_KANTO_TUTOR_MEGA_PUNCH},
         {"MegaKick", C.MAP_ROUTE4, 6, 50, 3, C.MOVE_MEGA_KICK, C.FLAG_KANTO_TUTOR_MEGA_KICK},
-        {"Mimic", C.MAP_SAFFRON_CITY_COPYCATS_HOUSE_2F, 4, 9, 6, C.MOVE_MIMIC, C.FLAG_KANTO_STORY_TUTOR_MIMIC},
-        {"DoubleEdge", C.MAP_VICTORY_ROAD_2F, 13, 40, 9, C.MOVE_DOUBLE_EDGE, C.FLAG_KANTO_TUTOR_DOUBLE_EDGE},
+        {"Mimic", C.MAP_SAFFRON_CITY_COPYCATS_HOUSE_2F, 4, 9, 6, C.MOVE_MIMIC, C.FLAG_MOVE_TUTOR_TAUGHT_MIMIC},
+        {"DoubleEdge", C.MAP_VICTORY_ROAD_2F, 13, 40, 9, C.MOVE_DOUBLE_EDGE, C.FLAG_MOVE_TUTOR_TAUGHT_DOUBLE_EDGE},
         {"DreamEater", C.MAP_VIRIDIAN_CITY, 1, 8, 26, C.MOVE_DREAM_EATER, C.FLAG_KANTO_TUTOR_DREAM_EATER},
     }
     for i, e in ipairs(t) do

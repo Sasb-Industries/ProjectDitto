@@ -1,6 +1,22 @@
-MoveTutor_Text_ThisMoveCanOnlyBeLearnedOnce:
-	.string "This move can be learned only\n"
-	.string "once. Is that okay?$"
+@ Project Ditto: NEW LINE for Sasha's review (in place of "This move can be learned only once.")
+MoveTutor_Text_ThreeLessons:
+	.string "This move can be taught only three\n"
+	.string "times. Is that okay?$"
+
+@ Project Ditto: NEW LINE for Sasha's review
+MoveTutor_Text_TwoLessons:
+	.string "This move can be taught only twice\n"
+	.string "more. Is that okay?$"
+
+@ Project Ditto: NEW LINE for Sasha's review
+MoveTutor_Text_OneLesson:
+	.string "This move can be taught only once\n"
+	.string "more. Is that okay?$"
+
+@ Project Ditto: NEW LINE for Sasha's review
+MoveTutor_Text_LessonsSpent:
+	.string "That move has been taught three times.\n"
+	.string "There are no more lessons in it.$"
 
 MoveTutor_Text_SwaggerTeach:
 	.string "Heh! My POKéMON totally rules!\n"

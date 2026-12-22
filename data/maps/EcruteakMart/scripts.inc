@@ -1,29 +1,16 @@
-@ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
-@ Crystal's events for EcruteakMart, translated by tools/ditto/import_crystal_events.py.
-
-EcruteakMart_MapScripts::
-	.byte 0
-
+@ Project Ditto: one shop sells each TM (design.md, "TMs"): CURSE is sold here.
 EcruteakMart_ClerkScript::
 	lock
 	faceplayer
 	message gText_HowMayIServeYou
 	waitmessage
-	pokemart EcruteakMart_Items_Ecruteak
+	pokemart EcruteakMart_DittoItems
 	msgbox gText_PleaseComeAgain, MSGBOX_DEFAULT
 	release
 	end
 
-EcruteakMart_SuperNerdScript::
-	msgbox EcruteakMart_SuperNerdText, MSGBOX_NPC
-	end
-
-EcruteakMart_GrannyScript::
-	msgbox EcruteakMart_GrannyText, MSGBOX_NPC
-	end
-
-EcruteakMart_Items_Ecruteak:
 	.align 2
+EcruteakMart_DittoItems:
 	.2byte ITEM_POKE_BALL
 	.2byte ITEM_GREAT_BALL
 	.2byte ITEM_POTION
@@ -34,7 +21,23 @@ EcruteakMart_Items_Ecruteak:
 	.2byte ITEM_BURN_HEAL
 	.2byte ITEM_ICE_HEAL
 	.2byte ITEM_REVIVE
+	.2byte ITEM_TM58
+	.2byte ITEM_TM22
 	pokemartlistend
+
+@ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
+@ Crystal's events for EcruteakMart, translated by tools/ditto/import_crystal_events.py.
+
+EcruteakMart_MapScripts::
+	.byte 0
+
+EcruteakMart_SuperNerdScript::
+	msgbox EcruteakMart_SuperNerdText, MSGBOX_NPC
+	end
+
+EcruteakMart_GrannyScript::
+	msgbox EcruteakMart_GrannyText, MSGBOX_NPC
+	end
 
 EcruteakMart_SuperNerdText:
 	.string "My EEVEE evolved into an ESPEON.\p"

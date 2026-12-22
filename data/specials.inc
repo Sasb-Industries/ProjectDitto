@@ -609,3 +609,5 @@ gSpecials::
 	def_special DittoBufferObtainedTMMove
 	def_special DittoHasObtainedTMMove
 	def_special DittoRememberClearedObstacle
+	def_special DittoTutorLessonsLeft
+	def_special DittoTutorCountLesson
