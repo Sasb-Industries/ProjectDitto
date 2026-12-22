@@ -16,8 +16,7 @@ function khrStart()
     repel()
 end
 
--- The cursor, the first move and HP: swaps the lead so Rayquaza (slot 2) fights first is not needed.
-
+-- The lead is topped up (PP and HP) each turn, so these tests show the story steps, not the difficulty.
 -- Plays whatever is running (dialogue, battles) until the player has control, pressing A in battle and
 -- B outside it (B advances text and answers NO, e.g. to nicknames). Returns how many battles it fought.
 function khrRun(limit, yes)
@@ -25,6 +24,10 @@ function khrRun(limit, yes)
     for i = 1, (limit or 900) do
         if ktrInBattle() then
             if not inb then inb = true; battles = battles + 1 end
+            -- keep the lead's first move from running out of PP (gBattleMons[0].pp[0], offset 0x24)
+            emu:write8(sym("gBattleMons") + 0x24, 30)
+            local m = sym("gBattleMons")
+            if emu:read16(m + 0x28) > 0 then emu:write16(m + 0x28, emu:read16(m + 0x2C)) end -- and healthy
             hold(KEY.A, 4); wait(14)
             calm = 0
         else
