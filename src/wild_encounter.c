@@ -1,5 +1,6 @@
 #include "global.h"
 #include "battle_setup.h"
+#include "ditto_unown_puzzle.h"
 #include "battle_pike.h"
 #include "battle_pyramid.h"
 #include "event_data.h"
@@ -8,6 +9,8 @@
 #include "field_player_avatar.h"
 #include "link.h"
 #include "metatile_behavior.h"
+#include "constants/map_types.h"
+#include "constants/maps.h"
 #include "overworld.h"
 #include "pokeblock.h"
 #include "pokemon.h"
@@ -17,6 +20,7 @@
 #include "script.h"
 #include "tv.h"
 #include "wild_encounter.h"
+#include "ditto_bug_contest.h"
 #include "constants/abilities.h"
 #include "constants/game_stat.h"
 #include "constants/items.h"
@@ -400,6 +404,24 @@ static u8 PickWildMonNature(void)
     return Random() % NUM_NATURES;
 }
 
+// Project Ditto: as Crystal's CanEncounterWildMon, any floor of a Johto cave or dungeon (both imported as
+// MAP_TYPE_UNDERGROUND) can start an encounter, except ice, water (the surf branch handles it) and warps.
+static bool8 DittoIsCaveFloor(u16 behavior)
+{
+    if (gMapHeader.mapType != MAP_TYPE_UNDERGROUND || !IsOnJohtoMap())
+        return FALSE;
+
+    return !MetatileBehavior_IsIce(behavior)
+        && !MetatileBehavior_IsSurfableWaterOrUnderwater(behavior)
+        && !MetatileBehavior_IsWarpDoor(behavior)
+        && !MetatileBehavior_IsNonAnimDoor(behavior)
+        && !MetatileBehavior_IsLadder(behavior)
+        && !MetatileBehavior_IsEastArrowWarp(behavior)
+        && !MetatileBehavior_IsWestArrowWarp(behavior)
+        && !MetatileBehavior_IsNorthArrowWarp(behavior)
+        && !MetatileBehavior_IsSouthArrowWarp(behavior);
+}
+
 static void CreateWildMon(u16 species, u8 level)
 {
     bool32 checkCuteCharm;
@@ -432,6 +454,14 @@ static void CreateWildMon(u16 species, u8 level)
             gender = MON_FEMALE;
 
         CreateMonWithGenderNatureLetter(&gEnemyParty[0], species, level, USE_RANDOM_IVS, gender, PickWildMonNature(), 0);
+        return;
+    }
+
+    // Project Ditto: only the UNOWN letters the Ruins of Alph puzzles have released.
+    if (species == SPECIES_UNOWN && DittoRandomUnlockedUnownLetter() != 0)
+    {
+        CreateMonWithGenderNatureLetter(&gEnemyParty[0], species, level, USE_RANDOM_IVS, MON_GENDERLESS,
+                                        PickWildMonNature(), DittoRandomUnlockedUnownLetter());
         return;
     }
 
@@ -578,8 +608,29 @@ bool8 StandardWildEncounter(u16 curMetatileBehavior, u16 prevMetatileBehavior)
     u16 headerId;
     struct Roamer *roamer;
 
+    if (DittoUnownEncountersBlocked())
+        return FALSE;
+
     if (sWildEncountersDisabled == TRUE)
         return FALSE;
+
+    // Project Ditto: in the Bug-Catching Contest the grass has Crystal's contest table.
+    if (DittoBugContestActive() && MetatileBehavior_IsLandWildEncounter(curMetatileBehavior) == TRUE)
+    {
+        u16 species;
+        u8 level;
+
+        if (prevMetatileBehavior != curMetatileBehavior && !AllowWildCheckOnNewMetatile())
+            return FALSE;
+        if (!DittoBugContestEncounterRoll())
+            return FALSE;
+        DittoBugContestPickWildMon(&species, &level);
+        if (!IsWildLevelAllowedByRepel(level))
+            return FALSE;
+        CreateWildMon(species, level);
+        BattleSetup_StartWildBattle();
+        return TRUE;
+    }
 
     headerId = GetCurrentMapWildMonHeaderId();
     if (headerId == HEADER_NONE)
@@ -616,7 +667,7 @@ bool8 StandardWildEncounter(u16 curMetatileBehavior, u16 prevMetatileBehavior)
     }
     else
     {
-        if (MetatileBehavior_IsLandWildEncounter(curMetatileBehavior) == TRUE)
+        if (MetatileBehavior_IsLandWildEncounter(curMetatileBehavior) == TRUE || DittoIsCaveFloor(curMetatileBehavior))
         {
             if (gWildMonHeaders[headerId].landMonsInfo == NULL)
                 return FALSE;
@@ -723,7 +774,22 @@ bool8 SweetScentWildEncounter(void)
     s16 x, y;
     u16 headerId;
 
+    if (DittoUnownEncountersBlocked())
+        return FALSE;
+
     PlayerGetDestCoords(&x, &y);
+    if (DittoBugContestActive()) // Project Ditto: Sweet Scent draws a contest Pokemon
+    {
+        u16 species;
+        u8 level;
+
+        if (!MetatileBehavior_IsLandWildEncounter(MapGridGetMetatileBehaviorAt(x, y)))
+            return FALSE;
+        DittoBugContestPickWildMon(&species, &level);
+        CreateWildMon(species, level);
+        BattleSetup_StartWildBattle();
+        return TRUE;
+    }
     headerId = GetCurrentMapWildMonHeaderId();
     if (headerId == HEADER_NONE)
     {
@@ -750,7 +816,7 @@ bool8 SweetScentWildEncounter(void)
     }
     else
     {
-        if (MetatileBehavior_IsLandWildEncounter(MapGridGetMetatileBehaviorAt(x, y)) == TRUE)
+        if (MetatileBehavior_IsLandWildEncounter(MapGridGetMetatileBehaviorAt(x, y)) == TRUE || DittoIsCaveFloor(MapGridGetMetatileBehaviorAt(x, y)))
         {
             if (gWildMonHeaders[headerId].landMonsInfo == NULL)
                 return FALSE;

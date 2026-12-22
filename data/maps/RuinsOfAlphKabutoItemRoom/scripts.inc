@@ -5,11 +5,11 @@ RuinsOfAlphKabutoItemRoom_MapScripts::
 	.byte 0
 
 RuinsOfAlphKabutoItemRoom_Berry::
-	finditem ITEM_NONE
+	finditem ITEM_ORAN_BERRY
 	end
 
 RuinsOfAlphKabutoItemRoom_Psncureberry::
-	finditem ITEM_NONE
+	finditem ITEM_PECHA_BERRY
 	end
 
 RuinsOfAlphKabutoItemRoom_HealPowder::

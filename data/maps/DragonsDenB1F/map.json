@@ -38,7 +38,8 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "DragonsDenB1F_ObjectEvent",
-      "flag": "FLAG_JOHTO_HIDE_DRAGONS_DEN_CLAIR"
+      "flag": "FLAG_JOHTO_HIDE_DRAGONS_DEN_CLAIR",
+      "local_id": "LOCALID_JOHTO_DEN_CLAIR"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_BOY_3",

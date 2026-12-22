@@ -600,7 +600,8 @@ def write_all(cr, dex, order, info, parties, used_classes):
         female = FEMALE_FIX.get(g, cr.female.get(g, False))
         if female:
             music += " | F_TRAINER_FEMALE"
-        name = "???" if g == "RIVAL1" else tr["name"]
+        # SILVER gives his name after the first battle (Cherrygrove), so only that one shows "???"
+        name = tr["name"] if g != "RIVAL1" else "???" if "RIVAL1_1_" in our_const(*key) else "SILVER"
         out += [f"    [{our_const(*key)}] =", "    {",
                 f"        .trainerClass = {cls},",
                 f"        .encounterMusic_gender = {music},",

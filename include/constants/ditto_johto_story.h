@@ -71,7 +71,43 @@
 #define FLAG_JOHTO_A1_KYLE_TRADE_DONE           JOHTO_STORY_FLAG(35)  // Kyle's Onix-for-Bellsprout trade
 #define FLAG_JOHTO_A1_MET_RELATIVE              JOHTO_STORY_FLAG(29)  // the relative in the New Bark house has welcomed the player
 
-// ---- Area 2: Ruins of Alph, Union Cave, Azalea, Ilex Forest (flags 56-95, vars 37-39) ----
+// ---- Area 2: Ruins of Alph, Union Cave, Azalea, Ilex Forest (flags 56-95, vars 37-39 and 67-69) ----
+#define FLAG_JOHTO_A2_SLOWPOKE_WELL_CLEARED     JOHTO_STORY_FLAG(56)  // Crystal EVENT_CLEARED_SLOWPOKE_WELL: Kurt's rescued, the Rockets are gone
+#define FLAG_JOHTO_A2_AZALEA_RIVAL_PENDING      JOHTO_STORY_FLAG(57)  // SILVER waits at Azalea's west edge (Crystal's SCENE_AZALEATOWN_RIVAL_BATTLE); cleared after the fight
+#define FLAG_JOHTO_A2_HERDED_FARFETCHD          JOHTO_STORY_FLAG(58)  // Crystal EVENT_HERDED_FARFETCHD: also the hide flag of Ilex Forest's path blocker
+#define FLAG_JOHTO_A2_GOT_CUT_GIFT              JOHTO_STORY_FLAG(59)  // Crystal EVENT_GOT_HM01_CUT: the Charcoal Master's substitute reward is taken
+#define FLAG_JOHTO_A2_GOT_CHARCOAL              JOHTO_STORY_FLAG(60)  // the Charcoal Kiln apprentice's CHARCOAL
+#define FLAG_JOHTO_A2_GOT_HEADBUTT              JOHTO_STORY_FLAG(61)  // Crystal EVENT_GOT_TM02_HEADBUTT (here TM56)
+#define FLAG_JOHTO_A2_GOT_MIRACLE_SEED          JOHTO_STORY_FLAG(62)  // Route 32 cooltrainer
+#define FLAG_JOHTO_A2_GOT_ROAR                  JOHTO_STORY_FLAG(63)  // Route 32 Roar TM guy (TM05)
+#define FLAG_JOHTO_A2_GOT_POISON_BARB           JOHTO_STORY_FLAG(64)  // Frieda of Friday
+#define FLAG_JOHTO_A2_MET_FRIEDA                JOHTO_STORY_FLAG(65)
+#define FLAG_JOHTO_A2_GOT_OLD_ROD_GIFT          JOHTO_STORY_FLAG(66)  // Route 32 fishing guru (a substitute if the player owns an Old Rod)
+#define FLAG_JOHTO_A2_GOT_KINGS_ROCK            JOHTO_STORY_FLAG(67)  // Slowpoke Well B2F gym guide
+#define FLAG_JOHTO_A2_KURT_GAVE_LURE_BALL       JOHTO_STORY_FLAG(68)  // Kurt's thank-you after the Well
+#define FLAG_JOHTO_A2_SLOWPOKETAIL_OFFERED      JOHTO_STORY_FLAG(69)  // Route 32 salesman's trigger at (7, 71) has fired once
+#define FLAG_JOHTO_A2_GOT_FURY_CUTTER           JOHTO_STORY_FLAG(70)  // Bugsy's TM52 (separate so a full bag can retry)
+#define FLAG_JOHTO_A2_GOT_UNOWN_DEX             JOHTO_STORY_FLAG(71)  // the scientist's Unown Dex scene is done
+#define FLAG_JOHTO_A2_SOLVED_HO_OH_PUZZLE       JOHTO_STORY_FLAG(72)  // Ruins of Alph sliding-tile puzzles, one per chamber
+#define FLAG_JOHTO_A2_SOLVED_KABUTO_PUZZLE      JOHTO_STORY_FLAG(73)
+#define FLAG_JOHTO_A2_SOLVED_OMANYTE_PUZZLE     JOHTO_STORY_FLAG(74)
+#define FLAG_JOHTO_A2_SOLVED_AERODACTYL_PUZZLE  JOHTO_STORY_FLAG(75)
+#define FLAG_JOHTO_A2_MET_RUINS_SCIENTIST       JOHTO_STORY_FLAG(76)  // talked to the scientist outside the Ruins
+#define FLAG_JOHTO_A2_MADE_UNOWN_APPEAR         JOHTO_STORY_FLAG(77)  // Crystal EVENT_MADE_UNOWN_APPEAR_IN_RUINS: the Inner Chamber scene is done
+#define FLAG_JOHTO_A2_TALKED_TO_RUINS_COWARD    JOHTO_STORY_FLAG(78)  // Crystal EVENT_TALKED_TO_RUINS_COWARD (the tourist fisherman outside)
+#define FLAG_JOHTO_A2_OPENED_HO_OH_WALL         JOHTO_STORY_FLAG(79)  // Crystal EVENT_WALL_OPENED_IN_*_CHAMBER
+#define FLAG_JOHTO_A2_OPENED_KABUTO_WALL        JOHTO_STORY_FLAG(80)
+#define FLAG_JOHTO_A2_OPENED_OMANYTE_WALL       JOHTO_STORY_FLAG(81)
+#define FLAG_JOHTO_A2_OPENED_AERODACTYL_WALL    JOHTO_STORY_FLAG(82)
+#define FLAG_JOHTO_A2_GOT_SWEET_SCENT_GIFT      JOHTO_STORY_FLAG(83)  // Route 34 gate teacher (a White Flute)
+// Reads area 1's Togepi-egg flag (FLAG_JOHTO_A1_GOT_TOGEPI_EGG, JOHTO_STORY_FLAG(20)) by value, so this area builds before area 1 merges.
+#define FLAG_JOHTO_A2_READS_A1_GOT_TOGEPI_EGG   JOHTO_STORY_FLAG(20)
+// A daily flag (Emerald's DAILY_FLAGS block, cleared when the in-game day changes; costs no save space):
+// Crystal's ENGINE_UNION_CAVE_LAPRAS, the Friday Lapras was met today.
+#define FLAG_DAILY_JOHTO_A2_UNION_CAVE_LAPRAS   (DAILY_FLAGS_START + 0x3E)
+#define VAR_JOHTO_A2_AZALEA_SCENE               JOHTO_STORY_VAR(38)  // 0 nothing, 1 SILVER waits at Azalea's west edge (set when the Well is cleared), 2 fought
+#define VAR_JOHTO_A2_RUINS_SCENE                JOHTO_STORY_VAR(39)  // 1: the scientist has led the player to the Research Center (its Unown Dex scene is due), 0 otherwise
+#define VAR_JOHTO_A2_FARFETCHD_POS              JOHTO_STORY_VAR(37)  // Crystal wFarfetchdPosition: 1-10 (0: not placed yet)
 
 // ---- Area 3: Goldenrod, Day-Care, Sudowoodo (flags 96-155, vars 40-43 and 70-72) ----
 // Whitney's gym.
@@ -98,8 +134,49 @@
 #define JOHTO_SUICUNE_SEEN_ON_ROUTE_36            4   // area 3 writes this
 
 // ---- Area 3b: National Park and the Bug-Catching Contest (flags 481-500, vars 62-63 and 73-75) ----
+// Flags (481-486 used, 487-500 free)
+#define FLAG_JOHTO_STORY_BUG_CONTEST_HAS_MON       JOHTO_STORY_FLAG(481) // a caught contest Pokemon is waiting in a PC box (VAR_..._BOX, _SLOT)
+#define FLAG_JOHTO_STORY_BUG_CONTEST_PRIZE_SUN     JOHTO_STORY_FLAG(482) // the officer holds the SUN STONE (Crystal's EVENT_CONTEST_OFFICER_HAS_SUN_STONE)
+#define FLAG_JOHTO_STORY_BUG_CONTEST_PRIZE_EVER    JOHTO_STORY_FLAG(483) // ... the EVERSTONE
+#define FLAG_JOHTO_STORY_BUG_CONTEST_PRIZE_SITRUS  JOHTO_STORY_FLAG(484) // ... the SITRUS BERRY (Crystal's GOLD BERRY)
+#define FLAG_JOHTO_STORY_BUG_CONTEST_PRIZE_ORAN    JOHTO_STORY_FLAG(485) // ... the consolation ORAN BERRY (Crystal's BERRY)
+#define FLAG_JOHTO_STORY_GOT_QUICK_CLAW          JOHTO_STORY_FLAG(486) // the National Park teacher gave the QUICK CLAW (Crystal's EVENT_GOT_QUICK_CLAW)
+// Once a day: an unused Emerald daily flag, cleared at midnight by ClearDailyFlags (no save space).
+#define FLAG_DITTO_BUG_CONTEST_DONE_TODAY          FLAG_UNUSED_0x952
+// Vars: 62, 63, 73, 74, 75 (all used)
+#define VAR_JOHTO_BUG_CONTEST_STEPS                JOHTO_STORY_VAR(62)   // steps left in the running contest
+#define VAR_JOHTO_BUG_CONTEST_CATCH                JOHTO_STORY_VAR(63)   // PC position of the kept Pokemon: box * IN_BOX_COUNT + slot
+#define VAR_JOHTO_BUG_CONTEST_ENTRANT              JOHTO_STORY_VAR(73)   // low half of the competing Pokemon's personality
+#define VAR_JOHTO_BUG_CONTEST_SCORE                JOHTO_STORY_VAR(74)   // its Crystal contest score
+#define VAR_JOHTO_BUG_CONTEST_PHASE                JOHTO_STORY_VAR(75)   // BUG_CONTEST_PHASE_*
+#define BUG_CONTEST_PHASE_NONE     0
+#define BUG_CONTEST_PHASE_RUNNING  1   // the contest is on: the first Pokemon only, PARK BALLS in the bag
+#define BUG_CONTEST_PHASE_RESULTS  2   // it is over; the judging plays when the Route 36 gate loads
 
 // ---- Area 4: Ecruteak, Burned Tower, Routes 37-39 (flags 156-195, vars 44-46) ----
+// Flags (156-170 used, 171-195 free). Vars 44-46 and 76-78 are all used.
+#define FLAG_JOHTO_STORY_BURNED_TOWER_HOLE       JOHTO_STORY_FLAG(156) // Crystal's EVENT_HOLE_IN_BURNED_TOWER: the hole in 1F is open
+#define FLAG_JOHTO_STORY_MET_EUSINE              JOHTO_STORY_FLAG(157) // Eusine introduced himself in the Burned Tower (area 4 sets; Eusine's later scenes read)
+#define FLAG_JOHTO_STORY_GOT_TM30_SHADOW_BALL    JOHTO_STORY_FLAG(158) // Morty's TM
+#define FLAG_JOHTO_STORY_GOT_EEVEE               JOHTO_STORY_FLAG(159) // Bill's Eevee (Crystal's EVENT_GOT_EEVEE)
+#define FLAG_JOHTO_STORY_GOT_ITEMFINDER_GIFT     JOHTO_STORY_FLAG(160) // the Itemfinder man's gift (the Itemfinder, or a substitute if the player owns one)
+#define FLAG_JOHTO_STORY_GOT_SURF_SUBSTITUTE     JOHTO_STORY_FLAG(161) // the Dance Theater old man's gift (Crystal: HM03 Surf; substitute)
+#define FLAG_JOHTO_STORY_HEALED_MOOMOO           JOHTO_STORY_FLAG(162) // Crystal's EVENT_HEALED_MOOMOO: the MILTANK ate seven berries
+#define FLAG_JOHTO_STORY_TALKED_TO_FARMER        JOHTO_STORY_FLAG(163) // EVENT_TALKED_TO_FARMER_ABOUT_MOOMOO
+#define FLAG_JOHTO_STORY_GOT_SNORE_SUBSTITUTE    JOHTO_STORY_FLAG(164) // the farmer's wife's gift (Crystal: TM13 Snore; substitute)
+#define FLAG_JOHTO_STORY_MET_SUNNY               JOHTO_STORY_FLAG(165) // EVENT_MET_SUNNY_OF_SUNDAY
+#define FLAG_JOHTO_STORY_GOT_MAGNET              JOHTO_STORY_FLAG(166) // EVENT_GOT_MAGNET_FROM_SUNNY
+#define FLAG_JOHTO_STORY_KOJI_ALLOWS_PASSAGE     JOHTO_STORY_FLAG(167) // EVENT_KOJI_ALLOWS_YOU_PASSAGE_TO_TIN_TOWER: the Wise Trio let the player through
+#define FLAG_JOHTO_STORY_FOUGHT_SUICUNE          JOHTO_STORY_FLAG(168) // Crystal's EVENT_FOUGHT_SUICUNE (area 9 sets at the Tin Tower; the sages and the trio stop blocking)
+#define FLAG_JOHTO_STORY_SAGE_HEARD_BELL         JOHTO_STORY_FLAG(169) // the sage at the Tin Tower entrance heard the Clear Bell and stands aside
+#define FLAG_JOHTO_STORY_BILL_SCENE_DONE         JOHTO_STORY_FLAG(170) // Bill's Time Capsule scene in the Ecruteak Pokemon Center has played
+// Vars
+#define VAR_JOHTO_BURNED_TOWER_SCENE             JOHTO_STORY_VAR(44)  // Burned Tower 1F: 0 Eusine's introduction pending, 1 the rival's trigger armed, 2 done
+#define VAR_JOHTO_RELEASE_SCENE                  JOHTO_STORY_VAR(45)  // Burned Tower B1F: 0 the beasts have not been released, 1 done
+#define VAR_JOHTO_WISE_TRIO_SCENE                JOHTO_STORY_VAR(46)  // Wise Trio's Room (7,4): 0 blocks the way to the Tin Tower, 1 passage allowed
+#define VAR_JOHTO_TIN_TOWER_SAGE_SCENE           JOHTO_STORY_VAR(76)  // Tin Tower entrance (4,7)/(5,7): 0 the sage steps into the player's way, 1 the way is open
+#define VAR_JOHTO_MOOMOO_BERRIES                 JOHTO_STORY_VAR(77)  // Crystal's wMooMooBerries: berries fed to the sick MILTANK (seven heal her)
+#define VAR_JOHTO_GYM_SCENE                      JOHTO_STORY_VAR(78)  // Ecruteak Gym: 0 forced out until the beasts are released (not used as a var scene: see EcruteakGym), reserved
 
 // ---- Area 5: Olivine, Cianwood, Routes 40-41 (flags 196-225, vars 47-48 and 79-81) ----
 // Flags (196-210 used, 211-225 free)
@@ -189,10 +266,54 @@
 #define VAR_JOHTO_MAGIKARP_RECORD             JOHTO_STORY_VAR(82) // longest Magikarp shown to the Lake of Rage guru (feet*100 + hundredths)
 
 // ---- Area 7: Radio Tower takeover, Goldenrod Underground (flags 276-315, vars 53-55) ----
+#define FLAG_JOHTO_A7_BEAT_FAKE_DIRECTOR              JOHTO_STORY_FLAG(276)  // the impostor is beaten and gave the BASEMENT KEY
+#define FLAG_JOHTO_A7_USED_BASEMENT_KEY               JOHTO_STORY_FLAG(277)  // the Underground's basement door is open
+#define FLAG_JOHTO_A7_GOT_CARD_KEY                    JOHTO_STORY_FLAG(278)  // the real Director gave the CARD KEY
+#define FLAG_JOHTO_A7_USED_CARD_KEY                   JOHTO_STORY_FLAG(279)  // the Radio Tower 3F shutter is open
+#define FLAG_JOHTO_A7_GOT_SUNNY_DAY                   JOHTO_STORY_FLAG(280)  // 3F woman's TM
+#define FLAG_JOHTO_A7_GOT_PINK_BOW                    JOHTO_STORY_FLAG(281)  // DJ Mary's gift (SILK SCARF)
+#define FLAG_JOHTO_A7_SWITCH_1                        JOHTO_STORY_FLAG(285)  // Underground switch is on
+#define FLAG_JOHTO_A7_SWITCH_2                        JOHTO_STORY_FLAG(286)  // Underground switch is on
+#define FLAG_JOHTO_A7_SWITCH_3                        JOHTO_STORY_FLAG(287)  // Underground switch is on
+#define FLAG_JOHTO_A7_EMERGENCY_SWITCH                JOHTO_STORY_FLAG(288)  // Underground switch is on
+#define FLAG_JOHTO_A7_SHUTTER_4                       JOHTO_STORY_FLAG(289)  // Crystal's EVENT_SWITCH_4: that pair of shutters is moved
+#define FLAG_JOHTO_A7_SHUTTER_5                       JOHTO_STORY_FLAG(290)  // Crystal's EVENT_SWITCH_5: that pair of shutters is moved
+#define FLAG_JOHTO_A7_SHUTTER_6                       JOHTO_STORY_FLAG(291)  // Crystal's EVENT_SWITCH_6: that pair of shutters is moved
+#define FLAG_JOHTO_A7_SHUTTER_7                       JOHTO_STORY_FLAG(292)  // Crystal's EVENT_SWITCH_7: that pair of shutters is moved
+#define FLAG_JOHTO_A7_SHUTTER_8                       JOHTO_STORY_FLAG(293)  // Crystal's EVENT_SWITCH_8: that pair of shutters is moved
+#define FLAG_JOHTO_A7_SHUTTER_9                       JOHTO_STORY_FLAG(294)  // Crystal's EVENT_SWITCH_9: that pair of shutters is moved
+#define FLAG_JOHTO_A7_SHUTTER_10                      JOHTO_STORY_FLAG(295)  // Crystal's EVENT_SWITCH_10: that pair of shutters is moved
+#define FLAG_JOHTO_A7_SHUTTER_11                      JOHTO_STORY_FLAG(296)  // Crystal's EVENT_SWITCH_11: that pair of shutters is moved
+#define FLAG_JOHTO_A7_SHUTTER_12                      JOHTO_STORY_FLAG(297)  // Crystal's EVENT_SWITCH_12: that pair of shutters is moved
+#define FLAG_JOHTO_A7_SHUTTER_13                      JOHTO_STORY_FLAG(298)  // Crystal's EVENT_SWITCH_13: that pair of shutters is moved
+#define FLAG_JOHTO_A7_SHUTTER_14                      JOHTO_STORY_FLAG(299)  // Crystal's EVENT_SWITCH_14: that pair of shutters is moved
+#define VAR_JOHTO_A7_SWITCH_POSITION                 JOHTO_STORY_VAR(53) // Crystal's wUndergroundSwitchPositions, 0-255
+#define VAR_JOHTO_A7_TOWER_SCENE                     JOHTO_STORY_VAR(54) // RadioTower5F: 0 fake director, 1 Rocket boss, 2 done
+#define VAR_JOHTO_A7_UNDERGROUND_RIVAL               JOHTO_STORY_VAR(55) // 0 SILVER waits in the switch room, 1 beaten
+#define VAR_JOHTO_A7_LUCKY_WEEK                      JOHTO_STORY_VAR(85) // week + 1 of the last Lucky Number prize
+// Daily flags (cleared by ClearDailyFlags), as area 5's Shuckle flag.
+#define FLAG_DITTO_GOT_HAIRCUT_TODAY                 FLAG_UNUSED_0x95C
+#define FLAG_DITTO_BARGAIN_SHOP_CLOSED               FLAG_UNUSED_0x95D
 
 // ---- Area 8: Ice Path, Blackthorn, Dragon's Den (flags 316-355, vars 56-58) ----
+#define FLAG_JOHTO_A8_BEAT_CLAIR             JOHTO_STORY_FLAG(316) // Crystal's EVENT_BEAT_CLAIR (the badge comes later, in the Dragon Shrine)
+#define FLAG_JOHTO_A8_GOT_TM55               JOHTO_STORY_FLAG(317) // Clair's DragonBreath TM
+#define FLAG_JOHTO_A8_GOT_BLACKGLASSES       JOHTO_STORY_FLAG(318)
+#define FLAG_JOHTO_A8_ITEM_ICE_1F_SUB        JOHTO_STORY_FLAG(319) // the ball where Crystal keeps HM Waterfall
+#define FLAG_JOHTO_A8_ITEM_ICE_B2F_TM_REST   JOHTO_STORY_FLAG(320)
+#define FLAG_JOHTO_A8_ITEM_DARK_CAVE_SUB     JOHTO_STORY_FLAG(321) // the ball where Crystal keeps TM Snore
+#define FLAG_JOHTO_A8_MET_SANTOS             JOHTO_STORY_FLAG(322)
+#define FLAG_JOHTO_A8_GOT_SPELL_TAG          JOHTO_STORY_FLAG(323)
+#define FLAG_JOHTO_A8_GOT_DRATINI            JOHTO_STORY_FLAG(324)
+#define FLAG_JOHTO_A8_QUIZ_WRONG             JOHTO_STORY_FLAG(325) // any wrong answer: the Dratini has no ExtremeSpeed
+#define FLAG_JOHTO_A8_GOT_THIRD_STARTER      JOHTO_STORY_FLAG(326) // Elm's last Pokemon, after Clair
+#define FLAG_JOHTO_A8_EMY_TRADE_DONE         JOHTO_STORY_FLAG(327)
+#define VAR_JOHTO_A8_DEN_SCENE               JOHTO_STORY_VAR(56)   // 0 nothing, 1 Clair waits outside the shrine with the TM, 2 done
 
 // ---- Area 9: Tin Tower, Whirl Islands, the legendaries (flags 356-395, vars 59-61) ----
+#define FLAG_JOHTO_STORY_GOT_RAINBOW_WING        JOHTO_STORY_FLAG(356) // the Wise Trio's sage gave it; the Tin Tower stairs are open
+#define FLAG_JOHTO_STORY_FOUGHT_HO_OH            JOHTO_STORY_FLAG(357) // Crystal's EVENT_FOUGHT_HO_OH (gone, however the battle ended)
+#define FLAG_JOHTO_STORY_FOUGHT_LUGIA            JOHTO_STORY_FLAG(358) // Crystal's EVENT_FOUGHT_LUGIA (likewise)
 
 // ---- Postgame, reserved (flags 396-440) ----
 

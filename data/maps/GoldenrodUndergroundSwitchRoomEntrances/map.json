@@ -155,7 +155,8 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "GoldenrodUndergroundSwitchRoomEntrances_ObjectEvent",
-      "flag": "FLAG_JOHTO_HIDE_RIVAL_GOLDENROD_UNDERGROUND"
+      "flag": "FLAG_JOHTO_HIDE_RIVAL_GOLDENROD_UNDERGROUND",
+      "local_id": "LOCALID_GOLDENROD_SWITCH_ROOM_RIVAL"
     }
   ],
   "warp_events": [
@@ -223,7 +224,26 @@
       "dest_warp_id": "12"
     }
   ],
-  "coord_events": [],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 19,
+      "y": 4,
+      "elevation": 0,
+      "var": "VAR_JOHTO_A7_UNDERGROUND_RIVAL",
+      "var_value": "0",
+      "script": "GoldenrodUndergroundSwitchRoomEntrances_EventScript_Rival1"
+    },
+    {
+      "type": "trigger",
+      "x": 19,
+      "y": 5,
+      "elevation": 0,
+      "var": "VAR_JOHTO_A7_UNDERGROUND_RIVAL",
+      "var_value": "0",
+      "script": "GoldenrodUndergroundSwitchRoomEntrances_EventScript_Rival2"
+    }
+  ],
   "bg_events": [
     {
       "type": "sign",

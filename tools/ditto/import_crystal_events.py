@@ -121,6 +121,13 @@ HAND_OVERRIDES = {
     "BlackthornGym1F": {"BlackthornGymClairScript": {"label": "BlackthornGym1F_EventScript_Clair", "keep": True}},
 }
 
+# Crystal script label -> graphics id, per map, where Crystal draws one object with a sprite that
+# its script swaps at run time (variablesprite): the object keeps Crystal's place and gets the
+# sprite it will show. AzaleaTown's "ObjectEvent" is the rival, drawn as a Rocket until the Well is cleared.
+GFX_OVERRIDES = {
+    "AzaleaTown": {"ObjectEvent": "OBJ_EVENT_GFX_BOY_3"},
+}
+
 # Crystal objects that are not placed because the hand-made design replaces them (by Crystal
 # script label, per map). Crystal's League gate has an officer and two black belts that guard
 # the Kanto side; here the gate has our own guards (map_overrides.py), and the black belt at
@@ -183,6 +190,9 @@ FRUIT_ITEMS = {
     "GRN_APRICORN": "ITEM_GREEN_APRICORN", "WHT_APRICORN": "ITEM_WHITE_APRICORN", "BLK_APRICORN": "ITEM_BLACK_APRICORN",
     "PNK_APRICORN": "ITEM_PINK_APRICORN",
 }
+# Item balls with a berry (the Ruins of Alph item rooms) give the same Gen 3 berry as the trees do, not nothing.
+ITEM_ALIASES.update({k: v for k, v in FRUIT_ITEMS.items() if "BERRY" in k})
+
 # Fruit tree flags: the 23 Johto trees (Crystal's FRUITTREE ids 1-23, the rest are Kanto's) take Emerald's
 # daily flags DAILY_FLAGS_START + 0x15 ... 0x2B (formerly unused), in Crystal's order. Never move them.
 FRUIT_DAILY_FIRST = 0x15
@@ -957,6 +967,9 @@ class Importer:
         scripts_text = scripts_path.read_text()
         outside = strip_block(scripts_text)
         hand = defined_labels(outside)
+        # hand scripts that open with a trainerbattle: the engine reads a trainer object's script as one when it
+        # spots the player, so only these may keep Crystal's sight
+        battlers = set(re.findall(r"^(\w+)::?[ \t]*\n(?:[ \t]*(?:@[^\n]*)?\n)*[ \t]+trainerbattle", outside, re.M))
         overrides = HAND_OVERRIDES.get(name, {})
         override_labels = {v["label"] for v in overrides.values() if not v.get("keep")}
         hand = hand | {v["label"] for v in overrides.values() if v.get("keep")}
@@ -968,8 +981,9 @@ class Importer:
         mapid = self.map_const[name][len("MAP_"):]
         existing_trees = [o for o in (mj.get("object_events") or []) if o.get("script") == "EventScript_CutTree"]
         # an object keeps the local_id its map.json entry was given by hand (scripts name it), when the
-        # regenerated object has the same script label, tile and hide flag (time-of-day copies share the first two)
-        old_local_ids = {(o["script"], o["x"], o["y"], o.get("flag")): o["local_id"]
+        # regenerated object has the same script label, tile and hide flag (two objects can share a script
+        # and a tile: Burned Tower B1F's dormant and awake beasts differ only by their flag)
+        old_local_ids = {(o["script"], o["x"], o["y"], o.get("flag", "0")): o["local_id"]
                          for o in (mj.get("object_events") or []) if o.get("local_id")}
         next_temp = 0x11 + len(existing_trees)
 
@@ -988,6 +1002,7 @@ class Importer:
                 self.problems[f"{name}: {e} not in crystal_gfx_map"] += 1
                 continue
             self.sprites_used[spr] += 1
+            g = GFX_OVERRIDES.get(name, {}).get(script, g)
             obj = OrderedDict([
                 ("graphics_id", g), ("x", x), ("y", y), ("elevation", 3), ("movement_type", mt),
                 ("movement_range_x", int(rx)), ("movement_range_y", int(ry)),
@@ -1011,6 +1026,10 @@ class Importer:
             if our_label in hand:
                 obj["script"] = our_label
                 obj["flag"] = self.event_flag(flag_const, "HIDE") if flag_const else "0"
+                if otype == "OBJECTTYPE_TRAINER" and our_label in battlers:
+                    # a hand-scripted trainer (scripted outcome) keeps Crystal's sight, as Kanto's does
+                    obj["trainer_type"] = "TRAINER_TYPE_NORMAL"
+                    obj["trainer_sight_or_berry_tree_id"] = str(int(sight))
                 auto_merged.add(our_label)
                 self.stats["objects: hand-scripted in place"] += 1
                 objects.append(obj)
@@ -1143,7 +1162,7 @@ class Importer:
             final.append(o)
         objects = final
         for o in objects:
-            lid = old_local_ids.get((o["script"], o["x"], o["y"], o.get("flag")))
+            lid = old_local_ids.get((o["script"], o["x"], o["y"], o.get("flag", "0")))
             if lid and "local_id" not in o:
                 o["local_id"] = lid
 

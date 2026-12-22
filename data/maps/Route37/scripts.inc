@@ -1,9 +1,85 @@
+@ Project Ditto: area 4. SUNNY of Sunday appears on Sundays only and gives a MAGNET once (as Crystal).
+Route37_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, Route37_OnTransition
+	.byte 0
+
+Route37_OnTransition:
+	getweekday
+	goto_if_eq VAR_RESULT, WEEKDAY_SUNDAY, Route37_SunnyHere
+	setflag FLAG_JOHTO_HIDE_ROUTE_37_SUNNY_OF_SUNDAY
+	end
+
+Route37_SunnyHere:
+	clearflag FLAG_JOHTO_HIDE_ROUTE_37_SUNNY_OF_SUNDAY
+	end
+
+Route37_SunnyScript::
+	lock
+	faceplayer
+	goto_if_set FLAG_JOHTO_STORY_GOT_MAGNET, Route37_SunnyAfter
+	getweekday
+	goto_if_ne VAR_RESULT, WEEKDAY_SUNDAY, Route37_SunnyNotSunday
+	goto_if_set FLAG_JOHTO_STORY_MET_SUNNY, Route37_SunnyGift
+	msgbox Route37_Text_MeetSunny, MSGBOX_DEFAULT
+	setflag FLAG_JOHTO_STORY_MET_SUNNY
+Route37_SunnyGift:
+	msgbox Route37_Text_SunnyGivesGift, MSGBOX_DEFAULT
+	checkitemspace ITEM_MAGNET
+	goto_if_eq VAR_RESULT, FALSE, Route37_SunnyBagFull
+	giveitem ITEM_MAGNET
+	setflag FLAG_JOHTO_STORY_GOT_MAGNET
+	msgbox Route37_Text_SunnyGave, MSGBOX_DEFAULT
+	release
+	end
+
+Route37_SunnyAfter:
+	msgbox Route37_Text_SunnySunday, MSGBOX_DEFAULT
+	release
+	end
+
+Route37_SunnyNotSunday:
+	msgbox Route37_Text_SunnyNotSunday, MSGBOX_DEFAULT
+	release
+	end
+
+Route37_SunnyBagFull:
+	msgbox gText_TooBadBagIsFull, MSGBOX_DEFAULT
+	release
+	end
+
+Route37_Text_MeetSunny:
+	.string "SUNNY: Hi!\p"
+	.string "I'm SUNNY of Sunday, meaning it's\n"
+	.string "Sunday today!$"
+
+Route37_Text_SunnyGivesGift:
+	.string "I was told to give you this if I saw\n"
+	.string "you!$"
+
+Route37_Text_SunnyGave:
+	.string "SUNNY: That thing…\p"
+	.string "Um…\p"
+	.string "… What was it now…\p"
+	.string "…\p"
+	.string "Oh! I remember now!\p"
+	.string "A POKéMON that knows electric moves\n"
+	.string "should hold it.\p"
+	.string "My sis MONICA said it powers up\n"
+	.string "electric moves!$"
+
+Route37_Text_SunnySunday:
+	.string "SUNNY: My sisters and brothers are\n"
+	.string "MONICA, TUSCANY, WESLEY, ARTHUR,\l"
+	.string "FRIEDA and SANTOS.\p"
+	.string "They're all older than me!$"
+
+Route37_Text_SunnyNotSunday:
+	.string "SUNNY: Isn't today Sunday?\n"
+	.string "Um… I forgot!$"
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for Route37, translated by tools/ditto/import_crystal_events.py.
 @ Crystal map callback not ported: MAPCALLBACK_OBJECTS, Route37SunnyCallback
-
-Route37_MapScripts::
-	.byte 0
 
 Route37_TrainerTwinsAnnandanne1::
 	trainerbattle_single TRAINER_JOHTO_TWINS_ANNANDANNE1, Route37_TwinsAnnandanne1SeenText, Route37_TwinsAnnandanne1BeatenText
@@ -38,11 +114,6 @@ Route37_FruitTree1_Picked::
 Route37_FruitTree1_PickedToday::
 	setvar VAR_0x8009, TRUE
 	return
-
-@ Project Ditto placeholder: needs hand script (time, day or game state: readvar; Crystal SunnyScript)
-Route37_SunnyScript::
-	msgbox Route37_MeetSunnyText_Placeholder, MSGBOX_NPC
-	end
 
 Route37_FruitTree2::
 	setvar VAR_0x8008, ITEM_BLUE_APRICORN
@@ -117,9 +188,6 @@ Route37_PsychicGregBeatenText:
 Route37_PsychicGregAfterBattleText:
 	.string "Putting POKéMON to sleep or paralyzing\n"
 	.string "them are good battle techniques.$"
-
-Route37_MeetSunnyText_Placeholder:
-	.string "SUNNY: Hi!$"
 
 Route37_SignText:
 	.string "ROUTE 37$"

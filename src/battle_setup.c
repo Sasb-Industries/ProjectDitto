@@ -2,6 +2,7 @@
 #include "battle.h"
 #include "ditto_ghost.h"
 #include "battle_setup.h"
+#include "ditto_bug_contest.h"
 #include "battle_transition.h"
 #include "main.h"
 #include "task.h"
@@ -81,6 +82,8 @@ static void DoStandardWildBattle(void);
 static void DoGhostBattle(void);
 static void CB2_EndMarowakBattle(void);
 static void CB2_EndWildBattle(void);
+static void CB2_EndBugContestBattle(void);
+static void DoBugContestBattle(void);
 static void CB2_EndScriptedWildBattle(void);
 static u8 GetWildBattleTransition(void);
 static u8 GetTrainerBattleTransition(void);
@@ -98,6 +101,7 @@ static const u8 *GetIntroSpeechOfApproachingTrainer(void);
 static const u8 *GetTrainerCantBattleSpeech(void);
 
 EWRAM_DATA static u16 sTrainerBattleMode = 0;
+EWRAM_DATA bool8 gDittoNoEscapeBattle = FALSE; // Project Ditto: Crystal's BATTLETYPE_SUICUNE
 EWRAM_DATA static u16 sRivalBattleFlags = 0; // Project Ditto: TRAINER_BATTLE_EARLY_RIVAL (from FireRed)
 EWRAM_DATA u16 gTrainerBattleOpponent_A = 0;
 EWRAM_DATA u16 gTrainerBattleOpponent_B = 0;
@@ -404,6 +408,7 @@ static void CreateBattleStartTask(u8 transition, u16 song)
     // Project Ditto: only a ghost battle sets these again, right after this call.
     gDittoGhostBattle = DITTO_GHOST_NONE;
     gDittoGhostRevealed = FALSE;
+    gDittoNoEscapeBattle = FALSE; // only the Suicune special sets it, right after this call.
 }
 
 #undef tState
@@ -429,7 +434,9 @@ static bool8 CheckSilphScopeInPokemonTower(u16 mapGroup, u16 mapNum)
 
 void BattleSetup_StartWildBattle(void)
 {
-    if (GetSafariZoneFlag())
+    if (DittoBugContestActive())
+        DoBugContestBattle();
+    else if (GetSafariZoneFlag())
         DoSafariBattle();
     else if (CheckSilphScopeInPokemonTower(gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum))
         DoGhostBattle();
@@ -558,6 +565,15 @@ void BattleSetup_StartScriptedWildBattle(void)
     TryUpdateGymLeaderRematchFromWild();
 }
 
+// Project Ditto: Tin Tower's Suicune, as Crystal's BATTLETYPE_SUICUNE: the scripted wild battle with
+// Crystal's Suicune music, from which the player cannot run or be blown away.
+void DittoStartSuicuneBattle(void)
+{
+    BattleSetup_StartScriptedWildBattle();
+    gDittoNoEscapeBattle = TRUE;
+    PlayNewMapMusic(MUS_GSC_SUICUNE_BATTLE);
+}
+
 void BattleSetup_StartLatiBattle(void)
 {
     LockPlayerFieldControls();
@@ -660,6 +676,41 @@ void StartRegiBattle(void)
     IncrementGameStat(GAME_STAT_WILD_BATTLES);
     IncrementDailyWildBattles();
     TryUpdateGymLeaderRematchFromWild();
+}
+
+// Project Ditto: the Bug-Catching Contest's wild battle (src/ditto_bug_contest.c). Only the first
+// Pokemon takes part; the party count is masked until the battle ends.
+static void DoBugContestBattle(void)
+{
+    LockPlayerFieldControls();
+    FreezeObjectEvents();
+    StopPlayerAvatar();
+    gMain.savedCallback = CB2_EndBugContestBattle;
+    gBattleTypeFlags = 0;
+    DittoBugContestStartBattle();
+    CreateBattleStartTask(GetWildBattleTransition(), 0);
+    IncrementGameStat(GAME_STAT_TOTAL_BATTLES);
+    IncrementGameStat(GAME_STAT_WILD_BATTLES);
+    IncrementDailyWildBattles();
+}
+
+static void CB2_EndBugContestBattle(void)
+{
+    DittoBugContestEndBattle();
+    CpuFill16(0, (void *)(BG_PLTT), BG_PLTT_SIZE);
+    ResetOamRange(0, 128);
+
+    if (IsPlayerDefeated(gBattleOutcome) == TRUE)
+    {
+        SetMainCallback2(CB2_WhiteOut);
+    }
+    else
+    {
+        // The script after the battle files the catch and ends the contest if the balls are gone.
+        ScriptContext_SetupScript(DittoBugContestAfterBattleScript());
+        ScriptContext_Stop();
+        SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
+    }
 }
 
 static void CB2_EndWildBattle(void)

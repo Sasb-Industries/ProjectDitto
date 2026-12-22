@@ -1,0 +1,23 @@
+-- Before the takeover the tower is ordinary: civilians, no Rockets, and the black belt shuts the way
+-- up from 2F, so 3F and above cannot be reached.
+test(function()
+    ja3Ready()
+    warp(C.MAP_RADIO_TOWER_1F, 8, 5)
+    shot("ja7_before_1f")
+    expect(not flag(C.FLAG_JOHTO_HIDE_GOLDENROD_CITY_CIVILIANS), "civilians shown")
+    expect(flag(C.FLAG_JOHTO_HIDE_RADIO_TOWER_ROCKET_TAKEOVER), "Rockets hidden")
+    ja7Talk(C.MAP_RADIO_TOWER_1F, 4, 6, KEY.RIGHT)
+    shot("ja7_before_receptionist")
+    dismiss()
+    -- the card woman and the lucky number man stand there
+    ja7Talk(C.MAP_RADIO_TOWER_1F, 12, 7, KEY.UP)
+    shot("ja7_before_cardwoman")
+    dismiss()
+    warp(C.MAP_RADIO_TOWER_2F, 0, 2)
+    shot("ja7_before_2f")
+    expect(not flag(C.FLAG_JOHTO_HIDE_RADIO_TOWER_BLACKBELT_BLOCKS_STAIRS), "black belt on duty")
+    expect(not step(KEY.UP), "the black belt blocks the stairs")
+    expect(map() == C.MAP_RADIO_TOWER_2F, "still on 2F")
+    expect(not go(0, 0) or map() == C.MAP_RADIO_TOWER_2F, "no way round him")
+    face(KEY.UP); interact(); shot("ja7_before_belt"); dismiss()
+end)
