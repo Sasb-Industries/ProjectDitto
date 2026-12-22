@@ -15,7 +15,7 @@ One Game Boy Advance game on the Emerald engine covering Hoenn, Kanto, the Sevii
 | Engine | `pret/pokeemerald`, built with the modern compiler (`make modern`). |
 | Roster | The 386 Gen 1–3 Pokémon only. No later generations and no Megas for 1.0. |
 | Later-gen moves | None, with one named exception: Rock Climb (Gen 4), added as HM10. Fairy moves are still open item 19. |
-| Battle mechanics | Gen 3, plus the modern physical/special split (each move has its own category, as from Gen 4 on), which we add ourselves. |
+| Battle mechanics | Gen 3, plus the modern physical/special split (each move has its own category, as from Gen 4 on), which we add ourselves. Confirmed (decided 2026-12-21): this covers Emerald Legacy's physical Dark and special Ghost; its other extras (weak abilities, berries) are not planned for 1.0. |
 | Story shape | One authored route starting in Littleroot. A choice of starting town is a post-1.0 idea (ideas.md). |
 | Region order | Nested: Hoenn badges 1–5 → Kanto badges 1–7 and Sevii 1–3 → all of Johto, ending at Blackthorn → back through Kanto for Viridian Gym, Indigo and Sevii 4–7 → back to Hoenn for badges 6–8 and the league. Details in route.md. Reconfirmed 2026-12-19 over Hoenn → Johto → Kanto: Kanto must come before Johto for the Rocket through-line. |
 | Region links | Real, walkable routes, each different, each gated; no boat or cutscene travel between regions. Hoenn–Kanto: a new sea route west of Dewford into a sea-cave dungeon, out south of Pallet Town, gated by Surf. Kanto–Johto: Tohjo Falls unchanged, gated by Waterfall. Both stay open once passed. The regions need not sit in a line. |
@@ -32,9 +32,10 @@ One Game Boy Advance game on the Emerald engine covering Hoenn, Kanto, the Sevii
 | Legendaries and mythicals | Keep each original in-game method where one existed. Ticket-only ones (Mew, Jirachi, Deoxys, the second Lati) get new designs. Full table in route.md. |
 | Faithfulness | Kanto's and Johto's original roadblocks, events and puzzles (Snorlax, Sudowoodo, the Ilex Forest Farfetch'd, gym puzzles and the rest) all go back in with each region's content. Leave one out only if it conflicts with the new story. |
 | Build order | Skeleton first: the whole route walkable start to credits with links, gates and new HMs working, then content region by region. |
-| Day/night | Throughout the game, in every region. Some Pokémon appear only at certain times in certain areas. Hotels let the player sleep through the night. |
+| Day/night | Throughout the game, in every region. Some Pokémon appear only at certain times in certain areas. Going to bed anywhere (home, hotels) moves the game on to the next day at 8:00 in the morning (decided 2026-12-21). |
 | Johto systems | Everything Johto-specific comes along: headbutt trees, Apricorns and Kurt's balls, and the rest. |
-| TMs | Single-use, as in Gen 3, but every TM can be bought again and again somewhere. Which shops sell which TMs is decided later. Dig stops being a TM when it becomes HM11. |
+| TMs | Single-use, as in Gen 3, but every TM can be bought again and again. Each TM is sold in exactly one shop, spread over the regions, so the player has to travel for it (decided 2026-12-21). Dig stops being a TM when it becomes HM11. |
+| Every move stays | No move that a player could get in Crystal, FireRed, LeafGreen or Emerald goes missing. Nightmare becomes a TM again; other moves in the same position are to be listed, and Sasha decides how each is obtained (decided 2026-12-21). |
 | Move relearner and tutors | Yes. |
 | Exp. Share | As in Gen 3: a held item that shares with one Pokémon. |
 | Shiny rate | 1/4096 (Gen 3 is 1/8192). |
@@ -63,9 +64,9 @@ One Game Boy Advance game on the Emerald engine covering Hoenn, Kanto, the Sevii
 | Levels | Fixed per area, set along the story route. Early areas stay easy when revisited; late areas are hard if reached early, which acts as a soft wall. No runtime scaling. |
 | Plots | Keep each region's storyline. Change them only where needed for one region to lead into the next, and keep those changes small, but a game that flows well comes first. |
 | Sevii Islands | In 1.0, all seven, working as in FireRed: islands 1–3 after Cinnabar, 4–7 after Indigo. Extra Pokémon can be hidden there. |
-| Art | For 1.0, every region is drawn in Emerald's tiles, using a conversion tool plus hand cleanup. Game Boy Color tiles in Johto are not acceptable for 1.0. |
-| Kanto and Sevii maps | Ported 1:1 from `pret/pokefirered`. They use FireRed's tilesets until the conversion tool exists. The player character keeps the Emerald look. |
-| Johto maps | Converted 1:1 from `pret/pokecrystal` by `tools/ditto/import_crystal.py`. They use Crystal's own tiles until the conversion tool exists. |
+| Art | Each region keeps its own look: Hoenn in Emerald's tiles, Kanto and Sevii in FireRed and LeafGreen's, Johto in Crystal's Game Boy Color tiles. Nothing is converted (decided 2026-12-21); this replaces the earlier plan of everything in Emerald's tiles. Sasha will judge Johto's look again after playing it. |
+| Kanto and Sevii maps | Ported 1:1 from `pret/pokefirered`. They keep FireRed's tilesets. The player character keeps the Emerald look. |
+| Johto maps | Converted 1:1 from `pret/pokecrystal` by `tools/ditto/import_crystal.py`. They keep Crystal's own tiles. |
 | Completeness | All 386 obtainable in one solo playthrough. Trade evolutions become item or level evolutions. All nine starters, both fossils of each pair and the event-only mythicals are obtainable in-game. |
 | Old Emerald features | Battle Frontier, contests and the rest stay for now. The one cut (2026-12-19): Mystery Gift and e-Reader storage, removed to free save space for the new regions' flags. Every mythical has an in-game route instead. |
 | Kanto trainers and wild Pokémon | FireRed's, re-levelled to the route (first visit about 30–55). Route trainers keep FireRed's species, evolved to suit their level. Gym leaders and Rocket bosses keep their signature Pokémon but get fuller teams of their type from Gen 1–3, with real movesets. Wild tables merge FireRed and LeafGreen; extra Gen 2–3 placement is a later pass. Encounter rates are FireRed's scaled ×1.8, so a step has the same chance as in FireRed (the two engines roll differently); confirmed 2026-12-19. |
@@ -126,6 +127,16 @@ One Game Boy Advance game on the Emerald engine covering Hoenn, Kanto, the Sevii
 | Bug-Catching Contest | 1,500 steps instead of 20 minutes; catches scored at Crystal's levels. (decided 2026-12-21) |
 | SILVER in the Dragon's Den | From the eighth Johto badge, on his Crystal weekdays. (decided 2026-12-21) |
 | New Bark house | The relative there is the player's grandmother. (decided 2026-12-21) |
+| Celebi's scene | The drafted words are approved (decided 2026-12-21). |
+| Kurt and the GS Ball | He still makes balls on the day he checks it. (decided 2026-12-21) |
+| Way into Johto | The League gate's guard also asks for Waterfall, so nobody gets stuck in Johto. (decided 2026-12-21) |
+| Hall of Fame | Only at the Hoenn League; Indigo has no recording or ribbons. (decided 2026-12-21) |
+| Pokédex area screen | Hides a region until the player has been there. (decided 2026-12-21) |
+| Late levels | Articuno 75, Mewtwo 85, Steven 95 after the credits, Deoxys 80. Routes 123 and 134 get late wild levels. Late Hoenn's draft levels and the 5% Deep Sea Scale are accepted. (decided 2026-12-21) |
+| SILVER's egg, Birch's last starter | The egg is handed over in the Dragon's Den (Tuesdays, Thursdays); Birch's last starter is level 5. (decided 2026-12-21) |
+| The second Mt. Moon fossil | Pewter's museum scientist gives it after Indigo. (decided 2026-12-21) |
+| Moon and Sun Stones | Sold in Celadon's evolution shop, 2100 each. (decided 2026-12-21) |
+| Kurt's balls | Their looks are approved. (decided 2026-12-21) |
 | Teaching the new evolutions | One character in an early Kanto Pokémon Center explains them. (decided 2026-12-21) |
 | Route 5 Day-Care | Takes in a Pokémon, as in FireRed (about 140 bytes of save space). (decided 2026-12-21) |
 | After Indigo | The four hidden Saffron Fan Club members appear, and Goldenrod's coin move tutor opens. (decided 2026-12-21) |
@@ -153,7 +164,7 @@ Items marked "Resolved" were decided on 2026-12-19 and keep their numbers so old
 11. **Region order.** Resolved; see Decided. The player first leaves Hoenn after beating Norman.
 12. **Changing natures and IVs.** Whether, and how. Needs its own discussion. (Showing them is decided.)
 13. **Physical/special details.** Moves that need a call, such as Hidden Power and Curse.
-14. **TM shops.** Where each TM is sold.
+14. **TM shops.** One shop per TM (decided); the exact list follows the check of missing moves.
 15. **Badge level cap.** Resolved: a generous disobedience cap. See Decided.
 16. ~~**Changing the clock.**~~ Decided 2026-12-20: set once, then fixed (see the Decided table).
 17. **Incubator details.** How many eggs it holds, and how they hatch (steps walked, time, or both).

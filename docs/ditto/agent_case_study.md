@@ -82,6 +82,23 @@ One row per task. "First pass" means merged without the lead changing the worker
 | JA9a | Sonnet, low | S3 | Suicune, Ho-Oh, Lugia | n/m | n/m | yes | a flag defined twice at the merge | merged |
 | JE1 | Sonnet, low | S3 | Johto playthrough parts 1–2 | n/m | n/m | yes | SILVER's name after the first battle | merged; the six areas and this together: 262/262 |
 | DX | Sonnet, low | S2 | Checker that all 386 are obtainable | 24 | n/m | yes | none | merged; found that the trade evolutions decided earlier were never built |
+| JA9b | Sonnet, low | S3 | GS Ball, Kurt, Celebi | 83 | n/m | yes | none | merged; 287/287 with the four below |
+| SV1 | Sonnet, low | S3 | Import all seven Sevii Islands (160 maps) | 56 | n/m | yes | none | merged; no new map sections needed; 12 minutes |
+| KX | Sonnet, low | S3 | Kanto extras: 9 trades, slots, 10 tutors, talkers | 78 | n/m | yes | none | merged; stopped at the Day-Care because it needed save space, as told |
+| TE | Sonnet, low | S2 | Trade evolutions without trading | 34 | n/m | yes | none | merged; measured the side effect on wild tables instead of deciding it |
+| LC | Sonnet, low | S3 | Badge level cap | 32 | n/m | yes | contest exemption and two Johto badge texts added at the merge; its tool did not know the hand-made party file | merged |
+| SV2 | Sonnet, low | S4 | Sevii 1–3: ferry, quest, Moltres, Sevii map and Fly | 98 | n/m | yes | menu numbers clashed with Johto's at the merge | merged; found why map scripts sometimes did not rebuild; raised the Waterfall lock-in |
+| SV3 | Sonnet, low | S4 | Sevii 4–7: Lorelei, warehouse, sapphire, Tanoby, Unown letters | 119 | n/m | yes | one of SV2's tests met its rival scene | merged; both together 308/308 |
+| KR | Sonnet, low | S5 | Kanto return: Giovanni's gym, Route 23, Victory Road, Indigo, Articuno, Mewtwo | 144 | n/m | yes | none | merged; its league test took 25 minutes and is being split |
+| MN | Sonnet, low | S4 | Town Map item, Pokédex times and regions, Kurt's balls | 72 | n/m | yes | none | merged; found spare bits, so no save space; both together 320/320 |
+| KA | Sonnet, low | S4 | Sasha's Kanto answers: Day-Care, evolution rule, tutors, shop | 83 | n/m | yes | none | merged; used 84 save bytes where 140 were expected |
+| JA | Sonnet, low | S4 | Sasha's Johto answers: beasts, returning legendaries, levels, tutor, trees | 146 | n/m | yes | two scientists' levels; its tutor used the same move numbers as KA's, caught at the merge | merged; both together 335/335 |
+| HR | Sonnet, low | S5 | Late Hoenn: levels, story order, League doors, five families | 148 | n/m | yes | none | merged; found that the finale could be skipped |
+| GC | Sonnet, low | S4 | Route checkers for Sevii, the Kanto return and Johto | 88 | n/m | yes | none | merged; proved a permanent lock-in and a lift with no exit |
+| MY | Sonnet, low | S4 | Deoxys's maze and puzzle, the second Lati | 102 | n/m | yes | the 386 checker did not know the Lati route | merged; the three together 355/355 |
+| ST | Sonnet, low | S3 | Rivals' eggs and the professors' last starters | 69 | n/m | yes | three stale checks in the 386 checker | merged, 365/365; found a duplicate Johto starter from Birch |
+| RT | Sonnet, low | S4 | Trial: Kanto in Emerald's tiles, three places | 70 | n/m | trial | not judged by Sasha yet | not merged; its report did not mention Route 1's broken ledges, seen in the pictures |
+| SR | Sonnet, low | S4 | Celio's Ruby and Sapphire, the lift, Kanto gift levels, tutors | 102 | n/m | yes | none | merged, 368/368; said itself that the Ruby Path was not walked |
 
 Costs marked n/m were not measured (2026-12-20 onward, Johto: the lead is Fable 5.2).
 
