@@ -52,8 +52,9 @@ AI_CheckBadMove:
 	if_target_is_ally AI_Ret
 	if_move MOVE_FISSURE, AI_CBM_CheckIfNegatesType
 	if_move MOVE_HORN_DRILL, AI_CBM_CheckIfNegatesType
-	get_how_powerful_move_is
-	if_equal MOVE_POWER_OTHER, AI_CheckBadMove_CheckSoundproof
+	@ By power, so Overheat, Eruption, Solar Beam and the like are checked too.
+	get_considered_move_power
+	if_equal 0, AI_CheckBadMove_CheckSoundproof
 AI_CBM_CheckIfNegatesType:
 	if_type_effectiveness AI_EFFECTIVENESS_x0, Score_Minus10
 	get_ability AI_TARGET
@@ -102,6 +103,22 @@ AI_CheckBadMove_CheckSoundproof:
 	if_move MOVE_METAL_SOUND, Score_Minus10
 	if_move MOVE_GRASS_WHISTLE, Score_Minus10
 AI_CheckBadMove_CheckEffect:
+	if_not_status2 AI_TARGET, STATUS2_SUBSTITUTE, AI_CheckBadMove_ByEffect
+	@ A substitute stops these outright.
+	get_considered_move_effect
+	if_in_bytes AI_CBM_BlockedBySubstitute, Score_Minus10
+AI_CheckBadMove_ByEffect:
+	if_effect EFFECT_RESTORE_HP, AI_CBM_Heal
+	if_effect EFFECT_SOFTBOILED, AI_CBM_Heal
+	if_effect EFFECT_MORNING_SUN, AI_CBM_Heal
+	if_effect EFFECT_SYNTHESIS, AI_CBM_Heal
+	if_effect EFFECT_MOONLIGHT, AI_CBM_Heal
+	if_effect EFFECT_REST, AI_CBM_Heal
+	if_effect EFFECT_YAWN, AI_CBM_Yawn
+	if_effect EFFECT_TAUNT, AI_CBM_Taunt
+	if_effect EFFECT_TEETER_DANCE, AI_CBM_Confuse
+	if_effect EFFECT_PROTECT, AI_CBM_Protect
+	if_effect EFFECT_ENDURE, AI_CBM_Protect
 	if_effect EFFECT_SLEEP, AI_CBM_Sleep
 	if_effect EFFECT_EXPLOSION, AI_CBM_Explosion
 	if_effect EFFECT_DREAM_EATER, AI_CBM_DreamEater
@@ -211,6 +228,61 @@ AI_CheckBadMove_CheckEffect:
 	if_effect EFFECT_WATER_SPORT, AI_CBM_WaterSport
 	if_effect EFFECT_CALM_MIND, AI_CBM_CalmMind
 	if_effect EFFECT_DRAGON_DANCE, AI_CBM_DragonDance
+	end
+
+@ Healing fails at full HP and is nearly wasted close to it.
+AI_CBM_Heal:
+	if_hp_equal AI_USER, 100, Score_Minus10
+	if_hp_more_than AI_USER, 85, Score_Minus8
+	end
+
+@ Never Protect, Detect or Endure twice running.
+AI_CBM_Protect:
+	get_protect_count AI_USER
+	if_not_equal 0, Score_Minus10
+	end
+
+AI_CBM_BlockedBySubstitute:
+	.byte EFFECT_SLEEP
+	.byte EFFECT_TOXIC
+	.byte EFFECT_POISON
+	.byte EFFECT_PARALYZE
+	.byte EFFECT_WILL_O_WISP
+	.byte EFFECT_LEECH_SEED
+	.byte EFFECT_CONFUSE
+	.byte EFFECT_TEETER_DANCE
+	.byte EFFECT_SWAGGER
+	.byte EFFECT_FLATTER
+	.byte EFFECT_YAWN
+	.byte EFFECT_NIGHTMARE
+	.byte EFFECT_ATTACK_DOWN
+	.byte EFFECT_DEFENSE_DOWN
+	.byte EFFECT_SPEED_DOWN
+	.byte EFFECT_SPECIAL_ATTACK_DOWN
+	.byte EFFECT_SPECIAL_DEFENSE_DOWN
+	.byte EFFECT_ACCURACY_DOWN
+	.byte EFFECT_EVASION_DOWN
+	.byte EFFECT_ATTACK_DOWN_2
+	.byte EFFECT_DEFENSE_DOWN_2
+	.byte EFFECT_SPEED_DOWN_2
+	.byte EFFECT_SPECIAL_ATTACK_DOWN_2
+	.byte EFFECT_SPECIAL_DEFENSE_DOWN_2
+	.byte EFFECT_ACCURACY_DOWN_2
+	.byte EFFECT_EVASION_DOWN_2
+	.byte EFFECT_TICKLE
+	.byte -1
+
+AI_CBM_Yawn:
+	if_status AI_TARGET, STATUS1_ANY, Score_Minus10
+	if_status3 AI_TARGET, STATUS3_YAWN, Score_Minus10
+	get_ability AI_TARGET
+	if_equal ABILITY_INSOMNIA, Score_Minus10
+	if_equal ABILITY_VITAL_SPIRIT, Score_Minus10
+	if_side_affecting AI_TARGET, SIDE_STATUS_SAFEGUARD, Score_Minus10
+	end
+
+AI_CBM_Taunt:
+	if_target_taunted Score_Minus10
 	end
 
 AI_CBM_Sleep:
@@ -384,7 +456,7 @@ AI_CBM_FocusEnergy:
 	end
 
 AI_CBM_Confuse:
-	if_status2 AI_TARGET, STATUS2_CONFUSION, Score_Minus5
+	if_status2 AI_TARGET, STATUS2_CONFUSION, Score_Minus10
 	get_ability AI_TARGET
 	if_equal ABILITY_OWN_TEMPO, Score_Minus10
 	if_side_affecting AI_TARGET, SIDE_STATUS_SAFEGUARD, Score_Minus10
@@ -532,9 +604,13 @@ AI_CBM_WillOWisp:
 	get_ability AI_TARGET
 	if_equal ABILITY_WATER_VEIL, Score_Minus10
 	if_status AI_TARGET, STATUS1_ANY, Score_Minus10
-	if_type_effectiveness AI_EFFECTIVENESS_x0, Score_Minus10
-	if_type_effectiveness AI_EFFECTIVENESS_x0_5, Score_Minus10
-	if_type_effectiveness AI_EFFECTIVENESS_x0_25, Score_Minus10
+	@ Only Fire types and Flash Fire are safe from the burn; resisting Fire is not enough.
+	get_ability AI_TARGET
+	if_equal ABILITY_FLASH_FIRE, Score_Minus10
+	get_target_type1
+	if_equal TYPE_FIRE, Score_Minus10
+	get_target_type2
+	if_equal TYPE_FIRE, Score_Minus10
 	if_side_affecting AI_TARGET, SIDE_STATUS_SAFEGUARD, Score_Minus10
 	end
 
@@ -1151,7 +1227,7 @@ AI_CV_SpeedDown_End:
 	end
 
 AI_CV_SpAtkDown:
-	if_stat_level_equal AI_TARGET, STAT_ATK, DEFAULT_STAT_STAGE, AI_CV_SpAtkDown3
+	if_stat_level_equal AI_TARGET, STAT_SPATK, DEFAULT_STAT_STAGE, AI_CV_SpAtkDown3
 	score -1
 	if_hp_more_than AI_USER, 90, AI_CV_SpAtkDown2
 	score -1
@@ -1324,8 +1400,7 @@ AI_CV_HealWeather_ScoreDown2:
 AI_CV_Heal:
 	if_hp_equal AI_USER, 100, AI_CV_Heal3
 	if_target_faster AI_CV_Heal4
-	score -8
-	goto AI_CV_Heal_End
+	goto AI_CV_Heal2
 
 AI_CV_Heal2:
 	if_hp_less_than AI_USER, 50, AI_CV_Heal5
@@ -1839,8 +1914,8 @@ AI_CV_Flail_End:
 	end
 
 AI_CV_HealBell:
-	if_status AI_TARGET, STATUS1_ANY, AI_CV_HealBell_End
-	if_status_in_party AI_TARGET, STATUS1_ANY, AI_CV_HealBell_End
+	if_status AI_USER, STATUS1_ANY, AI_CV_HealBell_End
+	if_status_in_party AI_USER, STATUS1_ANY, AI_CV_HealBell_End
 	score -5
 AI_CV_HealBell_End:
 	end

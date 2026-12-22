@@ -37,6 +37,11 @@ Route42_Movement_SuicuneRuns:
 	walk_faster_right
 	step_end
 
+@ Crystal assigns this object's script at run time: it is shown only during cutscenes, when nothing can
+@ be talked to (hidden otherwise), so there is no script of its own.
+Route42_ObjectEvent::
+	end
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for Route42, translated by tools/ditto/import_crystal_events.py.
 @ Crystal scene script not ported (story state): Route42Noop1Scene, SCENE_ROUTE42_NOOP
@@ -124,10 +129,6 @@ Route42_UltraBall::
 
 Route42_SuperPotion::
 	finditem ITEM_SUPER_POTION
-	end
-
-@ Project Ditto placeholder: needs hand script (script assigned at run time (Crystal's ObjectEvent); Crystal ObjectEvent)
-Route42_ObjectEvent::
 	end
 
 Route42_Sign1::

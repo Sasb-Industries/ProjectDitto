@@ -275,6 +275,22 @@ TwoIsland_JoyfulGameCorner_Text_IllGetGameCornerRunning:
 	.string "You have to come visit with a\n"
 	.string "friend.$"
 
+@ Project Ditto: NEW LINE for Sasha's review
+TwoIsland_JoyfulGameCorner_EventScript_ShowPokemonJumpRecords::
+	msgbox TwoIsland_JoyfulGameCorner_ShowPokemonJumpRecords_Line, MSGBOX_SIGN
+	end
+
+TwoIsland_JoyfulGameCorner_ShowPokemonJumpRecords_Line:
+	.string "The POKéMON JUMP record board is blank.$"
+
+@ Project Ditto: NEW LINE for Sasha's review
+TwoIsland_JoyfulGameCorner_EventScript_ShowDodrioBerryPickingRecords::
+	msgbox TwoIsland_JoyfulGameCorner_ShowDodrioBerryPickingRecords_Line, MSGBOX_SIGN
+	end
+
+TwoIsland_JoyfulGameCorner_ShowDodrioBerryPickingRecords_Line:
+	.string "The BERRY-PICKING record board is blank.$"
+
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for TwoIsland_JoyfulGameCorner, translated by tools/ditto/import_frlg_events.py.
 @ FireRed map scripts not ported (story state): MAP_SCRIPT_ON_TRANSITION TwoIsland_JoyfulGameCorner_OnTransition; MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE TwoIsland_JoyfulGameCorner_OnWarp; MAP_SCRIPT_ON_FRAME_TABLE TwoIsland_JoyfulGameCorner_OnFrame; MAP_SCRIPT_ON_LOAD CableClub_OnLoad
@@ -284,14 +300,6 @@ TwoIsland_JoyfulGameCorner_EventScript_Lostelle::
 	faceplayer
 	msgbox TwoIsland_JoyfulGameCorner_Text_PleaseShowMeYouBeingCool
 	release
-	end
-
-@ Project Ditto placeholder: needs hand script (FireRed special: special ShowPokemonJumpRecords; FireRed TwoIsland_JoyfulGameCorner_EventScript_ShowPokemonJumpRecords)
-TwoIsland_JoyfulGameCorner_EventScript_ShowPokemonJumpRecords::
-	end
-
-@ Project Ditto placeholder: needs hand script (FireRed special: special ShowDodrioBerryPickingRecords; FireRed TwoIsland_JoyfulGameCorner_EventScript_ShowDodrioBerryPickingRecords)
-TwoIsland_JoyfulGameCorner_EventScript_ShowDodrioBerryPickingRecords::
 	end
 
 TwoIsland_JoyfulGameCorner_Text_PleaseShowMeYouBeingCool:

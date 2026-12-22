@@ -171,67 +171,140 @@ GoldenrodGameCorner_Text_PrizeQuit:
 GoldenrodGameCorner_Text_PrizeNoCoinCase:
 	.string "Oh? You don't have a COIN CASE.$"
 
+@ Project Ditto (leftovers): the talkers, and Crystal's MoveTutorCallback: the tutor sits inside unless he is
+@ outside on the city map (GoldenrodCity_EventScript_MoveTutorPresence), and only after Indigo.
+GoldenrodGameCorner_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, GoldenrodGameCorner_OnTransition
+	.byte 0
+
+GoldenrodGameCorner_OnTransition:
+	setflag FLAG_JOHTO_HIDE_GOLDENROD_GAME_CORNER_MOVE_TUTOR
+	goto_if_unset FLAG_DITTO_INDIGO_CLEARED, GoldenrodGameCorner_OnTransition_Done
+	checkitem ITEM_COIN_CASE
+	goto_if_eq VAR_RESULT, FALSE, GoldenrodGameCorner_OnTransition_Inside
+	getweekday
+	goto_if_eq VAR_RESULT, WEEKDAY_WEDNESDAY, GoldenrodGameCorner_OnTransition_Done
+	goto_if_eq VAR_RESULT, WEEKDAY_SATURDAY, GoldenrodGameCorner_OnTransition_Done
+GoldenrodGameCorner_OnTransition_Inside:
+	clearflag FLAG_JOHTO_HIDE_GOLDENROD_GAME_CORNER_MOVE_TUTOR
+GoldenrodGameCorner_OnTransition_Done:
+	end
+
+GoldenrodGameCorner_PharmacistScript::
+	lock
+	faceplayer
+	msgbox GoldenrodGameCorner_Text_Pharmacist, MSGBOX_DEFAULT
+	closemessage
+	turnobject VAR_LAST_TALKED, DIR_WEST
+	release
+	end
+
+GoldenrodGameCorner_PokefanM1Script::
+	lock
+	faceplayer
+	msgbox GoldenrodGameCorner_Text_PokefanM1, MSGBOX_DEFAULT
+	closemessage
+	turnobject VAR_LAST_TALKED, DIR_EAST
+	release
+	end
+
+GoldenrodGameCorner_CooltrainerMScript::
+	lock
+	faceplayer
+	msgbox GoldenrodGameCorner_Text_CooltrainerM, MSGBOX_DEFAULT
+	closemessage
+	turnobject VAR_LAST_TALKED, DIR_WEST
+	release
+	end
+
+GoldenrodGameCorner_PokefanFScript::
+	lock
+	faceplayer
+	msgbox GoldenrodGameCorner_Text_PokefanF, MSGBOX_DEFAULT
+	closemessage
+	turnobject VAR_LAST_TALKED, DIR_EAST
+	release
+	end
+
+GoldenrodGameCorner_GentlemanScript::
+	lock
+	faceplayer
+	msgbox GoldenrodGameCorner_Text_Gentleman, MSGBOX_DEFAULT
+	closemessage
+	turnobject VAR_LAST_TALKED, DIR_EAST
+	release
+	end
+
+GoldenrodGameCorner_MoveTutorInsideScript::
+	lock
+	faceplayer
+	msgbox GoldenrodGameCorner_Text_Tutor, MSGBOX_DEFAULT
+	closemessage
+	turnobject VAR_LAST_TALKED, DIR_EAST
+	release
+	end
+
+GoldenrodGameCorner_PokefanM2Script::
+	msgbox GoldenrodGameCorner_Text_PokefanM2, MSGBOX_NPC
+	end
+
+@ Project Ditto: NEW LINE for Sasha's review (CARD FLIP is not built)
+GoldenrodGameCorner_CardFlipMachineScript::
+	msgbox GoldenrodGameCorner_Text_CardFlip, MSGBOX_SIGN
+	end
+
+GoldenrodGameCorner_Text_CardFlip:
+	.string "This CARD FLIP machine is out of\n"
+	.string "order.$"
+
+GoldenrodGameCorner_Text_Pharmacist:
+	.string "I always play this slot machine. It pays\n"
+	.string "out more than others, I think.$"
+
+GoldenrodGameCorner_Text_PokefanM1:
+	.string "I just love this new slot machine.\p"
+	.string "It's more of a challenge than the ones\n"
+	.string "in CELADON.$"
+
+GoldenrodGameCorner_Text_CooltrainerM:
+	.string "Life is a gamble. I'm going to flip\n"
+	.string "cards till I drop!$"
+
+GoldenrodGameCorner_Text_PokefanF:
+	.string "Card flip…\p"
+	.string "Different from the other machines.\p"
+	.string "I prefer it over the slots because it's\n"
+	.string "easier to figure the odds.\p"
+	.string "But the payout is much lower.$"
+
+GoldenrodGameCorner_Text_Gentleman:
+	.string "I taught BLIZZARD to my POKéMON.\p"
+	.string "It was hard to get enough coins for it,\n"
+	.string "but it was worth it.$"
+
+GoldenrodGameCorner_Text_PokefanM2:
+	.string "I couldn't win at the slots, and I blew\n"
+	.string "it on card flipping…\p"
+	.string "I got so furious, I tossed out my COIN\n"
+	.string "CASE in the UNDERGROUND.$"
+
+GoldenrodGameCorner_Text_Tutor:
+	.string "Wahahah! The coins keep rolling in!$"
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for GoldenrodGameCorner, translated by tools/ditto/import_crystal_events.py.
 @ Crystal map callback not ported: MAPCALLBACK_OBJECTS, GoldenrodGameCornerMoveTutorCallback
 
-GoldenrodGameCorner_MapScripts::
-	.byte 0
-
-@ Project Ditto placeholder: needs hand script (time of day (DAY); Crystal GoldenrodGameCornerPharmacistScript)
-GoldenrodGameCorner_PharmacistScript::
-	end
-
-@ Project Ditto placeholder: needs hand script (cutscene: turnobject; Crystal GoldenrodGameCornerPokefanM1Script)
-GoldenrodGameCorner_PokefanM1Script::
-	end
-
-@ Project Ditto placeholder: needs hand script (cutscene: turnobject; Crystal GoldenrodGameCornerCooltrainerMScript)
-GoldenrodGameCorner_CooltrainerMScript::
-	end
-
-@ Project Ditto placeholder: needs hand script (cutscene: turnobject; Crystal GoldenrodGameCornerPokefanFScript)
-GoldenrodGameCorner_PokefanFScript::
-	msgbox GoldenrodGameCorner_PokefanFText_Placeholder, MSGBOX_NPC
-	end
-
 GoldenrodGameCorner_CooltrainerFScript::
 	msgbox GoldenrodGameCorner_CooltrainerFText, MSGBOX_NPC
-	end
-
-@ Project Ditto placeholder: needs hand script (cutscene: turnobject; Crystal GoldenrodGameCornerGentlemanScript)
-GoldenrodGameCorner_GentlemanScript::
-	msgbox GoldenrodGameCorner_GentlemanText_Placeholder, MSGBOX_NPC
-	end
-
-@ Project Ditto placeholder: needs hand script (text with buffered strings; Crystal GoldenrodGameCornerPokefanM2Script)
-GoldenrodGameCorner_PokefanM2Script::
-	end
-
-@ Project Ditto placeholder: needs hand script (cutscene: turnobject; Crystal MoveTutorInsideScript)
-GoldenrodGameCorner_MoveTutorInsideScript::
-	msgbox GoldenrodGameCorner_MoveTutorInsideText_Placeholder, MSGBOX_NPC
-	end
-
-@ Project Ditto placeholder: needs hand script (Crystal special: special CardFlip; Crystal GoldenrodGameCornerCardFlipMachineScript)
-GoldenrodGameCorner_CardFlipMachineScript::
 	end
 
 GoldenrodGameCorner_LeftTheirDrinkScript::
 	msgbox GoldenrodGameCorner_LeftTheirDrinkText, MSGBOX_SIGN
 	end
 
-GoldenrodGameCorner_PokefanFText_Placeholder:
-	.string "Card flip…$"
-
 GoldenrodGameCorner_CooltrainerFText:
 	.string "I won't quit until I win!$"
-
-GoldenrodGameCorner_GentlemanText_Placeholder:
-	.string "I taught BLIZZARD to my POKéMON.$"
-
-GoldenrodGameCorner_MoveTutorInsideText_Placeholder:
-	.string "Wahahah! The coins keep rolling in!$"
 
 GoldenrodGameCorner_LeftTheirDrinkText:
 	.string "Someone left their drink.\p"

@@ -34,6 +34,15 @@ test(function()
     for i = 1, 1200 do
         if map() == C.MAP_BURNED_TOWER_B1F and hascontrol() then fell = true; break end
         hold(KEY.A, 4); wait(16)
+        -- the scene is under test, not the fight: Crobat's Confuse Ray can make Mewtwo knock itself out,
+        -- so its HP stays full and its confusion (the low 3 bits of status2) is cleared
+        if ktrInBattle() then
+            local b = sym("gBattleMons")
+            if emu:read16(b + 0x28) > 0 then
+                emu:write16(b + 0x28, emu:read16(b + 0x2C))
+                emu:write32(b + 0x50, emu:read32(b + 0x50) & ~7)
+            end
+        end
         if not ktrInBattle() then
             calm = calm + 1
             if calm == 3 then shot("ja4_bt_rival_after") end

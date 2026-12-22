@@ -890,16 +890,17 @@ IlexForest_Text_KurtCaught:
 	.string "It motivates me to make better BALLS!\p"
 	.string "I'm going!$"
 
+@ Crystal assigns this object's script at run time: it is shown only during cutscenes, when nothing can
+@ be talked to (hidden otherwise), so there is no script of its own.
+IlexForest_ObjectEvent::
+	end
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for IlexForest, translated by tools/ditto/import_crystal_events.py.
 @ Crystal map callback not ported: MAPCALLBACK_OBJECTS, IlexForestFarfetchdCallback
 
 IlexForest_Revive::
 	finditem ITEM_REVIVE
-	end
-
-@ Project Ditto placeholder: needs hand script (script assigned at run time (Crystal's ObjectEvent); Crystal ObjectEvent)
-IlexForest_ObjectEvent::
 	end
 
 IlexForest_LassScript::
