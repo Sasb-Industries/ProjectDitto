@@ -465,4 +465,5 @@ const u8 *const gItemEffectTable[] =
     [ITEM_METAL_COAT - ITEM_POTION]    = gItemEffect_EvolutionHoldItem,
     [ITEM_DRAGON_SCALE - ITEM_POTION]  = gItemEffect_EvolutionHoldItem,
     [ITEM_UP_GRADE - ITEM_POTION]      = gItemEffect_EvolutionHoldItem,
+    [ITEM_BLACK_BELT - ITEM_POTION]    = gItemEffect_EvolutionHoldItem, // Tyrogue
 };

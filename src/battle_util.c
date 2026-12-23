@@ -3346,6 +3346,21 @@ enum
         effect = ITEM_STATS_CHANGE;                                                         \
     }
 
+static bool32 DoesMoveFlinch(u16 move)
+{
+    switch (gBattleMoves[move].effect)
+    {
+    case EFFECT_FLINCH_HIT:
+    case EFFECT_FLINCH_MINIMIZE_HIT:
+    case EFFECT_SNORE:
+    case EFFECT_TWISTER:
+    case EFFECT_SKY_ATTACK:
+    case EFFECT_FAKE_OUT:
+        return TRUE;
+    }
+    return FALSE;
+}
+
 u8 ItemBattleEffects(u8 caseID, u8 battler, bool8 moveTurn)
 {
     int i = 0;
@@ -3896,6 +3911,22 @@ u8 ItemBattleEffects(u8 caseID, u8 battler, bool8 moveTurn)
                     effect++;
                 }
                 break;
+            }
+            // Project Ditto: STENCH makes a damaging move flinch one time in ten. It does not
+            // add to a move that flinches already, or to a held King's Rock.
+            if (gBattleMons[gBattlerAttacker].ability == ABILITY_STENCH
+             && !(gMoveResultFlags & MOVE_RESULT_NO_EFFECT)
+             && TARGET_TURN_DAMAGED
+             && gBattleMons[gBattlerTarget].hp
+             && gBattleMoves[gCurrentMove].power != 0
+             && !(atkHoldEffect == HOLD_EFFECT_FLINCH && gBattleMoves[gCurrentMove].flags & FLAG_KINGS_ROCK_AFFECTED)
+             && !DoesMoveFlinch(gCurrentMove)
+             && (Random() % 10) == 0)
+            {
+                gBattleCommunication[MOVE_EFFECT_BYTE] = MOVE_EFFECT_FLINCH;
+                BattleScriptPushCursor();
+                SetMoveEffect(FALSE, 0);
+                BattleScriptPop();
             }
         }
         break;
