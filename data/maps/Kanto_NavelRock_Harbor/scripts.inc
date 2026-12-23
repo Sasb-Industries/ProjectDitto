@@ -1,5 +1,5 @@
-@ Project Ditto: FireRed's sailor, back to Vermilion only. Nothing sails here yet, but whoever
-@ arrives must be able to leave.
+@ Project Ditto: FireRed's sailor takes the player back to Vermilion (data/scripts/ditto_seagallop.inc
+@ brings them here).
 Kanto_NavelRock_Harbor_EventScript_Sailor::
 	lock
 	faceplayer

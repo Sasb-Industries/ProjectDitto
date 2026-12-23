@@ -56,12 +56,27 @@ Parties
 * AI flags and bag items come from Crystal's class attributes (AI_MAP, ITEM_MAP); IVs from the
   class's DVs.
 
+The leaders' and executives' teams are authored (`party` in johto_trainer_teams.py).
+
+Single-species teams
+--------------------
+An ordinary trainer with two or more Pokemon that are all one species (after evolution) keeps the
+first and last and has the others swapped (a team of two: the first). Excluded: gym maps (their
+themes stay), TWINS, and Magikarp teams (the joke stays). Each swap, at its slot's level, is a
+species from the wild tables (grass, water, fishing) of the trainer's map and the maps next to it
+(warps and connections), evolved to fit the level, matching the class theme (CLASS_THEMES, BIRDS)
+and not already on the team; if none fits, the search widens one map step at a time. Among those
+(sorted by name) the pick is SHA-256("<Crystal constant>:<slot>"), so a re-run gives the same
+result unless the wild tables or maps change. A swapped Pokemon takes its default level-up moves;
+level and held item stay.
+
 Generated, owned by this tool (re-running rewrites them; a second run changes nothing):
   include/constants/opponents_johto.h, src/data/trainers_johto.h, src/data/trainer_parties_johto.h,
   tools/ditto/crystal_trainer_map.py, and the blocks marked ditto:import_crystal_trainers in
   include/constants/trainers.h, src/data/text/trainer_class_names.h and src/battle_main.c (money
   table). The includes in opponents.h, data.c and trainers.h are written once.
 """
+import hashlib
 import json
 import re
 import sys
@@ -168,6 +183,29 @@ AI_MAP = [("AI_BASIC", "AI_SCRIPT_CHECK_BAD_MOVE"),
           ("AI_SMART|AI_SETUP|AI_OPPORTUNIST", "AI_SCRIPT_CHECK_VIABILITY")]
 ITEM_MAP = {"HYPER_POTION": "ITEM_HYPER_POTION", "FULL_HEAL": "ITEM_FULL_HEAL", "MAX_POTION": "ITEM_MAX_POTION",
             "FULL_RESTORE": "ITEM_FULL_RESTORE", "DIRE_HIT": "ITEM_DIRE_HIT"}
+
+OHKO_MOVES = {"MOVE_FISSURE", "MOVE_GUILLOTINE", "MOVE_HORN_DRILL", "MOVE_SHEER_COLD"}
+
+# The single-species rule: what each class keeps (types after evolution; a class not listed takes
+# anything), the birds of a Bird Keeper, what is never swapped in and the weakest base stat total.
+CLASS_THEMES = {
+    "SCIENTIST": ("ELECTRIC", "POISON", "STEEL", "PSYCHIC"), "SUPER_NERD": ("ELECTRIC", "POISON", "STEEL"),
+    "GRUNTM": ("POISON", "DARK"), "GRUNTF": ("POISON", "DARK"),
+    "FISHER": ("WATER",), "SWIMMERM": ("WATER",), "SWIMMERF": ("WATER",), "SAILOR": ("WATER", "FIGHTING"),
+    "HIKER": ("ROCK", "GROUND", "FIGHTING"), "BLACKBELT_T": ("FIGHTING",), "PSYCHIC_T": ("PSYCHIC",),
+    "SAGE": ("GRASS", "GHOST", "PSYCHIC"), "MEDIUM": ("GHOST", "PSYCHIC"), "BUG_CATCHER": ("BUG",),
+    "POKEMANIAC": ("GROUND", "ROCK", "DRAGON", "WATER"), "FIREBREATHER": ("FIRE",),
+    "JUGGLER": ("ELECTRIC", "PSYCHIC"), "BEAUTY": ("NORMAL", "GRASS", "WATER", "FAIRY"),
+    "GENTLEMAN": ("NORMAL", "FIRE"), "OFFICER": ("NORMAL", "FIRE", "DARK", "FIGHTING"),
+    "POKEFANM": ("NORMAL", "FAIRY", "ELECTRIC"), "POKEFANF": ("NORMAL", "FAIRY", "ELECTRIC"),
+    "PICNICKER": ("NORMAL", "GRASS", "FIRE", "FAIRY"),
+}
+BIRDS = {"PIDGEY", "PIDGEOTTO", "PIDGEOT", "SPEAROW", "FEAROW", "FARFETCHD", "DODUO", "DODRIO", "HOOTHOOT",
+         "NOCTOWL", "NATU", "XATU", "MURKROW", "SKARMORY", "TAILLOW", "SWELLOW", "WINGULL", "PELIPPER",
+         "DELIBIRD", "SWABLU", "ALTARIA"}
+NEVER_SWAP_IN = {"MAGIKARP", "UNOWN", "RAIKOU", "ENTEI", "SUICUNE", "LUGIA", "HO_OH", "CELEBI", "ARTICUNO",
+                 "ZAPDOS", "MOLTRES", "MEWTWO", "MEW"}
+MIN_SWAP_BST = 300
 
 # Crystal move and item names that normalising (dropping punctuation) does not resolve.
 MOVE_ALIASES = {"PSYCHIC_M": "MOVE_PSYCHIC", "SMOKESCREEN": "MOVE_SMOKESCREEN", "DOUBLESLAP": "MOVE_DOUBLE_SLAP",
@@ -437,6 +475,7 @@ def build(crystal_root):
         return a
 
     stats = Counter()
+    swaps = Swaps(dex)
     problems = []
     parties = OrderedDict()
     for key in order:
@@ -461,8 +500,9 @@ def build(crystal_root):
         if c in takeover:
             floor_lo = least = johto_levels.TAKEOVER_GRUNT_RANGE[0]
         fr_top = top(key)
-        mons = []
-        for m in tr["mons"]:
+        authored = boss and "party" in boss
+        mons = authored_party(dex, species_by, c, boss["party"], target) if authored else []
+        for m in ([] if authored else tr["mons"]):
             lvl = target - (fr_top - m["lvl"]) if boss else max(min(floor_lo, target) - MAX_SPREAD,
                                                               target - min(MAX_SPREAD, fr_top - m["lvl"]))
             lvl = max(least, min(100, lvl))
@@ -512,6 +552,8 @@ def build(crystal_root):
                     die(f"{c}: {sp} cannot have {bad or item} in Gen 3")
                 mon["item"], mon["moves"] = item, moves
             mons.append(mon)
+        if not boss:
+            stats["Pokemon swapped out of single-species teams"] += swaps.swap(key, info[key]["map"], mons)
         custom = any(m["moves"] for m in mons)
         has_item = any(m["item"] for m in mons)
         if custom:
@@ -535,6 +577,104 @@ def build(crystal_root):
     if problems:
         die("\n  ".join(sorted(set(problems))))
     return cr, dex, order, info, parties, used_classes, skipped, stats
+
+
+def authored_party(dex, species_by, c, party, target):
+    """A boss's hand-made team (the `party` entries of johto_trainer_teams.py), checked."""
+    mons = []
+    for name, off, item, moves in party:
+        sp, lvl = species_by.get(norm(name)), target + off
+        if sp is None:
+            die(f"{c}: {name} is not a Gen 1-3 species here")
+        if not 1 <= lvl <= 100 or lvl < dex.min_level(sp):
+            die(f"{c}: {sp} cannot be level {lvl}")
+        mv = ["MOVE_" + m for m in moves]
+        legal = dex.legal_moves(sp, lvl)
+        bad = [m for m in mv if m not in legal or m in kt.DISALLOWED_MOVES or m in OHKO_MOVES]
+        if bad or len(mv) != 4 or len(set(mv)) != 4:
+            die(f"{c}: {sp} level {lvl} cannot have {bad or mv}")
+        it = "ITEM_" + item if item else None
+        if it and it not in dex.items:
+            die(f"{c}: no item {it}")
+        mons.append(dict(lvl=lvl, species=sp, item=it, moves=mv, src=sp, src_lvl=lvl))
+    if party[-1][1] != 0 or max(p[1] for p in party) != 0:
+        die(f"{c}: the ace comes last, at offset 0")
+    return mons
+
+
+class Swaps:
+    """The single-species rule (see the docstring)."""
+
+    def __init__(self, dex):
+        self.dex = dex
+        self.ids, self.links = {}, defaultdict(set)
+        for p in sorted((REPO / "data/maps").glob("*/map.json")):
+            j = json.loads(p.read_text())
+            name = p.parent.name
+            self.ids[name] = j["id"]
+            for c in (j.get("connections") or []):
+                self.links[j["id"]].add(c["map"])
+                self.links[c["map"]].add(j["id"])
+            for w in j.get("warp_events") or []:
+                self.links[j["id"]].add(w["dest_map"])
+                self.links[w["dest_map"]].add(j["id"])
+        self.wild = defaultdict(set)
+        data = json.loads((REPO / "src/data/wild_encounters.json").read_text())
+        for enc in data["wild_encounter_groups"][0]["encounters"]:
+            if enc["base_label"].startswith("gJohto_"):
+                for k, v in enc.items():
+                    if isinstance(v, dict) and "mons" in v and not k.startswith("rock_smash"):
+                        self.wild[enc["map"]].update(m["species"] for m in v["mons"])
+        info = (REPO / "src/data/pokemon/species_info.h").read_text()
+        self.types, self.bst = {}, {}
+        for m in re.finditer(r"\[(SPECIES_\w+)\]\s*=\s*\{(.*?)\n    \}", info, re.S):
+            self.types[m.group(1)] = set(re.findall(r"TYPE_\w+", (re.search(r"\.types\s*=\s*\{(.*?)\}", m.group(2))
+                                                              or re.match("()", "")).group(1)))
+            self.bst[m.group(1)] = sum(int(x) for x in re.findall(r"\.base(?!FriendShip)(?:HP|Attack|Defense|Speed|SpAttack|SpDefense)\s*=\s*(\d+)", m.group(2)))
+
+    def fits(self, cls, species):
+        if cls == "BIRD_KEEPER":
+            return species[8:] in BIRDS
+        want = CLASS_THEMES.get(cls)
+        return want is None or bool(self.types.get(species, set()) & {"TYPE_" + t for t in want})
+
+    def rings(self, map_id):
+        """The maps at distance 0-1, then 2, 3... from map_id."""
+        seen, ring = {map_id}, {map_id}
+        ring |= self.links[map_id]
+        while ring:
+            seen |= ring
+            yield sorted(ring)
+            ring = {n for m in ring for n in self.links[m]} - seen
+
+    def swap(self, key, map_name, mons):
+        cls, const = key
+        if (len(mons) < 2 or len({m["species"] for m in mons}) != 1 or "Gym" in map_name
+                or cls == "TWINS" or mons[0]["species"] == "SPECIES_MAGIKARP"):
+            return 0
+        slots = range(1, len(mons) - 1) if len(mons) > 2 else [0]
+        used = {mons[0]["species"]}
+        for i in slots:
+            lvl = mons[i]["lvl"]
+            for ring in self.rings(self.ids[map_name]):
+                found = set()
+                for sp in sorted(set().union(*(self.wild.get(m, set()) for m in ring))):
+                    if sp[8:] in NEVER_SWAP_IN:
+                        continue
+                    new = kt.evolve(self.dex, sp, lvl, False, map_name)
+                    if (new not in used and lvl >= self.dex.min_level(new) and self.bst.get(new, 0) >= MIN_SWAP_BST
+                            and self.fits(cls, new)):
+                        found.add(new)
+                if found:
+                    break
+            else:
+                die(f"{const}: nothing near {map_name} fits {cls}; widen CLASS_THEMES")
+            found = sorted(found)
+            seed = int(hashlib.sha256(f"{const}:{i}".encode()).hexdigest(), 16)
+            new = found[seed % len(found)]
+            used.add(new)
+            mons[i].update(species=new, moves=None)
+        return len(slots)
 
 
 # ------------------------------------------------------------------ writing

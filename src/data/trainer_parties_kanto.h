@@ -814,7 +814,7 @@ static const struct TrainerMonNoItemDefaultMoves sParty_KantoPicnickerDiana[] = 
     {
     .iv = 0,
     .lvl = 31,
-    .species = SPECIES_GOLDEEN,
+    .species = SPECIES_SEAKING,
     },
 };
 
@@ -1575,13 +1575,13 @@ static const struct TrainerMonNoItemCustomMoves sParty_KantoBikerNikolas[] = {
     .iv = 0,
     .lvl = 44,
     .species = SPECIES_ELECTRODE,
-    .moves = {MOVE_SPARK, MOVE_SELF_DESTRUCT, MOVE_SCREECH, MOVE_CHARGE},
+    .moves = {MOVE_THUNDERBOLT, MOVE_SELF_DESTRUCT, MOVE_SCREECH, MOVE_CHARGE},
     },
     {
     .iv = 0,
     .lvl = 44,
     .species = SPECIES_ELECTRODE,
-    .moves = {MOVE_SPARK, MOVE_SELF_DESTRUCT, MOVE_SCREECH, MOVE_CHARGE},
+    .moves = {MOVE_THUNDERBOLT, MOVE_SELF_DESTRUCT, MOVE_SCREECH, MOVE_CHARGE},
     },
 };
 
@@ -3599,7 +3599,7 @@ static const struct TrainerMonNoItemCustomMoves sParty_KantoScientistJose[] = {
     .iv = 0,
     .lvl = 47,
     .species = SPECIES_ELECTRODE,
-    .moves = {MOVE_SPARK, MOVE_SELF_DESTRUCT, MOVE_SCREECH, MOVE_TACKLE},
+    .moves = {MOVE_THUNDERBOLT, MOVE_SELF_DESTRUCT, MOVE_SCREECH, MOVE_TACKLE},
     },
     {
     .iv = 0,
@@ -3649,7 +3649,7 @@ static const struct TrainerMonNoItemCustomMoves sParty_KantoScientistTaylor[] = 
     .iv = 0,
     .lvl = 46,
     .species = SPECIES_ELECTRODE,
-    .moves = {MOVE_SPARK, MOVE_SELF_DESTRUCT, MOVE_SCREECH, MOVE_TACKLE},
+    .moves = {MOVE_THUNDERBOLT, MOVE_SELF_DESTRUCT, MOVE_SCREECH, MOVE_TACKLE},
     },
     {
     .iv = 0,
@@ -3708,7 +3708,7 @@ static const struct TrainerMonNoItemCustomMoves sParty_KantoScientistEd[] = {
     .iv = 0,
     .lvl = 47,
     .species = SPECIES_ELECTRODE,
-    .moves = {MOVE_SPARK, MOVE_SELF_DESTRUCT, MOVE_SCREECH, MOVE_TACKLE},
+    .moves = {MOVE_THUNDERBOLT, MOVE_SELF_DESTRUCT, MOVE_SCREECH, MOVE_TACKLE},
     },
     {
     .iv = 0,
@@ -4393,7 +4393,7 @@ static const struct TrainerMonNoItemCustomMoves sParty_KantoTeamRocketGrunt32[] 
     .iv = 0,
     .lvl = 46,
     .species = SPECIES_ARBOK,
-    .moves = {MOVE_GLARE, MOVE_BITE, MOVE_ACID, MOVE_LEER},
+    .moves = {MOVE_GLARE, MOVE_BITE, MOVE_POISON_FANG, MOVE_LEER},
     },
     {
     .iv = 0,
@@ -4405,7 +4405,7 @@ static const struct TrainerMonNoItemCustomMoves sParty_KantoTeamRocketGrunt32[] 
     .iv = 0,
     .lvl = 46,
     .species = SPECIES_CROBAT,
-    .moves = {MOVE_WING_ATTACK, MOVE_BITE, MOVE_ASTONISH, MOVE_SUPERSONIC},
+    .moves = {MOVE_AIR_CUTTER, MOVE_BITE, MOVE_ASTONISH, MOVE_SUPERSONIC},
     },
 };
 
@@ -4622,7 +4622,7 @@ static const struct TrainerMonNoItemCustomMoves sParty_KantoCooltrainerGeorge[] 
     .iv = 100,
     .lvl = 69,
     .species = SPECIES_ELECTRODE,
-    .moves = {MOVE_SPARK, MOVE_EXPLOSION, MOVE_SCREECH, MOVE_LIGHT_SCREEN},
+    .moves = {MOVE_THUNDERBOLT, MOVE_EXPLOSION, MOVE_SCREECH, MOVE_LIGHT_SCREEN},
     },
     {
     .iv = 100,
@@ -4649,7 +4649,7 @@ static const struct TrainerMonNoItemCustomMoves sParty_KantoCooltrainerColby[] =
     .iv = 100,
     .lvl = 69,
     .species = SPECIES_TENTACRUEL,
-    .moves = {MOVE_BARRIER, MOVE_WRAP, MOVE_HYDRO_PUMP, MOVE_ACID},
+    .moves = {MOVE_BARRIER, MOVE_CONSTRICT, MOVE_HYDRO_PUMP, MOVE_ACID},
     },
     {
     .iv = 100,
@@ -4793,7 +4793,7 @@ static const struct TrainerMonNoItemCustomMoves sParty_KantoCooltrainerMary[] = 
     .iv = 100,
     .lvl = 41,
     .species = SPECIES_VENUSAUR,
-    .moves = {MOVE_RAZOR_LEAF, MOVE_SLEEP_POWDER, MOVE_VINE_WHIP, MOVE_LEECH_SEED},
+    .moves = {MOVE_GIGA_DRAIN, MOVE_SLEEP_POWDER, MOVE_RAZOR_LEAF, MOVE_LEECH_SEED},
     },
 };
 
@@ -8419,19 +8419,19 @@ static const struct TrainerMonNoItemCustomMoves sParty_KantoJugglerEdward[] = {
     .iv = 0,
     .lvl = 71,
     .species = SPECIES_ELECTRODE,
-    .moves = {MOVE_EXPLOSION, MOVE_LIGHT_SCREEN, MOVE_SPARK, MOVE_SELF_DESTRUCT},
+    .moves = {MOVE_EXPLOSION, MOVE_LIGHT_SCREEN, MOVE_THUNDERBOLT, MOVE_SELF_DESTRUCT},
     },
     {
     .iv = 0,
     .lvl = 71,
     .species = SPECIES_ELECTRODE,
-    .moves = {MOVE_EXPLOSION, MOVE_LIGHT_SCREEN, MOVE_SPARK, MOVE_SELF_DESTRUCT},
+    .moves = {MOVE_EXPLOSION, MOVE_LIGHT_SCREEN, MOVE_THUNDERBOLT, MOVE_SELF_DESTRUCT},
     },
     {
     .iv = 0,
     .lvl = 72,
     .species = SPECIES_ELECTRODE,
-    .moves = {MOVE_EXPLOSION, MOVE_SPARK, MOVE_SELF_DESTRUCT, MOVE_SWIFT},
+    .moves = {MOVE_EXPLOSION, MOVE_THUNDERBOLT, MOVE_SELF_DESTRUCT, MOVE_SWIFT},
     },
     {
     .iv = 0,
@@ -8815,13 +8815,13 @@ static const struct TrainerMonNoItemCustomMoves sParty_KantoScientistGideon[] = 
     .iv = 0,
     .lvl = 72,
     .species = SPECIES_ELECTRODE,
-    .moves = {MOVE_EXPLOSION, MOVE_SCREECH, MOVE_SPARK, MOVE_SELF_DESTRUCT},
+    .moves = {MOVE_EXPLOSION, MOVE_SCREECH, MOVE_THUNDERBOLT, MOVE_SELF_DESTRUCT},
     },
     {
     .iv = 0,
     .lvl = 72,
     .species = SPECIES_ELECTRODE,
-    .moves = {MOVE_SPARK, MOVE_EXPLOSION, MOVE_SCREECH, MOVE_CHARGE},
+    .moves = {MOVE_THUNDERBOLT, MOVE_EXPLOSION, MOVE_SCREECH, MOVE_CHARGE},
     },
     {
     .iv = 0,
@@ -9479,7 +9479,7 @@ static const struct TrainerMonNoItemCustomMoves sParty_KantoJugglerMason[] = {
     .iv = 0,
     .lvl = 73,
     .species = SPECIES_ELECTRODE,
-    .moves = {MOVE_EXPLOSION, MOVE_LIGHT_SCREEN, MOVE_SPARK, MOVE_SELF_DESTRUCT},
+    .moves = {MOVE_EXPLOSION, MOVE_LIGHT_SCREEN, MOVE_THUNDERBOLT, MOVE_SELF_DESTRUCT},
     },
     {
     .iv = 0,
@@ -9491,7 +9491,7 @@ static const struct TrainerMonNoItemCustomMoves sParty_KantoJugglerMason[] = {
     .iv = 0,
     .lvl = 73,
     .species = SPECIES_ELECTRODE,
-    .moves = {MOVE_EXPLOSION, MOVE_LIGHT_SCREEN, MOVE_SPARK, MOVE_SELF_DESTRUCT},
+    .moves = {MOVE_EXPLOSION, MOVE_LIGHT_SCREEN, MOVE_THUNDERBOLT, MOVE_SELF_DESTRUCT},
     },
     {
     .iv = 0,
@@ -9575,7 +9575,7 @@ static const struct TrainerMonNoItemCustomMoves sParty_KantoPkmnRangerJackson[] 
     .iv = 100,
     .lvl = 73,
     .species = SPECIES_TANGELA,
-    .moves = {MOVE_SLAM, MOVE_MEGA_DRAIN, MOVE_BIND, MOVE_INGRAIN},
+    .moves = {MOVE_SLAM, MOVE_MEGA_DRAIN, MOVE_CONSTRICT, MOVE_INGRAIN},
     },
     {
     .iv = 100,
@@ -9695,7 +9695,7 @@ static const struct TrainerMonNoItemCustomMoves sParty_KantoCoolCoupleLexNya[] =
     .iv = 100,
     .lvl = 74,
     .species = SPECIES_TAUROS,
-    .moves = {MOVE_THRASH, MOVE_TAKE_DOWN, MOVE_PURSUIT, MOVE_SWAGGER},
+    .moves = {MOVE_TAKE_DOWN, MOVE_THRASH, MOVE_PURSUIT, MOVE_SWAGGER},
     },
 };
 
@@ -9756,14 +9756,14 @@ static const struct TrainerMonItemCustomMoves sParty_KantoLadySelphy[] = {
     .lvl = 73,
     .species = SPECIES_PERSIAN,
     .heldItem = ITEM_NUGGET,
-    .moves = {MOVE_SLASH, MOVE_BITE, MOVE_TAUNT, MOVE_TORMENT},
+    .moves = {MOVE_SLASH, MOVE_FAINT_ATTACK, MOVE_TAUNT, MOVE_TORMENT},
     },
     {
     .iv = 0,
     .lvl = 73,
     .species = SPECIES_PERSIAN,
     .heldItem = ITEM_NUGGET,
-    .moves = {MOVE_SLASH, MOVE_SCRATCH, MOVE_TORMENT, MOVE_TAUNT},
+    .moves = {MOVE_SLASH, MOVE_PAY_DAY, MOVE_TORMENT, MOVE_TAUNT},
     },
 };
 
@@ -10455,7 +10455,7 @@ static const struct TrainerMonNoItemCustomMoves sParty_KantoPkmnRangerJackson2[]
     .iv = 220,
     .lvl = 86,
     .species = SPECIES_TANGELA,
-    .moves = {MOVE_SLAM, MOVE_MEGA_DRAIN, MOVE_BIND, MOVE_INGRAIN},
+    .moves = {MOVE_SLAM, MOVE_MEGA_DRAIN, MOVE_CONSTRICT, MOVE_INGRAIN},
     },
     {
     .iv = 220,

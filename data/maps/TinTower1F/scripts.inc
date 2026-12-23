@@ -1,6 +1,6 @@
 
 @ Project Ditto, area 9: the Suicune meeting (Crystal's TinTower1FSuicuneBattleScript), the Wise Trio's
-@ sages and the RAINBOW WING. Raikou and Entei are not placed (where they go is not decided), so their
+@ sages and the RAINBOW WING. Raikou and Entei are on NAVEL ROCK, not here, so their
 @ objects stay hidden; they count as met at the Burned Tower (FLAG_JOHTO_STORY_BEASTS_RELEASED).
 @ Which sages stand here: before SUICUNE, SUICUNE only; after it, the three who came in; once the player
 @ holds the eighth badge and has met all three beasts, the three upstairs (the third gives the WING).
@@ -83,7 +83,7 @@ TinTower1F_EventScript_Suicune::
 	playmoncry SPECIES_SUICUNE, CRY_MODE_ENCOUNTER
 	delay 20
 	waitmoncry
-	setwildbattle SPECIES_SUICUNE, 75  @ top of the clair stage's wild band + 5, rounded; Crystal's is 40
+	setwildbattle SPECIES_SUICUNE, 70  @ below the bosses around it (Sasha, 2026-12-22)
 	special DittoStartSuicuneBattle
 	specialvar VAR_RESULT, GetBattleOutcome
 	call_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, TinTower1F_EventScript_CaughtSuicune
@@ -122,6 +122,7 @@ TinTower1F_EventScript_Suicune::
 	waitmovement 0
 	turnobject LOCALID_PLAYER, DIR_EAST
 	msgbox TinTower1F_Text_EusineSuicune, MSGBOX_DEFAULT
+	msgbox TinTower1F_Text_DittoEusineOtherTwo, MSGBOX_DEFAULT
 	closemessage
 	applymovement LOCALID_TIN_TOWER_1F_EUSINE, TinTower1F_Movement_EusineLeaves
 	waitmovement 0
@@ -201,7 +202,7 @@ TinTower1F_ObjectEvent::
 	playmoncry SPECIES_SUICUNE, CRY_MODE_ENCOUNTER
 	delay 15
 	waitmoncry
-	setwildbattle SPECIES_SUICUNE, 75
+	setwildbattle SPECIES_SUICUNE, 70  @ below the bosses around it (Sasha, 2026-12-22)
 	dowildbattle
 	specialvar VAR_RESULT, GetBattleOutcome
 	call_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, TinTower1F_EventScript_CaughtSuicune
@@ -302,6 +303,15 @@ TinTower1F_Text_Sage6After:
 	.string "POKéMON known as UNOWN.\p"
 	.string "The POKéMON UNOWN must be sharing a\n"
 	.string "cooperative bond with SUICUNE.$"
+
+@ Project Ditto: NEW LINE for Sasha's review
+TinTower1F_Text_DittoEusineOtherTwo:
+	.string "EUSINE: One more thing, {PLAYER}.\p"
+	.string "The other two from the BURNED TOWER\n"
+	.string "didn't stay in JOHTO.\p"
+	.string "I'm told they crossed the sea, off to\n"
+	.string "the south-east. So they're still out\l"
+	.string "there somewhere, running free.$"
 
 TinTower1F_Text_EusineSuicune:
 	.string "EUSINE: Awesome! Too awesome, even!\p"

@@ -473,7 +473,7 @@ def evolve(dex, species, level, cap_middle, map_id):
         s = nxt[1]
 
 
-def update_moves(dex, old_species, old_level, species, level, moves):
+def update_moves(dex, old_species, old_level, species, level, moves, avoid=()):
     """Replace outgrown damaging level-up moves (see the module docstring)."""
     out = list(moves)
     old_lu = {mv for c in _chain(dex, old_species) for mv in dex.levelup_at(c, old_level)}
@@ -484,9 +484,14 @@ def update_moves(dex, old_species, old_level, species, level, moves):
         mtype, power = dex.moves[mv]
         if power == 0:
             continue
+        if mv == "MOVE_FUTURE_SIGHT":
+            power = 80     # ranked as before the Legacy buff, so a delayed hit is still outgrown
         best = None
         for cand in new_lu:
             ct, cp = dex.moves[cand]
+            # Future Sight's 120 power lands two turns late: never a straight upgrade
+            if cand == "MOVE_FUTURE_SIGHT" or cand in avoid:
+                continue
             if ct == mtype and cp > power and cand not in out and (best is None or cp > dex.moves[best][1]):
                 best = cand
         if best:

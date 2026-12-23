@@ -749,7 +749,7 @@ IlexForest_Text_Text_HeadbuttOutro:
 	.string "sleeping POKéMON fall out.$"
 
 @ ---- Area 9: the shrine takes the GS BALL (Crystal's IlexForestShrineScript). A short scene from the past (new,
-@ route.md), then CELEBI, Lv 75 (static levels are multiples of 5). The GS BALL is spent whatever happens.
+@ route.md), then CELEBI, Lv 70 (static levels are multiples of 5). The GS BALL is spent whatever happens.
 @ If CELEBI was not caught, the shrine brings it back once the Hoenn league is beaten.
 .set IlexForest_Obj_Kurt, 6
 .set IlexForest_Obj_Lass, 7
@@ -787,7 +787,7 @@ IlexForest_ShrineScript::
 	playmoncry SPECIES_CELEBI, CRY_MODE_ENCOUNTER
 	delay 15
 	waitmoncry
-	setwildbattle SPECIES_CELEBI, 75
+	setwildbattle SPECIES_CELEBI, 70
 	dowildbattle
 	specialvar VAR_RESULT, GetBattleOutcome
 	goto_if_ne VAR_RESULT, B_OUTCOME_CAUGHT, IlexForest_Shrine_Leave
@@ -813,7 +813,7 @@ IlexForest_Shrine_Again::
 	playmoncry SPECIES_CELEBI, CRY_MODE_ENCOUNTER
 	delay 15
 	waitmoncry
-	setwildbattle SPECIES_CELEBI, 75
+	setwildbattle SPECIES_CELEBI, 70
 	dowildbattle
 	specialvar VAR_RESULT, GetBattleOutcome
 	goto_if_ne VAR_RESULT, B_OUTCOME_CAUGHT, IlexForest_Shrine_Leave

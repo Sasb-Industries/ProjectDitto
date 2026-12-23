@@ -7,6 +7,8 @@ Questions 29-88 are answered or tabled; the answers are in design.md. Read as ag
 89. No Pokémon evolves from friendship any more (decided 2026-12-22). What should replace it? Pick: by level, each at the age its family usually grows up. Pichu, Cleffa, Igglybuff and Azurill at 15; Togepi at 20; Golbat at 36; Chansey at 40; Eevee at 30, into Espeon by morning or day and Umbreon at night (stopping the evolution leaves the three stones open as always).
 90. "No level cap anywhere" was read as battles between players. The Battle Frontier also has a LV. 50 challenge beside its open-level one, as in Emerald. Pick: keep that choice; nobody is made to take it.
 
+**Answered 2026-12-22:** 80 and 91-96, "Yes, all of it": every pick of the lead stands (design.md, row "Emerald and Crystal Legacy"; build spec in [legacy_build.md](legacy_build.md)).
+
 **Assumed by the lead while Sasha was at work (2026-12-22), easy to overrule:**
 
 - 89: built with the pick above, by level, because it is one table and changes no save. Any level can be changed later.
@@ -38,8 +40,7 @@ Questions 29-88 are answered or tabled; the answers are in design.md. Read as ag
 
 **Bring up again BEFORE Sasha starts the real playthrough:**
 
-79. Navel Rock: who or what is there. Sasha will say when ready to discuss it.
-80. Moves after the physical/special split. Sasha wants Mudkip's, Totodile's and Bulbasaur's families to keep moves as good as the originals meant them to have: their Water moves and Razor Leaf now use the weaker attack stat. To discuss, not decided. The list and options are in [split_moves.md](split_moves.md); note that the Water starters lost nothing, because Water moves already used Special Attack in Gen 3.
+**79 answered 2026-12-22:** Raikou and Entei, caught there before the return to Hoenn (design.md, row "Navel Rock").
 
 **Tabled, no hurry:** 76, the game's name at 1.0 (none yet).
 

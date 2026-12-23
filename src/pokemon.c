@@ -3193,6 +3193,12 @@ s32 CalculateBaseDamage(struct BattlePokemon *attacker, struct BattlePokemon *de
         attack /= 2;
         spAttack /= 2;
     }
+    // Project Ditto: MAGMA ARMOR also takes a quarter of the damage from WATER moves.
+    if (defender->ability == ABILITY_MAGMA_ARMOR && type == TYPE_WATER)
+    {
+        attack /= 4;
+        spAttack /= 4;
+    }
     if (attacker->ability == ABILITY_HUSTLE)
         attack = (150 * attack) / 100;
     if (attacker->ability == ABILITY_PLUS && ABILITY_ON_FIELD2(ABILITY_MINUS))

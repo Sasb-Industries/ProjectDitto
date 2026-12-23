@@ -470,45 +470,23 @@ static u16 GetEggSpecies(u16 species)
     return species;
 }
 
+// Project Ditto: a parent holding an Everstone, male, female or Ditto, always passes on
+// its nature. If both hold one, a coin flip decides which.
 static s32 GetParentToInheritNature(struct DayCare *daycare)
 {
-    u32 species[DAYCARE_MON_COUNT];
+    bool8 holds[DAYCARE_MON_COUNT];
     s32 i;
-    s32 dittoCount;
-    s32 parent = -1;
 
-    // search for female gender
     for (i = 0; i < DAYCARE_MON_COUNT; i++)
-    {
-        if (GetBoxMonGender(&daycare->mons[i].mon) == MON_FEMALE)
-            parent = i;
-    }
+        holds[i] = GetBoxMonData(&daycare->mons[i].mon, MON_DATA_HELD_ITEM) == ITEM_EVERSTONE;
 
-    // search for ditto
-    for (dittoCount = 0, i = 0; i < DAYCARE_MON_COUNT; i++)
-    {
-        species[i] = GetBoxMonData(&daycare->mons[i].mon, MON_DATA_SPECIES);
-        if (species[i] == SPECIES_DITTO)
-            dittoCount++, parent = i;
-    }
-
-    // coin flip on ...two Dittos
-    if (dittoCount == DAYCARE_MON_COUNT)
-    {
-        if (Random() >= USHRT_MAX / 2)
-            parent = 0;
-        else
-            parent = 1;
-    }
-
-    // Don't inherit nature if not holding Everstone
-    if (GetBoxMonData(&daycare->mons[parent].mon, MON_DATA_HELD_ITEM) != ITEM_EVERSTONE
-        || Random() >= USHRT_MAX / 2)
-    {
-        return -1;
-    }
-
-    return parent;
+    if (holds[0] && holds[1])
+        return (Random() >= USHRT_MAX / 2) ? 0 : 1;
+    if (holds[0])
+        return 0;
+    if (holds[1])
+        return 1;
+    return -1;
 }
 
 static void _TriggerPendingDaycareEgg(struct DayCare *daycare)

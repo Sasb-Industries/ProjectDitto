@@ -27,7 +27,7 @@ MGBA = Path(os.environ.get("DITTO_MGBA", REPO.parent / ".ditto-tools/mgba/build/
 SYMBOLS = ["gDittoTest", "gSaveBlock1Ptr", "gSaveBlock2Ptr", "gMain", "gPlayerPartyCount", "gBackupMapLayout", "gPlayerAvatar", "gObjectEvents", "gPlayerParty", "gStringVar4"]
 HEADERS = ["constants/flags.h", "constants/vars.h", "constants/items.h", "constants/moves.h",
            "constants/species.h", "constants/map_groups.h", "constants/maps.h", "constants/songs.h",
-           "constants/opponents.h"]
+           "constants/opponents.h", "constants/abilities.h"]
 
 
 CHAINS = ("ke2e_", "je2e_", "he2e_")  # files with these prefixes run one after another, in name order

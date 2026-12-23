@@ -4,6 +4,9 @@
 @ FireRed. Departure from FireRed: VERMILION is offered from the islands before the 1-3 quest is over
 @ (the way back must always work).
 @
+@ NAVEL ROCK (RAIKOU and ENTEI) is offered too once INDIGO is beaten, SUICUNE's battle is over and the
+@ old fisherman's rumour is heard (FLAG_DITTO_HEARD_NAVEL_RUMOUR), with or without stops 4-7.
+@
 @ DittoSeagallop_Choose: VAR_0x8004 = where the player is (SEAGALLOP_* below). Returns the chosen stop in
 @ VAR_0x8006, or DITTO_SEA_NONE when cancelled. DittoSeagallop_Go sails there.
 
@@ -16,10 +19,18 @@
 	.set DITTO_SEA_SIX, 6
 	.set DITTO_SEA_SEVEN, 7
 	.set DITTO_SEA_CINNABAR, 8
+	.set DITTO_SEA_NAVEL, 9
 	.set DITTO_SEA_NONE, 255
 
 DittoSeagallop_Choose::
 	setvar VAR_0x8006, DITTO_SEA_NONE
+	goto_if_unset FLAG_DITTO_INDIGO_CLEARED, DittoSeagallop_NoNavel
+	goto_if_unset FLAG_JOHTO_STORY_FOUGHT_SUICUNE, DittoSeagallop_NoNavel
+	goto_if_unset FLAG_DITTO_HEARD_NAVEL_RUMOUR, DittoSeagallop_NoNavel
+	goto DittoSeagallop_WithNavel
+	end
+
+DittoSeagallop_NoNavel::
 	goto_if_set FLAG_DITTO_SEVII_4567_OPEN, DittoSeagallop_PageOne
 	switch VAR_0x8004
 	case DITTO_SEA_VERMILION, DittoSeagallop_FromVermilion
@@ -78,9 +89,73 @@ DittoSeagallop_PageTwo::
 	case 1, DittoSeagallop_PickFive
 	case 2, DittoSeagallop_PickSix
 	case 3, DittoSeagallop_PickSeven
-	case 4, DittoSeagallop_PageOne
+	case 4, DittoSeagallop_BackToPageOne
 	return
 
+DittoSeagallop_BackToPageOne::
+	goto DittoSeagallop_Choose
+	end
+
+DittoSeagallop_WithNavel::
+	goto_if_set FLAG_DITTO_SEVII_4567_OPEN, DittoSeagallop_PageOneNavel
+	switch VAR_0x8004
+	case DITTO_SEA_VERMILION, DittoSeagallop_FromVermilionNavel
+	case DITTO_SEA_ONE, DittoSeagallop_FromOneNavel
+	case DITTO_SEA_TWO, DittoSeagallop_FromTwoNavel
+	case DITTO_SEA_THREE, DittoSeagallop_FromThreeNavel
+	goto DittoSeagallop_PageOneNavel
+	end
+
+DittoSeagallop_FromVermilionNavel::
+	multichoice 17, 3, MULTI_DITTO_SEA_123_NAVEL, FALSE
+	switch VAR_RESULT
+	case 0, DittoSeagallop_PickOne
+	case 1, DittoSeagallop_PickTwo
+	case 2, DittoSeagallop_PickThree
+	case 3, DittoSeagallop_PickNavel
+	return
+
+DittoSeagallop_FromOneNavel::
+	multichoice 17, 3, MULTI_DITTO_SEA_V23_NAVEL, FALSE
+	switch VAR_RESULT
+	case 0, DittoSeagallop_PickVermilion
+	case 1, DittoSeagallop_PickTwo
+	case 2, DittoSeagallop_PickThree
+	case 3, DittoSeagallop_PickNavel
+	return
+
+DittoSeagallop_FromTwoNavel::
+	multichoice 17, 3, MULTI_DITTO_SEA_V13_NAVEL, FALSE
+	switch VAR_RESULT
+	case 0, DittoSeagallop_PickVermilion
+	case 1, DittoSeagallop_PickOne
+	case 2, DittoSeagallop_PickThree
+	case 3, DittoSeagallop_PickNavel
+	return
+
+DittoSeagallop_FromThreeNavel::
+	multichoice 17, 3, MULTI_DITTO_SEA_V12_NAVEL, FALSE
+	switch VAR_RESULT
+	case 0, DittoSeagallop_PickVermilion
+	case 1, DittoSeagallop_PickOne
+	case 2, DittoSeagallop_PickTwo
+	case 3, DittoSeagallop_PickNavel
+	return
+
+DittoSeagallop_PageOneNavel::
+	multichoice 17, 0, MULTI_DITTO_SEA_ALL_MORE_NAVEL, FALSE
+	switch VAR_RESULT
+	case 0, DittoSeagallop_PickVermilion
+	case 1, DittoSeagallop_PickOne
+	case 2, DittoSeagallop_PickTwo
+	case 3, DittoSeagallop_PickThree
+	case 4, DittoSeagallop_PickNavel
+	case 5, DittoSeagallop_PageTwo
+	return
+
+DittoSeagallop_PickNavel::
+	setvar VAR_0x8006, DITTO_SEA_NAVEL
+	return
 DittoSeagallop_PickVermilion::
 	setvar VAR_0x8006, DITTO_SEA_VERMILION
 	return
@@ -145,6 +220,7 @@ DittoSeagallop_Sail::
 	case DITTO_SEA_SIX, DittoSeagallop_ToSix
 	case DITTO_SEA_SEVEN, DittoSeagallop_ToSeven
 	case DITTO_SEA_CINNABAR, DittoSeagallop_ToCinnabar
+	case DITTO_SEA_NAVEL, DittoSeagallop_ToNavel
 	releaseall
 	end
 
@@ -176,6 +252,10 @@ DittoSeagallop_ToCinnabar::
 	warpsilent MAP_CINNABAR_ISLAND, 21, 7
 	goto DittoSeagallop_Arrive
 
+DittoSeagallop_ToNavel::
+	warpsilent MAP_KANTO_NAVEL_ROCK_HARBOR, 8, 5
+	goto DittoSeagallop_Arrive
+
 DittoSeagallop_Arrive::
 	waitstate
 	releaseall
@@ -205,3 +285,37 @@ DittoSeagallop_Text_AllAboard:
 	.string "Okay!\p"
 	.string "All aboard SEAGALLOP\n"
 	.string "HI-SPEED {STR_VAR_1}!$"
+
+@ The old fisherman who has seen NAVEL ROCK (Vermilion's harbor and One Island's). He has nothing to tell
+@ until the sailors would take the player there: INDIGO beaten and SUICUNE's battle over.
+DittoSeagallop_OldFisherman::
+	lock
+	faceplayer
+	goto_if_unset FLAG_DITTO_INDIGO_CLEARED, DittoSeagallop_OldFishermanNoBites
+	goto_if_unset FLAG_JOHTO_STORY_FOUGHT_SUICUNE, DittoSeagallop_OldFishermanNoBites
+	msgbox DittoSeagallop_Text_Rumour
+	setflag FLAG_DITTO_HEARD_NAVEL_RUMOUR
+	release
+	end
+
+DittoSeagallop_OldFishermanNoBites::
+	msgbox DittoSeagallop_Text_NoBites
+	release
+	end
+
+@ Project Ditto: NEW LINE for Sasha's review
+DittoSeagallop_Text_Rumour:
+	.string "I've fished these waters for fifty\n"
+	.string "years, and I never saw the like.\p"
+	.string "Thunder over a rock far out at sea,\n"
+	.string "and not one cloud in the sky!\p"
+	.string "The water round it was warm, too.\n"
+	.string "In the old days, a rainbow-colored\l"
+	.string "bird used to come down there.\p"
+	.string "The SEAGALLOP sailors know the way.\n"
+	.string "Ask them about NAVEL ROCK.$"
+
+@ Project Ditto: NEW LINE for Sasha's review
+DittoSeagallop_Text_NoBites:
+	.string "Not a bite since morning.\n"
+	.string "The sea's in no mood to talk.$"

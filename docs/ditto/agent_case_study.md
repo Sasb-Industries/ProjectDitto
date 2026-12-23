@@ -139,6 +139,12 @@ One row per task. "First pass" means merged without the lead changing the worker
 | E1 | Sonnet, low | S4 | First read of our engine code for bugs | 36 | $2.00 | partly | left about half the files unread | merged; two real bugs |
 | E2 | Sonnet, low | S4 | Second read: the rest, clock and memory tests | 33 | $1.34 | mostly | link, ferry and field-move code only skimmed | merged; one real bug |
 | RC | Sonnet, low | S3 | Saves and blackouts during rides, played | 32 | $1.45 | yes | none | merged; no game fault found |
+| LS | Sonnet, low | S3 | Legacy stats, abilities, evolutions | 30 | $1.66 | mostly | misread one Pokémon's abilities (Camerupt, Numel); the lead fixed it | merged |
+| LM | Sonnet, low | S3 | Legacy moves and level-up moves | 64 | $5.03 | yes | none | merged |
+| LX | Sonnet, low | S3 | Legacy small extras, rarer Johto Pokémon | 43 | $3.98 | mostly | the Black Belt had no shop; the lead added one | merged |
+| LH | Sonnet, low | S3 | Late Hoenn boss teams | 34 | $1.58 | yes | none; the lead changed one Pokémon of Drake's | merged |
+| LJ | Sonnet, low | S3 | Johto boss teams, swaps for one-species trainers | 41 | $2.14 | yes | reported that two teams contradict the gyms' own words; the lead changed them in the spec | merged; 590 of 590 |
+| RN | Sonnet, low | S4 | Raikou and Entei on Navel Rock | 98 | $4.64 | yes | the rumour could send the player to a ferry that would not go; the lead changed when it is told | merged; 597 of 597 |
 
 Costs from 2026-12-21 on were filled in on 2026-12-22 from the transcripts with `tools/ditto/lead/agent_cost.py`, which reproduces the first night's figures exactly; for those rows Calls counts model calls, for the earlier ones tool calls. Every agent, the lead and the totals per day are in [agent_costs.md](agent_costs.md). The lead stopped measuring on 2026-12-20 and wrote "n/m", later token counts, without saying so to Sasha; nothing had prevented it.
 
@@ -152,14 +158,14 @@ Costs from 2026-12-21 on were filled in on 2026-12-22 from the transcripts with 
 
 Sonnet did 5 of the 7 areas plus every engine follow-up. The two Opus areas cost about $18–19 each; the five Sonnet areas $5–7.4 each.
 
-## Running totals (2026-12-19 to 2026-12-22 16:00 UTC, API-price proxy)
+## Running totals (2026-12-19 to 2026-12-23, API-price proxy)
 
 | Who | Cost |
 |---|---|
-| Sonnet agents | $391.03 |
+| Sonnet agents | $425.16 |
 | Opus agents (up to 2026-12-20) | $143.95 |
 | Fable agents (2) | $16.66 |
-| Lead (Fable, Opus) | $167.25, 23% of everything |
+| Lead (Fable, Opus) | $192.96, 25% of everything |
 
 - **Did Sonnet pay off?** The first night put Sonnet at 55 to 60% of Opus's cost for the same content. By that ratio Opus agents would have cost about $600 to $650 for what Sonnet did for $359: some $240 to $290 saved, more than the lead's whole cost ($158), most of which any set-up needs. The ratio rests on two Opus areas and a judgement of how much content each held, so treat this as an estimate.
 - **The lead is not the cheap part.** On the day of low-effort Sonnet (2026-12-22) it was still 22% of the total.

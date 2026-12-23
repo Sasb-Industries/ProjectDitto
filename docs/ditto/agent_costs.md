@@ -7,8 +7,9 @@ Written by `tools/ditto/lead/agent_cost.py`; re-run it after every batch, do not
 | 2026-12-19 | $21.81 | $73.67 | 23% |
 | 2026-12-20 | $49.62 | $189.74 | 21% |
 | 2026-12-21 | $37.42 | $84.76 | 31% |
-| 2026-12-22 | $66.94 | $218.60 | 23% |
-| **All** | $175.79 | $566.76 | 24% |
+| 2026-12-22 | $67.13 | $218.60 | 23% |
+| 2026-12-23 | $16.98 | $19.03 | 47% |
+| **All** | $192.96 | $585.78 | 25% |
 
 | Who | Model | Calls | Cost |
 |---|---|---|---|
@@ -16,10 +17,10 @@ Written by `tools/ditto/lead/agent_cost.py`; re-run it after every batch, do not
 | Agents | haiku-5-5 | 5 | $0.01 |
 | Agents | opus-5-5 | 2112 | $143.95 |
 | Agents | sonnet-5-5 | 4824 | $187.54 |
-| Agents | sonnet-5-6 | 4536 | $218.60 |
+| Agents | sonnet-5-6 | 4846 | $237.62 |
 | Lead | fable-5-2 | 538 | $101.53 |
 | Lead | opus-5-5 | 167 | $13.61 |
-| Lead | opus-5-6 | 505 | $60.65 |
+| Lead | opus-5-6 | 623 | $77.82 |
 
 | Started | Agent | Model | Calls | Cost | Id |
 |---|---|---|---|---|---|
@@ -152,3 +153,9 @@ Written by `tools/ditto/lead/agent_cost.py`; re-run it after every batch, do not
 | 2026-12-22 17:29 | Review our engine code for bugs | sonnet-5-6 | 36 | $2.00 | a6d961dbb |
 | 2026-12-22 17:35 | Review the rest of the engine code | sonnet-5-6 | 33 | $1.34 | a8836cf4d |
 | 2026-12-22 18:17 | Play saves and blackouts during rides | sonnet-5-6 | 32 | $1.45 | a0e51cfaa |
+| 2026-12-23 02:31 | Legacy stats, abilities, evolutions | sonnet-5-6 | 30 | $1.66 | a37e27b3c |
+| 2026-12-23 02:31 | Legacy moves and learnsets | sonnet-5-6 | 64 | $5.03 | aceb36708 |
+| 2026-12-23 02:31 | Legacy small extras, Johto wilds | sonnet-5-6 | 43 | $3.98 | a2841fab4 |
+| 2026-12-23 03:53 | Late Hoenn boss teams | sonnet-5-6 | 34 | $1.58 | ae2dfa542 |
+| 2026-12-23 03:53 | Johto boss teams | sonnet-5-6 | 41 | $2.14 | a4f3a977b |
+| 2026-12-23 04:34 | Raikou and Entei on Navel Rock | sonnet-5-6 | 98 | $4.64 | a75424dbd |

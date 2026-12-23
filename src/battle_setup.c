@@ -574,6 +574,14 @@ void DittoStartSuicuneBattle(void)
     PlayNewMapMusic(MUS_GSC_SUICUNE_BATTLE);
 }
 
+// Project Ditto: Navel Rock's RAIKOU and ENTEI: the scripted wild battle with Crystal's beast theme.
+// The player may run.
+void DittoStartBeastBattle(void)
+{
+    BattleSetup_StartScriptedWildBattle();
+    PlayNewMapMusic(MUS_GSC_SUICUNE_BATTLE);
+}
+
 void BattleSetup_StartLatiBattle(void)
 {
     LockPlayerFieldControls();

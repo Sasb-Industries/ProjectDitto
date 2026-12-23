@@ -33,6 +33,8 @@ CeladonCity_DepartmentStore_4F_UpGradeItems:
 	@ Project Ditto: the MOON and SUN STONE, 2100 each (decided 2026-12-21).
 	.2byte ITEM_MOON_STONE
 	.2byte ITEM_SUN_STONE
+	@ Project Ditto: the BLACK BELT also turns TYROGUE into HITMONTOP (2026-12-22).
+	.2byte ITEM_BLACK_BELT
 	pokemartlistend
 
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)

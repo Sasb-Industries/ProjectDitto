@@ -408,10 +408,10 @@ STATES = [
                    "FLAG_KANTO_HIDE_LOSTELLE_IN_BERRY_FOREST"],
         add_vars={"VAR_KANTO_SEVII": 10, "VAR_KANTO_SEVII_BIKERS": 4}, add_hms=["WATERFALL"])),
     ("johto", "Johto finished: eight Johto badges, Whirlpool, Rock Climb (Dragon's Den). Back in Kanto.", dict(
-        add_flags=[f"FLAG_BADGE_JOHTO_{i}_GET" for i in range(1, 9)], add_hms=["WHIRLPOOL", "ROCK_CLIMB"])),
+        add_flags=[f"FLAG_BADGE_JOHTO_{i}_GET" for i in range(1, 9)] + ["FLAG_JOHTO_STORY_FOUGHT_SUICUNE"], add_hms=["WHIRLPOOL", "ROCK_CLIMB"])),
     ("viridian", "Earth Badge (Viridian Gym, Kanto badge 8).", dict(add_flags=["FLAG_BADGE_KANTO_8_GET"])),
     ("indigo", "The Indigo league beaten (FLAG_DITTO_INDIGO_CLEARED); Dig HM.", dict(
-        add_flags=["FLAG_DITTO_INDIGO_CLEARED"], add_hms=["DIG_SPOT"])),
+        add_flags=["FLAG_DITTO_INDIGO_CLEARED", "FLAG_DITTO_HEARD_NAVEL_RUMOUR"], add_hms=["DIG_SPOT"])),
     ("ruby", "CELIO's errand: asked (the Ruby Path opens), Mt. Ember's Rockets gone, the RUBY handed over: Islands 4-7.", dict(
         add_flags=["FLAG_DITTO_RUBY_ASKED", "FLAG_KANTO_HIDE_MT_EMBER_EXTERIOR_ROCKETS", "FLAG_DITTO_SEVII_4567_OPEN"],
         add_items=["ITEM_RAINBOW_PASS"])),
@@ -470,6 +470,14 @@ def ferry_dests(story):
     if story.var("VAR_KANTO_SEVII") >= 4:       # the Tri-Pass
         out["VermilionCity"] = sailor_xy("VermilionCity", "_EventScript_FerrySailor") + (
             [harbor[d] for d in offered("Vermilion") if d != "Vermilion"],)
+    # NAVEL ROCK (RAIKOU, ENTEI): offered from every port above once INDIGO, SUICUNE and the rumour are
+    # done; its sailor only goes back to VERMILION.
+    navel = "Kanto_NavelRock_Harbor"
+    if all(story.flag(f) for f in ("FLAG_DITTO_INDIGO_CLEARED", "FLAG_JOHTO_STORY_FOUGHT_SUICUNE",
+                                   "FLAG_DITTO_HEARD_NAVEL_RUMOUR")):
+        for x, y, dests in out.values():
+            dests.append((navel, 8, 5))
+    out[navel] = sailor_xy(navel, "_EventScript_Sailor") + ([harbor["Vermilion"]],)
     return out
 
 
@@ -884,7 +892,10 @@ class Search:
             self.objects[m.id] = occ
         self.climb = {}
         for (mid, x, y, d, hgt) in world.rock_climb:
-            self.climb[(mid, x, y + 1 if d == N else y - 1, d)] = (x, y - hgt if d == N else y + hgt)
+            dx, dy = {N: (0, -1), S: (0, 1), E: (1, 0), W: (-1, 0)}[d]
+            near, far = (x - dx, y - dy), (x + dx * hgt, y + dy * hgt)
+            self.climb[(mid, *near, d)] = far
+            self.climb[(mid, *far, {N: S, S: N, E: W, W: E}[d])] = near
         self.parent = {}
         self.exits = {}        # exit map id -> first state that reached it
         self.start = start

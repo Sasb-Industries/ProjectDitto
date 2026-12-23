@@ -1,0 +1,16 @@
+-- The Pokedex shows the BLACK BELT on TYROGUE's EVOLUTION page, and MAGMA ARMOR on the TYPES page.
+test(function()
+    newgame()
+    kmenNationalDex()
+    for _, n in ipairs({106, 107, 219, 236, 237}) do kdexSet(n, true) end
+    kdexOpen(236, 106)
+    press(KEY.RIGHT, 1, 30)
+    expect(kdexState() and kdexState().page == 1, "EVOLUTION page")
+    shot("kleg_st_dex_tyrogue")
+    press(KEY.B, 1, 150)
+    kdexClose()
+    kdexOpen(219, 106)
+    press(KEY.RIGHT, 1, 30); press(KEY.RIGHT, 1, 30)
+    expect(kdexState() and kdexState().page == 2, "TYPES page")
+    shot("kleg_st_dex_magcargo")
+end)

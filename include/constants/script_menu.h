@@ -157,6 +157,11 @@
 #define MULTI_KANTO_TRAINER_TOWER_ELEVATOR 165
 #define MULTI_KANTO_SEA_VERMILION 166
 #define MULTI_DITTO_TOWER_MODE 174     // Project Ditto: Trainer Tower's four challenges
+#define MULTI_DITTO_SEA_123_NAVEL                              175
+#define MULTI_DITTO_SEA_V23_NAVEL                              176
+#define MULTI_DITTO_SEA_V13_NAVEL                              177
+#define MULTI_DITTO_SEA_V12_NAVEL                              178
+#define MULTI_DITTO_SEA_ALL_MORE_NAVEL                         179
 
 // Lilycove SS Tidal Multichoice Selections
 #define SSTIDAL_SELECTION_SLATEPORT        0

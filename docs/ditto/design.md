@@ -15,7 +15,7 @@ One Game Boy Advance game on the Emerald engine covering Hoenn, Kanto, the Sevii
 | Engine | `pret/pokeemerald`, built with the modern compiler (`make modern`). |
 | Roster | The 386 Gen 1–3 Pokémon only. No later generations and no Megas for 1.0. |
 | Later-gen moves | None, with one named exception: Rock Climb (Gen 4), added as HM10. Fairy moves are still open item 19. |
-| Battle mechanics | Gen 3, plus the modern physical/special split (each move has its own category, as from Gen 4 on), which we add ourselves. Confirmed (decided 2026-12-21): this covers Emerald Legacy's physical Dark and special Ghost; its other extras (weak abilities, berries) are not planned for 1.0. |
+| Battle mechanics | Gen 3, plus the modern physical/special split (each move has its own category, as from Gen 4 on), which we add ourselves. Confirmed (decided 2026-12-21): this covers Emerald Legacy's physical Dark and special Ghost; its other extras (weak abilities, berries) were first left out, then taken on 2026-12-22: see the row "Emerald and Crystal Legacy". |
 | Story shape | One authored route starting in Littleroot. A choice of starting town is a post-1.0 idea (ideas.md). |
 | Region order | Nested: Hoenn badges 1–5 → Kanto badges 1–7 and Sevii 1–3 → all of Johto, ending at Blackthorn → back through Kanto for Viridian Gym, Indigo and Sevii 4–7 → back to Hoenn for badges 6–8 and the league. Details in route.md. Reconfirmed 2026-12-19 over Hoenn → Johto → Kanto: Kanto must come before Johto for the Rocket through-line. |
 | Region links | Real, walkable routes, each different, each gated; no boat or cutscene travel between regions. Hoenn–Kanto: a new sea route west of Dewford into a sea-cave dungeon, out south of Pallet Town, gated by Surf. Kanto–Johto: Tohjo Falls unchanged, gated by Waterfall. Both stay open once passed. The regions need not sit in a line. |
@@ -99,7 +99,7 @@ One Game Boy Advance game on the Emerald engine covering Hoenn, Kanto, the Sevii
 | Ruins of Alph puzzles | The four sliding-tile puzzles are built as in Crystal (decided 2026-12-20). |
 | Eggs in Johto | All three: the Togepi egg, the Odd Egg, and a working Day-Care on Route 34 (decided 2026-12-20). |
 | Johto Fly and town map | Built before Johto's story scripting starts (decided 2026-12-20); Kanto's at the same time if it is the same work. |
-| Johto levels and boss teams | The drafts in `johto_levels.py` and `johto_trainer_teams.py` are accepted for now (2026-12-20); tune by playing. Leaders keep Crystal's 2–4 Pokémon. |
+| Johto levels and boss teams | The drafts in `johto_levels.py` and `johto_trainer_teams.py` are accepted for now (2026-12-20); tune by playing. Leaders had Crystal's 2–4 Pokémon until 2026-12-22; now 4–5, see "Emerald and Crystal Legacy". |
 | Friendship | Kept as Crystal has it (decided 2026-12-20): the mechanic stays, and Johto's friendship gifts (Return and Frustration TMs) and rater are built. |
 | Name Rater and Magikarp prize | Both built (decided 2026-12-20). |
 | Game Corner slots | Working slot machines, reusing Emerald's, in Goldenrod and Kanto; card flip stays a placeholder (decided 2026-12-20). |
@@ -114,12 +114,12 @@ One Game Boy Advance game on the Emerald engine covering Hoenn, Kanto, the Sevii
 | Repo | Public. Started from a snapshot of pokeemerald without its history; we do not merge upstream updates. No ROM files committed. |
 | Workflow | No enforced process. Hand coding, Claude Code and hand editing are all fine. |
 | Former Ruby and Sapphire exclusives | Surskit, Lunatone, Meditite, Roselia and Zangoose live in ordinary wild spots in Hoenn. (decided 2026-12-21) |
-| Raikou and Entei | Raikou stands deep in Mt. Mortar, Entei in the Burned Tower's basement, both after Suicune. Seeing them flee the Burned Tower counts as meeting them for the Rainbow Wing. (decided 2026-12-21) |
+| Raikou and Entei | On Navel Rock (2026-12-22, replacing Mt. Mortar and the Burned Tower's basement of 2026-12-21). Seeing them flee the Burned Tower counts as meeting them for the Rainbow Wing. |
 | Lost Johto legendaries | Suicune, Ho-Oh, Lugia and Celebi come back after the Hoenn league if the player lost them. (decided 2026-12-21) |
 | Unown | "!" and "?" are the reward for solving all four Ruins of Alph puzzles. Each Tanoby Ruins chamber has FireRed's own letters. (decided 2026-12-21) |
 | Swarms | None. (decided 2026-12-21) |
 | Draft levels | The Johto, Sevii and late Hoenn levels are accepted; tune by playing. (decided 2026-12-21) |
-| Gift, prize and static levels | The area's level, rounded to a multiple of 5 (Dratini 65, Suicune, Ho-Oh and Lugia 75). Zapdos stays at 55, although it may disobey if caught before the third Kanto badge. (decided 2026-12-21) |
+| Gift, prize and static levels | The area's level, rounded to a multiple of 5 (Dratini 65, Ho-Oh 75; Suicune, Lugia and Celebi 70, lowered from 75 on 2026-12-22 so they do not outclass the bosses around them). Zapdos stays at 55, although it may disobey if caught before the third Kanto badge. (decided 2026-12-21) |
 | Radio Tower | Giovanni's team there is accepted. The Radio Tower and Underground trainers go up to 65–70. (decided 2026-12-21) |
 | High-level Graveler, Machoke, Haunter, Kadabra | Appear evolved only if their pre-evolutions can be caught elsewhere at appropriate levels. (decided 2026-12-21) |
 | Up-Grade and Deep Sea items | Celadon's department store sells the Up-Grade; wild Clamperl sometimes hold a Deep Sea Tooth or a Deep Sea Scale. (decided 2026-12-21) |
@@ -138,7 +138,7 @@ One Game Boy Advance game on the Emerald engine covering Hoenn, Kanto, the Sevii
 | Moon and Sun Stones | Sold in Celadon's evolution shop, 2100 each. (decided 2026-12-21) |
 | Levels: who they suit | A player raising six Pokémon; hard but fair. Sasha leaves the level tuning to the team. SILVER in Goldenrod Underground goes to 69, Brock and Misty 3 lower, the Kanto return and Indigo 4 lower, Hoenn's return starts 4 lower. The obedience limit is 15 above the next leader; it exists only to stop heavy grinding. (decided 2026-12-22) |
 | Red | He is the last fight of the game: all six at level 100, with held items and stronger moves. (decided 2026-12-22) |
-| After the credits | The Fast Ship sails between Olivine and Vermilion, and Johto's Battle Tower leads to Emerald's. Navel Rock waits until Sasha says it is time, before play-testing. (decided 2026-12-22) |
+| After the credits | The Fast Ship sails between Olivine and Vermilion, and Johto's Battle Tower leads to Emerald's. (decided 2026-12-22) |
 | The Hoenn rival's last battle | In Victory Road's last room, after Wally's second fight. (decided 2026-12-22) |
 | Deoxys and the second Lati, if defeated | They return after winning the Hoenn League, as in Emerald. (decided 2026-12-22) |
 | Latios and Latias | When the player comes home at the start of the Hoenn return, the TV news tells of a mysterious flying Pokémon (Emerald's own scene, which it plays after the League) and that one roams, level 80; people mention sightings. The other is on Southern Island once the first is caught, level 80. (decided 2026-12-22) |
@@ -152,6 +152,7 @@ One Game Boy Advance game on the Emerald engine covering Hoenn, Kanto, the Sevii
 | Move tutors | A tutor who taught a move once now teaches it three times in all, so it stays rare; read as every one-time tutor in the game, not only Rollout, Swagger and Sleep Talk. (decided 2026-12-22) |
 | Icicle Spear | Shellder and Cloyster learn it by level. (decided 2026-12-22) |
 | TMs sold in Lilycove | Most of its 20 move to Kanto and Johto shops, because Lilycove opens so late; still one shop per TM. (decided 2026-12-22) |
+| Emerald and Crystal Legacy | Take everything the lead recommended: fuller boss teams with held items in Johto and late Hoenn, better weak moves, better level-up moves (question 80 too), stronger weak Pokémon, ten earlier evolutions, small extras. Left for after 1.0: Wally as the true rival, leader rematches with prizes, prize Pokémon. Credit TheSmithPlays, cRz-Shadows and team. Details in [legacy_study.md](legacy_study.md) and [legacy_build.md](legacy_build.md). (decided 2026-12-22) The lead's small choices, open to change: the BLACK BELT is also sold in Celadon's Department Store; an EVERSTONE always passes the nature on, whichever parent holds it; STENCH may make a foe flinch; TRIPLE KICK's three hits are 20, 40 and 60; Drake has a Dragonite, Morty only Ghosts and Whitney no Granbull, so their own words stay true. |
 | SILVER's rematches | In the Dragon's Den on his days (Tuesday, Thursday, Saturday), once a day, after the egg is taken. (decided 2026-12-22) |
 | Writing | Left to the team: match the originals' tone and voice, make sense on its own, and read as if it had always been part of the games. Sasha need not approve each line. (decided 2026-12-22) |
 | Egg incubator details | Six eggs, hatched by walking. (decided 2026-12-22) |
@@ -171,7 +172,7 @@ One Game Boy Advance game on the Emerald engine covering Hoenn, Kanto, the Sevii
 | Natures and IVs | Cannot be changed. (decided 2026-12-22) |
 | Battles between players | In 1.0: two real Game Boy Advances (or SPs) with this game on cartridges, joined by the classic link cable. Both need the same version of this game; it does not link with the original games. All 386 stay obtainable without trading. (decided 2026-12-22) |
 | Trading between players | In 1.0, over the same cable as battles, as an optional extra. (decided 2026-12-22) |
-| Navel Rock | In 1.0, towards the end of the work; what is there is open: a Pokémon that needs a home, or a legendary whose current way of being caught is weak. (decided 2026-12-22) |
+| Navel Rock | Raikou (summit) and Entei (bottom) are caught here, and only here, before the return to Hoenn (Sasha, 2026-12-22). They still flee the Burned Tower in Johto; Suicune stays in Johto. The lead's details: Lv 75; the Sevii ferry sails there once Indigo is beaten, Suicune's battle is over and an old fisherman (Vermilion's harbor or One Island's) has told of it; one not caught comes back after the Hoenn league; a few simple obstacles on the way down; no Giovanni. |
 | Weekday events | A reward for making the effort, never the only way to get a Pokémon. (decided 2026-12-22) |
 | Friday's Lapras | Perfect IVs in every stat and as many EVs as the game allows (510 in all: full HP and Sp. Atk). Ordinary Lapras stay available elsewhere (Silph Co.'s gift, rare in Icefall Cave). (decided 2026-12-22) |
 | Jirachi's seven wishes | The second draft with the reworded seventh is approved, each worded as "I wish...": (1) Route 104's flower shop owner: a Pink Apricorn from Johto grows into a tree by the shop. (2) A child in Fortree: carry a letter to a friend in Goldenrod and bring the answer. (3) Mr. Fuji: lay flowers at the top of Pokémon Tower at night. (4) A Kimono Girl in Ecruteak: one more real battle. (5) An old sailor in Slateport: find the ship's bell in the Abandoned Ship. (6) DJ Mary in Goldenrod: bring a Pokémon that knows Sing. (7) An old stargazer in Mossdeep who can no longer travel: fill in a star chart at night on a peak in Kanto and one in Johto. An old stargazer in Rustboro starts it; nothing can be missed. (decided 2026-12-22) |
@@ -196,7 +197,7 @@ Items marked "Resolved" were decided on 2026-12-19 and keep their numbers so old
 3. **Sevii Islands.** Resolved; see Decided.
 4. **Story.** The through-line is decided in outline (route.md). Still open: the scenes and dialogue, and the story gate for Strength.
 5. **Starters and mythicals.** Resolved; see route.md.
-6. **Legendaries and former version exclusives.** Legendaries resolved; see route.md. Still open: where former version exclusives live, what occupies Navel Rock, and which hidden Dig areas we add.
+6. **Legendaries and former version exclusives.** Legendaries resolved; see route.md. Still open: where former version exclusives live, and which hidden Dig areas we add.
 7. ~~**Link features.**~~ Decided 2026-12-22: battles and trading over the cable.
 8. **First milestone.** Resolved: the route skeleton. See "Build order" in Decided.
 9. **Name.** What the game is called at 1.0. No name yet (Sasha, 2026-12-22).

@@ -632,3 +632,4 @@ gSpecials::
 	def_special DittoFindMoonlightSpot @ Project Ditto: MOONLIGHT
 	def_special GetMagikarpSizeRecordInfo @ Project Ditto: Route 12's Magikarp record
 	def_special CompareMagikarpSize
+	def_special DittoStartBeastBattle, waitstate=1 @ Project Ditto: Navel Rock's beasts

@@ -162,6 +162,7 @@ static const u8 sText_WaterAbsorb[] = _("WATER ABSORB: WATER heals it.");
 static const u8 sText_FlashFire[] = _("FLASH FIRE: FIRE does nothing.");
 static const u8 sText_ThickFat[] = _("THICK FAT: FIRE and ICE do half.");
 static const u8 sText_WonderGuard[] = _("WONDER GUARD: only 2x or 4x hits.");
+static const u8 sText_MagmaArmor[] = _("MAGMA ARMOR: WATER does 1/4.");
 static const u8 sText_With[] = _("With ");
 
 static const u8 sText_TypeChart[] = _("TYPE CHART");
@@ -557,6 +558,7 @@ static const u8 *GetAbilityNote(u8 ability)
     case ABILITY_FLASH_FIRE:   return sText_FlashFire;
     case ABILITY_THICK_FAT:    return sText_ThickFat;
     case ABILITY_WONDER_GUARD: return sText_WonderGuard;
+    case ABILITY_MAGMA_ARMOR:  return sText_MagmaArmor;
     }
     return NULL;
 }

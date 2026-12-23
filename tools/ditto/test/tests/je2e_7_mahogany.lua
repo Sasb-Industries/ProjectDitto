@@ -114,7 +114,7 @@ test(function()
     expect(ke2eHere() == "MahoganyGym", "into Mahogany Gym (" .. where() .. ")")
     expect(je2eSlide(5, 4), "over the ice to PRYCE (" .. where() .. ")")
     face(KEY.UP); interact()
-    je2eBattle("92_pryce", "PRYCE", true)
+    je2eBattle("92_pryce", "PRYCE") -- ICE BEAM: resisted, but PSYCHIC cannot touch SNEASEL
     expect(flag(C.FLAG_BADGE_JOHTO_7_GET), "GLACIERBADGE")
     expect(ja1Count(C.ITEM_TM54) == 1, "TM54")
     je2eShot("93_badge")

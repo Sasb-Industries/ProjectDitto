@@ -47,7 +47,12 @@ START_MAP = "MAP_INSIDE_OF_TRUCK"
 EXCLUDED_LABELS = re.compile(r"LittlerootTown_EventScript_(KantoSailor$|Tester)")
 EXCLUDED_FILES = {"data/scripts/cable_club.inc"}  # link play only
 # HAND: ticket-only maps. The tickets came from Mystery Gift / link events, which are cut.
-TICKET_MAPS = {"MAP_NAVEL_ROCK": "MysticTicket", "MAP_BIRTH_ISLAND": "AuroraTicket",
+# Emerald's own Navel Rock only: FireRed's (MAP_KANTO_NAVEL_ROCK_*, MAP_NAVEL_ROCK_1F, _SUMMIT*,
+# _BASE*) is reached by the Sevii ferry.
+EMERALD_NAVEL_ROCK = ["MAP_NAVEL_ROCK_" + m for m in
+    ["EXTERIOR", "HARBOR", "ENTRANCE", "B1F", "FORK", "TOP", "BOTTOM"]
+    + ["UP%d" % n for n in range(1, 5)] + ["DOWN%02d" % n for n in range(1, 12)]]
+TICKET_MAPS = {**{m: "MysticTicket" for m in EMERALD_NAVEL_ROCK}, "MAP_BIRTH_ISLAND": "AuroraTicket",
                "MAP_SOUTHERN_ISLAND": "Eon Ticket"}  # the ditto route there is added at the roamer
 # HAND: ways C code moves the player that no map or script records.
 C_WARPS = {"MAP_ROUTE105": ["MAP_UNDERWATER_MARINE_CAVE"]}  # abnormal weather (src/field_specials.c)
@@ -714,7 +719,7 @@ def markdown(r):
     for key, title in TITLES:
         print("| %s | %d |" % (title, len(r.of(key))))
     print("| Total | %d |\n" % len(d.species))
-    skipped = sorted(t for t in TICKET_MAPS)
+    skipped = sorted({"Emerald's own MAP_NAVEL_ROCK_*" if t in EMERALD_NAVEL_ROCK else t for t in TICKET_MAPS})
     print("Ticket-only maps excluded: %s.\n" % ", ".join(skipped))
     for key, title in TITLES[1:]:
         print("## %s\n" % title)
