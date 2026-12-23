@@ -1,5 +1,5 @@
 -- SUICUNE, HO-OH and LUGIA, fought but not caught, can be met again after the Hoenn league until caught.
--- (RAIKOU and ENTEI: jans_1.)
+-- (RAIKOU and ENTEI, on Navel Rock: jans_1.)
 local function run(name)
     ja9ToBattle()
     local sp, lvl = ktrEnemy(1)

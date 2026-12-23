@@ -1,66 +1,59 @@
--- RAIKOU high up in Mt. Mortar B1F (SURF only) and ENTEI in the Burned Tower's basement: only after SUICUNE's battle at
--- the Tin Tower, Lv 75, gone once met (however it ends) until the Hoenn league, then back until caught.
-local function raikouGone() return keObjectAt(35, 25) == nil end
-local function atRaikou()
-    warp(C.MAP_MOUNT_MORTAR_B1F, 33, 30)
-    expect(surfing(), "on the water (" .. where() .. ")")
-    jansKeys("R")
-    expect(go(35, 26), "came ashore and up to the ledge (" .. where() .. ")")
-    face(KEY.UP)
+-- RAIKOU on Navel Rock's summit and ENTEI at its bottom (they were in Mt. Mortar and the Burned Tower's
+-- basement until 2026-12-22): only after SUICUNE's battle at the Tin Tower, Lv 75, gone once met (however it
+-- ends) until the Hoenn league, then back until caught. The two old places are empty throughout.
+local function atRaikou() warp(C.MAP_NAVEL_ROCK_SUMMIT, 9, 16) end
+local function atEntei() warp(C.MAP_NAVEL_ROCK_BASE, 10, 19) end
+
+local function noScene(label)
+    for _ = 1, 6 do step(KEY.UP) end
+    expect(hascontrol(), label .. " (" .. where() .. ")")
+end
+
+local function oldPlacesEmpty(when)
+    warp(C.MAP_MOUNT_MORTAR_B1F, 35, 26)
+    expect(keObjectAt(35, 25) == nil, "no RAIKOU in Mt. Mortar " .. when)
+    warp(C.MAP_BURNED_TOWER_B1F, 10, 5)
+    expect(keObjectAt(10, 4) == nil, "no ENTEI in the Burned Tower " .. when)
 end
 
 test(function()
     ja9Ready()
-    givemon(C.SPECIES_GYARADOS, 70, C.MOVE_SURF)
-    setflag(C.FLAG_BADGE05_GET)
     setflag(C.FLAG_JOHTO_STORY_BEASTS_RELEASED)
 
-    warp(C.MAP_MOUNT_MORTAR_B1F, 35, 26)
-    expect(raikouGone(), "no RAIKOU before SUICUNE's battle")
-    warp(C.MAP_BURNED_TOWER_B1F, 10, 5)
-    expect(keObjectAt(10, 4) == nil, "no ENTEI before SUICUNE's battle")
+    atRaikou(); noScene("no RAIKOU before SUICUNE's battle")
+    atEntei(); noScene("no ENTEI before SUICUNE's battle")
+    oldPlacesEmpty("before SUICUNE's battle")
 
     setflag(C.FLAG_JOHTO_STORY_FOUGHT_SUICUNE)
+    oldPlacesEmpty("after it")
     atRaikou()
-    expect(not raikouGone(), "RAIKOU is there")
-    wait(30); shot("jans_raikou_stands")
-    jansMeet(C.SPECIES_RAIKOU, 75, "raikou")
+    knavScene(C.SPECIES_RAIKOU, "jans_raikou")
     expect(ja9Run(), "ran")
     expect(ja9BackToField(), "back")
     wait(30)
-    expect(raikouGone() and flag(C.FLAG_JOHTO_STORY_FOUGHT_RAIKOU), "gone")
-    warp(C.MAP_MOUNT_MORTAR_B1F, 35, 26)
-    expect(raikouGone(), "stays gone before the league")
+    expect(keObjectAt(9, 13) == nil and flag(C.FLAG_JOHTO_STORY_FOUGHT_RAIKOU), "gone")
+    atRaikou(); noScene("stays gone before the league")
 
-    warp(C.MAP_BURNED_TOWER_B1F, 10, 5)
-    face(KEY.UP); wait(30); shot("jans_entei_stands")
-    jansMeet(C.SPECIES_ENTEI, 75, "entei")
+    atEntei()
+    knavScene(C.SPECIES_ENTEI, "jans_entei")
     expect(ja9Run(), "ran from ENTEI")
     expect(ja9BackToField(), "back")
-    warp(C.MAP_BURNED_TOWER_B1F, 10, 5)
-    expect(keObjectAt(10, 4) == nil, "ENTEI gone before the league")
+    atEntei(); noScene("ENTEI gone before the league")
 
     setflag(C.FLAG_SYS_GAME_CLEAR)
-    atRaikou()
-    jansMeet(C.SPECIES_RAIKOU, 75, "raikou")
+    atRaikou(); knavScene(C.SPECIES_RAIKOU, "jans_raikou")
     expect(ja9Run(), "ran again")
     expect(ja9BackToField(), "back")
-    atRaikou()
-    expect(not raikouGone(), "and again")
     giveitem(C.ITEM_MASTER_BALL, 2)
-    jansMeet(C.SPECIES_RAIKOU, 75, "raikou")
+    atRaikou(); knavScene(C.SPECIES_RAIKOU, "jans_raikou") -- and again
     ja9Catch()
     expect(ja9BackToField(), "back after catch")
     expect(flag(C.FLAG_JOHTO_STORY_CAUGHT_RAIKOU), "RAIKOU caught")
-    atRaikou()
-    expect(raikouGone(), "gone for good")
+    atRaikou(); noScene("RAIKOU gone for good")
 
-    warp(C.MAP_BURNED_TOWER_B1F, 10, 5)
-    face(KEY.UP)
-    jansMeet(C.SPECIES_ENTEI, 75, "entei")
+    atEntei(); knavScene(C.SPECIES_ENTEI, "jans_entei")
     ja9Catch()
     expect(ja9BackToField(), "back after catch")
     expect(flag(C.FLAG_JOHTO_STORY_CAUGHT_ENTEI), "ENTEI caught")
-    warp(C.MAP_BURNED_TOWER_B1F, 10, 5)
-    expect(keObjectAt(10, 4) == nil, "ENTEI gone for good")
+    atEntei(); noScene("ENTEI gone for good")
 end)

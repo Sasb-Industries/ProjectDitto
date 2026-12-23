@@ -9,6 +9,7 @@ NavelRock_Summit_MapScripts::
 NavelRock_Summit_OnTransition::
 	setflag FLAG_JOHTO_STORY_HIDE_RAIKOU  @ it shows itself only when the player comes near
 	setvar VAR_TEMP_1, 1
+	goto_if_unset FLAG_JOHTO_STORY_FOUGHT_SUICUNE, NavelRock_Summit_Calm
 	goto_if_set FLAG_JOHTO_STORY_CAUGHT_RAIKOU, NavelRock_Summit_Calm
 	goto_if_unset FLAG_JOHTO_STORY_FOUGHT_RAIKOU, NavelRock_Summit_Waiting
 	goto_if_unset FLAG_SYS_GAME_CLEAR, NavelRock_Summit_Calm

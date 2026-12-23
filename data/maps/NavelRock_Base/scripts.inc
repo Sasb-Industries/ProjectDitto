@@ -9,6 +9,7 @@ NavelRock_Base_MapScripts::
 NavelRock_Base_OnTransition::
 	setflag FLAG_JOHTO_STORY_HIDE_ENTEI  @ it shows itself only when the player comes near
 	setvar VAR_TEMP_1, 1
+	goto_if_unset FLAG_JOHTO_STORY_FOUGHT_SUICUNE, NavelRock_Base_Calm
 	goto_if_set FLAG_JOHTO_STORY_CAUGHT_ENTEI, NavelRock_Base_Calm
 	goto_if_unset FLAG_JOHTO_STORY_FOUGHT_ENTEI, NavelRock_Base_Waiting
 	goto_if_unset FLAG_SYS_GAME_CLEAR, NavelRock_Base_Calm

@@ -252,11 +252,12 @@ Findings:
 | What | Verdict |
 |---|---|
 | Story skips to Victory Road, Indigo, Cerulean Cave, Islands 4-7, Viridian Gym | None. Each opens at its story state. |
+| Navel Rock (Raikou, Entei) | Reached from `indigo`, never before: the ferry offers it with `FLAG_DITTO_INDIGO_CLEARED`, `FLAG_JOHTO_STORY_FOUGHT_SUICUNE` and `FLAG_DITTO_HEARD_NAVEL_RUMOUR`, with or without Islands 4-7. |
 | Islands 4-7 before CELIO has the RUBY | None: no walking or surfing link from Islands 1-3; the ferry offers them only with `FLAG_DITTO_SEVII_4567_OPEN`. |
 | `TrainerTower_Elevator` | Was a real trap (its only warp led to itself). Fixed: the warp is dynamic and the panel rides to the lobby (`kgat_tower_elevator` proves the way out). |
 | `MtEmber_Summit` (8,12) and a pocket on `SevenIsland_SevaultCanyon` | Model artifacts: Strength boulders, FireRed's layout. `--trapped` now counts the way back through a boulder tile. |
 | Mt. Ember's Ruby Path (`MtEmber_RubyPath_*`, 8 maps) | Unreachable: nothing sets `FLAG_KANTO_HIDE_MT_EMBER_EXTERIOR_ROCKETS`, so the two grunts at (41..42,40) stand before its door for ever. FireRed's Ruby quest is not built. Read from the data; not walked in game. |
-| Not reached and expected | Navel Rock and Birth Island (maps only), unused houses, Icefall Cave B1F (reached by falling through ice, not modelled). |
+| Not reached and expected | Birth Island (map only), unused houses, Icefall Cave B1F (reached by falling through ice, not modelled). |
 
 Not modelled on Sevii: Icefall Cave's cracking ice, the Rocket Warehouse's arrow barrier and spinners, Tanoby's puzzle (not a gate), Trainer Tower battles.
 
