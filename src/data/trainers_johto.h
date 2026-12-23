@@ -12,7 +12,7 @@
         .items = {},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_TRY_TO_FAINT | AI_SCRIPT_CHECK_VIABILITY,
-        .party = NO_ITEM_CUSTOM_MOVES(sParty_JohtoFalkner1),
+        .party = ITEM_CUSTOM_MOVES(sParty_JohtoFalkner1),
     },
 
     [TRAINER_JOHTO_WHITNEY1] =
@@ -24,7 +24,7 @@
         .items = {},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_TRY_TO_FAINT | AI_SCRIPT_CHECK_VIABILITY,
-        .party = NO_ITEM_CUSTOM_MOVES(sParty_JohtoWhitney1),
+        .party = ITEM_CUSTOM_MOVES(sParty_JohtoWhitney1),
     },
 
     [TRAINER_JOHTO_BUGSY1] =
@@ -36,7 +36,7 @@
         .items = {},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_TRY_TO_FAINT | AI_SCRIPT_CHECK_VIABILITY,
-        .party = NO_ITEM_CUSTOM_MOVES(sParty_JohtoBugsy1),
+        .party = ITEM_CUSTOM_MOVES(sParty_JohtoBugsy1),
     },
 
     [TRAINER_JOHTO_MORTY1] =
@@ -48,7 +48,7 @@
         .items = {},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_TRY_TO_FAINT | AI_SCRIPT_CHECK_VIABILITY,
-        .party = NO_ITEM_CUSTOM_MOVES(sParty_JohtoMorty1),
+        .party = ITEM_CUSTOM_MOVES(sParty_JohtoMorty1),
     },
 
     [TRAINER_JOHTO_PRYCE1] =
@@ -60,7 +60,7 @@
         .items = {ITEM_HYPER_POTION},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_TRY_TO_FAINT | AI_SCRIPT_CHECK_VIABILITY,
-        .party = NO_ITEM_CUSTOM_MOVES(sParty_JohtoPryce1),
+        .party = ITEM_CUSTOM_MOVES(sParty_JohtoPryce1),
     },
 
     [TRAINER_JOHTO_JASMINE1] =
@@ -72,7 +72,7 @@
         .items = {ITEM_HYPER_POTION},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_TRY_TO_FAINT | AI_SCRIPT_CHECK_VIABILITY,
-        .party = NO_ITEM_CUSTOM_MOVES(sParty_JohtoJasmine1),
+        .party = ITEM_CUSTOM_MOVES(sParty_JohtoJasmine1),
     },
 
     [TRAINER_JOHTO_CHUCK1] =
@@ -84,7 +84,7 @@
         .items = {ITEM_FULL_HEAL},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_TRY_TO_FAINT | AI_SCRIPT_CHECK_VIABILITY,
-        .party = NO_ITEM_CUSTOM_MOVES(sParty_JohtoChuck1),
+        .party = ITEM_CUSTOM_MOVES(sParty_JohtoChuck1),
     },
 
     [TRAINER_JOHTO_CLAIR1] =
@@ -96,7 +96,7 @@
         .items = {ITEM_FULL_HEAL, ITEM_HYPER_POTION},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_TRY_TO_FAINT | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_HP_AWARE,
-        .party = NO_ITEM_CUSTOM_MOVES(sParty_JohtoClair1),
+        .party = ITEM_CUSTOM_MOVES(sParty_JohtoClair1),
     },
 
     [TRAINER_JOHTO_RIVAL1_1_CHIKORITA] =
@@ -2004,7 +2004,7 @@
         .items = {},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_TRY_TO_FAINT | AI_SCRIPT_CHECK_VIABILITY,
-        .party = NO_ITEM_CUSTOM_MOVES(sParty_JohtoKent),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_JohtoKent),
     },
 
     [TRAINER_JOHTO_SAILOR_ERNEST] =
@@ -2580,7 +2580,7 @@
         .items = {},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_TRY_TO_FAINT | AI_SCRIPT_CHECK_VIABILITY,
-        .party = NO_ITEM_CUSTOM_MOVES(sParty_JohtoExecutivem1),
+        .party = ITEM_CUSTOM_MOVES(sParty_JohtoExecutivem1),
     },
 
     [TRAINER_JOHTO_EXECUTIVEM_2] =
@@ -2592,7 +2592,7 @@
         .items = {},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_TRY_TO_FAINT | AI_SCRIPT_CHECK_VIABILITY,
-        .party = NO_ITEM_CUSTOM_MOVES(sParty_JohtoExecutivem2),
+        .party = ITEM_CUSTOM_MOVES(sParty_JohtoExecutivem2),
     },
 
     [TRAINER_JOHTO_EXECUTIVEM_3] =
@@ -2604,7 +2604,7 @@
         .items = {},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_TRY_TO_FAINT | AI_SCRIPT_CHECK_VIABILITY,
-        .party = NO_ITEM_CUSTOM_MOVES(sParty_JohtoExecutivem3),
+        .party = ITEM_CUSTOM_MOVES(sParty_JohtoExecutivem3),
     },
 
     [TRAINER_JOHTO_EXECUTIVEM_4] =
@@ -2616,7 +2616,7 @@
         .items = {},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_TRY_TO_FAINT | AI_SCRIPT_CHECK_VIABILITY,
-        .party = NO_ITEM_DEFAULT_MOVES(sParty_JohtoExecutivem4),
+        .party = ITEM_CUSTOM_MOVES(sParty_JohtoExecutivem4),
     },
 
     [TRAINER_JOHTO_PSYCHIC_T_NATHAN] =
@@ -2928,7 +2928,7 @@
         .items = {},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_TRY_TO_FAINT | AI_SCRIPT_CHECK_VIABILITY,
-        .party = NO_ITEM_CUSTOM_MOVES(sParty_JohtoExecutivef1),
+        .party = ITEM_CUSTOM_MOVES(sParty_JohtoExecutivef1),
     },
 
     [TRAINER_JOHTO_EXECUTIVEF_2] =
@@ -2940,7 +2940,7 @@
         .items = {},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_TRY_TO_FAINT | AI_SCRIPT_CHECK_VIABILITY,
-        .party = NO_ITEM_CUSTOM_MOVES(sParty_JohtoExecutivef2),
+        .party = ITEM_CUSTOM_MOVES(sParty_JohtoExecutivef2),
     },
 
     [TRAINER_JOHTO_SAGE_CHOW] =
