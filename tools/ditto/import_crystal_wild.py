@@ -39,6 +39,13 @@ Rules (a first draft: see the open points at the bottom; change them here, not b
   percent, so Emerald's rate is Crystal's percentage times 1.8, the same factor the Kanto tool
   uses.
 * Only Gen 1-3 species that exist here; anything else stops the import.
+* Additions (ADDITIONS below, docs/ditto/legacy_build.md part 6): uncommon grass finds Crystal
+  does not have, put into the table after the evolution rule. Each takes slots adding to 5-10%
+  (as near 9% as the table allows, two slots by preference) from the commonest species that has
+  a slot to spare, so no species vanishes from a table, keeps those slots' levels, and then has
+  the evolution rule applied to its own slots. "all" goes into the morning, day and night
+  tables, "night" into the night table only. Route 31's day table holds twelve different species,
+  so nothing can be added to it without removing one: its Mareep is met at night only.
 
 Ownership and re-running: every entry this tool writes has a base_label starting with
 "gJohto_" and sits at the end of gWildMonHeaders. Re-running removes all gJohto_ entries and
@@ -50,6 +57,7 @@ import re
 import struct
 import sys
 from collections import Counter, defaultdict
+from itertools import combinations
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -68,6 +76,29 @@ FISH_GROUPS = {"old_rod": [0, 1], "good_rod": [2, 3, 4], "super_rod": [5, 6, 7, 
 GRASS_CRYSTAL = [30, 30, 20, 10, 5, 4, 1]
 WATER_CRYSTAL = [60, 30, 10]
 NEVER_EVOLVE = {"SPECIES_MAGIKARP"}
+
+# (map, species, "all" or "night"); see "Additions" above
+ADDITIONS = [
+    ("BurnedTower1F", "HOUNDOUR", "night"),
+    ("BurnedTower1F", "SLUGMA", "all"),
+    ("BurnedTowerB1F", "MAGMAR", "all"),
+    ("BurnedTowerB1F", "MISDREAVUS", "night"),
+    ("NationalPark", "SCYTHER", "all"),
+    ("NationalPark", "MURKROW", "night"),
+    ("DarkCaveVioletEntrance", "LARVITAR", "all"),
+    ("Route31", "MAREEP", "night"),  # see "Additions" above
+    ("Route32", "MAREEP", "all"),
+    ("Route42", "GLIGAR", "all"),
+    ("Route43", "SKARMORY", "all"),
+    ("Route43", "GIRAFARIG", "all"),
+    ("MountMortar1FInside", "CUBONE", "all"),
+    ("MountMortar1FInside", "RHYHORN", "all"),
+    ("MountMortar2FInside", "CUBONE", "all"),
+    ("MountMortar2FInside", "RHYHORN", "all"),
+    ("Route37", "VULPIX", "all"),
+    ("Route39", "PONYTA", "all"),
+    ("Route44", "ELECTABUZZ", "all"),
+]
 
 
 def norm(name):
@@ -296,6 +327,29 @@ def evolve(mons, rates, groups, evos, map_id):
     return out
 
 
+def add_finds(mons, finds, evos, map_id):
+    """Give each species in finds 5-10% of an already evolved land table, taken from the commonest
+    species that has a slot to spare, then evolve the new slots by the usual rule."""
+    out = [dict(m) for m in mons]
+    for new in finds:
+        share = Counter()
+        for i, m in enumerate(out):
+            share[m["species"]] += LAND_RATES[i]
+        for species, _ in sorted(share.items(), key=lambda kv: -kv[1]):
+            slots = [i for i, m in enumerate(out) if m["species"] == species]
+            picks = [c for n in (1, 2, 3) for c in combinations(slots, n)
+                     if len(c) < len(slots) and 5 <= sum(LAND_RATES[i] for i in c) <= 10]
+            if picks and species not in finds:
+                pick = min(picks, key=lambda c: (abs(sum(LAND_RATES[i] for i in c) - 9), len(c) != 2, -sum(c)))
+                for i in pick:
+                    out[i]["species"] = new
+                out = evolve(out, LAND_RATES, [list(pick)], evos, map_id)
+                break
+        else:
+            raise SystemExit(f"{map_id}: no slots free for {new} without removing a species")
+    return out
+
+
 def level_scale(lo_hi, levels):
     lo, hi = min(levels), max(levels)
     return lambda x: johto_levels.scale_range(x, x, lo, hi, *lo_hi)
@@ -322,6 +376,9 @@ def build(root):
             raise SystemExit(f"Crystal species {name} has no species here (not in Gen 1-3?)")
         return species[key]
 
+    missing = {m for m, _, _ in ADDITIONS} - set(manifest)
+    if missing:
+        raise SystemExit(f"ADDITIONS names unknown maps: {missing}")
     entries, report, notes = [], [], []
     skipped = []
     time_diff = []
@@ -339,17 +396,19 @@ def build(root):
             rate, day, morn, nite = grass[const]
             rates3 = grass_rates[const]
 
-            def land_table(slots, pct):
+            def land_table(slots, pct, period):
                 scale = level_scale(lo_hi, [l for l, _ in slots])
                 chosen = pick_slots(GRASS_CRYSTAL, LAND_RATES)
                 mons = [{"min_level": scale(slots[c][0])[0], "max_level": scale(slots[c][0])[1],
                          "species": sp(slots[c][1])} for c in chosen]
+                finds = [sp(s) for m, s, when in ADDITIONS if m == name and when in ("all", period)]
                 mons = evolve(mons, LAND_RATES, [list(range(12))], evos, mj["id"])
+                mons = add_finds(mons, finds, evos, mj["id"])
                 return {"encounter_rate": max(1, round(pct * CRYSTAL_TO_EMERALD_RATE)), "mons": mons}
 
-            entry["land_mons"] = land_table(day, rate)
+            entry["land_mons"] = land_table(day, rate, "day")
             for key, slots, pct in (("land_mons_morning", morn, rates3[0]), ("land_mons_night", nite, rates3[2])):
-                table = land_table(slots, pct)
+                table = land_table(slots, pct, key[len("land_mons_"):])
                 if table != entry["land_mons"]:
                     entry[key] = table
                     time_diff.append((name, key))

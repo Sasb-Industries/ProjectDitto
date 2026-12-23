@@ -28,6 +28,7 @@
 #include "text.h"
 #include "util.h"
 #include "window.h"
+#include "ditto_hidden_power.h"
 #include "constants/battle_anim.h"
 #include "constants/items.h"
 #include "constants/moves.h"
@@ -1497,6 +1498,8 @@ static void MoveSelectionDisplayMoveType(void)
 {
     u8 *txtPtr;
     struct ChooseMoveStruct *moveInfo = (struct ChooseMoveStruct *)(&gBattleBufferA[gActiveBattler][4]);
+    u16 move = moveInfo->moves[gMoveSelectionCursor[gActiveBattler]];
+    u8 type;
 
     // Project Ditto: the box reads "PHY/DARK" (category, then type) instead of "TYPE/DARK".
     txtPtr = StringCopy(gDisplayedStringBattle, gMoveCategoryNames[gBattleMoves[moveInfo->moves[gMoveSelectionCursor[gActiveBattler]]].category]);
@@ -1505,7 +1508,18 @@ static void MoveSelectionDisplayMoveType(void)
     *(txtPtr)++ = EXT_CTRL_CODE_FONT;
     *(txtPtr)++ = FONT_NORMAL;
 
-    StringCopy(txtPtr, gTypeNames[gBattleMoves[moveInfo->moves[gMoveSelectionCursor[gActiveBattler]]].type]);
+    type = gBattleMoves[move].type;
+    // Project Ditto: HIDDEN POWER shows its real type. A transformed Pokémon uses the IVs it copied.
+    if (move == MOVE_HIDDEN_POWER)
+    {
+        struct BattlePokemon *mon = &gBattleMons[gActiveBattler];
+
+        if (mon->status2 & STATUS2_TRANSFORMED)
+            type = DittoHiddenPowerType(mon->hpIV, mon->attackIV, mon->defenseIV, mon->speedIV, mon->spAttackIV, mon->spDefenseIV);
+        else
+            type = DittoMonHiddenPowerType(&gPlayerParty[gBattlerPartyIndexes[gActiveBattler]]);
+    }
+    StringCopy(txtPtr, gTypeNames[type]);
     BattlePutTextOnWindow(gDisplayedStringBattle, B_WIN_MOVE_TYPE);
 }
 
