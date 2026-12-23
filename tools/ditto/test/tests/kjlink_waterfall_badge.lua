@@ -1,7 +1,7 @@
 -- Without Kanto's seventh badge the falls cannot be climbed, and say why.
 test(function()
     newgame()
-    givemon(C.SPECIES_GYARADOS, 50, C.MOVE_SURF, C.MOVE_WATERFALL)
+    givemon(C.SPECIES_GYARADOS, 100, C.MOVE_SURF, C.MOVE_WATERFALL) -- above the wild levels, so Repel holds
     giveitem(C.ITEM_HM03); giveitem(C.ITEM_HM07) -- a field move needs its HM in the bag
     setflag(C.FLAG_BADGE05_GET)
     kantobadges(6)
