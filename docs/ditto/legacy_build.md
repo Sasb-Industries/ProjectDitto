@@ -314,7 +314,7 @@ Ordinary Johto trainers: a team of two or more of one species (81) keeps the fir
 | Sidney | Mightyena -3 @Quick Claw, Murkrow -3, Shiftry -1, Crawdaunt -1 @Scope Lens, Absol 0 @Sitrus Berry |
 | Phoebe | Sableye -3 @Sitrus Berry, Banette -2, Ninetales -2, Misdreavus -1, Dusclops 0 @Leftovers |
 | Glacia | Glalie -3, Sneasel -2 @Scope Lens, Castform -3, Piloswine -1 @Chesto Berry, Walrein 0 @Leftovers |
-| Drake | Flygon -2 @Quick Claw, Altaria -1 @Sharp Beak, Huntail -3, Kingdra -1, Salamence 0 @Leftovers |
+| Drake | Flygon -2 @Quick Claw, Altaria -1 @Sharp Beak, Dragonite -3, Kingdra -1, Salamence 0 @Leftovers |
 | Archie | Mightyena -2, Wailord -3, Machamp -2, Crobat -2, Sharpedo 0 @Lum Berry |
 | Matt | Electrode -2, Crawdaunt -1, Machamp -2, Huntail 0 |
 | Shelly, both fights | Mightyena or Castform -1, Seviper -2, Gorebyss 0 |

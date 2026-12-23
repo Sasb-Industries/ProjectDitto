@@ -3394,9 +3394,9 @@ static const struct TrainerMonItemCustomMoves sParty_Drake[] = {
     {
     .iv = 250,
     .lvl = 86,
-    .species = SPECIES_HUNTAIL,
+    .species = SPECIES_DRAGONITE,
     .heldItem = ITEM_NONE,
-    .moves = {MOVE_WATERFALL, MOVE_CRUNCH, MOVE_ICE_BEAM, MOVE_BODY_SLAM}
+    .moves = {MOVE_THUNDER_PUNCH, MOVE_WATERFALL, MOVE_AERIAL_ACE, MOVE_THUNDER_WAVE}
     },
     {
     .iv = 250,
