@@ -30,7 +30,7 @@ static const struct TrainerMonItemCustomMoves sParty_DittoGiovanniTower[] = {
     .lvl = 68,
     .species = SPECIES_NIDOKING,
     .heldItem = ITEM_NONE,
-    .moves = {MOVE_EARTHQUAKE, MOVE_SLUDGE_BOMB, MOVE_THUNDERBOLT, MOVE_MEGAHORN},
+    .moves = {MOVE_EARTHQUAKE, MOVE_SLUDGE_BOMB, MOVE_THUNDERBOLT, MOVE_IRON_TAIL},
     },
     {
     .iv = 200,
@@ -377,5 +377,35 @@ static const struct TrainerMonNoItemDefaultMoves sParty_DittoRivalFinalMudkip[] 
     .iv = 200,
     .lvl = 89,
     .species = SPECIES_SCEPTILE,
+    },
+};
+
+// The KIMONO GIRL's last dance (Jirachi's fourth wish). FIRST DRAFT: Crystal's five dancers' Pokémon
+// together, a little above Ecruteak's gym ace.
+static const struct TrainerMonNoItemDefaultMoves sParty_DittoKimonoWish[] = {
+    {
+    .iv = 200,
+    .lvl = 66,
+    .species = SPECIES_VAPOREON,
+    },
+    {
+    .iv = 200,
+    .lvl = 66,
+    .species = SPECIES_JOLTEON,
+    },
+    {
+    .iv = 200,
+    .lvl = 66,
+    .species = SPECIES_FLAREON,
+    },
+    {
+    .iv = 200,
+    .lvl = 67,
+    .species = SPECIES_ESPEON,
+    },
+    {
+    .iv = 200,
+    .lvl = 68,
+    .species = SPECIES_UMBREON,
     },
 };

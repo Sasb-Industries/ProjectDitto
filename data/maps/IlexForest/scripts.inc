@@ -895,6 +895,12 @@ IlexForest_Text_KurtCaught:
 IlexForest_ObjectEvent::
 	end
 
+
+@ Project Ditto: a MOONLIGHT spot (src/data/ditto_moonlight_spots.h).
+IlexForest_EventScript_Moonstone::
+	goto DittoMoonlight_EventScript_Spot
+	end
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for IlexForest, translated by tools/ditto/import_crystal_events.py.
 @ Crystal map callback not ported: MAPCALLBACK_OBJECTS, IlexForestFarfetchdCallback

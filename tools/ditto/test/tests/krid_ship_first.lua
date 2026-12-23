@@ -1,0 +1,72 @@
+-- The first voyage with a save, reset and CONTINUE aboard (twice, the second on another weekday),
+-- then: save on arriving, walk off, and black out in the wild before any Center. Based on kship_voyage: board at Olivine, meet the grandfather, find SAILOR STANLY, find
+-- the girl, get the METAL COAT, land at Vermilion; then sail back on a Wednesday, sleep, land.
+MAX_FRAMES = 60 * 60 * 30
+test(function()
+    kshipReady(true)
+    clearflag(ktrFlag(kjtId("TRAINER_JOHTO_SAILOR_STANLY")))
+    kclkSet(2, 12) -- a Tuesday: the first voyage sails any day
+
+    local said = kshipBoardOlivine("krid_ship_v1_board")
+    kshipSaid(said, "CHAMPION")
+    expect(at(C.MAP_FAST_SHIP_1F, 25, 3), "aboard, two steps in; " .. where())
+    shot("krid_ship_v1_aboard")
+
+    go(24, 5); step(KEY.DOWN)
+    said = kshipRead("krid_ship_v1_grandpa")
+    kshipSaid(said, "granddaughter")
+    kshipSettle()
+    shot("krid_ship_v1_after_grandpa")
+    kridSaveContinue("krid_ship_aboard1", 2, 12)
+
+    kshipVia(30, 14, C.MAP_FAST_SHIP_B1F)
+    go(30, 8); step(KEY.UP)
+    wait(90); kshipSettle()
+    shot("krid_ship_v1_blocked")
+    expect(walk(KEY.UP, 2) == 0, "the sailor blocks the way; " .. where())
+    face(KEY.UP); interact()
+    kshipSaid(kshipRead("krid_ship_v1_buddy"), "buddy")
+    expect(flag(C.FLAG_JOHTO_SHIP_INFORMED_LAZY_SAILOR), "told about the lazy sailor")
+
+    kshipVia(31, 13, C.MAP_FAST_SHIP_1F)
+    kshipVia(19, 8, C.MAP_FAST_SHIP_CABINS_NNW_NNE_NE)
+    go(3, 26); face(KEY.RIGHT); interact()
+    kshipRead("krid_ship_v1_stanly")
+    expect(ka2ToBattle(200), "SAILOR STANLY fights")
+    expect(ktrWinBattle(600), "won")
+    kshipRead("krid_ship_v1_stanly_after"); dismiss(); kshipSettle()
+    expect(flag(C.FLAG_JOHTO_SHIP_LAZY_SAILOR), "lazy sailor found")
+    shot("krid_ship_v1_stanly_gone")
+    kridSaveContinue("krid_ship_aboard2", 6, 20) -- now a Saturday night
+
+    kshipVia(2, 24, C.MAP_FAST_SHIP_1F)
+    kshipVia(30, 14, C.MAP_FAST_SHIP_B1F)
+    expect(go(30, 5), "past the sailor; " .. where())
+    kshipVia(5, 11, C.MAP_FAST_SHIP_1F)
+    kshipVia(3, 13, C.MAP_FAST_SHIP_CABINS_SE_SSE_CAPTAINS_CABIN)
+    go(1, 25); face(KEY.RIGHT); interact()
+    said = kshipRead("krid_ship_v1_girl", 60)
+    kshipSaid(said, "METAL COAT")
+    kshipSaid(said, "arrived in VERMILION")
+    dismiss(); kshipSettle()
+    expect(at(C.MAP_FAST_SHIP_CABINS_SE_SSE_CAPTAINS_CABIN, 2, 19), "by the grandfather; " .. where())
+    expect(kitmCount("items", C.ITEM_METAL_COAT) == 1, "has the METAL COAT")
+    expect(flag(C.FLAG_JOHTO_SHIP_GOT_METAL_COAT), "coat flag")
+    shot("krid_ship_v1_coat")
+
+    kshipVia(2, 19, C.MAP_FAST_SHIP_1F)
+    go(25, 3, {blocked = {["30,14"] = true}}); face(KEY.UP); interact()
+    kshipRead("krid_ship_v1_arrive")
+    waitmap(C.MAP_VERMILION_CITY, 900); kshipSettle()
+    expect(at(C.MAP_VERMILION_CITY, 23, 32), "landed in Vermilion; " .. where())
+    expect(flag(C.FLAG_JOHTO_SHIP_FIRST_TIME), "first voyage over")
+    expect(flag(C.FLAG_JOHTO_HIDE_FAST_SHIP_PASSENGERS_FIRST_TRIP), "first-trip passengers gone")
+    shot("krid_ship_v1_vermilion")
+
+    kridSaveContinue("krid_ship_vermilion_continued", 6, 12)
+    expect(go(23, 28), "walks up off the pier (" .. where() .. ")")
+    kridWeakLead()
+    kridLoseWild("krid_ship_vermilion_blackout")
+    expect(map() == C.MAP_VERMILION_CITY or map() == C.MAP_VERMILION_CITY_POKEMON_CENTER_1F, "woke in Vermilion (" .. where() .. ")")
+    kclkRelease()
+end)

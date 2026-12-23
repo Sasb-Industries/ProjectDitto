@@ -1,0 +1,13 @@
+-- Story thread row 8 in the gym: Clair's directions, with and without VIRIDIAN's news.
+test(function()
+    newgame()
+    kthrWatch({row08 = "all eight of KANTO", news = "LEADER is back"})
+    setflag(C.FLAG_BADGE_JOHTO_8_GET); setflag(C.FLAG_JOHTO_A8_BEAT_CLAIR); setflag(C.FLAG_JOHTO_A8_GOT_TM55)
+    repel()
+    warp(C.MAP_BLACKTHORN_GYM_1F, 5, 4); face(KEY.UP)
+    expect(kthrTalked("row08") and kthrSaw("news") > 0, "before GIOVANNI: the directions with the news")
+    kthrForget("news"); setflag(C.FLAG_BADGE_KANTO_8_GET)
+    face(KEY.UP)
+    expect(kthrTalked("row08") and kthrSaw("news") == 0, "after GIOVANNI: the directions without it")
+    expect(hascontrol(), "control back")
+end)

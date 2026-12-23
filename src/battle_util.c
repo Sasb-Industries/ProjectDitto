@@ -14,6 +14,7 @@
 #include "random.h"
 #include "text.h"
 #include "safari_zone.h"
+#include "ditto_safari.h"
 #include "sound.h"
 #include "sprite.h"
 #include "string_util.h"
@@ -50,6 +51,9 @@ extern const u8 *const gBattlescriptsForBallThrow[];
 extern const u8 *const gBattlescriptsForRunningByItem[];
 extern const u8 *const gBattlescriptsForUsingItem[];
 extern const u8 *const gBattlescriptsForSafariActions[];
+extern const u8 BattleScript_KantoSafariWatches[];
+extern const u8 BattleScript_KantoSafariBait[];
+extern const u8 BattleScript_KantoSafariRock[];
 
 static const u8 sPkblToEscapeFactor[][3] = {
     {
@@ -546,11 +550,68 @@ void HandleAction_Run(void)
     }
 }
 
+// Project Ditto: FireRed's BAIT and ROCK, for Kanto's Safari Zone only. The throw counters live in
+// Emerald's GO NEAR and POKeBLOCK counters, which Kanto does not use.
+#define sRockTurns safariGoNearCounter
+#define sBaitTurns safariPkblThrowCounter
+
+static void KantoSafariWatches(void)
+{
+    u8 message = B_MSG_MON_WATCHING;
+
+    if (gBattleStruct->sRockTurns != 0)
+    {
+        if (--gBattleStruct->sRockTurns == 0)
+            gBattleStruct->safariCatchFactor = gSpeciesInfo[GetMonData(&gEnemyParty[0], MON_DATA_SPECIES)].catchRate * 100 / 1275;
+        else
+            message = B_MSG_MON_ANGRY;
+    }
+    else if (gBattleStruct->sBaitTurns != 0)
+    {
+        if (--gBattleStruct->sBaitTurns != 0)
+            message = B_MSG_MON_EATING;
+    }
+    gBattleCommunication[MULTISTRING_CHOOSER] = message;
+    gBattlescriptCurrInstr = BattleScript_KantoSafariWatches;
+}
+
+static void KantoSafariThrow(bool32 rock)
+{
+    u8 *turns = rock ? &gBattleStruct->sRockTurns : &gBattleStruct->sBaitTurns;
+
+    *turns += Random() % 5 + 2;
+    if (*turns > 6)
+        *turns = 6;
+    if (rock)
+    {
+        gBattleStruct->sBaitTurns = 0;
+        gBattleStruct->safariCatchFactor <<= 1;
+        if (gBattleStruct->safariCatchFactor > 20)
+            gBattleStruct->safariCatchFactor = 20;
+        gBattlescriptCurrInstr = BattleScript_KantoSafariRock;
+    }
+    else
+    {
+        gBattleStruct->sRockTurns = 0;
+        gBattleStruct->safariCatchFactor >>= 1;
+        if (gBattleStruct->safariCatchFactor <= 2)
+            gBattleStruct->safariCatchFactor = 3;
+        gBattlescriptCurrInstr = BattleScript_KantoSafariBait;
+    }
+    gCurrentActionFuncId = B_ACTION_EXEC_SCRIPT;
+}
+
 void HandleAction_WatchesCarefully(void)
 {
     gBattlerAttacker = gBattlerByTurnOrder[gCurrentTurnActionNumber];
     gBattle_BG0_X = 0;
     gBattle_BG0_Y = 0;
+    if (IsDittoKantoSafari())
+    {
+        KantoSafariWatches();
+        gCurrentActionFuncId = B_ACTION_EXEC_SCRIPT;
+        return;
+    }
     gBattlescriptCurrInstr = gBattlescriptsForSafariActions[0];
     gCurrentActionFuncId = B_ACTION_EXEC_SCRIPT;
 }
@@ -571,6 +632,11 @@ void HandleAction_ThrowPokeblock(void)
     gBattlerAttacker = gBattlerByTurnOrder[gCurrentTurnActionNumber];
     gBattle_BG0_X = 0;
     gBattle_BG0_Y = 0;
+    if (IsDittoKantoSafari())
+    {
+        KantoSafariThrow(FALSE);
+        return;
+    }
     gBattleCommunication[MULTISTRING_CHOOSER] = gBattleBufferB[gBattlerAttacker][1] - 1;
     gLastUsedItem = gBattleBufferB[gBattlerAttacker][2];
 
@@ -600,6 +666,11 @@ void HandleAction_GoNear(void)
     gBattlerAttacker = gBattlerByTurnOrder[gCurrentTurnActionNumber];
     gBattle_BG0_X = 0;
     gBattle_BG0_Y = 0;
+    if (IsDittoKantoSafari())
+    {
+        KantoSafariThrow(TRUE);
+        return;
+    }
 
     gBattleStruct->safariCatchFactor += sGoNearCounterToCatchFactor[gBattleStruct->safariGoNearCounter];
     if (gBattleStruct->safariCatchFactor > 20)

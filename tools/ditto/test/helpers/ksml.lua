@@ -49,12 +49,15 @@ end
 -- Wins the battle in progress with the lead's first move, keeping its HP and PP full.
 function ksmlWin(limit)
     local mons = sym("gBattleMons")
-    for _ = 1, (limit or 600) do
+    for i = 1, (limit or 600) do
         if not ktrInBattle() and hascontrol() then return true end
         if ktrInBattle() then
             emu:write8(mons + 0x24, 30)
             emu:write16(mons + 0x28, emu:read16(mons + 0x2C))
+            emu:write32(mons + 0x4C, 0)
             emu:write16(sym("gDisableStructs") + 4, 0)
+            -- a foe that heals itself for ever: the scene is under test, not the fight
+            if i % 300 == 0 and emu:read16(mons + 0x58 + 0x28) > 1 then emu:write16(mons + 0x58 + 0x28, 1) end
         end
         hold(KEY.A, 4); wait(16)
     end

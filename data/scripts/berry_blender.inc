@@ -535,6 +535,10 @@ BerryBlender_Movement_BlendLeaderWalkInPlace:
 
 BerryBlender_EventScript_BerryBlenderLink::
 	lockall
+	@ Project Ditto: link blending is closed, so say so before asking for berries or a save
+	msgbox DittoLink_Text_LinkBlenderClosed, MSGBOX_DEFAULT
+	releaseall
+	end
 	specialvar VAR_RESULT, PlayerHasBerries
 	goto_if_eq VAR_RESULT, FALSE, BerryBlender_EventScript_LinkBlenderNoBerries
 	checkitem ITEM_POKEBLOCK_CASE
@@ -556,11 +560,6 @@ BerryBlender_EventScript_LinkBlenderNoBerries:
 	end
 
 BerryBlender_EventScript_TryDoLinkBlender:
-	@ Project Ditto: link blending is closed
-	msgbox DittoLink_Text_LinkBlenderClosed, MSGBOX_DEFAULT
-	releaseall
-	end
-
 	call Common_EventScript_SaveGame
 	goto_if_eq VAR_RESULT, FALSE, BerryBlender_EventScript_CancelLinkBlender
 	specialvar VAR_RESULT, IsWirelessAdapterConnected

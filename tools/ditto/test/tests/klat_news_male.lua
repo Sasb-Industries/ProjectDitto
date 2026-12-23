@@ -1,0 +1,46 @@
+-- The Hoenn return, male player: walking in the front door plays the news alone (no S.S. TICKET),
+-- red sets LATIAS roaming at Lv 80 on one of Emerald's routes, and it never repeats. The ticket still
+-- comes after the League, without the news. Sightings start, and the roamer is met in the grass.
+test(function()
+    klatReady(false, true)
+    warp(C.MAP_LITTLEROOT_TOWN, 5, 10)
+    step(KEY.UP); step(KEY.UP); wait(120)
+    expect(map() == C.MAP_LITTLEROOT_TOWN_BRENDANS_HOUSE_1F, "came in the front door (" .. where() .. ")")
+    expect(klatUntil("welcome home", "klat_welcome"), "MOM calls the player to the TV")
+    expect(klatUntil("news flash", "klat_flash"), "the news flash")
+    expect(klatUntil("What color", "klat_question"), "MOM asks the colour")
+    klatPick(false, "klat_menu")
+    shot("klat_after_news")
+    klatRoamerIs(C.SPECIES_LATIAS)
+    local loc = emu:read8(sym("sRoamerLocation") + 1)
+    expect(emu:read8(sym("sRoamerLocation")) == 0 and loc ~= 0, "somewhere in Hoenn (map 0." .. loc .. ")")
+    expect(not flag(C.FLAG_RECEIVED_SS_TICKET), "no ticket yet")
+    expect(walk(KEY.LEFT, 1) == 1, "free to move")
+
+    warp(C.MAP_LITTLEROOT_TOWN_BRENDANS_HOUSE_2F, 4, 4)
+    warp(C.MAP_LITTLEROOT_TOWN_BRENDANS_HOUSE_1F, 8, 2)
+    expect(klatQuiet(), "no repeat")
+
+    -- after the League (the state the Hall of Fame leaves)
+    warp(C.MAP_LITTLEROOT_TOWN, 10, 12) -- the house scripts would start the moment the state changed
+    setvar(C.VAR_LITTLEROOT_HOUSES_STATE_MAY, 3)
+    setvar(C.VAR_LITTLEROOT_HOUSES_STATE_BRENDAN, 3)
+    clearflag(C.FLAG_HIDE_PLAYERS_HOUSE_DAD)
+    warp(C.MAP_LITTLEROOT_TOWN_BRENDANS_HOUSE_1F, 8, 2)
+    local found, seen = klatUntil("stay a little longer", "klat_ticket_after_news")
+    expect(found, "Dad's S.S. TICKET scene")
+    klatFinish()
+    shot("klat_ticket_done")
+    expect(flag(C.FLAG_RECEIVED_SS_TICKET), "got the ticket")
+    expect(var(C.VAR_LITTLEROOT_HOUSES_STATE_MAY) == 4, "house state 4")
+    for _, t in ipairs(seen) do expect(not t:find("news flash", 1, true), "no second news") end
+    klatRoamerIs(C.SPECIES_LATIAS)
+
+    warp(C.MAP_ROUTE101, 12, 11)
+    SYM_BCF = sym("gBattlerControllerFuncs")
+    expect(kmytPace(), "met in the grass")
+    local sp, lvl = kmytFoe()
+    expect(sp == C.SPECIES_LATIAS and lvl == 80, "a wild LATIAS Lv80 (" .. sp .. " " .. lvl .. ")")
+    shot("klat_roamer")
+    expect(ja9Run() and kmytToField(), "ran")
+end)

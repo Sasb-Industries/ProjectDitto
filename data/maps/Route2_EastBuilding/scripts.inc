@@ -1,5 +1,5 @@
 
-@ Project Ditto placeholder: gives HM FLASH once.
+@ Project Ditto: gives HM FLASH once.
 @ FireRed's aide spot. FireRed also asked for 10 caught POKéMON first; that check is not here.
 @ No flag: HMs cannot be sold or tossed, so the giver checks the bag and the PC.
 Route2_EastBuilding_EventScript_FlashAide::

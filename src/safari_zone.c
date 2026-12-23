@@ -6,6 +6,7 @@
 #include "main.h"
 #include "pokeblock.h"
 #include "safari_zone.h"
+#include "ditto_safari.h"
 #include "script.h"
 #include "string_util.h"
 #include "tv.h"
@@ -63,9 +64,15 @@ void EnterSafariMode(void)
     sSafariZonePkblkUses = 0;
 }
 
+void SetSafariZoneSteps(u16 steps)
+{
+    sSafariZoneStepCounter = steps;
+}
+
 void ExitSafariMode(void)
 {
-    TryPutSafariFanClubOnAir(sSafariZoneCaughtMons, sSafariZonePkblkUses);
+    if (!IsDittoKantoSafari()) // the TV's Safari fan club is Hoenn's
+        TryPutSafariFanClubOnAir(sSafariZoneCaughtMons, sSafariZonePkblkUses);
     ResetSafariZoneFlag();
     ClearAllPokeblockFeeders();
     gNumSafariBalls = 0;

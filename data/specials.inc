@@ -50,7 +50,6 @@ gSpecials::
 	def_special PlayerEnteredTradeSeat, waitstate=1
 	def_special Script_StartWiredTrade
 	def_special CableClubSaveGame
-	def_special DittoSetLinkLevelRule
 	def_special GetDittoCableCounterStyle
 	def_special TryBerryBlenderLinkup, waitstate=1
 	def_special GetLinkPartnerNames
@@ -608,6 +607,7 @@ gSpecials::
 	def_special DittoIncubatorEggCount @ Project Ditto
 	def_special DittoIncubatorAnyReady
 	def_special DittoHasRoomForEgg
+	def_special DittoEggWentToPC
 	def_special DittoEggWentToIncubator
 	def_special DittoPartyHasEgg
 	def_special DittoIncubatorPutIn
@@ -624,3 +624,11 @@ gSpecials::
 	def_special DittoCanSleep @ Project Ditto: beds
 	def_special DittoSleep
 	def_special DittoMakeEnemyMonPerfectLapras
+	def_special DittoBufferRoamingLatiColor @ Project Ditto: Lati sightings
+	def_special DittoShowWishList, waitstate=1 @ Project Ditto: the STAR CHART
+	def_special IsKantoSafariSpecial
+	def_special EnterKantoSafariMode
+	def_special DittoTrainerTower @ Project Ditto: FireRed's Trainer Tower (VAR_0x8004 picks)
+	def_special DittoFindMoonlightSpot @ Project Ditto: MOONLIGHT
+	def_special GetMagikarpSizeRecordInfo @ Project Ditto: Route 12's Magikarp record
+	def_special CompareMagikarpSize

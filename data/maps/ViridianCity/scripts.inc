@@ -1,5 +1,5 @@
 
-@ Project Ditto placeholder: blocks the gym door until the eighth Johto badge.
+@ Project Ditto: blocks the gym door until the eighth Johto badge.
 @ The object's hide flag is FLAG_BADGE_JOHTO_8_GET, so it disappears once that badge is set.
 @ He stands on (36, 11), the only tile from which the door at (36, 10) can be entered.
 ViridianCity_EventScript_GymDoorGuard::
@@ -69,7 +69,19 @@ ViridianCity_EventScript_TutorialCompleted::
 ViridianCity_EventScript_OldMan::
 	lock
 	faceplayer
+@ Project Ditto: story thread, from Johto's eighth badge until GIOVANNI is beaten here
+	goto_if_unset FLAG_BADGE_JOHTO_8_GET, ViridianCity_EventScript_OldManUsual
+	goto_if_set FLAG_BADGE_KANTO_8_GET, ViridianCity_EventScript_OldManGymDark
+	msgbox ViridianCity_Text_DittoGymLights
+	goto ViridianCity_EventScript_OldManDone
+
+ViridianCity_EventScript_OldManGymDark::
+	msgbox ViridianCity_Text_DittoGymDark
+	goto ViridianCity_EventScript_OldManDone
+
+ViridianCity_EventScript_OldManUsual::
 	msgbox ViridianCity_Text_GymClosedWonderWhoLeaderIs
+ViridianCity_EventScript_OldManDone::
 	closemessage
 	applymovement LOCALID_VIRIDIAN_OLD_MAN, Common_Movement_FaceOriginalDirection
 	waitmovement 0
@@ -190,6 +202,19 @@ ViridianCity_EventScript_DreamEaterTutor_Declined::
 	msgbox DittoKanto_Tutor_Text_DreamEaterDeclined, MSGBOX_DEFAULT
 	release
 	end
+
+@ Project Ditto: story thread
+ViridianCity_Text_DittoGymLights:
+	.string "The GYM's lights are on again!\p"
+	.string "The LEADER came back in the middle of\n"
+	.string "the night.\p"
+	.string "He didn't say a word to anyone.$"
+
+@ Project Ditto: story thread, after GIOVANNI is beaten here
+ViridianCity_Text_DittoGymDark:
+	.string "The GYM's gone dark again.\p"
+	.string "They say the LEADER lost and left\n"
+	.string "that very night.$"
 
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for ViridianCity, translated by tools/ditto/import_frlg_events.py.

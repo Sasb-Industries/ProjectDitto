@@ -1,4 +1,5 @@
 #include "global.h"
+#include "ditto_trainer_tower.h"
 #include "ditto_bug_contest.h"
 #include "overworld.h"
 #include "rtc.h"
@@ -383,7 +384,7 @@ void DoWhiteOut(void)
         SetMoney(&gSaveBlock1Ptr->money, GetMoney(&gSaveBlock1Ptr->money) / 2);
     HealPlayerParty();
     Overworld_ResetStateAfterWhiteOut();
-    if (!DittoBugContestHandleWhiteOut())
+    if (!DittoTowerHandleWhiteOut() && !DittoBugContestHandleWhiteOut())
         SetWarpDestinationToLastHealLocation();
     WarpIntoMap();
 }

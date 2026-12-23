@@ -43,15 +43,12 @@ CeruleanCity_Gym_Text_Misty_ReceivedBadge:
 CeruleanCity_Gym_Text_BetterMakeRoomForThis:
 	.string "You better make room for this!$"
 
+@ Project Ditto: NEW LINE for Sasha's review
 CeruleanCity_Gym_Text_ExplainCascadeBadge:
 	.string "The CASCADEBADGE makes all\n"
 	.string "POKéMON up to Lv. 56 obey.\p"
 	.string "That includes even outsiders you\n"
 	.string "got in trades.\p"
-	.string "There's more. You can now use CUT\n"
-	.string "anytime, even out of battle.\p"
-	.string "You can CUT down small trees to\n"
-	.string "open new pathways.\p"
 	.string "You can also have my favorite TM.$"
 
 CeruleanCity_Gym_Text_ExplainTM03:

@@ -63,6 +63,18 @@ SilphCo_5F_Text_YoureOurHeroThankYou:
 	.string "TEAM ROCKET took off!\n"
 	.string "You're our hero! Thank you!$"
 
+@ Project Ditto: hand-written so the line fits this game.
+SilphCo_5F_EventScript_PokemonReport3::
+	msgbox SilphCo_5F_Text_EvolveWithoutTrade, MSGBOX_SIGN
+	end
+
+@ Project Ditto: NEW LINE for Sasha's review
+SilphCo_5F_Text_EvolveWithoutTrade:
+	.string "It's a POKéMON REPORT!\p"
+	.string "Some POKéMON once thought to need a\n"
+	.string "trade have been confirmed to\l"
+	.string "evolve without one.$"
+
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for SilphCo_5F, translated by tools/ditto/import_frlg_events.py.
 @ FireRed map scripts not ported (story state): MAP_SCRIPT_ON_LOAD SilphCo_5F_OnLoad
@@ -104,10 +116,6 @@ SilphCo_5F_EventScript_Scientist::
 	faceplayer
 	msgbox SilphCo_5F_Text_RocketBossLookingForStrongMons
 	release
-	end
-
-SilphCo_5F_EventScript_PokemonReport3::
-	msgbox SilphCo_5F_Text_SomeMonsEvolveWhenTraded, MSGBOX_SIGN
 	end
 
 SilphCo_5F_EventScript_PokemonReport2::
@@ -175,11 +183,6 @@ SilphCo_5F_Text_RocketBossLookingForStrongMons:
 	.string "strong POKéMON.\p"
 	.string "I hope our PRESIDENT managed to\n"
 	.string "avoid trouble…$"
-
-SilphCo_5F_Text_SomeMonsEvolveWhenTraded:
-	.string "It's a POKéMON REPORT!\p"
-	.string "Some POKéMON have been confirmed\n"
-	.string "to evolve when they are traded.$"
 
 SilphCo_5F_Text_Over350TechniquesConfirmed:
 	.string "It's a POKéMON REPORT!\p"

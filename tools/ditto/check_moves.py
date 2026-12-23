@@ -79,8 +79,8 @@ class Game:
 
     def load_evolutions(self):
         self.evo = {}
-        for m in re.finditer(r"\[SPECIES_(\w+)\]\s*=\s*\{(.*?)\},\s*\n", read("src/data/pokemon/evolution.h")):
-            self.evo[m.group(1)] = set(re.findall(r"SPECIES_(\w+)\}", m.group(2)))
+        for block in re.split(r"(?=\[SPECIES_\w+\]\s*=)", read("src/data/pokemon/evolution.h"))[1:]:
+            self.evo[re.match(r"\[SPECIES_(\w+)", block).group(1)] = set(re.findall(r"SPECIES_(\w+)\}", block))
         self.pre = {s: set() for s in self.species}
         for a, targets in self.evo.items():
             for b in targets:
@@ -133,6 +133,10 @@ class Game:
             for s in self.tmhm:
                 if mv in self.tmhm[s]:
                     self.tutor.setdefault(s, set()).add(mv)
+
+        moon = read("src/party_menu.c").split("sMoonlightTutorSpecies[] =", 1)[1].split("};", 1)[0]
+        for sp in re.findall(r"SPECIES_(\w+)", moon):
+            self.tutor.setdefault(sp, set()).add("MOVE_MOONLIGHT")
 
     def load_eggs(self):
         self.egg = {}

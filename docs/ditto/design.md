@@ -138,7 +138,7 @@ One Game Boy Advance game on the Emerald engine covering Hoenn, Kanto, the Sevii
 | Moon and Sun Stones | Sold in Celadon's evolution shop, 2100 each. (decided 2026-12-21) |
 | Levels: who they suit | A player raising six Pokémon; hard but fair. Sasha leaves the level tuning to the team. SILVER in Goldenrod Underground goes to 69, Brock and Misty 3 lower, the Kanto return and Indigo 4 lower, Hoenn's return starts 4 lower. The obedience limit is 15 above the next leader; it exists only to stop heavy grinding. (decided 2026-12-22) |
 | Red | He is the last fight of the game: all six at level 100, with held items and stronger moves. (decided 2026-12-22) |
-| After the credits | The Fast Ship sails between Olivine and Vermilion, and Johto's Battle Tower leads to Emerald's. Trainer Tower and Navel Rock wait, and must be brought up with Sasha again. (decided 2026-12-22) |
+| After the credits | The Fast Ship sails between Olivine and Vermilion, and Johto's Battle Tower leads to Emerald's. Navel Rock waits until Sasha says it is time, before play-testing. (decided 2026-12-22) |
 | The Hoenn rival's last battle | In Victory Road's last room, after Wally's second fight. (decided 2026-12-22) |
 | Deoxys and the second Lati, if defeated | They return after winning the Hoenn League, as in Emerald. (decided 2026-12-22) |
 | Latios and Latias | When the player comes home at the start of the Hoenn return, the TV news tells of a mysterious flying Pokémon (Emerald's own scene, which it plays after the League) and that one roams, level 80; people mention sightings. The other is on Southern Island once the first is caught, level 80. (decided 2026-12-22) |
@@ -155,6 +155,15 @@ One Game Boy Advance game on the Emerald engine covering Hoenn, Kanto, the Sevii
 | SILVER's rematches | In the Dragon's Den on his days (Tuesday, Thursday, Saturday), once a day, after the egg is taken. (decided 2026-12-22) |
 | Writing | Left to the team: match the originals' tone and voice, make sense on its own, and read as if it had always been part of the games. Sasha need not approve each line. (decided 2026-12-22) |
 | Egg incubator details | Six eggs, hatched by walking. (decided 2026-12-22) |
+| Trainer Tower | Built as FireRed's timed challenge, if it fits. (decided 2026-12-22) |
+| Evolving by friendship | No Pokémon evolves from friendship. This changes Golbat, Chansey, Eevee (Espeon and Umbreon), Pichu, Cleffa, Igglybuff, Togepi and Azurill; they evolve by level instead: Pichu, Cleffa, Igglybuff and Azurill at 15, Togepi at 20, Eevee at 30, Golbat at 36, Chansey at 40 (the lead's numbers, question 89, for Sasha to confirm). Friendship itself stays for Return, Frustration and the raters. (decided 2026-12-22) |
+| Espeon and Umbreon | Whatever replaces friendship, they follow this game's clock: Espeon while it is morning or day (4:00-17:59), Umbreon at night (18:00-3:59). (decided 2026-12-22) |
+| Pokédex, what it shows | Moves only once a Pokémon is caught; types and evolutions once seen. (decided 2026-12-22) |
+| Incubator list | Eggs are numbered, with no hint of what is inside. (decided 2026-12-22) |
+| Battles between players: levels | No level limit of any kind: the LV. 50 choice goes, every Pokémon fights at its own level. (decided 2026-12-22) |
+| Trading between players: when | From the start of the game, eggs included. (decided 2026-12-22) |
+| Battle Frontier's linked rooms | Stay closed in 1.0. (decided 2026-12-22) |
+| SILVER on the day of the egg | He does not battle that day unless it is a Tuesday, Thursday or Saturday. (decided 2026-12-22) |
 | Fairy moves | Moonblast, Dazzling Gleam, Play Rough, Fairy Wind and Draining Kiss, and nothing else from later games. Every Pokémon that gains the Fairy type gets a way to learn some of them, by level or otherwise; a couple become TMs. (decided 2026-12-22) |
 | Gen 6 type changes | All, as in the later games: Clefairy, Jigglypuff, Togepi, Snubbull and Marill lines, Mr. Mime, Ralts line and Mawile become Fairy; Steel no longer resists Ghost and Dark. (decided 2026-12-22) |
 | Everything in the game | A player never has to look outside the game for what they need, without being spoon-fed. The Pokédex also shows what is effective against what. (decided 2026-12-22) |
@@ -190,7 +199,7 @@ Items marked "Resolved" were decided on 2026-12-19 and keep their numbers so old
 6. **Legendaries and former version exclusives.** Legendaries resolved; see route.md. Still open: where former version exclusives live, what occupies Navel Rock, and which hidden Dig areas we add.
 7. ~~**Link features.**~~ Decided 2026-12-22: battles and trading over the cable.
 8. **First milestone.** Resolved: the route skeleton. See "Build order" in Decided.
-9. **Name.** What the game is called at 1.0.
+9. **Name.** What the game is called at 1.0. No name yet (Sasha, 2026-12-22).
 10. **Who does what.** Code, maps, art, writing, music.
 11. **Region order.** Resolved; see Decided. The player first leaves Hoenn after beating Norman.
 12. ~~**Changing natures and IVs.**~~ Decided 2026-12-22: no.

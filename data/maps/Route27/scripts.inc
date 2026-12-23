@@ -54,6 +54,18 @@ Route27_Text_FirstStepIntoJohto:
 Route27_FisherHey:
 	.string "Hey!$"
 
+@ Project Ditto: hand-written so the line fits this game.
+Route27_FisherScript::
+	msgbox Route27_Text_FisherKanto, MSGBOX_NPC
+	end
+
+@ Project Ditto: NEW LINE for Sasha's review
+Route27_Text_FisherKanto:
+	.string "Do you know what you just did?\p"
+	.string "You've taken your first step into\n"
+	.string "KANTO.\p"
+	.string "Check a map and see.$"
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for Route27, translated by tools/ditto/import_crystal_events.py.
 @ Crystal scene script not ported (story state): Route27Noop1Scene, SCENE_ROUTE27_FIRST_STEP_INTO_KANTO
@@ -93,10 +105,6 @@ Route27_TrainerBirdKeeperJose2::
 
 Route27_RareCandy::
 	finditem ITEM_RARE_CANDY
-	end
-
-Route27_FisherScript::
-	msgbox Route27_FisherText, MSGBOX_NPC
 	end
 
 Route27_TohjoFallsSign::
@@ -176,12 +184,6 @@ Route27_BirdKeeperJose2BeatenText:
 Route27_BirdKeeperJose2AfterBattleText:
 	.string "BIRD KEEPERS like me mimic bird whistles\n"
 	.string "to command POKéMON.$"
-
-Route27_FisherText:
-	.string "Do you know what you just did?\p"
-	.string "You've taken your first step into\n"
-	.string "KANTO.\p"
-	.string "Check your POKé GEAR MAP and see.$"
 
 Route27_TohjoFallsSignText:
 	.string "TOHJO FALLS THE LINK BETWEEN KANTO\n"

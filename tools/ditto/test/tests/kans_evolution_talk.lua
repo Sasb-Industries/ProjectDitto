@@ -7,5 +7,7 @@ test(function()
     expect(keMessage():find("No need to trade"), "the line: " .. keMessage())
     hold(KEY.A, 4); wait(150); shot("kans_evo_2")
     expect(keMessage():find("STONE"), "stones: " .. keMessage())
+    for i = 3, 9 do hold(KEY.A, 4); wait(150); shot("kans_evo_" .. i) end
+    expect(keMessage():find("UMBREON"), "EEVEE: " .. keMessage())
     expect(kansPlay(), "it ends")
 end)

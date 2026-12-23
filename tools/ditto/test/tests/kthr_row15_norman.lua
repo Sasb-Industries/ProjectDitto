@@ -1,0 +1,16 @@
+-- Story thread row 15: Norman welcomes the player home once, from the first return to Hoenn until the
+-- storm path is cleared, whether or not OAK was visited; his old talk follows afterwards.
+test(function()
+    newgame(); repel()
+    kthrWatch({row15 = "BIRCH and OAK told me"})
+    setvar(C.VAR_PETALBURG_GYM_STATE, 7)
+    setflag(C.FLAG_BADGE05_GET); setflag(C.FLAG_RECEIVED_TM_FACADE)
+    warp(C.MAP_PETALBURG_CITY_GYM, 4, 3); face(KEY.UP)
+    expect(not kthrTalked("row15"), "before the return: Emerald's talk")
+    setflag(C.FLAG_DITTO_RETURNED_TO_HOENN)
+    face(KEY.UP); expect(kthrTalked("row15"), "on the return: the welcome")
+    expect(hascontrol(), "control back")
+    face(KEY.UP); expect(not kthrTalked("row15"), "said once: Emerald's talk again")
+    setflag(C.FLAG_DITTO_EAST_HOENN_OPEN); clearflag(C.FLAG_DITTO_SAID_NORMAN_HOME)
+    face(KEY.UP); expect(not kthrTalked("row15"), "after the path is cleared: nothing")
+end)

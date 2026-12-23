@@ -2,6 +2,7 @@
 #include "ditto_bug_contest.h"
 #include "berry.h"
 #include "battle.h"
+#include "ditto_trainer_tower.h"
 #include "ditto_ghost.h"
 #include "battle_message.h"
 #include "battle_anim.h"
@@ -2731,7 +2732,7 @@ void SetMoveEffect(bool8 primary, u8 certain)
                 break;
             case MOVE_EFFECT_STEAL_ITEM:
                 {
-                    if (gBattleTypeFlags & BATTLE_TYPE_TRAINER_HILL)
+                    if (gBattleTypeFlags & BATTLE_TYPE_TRAINER_HILL || gDittoTowerBattle)
                     {
                         gBattlescriptCurrInstr++;
                         break;
@@ -6917,7 +6918,11 @@ static void Cmd_stockpiletohpheal(void)
 
 static void Cmd_negativedamage(void)
 {
-    gBattleMoveDamage = -(gHpDealt / 2);
+    // Project Ditto: Draining Kiss heals 3/4 (rounded to the nearest), the rest half.
+    if (gBattleMoves[gCurrentMove].effect == EFFECT_DRAIN_75)
+        gBattleMoveDamage = -((gHpDealt * 3 + 2) / 4);
+    else
+        gBattleMoveDamage = -(gHpDealt / 2);
     if (gBattleMoveDamage == 0)
         gBattleMoveDamage = -1;
 
@@ -9196,7 +9201,7 @@ static void Cmd_trysethelpinghand(void)
 static void Cmd_tryswapitems(void)
 {
     // opponent can't swap items with player in regular battles
-    if (gBattleTypeFlags & BATTLE_TYPE_TRAINER_HILL
+    if (gBattleTypeFlags & BATTLE_TYPE_TRAINER_HILL || gDittoTowerBattle
         || (GetBattlerSide(gBattlerAttacker) == B_SIDE_OPPONENT
             && !(gBattleTypeFlags & (BATTLE_TYPE_LINK
                                   | BATTLE_TYPE_EREADER_TRAINER
@@ -10022,6 +10027,8 @@ static void Cmd_handleballthrow(void)
             odds *= 2;
         if (gBattleMons[gBattlerTarget].status1 & (STATUS1_POISON | STATUS1_BURN | STATUS1_PARALYSIS | STATUS1_TOXIC_POISON))
             odds = (odds * 15) / 10;
+        if (odds == 0) // Project Ditto: a HEAVY BALL's lowered catch rate can get here; the shakes divide by it
+            odds = 1;
 
         if (gLastUsedItem != ITEM_SAFARI_BALL)
         {

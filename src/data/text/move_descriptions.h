@@ -1421,6 +1421,26 @@ static const u8 sRockClimbDescription[] = _(
     "A charging attack that may\n"
     "confuse the foe.");
 
+static const u8 sMoonblastDescription[] = _(
+    "Unleashes the moon's power.\n"
+    "May lower SP. ATK.");
+
+static const u8 sDazzlingGleamDescription[] = _(
+    "A powerful flash damages\n"
+    "the foes.");
+
+static const u8 sPlayRoughDescription[] = _(
+    "Plays rough with the foe.\n"
+    "May lower ATTACK.");
+
+static const u8 sFairyWindDescription[] = _(
+    "Whips up a fairy wind\n"
+    "to strike the foe.");
+
+static const u8 sDrainingKissDescription[] = _(
+    "Steals most of the damage\n"
+    "inflicted as HP.");
+
 // MOVE_NONE is ignored in this table. Make sure to always subtract 1 before getting the right pointer.
 const u8 *const gMoveDescriptionPointers[MOVES_COUNT - 1] =
 {
@@ -1779,4 +1799,9 @@ const u8 *const gMoveDescriptionPointers[MOVES_COUNT - 1] =
     [MOVE_DOOM_DESIRE - 1] = sDoomDesireDescription,
     [MOVE_PSYCHO_BOOST - 1] = sPsychoBoostDescription,
     [MOVE_ROCK_CLIMB - 1] = sRockClimbDescription,
+    [MOVE_MOONBLAST - 1] = sMoonblastDescription,
+    [MOVE_DAZZLING_GLEAM - 1] = sDazzlingGleamDescription,
+    [MOVE_PLAY_ROUGH - 1] = sPlayRoughDescription,
+    [MOVE_FAIRY_WIND - 1] = sFairyWindDescription,
+    [MOVE_DRAINING_KISS - 1] = sDrainingKissDescription,
 };

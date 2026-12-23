@@ -40,6 +40,9 @@
 
 // Testing aid: uncomment to pin the period regardless of the clock.
 // #define DITTO_FORCE_TIME_OF_DAY TIME_OF_DAY_NIGHT
+#ifdef DITTO_RELEASE
+#undef DITTO_FORCE_TIME_OF_DAY // a player's build always reads the clock
+#endif
 
 #include "data/tilesets/time_palettes.h"
 
@@ -64,6 +67,8 @@ static const struct DayNightTint sTints[] =
 // ---------------------------------------------------------------------------
 
 #define PERIOD_UNSET 0xFF
+
+extern const u16 gObjectEventPal_DittoJirachi[];
 #define FRAMES_BETWEEN_CLOCK_CHECKS 60
 
 struct ObjectPaletteRecord
@@ -254,7 +259,8 @@ void DayNight_OnObjectPaletteLoaded(u8 paletteSlot, const u16 *src, u16 tag)
 
     sObjectPalettes[paletteSlot].src = src;
     sObjectPalettes[paletteSlot].tag = tag;
-    if (ShouldTintObjects())
+    // JIRACHI glows: its palette is never tinted.
+    if (ShouldTintObjects() && src != gObjectEventPal_DittoJirachi)
         TintLoadedColors(OBJ_PLTT_ID(paletteSlot), 16);
 }
 

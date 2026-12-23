@@ -104,6 +104,7 @@ BEHAVIOR_OVERRIDES = {
     # Spinner tiles (Rocket Hideout, Viridian Gym): same names in our engine (src/field_player_avatar.c).
     **{f"MB_SPIN_{d}": f"MB_SPIN_{d}" for d in ("LEFT", "RIGHT", "UP", "DOWN")},
     "MB_STOP_SPINNING": "MB_STOP_SPINNING",
+    "MB_TRAINER_TOWER_MONITOR": "MB_TRAINER_TOWER_MONITOR",  # shows the climb's time
     # "Press A to read a description" furniture: no behaviour until scripts are ported.
     **{name: "MB_NORMAL" for name in (
         "MB_WINDOW", "MB_DRESSER", "MB_KITCHEN", "MB_CABINET", "MB_COMPUTER", "MB_CUP", "MB_PORTHOLE",
@@ -112,7 +113,6 @@ BEHAVIOR_OVERRIDES = {
         "MB_INDIGO_PLATEAU_SIGN_1", "MB_INDIGO_PLATEAU_SIGN_2", "MB_BLINKING_LIGHTS",
         "MB_POWER_PLANT_MACHINE", "MB_ADVERTISING_POSTER", "MB_BATTLE_RECORDS",
         "MB_CABLE_CLUB_WIRELESS_MONITOR", "MB_FOOD_SMELLS_TASTY", "MB_TRASH_BIN", "MB_BLUEPRINTS",
-        "MB_TRAINER_TOWER_MONITOR",
     )},
 }
 BATTLE_SCENES = {"MAP_BATTLE_SCENE_NORMAL", "MAP_BATTLE_SCENE_GYM"}
@@ -130,6 +130,8 @@ WATER_ROUTE21 = 0x12B | (1 << 12)  # Kanto sea water, no collision, elevation 1
 EXTRA_LAYOUTS = (
     "LAYOUT_SEAFOAM_ISLANDS_B3F_CURRENT_STOPPED",  # the fast current stopped (boulders in both holes)
     "LAYOUT_SEAFOAM_ISLANDS_B4F_CURRENT_STOPPED",
+    # Trainer Tower's floors for the Double and Knockout challenges (src/ditto_trainer_tower.c).
+    *(f"LAYOUT_TRAINER_TOWER_{n}F_{kind}" for n in range(1, 9) for kind in ("DOUBLES", "KNOCKOUT")),
 )
 
 TILE_PATCHES = {  # layout id -> [((x, y), raw map.bin value)]
@@ -589,6 +591,9 @@ def main():
     sevii_new = [l for l in new_layouts if l["id"] in sevii_ids]
     layouts = place(em_layouts["layouts"], ours_layout_ids - sevii_ids, main_new)
     em_layouts["layouts"] = place(layouts, sevii_ids, sevii_new)
+    # Layout ids are saved: layouts added after the rest go at the end, so none moves.
+    late = [l for l in em_layouts["layouts"] if re.match(r"LAYOUT_TRAINER_TOWER_\dF_", l["id"])]
+    em_layouts["layouts"] = [l for l in em_layouts["layouts"] if l not in late] + late
     em_layouts_path.write_text(json.dumps(em_layouts, indent=2) + "\n")
 
     # 5. maps

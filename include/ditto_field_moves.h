@@ -14,6 +14,8 @@ bool32 DittoCanMonUseHm(struct Pokemon *mon, u16 move);
 // HM10 Rock Climb
 bool32 DittoIsRockClimbWallInFront(s16 x, s16 y, u8 direction);
 bool8 SetUpFieldMove_RockClimb(void);
+bool8 SetUpFieldMove_Whirlpool(void);
+bool32 DittoCanMonLearnUseDig(struct Pokemon *mon);
 
 // HM11 Dig between soft-ground spots
 bool32 DittoIsDigSpotAt(s16 x, s16 y);

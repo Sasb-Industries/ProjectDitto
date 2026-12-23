@@ -30,6 +30,7 @@ SilphCo_11F_EventScript_President::
 	goto_if_eq VAR_RESULT, FALSE, SilphCo_11F_EventScript_NoRoomForMasterBall
 	giveitem ITEM_MASTER_BALL
 	msgbox SilphCo_11F_Text_ThatsOurSecretPrototype, MSGBOX_DEFAULT
+	msgbox SilphCo_11F_Text_DittoMachines, MSGBOX_DEFAULT
 	setflag FLAG_KANTO_GOT_MASTER_BALL_FROM_SILPH
 	release
 	end
@@ -179,6 +180,19 @@ SilphCo_11F_Text_GiovanniPostBattle:
 	.string "{PLAYER}! Never forget that all\n"
 	.string "POKéMON exist for TEAM ROCKET!\p"
 	.string "I must go, but I shall return!$"
+
+@ Project Ditto: story thread
+SilphCo_11F_Text_DittoMachines:
+	.string "PRESIDENT: There is one more thing.\p"
+	.string "The ROCKETS made our people build two\n"
+	.string "machines.\p"
+	.string "The plans came from DEVON, in HOENN.\p"
+	.string "They stir POKéMON that have slept\n"
+	.string "since ancient times.\p"
+	.string "Both were shipped before you got here.\n"
+	.string "I never learned where to.\p"
+	.string "TEAM ROCKET had the sea to CINNABAR\n"
+	.string "closed as well. That should be over now.$"
 
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for SilphCo_11F, translated by tools/ditto/import_frlg_events.py.

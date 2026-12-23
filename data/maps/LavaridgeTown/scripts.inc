@@ -232,7 +232,7 @@ LavaridgeTown_EventScript_EggWoman::
 	message LavaridgeTown_Text_ReceivedTheEgg
 	waitfanfare
 	giveegg SPECIES_WYNAUT
-	call DittoIncubator_EventScript_TellIfSent
+	call DittoIncubator_EventScript_TellWhereSent
 	release
 	end
 

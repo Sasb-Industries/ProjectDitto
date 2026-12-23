@@ -1,0 +1,25 @@
+-- The Hoenn return, female player: nothing in BRENDAN's house; in May's, coming from upstairs, the
+-- news plays; blue sets LATIOS. Then the ticket after the League, with no second broadcast.
+test(function()
+    klatReady(true, true)
+    warp(C.MAP_LITTLEROOT_TOWN_BRENDANS_HOUSE_1F, 8, 2)
+    expect(klatQuiet(), "no news in the rival's house")
+    warp(C.MAP_LITTLEROOT_TOWN_MAYS_HOUSE_1F, 2, 2)
+    expect(klatUntil("welcome home"), "news at home")
+    expect(klatUntil("What color", "klat_f_question"), "MOM asks the colour")
+    klatPick(true)
+    shot("klat_f_after")
+    klatRoamerIs(C.SPECIES_LATIOS)
+    warp(C.MAP_LITTLEROOT_TOWN, 10, 12) -- the house scripts would start the moment the state changed
+    setvar(C.VAR_LITTLEROOT_HOUSES_STATE_MAY, 3)
+    setvar(C.VAR_LITTLEROOT_HOUSES_STATE_BRENDAN, 3)
+    clearflag(C.FLAG_HIDE_PLAYERS_HOUSE_DAD)
+    warp(C.MAP_LITTLEROOT_TOWN_MAYS_HOUSE_1F, 2, 2)
+    local found, seen = klatUntil("stay a little longer", "klat_f_ticket")
+    expect(found, "the ticket scene")
+    klatFinish()
+    expect(flag(C.FLAG_RECEIVED_SS_TICKET), "got the ticket")
+    for _, t in ipairs(seen) do expect(not t:find("news flash", 1, true), "no second news") end
+    klatRoamerIs(C.SPECIES_LATIOS)
+    expect(walk(KEY.DOWN, 1) == 1, "free to move")
+end)

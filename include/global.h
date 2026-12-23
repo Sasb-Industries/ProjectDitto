@@ -876,6 +876,20 @@ struct TrainerHillSave
 // Pokédex seen1/seen2 copies and Emerald's unused padding arrays from this
 // struct to free save space, so the offset comments below are Emerald's and
 // no longer exact. The real layout is in pokeemerald_modern.map.
+// Project Ditto: Trainer Tower (src/ditto_trainer_tower.c). Exactly 24 bytes.
+struct DittoTrainerTower
+{
+    u32 bestTime[4]; // frames; 0 is no record yet
+    u32 timer;       // of the current climb, in frames
+    u8 mode;
+    u8 floorsCleared;
+    u8 active:1;
+    u8 spokeToOwner:1;
+    u8 checkedFinalTime:1;
+    u8 hasLost:1;
+    u8 unused;
+};
+
 struct SaveBlock1
 {
     /*0x00*/ struct Coords16 pos;
@@ -904,7 +918,7 @@ struct SaveBlock1
     /*0x6E8*/ struct ItemSlot bagPocket_TMHM[BAG_TMHM_COUNT];
     /*0x7F8*/ struct ItemSlot bagPocket_Berries[BAG_BERRIES_COUNT];
     // Project Ditto: the key item, ball and TM/HM pockets grew by 100 bytes in all, so the offset
-    // comments after this line are 0x78 too low (they are comments only; the compiler lays it out).
+    // comments after this line are 0x80 too low (they are comments only; the compiler lays it out).
     /*0x848*/ struct Pokeblock pokeblocks[POKEBLOCKS_COUNT];
     /*0x9BC*/ u16 berryBlenderRecords[3];
     /*0x9C8*/ u16 trainerRematchStepCounter;
@@ -968,6 +982,7 @@ struct SaveBlock1
     // Project Ditto: the Pokemon Centers' shared egg incubator (src/ditto_incubator.c)
     struct BoxPokemon incubator[DITTO_INCUBATOR_SIZE];
     u8 incubatorReady; // one bit per egg that has finished
+    struct DittoTrainerTower dittoTower; // Project Ditto: keep last
 };
 
 extern struct SaveBlock1 *gSaveBlock1Ptr;

@@ -33,8 +33,16 @@ Route118_EventScript_BlockStormPath:
 
 @ Placeholder text. Digging through is wired up later, with HM11 Dig.
 Route118_EventScript_StormDebris::
-	msgbox Route118_Text_StormDebris, MSGBOX_SIGN
+	lockall
+	msgbox Route118_Text_StormDebris, MSGBOX_DEFAULT
+@ Project Ditto: story thread
+	call_if_unset FLAG_DITTO_RECEIVED_HM11, Route118_EventScript_StormDebrisHint
+	releaseall
 	end
+
+Route118_EventScript_StormDebrisHint::
+	msgbox Route118_Text_DittoDiglettHint, MSGBOX_DEFAULT
+	return
 
 Route118_EventScript_StormResearcher::
 	msgbox Route118_Text_StormResearcher, MSGBOX_NPC
@@ -330,3 +338,8 @@ Route118_Text_StormResearcher:
 	.string "The INSTITUTE has closed this path\n"
 	.string "until it's safe. Sorry, but you'll\l"
 	.string "have to turn back.$"
+
+@ Project Ditto: story thread
+Route118_Text_DittoDiglettHint:
+	.string "Someone who knows DIGLETT well could\n"
+	.string "teach you how.$"

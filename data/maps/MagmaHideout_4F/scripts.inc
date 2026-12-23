@@ -173,6 +173,7 @@ MagmaHideout_4F_Text_TabithaPostBattle:
 	.string "…And while you wasted time with me,\n"
 	.string "MAXIE should have awakened GROUDON…$"
 
+@ Project Ditto: story thread
 MagmaHideout_4F_Text_MaxieAwakenGroudon:
 	.string "MAXIE: GROUDON…\p"
 	.string "Nothing could awaken you from your\n"
@@ -182,7 +183,9 @@ MagmaHideout_4F_Text_MaxieAwakenGroudon:
 	.string "I have brought you the BLUE ORB.\n"
 	.string "Let its shine awaken you!\p"
 	.string "And show me…\n"
-	.string "Show me the full extent of your power!$"
+	.string "Show me the full extent of your power!\p"
+	.string "TEAM ROCKET's machine works! Wake,\n"
+	.string "GROUDON!$"
 
 MagmaHideout_4F_Text_MaxieGroudonWhatsWrong:
 	.string "MAXIE: GROUDON!\n"

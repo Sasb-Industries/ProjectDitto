@@ -835,8 +835,8 @@ static const u8 sDragonScaleDesc[] = _(
 
 static const u8 sLightBallDesc[] = _(
     "A hold item that\n"
-    "raises the SP. ATK\n"
-    "of PIKACHU.");
+    "raises PIKACHU's\n"
+    "attacking stats.");
 
 static const u8 sSoftSandDesc[] = _(
     "A hold item that\n"
@@ -1633,6 +1633,16 @@ static const u8 sTM61Desc[] = _(
     "may fail if used\n"
     "in succession.");
 
+static const u8 sTM62Desc[] = _(
+    "A powerful flash\n"
+    "of light that\n"
+    "damages the foes.");
+
+static const u8 sTM63Desc[] = _(
+    "A rough attack\n"
+    "that may lower\n"
+    "ATTACK.");
+
 static const u8 sSquirtBottleDesc[] = _(
     "A bottle used for\n"
     "watering plants.");
@@ -1644,6 +1654,11 @@ static const u8 sSecretPotionDesc[] = _(
 static const u8 sClearBellDesc[] = _(
     "Makes a gentle\n"
     "ringing.");
+
+static const u8 sStarChartDesc[] = _(
+    "Seven wishes to\n"
+    "grant, written\n"
+    "among the stars.");
 
 static const u8 sSilverWingDesc[] = _(
     "A strange, silver-\n"

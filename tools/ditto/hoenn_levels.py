@@ -109,6 +109,14 @@ BOSSES = {
 # Rematch teams outside gRematchTable: variant -> (base, rematches above it)
 EXTRA_REMATCHES = {f"WALLY_VR_{i}": ("WALLY_VR_1", i - 1) for i in range(2, 6)}
 
+# Boss moves that sit on the weak attack stat since the physical/special split:
+# trainer -> {(species, Emerald's move): ours}. Rematch teams follow their base trainer.
+BOSS_SWAPS = {
+    "DIANNE": {("LANTURN", "EARTHQUAKE"): "SURF"},       # not a boss: she had a move Lanturn cannot learn
+    "TATE_AND_LIZA_1": {("SOLROCK", "SOLAR_BEAM"): "ROCK_SLIDE"},
+    "SIDNEY": {("CRAWDAUNT", "SURF"): "WATERFALL", ("ABSOL", "RAZOR_WIND"): "BODY_SLAM"},
+    "STEVEN": {("AGGRON", "THUNDER"): "IRON_TAIL", ("ARMALDO", "WATER_PULSE"): "ROCK_SLIDE"},
+}
 STEVEN_PARTNER_LEVELS = [85, 86, 87]     # Metang, Skarmory, Aggron at the Space Center (battle_tower.c)
 NEVER_WILD = ("BattlePyramid", "AlteringCave")
 # The Trick House's first four puzzles open with badges 1 to 5, on the first leg.
@@ -236,10 +244,19 @@ def build_party(dex, orig, top, spread, boss, floor, map_name, cap=CAP):
     return out
 
 
+def swap_moves(party, trainer):
+    for m in party:
+        for (species, old), new in BOSS_SWAPS.get(trainer, {}).items():
+            if m["species"] == "SPECIES_" + species and m["moves"]:
+                m["moves"] = ["MOVE_" + new if mv == "MOVE_" + old else mv for mv in m["moves"]]
+    return party
+
+
 def plan_parties(dex, snapshot, current):
     party_of = trainers()
     where = trainer_maps()
-    late = late_trainers()
+    # Project Ditto's own trainers (trainer_parties_ditto.h) are levelled by hand.
+    late = {t: s for t, s in late_trainers().items() if not party_of.get(t, "").startswith("sParty_Ditto")}
     missing = [t for t in late if t not in party_of]
     if missing:
         die(f"no party for {missing}")
@@ -267,7 +284,8 @@ def plan_parties(dex, snapshot, current):
             old = max(m["lvl"] for m in orig)
             _, top = kanto_levels.scale_range(old, old, *spans[stage], *STAGES[stage][1])
             spread, boss, floor = MAX_SPREAD, False, floor_of(stage)
-        result[party_of[t]] = build_party(dex, orig, top, spread, boss, floor, where.get(t), BOSS_CAPS.get(t, CAP))
+        result[party_of[t]] = swap_moves(build_party(dex, orig, top, spread, boss, floor, where.get(t),
+                                                  BOSS_CAPS.get(t, CAP)), t)
         tops[t] = top
 
     pairs = {}
@@ -281,8 +299,8 @@ def plan_parties(dex, snapshot, current):
             continue
         top = min(CAP, tops[base] + i)
         boss = base in BOSSES
-        result[party_of[v]] = build_party(dex, original(v), top, BOSS_SPREAD if boss else MAX_SPREAD, boss, floor_of(late[base]),
-                                          where.get(base))
+        result[party_of[v]] = swap_moves(build_party(dex, original(v), top, BOSS_SPREAD if boss else MAX_SPREAD,
+                                                     boss, floor_of(late[base]), where.get(base)), base)
         tops[v] = top
     return result, tops, late
 

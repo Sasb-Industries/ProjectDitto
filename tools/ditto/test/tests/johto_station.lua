@@ -44,6 +44,7 @@ test(function()
     expect(at(C.MAP_GOLDENROD_MAGNET_TRAIN_STATION, 9, 10), "with the line shut the player stays put (" .. where() .. ")")
 
     setflag(C.FLAG_DITTO_RAILWAY_OPEN)
+    setflag(C.FLAG_DITTO_SAID_RAILWAY) -- the first talk's news is kthr_row16's
     face(KEY.UP)
     ride(0, C.MAP_SAFFRON_CITY_RAILWAY_STATION, 4, 4, "saffron")
     toattendant()

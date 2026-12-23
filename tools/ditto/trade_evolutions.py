@@ -29,8 +29,19 @@ TRADE_ITEMS = {"ITEM_KINGS_ROCK", "ITEM_METAL_COAT", "ITEM_DRAGON_SCALE", "ITEM_
                "ITEM_DEEP_SEA_TOOTH", "ITEM_DEEP_SEA_SCALE"}
 
 
+# Friendship evolutions that are by level here (design.md, 2026-12-22). The content tools still
+# see them as friendship evolutions, so no wild slot or trainer Pokemon changes because of it.
+FRIENDSHIP_SOURCES = {"SPECIES_GOLBAT", "SPECIES_CHANSEY", "SPECIES_PICHU", "SPECIES_CLEFFA",
+                      "SPECIES_IGGLYBUFF", "SPECIES_TOGEPI", "SPECIES_AZURILL"}
+FRIENDSHIP_METHODS = {"EVO_LEVEL_DAY": "EVO_FRIENDSHIP_DAY", "EVO_LEVEL_NIGHT": "EVO_FRIENDSHIP_NIGHT"}
+
+
 def original_method(species, method, param):
     """The (method, param) the evolution had in Emerald."""
+    if species in FRIENDSHIP_SOURCES and method == "EVO_LEVEL":
+        return "EVO_FRIENDSHIP", "0"
+    if method in FRIENDSHIP_METHODS:
+        return FRIENDSHIP_METHODS[method], "0"
     if species in LEVEL_SOURCES and method == "EVO_LEVEL":
         return "EVO_TRADE", "0"
     if method == "EVO_ITEM" and param in TRADE_ITEMS:

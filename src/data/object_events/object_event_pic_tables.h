@@ -747,6 +747,14 @@ static const struct SpriteFrameImage sPicTable_JohtoFruitTree[] = {
     obj_frame_tiles(gObjectEventPic_JohtoFruitTree),
 };
 
+static const struct SpriteFrameImage sPicTable_DittoSkyRock[] = {
+    obj_frame_tiles(gObjectEventPic_DittoSkyRock),
+};
+
+static const struct SpriteFrameImage sPicTable_DittoJirachi[] = {
+    obj_frame_tiles(gObjectEventPic_DittoJirachi),
+};
+
 static const struct SpriteFrameImage sPicTable_DittoIncubator[] = {
     obj_frame_tiles(gObjectEventPic_DittoIncubator),
 };

@@ -37,8 +37,20 @@ FortreeCity_EventScript_OldMan::
 	end
 
 FortreeCity_EventScript_Boy::
+	specialvar VAR_RESULT, DittoBufferRoamingLatiColor
+	goto_if_eq VAR_RESULT, TRUE, FortreeCity_EventScript_BoyLati
 	msgbox FortreeCity_Text_BugPokemonComeThroughWindow, MSGBOX_NPC
 	end
+
+FortreeCity_EventScript_BoyLati::
+	msgbox FortreeCity_Text_BoySawLati, MSGBOX_NPC
+	end
+
+@ Project Ditto: NEW LINE for Sasha's review
+FortreeCity_Text_BoySawLati:
+	.string "Did you see that?\p"
+	.string "Something {STR_VAR_1} zipped right over\n"
+	.string "the treetops! It was so fast!$"
 
 FortreeCity_EventScript_GameboyKid::
 	msgbox FortreeCity_Text_PokemonThatEvolveWhenTraded, MSGBOX_NPC
@@ -124,9 +136,11 @@ FortreeCity_Text_BugPokemonComeThroughWindow:
 	.string "through windows.\l"
 	.string "It can be really startling.$"
 
+@ Project Ditto: NEW LINE for Sasha's review
 FortreeCity_Text_PokemonThatEvolveWhenTraded:
-	.string "There are POKéMON that evolve when\n"
-	.string "you trade them! That's what I heard.$"
+	.string "There are POKéMON that people say\n"
+	.string "evolve only when you trade them.\p"
+	.string "But mine evolved without a trade!$"
 
 FortreeCity_Text_SomethingUnseeable:
 	.string "Something unseeable is in the way.$"

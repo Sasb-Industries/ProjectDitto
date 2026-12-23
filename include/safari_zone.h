@@ -8,6 +8,7 @@ void SetSafariZoneFlag(void);
 void ResetSafariZoneFlag(void);
 
 void EnterSafariMode(void);
+void SetSafariZoneSteps(u16 steps);
 void ExitSafariMode(void);
 
 bool8 SafariZoneTakeStep(void);

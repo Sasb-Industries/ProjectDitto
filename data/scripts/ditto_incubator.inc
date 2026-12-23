@@ -134,6 +134,20 @@ DittoIncubator_EventScript_TellIfSent::
 	msgbox DittoIncubator_Text_SentThere
 	return
 
+@ Called after a gift egg: says where it went if it did not reach the party.
+DittoIncubator_EventScript_TellWhereSent::
+	call DittoIncubator_EventScript_TellIfSent
+	specialvar VAR_0x8004, DittoEggWentToPC
+	goto_if_eq VAR_0x8004, FALSE, Common_EventScript_NopReturn
+	bufferboxname STR_VAR_1, VAR_PC_BOX_TO_SEND_MON
+@ Project Ditto: NEW LINE for Sasha's review
+	msgbox DittoIncubator_Text_SentToPC
+	return
+
+DittoIncubator_Text_SentToPC:
+	.string "There was no other room, so the EGG\n"
+	.string "was sent to {STR_VAR_1} in the PC.$"
+
 DittoIncubator_Text_WhatToDo:
 	.string "It's an EGG incubator.$"
 

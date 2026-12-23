@@ -24,6 +24,7 @@ Requires devkitARM (`DEVKITARM=/opt/devkitpro/devkitARM`) and libpng.
 
 ```bash
 make modern -j$(sysctl -n hw.ncpu)   # builds pokeemerald_modern.gba
+make release -j$(sysctl -n hw.ncpu)  # builds pokeemerald_release.gba: the player's game, no test hooks, no route tester
 open -a mGBA pokeemerald_modern.gba  # play it
 ```
 
@@ -32,7 +33,7 @@ open -a mGBA pokeemerald_modern.gba  # play it
 - After changing a tileset or graphics file, if the result looks stale, run `make tidymodern` and rebuild.
 - "It builds" is the minimum bar for every change. For anything visible, also load the ROM in mGBA and look.
 - In-game tests play the built ROM in a headless emulator: `python3 tools/ditto/test/run.py`; `-j 4` runs four at a time, each on its own ROM copy (chained playthroughs stay in order; `--out` must be a folder directly under `build/`) (setup and helpers in [tools/ditto/test/README.md](tools/ditto/test/README.md)). Run them after changing a gate, link, field move or placeholder, add a test for anything new on the story route, and look at the screenshots they save in `build/ditto-test/`.
-- `DITTO_TEST_HOOKS` in `include/config.h` compiles in the hooks those tests drive. Comment it out for a release build.
+- `DITTO_TEST_HOOKS` in `include/config.h` compiles in the hooks those tests drive. `make release` leaves them out.
 
 ## Hard rules
 
@@ -54,8 +55,8 @@ The build prints memory usage. `SaveBlock1` is 92% used (about 14600 of 15872 by
 
 ## Johto items (TMs, key items, Apricorns, Kurt's balls)
 
-- Item ids for all of these are appended before `ITEMS_COUNT` in `include/constants/items.h`; no earlier id moved. Pockets: TM/HM 72 slots, balls 19, key items 49 (the worst case a player can hold is 47 kept for good plus hand-in items), items 30. Together they cost 100 bytes of SaveBlock1.
-- TM51–TM57 (`ITEM_TM51`..`ITEM_TM57`: Mud-Slap, Fury Cutter, DynamicPunch, Icy Wind, DragonBreath, Headbutt, Nightmare) have ids after HM11. Never write `ITEM_TM01 + n`; use `ITEM_TO_TMHM_INDEX(item)` / `TMHM_INDEX_TO_ITEM(i)`, `IS_TM_ITEM` / `IS_HM_ITEM` / `IS_TMHM_ITEM` (items.h). Learnset bit and move-table order is TM01–57 then HM01–11 (`NUM_TECHNICAL_MACHINES` is 57); the bag sorts the same way. Their learnsets come from `tools/ditto/gen_johto_tm_learnsets.py <pokecrystal>` (rule in its docstring; Headbutt and DragonBreath are a first draft to check). The Johto trainer importer reads these learnsets, so re-run it after changing them.
+- Item ids for all of these are appended before `ITEMS_COUNT` in `include/constants/items.h`; no earlier id moved. Pockets: TM/HM 78 slots, balls 24, key items 53 (the most a player can hold at once is 51, itemised 2026-12-22 on `release-build`), items 30. Together they cost 100 bytes of SaveBlock1.
+- TM51–TM57 (`ITEM_TM51`..`ITEM_TM57`: Mud-Slap, Fury Cutter, DynamicPunch, Icy Wind, DragonBreath, Headbutt, Nightmare) have ids after HM11; TM58–TM61 are Curse, Zap Cannon, Sweet Scent and Detect, TM62 Dazzling Gleam, TM63 Play Rough. Never write `ITEM_TM01 + n`; use `ITEM_TO_TMHM_INDEX(item)` / `TMHM_INDEX_TO_ITEM(i)`, `IS_TM_ITEM` / `IS_HM_ITEM` / `IS_TMHM_ITEM` (items.h). Learnset bit and move-table order is TM01–63 then HM01–11 (`NUM_TECHNICAL_MACHINES` is 63); the bag sorts the same way. Their learnsets come from `tools/ditto/gen_johto_tm_learnsets.py <pokecrystal>` (rule in its docstring; Headbutt and DragonBreath are a first draft to check). The Johto trainer importer reads these learnsets, so re-run it after changing them.
 - Key items: `ITEM_SQUIRT_BOTTLE`, `ITEM_SECRET_POTION`, `ITEM_CLEAR_BELL`, `ITEM_SILVER_WING`, `ITEM_RAINBOW_WING`, `ITEM_GS_BALL`, `ITEM_MYSTERY_EGG`, `ITEM_RED_SCALE`, `ITEM_LOST_ITEM`, `ITEM_MACHINE_PART`, `ITEM_BLUE_CARD`, `ITEM_PASS`. No use function; scripts check them with `checkitem`. The Pokégear and its cards do not exist.
 - Apricorns: `ITEM_RED_APRICORN` … `ITEM_PINK_APRICORN` (Items pocket; shown as BLU, YLW, GRN, WHT, BLK, PNK APRICORN).
 - Balls: Emerald's 12 are ids 1–12 and the Pokémon data holds a 4-bit ball id, so Kurt's seven (`ITEM_LEVEL_BALL`, `_LURE_`, `_MOON_`, `_FRIEND_`, `_FAST_`, `_HEAVY_`, `ITEM_LOVE_BALL`) are items outside that range, with their own look (`tools/ditto/make_kurt_balls.py`) and the nearest Emerald ball's opening particles. The ball a Pokémon was caught in is kept in 3 spare bits (`kurtBall`, `PokemonSubstruct0`); `MON_DATA_POKEBALL` reads and writes the real item id as a u16 (Friend Ball sets friendship 200). Use `IS_BALL_ITEM`, never `<= LAST_BALL`. Rules and code: `src/ditto_balls.c`.
@@ -209,13 +210,15 @@ One shared incubator for six eggs (`src/ditto_incubator.c`, `data/scripts/ditto_
 
 - Cable trades and battles work between two copies of this game only: `DITTO_LINK_VERSION` (`include/constants/ditto_link.h`) and a data fingerprint made on every build (`tools/ditto/link_fingerprint.py`) must match. Raise the version by hand for a change that matters to a link but is outside the fingerprinted files. Contests, the blender, minigames and the Frontier's link rooms are closed. Johto's attendant is a shared-label object on the 11 Centers' ground floor. Tests for two emulated consoles: `tools/ditto/test/link/` (not run by `run.py`); real hardware is untested, steps in `docs/ditto/link_test.md`.
 - Beds let the player sleep from 18:00 to 3:59 until 8:00 (`data/scripts/ditto_bed.inc`; `VAR_DITTO_SLEPT_DAYS` keeps the weekday right). Union Cave's Friday Lapras has perfect IVs and EVs. SILVER battles in the Dragon's Den daily after badge 8 until his egg is taken, then Tuesday, Thursday and Saturday. The Hoenn rival's last battle is at Victory Road 1F (30-32, 11). Cerulean Cave's guard needs Indigo and `FLAG_DITTO_SAPPHIRE_DELIVERED`; Articuno no longer matters. Tests `ksml_*`.
-- Fairy is type 18 with Gen 6's chart (`python3 tools/ditto/check_type_chart.py` checks it); the five Fairy moves are decided but not added yet.
+- Fairy is type 18 with Gen 6's chart (`python3 tools/ditto/check_type_chart.py` checks it); the five Fairy moves are in, with later games' TM lists (checked 2026-12-22); level-up Fairy moves stay on the Fairy species. `check_trainer_moves.py` lists trainer moves a species cannot learn; only Emerald's and FireRed's own remain. Tests `kfry_*`.
 
 ## Bag and move sources
 
 - START sorts the open bag pocket. An item that does not fit goes to the item PC (`src/ditto_bag.c`; never key items or HMs): code that gives items calls `DittoGiveItem` / `DittoCanTakeItem`; a script with a bare `additem` calls `EventScript_DittoSayIfSentToPC` after it. Tests: `kbag_*`.
 - `python3 tools/ditto/check_moves.py` (`--self-check`, `--shops`, `--markdown` for `docs/ditto/moves.md`) lists where every move comes from and checks that each TM is sold in exactly one shop. Re-run it after changing a shop, tutor, TM or learnset. Tests: `kmtm_*`.
-- When the SaveBlock1 size changes, update the offsets in the test helpers (the pocket table in `kitm.lua`, `klft_berry.lua`).
+- When the SaveBlock1 size changes, no test should need a change: they read pocket places from `gBagPockets` (`kitmPocket` in `kitm.lua`) and other offsets from the `gDittoTest*Offset` constants in `src/ditto_incubator.c`. Never write a SaveBlock1 offset past 0x5D8 as a number.
+
+- Saves: [docs/ditto/save_compat.md](docs/ditto/save_compat.md) says what may change once a real playthrough has started; `python3 tools/ditto/check_save_layout.py` compares the build with the snapshot taken when it started (`--update` takes it). The player's build has its own tests: `tools/ditto/test/release/run_release.py`.
 
 ## Late Hoenn and the mythicals
 
@@ -232,6 +235,19 @@ All nine are obtainable. First pick from each professor (`VAR_STARTER_MON`, `VAR
 - Level cap: any of the player's Pokémon above the cap sometimes disobeys (`IsMonDisobedient`, `GetDittoLevelCap` in `src/battle_util.c`). The table `src/data/ditto_level_cap.h` is written by `python3 tools/ditto/gen_level_cap.py` from the trainer parties (next leader's strongest + 15, never falling); re-run it after re-tuning a leader and correct that gym's badge text. Off in link, Frontier, recorded and Safari battles and the Bug-Catching Contest. Tests start with it off; hook 18 (`DITTO_TEST_LEVEL_CAP`) turns it on.
 - Trade evolutions work without trading: Kadabra and Haunter at 42, Graveler and Machoke at 38, the rest by using the item like a stone. Those four appear evolved in wild tables and trainer parties only if `may_evolve(species, map)` in `tools/ditto/trade_evolutions.py` says the pre-evolution can be caught elsewhere at a suitable level; every content tool asks it.
 - A Mew or Deoxys script must use `seteventmon` or set the fateful-encounter mark, or that Pokémon always disobeys.
+
+## Later pieces (2026-12-22)
+
+- **Evolution by level or clock, never friendship:** `EVO_LEVEL_DAY` (morning and day) and `EVO_LEVEL_NIGHT`; table in `src/data/pokemon/evolution.h`. Tests `kevo_*`, `kans_evo*`, `kdex_evo*`.
+- **Bikes:** the player can own both; R while riding switches (`DittoTrySwitchBike`, `src/bike.c`). Tests `kqol_*`. Tests start on MID text speed.
+- **Fast Ship** S.S. AQUA, Olivine Mondays and Fridays, Vermilion Wednesdays and Sundays, after the Hoenn league. Tests `kship_*`.
+- **Battle Tower, Johto:** its elevator leads to Emerald's at the Frontier; the way back shows once the player has come from Johto. Tests `kbtw_*`.
+- **Trainer Tower:** `src/ditto_trainer_tower.c`, floors and trainers generated by `tools/ditto/import_frlg_tower.py <pokefirered>` into `src/data/ditto_trainer_tower.h`; `dittoTower` is the last field of SaveBlock1. Tests `ktow_*`.
+- **Kanto's Safari Game:** `src/ditto_safari.c`; `IsDittoKantoSafari()` gates every difference from Hoenn's (BAIT and ROCK, FireRed's flee rates, 600 steps). Tests `ksaf_*`.
+- **Jirachi:** seven wishes, ticked on the STAR CHART (`src/ditto_wishes.c`, `data/scripts/ditto_wishes.inc`). Tests `kwish_*`.
+- **Moonlight:** marker tiles in `src/data/ditto_moonlight_spots.h`. Mew's trail is `data/scripts/ditto_mew.inc`: three glimpses in any order, then Route 130's stone at night; Mirage Island depends only on `FLAG_DITTO_MIRAGE_SOLID`. Tests `kmoon_*`, `kmew_*`.
+- **Story lines between regions:** `docs/ditto/story_thread.md`.
+- A script's `warp` ends that script: put what must follow in the target map's frame table, and keep the values it compares below 0x4000 (above that they read as variables).
 
 ## Region maps and Fly
 
@@ -251,7 +267,7 @@ The route in [docs/ditto/route.md](docs/ditto/route.md) is wired up end to end w
 - Whirlpool, Rock Climb and Dig spots follow the no-HM-slave rule (HM in the bag, the badge, and a Pokémon that knows or could learn the move). The eight original HMs still need a Pokémon that knows the move.
 - Placeholders are marked `@ Project Ditto placeholder:` in their scripts. Grep for the marker to find what still needs real content.
 - The imports brought maps only, so every original roadblock and event in Kanto and Johto (Snorlax, the Saffron guards, Sudowoodo, the Ilex Forest Farfetch'd and so on) is missing. This is not intended: they all go back in with each region's content, faithful to the originals unless one conflicts with the new story.
-- The ROUTE TESTER in Littleroot Town at (10, 17) is a development aid. It gives test Pokémon with the field moves and jumps to the end of any leg with that leg's badges and HMs. Remove it before 1.0.
+- The ROUTE TESTER in Littleroot Town at (10, 17) is a development aid. It gives test Pokémon with the field moves and jumps to the end of any leg with that leg's badges and HMs. `make release` leaves it out.
 - Adding HM11 shifted the item ids after it, so save files from before the skeleton are invalid.
 
 ## Day and night

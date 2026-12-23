@@ -1,25 +1,25 @@
-@ Project Ditto: the tower's challenge is not built. Each floor shows one trainer with a line; the
-@ others (and the owner) are hidden.
+@ Project Ditto: the tower's challenge; the shared scripts are in data/scripts/ditto_trainer_tower.inc.
 TrainerTower_2F_MapScripts::
-	map_script MAP_SCRIPT_ON_TRANSITION, TrainerTower_2F_OnTransition
+	map_script MAP_SCRIPT_ON_RESUME, DittoTower_OnResume
+	map_script MAP_SCRIPT_ON_TRANSITION, DittoTower_OnTransition
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, DittoTower_OnFrame
 	.byte 0
 
-TrainerTower_2F_OnTransition:
-	setflag FLAG_TEMP_2
-	setflag FLAG_TEMP_4
-	setflag FLAG_TEMP_5
-	setflag FLAG_TEMP_6
-	end
-
 TrainerTower_2F_TrainerTower_EventScript_SinglesTrainer::
-	msgbox DittoTower_Text_NoChallenge, MSGBOX_NPC
-	end
+	goto DittoTower_EventScript_SinglesTrainer
 
 TrainerTower_2F_TrainerTower_EventScript_DoublesTrainer1::
+	goto DittoTower_EventScript_DoublesTrainer1
+
 TrainerTower_2F_TrainerTower_EventScript_KnockoutTrainer::
+	goto DittoTower_EventScript_KnockoutTrainer
+
 TrainerTower_2F_TrainerTower_EventScript_DoublesTrainer2::
+	goto DittoTower_EventScript_DoublesTrainer2
+
+@ Hidden on the floors (FLAG_TEMP_6); he is met on the roof.
 TrainerTower_2F_TrainerTower_EventScript_Owner::
-	end
+	goto DittoTower_EventScript_Owner
 
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for TrainerTower_2F, translated by tools/ditto/import_frlg_events.py.

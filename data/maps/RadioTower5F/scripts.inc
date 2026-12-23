@@ -182,11 +182,14 @@ RadioTower5F_Text_ArcherCalls:
 	.string "Come back to us!$"
 
 @ Project Ditto: NEW LINE for Sasha's review
+@ Project Ditto: story thread
 RadioTower5F_Text_GiovanniBefore:
 	.string "GIOVANNI: I heard the call on the\n"
 	.string "radio.\p"
 	.string "You again. You broke my plans at\n"
 	.string "SILPH CO., and now here.\p"
+	.string "HOENN's storms? A test, nothing more.\n"
+	.string "AQUA and MAGMA paid well for their toys.\p"
 	.string "Very well. I will settle this myself.$"
 
 @ Project Ditto: NEW LINE for Sasha's review

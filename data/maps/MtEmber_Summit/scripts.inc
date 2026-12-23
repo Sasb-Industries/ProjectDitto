@@ -48,6 +48,10 @@ MtEmber_Summit_EventScript_Ran::
 MtEmber_Summit_Text_Gyaoo:
 	.string "Gyaoo!$"
 
+@ Project Ditto: Jirachi's wishes (data/scripts/ditto_wishes.inc).
+MtEmber_Summit_DittoWishSpot::
+	goto DittoWish_EventScript_KantoSpot
+
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for MtEmber_Summit, translated by tools/ditto/import_frlg_events.py.
 @ FireRed map scripts not ported (story state): MAP_SCRIPT_ON_TRANSITION MtEmber_Summit_OnTransition; MAP_SCRIPT_ON_RESUME MtEmber_Summit_OnResume

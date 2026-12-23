@@ -67,7 +67,6 @@ const union {
         .STRENGTH = TRUE,
         .FLASH = TRUE,
         .ROCK_SMASH = TRUE,
-        .ROCK_CLIMB = TRUE,
         .MUD_SLAP = TRUE,
         .FURY_CUTTER = TRUE,
         .HEADBUTT = TRUE,
@@ -130,7 +129,6 @@ const union {
         .CUT = TRUE,
         .STRENGTH = TRUE,
         .ROCK_SMASH = TRUE,
-        .ROCK_CLIMB = TRUE,
         .ROCK_SLIDE = TRUE,
         .MUD_SLAP = TRUE,
         .FURY_CUTTER = TRUE,
@@ -164,7 +162,6 @@ const union {
         .CUT = TRUE,
         .STRENGTH = TRUE,
         .ROCK_SMASH = TRUE,
-        .ROCK_CLIMB = TRUE,
         .ROCK_SLIDE = TRUE,
         .MUD_SLAP = TRUE,
         .FURY_CUTTER = TRUE,
@@ -203,7 +200,6 @@ const union {
         .FLY = TRUE,
         .STRENGTH = TRUE,
         .ROCK_SMASH = TRUE,
-        .ROCK_CLIMB = TRUE,
         .ROCK_SLIDE = TRUE,
         .MUD_SLAP = TRUE,
         .FURY_CUTTER = TRUE,
@@ -239,7 +235,6 @@ const union {
         .WATERFALL = TRUE,
         .DIVE = TRUE,
         .WHIRLPOOL = TRUE,
-        .ROCK_CLIMB = TRUE,
         .MUD_SLAP = TRUE,
         .DYNAMIC_PUNCH = TRUE,
         .ICY_WIND = TRUE,
@@ -273,7 +268,6 @@ const union {
         .WATERFALL = TRUE,
         .DIVE = TRUE,
         .WHIRLPOOL = TRUE,
-        .ROCK_CLIMB = TRUE,
         .MUD_SLAP = TRUE,
         .DYNAMIC_PUNCH = TRUE,
         .ICY_WIND = TRUE,
@@ -617,6 +611,7 @@ const union {
     } },
 
     [SPECIES_PIKACHU] = { .learnset = {
+        .PLAY_ROUGH = TRUE,
         .FOCUS_PUNCH = TRUE,
         .TOXIC = TRUE,
         .HIDDEN_POWER = TRUE,
@@ -648,6 +643,7 @@ const union {
     } },
 
     [SPECIES_RAICHU] = { .learnset = {
+        .PLAY_ROUGH = TRUE,
         .FOCUS_PUNCH = TRUE,
         .TOXIC = TRUE,
         .HIDDEN_POWER = TRUE,
@@ -981,6 +977,7 @@ const union {
     } },
 
     [SPECIES_CLEFAIRY] = { .learnset = {
+        .DAZZLING_GLEAM = TRUE,
         .FOCUS_PUNCH = TRUE,
         .WATER_PULSE = TRUE,
         .CALM_MIND = TRUE,
@@ -1022,9 +1019,11 @@ const union {
         .CURSE = TRUE,
         .ZAP_CANNON = TRUE,
         .DETECT = TRUE,
+        .PLAY_ROUGH = TRUE,
     } },
 
     [SPECIES_CLEFABLE] = { .learnset = {
+        .DAZZLING_GLEAM = TRUE,
         .FOCUS_PUNCH = TRUE,
         .WATER_PULSE = TRUE,
         .CALM_MIND = TRUE,
@@ -1067,6 +1066,7 @@ const union {
         .CURSE = TRUE,
         .ZAP_CANNON = TRUE,
         .DETECT = TRUE,
+        .PLAY_ROUGH = TRUE,
     } },
 
     [SPECIES_VULPIX] = { .learnset = {
@@ -1117,6 +1117,8 @@ const union {
     } },
 
     [SPECIES_JIGGLYPUFF] = { .learnset = {
+        .DAZZLING_GLEAM = TRUE,
+        .PLAY_ROUGH = TRUE,
         .FOCUS_PUNCH = TRUE,
         .WATER_PULSE = TRUE,
         .TOXIC = TRUE,
@@ -1159,6 +1161,8 @@ const union {
     } },
 
     [SPECIES_WIGGLYTUFF] = { .learnset = {
+        .DAZZLING_GLEAM = TRUE,
+        .PLAY_ROUGH = TRUE,
         .FOCUS_PUNCH = TRUE,
         .WATER_PULSE = TRUE,
         .TOXIC = TRUE,
@@ -1274,6 +1278,7 @@ const union {
         .FLASH = TRUE,
         .CURSE = TRUE,
         .SWEET_SCENT = TRUE,
+        .DAZZLING_GLEAM = TRUE,
     } },
 
     [SPECIES_GLOOM] = { .learnset = {
@@ -1296,6 +1301,7 @@ const union {
         .FLASH = TRUE,
         .CURSE = TRUE,
         .SWEET_SCENT = TRUE,
+        .DAZZLING_GLEAM = TRUE,
     } },
 
     [SPECIES_VILEPLUME] = { .learnset = {
@@ -1319,6 +1325,7 @@ const union {
         .FLASH = TRUE,
         .CURSE = TRUE,
         .SWEET_SCENT = TRUE,
+        .DAZZLING_GLEAM = TRUE,
     } },
 
     [SPECIES_PARAS] = { .learnset = {
@@ -1476,6 +1483,7 @@ const union {
     } },
 
     [SPECIES_MEOWTH] = { .learnset = {
+        .PLAY_ROUGH = TRUE,
         .WATER_PULSE = TRUE,
         .TOXIC = TRUE,
         .HIDDEN_POWER = TRUE,
@@ -1512,6 +1520,7 @@ const union {
     } },
 
     [SPECIES_PERSIAN] = { .learnset = {
+        .PLAY_ROUGH = TRUE,
         .WATER_PULSE = TRUE,
         .ROAR = TRUE,
         .TOXIC = TRUE,
@@ -1621,6 +1630,7 @@ const union {
         .ICY_WIND = TRUE,
         .HEADBUTT = TRUE,
         .CURSE = TRUE,
+        .ROCK_CLIMB = TRUE,
     } },
 
     [SPECIES_MANKEY] = { .learnset = {
@@ -1699,6 +1709,7 @@ const union {
     } },
 
     [SPECIES_GROWLITHE] = { .learnset = {
+        .PLAY_ROUGH = TRUE,
         .ROAR = TRUE,
         .TOXIC = TRUE,
         .HIDDEN_POWER = TRUE,
@@ -1726,6 +1737,7 @@ const union {
     } },
 
     [SPECIES_ARCANINE] = { .learnset = {
+        .PLAY_ROUGH = TRUE,
         .ROAR = TRUE,
         .TOXIC = TRUE,
         .HIDDEN_POWER = TRUE,
@@ -1751,6 +1763,7 @@ const union {
         .DRAGON_BREATH = TRUE,
         .HEADBUTT = TRUE,
         .CURSE = TRUE,
+        .ROCK_CLIMB = TRUE,
     } },
 
     [SPECIES_POLIWAG] = { .learnset = {
@@ -1853,9 +1866,11 @@ const union {
         .HEADBUTT = TRUE,
         .CURSE = TRUE,
         .DETECT = TRUE,
+        .ROCK_CLIMB = TRUE,
     } },
 
     [SPECIES_ABRA] = { .learnset = {
+        .DAZZLING_GLEAM = TRUE,
         .FOCUS_PUNCH = TRUE,
         .CALM_MIND = TRUE,
         .TOXIC = TRUE,
@@ -1891,6 +1906,7 @@ const union {
     } },
 
     [SPECIES_KADABRA] = { .learnset = {
+        .DAZZLING_GLEAM = TRUE,
         .FOCUS_PUNCH = TRUE,
         .CALM_MIND = TRUE,
         .TOXIC = TRUE,
@@ -1926,6 +1942,7 @@ const union {
     } },
 
     [SPECIES_ALAKAZAM] = { .learnset = {
+        .DAZZLING_GLEAM = TRUE,
         .FOCUS_PUNCH = TRUE,
         .CALM_MIND = TRUE,
         .TOXIC = TRUE,
@@ -2157,6 +2174,7 @@ const union {
         .WHIRLPOOL = TRUE,
         .ICY_WIND = TRUE,
         .CURSE = TRUE,
+        .DAZZLING_GLEAM = TRUE,
     } },
 
     [SPECIES_TENTACRUEL] = { .learnset = {
@@ -2186,6 +2204,7 @@ const union {
         .WHIRLPOOL = TRUE,
         .ICY_WIND = TRUE,
         .CURSE = TRUE,
+        .DAZZLING_GLEAM = TRUE,
     } },
 
     [SPECIES_GEODUDE] = { .learnset = {
@@ -2301,6 +2320,7 @@ const union {
         .STRENGTH = TRUE,
         .HEADBUTT = TRUE,
         .CURSE = TRUE,
+        .PLAY_ROUGH = TRUE,
     } },
 
     [SPECIES_RAPIDASH] = { .learnset = {
@@ -2324,6 +2344,7 @@ const union {
         .STRENGTH = TRUE,
         .HEADBUTT = TRUE,
         .CURSE = TRUE,
+        .PLAY_ROUGH = TRUE,
     } },
 
     [SPECIES_SLOWPOKE] = { .learnset = {
@@ -2573,6 +2594,7 @@ const union {
         .ICY_WIND = TRUE,
         .HEADBUTT = TRUE,
         .CURSE = TRUE,
+        .PLAY_ROUGH = TRUE,
     } },
 
     [SPECIES_GRIMER] = { .learnset = {
@@ -2716,6 +2738,7 @@ const union {
         .NIGHTMARE = TRUE,
         .CURSE = TRUE,
         .ZAP_CANNON = TRUE,
+        .DAZZLING_GLEAM = TRUE,
     } },
 
     [SPECIES_HAUNTER] = { .learnset = {
@@ -2744,6 +2767,7 @@ const union {
         .NIGHTMARE = TRUE,
         .CURSE = TRUE,
         .ZAP_CANNON = TRUE,
+        .DAZZLING_GLEAM = TRUE,
     } },
 
     [SPECIES_GENGAR] = { .learnset = {
@@ -2780,6 +2804,7 @@ const union {
         .NIGHTMARE = TRUE,
         .CURSE = TRUE,
         .ZAP_CANNON = TRUE,
+        .DAZZLING_GLEAM = TRUE,
     } },
 
     [SPECIES_ONIX] = { .learnset = {
@@ -2812,6 +2837,7 @@ const union {
     } },
 
     [SPECIES_DROWZEE] = { .learnset = {
+        .DAZZLING_GLEAM = TRUE,
         .FOCUS_PUNCH = TRUE,
         .CALM_MIND = TRUE,
         .TOXIC = TRUE,
@@ -2846,6 +2872,7 @@ const union {
     } },
 
     [SPECIES_HYPNO] = { .learnset = {
+        .DAZZLING_GLEAM = TRUE,
         .FOCUS_PUNCH = TRUE,
         .CALM_MIND = TRUE,
         .TOXIC = TRUE,
@@ -3082,6 +3109,7 @@ const union {
         .HEADBUTT = TRUE,
         .CURSE = TRUE,
         .DETECT = TRUE,
+        .ROCK_CLIMB = TRUE,
     } },
 
     [SPECIES_MAROWAK] = { .learnset = {
@@ -3119,6 +3147,7 @@ const union {
         .HEADBUTT = TRUE,
         .CURSE = TRUE,
         .DETECT = TRUE,
+        .ROCK_CLIMB = TRUE,
     } },
 
     [SPECIES_HITMONLEE] = { .learnset = {
@@ -3148,6 +3177,7 @@ const union {
         .HEADBUTT = TRUE,
         .CURSE = TRUE,
         .DETECT = TRUE,
+        .ROCK_CLIMB = TRUE,
     } },
 
     [SPECIES_HITMONCHAN] = { .learnset = {
@@ -3177,6 +3207,7 @@ const union {
         .HEADBUTT = TRUE,
         .CURSE = TRUE,
         .DETECT = TRUE,
+        .ROCK_CLIMB = TRUE,
     } },
 
     [SPECIES_LICKITUNG] = { .learnset = {
@@ -3366,6 +3397,7 @@ const union {
     } },
 
     [SPECIES_CHANSEY] = { .learnset = {
+        .DAZZLING_GLEAM = TRUE,
         .FOCUS_PUNCH = TRUE,
         .WATER_PULSE = TRUE,
         .CALM_MIND = TRUE,
@@ -3411,6 +3443,7 @@ const union {
         .HEADBUTT = TRUE,
         .CURSE = TRUE,
         .ZAP_CANNON = TRUE,
+        .ROCK_CLIMB = TRUE,
     } },
 
     [SPECIES_TANGELA] = { .learnset = {
@@ -3590,6 +3623,7 @@ const union {
     } },
 
     [SPECIES_STARYU] = { .learnset = {
+        .DAZZLING_GLEAM = TRUE,
         .WATER_PULSE = TRUE,
         .TOXIC = TRUE,
         .HAIL = TRUE,
@@ -3620,6 +3654,7 @@ const union {
     } },
 
     [SPECIES_STARMIE] = { .learnset = {
+        .DAZZLING_GLEAM = TRUE,
         .WATER_PULSE = TRUE,
         .TOXIC = TRUE,
         .HAIL = TRUE,
@@ -3653,6 +3688,7 @@ const union {
     } },
 
     [SPECIES_MR_MIME] = { .learnset = {
+        .DAZZLING_GLEAM = TRUE,
         .FOCUS_PUNCH = TRUE,
         .CALM_MIND = TRUE,
         .TOXIC = TRUE,
@@ -3846,6 +3882,7 @@ const union {
         .FURY_CUTTER = TRUE,
         .HEADBUTT = TRUE,
         .CURSE = TRUE,
+        .ROCK_CLIMB = TRUE,
     } },
 
     [SPECIES_TAUROS] = { .learnset = {
@@ -4170,6 +4207,7 @@ const union {
         .ICY_WIND = TRUE,
         .HEADBUTT = TRUE,
         .CURSE = TRUE,
+        .ROCK_CLIMB = TRUE,
     } },
 
     [SPECIES_KABUTO] = { .learnset = {
@@ -4237,6 +4275,7 @@ const union {
         .ICY_WIND = TRUE,
         .HEADBUTT = TRUE,
         .CURSE = TRUE,
+        .ROCK_CLIMB = TRUE,
     } },
 
     [SPECIES_AERODACTYL] = { .learnset = {
@@ -4585,6 +4624,8 @@ const union {
     } },
 
     [SPECIES_MEW] = { .learnset = {
+        .DAZZLING_GLEAM = TRUE,
+        .PLAY_ROUGH = TRUE,
         .FOCUS_PUNCH = TRUE,
         .DRAGON_CLAW = TRUE,
         .WATER_PULSE = TRUE,
@@ -4710,7 +4751,6 @@ const union {
         .STRENGTH = TRUE,
         .FLASH = TRUE,
         .ROCK_SMASH = TRUE,
-        .ROCK_CLIMB = TRUE,
         .MUD_SLAP = TRUE,
         .FURY_CUTTER = TRUE,
         .HEADBUTT = TRUE,
@@ -4775,6 +4815,7 @@ const union {
         .HEADBUTT = TRUE,
         .CURSE = TRUE,
         .DETECT = TRUE,
+        .PLAY_ROUGH = TRUE,
     } },
 
     [SPECIES_QUILAVA] = { .learnset = {
@@ -4800,12 +4841,12 @@ const union {
         .CUT = TRUE,
         .STRENGTH = TRUE,
         .ROCK_SMASH = TRUE,
-        .ROCK_CLIMB = TRUE,
         .MUD_SLAP = TRUE,
         .FURY_CUTTER = TRUE,
         .HEADBUTT = TRUE,
         .CURSE = TRUE,
         .DETECT = TRUE,
+        .PLAY_ROUGH = TRUE,
     } },
 
     [SPECIES_TYPHLOSION] = { .learnset = {
@@ -4841,6 +4882,7 @@ const union {
         .HEADBUTT = TRUE,
         .CURSE = TRUE,
         .DETECT = TRUE,
+        .PLAY_ROUGH = TRUE,
     } },
 
     [SPECIES_TOTODILE] = { .learnset = {
@@ -4869,7 +4911,6 @@ const union {
         .WATERFALL = TRUE,
         .DIVE = TRUE,
         .WHIRLPOOL = TRUE,
-        .ROCK_CLIMB = TRUE,
         .ROCK_SLIDE = TRUE,
         .MUD_SLAP = TRUE,
         .DYNAMIC_PUNCH = TRUE,
@@ -4908,7 +4949,6 @@ const union {
         .WATERFALL = TRUE,
         .DIVE = TRUE,
         .WHIRLPOOL = TRUE,
-        .ROCK_CLIMB = TRUE,
         .ROCK_SLIDE = TRUE,
         .MUD_SLAP = TRUE,
         .FURY_CUTTER = TRUE,
@@ -4963,6 +5003,7 @@ const union {
     } },
 
     [SPECIES_SENTRET] = { .learnset = {
+        .PLAY_ROUGH = TRUE,
         .FOCUS_PUNCH = TRUE,
         .WATER_PULSE = TRUE,
         .TOXIC = TRUE,
@@ -4998,6 +5039,7 @@ const union {
     } },
 
     [SPECIES_FURRET] = { .learnset = {
+        .PLAY_ROUGH = TRUE,
         .FOCUS_PUNCH = TRUE,
         .WATER_PULSE = TRUE,
         .TOXIC = TRUE,
@@ -5029,7 +5071,6 @@ const union {
         .SURF = TRUE,
         .STRENGTH = TRUE,
         .ROCK_SMASH = TRUE,
-        .ROCK_CLIMB = TRUE,
         .MUD_SLAP = TRUE,
         .FURY_CUTTER = TRUE,
         .DYNAMIC_PUNCH = TRUE,
@@ -5251,6 +5292,7 @@ const union {
         .WHIRLPOOL = TRUE,
         .CURSE = TRUE,
         .ZAP_CANNON = TRUE,
+        .DAZZLING_GLEAM = TRUE,
     } },
 
     [SPECIES_LANTURN] = { .learnset = {
@@ -5280,9 +5322,11 @@ const union {
         .WHIRLPOOL = TRUE,
         .CURSE = TRUE,
         .ZAP_CANNON = TRUE,
+        .DAZZLING_GLEAM = TRUE,
     } },
 
     [SPECIES_PICHU] = { .learnset = {
+        .PLAY_ROUGH = TRUE,
         .TOXIC = TRUE,
         .HIDDEN_POWER = TRUE,
         .LIGHT_SCREEN = TRUE,
@@ -5308,6 +5352,7 @@ const union {
     } },
 
     [SPECIES_CLEFFA] = { .learnset = {
+        .DAZZLING_GLEAM = TRUE,
         .WATER_PULSE = TRUE,
         .TOXIC = TRUE,
         .HIDDEN_POWER = TRUE,
@@ -5340,9 +5385,12 @@ const union {
         .CURSE = TRUE,
         .ZAP_CANNON = TRUE,
         .DETECT = TRUE,
+        .PLAY_ROUGH = TRUE,
     } },
 
     [SPECIES_IGGLYBUFF] = { .learnset = {
+        .DAZZLING_GLEAM = TRUE,
+        .PLAY_ROUGH = TRUE,
         .WATER_PULSE = TRUE,
         .TOXIC = TRUE,
         .HIDDEN_POWER = TRUE,
@@ -5377,6 +5425,7 @@ const union {
     } },
 
     [SPECIES_TOGEPI] = { .learnset = {
+        .DAZZLING_GLEAM = TRUE,
         .WATER_PULSE = TRUE,
         .TOXIC = TRUE,
         .HIDDEN_POWER = TRUE,
@@ -5406,9 +5455,11 @@ const union {
         .CURSE = TRUE,
         .ZAP_CANNON = TRUE,
         .DETECT = TRUE,
+        .PLAY_ROUGH = TRUE,
     } },
 
     [SPECIES_TOGETIC] = { .learnset = {
+        .DAZZLING_GLEAM = TRUE,
         .FOCUS_PUNCH = TRUE,
         .WATER_PULSE = TRUE,
         .TOXIC = TRUE,
@@ -5444,9 +5495,11 @@ const union {
         .CURSE = TRUE,
         .ZAP_CANNON = TRUE,
         .DETECT = TRUE,
+        .PLAY_ROUGH = TRUE,
     } },
 
     [SPECIES_NATU] = { .learnset = {
+        .DAZZLING_GLEAM = TRUE,
         .CALM_MIND = TRUE,
         .TOXIC = TRUE,
         .HIDDEN_POWER = TRUE,
@@ -5477,6 +5530,7 @@ const union {
     } },
 
     [SPECIES_XATU] = { .learnset = {
+        .DAZZLING_GLEAM = TRUE,
         .CALM_MIND = TRUE,
         .TOXIC = TRUE,
         .HIDDEN_POWER = TRUE,
@@ -5529,6 +5583,7 @@ const union {
         .HEADBUTT = TRUE,
         .CURSE = TRUE,
         .ZAP_CANNON = TRUE,
+        .DAZZLING_GLEAM = TRUE,
     } },
 
     [SPECIES_FLAAFFY] = { .learnset = {
@@ -5557,9 +5612,11 @@ const union {
         .HEADBUTT = TRUE,
         .CURSE = TRUE,
         .ZAP_CANNON = TRUE,
+        .DAZZLING_GLEAM = TRUE,
     } },
 
     [SPECIES_AMPHAROS] = { .learnset = {
+        .DAZZLING_GLEAM = TRUE,
         .FOCUS_PUNCH = TRUE,
         .TOXIC = TRUE,
         .HIDDEN_POWER = TRUE,
@@ -5590,6 +5647,7 @@ const union {
     } },
 
     [SPECIES_BELLOSSOM] = { .learnset = {
+        .DAZZLING_GLEAM = TRUE,
         .TOXIC = TRUE,
         .BULLET_SEED = TRUE,
         .HIDDEN_POWER = TRUE,
@@ -5611,9 +5669,11 @@ const union {
         .FLASH = TRUE,
         .CURSE = TRUE,
         .SWEET_SCENT = TRUE,
+        .PLAY_ROUGH = TRUE,
     } },
 
     [SPECIES_MARILL] = { .learnset = {
+        .PLAY_ROUGH = TRUE,
         .FOCUS_PUNCH = TRUE,
         .WATER_PULSE = TRUE,
         .TOXIC = TRUE,
@@ -5647,6 +5707,7 @@ const union {
     } },
 
     [SPECIES_AZUMARILL] = { .learnset = {
+        .PLAY_ROUGH = TRUE,
         .FOCUS_PUNCH = TRUE,
         .WATER_PULSE = TRUE,
         .TOXIC = TRUE,
@@ -5767,6 +5828,7 @@ const union {
         .HEADBUTT = TRUE,
         .CURSE = TRUE,
         .SWEET_SCENT = TRUE,
+        .DAZZLING_GLEAM = TRUE,
     } },
 
     [SPECIES_SKIPLOOM] = { .learnset = {
@@ -5789,6 +5851,7 @@ const union {
         .HEADBUTT = TRUE,
         .CURSE = TRUE,
         .SWEET_SCENT = TRUE,
+        .DAZZLING_GLEAM = TRUE,
     } },
 
     [SPECIES_JUMPLUFF] = { .learnset = {
@@ -5812,6 +5875,7 @@ const union {
         .HEADBUTT = TRUE,
         .CURSE = TRUE,
         .SWEET_SCENT = TRUE,
+        .DAZZLING_GLEAM = TRUE,
     } },
 
     [SPECIES_AIPOM] = { .learnset = {
@@ -5844,7 +5908,6 @@ const union {
         .CUT = TRUE,
         .STRENGTH = TRUE,
         .ROCK_SMASH = TRUE,
-        .ROCK_CLIMB = TRUE,
         .MUD_SLAP = TRUE,
         .FURY_CUTTER = TRUE,
         .DYNAMIC_PUNCH = TRUE,
@@ -5902,6 +5965,7 @@ const union {
         .FLASH = TRUE,
         .CURSE = TRUE,
         .SWEET_SCENT = TRUE,
+        .DAZZLING_GLEAM = TRUE,
     } },
 
     [SPECIES_YANMA] = { .learnset = {
@@ -6001,6 +6065,7 @@ const union {
     } },
 
     [SPECIES_ESPEON] = { .learnset = {
+        .DAZZLING_GLEAM = TRUE,
         .CALM_MIND = TRUE,
         .TOXIC = TRUE,
         .HIDDEN_POWER = TRUE,
@@ -6139,6 +6204,7 @@ const union {
     } },
 
     [SPECIES_MISDREAVUS] = { .learnset = {
+        .DAZZLING_GLEAM = TRUE,
         .CALM_MIND = TRUE,
         .TOXIC = TRUE,
         .HIDDEN_POWER = TRUE,
@@ -6177,6 +6243,7 @@ const union {
     } },
 
     [SPECIES_GIRAFARIG] = { .learnset = {
+        .DAZZLING_GLEAM = TRUE,
         .CALM_MIND = TRUE,
         .TOXIC = TRUE,
         .HIDDEN_POWER = TRUE,
@@ -6297,7 +6364,6 @@ const union {
         .THIEF = TRUE,
         .STRENGTH = TRUE,
         .ROCK_SMASH = TRUE,
-        .ROCK_CLIMB = TRUE,
         .ROCK_SLIDE = TRUE,
         .MUD_SLAP = TRUE,
         .HEADBUTT = TRUE,
@@ -6331,7 +6397,6 @@ const union {
         .CUT = TRUE,
         .STRENGTH = TRUE,
         .ROCK_SMASH = TRUE,
-        .ROCK_CLIMB = TRUE,
         .ROCK_SLIDE = TRUE,
         .FURY_CUTTER = TRUE,
         .HEADBUTT = TRUE,
@@ -6372,6 +6437,8 @@ const union {
     } },
 
     [SPECIES_SNUBBULL] = { .learnset = {
+        .DAZZLING_GLEAM = TRUE,
+        .PLAY_ROUGH = TRUE,
         .FOCUS_PUNCH = TRUE,
         .WATER_PULSE = TRUE,
         .ROAR = TRUE,
@@ -6414,6 +6481,8 @@ const union {
     } },
 
     [SPECIES_GRANBULL] = { .learnset = {
+        .DAZZLING_GLEAM = TRUE,
+        .PLAY_ROUGH = TRUE,
         .FOCUS_PUNCH = TRUE,
         .WATER_PULSE = TRUE,
         .ROAR = TRUE,
@@ -6566,7 +6635,6 @@ const union {
         .CUT = TRUE,
         .STRENGTH = TRUE,
         .ROCK_SMASH = TRUE,
-        .ROCK_CLIMB = TRUE,
         .ROCK_SLIDE = TRUE,
         .FURY_CUTTER = TRUE,
         .HEADBUTT = TRUE,
@@ -6616,6 +6684,7 @@ const union {
     } },
 
     [SPECIES_TEDDIURSA] = { .learnset = {
+        .PLAY_ROUGH = TRUE,
         .FOCUS_PUNCH = TRUE,
         .ROAR = TRUE,
         .TOXIC = TRUE,
@@ -6641,7 +6710,6 @@ const union {
         .CUT = TRUE,
         .STRENGTH = TRUE,
         .ROCK_SMASH = TRUE,
-        .ROCK_CLIMB = TRUE,
         .MUD_SLAP = TRUE,
         .FURY_CUTTER = TRUE,
         .DYNAMIC_PUNCH = TRUE,
@@ -6651,6 +6719,7 @@ const union {
     } },
 
     [SPECIES_URSARING] = { .learnset = {
+        .PLAY_ROUGH = TRUE,
         .FOCUS_PUNCH = TRUE,
         .ROAR = TRUE,
         .TOXIC = TRUE,
@@ -7099,6 +7168,7 @@ const union {
         .MUD_SLAP = TRUE,
         .HEADBUTT = TRUE,
         .CURSE = TRUE,
+        .PLAY_ROUGH = TRUE,
     } },
 
     [SPECIES_DONPHAN] = { .learnset = {
@@ -7125,6 +7195,7 @@ const union {
         .MUD_SLAP = TRUE,
         .HEADBUTT = TRUE,
         .CURSE = TRUE,
+        .PLAY_ROUGH = TRUE,
     } },
 
     [SPECIES_PORYGON2] = { .learnset = {
@@ -7370,7 +7441,6 @@ const union {
         .SURF = TRUE,
         .STRENGTH = TRUE,
         .ROCK_SMASH = TRUE,
-        .ROCK_CLIMB = TRUE,
         .ROCK_SLIDE = TRUE,
         .MUD_SLAP = TRUE,
         .DYNAMIC_PUNCH = TRUE,
@@ -7379,9 +7449,11 @@ const union {
         .CURSE = TRUE,
         .ZAP_CANNON = TRUE,
         .SWEET_SCENT = TRUE,
+        .PLAY_ROUGH = TRUE,
     } },
 
     [SPECIES_BLISSEY] = { .learnset = {
+        .DAZZLING_GLEAM = TRUE,
         .FOCUS_PUNCH = TRUE,
         .WATER_PULSE = TRUE,
         .CALM_MIND = TRUE,
@@ -7427,6 +7499,7 @@ const union {
         .HEADBUTT = TRUE,
         .CURSE = TRUE,
         .ZAP_CANNON = TRUE,
+        .ROCK_CLIMB = TRUE,
     } },
 
     [SPECIES_RAIKOU] = { .learnset = {
@@ -7735,6 +7808,7 @@ const union {
     } },
 
     [SPECIES_CELEBI] = { .learnset = {
+        .DAZZLING_GLEAM = TRUE,
         .WATER_PULSE = TRUE,
         .CALM_MIND = TRUE,
         .TOXIC = TRUE,
@@ -7870,7 +7944,6 @@ const union {
         .STRENGTH = TRUE,
         .FLASH = TRUE,
         .ROCK_SMASH = TRUE,
-        .ROCK_CLIMB = TRUE,
         .MUD_SLAP = TRUE,
         .FURY_CUTTER = TRUE,
         .DYNAMIC_PUNCH = TRUE,
@@ -7904,7 +7977,6 @@ const union {
         .STRENGTH = TRUE,
         .FLASH = TRUE,
         .ROCK_SMASH = TRUE,
-        .ROCK_CLIMB = TRUE,
         .MUD_SLAP = TRUE,
         .FURY_CUTTER = TRUE,
         .DYNAMIC_PUNCH = TRUE,
@@ -7999,7 +8071,6 @@ const union {
         .CUT = TRUE,
         .STRENGTH = TRUE,
         .ROCK_SMASH = TRUE,
-        .ROCK_CLIMB = TRUE,
         .ROCK_SLIDE = TRUE,
         .MUD_SLAP = TRUE,
         .FURY_CUTTER = TRUE,
@@ -8096,7 +8167,6 @@ const union {
         .WATERFALL = TRUE,
         .DIVE = TRUE,
         .WHIRLPOOL = TRUE,
-        .ROCK_CLIMB = TRUE,
         .ROCK_SLIDE = TRUE,
         .MUD_SLAP = TRUE,
         .DYNAMIC_PUNCH = TRUE,
@@ -8165,6 +8235,7 @@ const union {
         .SNATCH = TRUE,
         .ROCK_SMASH = TRUE,
         .MUD_SLAP = TRUE,
+        .PLAY_ROUGH = TRUE,
     } },
 
     [SPECIES_MIGHTYENA] = { .learnset = {
@@ -8192,6 +8263,7 @@ const union {
         .STRENGTH = TRUE,
         .ROCK_SMASH = TRUE,
         .MUD_SLAP = TRUE,
+        .PLAY_ROUGH = TRUE,
     } },
 
     [SPECIES_ZIGZAGOON] = { .learnset = {
@@ -8227,6 +8299,7 @@ const union {
     } },
 
     [SPECIES_LINOONE] = { .learnset = {
+        .PLAY_ROUGH = TRUE,
         .WATER_PULSE = TRUE,
         .ROAR = TRUE,
         .TOXIC = TRUE,
@@ -8255,7 +8328,6 @@ const union {
         .SURF = TRUE,
         .STRENGTH = TRUE,
         .ROCK_SMASH = TRUE,
-        .ROCK_CLIMB = TRUE,
         .MUD_SLAP = TRUE,
         .FURY_CUTTER = TRUE,
         .ICY_WIND = TRUE,
@@ -8415,6 +8487,7 @@ const union {
         .DYNAMIC_PUNCH = TRUE,
         .ICY_WIND = TRUE,
         .SWEET_SCENT = TRUE,
+        .ROCK_CLIMB = TRUE,
     } },
 
     [SPECIES_SEEDOT] = { .learnset = {
@@ -8663,7 +8736,6 @@ const union {
         .STRENGTH = TRUE,
         .FLASH = TRUE,
         .ROCK_SMASH = TRUE,
-        .ROCK_CLIMB = TRUE,
         .MUD_SLAP = TRUE,
         .FURY_CUTTER = TRUE,
         .DYNAMIC_PUNCH = TRUE,
@@ -8699,7 +8771,6 @@ const union {
         .STRENGTH = TRUE,
         .FLASH = TRUE,
         .ROCK_SMASH = TRUE,
-        .ROCK_CLIMB = TRUE,
         .ROCK_SLIDE = TRUE,
         .MUD_SLAP = TRUE,
         .DYNAMIC_PUNCH = TRUE,
@@ -8870,6 +8941,7 @@ const union {
     } },
 
     [SPECIES_SKITTY] = { .learnset = {
+        .PLAY_ROUGH = TRUE,
         .WATER_PULSE = TRUE,
         .CALM_MIND = TRUE,
         .TOXIC = TRUE,
@@ -8900,6 +8972,7 @@ const union {
     } },
 
     [SPECIES_DELCATTY] = { .learnset = {
+        .PLAY_ROUGH = TRUE,
         .WATER_PULSE = TRUE,
         .CALM_MIND = TRUE,
         .TOXIC = TRUE,
@@ -8968,7 +9041,6 @@ const union {
         .STRENGTH = TRUE,
         .FLASH = TRUE,
         .ROCK_SMASH = TRUE,
-        .ROCK_CLIMB = TRUE,
         .ROCK_SLIDE = TRUE,
         .MUD_SLAP = TRUE,
         .FURY_CUTTER = TRUE,
@@ -9002,6 +9074,7 @@ const union {
         .FLASH = TRUE,
         .ROCK_SLIDE = TRUE,
         .MUD_SLAP = TRUE,
+        .DAZZLING_GLEAM = TRUE,
     } },
 
     [SPECIES_CLAYDOL] = { .learnset = {
@@ -9033,6 +9106,7 @@ const union {
         .ROCK_SMASH = TRUE,
         .ROCK_SLIDE = TRUE,
         .MUD_SLAP = TRUE,
+        .DAZZLING_GLEAM = TRUE,
     } },
 
     [SPECIES_NOSEPASS] = { .learnset = {
@@ -9057,11 +9131,11 @@ const union {
         .ATTRACT = TRUE,
         .STRENGTH = TRUE,
         .ROCK_SMASH = TRUE,
-        .ROCK_CLIMB = TRUE,
         .ROCK_SLIDE = TRUE,
         .MUD_SLAP = TRUE,
         .DYNAMIC_PUNCH = TRUE,
         .ZAP_CANNON = TRUE,
+        .DAZZLING_GLEAM = TRUE,
     } },
 
     [SPECIES_TORKOAL] = { .learnset = {
@@ -9083,7 +9157,6 @@ const union {
         .OVERHEAT = TRUE,
         .STRENGTH = TRUE,
         .ROCK_SMASH = TRUE,
-        .ROCK_CLIMB = TRUE,
         .ROCK_SLIDE = TRUE,
         .MUD_SLAP = TRUE,
         .CURSE = TRUE,
@@ -9123,6 +9196,7 @@ const union {
         .FURY_CUTTER = TRUE,
         .DYNAMIC_PUNCH = TRUE,
         .DETECT = TRUE,
+        .DAZZLING_GLEAM = TRUE,
     } },
 
     [SPECIES_BARBOACH] = { .learnset = {
@@ -9500,6 +9574,7 @@ const union {
         .MUD_SLAP = TRUE,
         .DYNAMIC_PUNCH = TRUE,
         .DETECT = TRUE,
+        .ROCK_CLIMB = TRUE,
     } },
 
     [SPECIES_HARIYAMA] = { .learnset = {
@@ -9631,7 +9706,6 @@ const union {
         .OVERHEAT = TRUE,
         .STRENGTH = TRUE,
         .ROCK_SMASH = TRUE,
-        .ROCK_CLIMB = TRUE,
         .ROCK_SLIDE = TRUE,
         .MUD_SLAP = TRUE,
     } },
@@ -9915,6 +9989,7 @@ const union {
     } },
 
     [SPECIES_SPOINK] = { .learnset = {
+        .DAZZLING_GLEAM = TRUE,
         .CALM_MIND = TRUE,
         .TOXIC = TRUE,
         .HIDDEN_POWER = TRUE,
@@ -9944,6 +10019,7 @@ const union {
     } },
 
     [SPECIES_GRUMPIG] = { .learnset = {
+        .DAZZLING_GLEAM = TRUE,
         .FOCUS_PUNCH = TRUE,
         .CALM_MIND = TRUE,
         .TOXIC = TRUE,
@@ -9996,6 +10072,7 @@ const union {
         .FLASH = TRUE,
         .MUD_SLAP = TRUE,
         .DYNAMIC_PUNCH = TRUE,
+        .PLAY_ROUGH = TRUE,
     } },
 
     [SPECIES_MINUN] = { .learnset = {
@@ -10018,9 +10095,12 @@ const union {
         .FLASH = TRUE,
         .MUD_SLAP = TRUE,
         .DYNAMIC_PUNCH = TRUE,
+        .PLAY_ROUGH = TRUE,
     } },
 
     [SPECIES_MAWILE] = { .learnset = {
+        .DAZZLING_GLEAM = TRUE,
+        .PLAY_ROUGH = TRUE,
         .FOCUS_PUNCH = TRUE,
         .TOXIC = TRUE,
         .HIDDEN_POWER = TRUE,
@@ -10137,6 +10217,8 @@ const union {
         .STEEL_WING = TRUE,
         .FLY = TRUE,
         .MUD_SLAP = TRUE,
+        .DAZZLING_GLEAM = TRUE,
+        .PLAY_ROUGH = TRUE,
     } },
 
     [SPECIES_ALTARIA] = { .learnset = {
@@ -10169,6 +10251,8 @@ const union {
         .ROCK_SMASH = TRUE,
         .MUD_SLAP = TRUE,
         .DRAGON_BREATH = TRUE,
+        .DAZZLING_GLEAM = TRUE,
+        .PLAY_ROUGH = TRUE,
     } },
 
     [SPECIES_WYNAUT] = { .learnset = {
@@ -10240,6 +10324,7 @@ const union {
     } },
 
     [SPECIES_ROSELIA] = { .learnset = {
+        .DAZZLING_GLEAM = TRUE,
         .TOXIC = TRUE,
         .BULLET_SEED = TRUE,
         .HIDDEN_POWER = TRUE,
@@ -10299,6 +10384,7 @@ const union {
         .DYNAMIC_PUNCH = TRUE,
         .ICY_WIND = TRUE,
         .CURSE = TRUE,
+        .PLAY_ROUGH = TRUE,
     } },
 
     [SPECIES_VIGOROTH] = { .learnset = {
@@ -10341,6 +10427,7 @@ const union {
         .DYNAMIC_PUNCH = TRUE,
         .ICY_WIND = TRUE,
         .CURSE = TRUE,
+        .PLAY_ROUGH = TRUE,
     } },
 
     [SPECIES_SLAKING] = { .learnset = {
@@ -10384,6 +10471,7 @@ const union {
         .DYNAMIC_PUNCH = TRUE,
         .ICY_WIND = TRUE,
         .CURSE = TRUE,
+        .PLAY_ROUGH = TRUE,
     } },
 
     [SPECIES_GULPIN] = { .learnset = {
@@ -10653,6 +10741,7 @@ const union {
     } },
 
     [SPECIES_ABSOL] = { .learnset = {
+        .PLAY_ROUGH = TRUE,
         .WATER_PULSE = TRUE,
         .CALM_MIND = TRUE,
         .TOXIC = TRUE,
@@ -10688,7 +10777,6 @@ const union {
         .STRENGTH = TRUE,
         .FLASH = TRUE,
         .ROCK_SMASH = TRUE,
-        .ROCK_CLIMB = TRUE,
         .ROCK_SLIDE = TRUE,
         .MUD_SLAP = TRUE,
         .FURY_CUTTER = TRUE,
@@ -10723,6 +10811,7 @@ const union {
         .FLASH = TRUE,
         .ICY_WIND = TRUE,
         .CURSE = TRUE,
+        .DAZZLING_GLEAM = TRUE,
     } },
 
     [SPECIES_BANETTE] = { .learnset = {
@@ -10754,6 +10843,7 @@ const union {
         .MUD_SLAP = TRUE,
         .ICY_WIND = TRUE,
         .CURSE = TRUE,
+        .DAZZLING_GLEAM = TRUE,
     } },
 
     [SPECIES_SEVIPER] = { .learnset = {
@@ -10916,7 +11006,6 @@ const union {
         .CUT = TRUE,
         .STRENGTH = TRUE,
         .ROCK_SMASH = TRUE,
-        .ROCK_CLIMB = TRUE,
         .ROCK_SLIDE = TRUE,
         .MUD_SLAP = TRUE,
         .FURY_CUTTER = TRUE,
@@ -11001,6 +11090,7 @@ const union {
     } },
 
     [SPECIES_VOLBEAT] = { .learnset = {
+        .DAZZLING_GLEAM = TRUE,
         .FOCUS_PUNCH = TRUE,
         .WATER_PULSE = TRUE,
         .TOXIC = TRUE,
@@ -11028,9 +11118,11 @@ const union {
         .FLASH = TRUE,
         .MUD_SLAP = TRUE,
         .DYNAMIC_PUNCH = TRUE,
+        .PLAY_ROUGH = TRUE,
     } },
 
     [SPECIES_ILLUMISE] = { .learnset = {
+        .DAZZLING_GLEAM = TRUE,
         .FOCUS_PUNCH = TRUE,
         .WATER_PULSE = TRUE,
         .TOXIC = TRUE,
@@ -11059,6 +11151,7 @@ const union {
         .MUD_SLAP = TRUE,
         .DYNAMIC_PUNCH = TRUE,
         .SWEET_SCENT = TRUE,
+        .PLAY_ROUGH = TRUE,
     } },
 
     [SPECIES_LILEEP] = { .learnset = {
@@ -11157,13 +11250,13 @@ const union {
         .CUT = TRUE,
         .STRENGTH = TRUE,
         .ROCK_SMASH = TRUE,
-        .ROCK_CLIMB = TRUE,
         .ROCK_SLIDE = TRUE,
         .MUD_SLAP = TRUE,
         .FURY_CUTTER = TRUE,
     } },
 
     [SPECIES_RALTS] = { .learnset = {
+        .DAZZLING_GLEAM = TRUE,
         .CALM_MIND = TRUE,
         .TOXIC = TRUE,
         .HIDDEN_POWER = TRUE,
@@ -11195,6 +11288,7 @@ const union {
     } },
 
     [SPECIES_KIRLIA] = { .learnset = {
+        .DAZZLING_GLEAM = TRUE,
         .CALM_MIND = TRUE,
         .TOXIC = TRUE,
         .HIDDEN_POWER = TRUE,
@@ -11226,6 +11320,7 @@ const union {
     } },
 
     [SPECIES_GARDEVOIR] = { .learnset = {
+        .DAZZLING_GLEAM = TRUE,
         .CALM_MIND = TRUE,
         .TOXIC = TRUE,
         .HIDDEN_POWER = TRUE,
@@ -11345,7 +11440,6 @@ const union {
         .FLY = TRUE,
         .STRENGTH = TRUE,
         .ROCK_SMASH = TRUE,
-        .ROCK_CLIMB = TRUE,
         .ROCK_SLIDE = TRUE,
         .MUD_SLAP = TRUE,
         .FURY_CUTTER = TRUE,
@@ -11417,7 +11511,6 @@ const union {
         .STRENGTH = TRUE,
         .FLASH = TRUE,
         .ROCK_SMASH = TRUE,
-        .ROCK_CLIMB = TRUE,
         .ROCK_SLIDE = TRUE,
         .MUD_SLAP = TRUE,
         .FURY_CUTTER = TRUE,
@@ -11734,6 +11827,7 @@ const union {
     } },
 
     [SPECIES_JIRACHI] = { .learnset = {
+        .DAZZLING_GLEAM = TRUE,
         .WATER_PULSE = TRUE,
         .CALM_MIND = TRUE,
         .TOXIC = TRUE,
@@ -11763,6 +11857,7 @@ const union {
         .MUD_SLAP = TRUE,
         .DYNAMIC_PUNCH = TRUE,
         .ICY_WIND = TRUE,
+        .PLAY_ROUGH = TRUE,
     } },
 
     [SPECIES_DEOXYS] = { .learnset = {
@@ -11809,6 +11904,7 @@ const union {
     } },
 
     [SPECIES_CHIMECHO] = { .learnset = {
+        .DAZZLING_GLEAM = TRUE,
         .CALM_MIND = TRUE,
         .TOXIC = TRUE,
         .HIDDEN_POWER = TRUE,

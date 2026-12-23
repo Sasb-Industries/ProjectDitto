@@ -34,8 +34,8 @@ end
 
 -- Presses A for a while (never B, which would stop an evolution), screenshotting once mid-way,
 -- then backs out to the field.
-function kevoFinish(tag)
-    for i = 1, 60 do
+function kevoFinish(tag, presses) -- more presses when moves are learned on the way
+    for i = 1, presses or 60 do
         hold(KEY.A, 4); wait(40)
         if tag and i == 12 then shot(tag .. "_scene") end
     end

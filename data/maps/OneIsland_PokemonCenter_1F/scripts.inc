@@ -450,13 +450,19 @@ OneIsland_PokemonCenter_1F_Movement_BillExit:
 	walk_down
 	step_end
 
+@ Project Ditto: story thread
 OneIsland_PokemonCenter_1F_Text_DittoRocketBeat:
 	.string "CELIO: One more thing. My machine\n"
 	.string "picked up a TEAM ROCKET message.\p"
-	.string "They've been paying for TEAM AQUA\n"
-	.string "and TEAM MAGMA alike, in HOENN.\p"
-	.string "And now they're regrouping\n"
-	.string "in JOHTO!$"
+	.string "“Both machines delivered. One to TEAM\n"
+	.string "AQUA, one to TEAM MAGMA. Let them fight.\p"
+	.string "We will collect what is left of HOENN.”\p"
+	.string "And then: “All members, regroup in\n"
+	.string "JOHTO.”\p"
+	.string "The way to JOHTO starts at VIRIDIAN\n"
+	.string "CITY.\p"
+	.string "Take ROUTE 22 west, by the lower path,\n"
+	.string "to the big gate.$"
 
 OneIsland_PokemonCenter_1F_Text_DittoTakeHM07:
 	.string "Please take this, for all your help.\n"

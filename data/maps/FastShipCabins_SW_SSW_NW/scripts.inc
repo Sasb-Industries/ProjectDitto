@@ -1,3 +1,48 @@
+@ Project Ditto: Crystal's bed. It heals and, once the ship may arrive, announces the port. It does not
+@ touch the clock (not the game's own beds, which sleep until morning).
+FastShipCabins_SW_SSW_NW_FastShipBed::
+	lockall
+	msgbox FastShipCabins_Text_FastShipBedText1
+	closemessage
+	fadescreen FADE_TO_BLACK
+	playfanfare MUS_HEAL
+	special HealPlayerParty
+	waitfanfare
+	fadescreen FADE_FROM_BLACK
+	msgbox FastShipCabins_Text_FastShipBedText2
+	closemessage
+	goto_if_set FLAG_JOHTO_SHIP_HAS_ARRIVED, FastShipCabins_EventScript_BedDone
+	goto_if_set FLAG_JOHTO_SHIP_FOUND_GIRL, FastShipCabins_EventScript_Announce
+	goto_if_unset FLAG_JOHTO_SHIP_FIRST_TIME, FastShipCabins_EventScript_BedDone
+FastShipCabins_EventScript_Announce::
+	playse SE_DING_DONG
+	delay 30
+	setflag FLAG_JOHTO_SHIP_HAS_ARRIVED
+	goto_if_set FLAG_JOHTO_SHIP_DESTINATION_OLIVINE, FastShipCabins_EventScript_ArrivedOlivine
+	msgbox FastShipCabins_Text_FastShipArrivedVermilionText
+	releaseall
+	end
+
+FastShipCabins_EventScript_ArrivedOlivine::
+	msgbox FastShipCabins_Text_FastShipArrivedOlivineText
+FastShipCabins_EventScript_BedDone::
+	releaseall
+	end
+
+FastShipCabins_Text_FastShipBedText1:
+	.string "A comfy bed! Time to sleep…$"
+
+FastShipCabins_Text_FastShipBedText2:
+	.string "Ah, refreshed and restored!$"
+
+FastShipCabins_Text_FastShipArrivedOlivineText:
+	.string "FAST SHIP S.S.AQUA has arrived in\n"
+	.string "OLIVINE CITY.$"
+
+FastShipCabins_Text_FastShipArrivedVermilionText:
+	.string "FAST SHIP S.S.AQUA has arrived in\n"
+	.string "VERMILION CITY.$"
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for FastShipCabins_SW_SSW_NW, translated by tools/ditto/import_crystal_events.py.
 
@@ -22,11 +67,6 @@ FastShipCabins_SW_SSW_NW_TrainerBeautyCassie::
 FastShipCabins_SW_SSW_NW_TrainerGuitaristClyde::
 	trainerbattle_single TRAINER_JOHTO_GUITARIST_CLYDE, FastShipCabins_SW_SSW_NW_GuitaristClydeSeenText, FastShipCabins_SW_SSW_NW_GuitaristClydeBeatenText
 	msgbox FastShipCabins_SW_SSW_NW_GuitaristClydeAfterBattleText, MSGBOX_AUTOCLOSE
-	end
-
-@ Project Ditto placeholder: needs hand script (Crystal special: special FadeOutToBlack; Crystal FastShipBed)
-FastShipCabins_SW_SSW_NW_FastShipBed::
-	msgbox FastShipCabins_SW_SSW_NW_FastShipBedText1_Placeholder, MSGBOX_SIGN
 	end
 
 FastShipCabins_SW_SSW_NW_FastShipCabinsNorthwestCabinTrashcan::
@@ -77,7 +117,4 @@ FastShipCabins_SW_SSW_NW_GuitaristClydeBeatenText:
 FastShipCabins_SW_SSW_NW_GuitaristClydeAfterBattleText:
 	.string "Speaking of the RADIO STATION, what's\n"
 	.string "this week's lucky number?$"
-
-FastShipCabins_SW_SSW_NW_FastShipBedText1_Placeholder:
-	.string "A comfy bed! Time to sleep…$"
 @ END ditto:import_crystal_events

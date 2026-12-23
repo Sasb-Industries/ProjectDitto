@@ -273,9 +273,13 @@ Route119_WeatherInstitute_2F_Text_WeHaveToHurryToMtPyre:
 	.string "Ahahahaha!\n"
 	.string "TEAM MAGMA, just you wait!$"
 
+@ Project Ditto: story thread
 Route119_WeatherInstitute_2F_Text_ThanksPleaseTakePokemon:
 	.string "Thanks!\n"
 	.string "Thanks to you, we're safe!\p"
+	.string "We traced the storms to a machine. It\n"
+	.string "isn't AQUA's own work.\p"
+	.string "The parts are stamped SILPH CO.\p"
 	.string "It might be an odd way of thanking you,\n"
 	.string "but take this POKéMON.$"
 

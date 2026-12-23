@@ -21,10 +21,12 @@
 #include "sound.h"
 #include "sprite.h"
 #include "string_util.h"
+#include "strings.h"
 #include "task.h"
 #include "text.h"
 #include "window.h"
 #include "constants/abilities.h"
+#include "constants/battle.h"
 #include "constants/daycare.h"
 #include "constants/items.h"
 #include "constants/rgb.h"
@@ -136,10 +138,9 @@ static const u8 sText_NoEvolution[] = _("Does not evolve.");
 static const u8 sText_FirstStage[] = _("First stage");
 static const u8 sText_EvoLv[] = _("Lv ");
 static const u8 sText_EvoUse[] = _("Use ");
-static const u8 sText_EvoFriend[] = _("Level up with high friendship");
-// EVO_FRIENDSHIP_DAY and _NIGHT split the clock at noon (src/pokemon.c)
-static const u8 sText_EvoFriendDay[] = _("High friendship, noon to midnight");
-static const u8 sText_EvoFriendNight[] = _("High friendship, midnight to noon");
+// EVO_LEVEL_DAY and _NIGHT follow GetTimeOfDay (src/day_night.c)
+static const u8 sText_EvoByDay[] = _(", 4 AM to 6 PM");
+static const u8 sText_EvoByNight[] = _(", 6 PM to 4 AM");
 static const u8 sText_EvoAtkHigher[] = _(", ATTACK above DEFENSE");
 static const u8 sText_EvoAtkEqual[] = _(", ATTACK equal to DEFENSE");
 static const u8 sText_EvoAtkLower[] = _(", ATTACK below DEFENSE");
@@ -214,6 +215,21 @@ static u8 *AppendNumber(u8 *dest, u32 value)
 static void TypeIcon(u32 type, u32 x, u32 y)
 {
     BlitMenuInfoIcon(0, type + 1, x, y);
+}
+
+// Physical, special or status: a small box beside the type icon, lettered as on the summary screen.
+static void CategoryIcon(u32 category, u32 x, u32 y)
+{
+    static const u8 colors[] =
+    {
+        [MOVE_CATEGORY_PHYSICAL] = COL_RED,
+        [MOVE_CATEGORY_SPECIAL] = COL_NAVY,
+        [MOVE_CATEGORY_STATUS] = COL_GRAY,
+    };
+    const u8 *name = gMoveCategoryNames[category];
+
+    Rect(colors[category], x, y, 24, 12);
+    Print(FONT_SMALL, name, x + (24 - GetStringWidth(FONT_SMALL, name, 0)) / 2, y, COL_WHITE);
 }
 
 // ---- MOVES ----
@@ -340,7 +356,7 @@ static void DrawMoveRow(u32 index, u32 y)
     }
     Print(FONT_NARROW, gMoveNames[move], 40, y, COL_DARK);
     TypeIcon(gBattleMoves[move].type, 128, y);
-    // Space to the right of the type is for the move's category (physical/special split).
+    CategoryIcon(gBattleMoves[move].category, 164, y);
 }
 
 static void DrawMoveDetail(u16 move)
@@ -426,15 +442,6 @@ static void DescribeEvolution(u8 *str, u8 method, u16 param)
 {
     switch (method)
     {
-    case EVO_FRIENDSHIP:
-        StringCopy(str, sText_EvoFriend);
-        return;
-    case EVO_FRIENDSHIP_DAY:
-        StringCopy(str, sText_EvoFriendDay);
-        return;
-    case EVO_FRIENDSHIP_NIGHT:
-        StringCopy(str, sText_EvoFriendNight);
-        return;
     case EVO_ITEM:
         str = StringCopy(str, sText_EvoUse);
         StringCopy(str, GetItemName(param));
@@ -464,6 +471,12 @@ static void DescribeEvolution(u8 *str, u8 method, u16 param)
         break;
     case EVO_LEVEL_SHEDINJA:
         StringCopy(str, sText_EvoShedinja);
+        break;
+    case EVO_LEVEL_DAY:
+        StringCopy(str, sText_EvoByDay);
+        break;
+    case EVO_LEVEL_NIGHT:
+        StringCopy(str, sText_EvoByNight);
         break;
     }
 }

@@ -411,6 +411,28 @@ GoldenrodUnderground_Text_GoldenrodUndergroundYoungerHaircutBrotherOneHaircutADa
 	.string "I can do only one haircut a day.\p"
 	.string "Sorry, but I'm all done for today.$"
 
+@ Project Ditto: hand-written so the line fits this game.
+GoldenrodUnderground_TrainerPokemaniacDonald::
+	trainerbattle_single TRAINER_JOHTO_POKEMANIAC_DONALD, GoldenrodUnderground_PokemaniacDonaldSeenText, GoldenrodUnderground_PokemaniacDonaldBeatenText
+	msgbox GoldenrodUnderground_Text_DonaldTip, MSGBOX_AUTOCLOSE
+	end
+
+@ Project Ditto: NEW LINE for Sasha's review
+GoldenrodUnderground_Text_DonaldTip:
+	.string "Are you making a POKéDEX? Here's a hot\n"
+	.string "tip.\p"
+	.string "The HIKER on ROUTE 33, ANTHONY, is a\n"
+	.string "good guy.\p"
+	.string "He's seen all sorts of rare POKéMON.$"
+
+GoldenrodUnderground_PokemaniacDonaldSeenText:
+	.string "I think you have some rare POKéMON with\n"
+	.string "you.\p"
+	.string "Let me see them!$"
+
+GoldenrodUnderground_PokemaniacDonaldBeatenText:
+	.string "Gaah! I lost! That makes me mad!$"
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for GoldenrodUnderground, translated by tools/ditto/import_crystal_events.py.
 @ Crystal map callback not ported: MAPCALLBACK_NEWMAP, GoldenrodUndergroundResetSwitchesCallback
@@ -430,11 +452,6 @@ GoldenrodUnderground_TrainerSupernerdTeru::
 GoldenrodUnderground_TrainerPokemaniacIssac::
 	trainerbattle_single TRAINER_JOHTO_POKEMANIAC_ISSAC, GoldenrodUnderground_PokemaniacIssacSeenText, GoldenrodUnderground_PokemaniacIssacBeatenText
 	msgbox GoldenrodUnderground_PokemaniacIssacAfterBattleText, MSGBOX_AUTOCLOSE
-	end
-
-GoldenrodUnderground_TrainerPokemaniacDonald::
-	trainerbattle_single TRAINER_JOHTO_POKEMANIAC_DONALD, GoldenrodUnderground_PokemaniacDonaldSeenText, GoldenrodUnderground_PokemaniacDonaldBeatenText
-	msgbox GoldenrodUnderground_PokemaniacDonaldAfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
 GoldenrodUnderground_CoinCase::
@@ -479,22 +496,6 @@ GoldenrodUnderground_PokemaniacIssacBeatenText:
 GoldenrodUnderground_PokemaniacIssacAfterBattleText:
 	.string "Your POKéMON will like you more if you\n"
 	.string "give them haircuts.$"
-
-GoldenrodUnderground_PokemaniacDonaldSeenText:
-	.string "I think you have some rare POKéMON with\n"
-	.string "you.\p"
-	.string "Let me see them!$"
-
-GoldenrodUnderground_PokemaniacDonaldBeatenText:
-	.string "Gaah! I lost! That makes me mad!$"
-
-GoldenrodUnderground_PokemaniacDonaldAfterBattleText:
-	.string "Are you making a POKéDEX? Here's a hot\n"
-	.string "tip.\p"
-	.string "The HIKER on ROUTE 33, ANTHONY, is a\n"
-	.string "good guy.\p"
-	.string "He'll phone you if he sees any rare\n"
-	.string "POKéMON.$"
 
 GoldenrodUnderground_NoEntryText:
 	.string "NO ENTRY BEYOND THIS POINT$"

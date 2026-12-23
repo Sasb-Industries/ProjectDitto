@@ -595,9 +595,13 @@ ElmsLab_Movement_AfterChikorita:
 	step_end
 
 @ ---- new text (everything above marked NEW LINE) ----
+@ Project Ditto: story thread
 ElmsLab_Text_Greeting:
 	.string "ELM: {PLAYER}! So you're the trainer\n"
 	.string "who came all the way from KANTO!\p"
+	.string "PROF. OAK told me about you.\p"
+	.string "If TEAM ROCKET is in JOHTO, they're\n"
+	.string "keeping quiet about it.\p"
 	.string "I'm conducting new POKéMON research.\n"
 	.string "May I ask a favor of you?$"
 
@@ -625,6 +629,7 @@ ElmsLab_Text_OfficerName:
 	.string "{PLAYER} told him what the boy had\n"
 	.string "said: his name was SILVER.$"
 
+@ Project Ditto: story thread
 ElmsLab_Text_AfterTheft5:
 	.string "ELM: What?!?\p"
 	.string "PROF.OAK was there, and he praised\n"
@@ -633,9 +638,9 @@ ElmsLab_Text_AfterTheft5:
 	.string "incredible!\p"
 	.string "He is superb at seeing the potential of\n"
 	.string "people as trainers.\p"
-	.string "Wow, {PLAYER}. You may have what it\n"
-	.string "takes to become the CHAMPION here\l"
-	.string "too.\p"
+	.string "All those BADGES already…\p"
+	.string "You may have what it takes to become\n"
+	.string "the CHAMPION here too.\p"
 	.string "You should take the POKéMON GYM\n"
 	.string "challenge.\p"
 	.string "The closest GYM would be the one in\n"
@@ -745,9 +750,10 @@ ElmsLab_Text_AfterTheft4:
 	.string "But… Is it a POKéMON EGG?\p"
 	.string "If it is, it is a great discovery!$"
 
+@ Project Ditto: NEW LINE for Sasha's review
 ElmsLab_Text_StudyingEgg:
-	.string "ELM: Don't give up! I'll call if I learn\n"
-	.string "anything about that EGG!$"
+	.string "ELM: Don't give up! Drop by again once\n"
+	.string "you've earned a GYM BADGE.$"
 
 ElmsLab_Text_AideHasEgg:
 	.string "ELM: {PLAYER}? Didn't you meet my\n"

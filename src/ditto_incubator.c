@@ -14,6 +14,7 @@
 // has room; until then it waits here.
 
 static bool8 sEggSentToIncubator;
+static EWRAM_DATA bool8 sEggSentToPC = FALSE;
 
 static bool8 IsSlotFull(u32 slot)
 {
@@ -60,11 +61,14 @@ static u8 MoveEggToParty(u32 slot)
     return partyId;
 }
 
-// The shared way to hand the player an egg: the party, or else the incubator.
-// MON_CANT_GIVE if both are full (the caller may still send it to the PC).
+// The shared way to hand the player an egg: the party, else the incubator, else the PC.
+// MON_CANT_GIVE only if all three are full.
 u8 DittoGiveEggMon(struct Pokemon *egg)
 {
+    u8 given;
+
     sEggSentToIncubator = FALSE;
+    sEggSentToPC = FALSE;
     if (CalculatePlayerPartyCount() < PARTY_SIZE)
     {
         gPlayerParty[gPlayerPartyCount] = *egg;
@@ -76,7 +80,9 @@ u8 DittoGiveEggMon(struct Pokemon *egg)
         sEggSentToIncubator = TRUE;
         return MON_GIVEN_TO_INCUBATOR;
     }
-    return MON_CANT_GIVE;
+    given = GiveMonToPlayer(egg);
+    sEggSentToPC = (given == MON_GIVEN_TO_PC);
+    return given;
 }
 
 // Called once per egg cycle, as for the eggs in the party.
@@ -152,7 +158,8 @@ u16 DittoIncubatorAnyReady(void)
 
 u16 DittoHasRoomForEgg(void)
 {
-    return CalculatePlayerPartyCount() < PARTY_SIZE || CountEggs() < DITTO_INCUBATOR_SIZE;
+    return CalculatePlayerPartyCount() < PARTY_SIZE || CountEggs() < DITTO_INCUBATOR_SIZE
+        || CheckFreePokemonStorageSpace();
 }
 
 u16 DittoEggWentToIncubator(void)
@@ -160,6 +167,14 @@ u16 DittoEggWentToIncubator(void)
     bool8 sent = sEggSentToIncubator;
 
     sEggSentToIncubator = FALSE;
+    return sent;
+}
+
+u16 DittoEggWentToPC(void)
+{
+    bool8 sent = sEggSentToPC;
+
+    sEggSentToPC = FALSE;
     return sent;
 }
 
@@ -236,5 +251,8 @@ u16 DittoIncubatorTakeOut(void)
 // Where the tests find these in SaveBlock1, so that appending to the struct moves nothing by hand.
 const u32 gDittoTestRoute5StepsOffset = offsetof(struct SaveBlock1, route5Daycare.steps);
 const u32 gDittoTestIncubatorOffset = offsetof(struct SaveBlock1, incubator);
+const u32 gDittoTestDaycareOffset = offsetof(struct SaveBlock1, daycare);
+const u32 gDittoTestTowerOffset = offsetof(struct SaveBlock1, dittoTower);
+const u32 gDittoTestBerryTreesOffset = offsetof(struct SaveBlock1, berryTrees);
 const u32 gDittoTestStepCounterOffset = offsetof(struct SaveBlock1, daycare.stepCounter);
 #endif

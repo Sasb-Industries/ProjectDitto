@@ -403,8 +403,84 @@
 // ---- Story pieces of 2026-12-22 (flags 524-) ----
 #define FLAG_DITTO_BEAT_RIVAL_VICTORY_ROAD       JOHTO_STORY_FLAG(524) // the Hoenn rival's last battle
 
+// ---- Trainer Tower (flags 525-539): each challenge's prize is given once, as in FireRed ----
+#define FLAG_DITTO_TOWER_PRIZE_SINGLE            JOHTO_STORY_FLAG(525)
+#define FLAG_DITTO_TOWER_PRIZE_DOUBLE            JOHTO_STORY_FLAG(526)
+#define FLAG_DITTO_TOWER_PRIZE_KNOCKOUT          JOHTO_STORY_FLAG(527)
+#define FLAG_DITTO_TOWER_PRIZE_MIXED             JOHTO_STORY_FLAG(528)
+
 // ---- Postgame: Mt. Silver and Red (flags 425-440; none used) ----
 // Sasha's answers of 2026-12-21 use 426 of this range (the Kanto story block is full).
 #define FLAG_DITTO_SECOND_FOSSIL        JOHTO_STORY_FLAG(426) // Pewter's scientist gave the other Mt. Moon fossil
+
+// ---- The Fast Ship S.S. AQUA (flags 590-604, var 86); src Crystal maps/FastShip*.asm ----
+#define FLAG_JOHTO_SHIP_FIRST_TIME               JOHTO_STORY_FLAG(590) // the first voyage is over
+#define FLAG_JOHTO_SHIP_HAS_ARRIVED              JOHTO_STORY_FLAG(591)
+#define FLAG_JOHTO_SHIP_DESTINATION_OLIVINE      JOHTO_STORY_FLAG(592)
+#define FLAG_JOHTO_SHIP_FOUND_GIRL               JOHTO_STORY_FLAG(593)
+#define FLAG_JOHTO_SHIP_LAZY_SAILOR              JOHTO_STORY_FLAG(594) // SAILOR STANLY is beaten
+#define FLAG_JOHTO_SHIP_INFORMED_LAZY_SAILOR     JOHTO_STORY_FLAG(595)
+#define FLAG_JOHTO_SHIP_GOT_METAL_COAT           JOHTO_STORY_FLAG(596)
+// 1: just boarded; 2: the grandfather will run into the player; 3, 4: leaving the ship at Olivine, Vermilion
+#define VAR_JOHTO_SHIP_SCENE                     JOHTO_STORY_VAR(86)
+// ---- Jirachi's seven wishes (flags 540-579, src/ditto_wishes.c) ----
+#define FLAG_JOHTO_WISH_STARTED            JOHTO_STORY_FLAG(540)
+#define FLAG_JOHTO_WISH_TREE_ASKED         JOHTO_STORY_FLAG(541)
+#define FLAG_JOHTO_WISH_DONE_TREE          JOHTO_STORY_FLAG(542)
+#define FLAG_JOHTO_WISH_LETTER_CARRIED     JOHTO_STORY_FLAG(543)
+#define FLAG_JOHTO_WISH_LETTER_ANSWERED    JOHTO_STORY_FLAG(544)
+#define FLAG_JOHTO_WISH_DONE_LETTER        JOHTO_STORY_FLAG(545)
+#define FLAG_JOHTO_WISH_FLOWERS_ASKED      JOHTO_STORY_FLAG(546)
+#define FLAG_JOHTO_WISH_DONE_FLOWERS       JOHTO_STORY_FLAG(547)
+#define FLAG_JOHTO_WISH_DONE_BATTLE        JOHTO_STORY_FLAG(548)
+#define FLAG_JOHTO_WISH_BELL_ASKED         JOHTO_STORY_FLAG(549)
+#define FLAG_JOHTO_WISH_BELL_FOUND         JOHTO_STORY_FLAG(550)
+#define FLAG_JOHTO_WISH_DONE_BELL          JOHTO_STORY_FLAG(551)
+#define FLAG_JOHTO_WISH_DONE_SONG          JOHTO_STORY_FLAG(552)
+#define FLAG_JOHTO_WISH_CHART_ASKED        JOHTO_STORY_FLAG(553)
+#define FLAG_JOHTO_WISH_CHART_KANTO        JOHTO_STORY_FLAG(554)
+#define FLAG_JOHTO_WISH_CHART_JOHTO        JOHTO_STORY_FLAG(555)
+#define FLAG_JOHTO_WISH_DONE_SKIES         JOHTO_STORY_FLAG(556)
+#define FLAG_JOHTO_WISH_CAUGHT_JIRACHI     JOHTO_STORY_FLAG(557)
+#define FLAG_JOHTO_WISH_HIDE_TREE          JOHTO_STORY_FLAG(558)
+#define FLAG_JOHTO_WISH_HIDE_BELL          JOHTO_STORY_FLAG(559)
+#define FLAG_JOHTO_WISH_HIDE_JIRACHI       JOHTO_STORY_FLAG(560)
+
+// ---- Johto's BATTLE TOWER, leading to Emerald's (flags 605-614) ----
+#define FLAG_JOHTO_TOWER_RODE                    JOHTO_STORY_FLAG(605) // rode to the Frontier once: the way back is there
+// The elevator ride's state, kept in VAR_0x800B (not saved) across its warps. Below 0x4000, or a
+// frame script table would read the value as a var.
+#define DITTO_TOWER_GOING_UP                     0x3C01
+#define DITTO_TOWER_GOING_DOWN                   0x3C02
+#define DITTO_TOWER_ARRIVED_DOWN                 0x3C03
+#define DITTO_TOWER_ARRIVED_UP                   0x3C04
+
+
+// ---- The thread between the regions, "said once" (flags 493-499; docs/ditto/story_thread.md) ----
+#define FLAG_DITTO_SAID_OAK_PHONE                JOHTO_STORY_FLAG(493) // NORMAN's phone call, in OAK's lab after Indigo
+#define FLAG_DITTO_SAID_OAK_SILVER               JOHTO_STORY_FLAG(494) // OAK on MT. SILVER, after HOENN's league
+#define FLAG_DITTO_SAID_RAILWAY                  JOHTO_STORY_FLAG(495) // an attendant announced the line
+#define FLAG_DITTO_SAID_NORMAN_HOME              JOHTO_STORY_FLAG(496) // NORMAN's welcome home
+
+// Kanto's Safari Zone (slots 471-480): set on the way out, read and cleared by the entrance's scene.
+#define FLAG_KANTO_SAFARI_GAME_OVER              JOHTO_STORY_FLAG(471)
+#define FLAG_KANTO_SAFARI_OUT_OF_BALLS           JOHTO_STORY_FLAG(472)
+
+// ---- Mew and Moonlight (flags 452-470) ----
+#define FLAG_DITTO_MEW_SEEN_KANTO                JOHTO_STORY_FLAG(452) // by the truck at Vermilion's harbor
+#define FLAG_DITTO_MEW_SEEN_JOHTO                JOHTO_STORY_FLAG(453) // Lake of Rage
+#define FLAG_DITTO_MEW_SEEN_HOENN                JOHTO_STORY_FLAG(454) // Mt. Pyre's summit
+#define FLAG_DITTO_MIRAGE_SOLID                  JOHTO_STORY_FLAG(455) // MOONLIGHT made MIRAGE ISLAND solid
+#define FLAG_DITTO_HIDE_MEW_GLIMPSE              JOHTO_STORY_FLAG(456) // the glimpse's Mew; set except while it shows
+#define FLAG_DITTO_HIDE_FARAWAY_SHIP             JOHTO_STORY_FLAG(457) // no ship or sailor at FARAWAY ISLAND
+#define FLAG_DITTO_TUTOR_MOONLIGHT               JOHTO_STORY_FLAG(458) // lesson count, low bit
+#define FLAG_DITTO_TUTOR2_MOONLIGHT              JOHTO_STORY_FLAG(459) // lesson count, high bit
+#define FLAG_DITTO_MOON_SECRET_KANTO             JOHTO_STORY_FLAG(460) // Mt. Moon
+#define FLAG_DITTO_MOON_SECRET_JOHTO             JOHTO_STORY_FLAG(461) // Ilex Forest
+#define FLAG_DITTO_MOON_SECRET_HOENN             JOHTO_STORY_FLAG(462) // Petalburg Woods
+
+// ---- Route 12 Fishing House: FireRed's MAGIKARP size record ----
+#define FLAG_KANTO_STORY_MAGIKARP_RECORD         JOHTO_STORY_FLAG(473) // the first MAGIKARP has been measured
+#define VAR_KANTO_MAGIKARP_SIZE_RECORD           JOHTO_STORY_VAR(89)   // FireRed's size hash; 0 is the default size
 
 #endif // GUARD_CONSTANTS_DITTO_JOHTO_STORY_H

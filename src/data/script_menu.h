@@ -934,6 +934,13 @@ static const struct MenuAction MultichoiceList_DittoMushrooms[] = {{sText_DittoT
 
 static const struct MenuAction MultichoiceList_DittoSea4567[] = {{sText_DittoSeaFour}, {sText_DittoSeaFive}, {sText_DittoSeaSix}, {sText_DittoSeaSeven}, {sText_DittoSeaBack}, {gText_Exit}};
 
+// Project Ditto: Trainer Tower's challenges
+static const u8 sText_DittoTowerSingle[] = _("SINGLE");
+static const u8 sText_DittoTowerDouble[] = _("DOUBLE");
+static const u8 sText_DittoTowerKnockout[] = _("KNOCKOUT");
+static const u8 sText_DittoTowerMixed[] = _("MIXED");
+static const struct MenuAction MultichoiceList_DittoTowerMode[] = {{sText_DittoTowerSingle}, {sText_DittoTowerDouble}, {sText_DittoTowerKnockout}, {sText_DittoTowerMixed}, {gText_Exit}};
+
 // Project Ditto: the egg incubator
 static const u8 sText_DittoEgg1[] = _("EGG 1");
 static const u8 sText_DittoEgg2[] = _("EGG 2");
@@ -1095,6 +1102,7 @@ static const struct MultichoiceListStruct sMultichoiceLists[] =
     [MULTI_DITTO_SEA_ALL_MORE] = MULTICHOICE(MultichoiceList_DittoSeaAllMore),
     [MULTI_DITTO_SEA_4567] = MULTICHOICE(MultichoiceList_DittoSea4567),
     [MULTI_DITTO_MUSHROOMS] = MULTICHOICE(MultichoiceList_DittoMushrooms),
+    [MULTI_DITTO_TOWER_MODE] = MULTICHOICE(MultichoiceList_DittoTowerMode),
     [MULTI_DITTO_INCUBATOR] = MULTICHOICE(MultichoiceList_DittoIncubator),
     [MULTI_DITTO_INCUBATOR_1] = MULTICHOICE(MultichoiceList_DittoIncubator1),
     [MULTI_DITTO_INCUBATOR_2] = MULTICHOICE(MultichoiceList_DittoIncubator2),

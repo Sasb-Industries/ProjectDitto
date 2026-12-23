@@ -252,6 +252,9 @@ def setup(L, centers, parties, names=("ANN", "BOB")):
     pokedex = C("FLAG_SYS_POKEDEX_GET")
     for p, name in enumerate(names):
         L.set_name(p, name, 0x1000 + p * 0x111)
+        # MID text (new games start on FAST): the key presses here are timed for it
+        options = L.u(p, L.sym["gSaveBlock2Ptr"]) + 0x14
+        L.write(p, options, bytes([L.u(p, options, 1) & ~7 | 1]))
         L.cmd(p, "SET_FLAG", pokedex)
         for mon in parties[p]:
             L.cmd(p, "GIVE_MON", *mon)
@@ -355,18 +358,15 @@ def finish(L):
     sys.exit(1 if L.failures else 0)
 
 
-def choose_colosseum(L, tag, level50=True, double=False, players=(0, 1)):
-    """From the first menu: COLOSSEUM, the battle mode, the level rule."""
+def choose_colosseum(L, tag, double=False, players=(0, 1)):
+    """From the first menu: COLOSSEUM and the battle mode. The save question follows."""
     L.press("A", players=players, gap=400)
     L.press("DOWN", players=players, gap=30)
     L.press("A", players=players, gap=200)
     if double:
         L.press("DOWN", players=players, gap=30)
     L.press("A", players=players, gap=200)
-    L.shot(f"{tag}_level")
-    if not level50:
-        L.press("DOWN", players=players, gap=30)
-    L.press("A", players=players, gap=100)
+    L.shot(f"{tag}_mode")
 
 
 def enter_battle(L, tag):
