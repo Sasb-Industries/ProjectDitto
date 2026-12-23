@@ -39,7 +39,7 @@ BLAST BURN, HYDRO CANNON, FRENZY PLANT
 | PSYCH UP | level-up (11 species); repeatable tutor (Battle Frontier (BP)); egg move (16 species) | 0 | leave | Frontier tutor repeats it |
 | SNORE | level-up (10 species); repeatable tutor (Battle Frontier (BP)); egg move (7 species) | 0 | leave | Frontier tutor repeats it |
 | ENDURE | level-up (12 species); repeatable tutor (Battle Frontier (BP)); egg move (6 species) | 0 | leave | Frontier tutor repeats it |
-| ICE PUNCH | level-up (3 species); repeatable tutor (Battle Frontier (BP)); egg move (5 species) | 0 | leave | Frontier tutor repeats it |
+| ICE PUNCH | level-up (4 species); repeatable tutor (Battle Frontier (BP)); egg move (5 species) | 0 | leave | Frontier tutor repeats it |
 | SWAGGER | level-up (10 species); limited tutor (SlateportCity_PokemonFanClub); egg move (6 species) | 0 | leave | the Slateport tutor teaches it three times |
 | SLEEP TALK | level-up (3 species); limited tutor (FortreeCity_House2); egg move (10 species) | 0 | leave | the Fortree tutor teaches it three times |
 | SWIFT | level-up (22 species); repeatable tutor (Battle Frontier (BP)); egg move (2 species) | 0 | leave | Frontier tutor repeats it |
