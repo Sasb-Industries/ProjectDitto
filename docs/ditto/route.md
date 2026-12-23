@@ -99,7 +99,7 @@ Rule: where the original games had a real in-game way to earn one, keep it. Tick
 | Moltres | Mt. Ember, as in FireRed | 2 (Sevii 1–3) |
 | Articuno | Seafoam Islands, on an ice ledge visible on the first visit and reached with Rock Climb | 4 |
 | Mewtwo | Cerulean Cave, after Indigo and Celio's Ruby and Sapphire, as in FireRed (decided 2026-12-22) | 4 |
-| Raikou, Entei | Burned Tower, where they flee. They do not roam (decided 2026-12-20): after Suicune, Raikou stands deep in Mt. Mortar and Entei in the Burned Tower's basement (decided 2026-12-21) | 3 |
+| Raikou, Entei | They flee the Burned Tower and do not roam. Raikou is then on Navel Rock's summit and Entei at its bottom, by the Sevii ferry after Indigo and Suicune, before the return to Hoenn (decided 2026-12-22) | 4 |
 | Suicune | Crystal's chase, ending at the Tin Tower | 3 |
 | Lugia | Whirl Islands with the Silver Wing | 3 |
 | Ho-Oh | Tin Tower with the Rainbow Wing | 3 |
@@ -115,7 +115,7 @@ Rule: where the original games had a real in-game way to earn one, keep it. Tick
 - Both wings are handed out inside Johto.
 - FireRed's roaming beast in Kanto is dropped.
 - Jirachi must not be missable or obscure: a key item lists the seven wishes with a hint for each, a quest-giver introduces it early in Hoenn, and no wish expires.
-- Navel Rock stays on the map, reserved. Decide its occupant when the 386 checker shows which species need a home; otherwise it is a candidate for a post-game challenge.
+- Navel Rock: Raikou and Entei (see the table).
 - Mew depends on Moonlight (both confirmed 2026-12-22).
 
 ## Level cap

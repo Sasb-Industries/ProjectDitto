@@ -40,7 +40,7 @@ Questions 29-88 are answered or tabled; the answers are in design.md. Read as ag
 
 **Bring up again BEFORE Sasha starts the real playthrough:**
 
-79. Navel Rock: who or what is there. Sasha will say when ready to discuss it.
+**79 answered 2026-12-22:** Raikou and Entei, caught there before the return to Hoenn (design.md, row "Navel Rock").
 
 **Tabled, no hurry:** 76, the game's name at 1.0 (none yet).
 
