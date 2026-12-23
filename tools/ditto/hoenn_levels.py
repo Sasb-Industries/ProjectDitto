@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Levels for late Hoenn (leg 5, the return: badges 6-8, the weather crisis and the league).
 
-Writes src/data/trainer_parties.h, the Hoenn entries of src/data/wild_encounters.json and
+Writes src/data/trainer_parties.h (the boss teams in TEAMS are written whole, with their party
+macros in src/data/trainers.h), the Hoenn entries of src/data/wild_encounters.json and
 Steven's partner team in src/battle_tower.c. The levels are FIRST DRAFTS for Sasha: tune
 STAGES and BOSSES here and re-run (a second run changes nothing).
 
@@ -217,6 +218,8 @@ def parse_mon(text):
 def write_mon(text, mon):
     text = re.sub(r"(\.lvl\s*=\s*)\d+", lambda m: m[1] + str(mon["lvl"]), text)
     text = re.sub(r"(\.species\s*=\s*)SPECIES_\w+", lambda m: m[1] + mon["species"], text)
+    if mon.get("item"):
+        text = re.sub(r"(\.heldItem\s*=\s*)ITEM_\w+", lambda m: m[1] + "ITEM_" + mon["item"], text)
     if mon["moves"] is not None:
         text = re.sub(r"(\.moves\s*=\s*\{).*?(\})", lambda m: m[1] + ", ".join(mon["moves"]) + m[2], text)
     return text
@@ -306,6 +309,200 @@ def plan_parties(dex, snapshot, current):
                                                      boss, floor_of(late[base]), where.get(base)), base)
         tops[v] = top
     return result, tops, late
+
+
+# ------------------------------------------------------------------ hand teams
+
+# The Legacy boss teams (docs/ditto/legacy_build.md, Part 7). Each replaces the raised Emerald team:
+# (species, levels below the strongest, held item or None, moves). The ace comes last. The strongest
+# is at the top level in TEAM_TOPS (or BOSSES), which keeps the level cap where it was. Rematch
+# teams of the gym leaders are unused and stay as computed.
+def _mon(species, below, moves, item=None):
+    return (species, below, item, moves.split())
+
+
+_MAXIE_HOUNDOOM = "FLAMETHROWER CRUNCH SLUDGE_BOMB WILL_O_WISP"
+_MAXIE_SHIFTRY = "FAINT_ATTACK BRICK_BREAK GIGA_DRAIN EXTRASENSORY"
+_MAXIE_CAMERUPT = "ERUPTION EARTHQUAKE ROCK_SLIDE BODY_SLAM"
+_TABITHA_CROBAT = "AERIAL_ACE POISON_FANG STEEL_WING CONFUSE_RAY"
+_TABITHA_AGGRON = "IRON_TAIL ROCK_SLIDE EARTHQUAKE BRICK_BREAK"
+_TABITHA_ZANGOOSE = "SWORDS_DANCE CRUSH_CLAW BRICK_BREAK ROCK_SLIDE"
+_SHELLY_SEVIPER = "SLUDGE_BOMB CRUNCH EARTHQUAKE FLAMETHROWER"
+_SHELLY_GOREBYSS = "SURF ICE_BEAM PSYCHIC AMNESIA"
+_MIGHTYENA = "CRUNCH IRON_TAIL DOUBLE_EDGE TAUNT"
+
+_WALLY_DELCATTY = "BODY_SLAM SHADOW_BALL THUNDERBOLT SING"
+_WALLY_AZUMARILL = "WATERFALL PLAY_ROUGH BRICK_BREAK ICE_PUNCH"
+_WALLY_ALTARIA = "DRAGON_DANCE DRAGON_CLAW AERIAL_ACE EARTHQUAKE"
+_WALLY_GARDEVOIR = "PSYCHIC MOONBLAST THUNDERBOLT CALM_MIND"
+
+
+def _wally(first, fifth):
+    """Wally's second team; the later ones swap the first and fifth places."""
+    return [first,
+            _mon("DELCATTY", 1, _WALLY_DELCATTY),
+            _mon("AZUMARILL", 1, _WALLY_AZUMARILL, "MYSTIC_WATER"),
+            _mon("ALTARIA", 1, _WALLY_ALTARIA, "SHARP_BEAK"),
+            fifth,
+            _mon("GARDEVOIR", 0, _WALLY_GARDEVOIR, "LEFTOVERS")]
+
+
+_WALLY_2 = _wally(_mon("MAWILE", 2, "PLAY_ROUGH CRUNCH BRICK_BREAK ROCK_SLIDE", "QUICK_CLAW"),
+                  _mon("MINUN", 2, "THUNDERBOLT SWIFT THUNDER_WAVE ENCORE"))
+_WALLY_4 = _wally(_mon("SWELLOW", 2, "AERIAL_ACE FACADE STEEL_WING QUICK_ATTACK", "QUICK_CLAW"),
+                  _mon("MEGANIUM", 2, "GIGA_DRAIN EARTHQUAKE BODY_SLAM LIGHT_SCREEN"))
+
+TEAMS = {
+    "WINONA_1": [
+        _mon("SWELLOW", 2, "AERIAL_ACE FACADE STEEL_WING QUICK_ATTACK"),
+        _mon("TROPIUS", 2, "SUNNY_DAY SOLAR_BEAM EARTHQUAKE AERIAL_ACE"),
+        _mon("PELIPPER", 2, "SURF ICE_BEAM SHOCK_WAVE AERIAL_ACE"),
+        _mon("SKARMORY", 1, "DRILL_PECK STEEL_WING ROCK_SLIDE SPIKES", "QUICK_CLAW"),
+        _mon("ALTARIA", 0, "DRAGON_DANCE DRAGON_CLAW AERIAL_ACE EARTHQUAKE", "LUM_BERRY"),
+    ],
+    "TATE_AND_LIZA_1": [
+        _mon("MEDICHAM", 2, "FAKE_OUT HI_JUMP_KICK ROCK_SLIDE ICE_PUNCH"),
+        _mon("CHIMECHO", 2, "PSYCHIC DAZZLING_GLEAM SHOCK_WAVE REFLECT"),
+        _mon("CLAYDOL", 1, "EARTHQUAKE PSYCHIC ICE_BEAM LIGHT_SCREEN"),
+        _mon("XATU", 1, "PSYCHIC GIGA_DRAIN SHADOW_BALL CALM_MIND"),
+        _mon("LUNATONE", 0, "PSYCHIC ICE_BEAM SHADOW_BALL CALM_MIND", "SITRUS_BERRY"),
+        _mon("SOLROCK", 0, "ROCK_SLIDE EARTHQUAKE FLAMETHROWER SUNNY_DAY", "SITRUS_BERRY"),
+    ],
+    "JUAN_1": [
+        _mon("LUVDISC", 4, "RAIN_DANCE SURF ICE_BEAM SWEET_KISS"),
+        _mon("WHISCASH", 4, "WATERFALL EARTHQUAKE ROCK_SLIDE AMNESIA"),
+        _mon("WALREIN", 3, "SURF ICE_BEAM BODY_SLAM ENCORE"),
+        _mon("CRAWDAUNT", 3, "CRABHAMMER BRICK_BREAK BODY_SLAM TAUNT", "MYSTIC_WATER"),
+        _mon("KINGDRA", 0, "SURF ICE_BEAM DRAGON_BREATH REST", "CHESTO_BERRY"),
+    ],
+    "SIDNEY": [
+        _mon("MIGHTYENA", 3, "CRUNCH DOUBLE_EDGE IRON_TAIL ROAR", "QUICK_CLAW"),
+        _mon("MURKROW", 3, "DRILL_PECK FAINT_ATTACK STEEL_WING THUNDER_WAVE"),
+        _mon("SHIFTRY", 1, "FAINT_ATTACK BRICK_BREAK GIGA_DRAIN EXTRASENSORY"),
+        _mon("CRAWDAUNT", 1, "CRABHAMMER BRICK_BREAK BODY_SLAM SWORDS_DANCE", "SCOPE_LENS"),
+        _mon("ABSOL", 0, "SWORDS_DANCE FAINT_ATTACK AERIAL_ACE ROCK_SLIDE", "SITRUS_BERRY"),
+    ],
+    "PHOEBE": [
+        _mon("SABLEYE", 3, "FAKE_OUT FAINT_ATTACK SHADOW_BALL CONFUSE_RAY", "SITRUS_BERRY"),
+        _mon("BANETTE", 2, "SHADOW_PUNCH FAINT_ATTACK THUNDERBOLT WILL_O_WISP"),
+        _mon("NINETALES", 2, "FLAMETHROWER IRON_TAIL FAINT_ATTACK CONFUSE_RAY"),
+        _mon("MISDREAVUS", 1, "SHADOW_BALL THUNDERBOLT DAZZLING_GLEAM CALM_MIND"),
+        _mon("DUSCLOPS", 0, "SHADOW_PUNCH EARTHQUAKE ICE_PUNCH CURSE", "LEFTOVERS"),
+    ],
+    "GLACIA": [
+        _mon("GLALIE", 3, "HAIL BLIZZARD CRUNCH EARTHQUAKE"),
+        _mon("SNEASEL", 2, "SLASH ICE_PUNCH BRICK_BREAK FAINT_ATTACK", "SCOPE_LENS"),
+        _mon("CASTFORM", 3, "HAIL BLIZZARD THUNDERBOLT FLAMETHROWER"),
+        _mon("PILOSWINE", 1, "EARTHQUAKE ROCK_SLIDE BLIZZARD REST", "CHESTO_BERRY"),
+        _mon("WALREIN", 0, "SURF ICE_BEAM EARTHQUAKE BODY_SLAM", "LEFTOVERS"),
+    ],
+    "DRAKE": [
+        _mon("FLYGON", 2, "EARTHQUAKE DRAGON_CLAW ROCK_SLIDE FIRE_PUNCH", "QUICK_CLAW"),
+        _mon("ALTARIA", 1, "DRAGON_DANCE AERIAL_ACE DRAGON_CLAW EARTHQUAKE", "SHARP_BEAK"),
+        _mon("HUNTAIL", 3, "WATERFALL CRUNCH ICE_BEAM BODY_SLAM"),
+        _mon("KINGDRA", 1, "DRAGON_DANCE WATERFALL BODY_SLAM DRAGON_BREATH"),
+        _mon("SALAMENCE", 0, "DRAGON_CLAW EARTHQUAKE ROCK_SLIDE FLAMETHROWER", "LEFTOVERS"),
+    ],
+    "ARCHIE": [
+        _mon("MIGHTYENA", 2, _MIGHTYENA),
+        _mon("WAILORD", 3, "WATER_SPOUT ICE_BEAM EARTHQUAKE BODY_SLAM"),
+        _mon("MACHAMP", 2, "CROSS_CHOP ROCK_SLIDE EARTHQUAKE BULK_UP"),
+        _mon("CROBAT", 2, "AERIAL_ACE POISON_FANG STEEL_WING CONFUSE_RAY"),
+        _mon("SHARPEDO", 0, "CRUNCH WATERFALL EARTHQUAKE ICE_BEAM", "LUM_BERRY"),
+    ],
+    "MATT": [
+        _mon("ELECTRODE", 2, "THUNDERBOLT SWIFT THUNDER_WAVE EXPLOSION"),
+        _mon("CRAWDAUNT", 1, "CRABHAMMER BRICK_BREAK BODY_SLAM SWORDS_DANCE"),
+        _mon("MACHAMP", 2, "CROSS_CHOP ROCK_SLIDE EARTHQUAKE ICE_PUNCH"),
+        _mon("HUNTAIL", 0, "WATERFALL CRUNCH ICE_BEAM BODY_SLAM"),
+    ],
+    "SHELLY_WEATHER_INSTITUTE": [
+        _mon("CASTFORM", 1, "RAIN_DANCE THUNDER WATER_PULSE ICE_BEAM"),
+        _mon("SEVIPER", 2, _SHELLY_SEVIPER),
+        _mon("GOREBYSS", 0, _SHELLY_GOREBYSS),
+    ],
+    "SHELLY_SEAFLOOR_CAVERN": [
+        _mon("MIGHTYENA", 1, _MIGHTYENA),
+        _mon("SEVIPER", 2, _SHELLY_SEVIPER),
+        _mon("GOREBYSS", 0, _SHELLY_GOREBYSS),
+    ],
+    "MAXIE_MAGMA_HIDEOUT": [
+        _mon("HOUNDOOM", 3, _MAXIE_HOUNDOOM),
+        _mon("SHIFTRY", 2, _MAXIE_SHIFTRY),
+        _mon("AGGRON", 2, _TABITHA_AGGRON),
+        _mon("CROBAT", 1, _TABITHA_CROBAT),
+        _mon("CAMERUPT", 0, _MAXIE_CAMERUPT, "QUICK_CLAW"),
+    ],
+    # With Tabitha, against the player and Steven: three each, which is all a side may have.
+    "MAXIE_MOSSDEEP": [
+        _mon("HOUNDOOM", 1, _MAXIE_HOUNDOOM),
+        _mon("SHIFTRY", 1, _MAXIE_SHIFTRY),
+        _mon("CAMERUPT", 0, _MAXIE_CAMERUPT),
+    ],
+    "TABITHA_MAGMA_HIDEOUT": [
+        _mon("CROBAT", 1, _TABITHA_CROBAT),
+        _mon("AGGRON", 2, _TABITHA_AGGRON),
+        _mon("CACTURNE", 2, "NEEDLE_ARM FAINT_ATTACK THUNDER_PUNCH SPIKES"),
+        _mon("ZANGOOSE", 0, _TABITHA_ZANGOOSE),
+    ],
+    "TABITHA_MOSSDEEP": [
+        _mon("CROBAT", 1, _TABITHA_CROBAT),
+        _mon("AGGRON", 2, _TABITHA_AGGRON),
+        _mon("ZANGOOSE", 0, _TABITHA_ZANGOOSE),
+    ],
+    "WALLY_VR_1": [
+        _mon("DELCATTY", 2, _WALLY_DELCATTY),
+        _mon("AZUMARILL", 2, _WALLY_AZUMARILL),
+        _mon("ALTARIA", 1, _WALLY_ALTARIA),
+        _mon("ROSELIA", 2, "GIGA_DRAIN SLUDGE_BOMB DAZZLING_GLEAM LEECH_SEED"),
+        _mon("MAGNETON", 1, "THUNDERBOLT TRI_ATTACK THUNDER_WAVE REFLECT"),
+        _mon("GARDEVOIR", 0, _WALLY_GARDEVOIR, "LEFTOVERS"),
+    ],
+    "WALLY_VR_2": _WALLY_2,
+    "WALLY_VR_3": _WALLY_2,
+    "WALLY_VR_4": _WALLY_4,
+    "WALLY_VR_5": _WALLY_4,
+}
+# Wally's later teams are not in BOSSES (their tops come from EXTRA_REMATCHES otherwise).
+TEAM_TOPS = {"WALLY_VR_2": 89, "WALLY_VR_3": 90, "WALLY_VR_4": 90, "WALLY_VR_5": 90}
+# Items added to a team that is otherwise the raised Emerald one.
+EXTRA_ITEMS = {"WALLACE": {"LUDICOLO": "LEFTOVERS", "GYARADOS": "LUM_BERRY"}}
+TRAINERS_H = REPO / "src/data/trainers.h"
+
+
+def team_top(t):
+    return TEAM_TOPS[t] if t in TEAM_TOPS else BOSSES[t][1]
+
+
+def team_items(t):
+    return any(item for _, _, item, _ in TEAMS[t])
+
+
+def team_party(t, sym, body):
+    """The whole party definition of a hand team. The ivs stay the party's own: the ace's and the rest's."""
+    ivs = re.findall(r"\.iv\s*=\s*(\d+)", body)
+    mons = []
+    for i, (species, below, item, moves) in enumerate(TEAMS[t]):
+        lines = [f"    .iv = {ivs[-1] if i == len(TEAMS[t]) - 1 else ivs[0]},",
+                 f"    .lvl = {team_top(t) - below},",
+                 f"    .species = SPECIES_{species},"]
+        if team_items(t):
+            lines.append(f"    .heldItem = ITEM_{item or 'NONE'},")
+        lines.append("    .moves = {" + ", ".join("MOVE_" + m for m in moves) + "}")
+        mons.append("    {\n" + "\n".join(lines) + "\n    }")
+    kind = "TrainerMonItemCustomMoves" if team_items(t) else "TrainerMonNoItemCustomMoves"
+    return f"static const struct {kind} {sym}[] = {{\n" + ",\n".join(mons) + "\n};"
+
+
+def team_macros(text):
+    """trainers.h: the party macro that matches each hand team."""
+    for t in TEAMS:
+        macro = "ITEM_CUSTOM_MOVES" if team_items(t) else "NO_ITEM_CUSTOM_MOVES"
+        text, n = re.subn(r"(\[TRAINER_%s\] =\s*\{(?:(?!\n    \}).)*?\.party = )\w+\(" % t,
+                          lambda m: m[1] + macro + "(", text, flags=re.S)
+        if n != 1:
+            die(f"{t}: no party line in trainers.h")
+    return text
 
 
 # ------------------------------------------------------------------ wild
@@ -398,7 +595,20 @@ def main():
     current = {m[2]: [parse_mon(x) for x in MON_RE.findall(m[3])] for m in PARTY_RE.finditer(text)}
     plan, tops, late = plan_parties(dex, snapshot, current)
 
+    party_of = trainers()
+    hand = {party_of[t]: t for t in TEAMS}
+    for t, sym in party_of.items():
+        if t in EXTRA_ITEMS:
+            for m in plan[sym]:
+                m["item"] = EXTRA_ITEMS[t].get(m["species"][8:])
+    for sym, t in hand.items():
+        plan[sym] = [{"lvl": team_top(t) - below, "species": "SPECIES_" + sp, "moves": ["MOVE_" + mv for mv in moves]}
+                     for sp, below, _, moves in TEAMS[t]]
+        tops[t] = team_top(t)
+
     def rewrite(m):
+        if m[2] in hand:
+            return team_party(hand[m[2]], m[2], m[3])
         if m[2] not in plan:
             return m[0]
         mons = iter(plan[m[2]])
@@ -411,6 +621,7 @@ def main():
 
     PARTIES.write_text(new_parties)
     WILD.write_text(wild_text(wild_raw, old_data, data))
+    TRAINERS_H.write_text(team_macros(TRAINERS_H.read_text()))
     TOWER.write_text(steven(TOWER.read_text()))
     SNAPSHOT.write_text(json.dumps(snapshot, indent=1, sort_keys=True) + "\n")
 
