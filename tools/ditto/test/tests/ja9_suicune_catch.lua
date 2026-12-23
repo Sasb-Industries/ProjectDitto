@@ -5,6 +5,13 @@ test(function()
     warp(C.MAP_TIN_TOWER_1F, 9, 15)
     ja9ToBattle()
     ja9Catch()
+    for i = 1, 60 do -- EUSINE and the sages, page by page
+        if not ktrInBattle() then
+            if hascontrol() then break end
+            wait(90); shot(string.format("ja9_eusine_%02d", i))
+        end
+        hold(KEY.B, 4); wait(30)
+    end
     expect(ja9BackToField(), "back in the field")
     local n = emu:read8(SYM.gPlayerPartyCount)
     expect(n == 2, "Suicune joined the party (" .. n .. ")")

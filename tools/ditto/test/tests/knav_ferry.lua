@@ -17,12 +17,19 @@ end
 
 test(function()
     knavReady()
-    -- The fisherman has nothing to tell until the beasts are out.
+    -- The fisherman has nothing to tell until the sailors would go: INDIGO and SUICUNE's battle, both.
+    local function quiet(label)
+        interact(); wait(120); shot("knav_fisher_nobites")
+        knavSettle()
+        expect(not flag(C.FLAG_DITTO_HEARD_NAVEL_RUMOUR), "no rumour with " .. label)
+    end
+    clearflag(C.FLAG_DITTO_INDIGO_CLEARED); clearflag(C.FLAG_JOHTO_STORY_FOUGHT_SUICUNE)
+    clearflag(C.FLAG_DITTO_HEARD_NAVEL_RUMOUR); setflag(C.FLAG_JOHTO_STORY_BEASTS_RELEASED)
     warp(C.MAP_VERMILION_CITY, 27, 29)
-    face(KEY.UP); interact(); wait(120); shot("knav_fisher_nobites")
-    knavSettle()
-    expect(not flag(C.FLAG_DITTO_HEARD_NAVEL_RUMOUR), "no rumour before the release")
-    setflag(C.FLAG_JOHTO_STORY_BEASTS_RELEASED)
+    face(KEY.UP); quiet("neither")
+    setflag(C.FLAG_JOHTO_STORY_FOUGHT_SUICUNE); quiet("SUICUNE only")
+    clearflag(C.FLAG_JOHTO_STORY_FOUGHT_SUICUNE); setflag(C.FLAG_DITTO_INDIGO_CLEARED); quiet("INDIGO only")
+    setflag(C.FLAG_JOHTO_STORY_FOUGHT_SUICUNE)
     interact(); wait(200); shot("knav_fisher_rumour1")
     for i = 2, 4 do hold(KEY.A, 4); wait(200); shot("knav_fisher_rumour" .. i) end
     knavSettle()

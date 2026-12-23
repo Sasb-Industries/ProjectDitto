@@ -287,11 +287,12 @@ DittoSeagallop_Text_AllAboard:
 	.string "HI-SPEED {STR_VAR_1}!$"
 
 @ The old fisherman who has seen NAVEL ROCK (Vermilion's harbor and One Island's). He has nothing to tell
-@ until the beasts have left the BURNED TOWER.
+@ until the sailors would take the player there: INDIGO beaten and SUICUNE's battle over.
 DittoSeagallop_OldFisherman::
 	lock
 	faceplayer
-	goto_if_unset FLAG_JOHTO_STORY_BEASTS_RELEASED, DittoSeagallop_OldFishermanNoBites
+	goto_if_unset FLAG_DITTO_INDIGO_CLEARED, DittoSeagallop_OldFishermanNoBites
+	goto_if_unset FLAG_JOHTO_STORY_FOUGHT_SUICUNE, DittoSeagallop_OldFishermanNoBites
 	msgbox DittoSeagallop_Text_Rumour
 	setflag FLAG_DITTO_HEARD_NAVEL_RUMOUR
 	release
