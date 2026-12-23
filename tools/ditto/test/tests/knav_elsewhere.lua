@@ -1,5 +1,5 @@
 -- Mt. Mortar and the Burned Tower's basement are empty even after SUICUNE; FLY is not offered on Navel
--- Rock; EUSINE's new line is covered by the Tin Tower test.
+-- Rock; EUSINE's new line is not asserted or screenshotted by any test.
 test(function()
     knavReady(); knavOpen()
     warp(C.MAP_MOUNT_MORTAR_B1F, 35, 26)
