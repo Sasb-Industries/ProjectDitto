@@ -150,7 +150,7 @@ Add only; remove nothing. Keep each list in level order.
 | Piloswine | EARTHQUAKE 39 |
 | Sneasel | ICE_PUNCH 33 |
 
-**Waterfall must not open the road early.** Climbing a waterfall now also needs HM07 in the bag, in every place that checks the badge (A at the waterfall, the party menu), because the HM is the reward of the Sevii quest. Whatever the League gate's guard checks must hold too.
+**Waterfall does not open the road early.** Climbing a waterfall already needed HM07 in the bag, the badge and a Pokémon that knows the move, so learning it by level skips nothing (test `kleg_mv_waterfall`).
 
 ## Part 3. Stats (`src/data/pokemon/species_info.h`)
 
