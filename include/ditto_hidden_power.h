@@ -7,7 +7,7 @@ static inline u8 DittoHiddenPowerType(u32 hp, u32 atk, u32 def, u32 speed, u32 s
 {
     u32 typeBits = (hp & 1) | ((atk & 1) << 1) | ((def & 1) << 2)
                  | ((speed & 1) << 3) | ((spAtk & 1) << 4) | ((spDef & 1) << 5);
-    // 4 types are never rolled (Normal, ???, Fairy and the offset); + 1 skips Normal
+    // Subtracting 4 excludes Normal, ??? and Fairy (as in Gen 6); + 1 skips past Normal
     u32 type = ((NUMBER_OF_MON_TYPES - 4) * typeBits) / 63 + 1;
 
     if (type >= TYPE_MYSTERY)
