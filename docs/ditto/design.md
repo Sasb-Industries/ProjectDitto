@@ -15,7 +15,7 @@ One Game Boy Advance game on the Emerald engine covering Hoenn, Kanto, the Sevii
 | Engine | `pret/pokeemerald`, built with the modern compiler (`make modern`). |
 | Roster | The 386 Gen 1–3 Pokémon only. No later generations and no Megas for 1.0. |
 | Later-gen moves | None, with one named exception: Rock Climb (Gen 4), added as HM10. Fairy moves are still open item 19. |
-| Battle mechanics | Gen 3, plus the modern physical/special split (each move has its own category, as from Gen 4 on), which we add ourselves. Confirmed (decided 2026-12-21): this covers Emerald Legacy's physical Dark and special Ghost; its other extras (weak abilities, berries) are not planned for 1.0. |
+| Battle mechanics | Gen 3, plus the modern physical/special split (each move has its own category, as from Gen 4 on), which we add ourselves. Confirmed (decided 2026-12-21): this covers Emerald Legacy's physical Dark and special Ghost; its other extras (weak abilities, berries) were first left out, then taken on 2026-12-22: see the row "Emerald and Crystal Legacy". |
 | Story shape | One authored route starting in Littleroot. A choice of starting town is a post-1.0 idea (ideas.md). |
 | Region order | Nested: Hoenn badges 1–5 → Kanto badges 1–7 and Sevii 1–3 → all of Johto, ending at Blackthorn → back through Kanto for Viridian Gym, Indigo and Sevii 4–7 → back to Hoenn for badges 6–8 and the league. Details in route.md. Reconfirmed 2026-12-19 over Hoenn → Johto → Kanto: Kanto must come before Johto for the Rocket through-line. |
 | Region links | Real, walkable routes, each different, each gated; no boat or cutscene travel between regions. Hoenn–Kanto: a new sea route west of Dewford into a sea-cave dungeon, out south of Pallet Town, gated by Surf. Kanto–Johto: Tohjo Falls unchanged, gated by Waterfall. Both stay open once passed. The regions need not sit in a line. |
@@ -99,7 +99,7 @@ One Game Boy Advance game on the Emerald engine covering Hoenn, Kanto, the Sevii
 | Ruins of Alph puzzles | The four sliding-tile puzzles are built as in Crystal (decided 2026-12-20). |
 | Eggs in Johto | All three: the Togepi egg, the Odd Egg, and a working Day-Care on Route 34 (decided 2026-12-20). |
 | Johto Fly and town map | Built before Johto's story scripting starts (decided 2026-12-20); Kanto's at the same time if it is the same work. |
-| Johto levels and boss teams | The drafts in `johto_levels.py` and `johto_trainer_teams.py` are accepted for now (2026-12-20); tune by playing. Leaders keep Crystal's 2–4 Pokémon. |
+| Johto levels and boss teams | The drafts in `johto_levels.py` and `johto_trainer_teams.py` are accepted for now (2026-12-20); tune by playing. Leaders had Crystal's 2–4 Pokémon until 2026-12-22; now 4–5, see "Emerald and Crystal Legacy". |
 | Friendship | Kept as Crystal has it (decided 2026-12-20): the mechanic stays, and Johto's friendship gifts (Return and Frustration TMs) and rater are built. |
 | Name Rater and Magikarp prize | Both built (decided 2026-12-20). |
 | Game Corner slots | Working slot machines, reusing Emerald's, in Goldenrod and Kanto; card flip stays a placeholder (decided 2026-12-20). |
@@ -152,6 +152,7 @@ One Game Boy Advance game on the Emerald engine covering Hoenn, Kanto, the Sevii
 | Move tutors | A tutor who taught a move once now teaches it three times in all, so it stays rare; read as every one-time tutor in the game, not only Rollout, Swagger and Sleep Talk. (decided 2026-12-22) |
 | Icicle Spear | Shellder and Cloyster learn it by level. (decided 2026-12-22) |
 | TMs sold in Lilycove | Most of its 20 move to Kanto and Johto shops, because Lilycove opens so late; still one shop per TM. (decided 2026-12-22) |
+| Emerald and Crystal Legacy | Take everything the lead recommended: fuller boss teams with held items in Johto and late Hoenn, better weak moves, better level-up moves (question 80 too), stronger weak Pokémon, ten earlier evolutions, small extras. Left for after 1.0: Wally as the true rival, leader rematches with prizes, prize Pokémon. Credit TheSmithPlays, cRz-Shadows and team. Details in [legacy_study.md](legacy_study.md) and [legacy_build.md](legacy_build.md). (decided 2026-12-22) |
 | SILVER's rematches | In the Dragon's Den on his days (Tuesday, Thursday, Saturday), once a day, after the egg is taken. (decided 2026-12-22) |
 | Writing | Left to the team: match the originals' tone and voice, make sense on its own, and read as if it had always been part of the games. Sasha need not approve each line. (decided 2026-12-22) |
 | Egg incubator details | Six eggs, hatched by walking. (decided 2026-12-22) |

@@ -36,13 +36,13 @@ Sasha's usage was running out, so the running work was closed out. How to go on:
    Then `ride-checks` (2026-12-22, 572 of 572): saves and blackouts around the Fast Ship, the Sevii ferry, the railway and the S.S. Tidal, played; no game fault found. No agent is running, and nothing is left that does not need Sasha.
 
 6. **How the lead works:** one agent per piece, each in its own worktree and branch, Sonnet at low effort, at most six; rules for them in [agent_rules.md](agent_rules.md). Merge each into a new `mergeN`, build, run its tests, look at the screenshots (`tools/ditto/lead/shots.py <dir> <out.png> <prefix>`), run the full suite, merge into `kanto-first-visit`, update docs, push. Ask Sasha before merging into `main`. **After every batch** run `python3 tools/ditto/lead/agent_cost.py --markdown > docs/ditto/agent_costs.md` and put each agent's cost in its case-study row: Sasha wants costs tracked, the lead's included. If it cannot be measured, tell Sasha.
-7. **Sasha's first real playthrough** waits for questions 79 and 80, and for 91-96 (what to take from Emerald Legacy and Crystal Legacy: [legacy_study.md](legacy_study.md)). Before it starts: merge what those decide, run the full suite, `make release`, `run_release.py`, and take the save snapshot (`check_save_layout.py --update`). From then on [save_compat.md](save_compat.md) applies. Tell Sasha when it is safe.
+7. **Sasha's first real playthrough** waits for question 79 and for the Legacy changes Sasha approved on 2026-12-22, now being built from [legacy_build.md](legacy_build.md). Before it starts: merge what those decide, run the full suite, `make release`, `run_release.py`, and take the save snapshot (`check_save_layout.py --update`). From then on [save_compat.md](save_compat.md) applies. Tell Sasha when it is safe.
 
 ## Where we are
 
 The whole story can be played from Littleroot to Red: Hoenn to the storm, Kanto, Sevii, Johto, back through Kanto to Indigo, the end of Hoenn's story and its league, then Mt. Silver. All 386 Pokémon can be obtained (`check_dex.py`, 2026-12-22). How each part came about is in [history.md](history.md).
 
-What stands between here and Sasha's first real playthrough: questions 79 (Navel Rock), 80 (moves after the split) and 91-96 (ideas from the Legacy games), then the steps in point 7 above.
+What stands between here and Sasha's first real playthrough: question 79 (Navel Rock) and the approved Legacy changes ([legacy_build.md](legacy_build.md)), then the steps in point 7 above.
 
 ## Known gaps
 
