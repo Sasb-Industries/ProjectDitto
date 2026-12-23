@@ -83,7 +83,7 @@ TinTower1F_EventScript_Suicune::
 	playmoncry SPECIES_SUICUNE, CRY_MODE_ENCOUNTER
 	delay 20
 	waitmoncry
-	setwildbattle SPECIES_SUICUNE, 75  @ top of the clair stage's wild band + 5, rounded; Crystal's is 40
+	setwildbattle SPECIES_SUICUNE, 70  @ below the bosses around it (Sasha, 2026-12-22)
 	special DittoStartSuicuneBattle
 	specialvar VAR_RESULT, GetBattleOutcome
 	call_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, TinTower1F_EventScript_CaughtSuicune
@@ -202,7 +202,7 @@ TinTower1F_ObjectEvent::
 	playmoncry SPECIES_SUICUNE, CRY_MODE_ENCOUNTER
 	delay 15
 	waitmoncry
-	setwildbattle SPECIES_SUICUNE, 75
+	setwildbattle SPECIES_SUICUNE, 70  @ below the bosses around it (Sasha, 2026-12-22)
 	dowildbattle
 	specialvar VAR_RESULT, GetBattleOutcome
 	call_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, TinTower1F_EventScript_CaughtSuicune

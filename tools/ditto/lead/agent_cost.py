@@ -51,12 +51,20 @@ def rows(folder, since):
                        day=day, model=model, calls=calls, usd=usd, first=first)
 
 
+def main_checkout():
+    """The main checkout, also when run from a git worktree: the transcripts are filed under it."""
+    import subprocess
+    out = subprocess.run(["git", "rev-parse", "--path-format=absolute", "--git-common-dir"], cwd=REPO,
+                         capture_output=True, text=True, check=True).stdout.strip()
+    return Path(out).parent
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--markdown", action="store_true")
     ap.add_argument("--since", default="2026-12-19")
     a = ap.parse_args()
-    folder = Path.home() / ".claude/projects" / re.sub(r"[^A-Za-z0-9]", "-", str(REPO))
+    folder = Path.home() / ".claude/projects" / re.sub(r"[^A-Za-z0-9]", "-", str(main_checkout()))
     data = list(rows(folder, a.since))
     if not data:
         sys.exit(f"no transcripts in {folder}")

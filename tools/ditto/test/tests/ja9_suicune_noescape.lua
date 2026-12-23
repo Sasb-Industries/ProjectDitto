@@ -1,4 +1,4 @@
--- Tin Tower 1F: walking in plays the meeting and starts Suicune (Lv 75). As in Crystal the player
+-- Tin Tower 1F: walking in plays the meeting and starts Suicune (Lv 70). As in Crystal the player
 -- cannot run, ROAR and TELEPORT fail; beating it brings Eusine and the three sages, hides the other
 -- beasts and ends the sightings.
 local function move(cursorRight, cursorDown)
@@ -19,7 +19,7 @@ test(function()
     wait(120); shot("ja9_suicune_approach")
     ja9ToBattle()
     local sp, lvl = ktrEnemy(1)
-    expect(sp == C.SPECIES_SUICUNE and lvl == 75, "Suicune Lv 75 (" .. tostring(sp) .. " " .. tostring(lvl) .. ")")
+    expect(sp == C.SPECIES_SUICUNE and lvl == 70, "Suicune Lv 70 (" .. tostring(sp) .. " " .. tostring(lvl) .. ")")
     shot("ja9_suicune_battle")
     expect(not ja9Run(), "RUN does not end the battle")
     shot("ja9_suicune_cant_escape")
