@@ -56,3 +56,19 @@ function klegjbParty(name, want)
     shot("kleg_jb_" .. name:lower())
     kbaiEnd()
 end
+
+-- Presses A until the battle is over, keeping the player's active Pokemon at full HP and PP: for
+-- tests about what follows a leader fight, not the fight (the authored teams hit back).
+function klegjbWin(limit)
+    for _ = 1, (limit or 1500) do
+        if not ktrInBattle() and hascontrol() then return true end
+        if ktrInBattle() then
+            local mon = sym("gBattleMons")
+            if emu:read16(mon + 0x28) > 0 then emu:write16(mon + 0x28, emu:read16(mon + 0x2C)) end
+            emu:write8(mon + 0x24, 10)
+            emu:write16(sym("gDisableStructs") + 4, 0)
+        end
+        hold(KEY.A, 4); wait(16)
+    end
+    return false
+end
