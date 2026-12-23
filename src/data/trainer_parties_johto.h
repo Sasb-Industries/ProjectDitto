@@ -55,15 +55,15 @@ static const struct TrainerMonItemCustomMoves sParty_JohtoWhitney1[] = {
     {
     .iv = 200,
     .lvl = 61,
-    .species = SPECIES_GRANBULL,
+    .species = SPECIES_TAUROS,
     .heldItem = ITEM_NONE,
-    .moves = {MOVE_PLAY_ROUGH, MOVE_CRUNCH, MOVE_BRICK_BREAK, MOVE_THUNDER_WAVE},
+    .moves = {MOVE_BODY_SLAM, MOVE_EARTHQUAKE, MOVE_IRON_TAIL, MOVE_ROCK_TOMB},
     },
     {
     .iv = 200,
     .lvl = 62,
     .species = SPECIES_MILTANK,
-    .heldItem = ITEM_LEFTOVERS,
+    .heldItem = ITEM_LUM_BERRY,
     .moves = {MOVE_ROLLOUT, MOVE_ATTRACT, MOVE_BODY_SLAM, MOVE_MILK_DRINK},
     },
 };
@@ -112,9 +112,9 @@ static const struct TrainerMonItemCustomMoves sParty_JohtoMorty1[] = {
     {
     .iv = 200,
     .lvl = 61,
-    .species = SPECIES_STANTLER,
+    .species = SPECIES_BANETTE,
     .heldItem = ITEM_NONE,
-    .moves = {MOVE_BODY_SLAM, MOVE_EARTHQUAKE, MOVE_EXTRASENSORY, MOVE_HYPNOSIS},
+    .moves = {MOVE_SHADOW_PUNCH, MOVE_FAINT_ATTACK, MOVE_THUNDERBOLT, MOVE_WILL_O_WISP},
     },
     {
     .iv = 200,

@@ -57,14 +57,14 @@ BOSSES = {
     "WHITNEY1": dict(base="ace", ai=GOOD_AI, bag=[], party=[
         ("CLEFABLE", -2, None, ["MOONBLAST", "FLAMETHROWER", "SHADOW_BALL", "ENCORE"]),
         ("URSARING", -2, "SITRUS_BERRY", ["BODY_SLAM", "EARTHQUAKE", "CRUNCH", "AERIAL_ACE"]),
-        ("GRANBULL", -1, None, ["PLAY_ROUGH", "CRUNCH", "BRICK_BREAK", "THUNDER_WAVE"]),
-        ("MILTANK", 0, "LEFTOVERS", ["ROLLOUT", "ATTRACT", "BODY_SLAM", "MILK_DRINK"]),
+        ("TAUROS", -1, None, ["BODY_SLAM", "EARTHQUAKE", "IRON_TAIL", "ROCK_TOMB"]),
+        ("MILTANK", 0, "LUM_BERRY", ["ROLLOUT", "ATTRACT", "BODY_SLAM", "MILK_DRINK"]),
     ]),
     # swap: {species: {Crystal's move: ours}}, applied to whichever of the boss's Pokemon have it
     # (the rival: these moves sit on the weak attack stat since the physical/special split).
     "MORTY1": dict(base="ace", ai=GOOD_AI, bag=[], party=[
         ("MISDREAVUS", -4, None, ["SHADOW_BALL", "PSYBEAM", "THUNDERBOLT", "CONFUSE_RAY"]),
-        ("STANTLER", -3, None, ["BODY_SLAM", "EARTHQUAKE", "EXTRASENSORY", "HYPNOSIS"]),
+        ("BANETTE", -3, None, ["SHADOW_PUNCH", "FAINT_ATTACK", "THUNDERBOLT", "WILL_O_WISP"]),
         ("DUSCLOPS", -3, "LEFTOVERS", ["SHADOW_PUNCH", "ICE_PUNCH", "EARTHQUAKE", "WILL_O_WISP"]),
         ("HAUNTER", -2, None, ["SHADOW_BALL", "SLUDGE_BOMB", "THUNDERBOLT", "CONFUSE_RAY"]),
         ("GENGAR", 0, "SPELL_TAG", ["SHADOW_BALL", "THUNDERBOLT", "HYPNOSIS", "DREAM_EATER"]),

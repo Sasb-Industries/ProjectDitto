@@ -287,8 +287,8 @@ After parts 1-6 are merged, because teams are checked against the learnsets. Top
 |---|---|
 | Falkner | Noctowl -2, Dodrio -2, Skarmory -1, Pidgeot 0 @Sharp Beak |
 | Bugsy | Ledian -2, Forretress -2, Heracross -1, Scyther 0 @Silver Powder |
-| Whitney | Clefable -2, Ursaring -2, Granbull -1, Miltank 0 @Leftovers |
-| Morty | Misdreavus -4, Stantler -3, Dusclops -3 @Leftovers, Haunter -2, Gengar 0 @Spell Tag |
+| Whitney | Clefable -2, Ursaring -2, Tauros -1, Miltank 0 @Lum Berry (Granbull resists the Fighting moves the gym guide recommends) |
+| Morty | Misdreavus -4, Banette -3, Dusclops -3 @Leftovers, Haunter -2, Gengar 0 @Spell Tag |
 | Chuck | Hitmontop -3, Primeape -3, Sudowoodo -2, Heracross -1, Poliwrath 0 @Black Belt |
 | Jasmine | Skarmory -3, Magneton -3, Forretress -2, Scizor -1, Steelix 0 @Metal Coat |
 | Pryce | Cloyster -3, Sneasel -2, Jynx -2, Dewgong -1, Piloswine 0 @Never-Melt Ice |
