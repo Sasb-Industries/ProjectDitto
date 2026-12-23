@@ -279,4 +279,50 @@ Ralts 16, Spinarak 21, Pineco 25, Slugma 27, Goldeen 28, Aron 28, Trapinch 32, M
 
 ## Part 7. Boss teams
 
-After parts 1-6 are merged, because teams are checked against the learnsets. The draft Johto teams are in legacy_study.md, part 1.
+After parts 1-6 are merged, because teams are checked against the learnsets. Top levels stay as they are, so the obedience limit does not move; numbers are levels below the strongest. The ace comes last. Items stand after "@"; a species in the boss's own type or theme keeps its real moves, and every team needs answers to what beats it. Moves: four legal ones each (level-up, TM, tutor or egg move in this game), chosen for the physical/special split, at most one status move on a Pokémon that is not a support.
+
+### Johto (`tools/ditto/johto_trainer_teams.py`)
+
+| Boss | Team |
+|---|---|
+| Falkner | Noctowl -2, Dodrio -2, Skarmory -1, Pidgeot 0 @Sharp Beak |
+| Bugsy | Ledian -2, Forretress -2, Heracross -1, Scyther 0 @Silver Powder |
+| Whitney | Clefable -2, Ursaring -2, Granbull -1, Miltank 0 @Leftovers |
+| Morty | Misdreavus -4, Stantler -3, Dusclops -3 @Leftovers, Haunter -2, Gengar 0 @Spell Tag |
+| Chuck | Hitmontop -3, Primeape -3, Sudowoodo -2, Heracross -1, Poliwrath 0 @Black Belt |
+| Jasmine | Skarmory -3, Magneton -3, Forretress -2, Scizor -1, Steelix 0 @Metal Coat |
+| Pryce | Cloyster -3, Sneasel -2, Jynx -2, Dewgong -1, Piloswine 0 @Never-Melt Ice |
+| Clair | Dragonair -3, Gyarados -2, Lapras -2, Dragonite -1, Kingdra 0 @Dragon Scale (or Lum Berry if the scale does nothing in battle) |
+| Executive M1 (Radio Tower) | Weezing -2, Muk -2, Tauros -1, Houndoom 0 |
+| Executive M2 | Golbat's family: Crobat 0; with Forretress -2, Magcargo -1 |
+| Executive M3 | Weezing 0; with Muk -2, Nidoqueen -1, Nidoking -1 |
+| Executive M4 (hideout) | Crobat -2, Weezing -2, Houndoom -1, Raticate 0 |
+| Executive F1 | Arbok -1, Persian -1, Vileplume 0, Murkrow 0 |
+| Executive F2 | Arbok -2, Persian -2, Vileplume -2, Murkrow 0 |
+
+Each leader's ace and one more hold an item; a Sitrus or Lum Berry where none is named. The executives' strongest holds a berry. Red and SILVER do not change.
+
+Ordinary Johto trainers: a team of two or more of one species (81) keeps the first and last and swaps the others (in a team of two, the first) for a Pokémon that lives on or near that map and is not on it already, fitting the trainer's class (a Bird Keeper keeps birds, a Fisher fish, a Black Belt fighters). Magikarp jokes, the gyms' themes and twins stay. One species per swap, chosen by a rule in the importer, never by hand in the generated files.
+
+### Late Hoenn (`tools/ditto/hoenn_levels.py`)
+
+| Boss | Team |
+|---|---|
+| Winona | Swellow -2, Tropius -2, Pelipper -2, Skarmory -1 @Quick Claw, Altaria 0 @Lum Berry |
+| Tate and Liza | Medicham -2, Chimecho -2, Claydol -1, Xatu -1, Lunatone 0, Solrock 0, both @Sitrus Berry |
+| Juan | Luvdisc -4, Whiscash -4, Walrein -3, Crawdaunt -3 @Mystic Water, Kingdra 0 @Chesto Berry |
+| Sidney | Mightyena -3 @Quick Claw, Murkrow -3, Shiftry -1, Crawdaunt -1 @Scope Lens, Absol 0 @Sitrus Berry |
+| Phoebe | Sableye -3 @Sitrus Berry, Banette -2, Ninetales -2, Misdreavus -1, Dusclops 0 @Leftovers |
+| Glacia | Glalie -3, Sneasel -2 @Scope Lens, Castform -3, Piloswine -1 @Chesto Berry, Walrein 0 @Leftovers |
+| Drake | Flygon -2 @Quick Claw, Altaria -1 @Sharp Beak, Huntail -3, Kingdra -1, Salamence 0 @Leftovers |
+| Archie | Mightyena -2, Wailord -3, Machamp -2, Crobat -2, Sharpedo 0 @Lum Berry |
+| Matt | Electrode -2, Crawdaunt -1, Machamp -2, Huntail 0 |
+| Shelly, both fights | Mightyena or Castform -1, Seviper -2, Gorebyss 0 |
+| Maxie, Magma Hideout | Houndoom -3, Shiftry -2, Aggron -2, Crobat -1, Camerupt 0 @Quick Claw |
+| Maxie, Mossdeep | Houndoom -1, Shiftry -1, Camerupt 0 |
+| Tabitha, both late fights | Crobat -1, Aggron -2, Cacturne -2 (hideout only), Zangoose 0 |
+| Wally, first Victory Road fight | Delcatty -2, Azumarill -2, Altaria -1, Roselia -2, Magneton -1, Gardevoir 0 @Leftovers |
+| Wally, second | Mawile -2 @Quick Claw, Delcatty -1, Azumarill -1 @Mystic Water, Altaria -1 @Sharp Beak, Minun -2, Gardevoir 0 @Leftovers |
+| Wally, later ones | third as the second; fourth and fifth Meganium for Minun and Swellow for Mawile |
+
+Wallace and Steven keep their teams; Wallace's gain two more items. Hoenn's fights before the storm do not change. Steven's Mossdeep partner battle must still be winnable with a team at the obedience limit's lower end: play it.
