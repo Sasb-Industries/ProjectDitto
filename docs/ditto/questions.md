@@ -7,6 +7,15 @@ Questions 29-88 are answered or tabled; the answers are in design.md. Read as ag
 89. No Pokémon evolves from friendship any more (decided 2026-12-22). What should replace it? Pick: by level, each at the age its family usually grows up. Pichu, Cleffa, Igglybuff and Azurill at 15; Togepi at 20; Golbat at 36; Chansey at 40; Eevee at 30, into Espeon by morning or day and Umbreon at night (stopping the evolution leaves the three stones open as always).
 90. "No level cap anywhere" was read as battles between players. The Battle Frontier also has a LV. 50 challenge beside its open-level one, as in Emerald. Pick: keep that choice; nobody is made to take it.
 
+**From the study of Emerald Legacy and Crystal Legacy (2026-12-22); details in [legacy_study.md](legacy_study.md).** Nothing is built until Sasha answers; all of it belongs before the real playthrough.
+
+91. Fuller boss teams: Johto's leaders get 4-5 different Pokémon with held items, and the Rocket executives, Archie, Matt, Hoenn's late gyms, its Elite Four and Wally lose their repeats. This replaces "Johto leaders keep Crystal's 2-4". Pick: yes.
+92. Improve the weak and unreliable moves with Legacy's numbers, without its type changes and nerfs; Crunch lowers Defense. Pick: yes.
+93. Raise the stats of the weakest Pokémon (about 106), with our own numbers where the physical/special split matters. Pick: yes.
+94. Ten late evolutions come earlier, and an item turns Tyrogue into Hitmontop. Pick: yes.
+95. Small extras: a few abilities, Pickup's table, pinch berries, the Everstone, Hidden Power's type shown, rarer Johto Pokémon in more places. The design table says abilities and berries are not planned for 1.0. Pick: yes.
+96. Wally as the true rival, leader rematches with prizes, prize Pokémon. Pick: not for 1.0; keep as ideas.
+
 **Assumed by the lead while Sasha was at work (2026-12-22), easy to overrule:**
 
 - 89: built with the pick above, by level, because it is one table and changes no save. Any level can be changed later.
@@ -39,7 +48,7 @@ Questions 29-88 are answered or tabled; the answers are in design.md. Read as ag
 **Bring up again BEFORE Sasha starts the real playthrough:**
 
 79. Navel Rock: who or what is there. Sasha will say when ready to discuss it.
-80. Moves after the physical/special split. Sasha wants Mudkip's, Totodile's and Bulbasaur's families to keep moves as good as the originals meant them to have: their Water moves and Razor Leaf now use the weaker attack stat. To discuss, not decided. The list and options are in [split_moves.md](split_moves.md); note that the Water starters lost nothing, because Water moves already used Special Attack in Gen 3.
+80. Moves after the physical/special split. Sasha wants Mudkip's, Totodile's and Bulbasaur's families to keep moves as good as the originals meant them to have: their Water moves and Razor Leaf now use the weaker attack stat. To discuss, not decided. The list and options are in [split_moves.md](split_moves.md); Legacy made many of the same additions ([legacy_study.md](legacy_study.md), part 3); note that the Water starters lost nothing, because Water moves already used Special Attack in Gen 3.
 
 **Tabled, no hurry:** 76, the game's name at 1.0 (none yet).
 
