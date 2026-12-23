@@ -325,4 +325,4 @@ Ordinary Johto trainers: a team of two or more of one species (81) keeps the fir
 | Wally, second | Mawile -2 @Quick Claw, Delcatty -1, Azumarill -1 @Mystic Water, Altaria -1 @Sharp Beak, Minun -2, Gardevoir 0 @Leftovers |
 | Wally, later ones | third as the second; fourth and fifth Meganium for Minun and Swellow for Mawile |
 
-Wallace and Steven keep their teams; Wallace's gain two more items. Hoenn's fights before the storm do not change. Steven's Mossdeep partner battle must still be winnable with a team at the obedience limit's lower end: play it.
+Wallace and Steven keep their teams; Wallace's gain two more items. Hoenn's fights before the storm do not change (Tabitha at Mt. Chimney is one of them). Built: Shelly's Weather Institute team leads with Castform and her Seafloor Cavern team with Mightyena; Wallace's Ludicolo holds Leftovers and Gyarados a Lum Berry. The moves are in `TEAMS` in `tools/ditto/hoenn_levels.py`, first drafts. Steven's Mossdeep partner battle must still be winnable with a team at the obedience limit's lower end: play it.
