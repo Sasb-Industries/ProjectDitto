@@ -1,6 +1,6 @@
 # Project Ditto — status and roadmap
 
-Last updated: 2026-12-22.
+Last updated: 2026-12-23.
 
 This is the first file to read in a new session. It says where the project stands, what is in flight, and what to do next. Keep it current: update it in the same commit as any work that changes what is true here. Nothing important should live only in a chat.
 
@@ -31,20 +31,20 @@ Sasha's usage was running out, so the running work was closed out. How to go on:
 4. **`merge20`** is merged too (2026-12-22), 520 of 523; the other three were test faults (two expected the Trainer Tower shut), fixed and passing: Latios and Latias, Jirachi, evolution by level, both bikes and other conveniences, Johto's Battle Tower, Trainer Tower, Moonlight and Mew, four reworded lines. All looked at on screen.
 5. **`merge21`** is merged too (2026-12-22): Fuchsia's Safari Game, `make release` and bigger bag pockets, learnsets and trainer moves checked, the story lines between the regions ([story_thread.md](story_thread.md)). 554 of 557 passed; the other three were test faults, fixed and passing. The two-console link tests pass too.
 
-   Then `engine-review-2` (2026-12-22, 564 of 564 passed), which holds `loose-ends` and two reads of our own engine code: SHUCKIE can no longer be handed back as the only usable Pokémon, a HEAVY BALL no longer divides by zero, a clock set back no longer freezes daily events and berries, the MAGIKARP record is in, and lines this game had made untrue are corrected. Only NavelRock still has a placeholder marker.
+   Then `engine-review-2` (2026-12-22, 564 of 564 passed), which holds `loose-ends` and two reads of our own engine code: SHUCKIE can no longer be handed back as the only usable Pokémon, a HEAVY BALL no longer divides by zero, a clock set back no longer freezes daily events and berries, the MAGIKARP record is in, and lines this game had made untrue are corrected.
 
    Then `ride-checks` (2026-12-22, 572 of 572): saves and blackouts around the Fast Ship, the Sevii ferry, the railway and the S.S. Tidal, played; no game fault found. No agent is running, and nothing is left that does not need Sasha.
 
-   **In flight: `merge22`** (worktree `legacy-stats`): every Legacy change ([legacy_build.md](legacy_build.md)), 590 of 590 passed; Lugia, Celebi and Suicune at Lv 70. Still to join it: `navel-rock` (worktree of the same name). Then `merge22` goes into `kanto-first-visit`, and the worktrees `legacy-moves`, `legacy-extras`, `legacy-hoenn-bosses`, `legacy-johto-bosses` and `legacy-stats` can go.
+   Then `merge22` (2026-12-23, 597 of 597): every Legacy change ([legacy_build.md](legacy_build.md)), Lugia, Celebi and Suicune at Lv 70, and Navel Rock with Raikou and Entei. The two-console link tests and the player's build's own tests pass on it. No agent is running and nothing is in flight. It is not in `main`: ask Sasha.
 
 6. **How the lead works:** one agent per piece, each in its own worktree and branch, Sonnet at low effort, at most six; rules for them in [agent_rules.md](agent_rules.md). Merge each into a new `mergeN`, build, run its tests, look at the screenshots (`tools/ditto/lead/shots.py <dir> <out.png> <prefix>`), run the full suite, merge into `kanto-first-visit`, update docs, push. Ask Sasha before merging into `main`. **After every batch** run `python3 tools/ditto/lead/agent_cost.py --markdown > docs/ditto/agent_costs.md` and put each agent's cost in its case-study row: Sasha wants costs tracked, the lead's included. If it cannot be measured, tell Sasha.
-7. **Sasha's first real playthrough** waits for Navel Rock (decided: Raikou and Entei, branch `navel-rock`) and for the Legacy changes Sasha approved on 2026-12-22, now being built from [legacy_build.md](legacy_build.md). Before it starts: merge what those decide, run the full suite, `make release`, `run_release.py`, and take the save snapshot (`check_save_layout.py --update`). From then on [save_compat.md](save_compat.md) applies. Tell Sasha when it is safe.
+7. **Sasha's first real playthrough can start** (2026-12-23), on `pokeemerald_release.gba` from `make release`. The save snapshot is committed, so [save_compat.md](save_compat.md) applies from now on: run `python3 tools/ditto/check_save_layout.py` before giving Sasha a newer ROM. Waiting for Sasha, none of it blocking: questions 89 (evolution levels) and 90 (the Frontier's LV. 50) in [questions.md](questions.md), and whether Raikou should get truer overworld colours (FireRed's own are greenish).
 
 ## Where we are
 
 The whole story can be played from Littleroot to Red: Hoenn to the storm, Kanto, Sevii, Johto, back through Kanto to Indigo, the end of Hoenn's story and its league, then Mt. Silver. All 386 Pokémon can be obtained (`check_dex.py`, 2026-12-22). How each part came about is in [history.md](history.md).
 
-What stands between here and Sasha's first real playthrough: Navel Rock (Raikou and Entei, being built) and the approved Legacy changes ([legacy_build.md](legacy_build.md)), then the steps in point 7 above.
+Nothing stands between here and Sasha's first real playthrough.
 
 ## Known gaps
 
@@ -52,6 +52,7 @@ What stands between here and Sasha's first real playthrough: Navel Rock (Raikou 
 - Cosmetic: many Johto people and all Johto trainer pictures are stand-ins; no door animations in Kanto; the player does not spin on spinner tiles.
 - FireRed's Vs. Seeker and Fame Checker, and the link minigames, are left out on purpose.
 - Levels in all three regions, and most boss teams, are first drafts to be judged by playing. `check_level_curve.py` only estimates.
+- `check_dex.py` lists the roaming Latis at Lv 90; the game uses 80 (`DITTO_ROAMER_LEVEL`). The listing is wrong, not the game.
 - Elm's first starter is lost if the party and all 16 boxes are full (left alone: practically unreachable).
 - Not played: the S.S. Tidal from Lilycove to Slateport with a save or blackout on the way, and a blackout after a railway ride. main_menu.c and intro.c were not reviewed.
 

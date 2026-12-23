@@ -12,7 +12,7 @@ python3 tools/ditto/check_save_layout.py             # before giving the player 
 
 It exits 1 and lists "BREAKS SAVES" if a saved struct member moved or changed size, or if an item, flag, var, trainer, move, species, ability, map (group and number), layout, map section or similar id changed number or disappeared. "Safe additions" are new ids and new room at the end of a save block. A rename is reported as breaking: it is safe only if the number still means the same thing.
 
-No snapshot is committed yet.
+The snapshot in `tools/ditto/save_layout.json` was taken on 2026-12-23, for the build Sasha's first playthrough starts on. Do not run `--update` again while that playthrough lasts, except to add safe additions.
 
 ## May change freely
 
