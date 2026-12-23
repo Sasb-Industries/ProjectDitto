@@ -159,6 +159,14 @@ function je2eAdvance(limit)
             log("the lead fainted, sending out the next Pokemon")
             wait(30); hold(KEY.DOWN, 4); wait(20); hold(KEY.A, 4); wait(30); hold(KEY.A, 4); wait(60)
         else
+            -- SHORTCUT: the authored leader teams hit back, so the lead keeps its HP and PP
+            if ktrInBattle() then
+                local mon = sym("gBattleMons")
+                if emu:read16(mon + 0x28) > 0 then
+                    emu:write16(mon + 0x28, emu:read16(mon + 0x2C))
+                    for m = 0, 3 do emu:write8(mon + 0x24 + m, 10) end
+                end
+            end
             hold(KEY.A, 4); wait(16)
         end
         n = n + 1
