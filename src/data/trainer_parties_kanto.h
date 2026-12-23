@@ -814,7 +814,7 @@ static const struct TrainerMonNoItemDefaultMoves sParty_KantoPicnickerDiana[] = 
     {
     .iv = 0,
     .lvl = 31,
-    .species = SPECIES_GOLDEEN,
+    .species = SPECIES_SEAKING,
     },
 };
 
