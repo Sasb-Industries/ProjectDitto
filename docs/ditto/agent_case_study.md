@@ -139,6 +139,11 @@ One row per task. "First pass" means merged without the lead changing the worker
 | E1 | Sonnet, low | S4 | First read of our engine code for bugs | 36 | $2.00 | partly | left about half the files unread | merged; two real bugs |
 | E2 | Sonnet, low | S4 | Second read: the rest, clock and memory tests | 33 | $1.34 | mostly | link, ferry and field-move code only skimmed | merged; one real bug |
 | RC | Sonnet, low | S3 | Saves and blackouts during rides, played | 32 | $1.45 | yes | none | merged; no game fault found |
+| LS | Sonnet, low | S3 | Legacy stats, abilities, evolutions | 30 | $1.66 | mostly | misread one Pokémon's abilities (Camerupt, Numel); the lead fixed it | merged |
+| LM | Sonnet, low | S3 | Legacy moves and level-up moves | 64 | $5.03 | yes | none | merged |
+| LX | Sonnet, low | S3 | Legacy small extras, rarer Johto Pokémon | 43 | $3.98 | mostly | the Black Belt had no shop; the lead added one | merged |
+| LH | Sonnet, low | S3 | Late Hoenn boss teams | 34 | $1.58 | yes | none; the lead changed one Pokémon of Drake's | merged |
+| LJ | Sonnet, low | S3 | Johto boss teams, swaps for one-species trainers | 41 | $2.14 | yes | reported that two teams contradict the gyms' own words; the lead changed them in the spec | merged; 590 of 590 |
 
 Costs from 2026-12-21 on were filled in on 2026-12-22 from the transcripts with `tools/ditto/lead/agent_cost.py`, which reproduces the first night's figures exactly; for those rows Calls counts model calls, for the earlier ones tool calls. Every agent, the lead and the totals per day are in [agent_costs.md](agent_costs.md). The lead stopped measuring on 2026-12-20 and wrote "n/m", later token counts, without saying so to Sasha; nothing had prevented it.
 
