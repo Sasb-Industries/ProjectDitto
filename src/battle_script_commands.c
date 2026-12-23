@@ -42,6 +42,7 @@
 #include "pokenav.h"
 #include "menu_specialized.h"
 #include "data.h"
+#include "ditto_hidden_power.h"
 #include "constants/abilities.h"
 #include "constants/battle_anim.h"
 #include "constants/battle_move_effects.h"
@@ -785,46 +786,67 @@ static const u16 sWeightToDamageTable[] =
     0xFFFF, 0xFFFF
 };
 
-static const u16 sPickupItems[] =
+// Project Ditto: Emerald Legacy's Pickup table, one row per ten levels. Columns add up to
+// sPickupProbabilities: 30%, six at 10%, two at 4%, two at 1%.
+#define PICKUP_SLOTS 11
+
+static const u16 sPickupItems[][PICKUP_SLOTS] =
 {
-    ITEM_POTION,
-    ITEM_ANTIDOTE,
-    ITEM_SUPER_POTION,
-    ITEM_GREAT_BALL,
-    ITEM_REPEL,
-    ITEM_ESCAPE_ROPE,
-    ITEM_X_ATTACK,
-    ITEM_FULL_HEAL,
-    ITEM_ULTRA_BALL,
-    ITEM_HYPER_POTION,
-    ITEM_RARE_CANDY,
-    ITEM_PROTEIN,
-    ITEM_REVIVE,
-    ITEM_HP_UP,
-    ITEM_FULL_RESTORE,
-    ITEM_MAX_REVIVE,
-    ITEM_PP_UP,
-    ITEM_MAX_ELIXIR,
+    { // levels 1-10
+        ITEM_POTION, ITEM_SUPER_POTION, ITEM_GREAT_BALL, ITEM_SUPER_REPEL,
+        ITEM_ETHER, ITEM_FULL_HEAL, ITEM_ULTRA_BALL, ITEM_HYPER_POTION,
+        ITEM_RARE_CANDY, ITEM_FULL_RESTORE, ITEM_NUGGET,
+    },
+    { // levels 11-20
+        ITEM_SUPER_POTION, ITEM_GREAT_BALL, ITEM_SUPER_REPEL, ITEM_ETHER,
+        ITEM_FULL_HEAL, ITEM_ULTRA_BALL, ITEM_HYPER_POTION, ITEM_RARE_CANDY,
+        ITEM_NUGGET, ITEM_NUGGET, ITEM_KINGS_ROCK,
+    },
+    { // levels 21-30
+        ITEM_GREAT_BALL, ITEM_SUPER_REPEL, ITEM_ETHER, ITEM_FULL_HEAL,
+        ITEM_ULTRA_BALL, ITEM_HYPER_POTION, ITEM_RARE_CANDY, ITEM_NUGGET,
+        ITEM_PP_UP, ITEM_KINGS_ROCK, ITEM_LEFTOVERS,
+    },
+    { // levels 31-40
+        ITEM_SUPER_REPEL, ITEM_ETHER, ITEM_FULL_HEAL, ITEM_ULTRA_BALL,
+        ITEM_HYPER_POTION, ITEM_RARE_CANDY, ITEM_NUGGET, ITEM_PP_UP,
+        ITEM_HP_UP, ITEM_LEFTOVERS, ITEM_BRIGHT_POWDER,
+    },
+    { // levels 41-50
+        ITEM_ETHER, ITEM_FULL_HEAL, ITEM_ULTRA_BALL, ITEM_HYPER_POTION,
+        ITEM_RARE_CANDY, ITEM_NUGGET, ITEM_PP_UP, ITEM_HP_UP,
+        ITEM_PROTEIN, ITEM_BRIGHT_POWDER, ITEM_WHITE_HERB,
+    },
+    { // levels 51-60
+        ITEM_FULL_HEAL, ITEM_ULTRA_BALL, ITEM_HYPER_POTION, ITEM_RARE_CANDY,
+        ITEM_NUGGET, ITEM_PP_UP, ITEM_HP_UP, ITEM_PROTEIN,
+        ITEM_IRON, ITEM_WHITE_HERB, ITEM_TM_FLAMETHROWER,
+    },
+    { // levels 61-70
+        ITEM_ULTRA_BALL, ITEM_HYPER_POTION, ITEM_RARE_CANDY, ITEM_NUGGET,
+        ITEM_PP_UP, ITEM_HP_UP, ITEM_PROTEIN, ITEM_IRON,
+        ITEM_CARBOS, ITEM_TM_FLAMETHROWER, ITEM_TM_ICE_BEAM,
+    },
+    { // levels 71-80
+        ITEM_HYPER_POTION, ITEM_RARE_CANDY, ITEM_NUGGET, ITEM_PP_UP,
+        ITEM_HP_UP, ITEM_PROTEIN, ITEM_IRON, ITEM_CARBOS,
+        ITEM_ZINC, ITEM_TM_ICE_BEAM, ITEM_TM_THUNDERBOLT,
+    },
+    { // levels 81-90
+        ITEM_RARE_CANDY, ITEM_NUGGET, ITEM_PP_UP, ITEM_HP_UP,
+        ITEM_PROTEIN, ITEM_IRON, ITEM_CARBOS, ITEM_ZINC,
+        ITEM_MAX_REVIVE, ITEM_TM_THUNDERBOLT, ITEM_TM_EARTHQUAKE,
+    },
+    { // levels 91-100
+        ITEM_NUGGET, ITEM_PP_UP, ITEM_HP_UP, ITEM_PROTEIN,
+        ITEM_IRON, ITEM_CARBOS, ITEM_ZINC, ITEM_MAX_REVIVE,
+        ITEM_MAX_ELIXIR, ITEM_TM_EARTHQUAKE, ITEM_RARE_CANDY,
+    },
 };
 
-static const u16 sRarePickupItems[] =
+static const u8 sPickupProbabilities[PICKUP_SLOTS] =
 {
-    ITEM_HYPER_POTION,
-    ITEM_NUGGET,
-    ITEM_KINGS_ROCK,
-    ITEM_FULL_RESTORE,
-    ITEM_ETHER,
-    ITEM_WHITE_HERB,
-    ITEM_TM_REST,
-    ITEM_ELIXIR,
-    ITEM_TM_FOCUS_PUNCH,
-    ITEM_LEFTOVERS,
-    ITEM_TM_EARTHQUAKE,
-};
-
-static const u8 sPickupProbabilities[] =
-{
-    30, 40, 50, 60, 70, 80, 90, 94, 98
+    30, 40, 50, 60, 70, 80, 90, 94, 98, 99, 100
 };
 
 static const u8 sEnvironmentToType[] =
@@ -8907,20 +8929,12 @@ static void Cmd_hiddenpowercalc(void)
                  | ((gBattleMons[gBattlerAttacker].spAttackIV & 2) << 3)
                  | ((gBattleMons[gBattlerAttacker].spDefenseIV & 2) << 4);
 
-    u8 typeBits  = ((gBattleMons[gBattlerAttacker].hpIV & 1) << 0)
-                 | ((gBattleMons[gBattlerAttacker].attackIV & 1) << 1)
-                 | ((gBattleMons[gBattlerAttacker].defenseIV & 1) << 2)
-                 | ((gBattleMons[gBattlerAttacker].speedIV & 1) << 3)
-                 | ((gBattleMons[gBattlerAttacker].spAttackIV & 1) << 4)
-                 | ((gBattleMons[gBattlerAttacker].spDefenseIV & 1) << 5);
-
     gDynamicBasePower = (40 * powerBits) / 63 + 30;
 
-    // Subtract 4 instead of 1 below because 3 types are excluded (TYPE_NORMAL, TYPE_MYSTERY and TYPE_FAIRY, as in Gen 6)
-    // The final + 1 skips past Normal, and the following conditional skips TYPE_MYSTERY
-    gBattleStruct->dynamicMoveType = ((NUMBER_OF_MON_TYPES - 4) * typeBits) / 63 + 1;
-    if (gBattleStruct->dynamicMoveType >= TYPE_MYSTERY)
-        gBattleStruct->dynamicMoveType++;
+    gBattleStruct->dynamicMoveType = DittoHiddenPowerType(gBattleMons[gBattlerAttacker].hpIV,
+        gBattleMons[gBattlerAttacker].attackIV, gBattleMons[gBattlerAttacker].defenseIV,
+        gBattleMons[gBattlerAttacker].speedIV, gBattleMons[gBattlerAttacker].spAttackIV,
+        gBattleMons[gBattlerAttacker].spDefenseIV);
     gBattleStruct->dynamicMoveType |= F_DYNAMIC_TYPE_IGNORE_PHYSICALITY | F_DYNAMIC_TYPE_SET;
 
     gBattlescriptCurrInstr++;
@@ -9720,19 +9734,12 @@ static void Cmd_pickup(void)
                 if (lvlDivBy10 > 9)
                     lvlDivBy10 = 9;
 
-                for (j = 0; j < (int)ARRAY_COUNT(sPickupProbabilities); j++)
+                for (j = 0; j < PICKUP_SLOTS - 1; j++)
                 {
                     if (sPickupProbabilities[j] > rand)
-                    {
-                        SetMonData(&gPlayerParty[i], MON_DATA_HELD_ITEM, &sPickupItems[lvlDivBy10 + j]);
                         break;
-                    }
-                    else if (rand == 99 || rand == 98)
-                    {
-                        SetMonData(&gPlayerParty[i], MON_DATA_HELD_ITEM, &sRarePickupItems[lvlDivBy10 + (99 - rand)]);
-                        break;
-                    }
                 }
+                SetMonData(&gPlayerParty[i], MON_DATA_HELD_ITEM, &sPickupItems[lvlDivBy10][j]);
             }
         }
     }
