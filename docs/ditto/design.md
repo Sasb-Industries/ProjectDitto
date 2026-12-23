@@ -119,7 +119,7 @@ One Game Boy Advance game on the Emerald engine covering Hoenn, Kanto, the Sevii
 | Unown | "!" and "?" are the reward for solving all four Ruins of Alph puzzles. Each Tanoby Ruins chamber has FireRed's own letters. (decided 2026-12-21) |
 | Swarms | None. (decided 2026-12-21) |
 | Draft levels | The Johto, Sevii and late Hoenn levels are accepted; tune by playing. (decided 2026-12-21) |
-| Gift, prize and static levels | The area's level, rounded to a multiple of 5 (Dratini 65, Suicune, Ho-Oh and Lugia 75). Zapdos stays at 55, although it may disobey if caught before the third Kanto badge. (decided 2026-12-21) |
+| Gift, prize and static levels | The area's level, rounded to a multiple of 5 (Dratini 65, Ho-Oh 75; Suicune, Lugia and Celebi 70, lowered from 75 on 2026-12-22 so they do not outclass the bosses around them). Zapdos stays at 55, although it may disobey if caught before the third Kanto badge. (decided 2026-12-21) |
 | Radio Tower | Giovanni's team there is accepted. The Radio Tower and Underground trainers go up to 65–70. (decided 2026-12-21) |
 | High-level Graveler, Machoke, Haunter, Kadabra | Appear evolved only if their pre-evolutions can be caught elsewhere at appropriate levels. (decided 2026-12-21) |
 | Up-Grade and Deep Sea items | Celadon's department store sells the Up-Grade; wild Clamperl sometimes hold a Deep Sea Tooth or a Deep Sea Scale. (decided 2026-12-21) |

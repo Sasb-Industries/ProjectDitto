@@ -9,7 +9,7 @@ local function toCelebi()
     end
     ja9ToBattle()
     local sp, lvl = ktrEnemy(1)
-    expect(sp == C.SPECIES_CELEBI and lvl == 75, "CELEBI Lv 75 (" .. tostring(sp) .. " " .. tostring(lvl) .. ")")
+    expect(sp == C.SPECIES_CELEBI and lvl == 70, "CELEBI Lv 70 (" .. tostring(sp) .. " " .. tostring(lvl) .. ")")
 end
 
 local function lost(tag)
@@ -49,7 +49,7 @@ test(function()
     end
     ja9ToBattle()
     local sp, lvl = ktrEnemy(1)
-    expect(sp == C.SPECIES_CELEBI and lvl == 75, "it came back after the league, Lv 75")
+    expect(sp == C.SPECIES_CELEBI and lvl == 70, "it came back after the league, Lv 70")
     expect(ja9Run(), "ran again")
     lost("ran again")
 

@@ -787,7 +787,7 @@ IlexForest_ShrineScript::
 	playmoncry SPECIES_CELEBI, CRY_MODE_ENCOUNTER
 	delay 15
 	waitmoncry
-	setwildbattle SPECIES_CELEBI, 75
+	setwildbattle SPECIES_CELEBI, 70
 	dowildbattle
 	specialvar VAR_RESULT, GetBattleOutcome
 	goto_if_ne VAR_RESULT, B_OUTCOME_CAUGHT, IlexForest_Shrine_Leave
@@ -813,7 +813,7 @@ IlexForest_Shrine_Again::
 	playmoncry SPECIES_CELEBI, CRY_MODE_ENCOUNTER
 	delay 15
 	waitmoncry
-	setwildbattle SPECIES_CELEBI, 75
+	setwildbattle SPECIES_CELEBI, 70
 	dowildbattle
 	specialvar VAR_RESULT, GetBattleOutcome
 	goto_if_ne VAR_RESULT, B_OUTCOME_CAUGHT, IlexForest_Shrine_Leave

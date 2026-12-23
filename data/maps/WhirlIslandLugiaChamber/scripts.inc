@@ -27,7 +27,7 @@ WhirlIslandLugiaChamber_Lugia::
 	delay 15
 	waitmoncry
 	setflag FLAG_JOHTO_STORY_FOUGHT_LUGIA
-	setwildbattle SPECIES_LUGIA, 75  @ top of the clair stage's wild band + 5, rounded; Crystal's is 60
+	setwildbattle SPECIES_LUGIA, 70  @ below the bosses around it (Sasha, 2026-12-22)
 	dowildbattle
 	specialvar VAR_RESULT, GetBattleOutcome
 	goto_if_ne VAR_RESULT, B_OUTCOME_CAUGHT, WhirlIslandLugiaChamber_EventScript_Gone
