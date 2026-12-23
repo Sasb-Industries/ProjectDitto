@@ -36,6 +36,10 @@ OneIsland_Harbor_EventScript_Sailor::
 	goto DittoSeagallop_Sailor
 	end
 
+OneIsland_Harbor_EventScript_DittoOldFisherman::
+	goto DittoSeagallop_OldFisherman
+	end
+
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for OneIsland_Harbor, translated by tools/ditto/import_frlg_events.py.
 @ FireRed map scripts not ported (story state): MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE OneIsland_Harbor_OnWarp; MAP_SCRIPT_ON_FRAME_TABLE OneIsland_Harbor_OnFrame

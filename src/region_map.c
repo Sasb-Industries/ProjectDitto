@@ -435,6 +435,9 @@ bool32 DittoIsRegionMapVisited(u8 regionType)
         return TRUE;
     if (regionType == REGIONMAP_JOHTO && FlagGet(FLAG_JOHTO_A1_ARRIVED))
         return TRUE;
+    // NAVEL ROCK's page can be looked at once the ferry's rumour is heard.
+    if (regionType == REGIONMAP_SEVII45 && FlagGet(FLAG_DITTO_HEARD_NAVEL_RUMOUR))
+        return TRUE;
     // A region's Fly destinations carry its visited flags.
     for (i = 0; i < sRegionDefs[regionType].numFlyDests; i++)
     {
@@ -676,11 +679,11 @@ static const union AnimCmd *const sRegionMapPlayerIconAnimTable[] =
 };
 
 // Event islands that don't appear on map. (Southern Island does)
+// Project Ditto: NAVEL ROCK has a square on the Sevii map, so it is not one of them.
 static const mapsec_u8_t sMapSecIdsOffMap[] =
 {
     MAPSEC_BIRTH_ISLAND,
-    MAPSEC_FARAWAY_ISLAND,
-    MAPSEC_NAVEL_ROCK
+    MAPSEC_FARAWAY_ISLAND
 };
 
 static const u16 sRegionMapFramePal[] = INCGFX_U16("graphics/pokenav/region_map/frame.png", ".gbapal");

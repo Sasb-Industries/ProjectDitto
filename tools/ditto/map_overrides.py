@@ -52,6 +52,11 @@ LAYOUT_PATCHES = {
     ],
 }
 
+# Navel Rock's top room: a ridge of rock shuts off the way east, to the stairs down to the Base. It is
+# climbed with ROCK CLIMB (src/data/ditto_rock_climb_spots.h). Three Strength boulders shut off the way
+# west, to the summit (objects in the map, not tiles).
+LAYOUT_PATCHES["Kanto_NavelRock_Fork"] = [("tiles", 20, 1, [[0x0690, 0x0692]] * 3)]
+
 # The New Bark bedroom: Crystal draws the bed there through its decoration system, which is not
 # imported, so the feathery bed is put back where Crystal places it (top and bottom half, solid).
 LAYOUT_PATCHES["PlayersHouse2F"] = [("tiles", 0, 4, [[0x0421], [0x0422]])]

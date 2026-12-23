@@ -2,8 +2,8 @@
 @ Stepping on (10,6) while VAR_JOHTO_RELEASE_SCENE is 0 plays Crystal's "release the beasts" scene: Raikou,
 @ Entei and Suicune wake, run off in three directions, and the ladder at (7,15) appears. It sets
 @ FLAG_JOHTO_STORY_BEASTS_RELEASED and the first step of VAR_JOHTO_SUICUNE_CHASE. Crystal then starts Raikou
-@ and Entei roaming; here they do not roam and are not placed anywhere (Sasha places them later): after the
-@ scene they are simply gone. Jumps ignore walls (as Crystal's fast_jump_step does).
+@ and Entei roaming; here they do not roam: after the scene they are gone from JOHTO and wait on NAVEL ROCK
+@ (NavelRock_Summit and NavelRock_Base). Jumps ignore walls (as Crystal's fast_jump_step does).
 @ The two sets of beast objects are Crystal's: the dormant ones (BEASTS_2, shown until the scene) are swapped
 @ one by one for the awake ones (BEASTS_1) as each cries.
 
@@ -12,7 +12,6 @@ BurnedTowerB1F_MapScripts::
 	.byte 0
 
 BurnedTowerB1F_OnTransition:
-	call BurnedTowerB1F_ShowEntei
 	goto_if_set FLAG_JOHTO_STORY_BEASTS_RELEASED, BurnedTowerB1F_AfterRelease
 	clearflag FLAG_JOHTO_HIDE_BURNED_TOWER_B1F_BEASTS_2
 	setmetatile 7, 15, 0x001, FALSE
@@ -21,37 +20,6 @@ BurnedTowerB1F_OnTransition:
 BurnedTowerB1F_AfterRelease::
 	setflag FLAG_JOHTO_HIDE_BURNED_TOWER_B1F_BEASTS_2
 	setvar VAR_JOHTO_RELEASE_SCENE, 1
-	end
-
-@ Project Ditto: ENTEI comes back to the basement (Sasha, 2026-12-21).
-@ ENTEI is here once SUICUNE's battle at the Tin Tower is over, until it has been met; if it was not caught it
-@ is back after the Hoenn league, as often as it takes.
-BurnedTowerB1F_ShowEntei::
-	setflag FLAG_JOHTO_STORY_HIDE_ENTEI
-	goto_if_unset FLAG_JOHTO_STORY_FOUGHT_SUICUNE, BurnedTowerB1F_ShowEnteiDone
-	goto_if_set FLAG_JOHTO_STORY_CAUGHT_ENTEI, BurnedTowerB1F_ShowEnteiDone
-	goto_if_unset FLAG_JOHTO_STORY_FOUGHT_ENTEI, BurnedTowerB1F_ShowEnteiHere
-	goto_if_unset FLAG_SYS_GAME_CLEAR, BurnedTowerB1F_ShowEnteiDone
-BurnedTowerB1F_ShowEnteiHere::
-	clearflag FLAG_JOHTO_STORY_HIDE_ENTEI
-BurnedTowerB1F_ShowEnteiDone::
-	return
-
-BurnedTowerB1F_Entei::
-	lock
-	faceplayer
-	playmoncry SPECIES_ENTEI, CRY_MODE_ENCOUNTER
-	delay 15
-	waitmoncry
-	setwildbattle SPECIES_ENTEI, 75
-	dowildbattle
-	setflag FLAG_JOHTO_STORY_FOUGHT_ENTEI  @ a blackout ends the script first, so it is still there
-	specialvar VAR_RESULT, GetBattleOutcome
-	goto_if_ne VAR_RESULT, B_OUTCOME_CAUGHT, BurnedTowerB1F_EnteiGone
-	setflag FLAG_JOHTO_STORY_CAUGHT_ENTEI
-BurnedTowerB1F_EnteiGone::
-	removeobject LOCALID_BURNED_TOWER_ENTEI
-	release
 	end
 
 BurnedTowerB1F_ReleaseTheBeasts::

@@ -74,6 +74,7 @@
 #include "constants/items.h"
 #include "constants/moves.h"
 #include "constants/party_menu.h"
+#include "constants/region_map_sections.h"
 #include "constants/rgb.h"
 #include "constants/songs.h"
 
@@ -3979,6 +3980,9 @@ static void DisplayCantUseSurfMessage(void)
 
 static bool8 SetUpFieldMove_Fly(void)
 {
+    // Project Ditto: NAVEL ROCK is reached and left by the SEAGALLOP only.
+    if (gMapHeader.regionMapSectionId == MAPSEC_NAVEL_ROCK)
+        return FALSE;
     if (Overworld_MapTypeAllowsTeleportAndFly(gMapHeader.mapType) == TRUE)
         return TRUE;
     else

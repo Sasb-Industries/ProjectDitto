@@ -124,6 +124,13 @@ HAND_OVERRIDES = {
     "PalletTown_PlayersHouse_1F": {"PalletTown_PlayersHouse_1F_EventScript_Mom": {"graphics_id": "OBJ_EVENT_GFX_KANTO_WOMAN_1"}},
     # The Deoxys puzzle uses Emerald's triangle: its palettes are what the puzzle code changes.
     "Kanto_BirthIsland_Exterior": {"BirthIsland_Exterior_EventScript_Triangle": {"graphics_id": "OBJ_EVENT_GFX_DEOXYS_TRIANGLE"}},
+    # Navel Rock: RAIKOU and ENTEI wait where FireRed's ticket-only HO-OH and LUGIA do (design.md). "x", "y",
+    # "flag" and "local_id" replace FireRed's too; their scripts add them when the player comes near.
+    "NavelRock_Summit": {"0x0": {"label": "NavelRock_Summit_EventScript_Raikou", "graphics_id": "OBJ_EVENT_GFX_KANTO_RAIKOU",
+                                 "x": 9, "y": 11, "flag": "FLAG_JOHTO_STORY_HIDE_RAIKOU", "local_id": "LOCALID_NAVEL_ROCK_RAIKOU"}},
+    "NavelRock_Base": {"NavelRock_Base_EventScript_Lugia": {"label": "NavelRock_Base_EventScript_Entei",
+                                 "graphics_id": "OBJ_EVENT_GFX_KANTO_ENTEI", "x": 10, "y": 14,
+                                 "flag": "FLAG_JOHTO_STORY_HIDE_ENTEI", "local_id": "LOCALID_NAVEL_ROCK_ENTEI"}},
 }
 
 # Objects whose sprite FireRed sets from a var in a map script; the sprite they show here.
@@ -826,6 +833,11 @@ class Importer:
                 if spec.get("graphics_id"):
                     obj["graphics_id"] = spec["graphics_id"]
                 obj["flag"] = self.object_flag(flag, False) if spec.get("keep_flag", True) else "0"
+                for key in ("x", "y", "flag", "local_id"):
+                    if key in spec:
+                        obj[key] = spec[key]
+                if "local_id" in obj:
+                    obj.move_to_end("local_id", last=False)
                 auto_merged.add(our_label)
                 self.stats["objects: hand-scripted in place"] += 1
                 objects.append(obj)

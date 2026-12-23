@@ -483,4 +483,7 @@
 #define FLAG_KANTO_STORY_MAGIKARP_RECORD         JOHTO_STORY_FLAG(473) // the first MAGIKARP has been measured
 #define VAR_KANTO_MAGIKARP_SIZE_RECORD           JOHTO_STORY_VAR(89)   // FireRed's size hash; 0 is the default size
 
+// ---- Navel Rock (flags 474-478) ----
+#define FLAG_DITTO_HEARD_NAVEL_RUMOUR            JOHTO_STORY_FLAG(474) // the old fisherman told of it: the ferry sails there
+
 #endif // GUARD_CONSTANTS_DITTO_JOHTO_STORY_H

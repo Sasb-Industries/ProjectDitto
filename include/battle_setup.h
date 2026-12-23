@@ -25,6 +25,7 @@ void StartWallyTutorialBattle(void);
 void BattleSetup_StartScriptedWildBattle(void);
 extern bool8 gDittoNoEscapeBattle; // Project Ditto: Suicune at Tin Tower
 void DittoStartSuicuneBattle(void);
+void DittoStartBeastBattle(void);
 void BattleSetup_StartLatiBattle(void);
 void BattleSetup_StartLegendaryBattle(void);
 void StartGroudonKyogreBattle(void);

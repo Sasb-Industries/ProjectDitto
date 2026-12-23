@@ -61,6 +61,11 @@ static const struct RockClimbSpot sRockClimbSpots[] =
     {MAP_GROUP(MAP_SEAFOAM_ISLANDS_B4F), MAP_NUM(MAP_SEAFOAM_ISLANDS_B4F), 10, 4, DIR_NORTH, 1, TRUE},
     {MAP_GROUP(MAP_SEAFOAM_ISLANDS_B4F), MAP_NUM(MAP_SEAFOAM_ISLANDS_B4F), 11, 4, DIR_NORTH, 1, TRUE},
 
+    // Navel Rock: the ridge across the top room, on the way to the Base (map_overrides.py).
+    {MAP_GROUP(MAP_KANTO_NAVEL_ROCK_FORK), MAP_NUM(MAP_KANTO_NAVEL_ROCK_FORK), 20, 1, DIR_EAST, 2},
+    {MAP_GROUP(MAP_KANTO_NAVEL_ROCK_FORK), MAP_NUM(MAP_KANTO_NAVEL_ROCK_FORK), 20, 2, DIR_EAST, 2},
+    {MAP_GROUP(MAP_KANTO_NAVEL_ROCK_FORK), MAP_NUM(MAP_KANTO_NAVEL_ROCK_FORK), 20, 3, DIR_EAST, 2},
+
     // Route 114: the cliff beside the Meteor Falls cave mouth, up to the ledge below the peak where
     // JIRACHI is met.
     {MAP_GROUP(MAP_ROUTE114), MAP_NUM(MAP_ROUTE114), 10, 63, DIR_NORTH, 5},

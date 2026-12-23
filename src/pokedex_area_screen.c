@@ -190,6 +190,13 @@ static const u16 sFeebasData[][3] =
     {NUM_SPECIES}
 };
 
+// Project Ditto: beasts that wait in one place, shown there like the wild ones.
+static const u16 sDittoStaticData[][3] =
+{
+    {SPECIES_RAIKOU, MAP_GROUP(MAP_NAVEL_ROCK_SUMMIT), MAP_NUM(MAP_NAVEL_ROCK_SUMMIT)},
+    {SPECIES_ENTEI,  MAP_GROUP(MAP_NAVEL_ROCK_BASE),   MAP_NUM(MAP_NAVEL_ROCK_BASE)},
+};
+
 static const mapsec_u16_t sLandmarkData[][2] =
 {
     {MAPSEC_SKY_PILLAR,       FLAG_LANDMARK_SKY_PILLAR},
@@ -341,6 +348,14 @@ static void FindMapsWithMon(u16 species)
                 if (AddMapWithMon(sFeebasData[i][1], sFeebasData[i][2]))
                     sPokedexAreaScreen->timeMask = AREA_TIME_ALL;
             }
+        }
+
+        for (i = 0; i < ARRAY_COUNT(sDittoStaticData); i++)
+        {
+            if (species == sDittoStaticData[i][0]
+             && GetRegionOfMap(sDittoStaticData[i][1], sDittoStaticData[i][2]) == sPokedexAreaScreen->region
+             && AddMapWithMon(sDittoStaticData[i][1], sDittoStaticData[i][2]))
+                sPokedexAreaScreen->timeMask = AREA_TIME_ALL;
         }
 
         // Add regular species to the area map

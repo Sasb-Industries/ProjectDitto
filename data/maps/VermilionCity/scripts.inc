@@ -347,6 +347,10 @@ VermilionCity_Text_LookAroundHarbor:
 	.string "The harbor's quiet without a ship.\p"
 	.string "Want to take a look around?$"
 
+VermilionCity_EventScript_DittoOldFisherman::
+	goto DittoSeagallop_OldFisherman
+	end
+
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for VermilionCity, translated by tools/ditto/import_frlg_events.py.
 @ FireRed map scripts not ported (story state): MAP_SCRIPT_ON_TRANSITION VermilionCity_OnTransition; MAP_SCRIPT_ON_FRAME_TABLE VermilionCity_OnFrame

@@ -934,6 +934,13 @@ static const struct MenuAction MultichoiceList_DittoMushrooms[] = {{sText_DittoT
 
 static const struct MenuAction MultichoiceList_DittoSea4567[] = {{sText_DittoSeaFour}, {sText_DittoSeaFive}, {sText_DittoSeaSix}, {sText_DittoSeaSeven}, {sText_DittoSeaBack}, {gText_Exit}};
 
+static const u8 sText_DittoSeaNavel[] = _("NAVEL ROCK");
+static const struct MenuAction MultichoiceList_DittoSea123Navel[] = {{sText_DittoSeaOne}, {sText_DittoSeaTwo}, {sText_DittoSeaThree}, {sText_DittoSeaNavel}, {gText_Exit}};
+static const struct MenuAction MultichoiceList_DittoSeaV23Navel[] = {{sText_DittoSeaVermilion}, {sText_DittoSeaTwo}, {sText_DittoSeaThree}, {sText_DittoSeaNavel}, {gText_Exit}};
+static const struct MenuAction MultichoiceList_DittoSeaV13Navel[] = {{sText_DittoSeaVermilion}, {sText_DittoSeaOne}, {sText_DittoSeaThree}, {sText_DittoSeaNavel}, {gText_Exit}};
+static const struct MenuAction MultichoiceList_DittoSeaV12Navel[] = {{sText_DittoSeaVermilion}, {sText_DittoSeaOne}, {sText_DittoSeaTwo}, {sText_DittoSeaNavel}, {gText_Exit}};
+static const struct MenuAction MultichoiceList_DittoSeaAllMoreNavel[] = {{sText_DittoSeaVermilion}, {sText_DittoSeaOne}, {sText_DittoSeaTwo}, {sText_DittoSeaThree}, {sText_DittoSeaNavel}, {sText_DittoSeaMore}, {gText_Exit}};
+
 // Project Ditto: Trainer Tower's challenges
 static const u8 sText_DittoTowerSingle[] = _("SINGLE");
 static const u8 sText_DittoTowerDouble[] = _("DOUBLE");
@@ -1110,6 +1117,11 @@ static const struct MultichoiceListStruct sMultichoiceLists[] =
     [MULTI_DITTO_INCUBATOR_4] = MULTICHOICE(MultichoiceList_DittoIncubator4),
     [MULTI_DITTO_INCUBATOR_5] = MULTICHOICE(MultichoiceList_DittoIncubator5),
     [MULTI_DITTO_INCUBATOR_6] = MULTICHOICE(MultichoiceList_DittoIncubator6),
+    [MULTI_DITTO_SEA_123_NAVEL] = MULTICHOICE(MultichoiceList_DittoSea123Navel),
+    [MULTI_DITTO_SEA_V23_NAVEL] = MULTICHOICE(MultichoiceList_DittoSeaV23Navel),
+    [MULTI_DITTO_SEA_V13_NAVEL] = MULTICHOICE(MultichoiceList_DittoSeaV13Navel),
+    [MULTI_DITTO_SEA_V12_NAVEL] = MULTICHOICE(MultichoiceList_DittoSeaV12Navel),
+    [MULTI_DITTO_SEA_ALL_MORE_NAVEL] = MULTICHOICE(MultichoiceList_DittoSeaAllMoreNavel),
 };
 
 const u8 *const gStdStrings[] =
