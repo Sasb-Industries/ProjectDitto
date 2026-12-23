@@ -1,0 +1,28 @@
+-- Climbing a waterfall needs HM07 in the bag as well as Kanto's seventh badge and a Pokemon
+-- that knows the move, at the falls and from the party menu.
+test(function()
+    newgame()
+    repel()
+    givemon(C.SPECIES_GYARADOS, 100, C.MOVE_SURF, C.MOVE_WATERFALL)
+    giveitem(C.ITEM_HM03)
+    setflag(C.FLAG_SYS_POKEMON_GET)
+    setflag(C.FLAG_BADGE05_GET)
+    kantobadges(7)
+    warp(C.MAP_TOHJO_FALLS, 22, 14)
+    expect(surfon(KEY.LEFT) and goany(20, 10), "surfed to the foot of the east falls (" .. where() .. ")")
+    face(KEY.UP)
+    interact()
+    shot("kleg_mv_waterfall_no_hm")
+    expect(dismiss() > 0, "A at the falls shows a message")
+    wait(60)
+    expect(at(C.MAP_TOHJO_FALLS, 20, 10) and hascontrol(), "no HM: stays below (" .. where() .. ")")
+    partymove(0, 1) -- SURF, WATERFALL
+    wait(120)
+    shot("kleg_mv_waterfall_menu_no_hm")
+    leavemenus()
+    expect(at(C.MAP_TOHJO_FALLS, 20, 10), "no HM: the party menu does not climb (" .. where() .. ")")
+    giveitem(C.ITEM_HM07)
+    wait(60) -- already facing north: pressing UP again would ride into the current
+    expect(climbwaterfall() and at(C.MAP_TOHJO_FALLS, 20, 5), "with HM07 the falls are climbed (" .. where() .. ")")
+    shot("kleg_mv_waterfall_hm")
+end)

@@ -1144,13 +1144,13 @@ static const struct TrainerMonNoItemCustomMoves sParty_Wendy[] = {
     .iv = 100,
     .lvl = 79,
     .species = SPECIES_MAWILE,
-    .moves = {MOVE_BATON_PASS, MOVE_CRUNCH, MOVE_FAKE_TEARS, MOVE_BITE}
+    .moves = {MOVE_BATON_PASS, MOVE_CRUNCH, MOVE_FAKE_TEARS, MOVE_FAINT_ATTACK}
     },
     {
     .iv = 100,
     .lvl = 79,
     .species = SPECIES_ROSELIA,
-    .moves = {MOVE_PETAL_DANCE, MOVE_MAGICAL_LEAF, MOVE_GRASS_WHISTLE, MOVE_LEECH_SEED}
+    .moves = {MOVE_GIGA_DRAIN, MOVE_PETAL_DANCE, MOVE_GRASS_WHISTLE, MOVE_LEECH_SEED}
     },
     {
     .iv = 100,
@@ -3353,7 +3353,7 @@ static const struct TrainerMonItemCustomMoves sParty_Drake[] = {
     .lvl = 87,
     .species = SPECIES_FLYGON,
     .heldItem = ITEM_NONE,
-    .moves = {MOVE_FLAMETHROWER, MOVE_CRUNCH, MOVE_DRAGON_BREATH, MOVE_EARTHQUAKE}
+    .moves = {MOVE_FLAMETHROWER, MOVE_CRUNCH, MOVE_DRAGON_CLAW, MOVE_EARTHQUAKE}
     },
     {
     .iv = 255,

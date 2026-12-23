@@ -239,7 +239,10 @@ def build_party(dex, orig, top, spread, boss, floor, map_name, cap=CAP):
                 sp = m["species"]
         moves = m["moves"]
         if moves is not None:
-            moves = T.update_moves(dex, m["species"], m["lvl"], sp, lvl, moves)
+            # leave a boss swap's move for swap_moves(), or it would be there twice
+            avoid = {"MOVE_" + new for s in BOSS_SWAPS.values() for (species, old), new in s.items()
+                     if "SPECIES_" + species == sp and "MOVE_" + old in moves}
+            moves = T.update_moves(dex, m["species"], m["lvl"], sp, lvl, moves, avoid)
         out.append({"lvl": lvl, "species": sp, "moves": moves})
     return out
 
