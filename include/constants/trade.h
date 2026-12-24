@@ -5,9 +5,9 @@
 #define TRADE_PARTNER 1
 
 // In-game Trade IDs
-#define INGAME_TRADE_SEEDOT 0
-#define INGAME_TRADE_PLUSLE 1
-#define INGAME_TRADE_HORSEA 2
+#define INGAME_TRADE_NUMEL 0
+#define INGAME_TRADE_SNORUNT 1
+#define INGAME_TRADE_BAGON 2
 #define INGAME_TRADE_MEOWTH 3
 #define INGAME_TRADE_VOLTORB 4 // Project Ditto: Tim in Olivine City (Crystal NPC_TRADE_TIM)
 #define INGAME_TRADE_KYLE 5 // Project Ditto: Kyle in Violet City (Crystal NPC_TRADE_KYLE). Later trades append after this.

@@ -1,6 +1,6 @@
 -- Hail and sandstorm as in Emerald Legacy: Ice types take less physical damage in hail and
 -- Blizzard cannot miss; Rock types take less special damage in a sandstorm.
-MAX_FRAMES = 60 * 60 * 30
+MAX_FRAMES = 60 * 60 * 90
 
 local HAIL, SAND = 0x80, 0x10
 
@@ -25,7 +25,7 @@ test(function()
 
     local function check(tag, defender, move, weather, lo, hi)
         local clear, rough = 0, 0
-        for seed = 31, 33 do
+        for seed = 31, 36 do
             clear = clear + hit(defender, move, nil, seed)
             rough = rough + hit(defender, move, weather, seed)
         end

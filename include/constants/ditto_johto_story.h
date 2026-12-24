@@ -423,7 +423,7 @@
 #define FLAG_JOHTO_SHIP_GOT_METAL_COAT           JOHTO_STORY_FLAG(596)
 // 1: just boarded; 2: the grandfather will run into the player; 3, 4: leaving the ship at Olivine, Vermilion
 #define VAR_JOHTO_SHIP_SCENE                     JOHTO_STORY_VAR(86)
-// ---- Jirachi's seven wishes (flags 540-579, src/ditto_wishes.c) ----
+// ---- Jirachi's seven wishes (flags 540-564, src/ditto_wishes.c) ----
 #define FLAG_JOHTO_WISH_STARTED            JOHTO_STORY_FLAG(540)
 #define FLAG_JOHTO_WISH_TREE_ASKED         JOHTO_STORY_FLAG(541)
 #define FLAG_JOHTO_WISH_DONE_TREE          JOHTO_STORY_FLAG(542)
@@ -485,5 +485,12 @@
 
 // ---- Navel Rock (flags 474-478) ----
 #define FLAG_DITTO_HEARD_NAVEL_RUMOUR            JOHTO_STORY_FLAG(474) // the old fisherman told of it: the ferry sails there
+
+// ---- Contest prizes at the LILYCOVE MUSEUM (flags 565-569, the unused end of Jirachi's) ----
+#define FLAG_DITTO_PRIZE_COOL                    JOHTO_STORY_FLAG(565)
+#define FLAG_DITTO_PRIZE_BEAUTY                  JOHTO_STORY_FLAG(566)
+#define FLAG_DITTO_PRIZE_CUTE                    JOHTO_STORY_FLAG(567)
+#define FLAG_DITTO_PRIZE_SMART                   JOHTO_STORY_FLAG(568)
+#define FLAG_DITTO_PRIZE_TOUGH                   JOHTO_STORY_FLAG(569)
 
 #endif // GUARD_CONSTANTS_DITTO_JOHTO_STORY_H

@@ -12,22 +12,22 @@ STRUGGLE is meant to have none.
 
 ## Moves that only a three-lesson tutor gives
 
-BLAST BURN, HYDRO CANNON, FRENZY PLANT
+none
 
 ## Moves whose tutor teaches only three times in all (other sources in brackets)
 
-- DOUBLE EDGE (level-up (34 species), egg move): SootopolisCity_PokemonCenter_1F, VictoryRoad_2F
-- MIMIC (level-up (2 species), egg move): LavaridgeTown_House, SaffronCity_CopycatsHouse_2F
+- DOUBLE EDGE (level-up (54 species), egg move): SootopolisCity_PokemonCenter_1F, VictoryRoad_2F
+- MIMIC (level-up (5 species), egg move): LavaridgeTown_House, SaffronCity_CopycatsHouse_2F
 - METRONOME (level-up (5 species), egg move): CinnabarIsland_PokemonLab_ResearchRoom, FallarborTown_Mart
-- EXPLOSION (level-up (17 species), egg move): MtEmber_Exterior, PacifidlogTown_PokemonCenter_1F
-- SUBSTITUTE (level-up (2 species), egg move): FuchsiaCity, LilycoveCity_DepartmentStoreRooftop
-- ROLLOUT (level-up (14 species), egg move): MauvilleCity
-- SWAGGER (level-up (10 species), egg move): SlateportCity_PokemonFanClub
-- SLEEP TALK (level-up (3 species), egg move): FortreeCity_House2
-- MOONLIGHT (level-up (7 species), egg move): MtMoon_1F
-- BLAST BURN (nothing else): Cape Brink
-- HYDRO CANNON (nothing else): Cape Brink
-- FRENZY PLANT (nothing else): Cape Brink
+- EXPLOSION (level-up (18 species), egg move): MtEmber_Exterior, PacifidlogTown_PokemonCenter_1F
+- SUBSTITUTE (level-up (4 species), egg move): FuchsiaCity, LilycoveCity_DepartmentStoreRooftop
+- ROLLOUT (level-up (19 species), egg move): MauvilleCity
+- SWAGGER (level-up (11 species), egg move): SlateportCity_PokemonFanClub
+- SLEEP TALK (level-up (8 species), egg move): FortreeCity_House2
+- MOONLIGHT (level-up (11 species), egg move): MtMoon_1F
+- BLAST BURN (level-up (1 species)): Cape Brink
+- HYDRO CANNON (level-up (1 species)): Cape Brink
+- FRENZY PLANT (level-up (1 species)): Cape Brink
 
 ## Crystal's TMs that are not TMs here
 
@@ -35,18 +35,18 @@ BLAST BURN, HYDRO CANNON, FRENZY PLANT
 
 | Move | Ways to learn it today | Cannot | Proposal | Why |
 |---|---|---|---|---|
-| ROLLOUT | level-up (14 species); limited tutor (MauvilleCity); egg move (2 species) | 0 | leave | the Mauville tutor teaches it three times |
+| ROLLOUT | level-up (19 species); limited tutor (MauvilleCity); egg move (2 species) | 0 | leave | the Mauville tutor teaches it three times |
 | PSYCH UP | level-up (11 species); repeatable tutor (Battle Frontier (BP)); egg move (16 species) | 0 | leave | Frontier tutor repeats it |
 | SNORE | level-up (10 species); repeatable tutor (Battle Frontier (BP)); egg move (7 species) | 0 | leave | Frontier tutor repeats it |
-| ENDURE | level-up (12 species); repeatable tutor (Battle Frontier (BP)); egg move (6 species) | 0 | leave | Frontier tutor repeats it |
-| ICE PUNCH | level-up (4 species); repeatable tutor (Battle Frontier (BP)); egg move (5 species) | 0 | leave | Frontier tutor repeats it |
-| SWAGGER | level-up (10 species); limited tutor (SlateportCity_PokemonFanClub); egg move (6 species) | 0 | leave | the Slateport tutor teaches it three times |
-| SLEEP TALK | level-up (3 species); limited tutor (FortreeCity_House2); egg move (10 species) | 0 | leave | the Fortree tutor teaches it three times |
-| SWIFT | level-up (23 species); repeatable tutor (Battle Frontier (BP)); egg move (2 species) | 0 | leave | Frontier tutor repeats it |
-| DEFENSE CURL | level-up (22 species); repeatable tutor (Battle Frontier (BP)); egg move (1 species) | 0 | leave | Frontier tutor repeats it |
+| ENDURE | level-up (13 species); repeatable tutor (Battle Frontier (BP)); egg move (6 species) | 0 | leave | Frontier tutor repeats it |
+| ICE PUNCH | level-up (5 species); repeatable tutor (Battle Frontier (BP)); egg move (5 species) | 0 | leave | Frontier tutor repeats it |
+| SWAGGER | level-up (11 species); limited tutor (SlateportCity_PokemonFanClub); egg move (6 species) | 0 | leave | the Slateport tutor teaches it three times |
+| SLEEP TALK | level-up (8 species); limited tutor (FortreeCity_House2); egg move (10 species) | 0 | leave | the Fortree tutor teaches it three times |
+| SWIFT | level-up (24 species); repeatable tutor (Battle Frontier (BP)); egg move (2 species) | 0 | leave | Frontier tutor repeats it |
+| DEFENSE CURL | level-up (27 species); repeatable tutor (Battle Frontier (BP)); egg move (1 species) | 0 | leave | Frontier tutor repeats it |
 | THUNDER PUNCH | level-up (5 species); repeatable tutor (Battle Frontier (BP)); egg move (4 species) | 0 | leave | Frontier tutor repeats it |
-| DREAM EATER | level-up (8 species); repeatable tutor (Battle Frontier (BP), ViridianCity); egg move (1 species) | 0 | leave | Frontier tutor repeats it |
-| FIRE PUNCH | level-up (5 species); repeatable tutor (Battle Frontier (BP)); egg move (4 species) | 0 | leave | Frontier tutor repeats it |
+| DREAM EATER | level-up (11 species); repeatable tutor (Battle Frontier (BP), ViridianCity); egg move (1 species) | 0 | leave | Frontier tutor repeats it |
+| FIRE PUNCH | level-up (7 species); repeatable tutor (Battle Frontier (BP)); egg move (4 species) | 0 | leave | Frontier tutor repeats it |
 
 ## Every (Pokémon, move) pair lost
 

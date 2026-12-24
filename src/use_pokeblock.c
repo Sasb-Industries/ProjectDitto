@@ -131,7 +131,7 @@ static void UpdateSelection(bool8);
 static void CloseUsePokeblockMenu(void);
 static void AskUsePokeblock(void);
 static s8 HandleAskUsePokeblockInput(void);
-static bool8 IsSheenMaxed(void);
+static bool8 AreConditionsMaxed(void);
 static void PrintWontEatAnymore(void);
 static void FeedPokeblockToMon(void);
 static void EraseMenuWindow(void);
@@ -665,7 +665,7 @@ static void UsePokeblockMenu(void)
             sInfo->mainState = STATE_HANDLE_INPUT;
             break;
         case 0: // YES
-            if (IsSheenMaxed())
+            if (AreConditionsMaxed())
             {
                 PrintWontEatAnymore();
                 sInfo->mainState = STATE_WAIT_MSG;
@@ -993,34 +993,43 @@ static void GetMonConditions(struct Pokemon *mon, u8 *data)
         data[i] = GetMonData(mon, sConditionToMonData[i]);
 }
 
+// Project Ditto (as in Emerald Legacy): from this much sheen on, a block does less and less, but a
+// condition it raises always gains at least 1.
+#define SHEEN_SOFT_CAP 100
+
 static void AddPokeblockToConditions(struct Pokeblock *pokeblock, struct Pokemon *mon)
 {
     u16 i;
-    s16 stat;
+    s16 stat, boost;
     u8 data;
+    u8 sheen = GetMonData(mon, MON_DATA_SHEEN);
 
-    if (GetMonData(mon, MON_DATA_SHEEN) != MAX_SHEEN)
+    CalculatePokeblockEffectiveness(pokeblock, mon);
+    for (i = 0; i < CONDITION_COUNT; i++)
     {
-        CalculatePokeblockEffectiveness(pokeblock, mon);
-        for (i = 0; i < CONDITION_COUNT; i++)
+        data = GetMonData(mon, sConditionToMonData[i]);
+        boost = sInfo->pokeblockStatBoosts[i];
+        if (boost > 0 && sheen > SHEEN_SOFT_CAP)
         {
-            data = GetMonData(mon, sConditionToMonData[i]);
-            stat = data +  sInfo->pokeblockStatBoosts[i];
-            if (stat < 0)
-                stat = 0;
-            if (stat > MAX_CONDITION)
-                stat = MAX_CONDITION;
-            data = stat;
-            SetMonData(mon, sConditionToMonData[i], &data);
+            boost = boost * (MAX_SHEEN + 50 - sheen) / (MAX_SHEEN + 50 - SHEEN_SOFT_CAP);
+            if (boost == 0)
+                boost = 1;
         }
-
-        stat = (u8)(GetMonData(mon, MON_DATA_SHEEN)) + pokeblock->feel;
-        if (stat > MAX_SHEEN)
-            stat = MAX_SHEEN;
-
+        stat = data + boost;
+        if (stat < 0)
+            stat = 0;
+        if (stat > MAX_CONDITION)
+            stat = MAX_CONDITION;
         data = stat;
-        SetMonData(mon, MON_DATA_SHEEN, &data);
+        SetMonData(mon, sConditionToMonData[i], &data);
     }
+
+    stat = sheen + pokeblock->feel;
+    if (stat > MAX_SHEEN)
+        stat = MAX_SHEEN;
+
+    data = stat;
+    SetMonData(mon, MON_DATA_SHEEN, &data);
 }
 
 static void CalculateConditionEnhancements(void)
@@ -1067,15 +1076,20 @@ static void CalculatePokeblockEffectiveness(struct Pokeblock *pokeblock, struct 
     }
 }
 
-static bool8 IsSheenMaxed(void)
+// Project Ditto: a Pokemon only refuses once all five conditions are full; sheen no longer stops it.
+static bool8 AreConditionsMaxed(void)
 {
-    if (GetBoxOrPartyMonData(sMenu->party[sMenu->info.curSelection].boxId,
-                             sMenu->party[sMenu->info.curSelection].monId,
-                             MON_DATA_SHEEN,
-                             NULL) == MAX_SHEEN)
-        return TRUE;
-    else
-        return FALSE;
+    u32 i;
+
+    for (i = 0; i < CONDITION_COUNT; i++)
+    {
+        if (GetBoxOrPartyMonData(sMenu->party[sMenu->info.curSelection].boxId,
+                                 sMenu->party[sMenu->info.curSelection].monId,
+                                 sConditionToMonData[i],
+                                 NULL) != MAX_CONDITION)
+            return FALSE;
+    }
+    return TRUE;
 }
 
 static u8 GetPartyIdFromSelectionId(u8 selectionId)

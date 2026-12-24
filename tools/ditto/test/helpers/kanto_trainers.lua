@@ -127,13 +127,19 @@ function ktrStartBattle(id)
     return false
 end
 
+-- Only the first move is ever picked, and Torment refuses the same move twice in a row.
+function ktrNoTorment()
+    local st = sym("gBattleMons") + 0x50
+    emu:write32(st, emu:read32(st) & 0x7FFFFFFF)
+end
+
 -- Wins a battle by picking the lead's first move every turn and clearing every message
 -- with A. True once the player has control back on the overworld.
 function ktrWinBattle(limit)
     for _ = 1, (limit or 200) do
         if not ktrInBattle() and hascontrol() then return true end
         -- only A is pressed, so a disabled first move would be picked for ever
-        if ktrInBattle() then emu:write16(sym("gDisableStructs") + 4, 0) end
+        if ktrInBattle() then emu:write16(sym("gDisableStructs") + 4, 0); ktrNoTorment() end
         hold(KEY.A, 4); wait(16)
     end
     return false

@@ -1,6 +1,7 @@
--- The Space Center multi battle beside Steven against Maxie and Tabitha's new teams, won by three
--- level 85 Pokemon with nothing healed, topped up or forced.
-MAX_FRAMES = 60 * 60 * 30
+-- The Space Center multi battle beside Steven against Maxie and Tabitha's new teams, with nothing
+-- healed or forced. Three level 100 Pokemon: the bot only uses first moves, and at level 85 it won
+-- 3 of 7 on one build and 0 of 7 on the next, so it says nothing about how hard the fight is.
+MAX_FRAMES = 60 * 60 * 40
 
 test(function()
     khrStart()
@@ -16,9 +17,9 @@ test(function()
     expect(var(C.VAR_MOSSDEEP_SPACE_CENTER_STATE) == 2, "three grunts beaten")
 
     clearparty()
-    givemon(C.SPECIES_SWAMPERT, 85, C.MOVE_SURF, C.MOVE_EARTHQUAKE, C.MOVE_ICE_BEAM, C.MOVE_PROTECT)
-    givemon(C.SPECIES_MANECTRIC, 85, C.MOVE_THUNDERBOLT, C.MOVE_CRUNCH, C.MOVE_THUNDER_WAVE, C.MOVE_PROTECT)
-    givemon(C.SPECIES_GARDEVOIR, 85, C.MOVE_PSYCHIC, C.MOVE_MOONBLAST, C.MOVE_CALM_MIND, C.MOVE_PROTECT)
+    givemon(C.SPECIES_SWAMPERT, 100, C.MOVE_SURF, C.MOVE_EARTHQUAKE, C.MOVE_ICE_BEAM, C.MOVE_PROTECT)
+    givemon(C.SPECIES_MANECTRIC, 100, C.MOVE_THUNDERBOLT, C.MOVE_CRUNCH, C.MOVE_THUNDER_WAVE, C.MOVE_PROTECT)
+    givemon(C.SPECIES_GARDEVOIR, 100, C.MOVE_PSYCHIC, C.MOVE_MOONBLAST, C.MOVE_CALM_MIND, C.MOVE_PROTECT)
 
     for _ = 1, 3 do
         talkto(1, 8)

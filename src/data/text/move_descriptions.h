@@ -50,8 +50,8 @@ static const u8 sGuillotineDescription[] = _(
     "that may cause fainting.");
 
 static const u8 sRazorWindDescription[] = _(
-    "A 2-turn move that strikes\n"
-    "the foe on the 2nd turn.");
+    "Traps the foes in a\n"
+    "whirlwind for 2-5 turns.");
 
 static const u8 sSwordsDanceDescription[] = _(
     "A fighting dance that\n"
@@ -570,8 +570,8 @@ static const u8 sLovelyKissDescription[] = _(
     "face that induces sleep.");
 
 static const u8 sSkyAttackDescription[] = _(
-    "Searches out weak spots,\n"
-    "then strikes the next turn.");
+    "Searches out weak spots.\n"
+    "May cause flinching.");
 
 static const u8 sTransformDescription[] = _(
     "Alters the user's cells to\n"
@@ -1014,8 +1014,8 @@ static const u8 sUproarDescription[] = _(
     "turns and prevents sleep.");
 
 static const u8 sStockpileDescription[] = _(
-    "Charges up power for up to\n"
-    "3 turns.");
+    "Stores power, 3 at most.\n"
+    "Ups DEFENSE and SP. DEF.");
 
 static const u8 sSpitUpDescription[] = _(
     "Releases stockpiled power\n"
@@ -1214,8 +1214,8 @@ static const u8 sSlackOffDescription[] = _(
     "half the maximum HP.");
 
 static const u8 sHyperVoiceDescription[] = _(
-    "A loud attack that uses\n"
-    "sound waves to injure.");
+    "A loud attack with sound\n"
+    "waves. May confuse.");
 
 static const u8 sPoisonFangDescription[] = _(
     "A sharp-fanged attack.\n"
@@ -1319,7 +1319,7 @@ static const u8 sSheerColdDescription[] = _(
 
 static const u8 sMuddyWaterDescription[] = _(
     "Attacks with muddy water.\n"
-    "May lower accuracy.");
+    "May lower SPEED.");
 
 static const u8 sBulletSeedDescription[] = _(
     "Shoots 2 to 5 seeds in a row\n"

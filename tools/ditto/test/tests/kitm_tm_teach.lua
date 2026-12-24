@@ -8,7 +8,7 @@ local CASES = {
     {"icywind", C.ITEM_TM54, C.SPECIES_LAPRAS, C.MOVE_ICY_WIND},
     {"dragonbreath", C.ITEM_TM55, C.SPECIES_DRATINI, C.MOVE_DRAGON_BREATH},
     {"headbutt", C.ITEM_TM56, C.SPECIES_RATTATA, C.MOVE_HEADBUTT},
-    {"nightmare", C.ITEM_TM57, C.SPECIES_GENGAR, C.MOVE_NIGHTMARE},
+    {"nightmare", C.ITEM_TM57, C.SPECIES_GASTLY, C.MOVE_NIGHTMARE},
 }
 
 test(function()

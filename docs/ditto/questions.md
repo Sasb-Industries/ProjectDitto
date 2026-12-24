@@ -9,7 +9,7 @@ Questions 29-88 are answered or tabled; the answers are in design.md. Read as ag
 
 **Answered 2026-12-22:** 80 and 91-96, "Yes, all of it": every pick of the lead stands (design.md, row "Emerald and Crystal Legacy"; build spec in [legacy_build.md](legacy_build.md)).
 
-**Answered 2026-12-23:** 97, which of Legacy's wild Pokémon to take: all 26 picks in [legacy_spawns.md](legacy_spawns.md); 98, its early level-up moves: every pick in [legacy_moves.md](legacy_moves.md).
+**Answered 2026-12-23:** 97, which of Legacy's wild Pokémon to take: all 26 picks in [legacy_spawns.md](legacy_spawns.md); 98, its early level-up moves: every pick in [legacy_moves.md](legacy_moves.md); 99, the changes the first study missed: answered one by one in [legacy_audit.md](legacy_audit.md).
 
 **Assumed by the lead while Sasha was at work (2026-12-22), easy to overrule:**
 

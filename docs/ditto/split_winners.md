@@ -11,87 +11,90 @@ Both count power, accuracy and the own-type bonus, but not bulk, side effects or
 
 | Result | Pokémon |
 |---|---|
-| Winners | 48 |
+| Winners | 49 |
 | Losers | 28 |
-| Small winners, through moves of other types | 20 |
-| Small losers, through moves of other types | 11 |
-| No real change (own type under 5%, best four under 3%) | 279 |
+| Small winners, through moves of other types | 18 |
+| Small losers, through moves of other types | 8 |
+| No real change (own type under 5%, best four under 3%) | 283 |
 
 ## Winners: fully evolved
 
 | No. | Pokémon | Type | Atk | Sp. Atk | Own type | Best four | What changed |
 |---|---|---|---|---|---|---|---|
-| 99 | KINGLER | Water | 130 | 50 | +62% | +18% | Water +62% (Surf on Sp. Atk to Crabhammer on Atk) |
-| 94 | GENGAR | Ghost/Poison | 65 | 130 | +57% | +25% | Ghost +57% (Shadow Punch on Atk to Shadow Ball on Sp. Atk); Poison +57% (Sludge Bomb on Atk to Sludge Bomb on Sp. Atk) |
+| 99 | KINGLER | Water | 130 | 50 | +80% | +23% | Water +80% (Crabhammer on Sp. Atk to Crabhammer on Atk) |
+| 94 | GENGAR | Ghost/Poison | 65 | 130 | +57% | +26% | Ghost +57% (Shadow Punch on Atk to Shadow Ball on Sp. Atk); Poison +57% (Sludge Bomb on Atk to Sludge Bomb on Sp. Atk) |
 | 215 | SNEASEL | Dark/Ice | 95 | 35 | +50% | +15% | Dark +71% (Faint Attack on Sp. Atk to Faint Attack on Atk); Ice +35% (Ice Beam on Sp. Atk to Ice Punch on Atk) |
-| 359 | ABSOL | Dark | 130 | 75 | +44% | +7% | Dark +44% (Faint Attack on Sp. Atk to Faint Attack on Atk) |
+| 359 | ABSOL | Dark | 130 | 75 | +44% | +10% | Dark +44% (Crunch on Sp. Atk to Crunch on Atk) |
+| 284 | MASQUERAIN | Bug/Flying | 60 | 100 | +37% | +10% | Bug +37% (Signal Beam on Atk to Signal Beam on Sp. Atk); Flying +37% (Air Cutter on Atk to Air Cutter on Sp. Atk) |
 | 200 | MISDREAVUS | Ghost | 60 | 95 | +32% | +8% | Ghost +32% (Shadow Ball on Atk to Shadow Ball on Sp. Atk) |
 | 262 | MIGHTYENA | Dark | 95 | 60 | +32% | +8% | Dark +32% (Crunch on Sp. Atk to Crunch on Atk) |
-| 314 | ILLUMISE | Bug | 47 | 73 | +27% | +4% | Bug +27% (Silver Wind on Atk to Silver Wind on Sp. Atk) |
-| 130 | GYARADOS | Water/Flying | 125 | 60 | +25% | +6% | Water +25% (Hydro Pump on Sp. Atk to Waterfall on Atk) |
-| 315 | ROSELIA | Grass/Poison | 65 | 115 | +20% | +11% | Poison +44% (Sludge Bomb on Atk to Sludge Bomb on Sp. Atk) |
-| 12 | BUTTERFREE | Bug/Flying | 45 | 80 | +19% | +9% | Bug +37% (Silver Wind on Atk to Silver Wind on Sp. Atk) |
-| 284 | MASQUERAIN | Bug/Flying | 60 | 100 | +18% | +4% | Bug +37% (Silver Wind on Atk to Silver Wind on Sp. Atk) |
+| 314 | ILLUMISE | Bug | 47 | 73 | +27% | +7% | Bug +27% (Signal Beam on Atk to Signal Beam on Sp. Atk) |
+| 12 | BUTTERFREE | Bug/Flying | 45 | 80 | +22% | +11% | Bug +37% (Signal Beam on Atk to Signal Beam on Sp. Atk) |
+| 342 | CRAWDAUNT | Water/Dark | 120 | 90 | +22% | +7% | Water +22% (Crabhammer on Sp. Atk to Crabhammer on Atk); Dark +22% (Crunch on Sp. Atk to Crunch on Atk) |
+| 315 | ROSELIA | Grass/Poison | 65 | 115 | +20% | +12% | Poison +44% (Sludge Bomb on Atk to Sludge Bomb on Sp. Atk) |
 | 242 | BLISSEY | Normal | 10 | 75 | +18% | +3% | Normal +18% (Double Edge on Atk to Hyper Beam on Sp. Atk) |
 | 49 | VENOMOTH | Bug/Poison | 75 | 95 | +16% | +9% | Bug +16% (Signal Beam on Atk to Signal Beam on Sp. Atk); Poison +16% (Sludge Bomb on Atk to Sludge Bomb on Sp. Atk) |
-| 369 | RELICANTH | Water/Rock | 110 | 45 | +14% | +7% | Water +32% (Hydro Pump on Sp. Atk to Waterfall on Atk) |
-| 342 | CRAWDAUNT | Water/Dark | 120 | 90 | +14% | -1% | Water +9% (Surf on Sp. Atk to Crabhammer on Atk); Dark +22% (Knock Off on Sp. Atk to Knock Off on Atk) |
-| 149 | DRAGONITE | Dragon/Flying | 134 | 100 | +13% | +6% | Dragon +23% (Outrage on Sp. Atk to Outrage on Atk) |
+| 267 | BEAUTIFLY | Bug/Flying | 80 | 100 | +15% | +8% | Bug +15% (Signal Beam on Atk to Signal Beam on Sp. Atk); Flying +15% (Air Cutter on Atk to Air Cutter on Sp. Atk) |
+| 166 | LEDIAN | Bug/Flying | 35 | 55 | +14% | +6% | Bug +24% (Signal Beam on Atk to Signal Beam on Sp. Atk) |
+| 279 | PELIPPER | Water/Flying | 50 | 95 | +13% | +7% | Flying +45% (Air Cutter on Atk to Air Cutter on Sp. Atk) |
+| 149 | DRAGONITE | Dragon/Flying | 134 | 100 | +13% | +6% | Dragon +23% (Dragon Claw on Sp. Atk to Dragon Claw on Atk) |
 | 248 | TYRANITAR | Rock/Dark | 134 | 95 | +12% | +6% | Dark +27% (Crunch on Sp. Atk to Crunch on Atk) |
-| 166 | LEDIAN | Bug/Flying | 35 | 55 | +12% | +4% | Bug +24% (Silver Wind on Atk to Silver Wind on Sp. Atk) |
-| 141 | KABUTOPS | Rock/Water | 115 | 65 | +10% | +5% | Water +21% (Surf on Sp. Atk to Waterfall on Atk) |
+| 275 | SHIFTRY | Grass/Dark | 110 | 95 | +10% | +4% | Grass +10% (Leaf Blade on Sp. Atk to Leaf Blade on Atk); Dark +10% (Faint Attack on Sp. Atk to Faint Attack on Atk) |
 | 198 | MURKROW | Dark/Flying | 105 | 76 | +10% | +2% | Dark +23% (Faint Attack on Sp. Atk to Faint Attack on Atk) |
-| 373 | SALAMENCE | Dragon/Flying | 135 | 110 | +8% | +4% | Dragon +16% (Dragon Claw on Sp. Atk to Dragon Claw on Atk) |
-| 45 | VILEPLUME | Grass/Poison | 80 | 100 | +8% | +4% | Poison +15% (Sludge Bomb on Atk to Sludge Bomb on Sp. Atk) |
-| 267 | BEAUTIFLY | Bug/Flying | 80 | 100 | +8% | +4% | Bug +15% (Silver Wind on Atk to Silver Wind on Sp. Atk) |
+| 373 | SALAMENCE | Dragon/Flying | 135 | 110 | +9% | +4% | Dragon +16% (Dragon Claw on Sp. Atk to Dragon Claw on Atk) |
+| 45 | VILEPLUME | Grass/Poison | 80 | 100 | +8% | +5% | Poison +15% (Sludge Bomb on Atk to Sludge Bomb on Sp. Atk) |
 | 319 | SHARPEDO | Water/Dark | 120 | 95 | +8% | +4% | Dark +17% (Crunch on Sp. Atk to Crunch on Atk) |
 | 3 | VENUSAUR | Grass/Poison | 82 | 100 | +7% | +4% | Poison +14% (Sludge Bomb on Atk to Sludge Bomb on Sp. Atk) |
+| 357 | TROPIUS | Grass/Flying | 65 | 85 | +7% | +4% | Flying +17% (Air Cutter on Atk to Air Cutter on Sp. Atk) |
+| 369 | RELICANTH | Water/Rock | 110 | 45 | +7% | +3% | Water +16% (Hydro Pump on Sp. Atk to Waterfall on Atk) |
 | 139 | OMASTAR | Rock/Water | 60 | 115 | +6% | +3% | Rock +19% (Rock Slide on Atk to Ancient Power on Sp. Atk) |
 | 221 | PILOSWINE | Ice/Ground | 110 | 60 | +6% | +3% | Ice +15% (Ice Beam on Sp. Atk to Icicle Spear on Atk) |
-| 275 | SHIFTRY | Grass/Dark | 110 | 95 | +5% | +1% | Dark +10% (Faint Attack on Sp. Atk to Faint Attack on Atk) |
 
 ## Winners: not fully evolved
 
 | No. | Pokémon | Type | Atk | Sp. Atk | Own type | Best four | What changed |
 |---|---|---|---|---|---|---|---|
-| 98 | KRABBY | Water | 105 | 25 | +87% | +22% | Water +87% (Surf on Sp. Atk to Crabhammer on Atk) |
-| 92 | GASTLY | Ghost/Poison | 35 | 100 | +77% | +29% | Ghost +77% (Shadow Ball on Atk to Shadow Ball on Sp. Atk); Poison +77% (Sludge Bomb on Atk to Sludge Bomb on Sp. Atk) |
+| 98 | KRABBY | Water | 105 | 25 | +107% | +28% | Water +107% (Crabhammer on Sp. Atk to Crabhammer on Atk) |
+| 92 | GASTLY | Ghost/Poison | 35 | 100 | +77% | +30% | Ghost +77% (Shadow Ball on Atk to Shadow Ball on Sp. Atk); Poison +77% (Sludge Bomb on Atk to Sludge Bomb on Sp. Atk) |
 | 93 | HAUNTER | Ghost/Poison | 50 | 115 | +65% | +27% | Ghost +65% (Shadow Punch on Atk to Shadow Ball on Sp. Atk); Poison +65% (Sludge Bomb on Atk to Sludge Bomb on Sp. Atk) |
-| 371 | BAGON | Dragon | 75 | 40 | +39% | +11% | Dragon +39% (Dragon Claw on Sp. Atk to Dragon Claw on Atk) |
+| 371 | BAGON | Dragon | 75 | 40 | +39% | +12% | Dragon +39% (Dragon Claw on Sp. Atk to Dragon Claw on Atk) |
 | 372 | SHELGON | Dragon | 95 | 60 | +32% | +9% | Dragon +32% (Dragon Claw on Sp. Atk to Dragon Claw on Atk) |
 | 261 | POOCHYENA | Dark | 55 | 30 | +31% | +8% | Dark +31% (Crunch on Sp. Atk to Crunch on Atk) |
-| 341 | CORPHISH | Water | 80 | 50 | +17% | 0 | Water +17% (Surf on Sp. Atk to Crabhammer on Atk) |
-| 165 | LEDYBA | Bug/Flying | 20 | 40 | +14% | +3% | Bug +29% (Silver Wind on Atk to Silver Wind on Sp. Atk) |
+| 341 | CORPHISH | Water | 80 | 50 | +30% | +6% | Water +30% (Crabhammer on Sp. Atk to Crabhammer on Atk) |
+| 165 | LEDYBA | Bug/Flying | 20 | 40 | +17% | +7% | Bug +29% (Signal Beam on Atk to Signal Beam on Sp. Atk) |
 | 147 | DRATINI | Dragon | 64 | 50 | +14% | +4% | Dragon +14% (Outrage on Sp. Atk to Outrage on Atk) |
-| 43 | ODDISH | Grass/Poison | 50 | 75 | +12% | +7% | Poison +25% (Sludge Bomb on Atk to Sludge Bomb on Sp. Atk) |
+| 43 | ODDISH | Grass/Poison | 50 | 75 | +13% | +7% | Poison +25% (Sludge Bomb on Atk to Sludge Bomb on Sp. Atk) |
 | 148 | DRAGONAIR | Dragon | 84 | 70 | +12% | +3% | Dragon +12% (Outrage on Sp. Atk to Outrage on Atk) |
+| 278 | WINGULL | Water/Flying | 30 | 55 | +10% | +6% | Flying +31% (Air Cutter on Atk to Air Cutter on Sp. Atk) |
 | 318 | CARVANHA | Water/Dark | 90 | 65 | +10% | +5% | Dark +22% (Crunch on Sp. Atk to Crunch on Atk) |
 | 44 | GLOOM | Grass/Poison | 65 | 85 | +9% | +5% | Poison +17% (Sludge Bomb on Atk to Sludge Bomb on Sp. Atk) |
-| 1 | BULBASAUR | Grass/Poison | 49 | 65 | +8% | +5% | Poison +16% (Sludge Bomb on Atk to Sludge Bomb on Sp. Atk) |
-| 2 | IVYSAUR | Grass/Poison | 62 | 80 | +8% | +5% | Poison +16% (Sludge Bomb on Atk to Sludge Bomb on Sp. Atk) |
-| 118 | GOLDEEN | Water | 67 | 35 | +8% | +3% | Water +8% (Hydro Pump on Sp. Atk to Waterfall on Atk) |
+| 1 | BULBASAUR | Grass/Poison | 49 | 65 | +8% | +7% | Poison +16% (Sludge Bomb on Atk to Sludge Bomb on Sp. Atk) |
+| 2 | IVYSAUR | Grass/Poison | 62 | 80 | +8% | +7% | Poison +16% (Sludge Bomb on Atk to Sludge Bomb on Sp. Atk) |
 | 138 | OMANYTE | Rock/Water | 40 | 90 | +7% | +4% | Rock +23% (Rock Slide on Atk to Ancient Power on Sp. Atk) |
 | 172 | PICHU | Electric | 40 | 35 | +6% | +2% | Electric +6% (Volt Tackle on Sp. Atk to Volt Tackle on Atk) |
 | 220 | SWINUB | Ice/Ground | 65 | 30 | +5% | +3% | Ice +14% (Ice Beam on Sp. Atk to Icicle Spear on Atk) |
+| 72 | TENTACOOL | Water/Poison | 40 | 50 | +5% | +3% | Poison +11% (Sludge Bomb on Atk to Sludge Bomb on Sp. Atk) |
 | 25 | PIKACHU | Electric | 55 | 50 | +5% | +2% | Electric +5% (Volt Tackle on Sp. Atk to Volt Tackle on Atk) |
 
 ## Losers: fully evolved
 
 | No. | Pokémon | Type | Atk | Sp. Atk | Own type | Best four | What changed |
 |---|---|---|---|---|---|---|---|
-| 89 | MUK | Poison | 105 | 65 | -26% | -9% | Poison -26% (Sludge Bomb on Atk to Sludge Bomb on Sp. Atk) |
-| 24 | ARBOK | Poison | 95 | 65 | -21% | -6% | Poison -21% (Sludge Bomb on Atk to Sludge Bomb on Sp. Atk) |
-| 212 | SCIZOR | Bug/Steel | 130 | 55 | -20% | -8% | Bug -42% (Silver Wind on Atk to Silver Wind on Sp. Atk) |
-| 193 | YANMA | Bug/Flying | 105 | 65 | -15% | -11% | Bug -26% (Signal Beam on Atk to Signal Beam on Sp. Atk) |
-| 168 | ARIADOS | Bug/Poison | 90 | 70 | -14% | -8% | Bug -14% (Signal Beam on Atk to Signal Beam on Sp. Atk); Poison -14% (Sludge Bomb on Atk to Sludge Bomb on Sp. Atk) |
-| 291 | NINJASK | Bug/Flying | 90 | 50 | -14% | -9% | Bug -29% (Silver Wind on Atk to Silver Wind on Sp. Atk) |
-| 15 | BEEDRILL | Bug/Poison | 80 | 45 | -14% | -8% | Poison -27% (Sludge Bomb on Atk to Sludge Bomb on Sp. Atk) |
-| 292 | SHEDINJA | Bug/Ghost | 100 | 30 | -14% | -5% | Bug -33% (Silver Wind on Atk to Leech Life on Atk) |
+| 89 | MUK | Poison | 105 | 65 | -26% | -10% | Poison -26% (Sludge Bomb on Atk to Sludge Bomb on Sp. Atk) |
+| 101 | ELECTRODE | Electric | 50 | 80 | -21% | -12% | Electric -21% (Volt Tackle on Sp. Atk to Thunderbolt on Sp. Atk) |
+| 312 | MINUN | Electric | 40 | 65 | -21% | -9% | Electric -21% (Volt Tackle on Sp. Atk to Thunderbolt on Sp. Atk) |
+| 24 | ARBOK | Poison | 95 | 65 | -21% | -7% | Poison -21% (Sludge Bomb on Atk to Sludge Bomb on Sp. Atk) |
+| 311 | PLUSLE | Electric | 70 | 95 | -17% | -7% | Electric -17% (Volt Tackle on Sp. Atk to Volt Tackle on Atk) |
+| 15 | BEEDRILL | Bug/Poison | 80 | 45 | -15% | -8% | Poison -27% (Sludge Bomb on Atk to Sludge Bomb on Sp. Atk) |
 | 211 | QWILFISH | Water/Poison | 95 | 65 | -11% | -7% | Poison -21% (Sludge Bomb on Atk to Sludge Bomb on Sp. Atk) |
-| 169 | CROBAT | Poison/Flying | 90 | 70 | -10% | -7% | Poison -14% (Sludge Bomb on Atk to Sludge Bomb on Sp. Atk); Flying -3% (Air Cutter on Atk to Wing Attack on Atk) |
-| 254 | SCEPTILE | Grass | 90 | 105 | -6% | -2% | Grass -6% (Leaf Blade on Sp. Atk to Giga Drain on Sp. Atk) |
-| 380 | LATIAS | Dragon/Psychic | 80 | 110 | -6% | -3% | Dragon -12% (Dragon Claw on Sp. Atk to Dragon Breath on Sp. Atk) |
-| 381 | LATIOS | Dragon/Psychic | 90 | 130 | -6% | -3% | Dragon -12% (Dragon Claw on Sp. Atk to Dragon Breath on Sp. Atk) |
+| 381 | LATIOS | Dragon/Psychic | 90 | 130 | -11% | -7% | Dragon -22% (Dragon Claw on Sp. Atk to Dragon Breath on Sp. Atk) |
+| 169 | CROBAT | Poison/Flying | 90 | 70 | -10% | -8% | Poison -14% (Sludge Bomb on Atk to Sludge Bomb on Sp. Atk); Flying -3% (Air Cutter on Atk to Wing Attack on Atk) |
+| 380 | LATIAS | Dragon/Psychic | 80 | 110 | -9% | -5% | Dragon -19% (Dragon Claw on Sp. Atk to Dragon Claw on Atk) |
+| 103 | EXEGGUTOR | Grass/Psychic | 95 | 125 | -8% | -1% | Grass -17% (Egg Bomb on Sp. Atk to Giga Drain on Sp. Atk) |
+| 291 | NINJASK | Bug/Flying | 90 | 50 | -8% | -6% | Bug -13% (Silver Wind on Atk to Cut on Atk); Flying -3% (Air Cutter on Atk to Aerial Ace on Atk) |
+| 168 | ARIADOS | Bug/Poison | 90 | 70 | -7% | -4% | Poison -14% (Sludge Bomb on Atk to Sludge Bomb on Sp. Atk) |
+| 254 | SCEPTILE | Grass | 90 | 105 | -6% | -4% | Grass -6% (Leaf Blade on Sp. Atk to Giga Drain on Sp. Atk) |
+| 292 | SHEDINJA | Bug/Ghost | 100 | 30 | -6% | 0 | Bug -13% (Silver Wind on Atk to Cut on Atk) |
 
 ## Losers: not fully evolved
 
@@ -99,15 +102,13 @@ Both count power, accuracy and the own-type bonus, but not bulk, side effects or
 |---|---|---|---|---|---|---|---|
 | 88 | GRIMER | Poison | 80 | 40 | -31% | -10% | Poison -31% (Sludge Bomb on Atk to Sludge Bomb on Sp. Atk) |
 | 23 | EKANS | Poison | 65 | 40 | -22% | -7% | Poison -22% (Sludge Bomb on Atk to Sludge Bomb on Sp. Atk) |
-| 167 | SPINARAK | Bug/Poison | 60 | 40 | -18% | -11% | Bug -18% (Signal Beam on Atk to Signal Beam on Sp. Atk); Poison -18% (Sludge Bomb on Atk to Sludge Bomb on Sp. Atk) |
-| 123 | SCYTHER | Bug/Flying | 110 | 55 | -17% | -8% | Bug -34% (Silver Wind on Atk to Silver Wind on Sp. Atk) |
 | 32 | NIDORAN♂ | Poison | 57 | 40 | -16% | -5% | Poison -16% (Sludge Bomb on Atk to Sludge Bomb on Sp. Atk) |
 | 48 | VENONAT | Bug/Poison | 55 | 40 | -14% | -8% | Bug -14% (Signal Beam on Atk to Signal Beam on Sp. Atk); Poison -14% (Sludge Bomb on Atk to Sludge Bomb on Sp. Atk) |
-| 33 | NIDORINO | Poison | 72 | 55 | -14% | -4% | Poison -14% (Sludge Bomb on Atk to Sludge Bomb on Sp. Atk) |
-| 355 | DUSKULL | Ghost | 40 | 30 | -11% | -3% | Ghost -11% (Shadow Ball on Atk to Shadow Ball on Sp. Atk) |
+| 33 | NIDORINO | Poison | 72 | 55 | -14% | -5% | Poison -14% (Sludge Bomb on Atk to Sludge Bomb on Sp. Atk) |
 | 41 | ZUBAT | Poison/Flying | 45 | 30 | -11% | -8% | Poison -16% (Sludge Bomb on Atk to Sludge Bomb on Sp. Atk); Flying -3% (Air Cutter on Atk to Wing Attack on Atk) |
-| 290 | NINCADA | Bug/Ground | 45 | 30 | -10% | -6% | Bug -16% (Silver Wind on Atk to Silver Wind on Sp. Atk) |
-| 42 | GOLBAT | Poison/Flying | 80 | 65 | -8% | -6% | Poison -12% (Sludge Bomb on Atk to Sludge Bomb on Sp. Atk); Flying -3% (Air Cutter on Atk to Wing Attack on Atk) |
+| 167 | SPINARAK | Bug/Poison | 60 | 40 | -9% | -5% | Poison -18% (Sludge Bomb on Atk to Sludge Bomb on Sp. Atk) |
+| 290 | NINCADA | Bug/Ground | 45 | 30 | -8% | -5% | Bug -13% (Silver Wind on Atk to Cut on Atk) |
+| 42 | GOLBAT | Poison/Flying | 80 | 65 | -8% | -7% | Poison -12% (Sludge Bomb on Atk to Sludge Bomb on Sp. Atk); Flying -3% (Air Cutter on Atk to Wing Attack on Atk) |
 | 29 | NIDORAN♀ | Poison | 47 | 40 | -7% | -2% | Poison -7% (Sludge Bomb on Atk to Sludge Bomb on Sp. Atk) |
 | 30 | NIDORINA | Poison | 62 | 55 | -6% | -2% | Poison -6% (Sludge Bomb on Atk to Sludge Bomb on Sp. Atk) |
 | 253 | GROVYLE | Grass | 65 | 85 | -6% | -5% | Grass -6% (Leaf Blade on Sp. Atk to Giga Drain on Sp. Atk) |
@@ -118,14 +119,11 @@ Both count power, accuracy and the own-type bonus, but not bulk, side effects or
 | No. | Pokémon | Type | Atk | Sp. Atk | Own type | Best four | What changed |
 |---|---|---|---|---|---|---|---|
 | 192 | SUNFLORA | Grass | 75 | 125 | 0 | +8% | Sludge Bomb now on Sp. Atk |
-| 135 | JOLTEON | Electric | 65 | 110 | 0 | +6% | Shadow Ball on Sp. Atk comes in; Bite drops out |
-| 358 | CHIMECHO | Psychic | 50 | 95 | 0 | +6% | Shadow Ball on Sp. Atk comes in; Shock Wave drops out |
-| 114 | TANGELA | Grass | 55 | 100 | 0 | +5% | Sludge Bomb now on Sp. Atk; Confusion on Sp. Atk comes in; Thief drops out |
-| 85 | DODRIO | Normal/Flying | 110 | 60 | 0 | +5% | Faint Attack now on Atk |
+| 114 | TANGELA | Grass | 55 | 100 | 0 | +6% | Sludge Bomb now on Sp. Atk; Confusion on Sp. Atk comes in; Thief drops out |
+| 135 | JOLTEON | Electric | 65 | 110 | 0 | +5% | Shadow Ball on Sp. Atk comes in; Jump Kick drops out |
 | 124 | JYNX | Ice/Psychic | 50 | 115 | 0 | +5% | Shadow Ball on Sp. Atk comes in; Water Pulse drops out |
 | 277 | SWELLOW | Normal/Flying | 85 | 50 | 0 | +4% | Thief now on Atk |
 | 134 | VAPOREON | Water | 65 | 110 | 0 | +4% | Shadow Ball on Sp. Atk comes in; Iron Tail drops out |
-| 103 | EXEGGUTOR | Grass/Psychic | 95 | 125 | 0 | +4% | Sludge Bomb now on Sp. Atk |
 | 22 | FEAROW | Normal/Flying | 90 | 61 | 0 | +3% | Faint Attack now on Atk |
 | 82 | MAGNETON | Electric/Steel | 60 | 120 | 0 | +3% | Tri Attack on Sp. Atk comes in; Double Edge drops out |
 
@@ -133,37 +131,35 @@ Both count power, accuracy and the own-type bonus, but not bulk, side effects or
 
 | No. | Pokémon | Type | Atk | Sp. Atk | Own type | Best four | What changed |
 |---|---|---|---|---|---|---|---|
-| 84 | DODUO | Normal/Flying | 85 | 35 | 0 | +6% | Faint Attack now on Atk |
+| 81 | MAGNEMITE | Electric/Steel | 35 | 95 | 0 | +6% | Tri Attack on Sp. Atk comes in; Double Edge drops out |
 | 325 | SPOINK | Psychic | 25 | 70 | 0 | +6% | Shadow Ball on Sp. Atk comes in; Thief drops out |
 | 328 | TRAPINCH | Ground | 100 | 45 | 0 | +5% | Crunch on Atk comes in; Rock Smash drops out |
 | 238 | SMOOCHUM | Ice/Psychic | 30 | 85 | 0 | +5% | Shadow Ball on Sp. Atk comes in; Water Pulse drops out |
+| 345 | LILEEP | Rock/Grass | 41 | 61 | 0 | +5% | Sludge Bomb now on Sp. Atk |
 | 21 | SPEAROW | Normal/Flying | 60 | 31 | 0 | +4% | Faint Attack now on Atk |
-| 345 | LILEEP | Rock/Grass | 41 | 61 | 0 | +4% | Sludge Bomb now on Sp. Atk |
 | 102 | EXEGGCUTE | Grass/Psychic | 40 | 60 | 0 | +4% | Sludge Bomb now on Sp. Atk |
 | 276 | TAILLOW | Normal/Flying | 55 | 30 | 0 | +4% | Thief now on Atk |
 | 246 | LARVITAR | Rock/Ground | 64 | 45 | 0 | +3% | Outrage on Atk comes in; Brick Break drops out |
+| 158 | TOTODILE | Water | 65 | 44 | 0 | +3% | Dragon Claw on Atk comes in; Ice Beam drops out |
 
 ## Small losers, through moves of other types: fully evolved
 
 | No. | Pokémon | Type | Atk | Sp. Atk | Own type | Best four | What changed |
 |---|---|---|---|---|---|---|---|
-| 47 | PARASECT | Bug/Grass | 95 | 60 | 0 | -6% | Sludge Bomb now on Sp. Atk; Thief on Atk comes in; Rock Smash drops out |
-| 51 | DUGTRIO | Ground | 90 | 50 | 0 | -5% | Faint Attack on Atk comes in; Sludge Bomb drops out |
-| 310 | MANECTRIC | Electric | 75 | 105 | 0 | -4% | Crunch now on Atk |
-| 243 | RAIKOU | Electric | 85 | 115 | 0 | -4% | Crunch now on Atk |
-| 136 | FLAREON | Fire | 130 | 95 | 0 | -4% | Shadow Ball now on Sp. Atk |
-| 286 | BRELOOM | Grass/Fighting | 130 | 60 | 0 | -4% | Thunder Punch on Atk comes in; Sludge Bomb drops out |
-| 6 | CHARIZARD | Fire/Flying | 84 | 109 | 0 | -3% | Wing Attack on Atk comes in; Outrage drops out |
+| 51 | DUGTRIO | Ground | 90 | 50 | 0 | -6% | Faint Attack on Atk comes in; Sludge Bomb drops out |
+| 47 | PARASECT | Bug/Grass | 95 | 60 | 0 | -5% | Sludge Bomb now on Sp. Atk |
+| 193 | YANMA | Bug/Flying | 105 | 65 | -3% | -5% | Bug -6% (Signal Beam on Atk to Twineedle on Atk) |
+| 286 | BRELOOM | Grass/Fighting | 130 | 60 | 0 | -5% | Thunder Punch on Atk comes in; Sludge Bomb drops out |
+| 303 | MAWILE | Steel/Fairy | 105 | 55 | 0 | -3% | Crunch on Atk comes in; Sludge Bomb drops out |
+| 6 | CHARIZARD | Fire/Flying | 84 | 109 | 0 | -3% | Wing Attack on Atk comes in; Dragon Claw drops out |
 
 ## Small losers, through moves of other types: not fully evolved
 
 | No. | Pokémon | Type | Atk | Sp. Atk | Own type | Best four | What changed |
 |---|---|---|---|---|---|---|---|
-| 46 | PARAS | Bug/Grass | 70 | 45 | 0 | -5% | Sludge Bomb now on Sp. Atk; Thief on Atk comes in; Rock Smash drops out |
+| 46 | PARAS | Bug/Grass | 70 | 45 | 0 | -5% | Sludge Bomb now on Sp. Atk |
 | 50 | DIGLETT | Ground | 55 | 35 | 0 | -4% | Sludge Bomb now on Sp. Atk |
-| 309 | ELECTRIKE | Electric | 45 | 65 | 0 | -4% | Crunch now on Atk |
-| 19 | RATTATA | Normal | 56 | 25 | 0 | -3% | Ice Beam on Sp. Atk comes in; Shadow Ball drops out |
 
 ## No real change
 
-CHARMANDER, CHARMELEON, SQUIRTLE, WARTORTLE, BLASTOISE, CATERPIE, METAPOD, WEEDLE, KAKUNA, PIDGEY, PIDGEOTTO, PIDGEOT, RATICATE, RAICHU, SANDSHREW, SANDSLASH, NIDOQUEEN, NIDOKING, CLEFAIRY, CLEFABLE, VULPIX, NINETALES, JIGGLYPUFF, WIGGLYTUFF, MEOWTH, PERSIAN, PSYDUCK, GOLDUCK, MANKEY, PRIMEAPE, GROWLITHE, ARCANINE, POLIWAG, POLIWHIRL, POLIWRATH, ABRA, KADABRA, ALAKAZAM, MACHOP, MACHOKE, MACHAMP, BELLSPROUT, WEEPINBELL, VICTREEBEL, TENTACOOL, TENTACRUEL, GEODUDE, GRAVELER, GOLEM, PONYTA, RAPIDASH, SLOWPOKE, SLOWBRO, MAGNEMITE, FARFETCH'D, SEEL, DEWGONG, SHELLDER, CLOYSTER, ONIX, DROWZEE, HYPNO, VOLTORB, ELECTRODE, CUBONE, MAROWAK, HITMONLEE, HITMONCHAN, LICKITUNG, KOFFING, WEEZING, RHYHORN, RHYDON, CHANSEY, KANGASKHAN, HORSEA, SEADRA, SEAKING, STARYU, STARMIE, MR. MIME, ELECTABUZZ, MAGMAR, PINSIR, TAUROS, MAGIKARP, LAPRAS, DITTO, EEVEE, PORYGON, KABUTO, AERODACTYL, SNORLAX, ARTICUNO, ZAPDOS, MOLTRES, MEWTWO, MEW, CHIKORITA, BAYLEEF, MEGANIUM, CYNDAQUIL, QUILAVA, TYPHLOSION, TOTODILE, CROCONAW, FERALIGATR, SENTRET, FURRET, HOOTHOOT, NOCTOWL, CHINCHOU, LANTURN, CLEFFA, IGGLYBUFF, TOGEPI, TOGETIC, NATU, XATU, MAREEP, FLAAFFY, AMPHAROS, BELLOSSOM, MARILL, AZUMARILL, SUDOWOODO, POLITOED, HOPPIP, SKIPLOOM, JUMPLUFF, AIPOM, SUNKERN, WOOPER, QUAGSIRE, ESPEON, UMBREON, SLOWKING, UNOWN, WOBBUFFET, GIRAFARIG, PINECO, FORRETRESS, DUNSPARCE, GLIGAR, STEELIX, SNUBBULL, GRANBULL, SHUCKLE, HERACROSS, TEDDIURSA, URSARING, SLUGMA, MAGCARGO, CORSOLA, REMORAID, OCTILLERY, DELIBIRD, MANTINE, SKARMORY, HOUNDOOM, KINGDRA, PHANPY, DONPHAN, PORYGON2, STANTLER, SMEARGLE, TYROGUE, HITMONTOP, ELEKID, MAGBY, MILTANK, ENTEI, SUICUNE, PUPITAR, LUGIA, HO-OH, CELEBI, TREECKO, TORCHIC, COMBUSKEN, BLAZIKEN, MUDKIP, MARSHTOMP, SWAMPERT, ZIGZAGOON, LINOONE, WURMPLE, SILCOON, CASCOON, DUSTOX, LOTAD, LOMBRE, LUDICOLO, SEEDOT, NUZLEAF, WINGULL, PELIPPER, RALTS, KIRLIA, GARDEVOIR, SURSKIT, SHROOMISH, SLAKOTH, VIGOROTH, SLAKING, WHISMUR, LOUDRED, EXPLOUD, MAKUHITA, HARIYAMA, AZURILL, NOSEPASS, SKITTY, DELCATTY, SABLEYE, MAWILE, ARON, LAIRON, AGGRON, MEDITITE, MEDICHAM, PLUSLE, MINUN, VOLBEAT, GULPIN, SWALOT, WAILMER, WAILORD, NUMEL, CAMERUPT, TORKOAL, GRUMPIG, SPINDA, VIBRAVA, FLYGON, CACNEA, CACTURNE, SWABLU, ALTARIA, ZANGOOSE, SEVIPER, LUNATONE, SOLROCK, BARBOACH, WHISCASH, BALTOY, CLAYDOL, CRADILY, ANORITH, ARMALDO, FEEBAS, MILOTIC, CASTFORM, KECLEON, SHUPPET, BANETTE, DUSCLOPS, TROPIUS, WYNAUT, SNORUNT, GLALIE, SPHEAL, SEALEO, WALREIN, CLAMPERL, HUNTAIL, GOREBYSS, LUVDISC, BELDUM, METANG, METAGROSS, REGIROCK, REGICE, REGISTEEL, KYOGRE, GROUDON, RAYQUAZA, JIRACHI, DEOXYS.
+CHARMANDER, CHARMELEON, SQUIRTLE, WARTORTLE, BLASTOISE, CATERPIE, METAPOD, WEEDLE, KAKUNA, PIDGEY, PIDGEOTTO, PIDGEOT, RATTATA, RATICATE, RAICHU, SANDSHREW, SANDSLASH, NIDOQUEEN, NIDOKING, CLEFAIRY, CLEFABLE, VULPIX, NINETALES, JIGGLYPUFF, WIGGLYTUFF, MEOWTH, PERSIAN, PSYDUCK, GOLDUCK, MANKEY, PRIMEAPE, GROWLITHE, ARCANINE, POLIWAG, POLIWHIRL, POLIWRATH, ABRA, KADABRA, ALAKAZAM, MACHOP, MACHOKE, MACHAMP, BELLSPROUT, WEEPINBELL, VICTREEBEL, TENTACRUEL, GEODUDE, GRAVELER, GOLEM, PONYTA, RAPIDASH, SLOWPOKE, SLOWBRO, FARFETCH'D, DODUO, DODRIO, SEEL, DEWGONG, SHELLDER, CLOYSTER, ONIX, DROWZEE, HYPNO, VOLTORB, CUBONE, MAROWAK, HITMONLEE, HITMONCHAN, LICKITUNG, KOFFING, WEEZING, RHYHORN, RHYDON, CHANSEY, KANGASKHAN, HORSEA, SEADRA, GOLDEEN, SEAKING, STARYU, STARMIE, MR. MIME, SCYTHER, ELECTABUZZ, MAGMAR, PINSIR, TAUROS, MAGIKARP, GYARADOS, LAPRAS, DITTO, EEVEE, FLAREON, PORYGON, KABUTO, KABUTOPS, AERODACTYL, SNORLAX, ARTICUNO, ZAPDOS, MOLTRES, MEWTWO, MEW, CHIKORITA, BAYLEEF, MEGANIUM, CYNDAQUIL, QUILAVA, TYPHLOSION, CROCONAW, FERALIGATR, SENTRET, FURRET, HOOTHOOT, NOCTOWL, CHINCHOU, LANTURN, CLEFFA, IGGLYBUFF, TOGEPI, TOGETIC, NATU, XATU, MAREEP, FLAAFFY, AMPHAROS, BELLOSSOM, MARILL, AZUMARILL, SUDOWOODO, POLITOED, HOPPIP, SKIPLOOM, JUMPLUFF, AIPOM, SUNKERN, WOOPER, QUAGSIRE, ESPEON, UMBREON, SLOWKING, UNOWN, WOBBUFFET, GIRAFARIG, PINECO, FORRETRESS, DUNSPARCE, GLIGAR, STEELIX, SNUBBULL, GRANBULL, SCIZOR, SHUCKLE, HERACROSS, TEDDIURSA, URSARING, SLUGMA, MAGCARGO, CORSOLA, REMORAID, OCTILLERY, DELIBIRD, MANTINE, SKARMORY, HOUNDOOM, KINGDRA, PHANPY, DONPHAN, PORYGON2, STANTLER, SMEARGLE, TYROGUE, HITMONTOP, ELEKID, MAGBY, MILTANK, RAIKOU, ENTEI, SUICUNE, PUPITAR, LUGIA, HO-OH, CELEBI, TREECKO, TORCHIC, COMBUSKEN, BLAZIKEN, MUDKIP, MARSHTOMP, SWAMPERT, ZIGZAGOON, LINOONE, WURMPLE, SILCOON, CASCOON, DUSTOX, LOTAD, LOMBRE, LUDICOLO, SEEDOT, NUZLEAF, RALTS, KIRLIA, GARDEVOIR, SURSKIT, SHROOMISH, SLAKOTH, VIGOROTH, SLAKING, WHISMUR, LOUDRED, EXPLOUD, MAKUHITA, HARIYAMA, AZURILL, NOSEPASS, SKITTY, DELCATTY, SABLEYE, ARON, LAIRON, AGGRON, MEDITITE, MEDICHAM, ELECTRIKE, MANECTRIC, VOLBEAT, GULPIN, SWALOT, WAILMER, WAILORD, NUMEL, CAMERUPT, TORKOAL, GRUMPIG, SPINDA, VIBRAVA, FLYGON, CACNEA, CACTURNE, SWABLU, ALTARIA, ZANGOOSE, SEVIPER, LUNATONE, SOLROCK, BARBOACH, WHISCASH, BALTOY, CLAYDOL, CRADILY, ANORITH, ARMALDO, FEEBAS, MILOTIC, CASTFORM, KECLEON, SHUPPET, BANETTE, DUSKULL, DUSCLOPS, CHIMECHO, WYNAUT, SNORUNT, GLALIE, SPHEAL, SEALEO, WALREIN, CLAMPERL, HUNTAIL, GOREBYSS, LUVDISC, BELDUM, METANG, METAGROSS, REGIROCK, REGICE, REGISTEEL, KYOGRE, GROUDON, RAYQUAZA, JIRACHI, DEOXYS.

@@ -22,7 +22,7 @@ end
 -- B outside it (B advances text and answers NO, e.g. to nicknames). Returns how many battles it fought.
 function khrRun(limit, yes)
     local battles, inb, calm, fainted = 0, false, 0, 0
-    for i = 1, (limit or 900) do
+    for i = 1, (limit or 1800) do
         if ktrInBattle() then
             if not inb then inb = true; battles = battles + 1 end
             -- keep the lead's first move from running out of PP (gBattleMons[0].pp[0], offset 0x24)

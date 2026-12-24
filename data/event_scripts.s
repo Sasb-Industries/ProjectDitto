@@ -1052,6 +1052,7 @@ Common_EventScript_LegendaryFlewAway::
 	.include "data/scripts/day_care.inc"
 	.include "data/scripts/ditto_incubator.inc"
 	.include "data/scripts/ditto_mew.inc"
+	.include "data/scripts/ditto_legacy_extras.inc"
 	.include "data/scripts/flash.inc"
 	.include "data/scripts/players_house.inc"
 	.include "data/scripts/berry_blender.inc"

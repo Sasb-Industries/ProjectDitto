@@ -768,7 +768,7 @@
         .items = {},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_TRY_TO_FAINT | AI_SCRIPT_CHECK_VIABILITY,
-        .party = NO_ITEM_CUSTOM_MOVES(sParty_JohtoBrian),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_JohtoBrian),
     },
 
     [TRAINER_JOHTO_COOLTRAINERM_SEAN] =
@@ -792,7 +792,7 @@
         .items = {},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_TRY_TO_FAINT | AI_SCRIPT_CHECK_VIABILITY,
-        .party = NO_ITEM_CUSTOM_MOVES(sParty_JohtoAllen),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_JohtoAllen),
     },
 
     [TRAINER_JOHTO_COOLTRAINERM_DARIN] =
@@ -804,7 +804,7 @@
         .items = {},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_TRY_TO_FAINT | AI_SCRIPT_CHECK_VIABILITY,
-        .party = NO_ITEM_CUSTOM_MOVES(sParty_JohtoDarin),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_JohtoDarin),
     },
 
     [TRAINER_JOHTO_COOLTRAINERF_GWEN] =
@@ -912,7 +912,7 @@
         .items = {},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_TRY_TO_FAINT | AI_SCRIPT_CHECK_VIABILITY,
-        .party = NO_ITEM_CUSTOM_MOVES(sParty_JohtoBeth1),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_JohtoBeth1),
     },
 
     [TRAINER_JOHTO_COOLTRAINERF_REENA1] =
@@ -1020,7 +1020,7 @@
         .items = {},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_TRY_TO_FAINT | AI_SCRIPT_CHECK_VIABILITY,
-        .party = NO_ITEM_CUSTOM_MOVES(sParty_JohtoSamantha),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_JohtoSamantha),
     },
 
     [TRAINER_JOHTO_BEAUTY_CASSIE] =
@@ -2004,7 +2004,7 @@
         .items = {},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_TRY_TO_FAINT | AI_SCRIPT_CHECK_VIABILITY,
-        .party = NO_ITEM_DEFAULT_MOVES(sParty_JohtoKent),
+        .party = NO_ITEM_CUSTOM_MOVES(sParty_JohtoKent),
     },
 
     [TRAINER_JOHTO_SAILOR_ERNEST] =
@@ -2796,7 +2796,7 @@
         .items = {},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_CUSTOM_MOVES(sParty_JohtoTiffany1),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_JohtoTiffany1),
     },
 
     [TRAINER_JOHTO_PICNICKER_TIFFANY2] =

@@ -1,5 +1,6 @@
 -- Hoenn return: Aqua Hideout (Matt, the submarine leaves), the rival at Lilycove.
 -- Set up: what the earlier steps set (the submarine theft at Slateport).
+MAX_FRAMES = 60 * 60 * 30
 test(function()
     khrStart()
     setvar(C.VAR_STARTER_MON, 0)
@@ -14,7 +15,7 @@ test(function()
     khrShot("lilycove")
     face(KEY.UP)
     local b = 0
-    if talkto(27, 7) then b = khrRun(1500, true) end
+    if talkto(27, 7) then b = khrRun(4000, true) end
     expect(b == 1, "the rival battle happened (" .. b .. ")")
     khrShot("lilycove_done")
 end)

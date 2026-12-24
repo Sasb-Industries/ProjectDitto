@@ -2926,7 +2926,7 @@ Move_BARRAGE:
 	end
 
 Move_SKY_ATTACK:
-	choosetwoturnanim SkyAttackSetUp, SkyAttackUnleash
+	goto SkyAttackUnleash @ Project Ditto: hits in one turn (Emerald Legacy)
 SkyAttackEnd:
 	end
 SkyAttackSetUp:
@@ -7523,7 +7523,7 @@ SpiderWebThread:
 	return
 
 Move_RAZOR_WIND:
-	choosetwoturnanim RazorWindSetUp, RazorWindUnleash
+	goto RazorWindUnleash @ Project Ditto: one turn, a trapping move (Emerald Legacy)
 RazorWindEnd:
 	waitforvisualfinish
 	end

@@ -97,7 +97,7 @@ function ktowFight(limit)
                 end
             end
         end
-        if ktrInBattle() then emu:write16(sym("gDisableStructs") + 4, 0) end
+        if ktrInBattle() then emu:write16(sym("gDisableStructs") + 4, 0); ktrNoTorment() end
         -- keep the fight going: PP topped up, FIGHT under the cursor, and the move changed now
         -- and then in case the first does nothing
         if ktrInBattle() then

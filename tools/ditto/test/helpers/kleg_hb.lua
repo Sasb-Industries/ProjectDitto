@@ -48,11 +48,18 @@ function klegHbFight(n, tag)
         end
         if emu:read16(sym("gBattleMons") + 0x28) == 0 then
             fainted = fainted + 1
-            if fainted % 20 == 0 then -- "Choose a POKeMON.": RIGHT to the second slot, DOWN to a later one
+            if fainted % 20 == 0 then -- "Choose a POKeMON.": put the cursor on one that can fight
                 hold(KEY.B, 4); wait(40); hold(KEY.B, 4); wait(40)
-                hold(KEY.RIGHT, 4); wait(16)
-                for _ = 1, (fainted // 20 - 1) % (n - 1) do hold(KEY.DOWN, 4); wait(16) end
-                hold(KEY.A, 4); wait(30); hold(KEY.A, 4); wait(60)
+                if (emu:read32(sym("gMain") + 4) & ~1) == (sym("CB2_UpdatePartyMenu") & ~1) then
+                    -- gPlayerParty is in the menu's order while it is open; in a tag battle (n = 3) that is
+                    -- ours, the partner's, ours, ours, and the partner's last two
+                    for _, t in ipairs(n == 3 and {2, 3} or {1, 2, 3, 4, 5}) do
+                        if emu:read16(sym("gPlayerParty") + t * 100 + 0x56) > 0 then
+                            emu:write8(sym("gPartyMenu") + 9, t); break
+                        end
+                    end
+                    hold(KEY.A, 4); wait(30); hold(KEY.A, 4); wait(60)
+                end
             end
         else
             fainted = 0

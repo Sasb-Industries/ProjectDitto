@@ -1,4 +1,5 @@
 #include "global.h"
+#include "ditto_egg_moves.h"
 #include "berry.h"
 #include "malloc.h"
 #include "apprentice.h"
@@ -3216,6 +3217,8 @@ s32 CalculateBaseDamage(struct BattlePokemon *attacker, struct BattlePokemon *de
             defense = (150 * defense) / 100;
         if ((gBattleWeather & B_WEATHER_SANDSTORM) && (defender->types[0] == TYPE_ROCK || defender->types[1] == TYPE_ROCK))
             spDefense = (150 * spDefense) / 100;
+        if ((gBattleWeather & B_WEATHER_SANDSTORM) && defender->ability == ABILITY_SAND_VEIL)
+            spDefense = (150 * spDefense) / 100;
     }
     if (type == TYPE_ELECTRIC && AbilityBattleEffects(ABILITYEFFECT_FIELD_SPORT, 0, 0, ABILITYEFFECT_MUD_SPORT, 0))
         gBattleMovePower /= 2;
@@ -6322,6 +6325,9 @@ u8 GetMoveRelearnerMoves(struct Pokemon *mon, u16 *moves)
     u8 level = GetMonData(mon, MON_DATA_LEVEL, 0);
     int i, j, k;
 
+    if (gDittoEggMoveTeacher) // Project Ditto
+        return DittoGetTeachableEggMoves(mon, moves);
+
     for (i = 0; i < MAX_MON_MOVES; i++)
         learnedMoves[i] = GetMonData(mon, MON_DATA_MOVE1 + i, 0);
 
@@ -6375,6 +6381,8 @@ u8 GetNumberOfRelearnableMoves(struct Pokemon *mon)
 
     if (species == SPECIES_EGG)
         return 0;
+    if (gDittoEggMoveTeacher) // Project Ditto
+        return DittoGetTeachableEggMoves(mon, moves);
 
     for (i = 0; i < MAX_MON_MOVES; i++)
         learnedMoves[i] = GetMonData(mon, MON_DATA_MOVE1 + i, 0);
