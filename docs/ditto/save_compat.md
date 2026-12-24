@@ -10,7 +10,16 @@ python3 tools/ditto/check_save_layout.py --update    # once, when the playthroug
 python3 tools/ditto/check_save_layout.py             # before giving the player a newer ROM
 ```
 
-It exits 1 and lists "BREAKS SAVES" if a saved struct member moved or changed size, or if an item, flag, var, trainer, move, species, ability, map (group and number), layout, map section or similar id changed number or disappeared. "Safe additions" are new ids and new room at the end of a save block. A rename is reported as breaking: it is safe only if the number still means the same thing.
+Then try the player's real save on the new ROM (a copy; the file itself is not touched):
+
+```bash
+make release -j3
+python3 tools/ditto/test/release/run_release.py --save "/path/to/Project Ditto.srm"
+```
+
+Replace the ROM under the same file name, so the emulator finds the save. **Emulator save states do not survive a new ROM** (they hold code addresses): save in the game first, and move the old states away. Back up the ROM, save and states before swapping.
+
+`check_save_layout.py` exits 1 and lists "BREAKS SAVES" if a saved struct member moved or changed size, or if an item, flag, var, trainer, move, species, ability, map (group and number), layout, map section or similar id changed number or disappeared. "Safe additions" are new ids and new room at the end of a save block. A rename is reported as breaking: it is safe only if the number still means the same thing.
 
 The snapshot in `tools/ditto/save_layout.json` was taken on 2026-12-23, for the build Sasha's first playthrough starts on. Do not run `--update` again while that playthrough lasts, except to add safe additions.
 

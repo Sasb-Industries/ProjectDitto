@@ -55,3 +55,19 @@ function kdexHeap()
     until p == head or n > 2000
     return used
 end
+
+-- The PLACES page's list (struct PlaceList in src/pokedex_data.c), or nil before it is built.
+-- first[r] and first[r + 1] bound region r's rows: 0 Hoenn, 1 Kanto, 2 Sevii, 3 Johto.
+function kdexPlaces()
+    local p = emu:read32(sym("sDexData")) + emu:read32(sym("gDittoTestDexPlacesOffset"))
+    if emu:read8(p + 15) == 0 then return nil end
+    local l = {cursor = emu:read16(p), scroll = emu:read16(p + 2), first = {}, region = emu:read8(p + 14), rows = {}, address = p}
+    for r = 0, 4 do l.first[r] = emu:read16(p + 4 + r * 2) end
+    l.count = l.first[l.region + 1] - l.first[l.region]
+    for i = 0, l.first[4] - 1 do
+        local a = p + 16 + i * 8
+        l.rows[i] = {place = emu:read16(a), method = emu:read8(a + 2), min = emu:read8(a + 3), max = emu:read8(a + 4),
+                     morning = emu:read8(a + 5), day = emu:read8(a + 6), night = emu:read8(a + 7)}
+    end
+    return l
+end

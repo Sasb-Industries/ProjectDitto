@@ -1,10 +1,12 @@
-// Project Ditto: the Pokedex's data pages (MOVES, EVOLUTION, TYPES) and its type chart.
+// Project Ditto: the Pokedex's data pages (MOVES, EVOLUTION, TYPES, PLACES) and its type chart.
 // Everything shown is read from the game's own tables, so it cannot disagree with them.
 // All memory is allocated when the screen opens and freed when it closes; nothing is saved.
 #include "global.h"
 #include "battle_main.h"
 #include "bg.h"
 #include "data.h"
+#include "day_night.h"
+#include "ditto_field_moves.h"
 #include "gpu_regs.h"
 #include "graphics.h"
 #include "item.h"
@@ -14,6 +16,7 @@
 #include "palette.h"
 #include "party_menu.h"
 #include "pokedex.h"
+#include "pokedex_area_screen.h"
 #include "pokedex_data.h"
 #include "pokemon.h"
 #include "pokemon_icon.h"
@@ -24,15 +27,24 @@
 #include "strings.h"
 #include "task.h"
 #include "text.h"
+#include "wild_encounter.h"
 #include "window.h"
 #include "constants/abilities.h"
 #include "constants/battle.h"
 #include "constants/daycare.h"
 #include "constants/items.h"
+#include "constants/maps.h"
 #include "constants/rgb.h"
 #include "constants/songs.h"
 
-enum { PAGE_MOVES, PAGE_EVOLUTION, PAGE_TYPES, PAGE_COUNT };
+enum { PAGE_MOVES, PAGE_EVOLUTION, PAGE_TYPES, PAGE_PLACES, PAGE_COUNT };
+enum { DEX_REGION_HOENN, DEX_REGION_KANTO, DEX_REGION_SEVII, DEX_REGION_JOHTO, DEX_REGION_COUNT };
+// How a Pokemon is met: the wild tables' methods, then these.
+enum { PLACE_DIVE = WILD_METHOD_COUNT, PLACE_ANY_ROD, PLACE_TREES, PLACE_RARE_TREES, PLACE_METHOD_COUNT };
+
+// Flags of sDexPlaces
+#define DEX_PLACE_TREES (1 << 0) // the map has a tree to headbutt
+#define DEX_PLACE_DIVE  (1 << 1) // its water table is met underwater
 enum { LIST_LEVEL, LIST_TMHM, LIST_TUTOR, LIST_EGG, LIST_COUNT };
 enum { STATE_DRAW, STATE_FADE_IN, STATE_INPUT, STATE_FADE_OUT };
 
@@ -49,6 +61,8 @@ enum { STATE_DRAW, STATE_FADE_IN, STATE_INPUT, STATE_FADE_OUT };
 #define ROWS_SHOWN   5
 #define MAX_MOVES_LISTED 80
 #define MAX_FAMILY   8
+#define PLACE_ROWS_SHOWN 6
+#define MAX_PLACES_LISTED 400 // MAGIKARP, the most widespread, has about 325
 #define TAG_SILHOUETTE 0x7A00
 
 struct FamilyMember
@@ -57,6 +71,34 @@ struct FamilyMember
     u16 param;
     u8 method;
     u8 depth;
+};
+
+struct DexPlace
+{
+    u8 mapGroup;
+    u8 mapNum;
+    u8 region;
+    u8 flags;
+    u8 name[24];
+};
+
+struct PlaceRow
+{
+    u16 place; // in sDexPlaces
+    u8 method;
+    u8 minLevel;
+    u8 maxLevel;
+    u8 shares[3]; // percent in the morning, by day and at night
+};
+
+struct PlaceList
+{
+    u16 cursor;
+    u16 scroll;
+    u16 first[DEX_REGION_COUNT + 1]; // where each region's rows start
+    u8 region;
+    bool8 built;
+    struct PlaceRow rows[MAX_PLACES_LISTED];
 };
 
 struct DexData
@@ -83,7 +125,14 @@ struct DexData
     MainCallback vblank;
     u8 tilemap[BG_SCREEN_SIZE];
     u8 text[128];
+    struct PlaceList places;
 };
+
+#include "data/ditto_dex_places.h"
+
+#ifdef DITTO_TEST_HOOKS
+const u32 gDittoTestDexPlacesOffset = offsetof(struct DexData, places); // read by the tests
+#endif
 
 extern const struct Evolution gEvolutionTable[][EVOS_PER_MON];
 
@@ -112,8 +161,9 @@ static const u16 sSilhouettePal[16] =
 static const u8 sText_Moves[] = _("MOVES");
 static const u8 sText_Evolution[] = _("EVOLUTION");
 static const u8 sText_Types[] = _("TYPES");
-static const u8 *const sPageNames[PAGE_COUNT] = {sText_Moves, sText_Evolution, sText_Types};
-static const u8 sPageX[PAGE_COUNT + 1] = {2, 46, 116, 158};
+static const u8 sText_Places[] = _("PLACES");
+static const u8 *const sPageNames[PAGE_COUNT] = {sText_Moves, sText_Evolution, sText_Types, sText_Places};
+static const u8 sPageX[PAGE_COUNT + 1] = {2, 40, 98, 134, 174};
 
 static const u8 sText_Level[] = _("LEVEL");
 static const u8 sText_TmHm[] = _("TM/HM");
@@ -148,6 +198,38 @@ static const u8 sText_EvoByChance[] = _(", by chance (set at birth)");
 static const u8 sText_EvoShedinja[] = _(", if your party has room");
 static const u8 sText_EvoBeauty[] = _("Level up with BEAUTY of ");
 static const u8 sText_EvoOrMore[] = _("+");
+
+static const u8 sText_Hoenn[] = _("HOENN");
+static const u8 sText_Kanto[] = _("KANTO");
+static const u8 sText_Sevii[] = _("SEVII");
+static const u8 sText_Johto[] = _("JOHTO");
+static const u8 *const sRegionNames[DEX_REGION_COUNT] = {sText_Hoenn, sText_Kanto, sText_Sevii, sText_Johto};
+static const u8 sText_LRButtons[] = _("{L_BUTTON}{R_BUTTON}");
+static const u8 sText_Morn[] = _("MORN");
+static const u8 sText_Day[] = _("DAY");
+static const u8 sText_Night[] = _("NIGHT");
+static const u8 *const sTimeNames[] = {sText_Morn, sText_Day, sText_Night};
+static const u8 sText_Percent[] = _("%");
+static const u8 sText_NoChance[] = _("---");
+static const u8 sText_Dash[] = _("-");
+static const u8 sText_NotWild[] = _("Not found in the wild.");
+static const struct
+{
+    u8 name[12];
+    u8 how[40];
+} sPlaceMethods[PLACE_METHOD_COUNT] =
+{
+    [WILD_METHOD_LAND]      = {_("WALK"),      _("Walking in grass or caves")},
+    [WILD_METHOD_WATER]     = {_("SURF"),      _("Surfing")},
+    [WILD_METHOD_ROCKS]     = {_("ROCKS"),     _("Breaking rocks with ROCK SMASH")},
+    [WILD_METHOD_OLD_ROD]   = {_("OLD ROD"),   _("Fishing with the OLD ROD")},
+    [WILD_METHOD_GOOD_ROD]  = {_("GOOD ROD"),  _("Fishing with the GOOD ROD")},
+    [WILD_METHOD_SUPER_ROD] = {_("SUPER ROD"), _("Fishing with the SUPER ROD")},
+    [PLACE_DIVE]            = {_("DIVE"),      _("Underwater, in the seaweed")},
+    [PLACE_ANY_ROD]         = {_("ANY ROD"),   _("Fishing in six hidden spots")},
+    [PLACE_TREES]           = {_("TREES"),     _("HEADBUTT on most trees")},
+    [PLACE_RARE_TREES]      = {_("RARE TREE"), _("HEADBUTT on one tree in ten")},
+};
 
 static const u8 sText_Against[] = _("Attacks against ");
 static const u8 sText_4x[] = _("4x");
@@ -771,6 +853,178 @@ static void MoveChartCursor(u32 attack, u32 defend)
     CopyWindowToVram(0, COPYWIN_GFX);
 }
 
+// ---- PLACES ----
+
+// Adds a row, or widens the levels of the same place's row (rooms that share a name).
+static void AddPlace(u32 place, u32 method, const struct PlaceRow *found)
+{
+    struct PlaceList *list = &sDexData->places;
+    u32 region = sDexPlaces[place].region;
+    u32 count = list->first[region + 1];
+    struct PlaceRow *row;
+    u32 i;
+
+    for (i = count; i > list->first[region]; i--)
+    {
+        row = &list->rows[i - 1];
+        if (StringCompare(sDexPlaces[row->place].name, sDexPlaces[place].name))
+            break;
+        if (row->method == method)
+        {
+            row->minLevel = min(row->minLevel, found->minLevel);
+            row->maxLevel = max(row->maxLevel, found->maxLevel);
+            return;
+        }
+    }
+    if (count == MAX_PLACES_LISTED)
+        return;
+    row = &list->rows[count];
+    *row = *found;
+    row->place = place;
+    row->method = method;
+    list->first[region + 1]++;
+}
+
+static const struct WildPokemonHeader *FindWildHeader(u32 mapGroup, u32 mapNum)
+{
+    u32 i;
+
+    // Of Altering Cave's tables the first: the others needed a Mystery Event.
+    for (i = 0; gWildMonHeaders[i].mapGroup != MAP_GROUP(MAP_UNDEFINED); i++)
+    {
+        if (gWildMonHeaders[i].mapGroup == mapGroup && gWildMonHeaders[i].mapNum == mapNum)
+            return &gWildMonHeaders[i];
+    }
+    return NULL;
+}
+
+static bool32 HasPlaces(u32 region)
+{
+    return sDexData->places.first[region] != sDexData->places.first[region + 1];
+}
+
+static void BuildPlaceList(void)
+{
+    static const u8 playerRegions[] = {DEX_REGION_HOENN, DEX_REGION_KANTO, DEX_REGION_JOHTO, DEX_REGION_SEVII};
+    struct PlaceList *list = &sDexData->places;
+    u16 species = sDexData->species;
+    u32 i, method, time, region = 0;
+
+    // sDexPlaces is sorted by region, so each region's rows follow the one before.
+    for (i = 0; i < ARRAY_COUNT(sDexPlaces); i++)
+    {
+        const struct DexPlace *place = &sDexPlaces[i];
+        const struct WildPokemonHeader *header = FindWildHeader(place->mapGroup, place->mapNum);
+        struct PlaceRow row;
+
+        while (region < place->region)
+        {
+            region++;
+            list->first[region + 1] = list->first[region];
+        }
+        for (method = 0; method < WILD_METHOD_COUNT && header != NULL; method++)
+        {
+            row.minLevel = 0xFF;
+            row.maxLevel = 0;
+            for (time = 0; time < ARRAY_COUNT(row.shares); time++)
+                row.shares[time] = DittoGetWildShare(header, method, time, species, &row.minLevel, &row.maxLevel);
+            if (row.maxLevel != 0)
+                AddPlace(i, (method == WILD_METHOD_WATER && place->flags & DEX_PLACE_DIVE) ? PLACE_DIVE : method, &row);
+        }
+        if (species == SPECIES_FEEBAS && place->mapGroup == MAP_GROUP(MAP_ROUTE119) && place->mapNum == MAP_NUM(MAP_ROUTE119))
+        {
+            DittoGetFeebasLevels(&row.minLevel, &row.maxLevel);
+            row.shares[0] = row.shares[1] = row.shares[2] = 50; // CheckFeebas, on one of its spots
+            AddPlace(i, PLACE_ANY_ROD, &row);
+        }
+        for (method = PLACE_TREES; method <= PLACE_RARE_TREES && place->flags & DEX_PLACE_TREES; method++)
+        {
+            row.minLevel = 0xFF;
+            row.maxLevel = 0;
+            row.shares[0] = DittoGetHeadbuttShare(place->mapGroup, place->mapNum, method == PLACE_RARE_TREES, species, &row.minLevel, &row.maxLevel);
+            row.shares[1] = row.shares[2] = row.shares[0];
+            if (row.shares[0] != 0)
+                AddPlace(i, method, &row);
+        }
+    }
+    list->region = playerRegions[DittoGetAreaRegionOfPlayer()];
+    for (i = 0; i < DEX_REGION_COUNT && !HasPlaces(list->region); i++)
+        list->region = i;
+    if (!HasPlaces(list->region))
+        list->region = playerRegions[DittoGetAreaRegionOfPlayer()];
+    list->built = TRUE;
+}
+
+static void PrintCentered(u32 font, const u8 *str, u32 x, u32 y, u32 fg)
+{
+    Print(font, str, x - GetStringWidth(font, str, 0) / 2, y, fg);
+}
+
+static void DrawPlacesPage(void)
+{
+    static const u8 timeX[] = {164, 192, 220};
+    struct PlaceList *list = &sDexData->places;
+    const struct PlaceRow *row;
+    u8 *end;
+    u32 i, time, count, regions = 0;
+
+    if (!list->built)
+        BuildPlaceList();
+    count = list->first[list->region + 1] - list->first[list->region];
+
+    Rect(COL_NAVY, 0, 16, 240, 16);
+    for (i = 0; i < DEX_REGION_COUNT; i++)
+    {
+        u32 color = !HasPlaces(i) ? COL_GRAY : i == list->region ? COL_PINK : COL_GREEN;
+
+        Rect(color, 4 + i * 40, 18, 38, 12);
+        PrintCentered(FONT_SMALL, sRegionNames[i], 23 + i * 40, 18, COL_WHITE);
+        regions += HasPlaces(i);
+    }
+    if (count == 0)
+    {
+        PrintCentered(FONT_NORMAL, sText_NotWild, 120, 78, COL_DARK);
+        return;
+    }
+    if (regions > 1)
+        Print(FONT_SMALL, sText_LRButtons, 165, 18, COL_WHITE);
+    end = AppendNumber(sDexData->text, list->cursor + 1);
+    end = StringCopy(end, sText_Slash);
+    AppendNumber(end, count);
+    Print(FONT_SMALL, sDexData->text, 236 - GetStringWidth(FONT_SMALL, sDexData->text, 0), 18, COL_WHITE);
+
+    for (time = 0; time < ARRAY_COUNT(timeX); time++)
+        PrintCentered(FONT_SMALL, sTimeNames[time], timeX[time], 32, COL_NAVY);
+    for (i = 0; i < PLACE_ROWS_SHOWN && list->scroll + i < count; i++)
+    {
+        u32 y = 45 + i * 15;
+
+        row = &list->rows[list->first[list->region] + list->scroll + i];
+        if (list->scroll + i == list->cursor)
+            Rect(COL_PALE, 2, y, 236, 14);
+        Print(FONT_NARROW, sDexPlaces[row->place].name, 8, y, COL_DARK);
+        Print(FONT_NARROW, sPlaceMethods[row->method].name, 104, y, COL_NAVY);
+        for (time = 0; time < ARRAY_COUNT(timeX); time++)
+        {
+            StringCopy(AppendNumber(sDexData->text, row->shares[time]), sText_Percent);
+            if (row->shares[time] != 0)
+                PrintCentered(FONT_NARROW, sDexData->text, timeX[time], y, COL_DARK);
+            else
+                PrintCentered(FONT_NARROW, sText_NoChance, timeX[time], y, COL_GRAY);
+        }
+    }
+
+    row = &list->rows[list->first[list->region] + list->cursor];
+    Rect(COL_GRAY, 4, 138, 232, 1);
+    end = StringCopy(sDexData->text, sText_Lv);
+    *end++ = CHAR_SPACE;
+    end = AppendNumber(end, row->minLevel);
+    if (row->maxLevel != row->minLevel)
+        AppendNumber(StringCopy(end, sText_Dash), row->maxLevel);
+    Print(FONT_NARROW, sDexData->text, 8, 142, COL_DARK);
+    Print(FONT_NARROW, sPlaceMethods[row->method].how, 62, 142, COL_DARK);
+}
+
 // ---- the screen ----
 
 static void DrawHeader(void)
@@ -809,6 +1063,9 @@ static void Draw(void)
             break;
         case PAGE_TYPES:
             DrawTypesPage();
+            break;
+        case PAGE_PLACES:
+            DrawPlacesPage();
             break;
         }
     }
@@ -859,13 +1116,35 @@ static void Teardown(void)
     FREE_AND_SET_NULL(sDexData);
 }
 
+static void MoveListCursor(u16 *cursor, u16 *scroll, u32 count, u32 shown, s32 delta)
+{
+    *cursor = (*cursor + count + delta) % count;
+    if (*cursor < *scroll)
+        *scroll = *cursor;
+    else if (*cursor >= *scroll + shown)
+        *scroll = *cursor - shown + 1;
+}
+
+// The next region, either way round, where the species lives; FALSE if there is no other.
+static bool32 ChangePlacesRegion(s32 step)
+{
+    struct PlaceList *list = &sDexData->places;
+    u32 region = list->region;
+
+    do
+        region = (region + DEX_REGION_COUNT + step) % DEX_REGION_COUNT;
+    while (region != list->region && !HasPlaces(region));
+    if (region == list->region)
+        return FALSE;
+    list->region = region;
+    list->cursor = 0;
+    list->scroll = 0;
+    return TRUE;
+}
+
 static void MoveCursor(s32 delta)
 {
-    sDexData->cursor = (sDexData->cursor + sDexData->count + delta) % sDexData->count;
-    if (sDexData->cursor < sDexData->scroll)
-        sDexData->scroll = sDexData->cursor;
-    else if (sDexData->cursor >= sDexData->scroll + ROWS_SHOWN)
-        sDexData->scroll = sDexData->cursor - ROWS_SHOWN + 1;
+    MoveListCursor(&sDexData->cursor, &sDexData->scroll, sDexData->count, ROWS_SHOWN, delta);
 }
 
 // Returns TRUE when the screen is to close
@@ -933,6 +1212,23 @@ static bool32 HandleInput(void)
             MoveCursor(-1);
         else if (JOY_REPEAT(DPAD_DOWN) && sDexData->count != 0)
             MoveCursor(1);
+        else
+            return FALSE;
+    }
+    else if (sDexData->page == PAGE_PLACES && HasPlaces(sDexData->places.region))
+    {
+        struct PlaceList *list = &sDexData->places;
+        u32 count = list->first[list->region + 1] - list->first[list->region];
+
+        if (JOY_NEW(L_BUTTON | R_BUTTON))
+        {
+            if (!ChangePlacesRegion(JOY_NEW(R_BUTTON) ? 1 : -1))
+                return FALSE;
+        }
+        else if (JOY_REPEAT(DPAD_UP) && count > 1)
+            MoveListCursor(&list->cursor, &list->scroll, count, PLACE_ROWS_SHOWN, -1);
+        else if (JOY_REPEAT(DPAD_DOWN) && count > 1)
+            MoveListCursor(&list->cursor, &list->scroll, count, PLACE_ROWS_SHOWN, 1);
         else
             return FALSE;
     }

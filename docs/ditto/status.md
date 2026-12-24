@@ -40,6 +40,8 @@ Sasha's usage was running out, so the running work was closed out. How to go on:
 6. **How the lead works:** one agent per piece, each in its own worktree and branch, Sonnet at low effort, at most six; rules for them in [agent_rules.md](agent_rules.md). Merge each into a new `mergeN`, build, run its tests, look at the screenshots (`tools/ditto/lead/shots.py <dir> <out.png> <prefix>`), run the full suite, merge into `kanto-first-visit`, update docs, push. Ask Sasha before merging into `main`. **After every batch** run `python3 tools/ditto/lead/agent_cost.py --markdown > docs/ditto/agent_costs.md` and put each agent's cost in its case-study row: Sasha wants costs tracked, the lead's included. If it cannot be measured, tell Sasha.
 7. **Sasha's first real playthrough can start** (2026-12-23), on `pokeemerald_release.gba` from `make release`. The save snapshot is committed, so [save_compat.md](save_compat.md) applies from now on: run `python3 tools/ditto/check_save_layout.py` before giving Sasha a newer ROM. Waiting for Sasha, none of it blocking: questions 89 (evolution levels) and 90 (the Frontier's LV. 50) in [questions.md](questions.md), and whether Raikou should get truer overworld colours (FireRed's own are greenish).
 
+8. **After `merge22`, on `kanto-first-visit`, not in `main`** (2026-12-23): Legacy's 26 wild Pokémon picks ([legacy_spawns.md](legacy_spawns.md)), the Pokédex's PLACES page, and Mew's new stats (total 730). None of them changes the save. Sasha's spreadsheet of stats and locations is [in Google Drive](https://docs.google.com/spreadsheets/d/1eUgmE78jyaiUvE1Y1-9I2W1eniZB4sgwvGNXhCpa3Z4/edit); `export_dex_sheet.py` makes a fresh copy, and changes to stats or wild tables do not reach it by themselves. Seven ordinary Johto teams changed with the new spawns (see legacy_spawns.md). Sasha has started playing (3:11, Rustboro Gym) and got this build on 2026-12-23, with the save carried over; the steps are in save_compat.md.
+
 ## Where we are
 
 The whole story can be played from Littleroot to Red: Hoenn to the storm, Kanto, Sevii, Johto, back through Kanto to Indigo, the end of Hoenn's story and its league, then Mt. Silver. All 386 Pokémon can be obtained (`check_dex.py`, 2026-12-22). How each part came about is in [history.md](history.md).
@@ -52,7 +54,6 @@ Nothing stands between here and Sasha's first real playthrough.
 - Cosmetic: many Johto people and all Johto trainer pictures are stand-ins; no door animations in Kanto; the player does not spin on spinner tiles.
 - FireRed's Vs. Seeker and Fame Checker, and the link minigames, are left out on purpose.
 - Levels in all three regions, and most boss teams, are first drafts to be judged by playing. `check_level_curve.py` only estimates.
-- `check_dex.py` lists the roaming Latis at Lv 90; the game uses 80 (`DITTO_ROAMER_LEVEL`). The listing is wrong, not the game.
 - Elm's first starter is lost if the party and all 16 boxes are full (left alone: practically unreachable).
 - Not played: the S.S. Tidal from Lilycove to Slateport with a save or blackout on the way, and a blackout after a railway ride. main_menu.c and intro.c were not reviewed.
 

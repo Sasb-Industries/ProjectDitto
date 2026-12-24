@@ -11,6 +11,8 @@ bool32 DittoIsHmFieldMove(u16 move);
 u8 DittoFindHmUser(u16 move);
 bool32 DittoCanMonUseHm(struct Pokemon *mon, u16 move);
 
+u32 DittoGetHeadbuttShare(u32 mapGroup, u32 mapNum, bool32 rareTree, u16 species, u8 *minLevel, u8 *maxLevel);
+
 // HM10 Rock Climb
 bool32 DittoIsRockClimbWallInFront(s16 x, s16 y, u8 direction);
 bool8 SetUpFieldMove_RockClimb(void);

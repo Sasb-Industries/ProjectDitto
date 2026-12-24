@@ -369,12 +369,14 @@ class Data:
                     for sp in starters:
                         self.add(sp, "starter", mid, "5", choice="Hoenn starter")
                 elif cmd == "special" and args[0] == "InitRoamer" and once("roam"):
+                    level = re.search(r"#define DITTO_ROAMER_LEVEL (\d+)", read("src/roamer.c")).group(1)
                     for sp in roamers:
-                        self.add(sp, "roamer (colour chosen)", mid, "90", choice="Latias or Latios")
+                        self.add(sp, "roamer (colour chosen)", mid, level, choice="Latias or Latios")
                     if "MAP_SOUTHERN_ISLAND" in read("data/scripts/ditto_mythicals.inc"):
                         # whichever one roams, the lookout on Route 115 leads to the other
                         for sp in roamers:
-                            self.add(sp, "static battle (the one that does not roam)", "MAP_ROUTE115", "90")
+                            level = re.search(r"seteventmon SPECIES_%s, (\d+)" % sp, read("data/maps/SouthernIsland_Interior/scripts.inc")).group(1)
+                            self.add(sp, "static battle (the one that does not roam)", "MAP_ROUTE115", level)
                 elif cmd == "special" and args[0] == "GiveEggFromDaycare":
                     leg = self.maps.leg(mid)
                     self.daycare_leg = min(leg, self.daycare_leg or leg)

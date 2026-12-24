@@ -9,6 +9,8 @@ Questions 29-88 are answered or tabled; the answers are in design.md. Read as ag
 
 **Answered 2026-12-22:** 80 and 91-96, "Yes, all of it": every pick of the lead stands (design.md, row "Emerald and Crystal Legacy"; build spec in [legacy_build.md](legacy_build.md)).
 
+**Answered 2026-12-23:** 97, which of Legacy's wild Pokémon to take: all 26 picks in [legacy_spawns.md](legacy_spawns.md); 98, its early level-up moves: every pick in [legacy_moves.md](legacy_moves.md).
+
 **Assumed by the lead while Sasha was at work (2026-12-22), easy to overrule:**
 
 - 89: built with the pick above, by level, because it is one table and changes no save. Any level can be changed later.

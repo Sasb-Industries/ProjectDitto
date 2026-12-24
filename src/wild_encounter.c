@@ -1068,3 +1068,110 @@ static void ApplyCleanseTagEncounterRateMod(u32 *encRate)
     if (GetMonData(&gPlayerParty[0], MON_DATA_HELD_ITEM) == ITEM_CLEANSE_TAG)
         *encRate = *encRate * 2 / 3;
 }
+
+// Project Ditto: each slot's own chance, from the same constants the rolls above use.
+static const u8 sLandShares[] =
+{
+    ENCOUNTER_CHANCE_LAND_MONS_SLOT_0,
+    ENCOUNTER_CHANCE_LAND_MONS_SLOT_1 - ENCOUNTER_CHANCE_LAND_MONS_SLOT_0,
+    ENCOUNTER_CHANCE_LAND_MONS_SLOT_2 - ENCOUNTER_CHANCE_LAND_MONS_SLOT_1,
+    ENCOUNTER_CHANCE_LAND_MONS_SLOT_3 - ENCOUNTER_CHANCE_LAND_MONS_SLOT_2,
+    ENCOUNTER_CHANCE_LAND_MONS_SLOT_4 - ENCOUNTER_CHANCE_LAND_MONS_SLOT_3,
+    ENCOUNTER_CHANCE_LAND_MONS_SLOT_5 - ENCOUNTER_CHANCE_LAND_MONS_SLOT_4,
+    ENCOUNTER_CHANCE_LAND_MONS_SLOT_6 - ENCOUNTER_CHANCE_LAND_MONS_SLOT_5,
+    ENCOUNTER_CHANCE_LAND_MONS_SLOT_7 - ENCOUNTER_CHANCE_LAND_MONS_SLOT_6,
+    ENCOUNTER_CHANCE_LAND_MONS_SLOT_8 - ENCOUNTER_CHANCE_LAND_MONS_SLOT_7,
+    ENCOUNTER_CHANCE_LAND_MONS_SLOT_9 - ENCOUNTER_CHANCE_LAND_MONS_SLOT_8,
+    ENCOUNTER_CHANCE_LAND_MONS_SLOT_10 - ENCOUNTER_CHANCE_LAND_MONS_SLOT_9,
+    ENCOUNTER_CHANCE_LAND_MONS_SLOT_11 - ENCOUNTER_CHANCE_LAND_MONS_SLOT_10,
+};
+static const u8 sWaterShares[] =
+{
+    ENCOUNTER_CHANCE_WATER_MONS_SLOT_0,
+    ENCOUNTER_CHANCE_WATER_MONS_SLOT_1 - ENCOUNTER_CHANCE_WATER_MONS_SLOT_0,
+    ENCOUNTER_CHANCE_WATER_MONS_SLOT_2 - ENCOUNTER_CHANCE_WATER_MONS_SLOT_1,
+    ENCOUNTER_CHANCE_WATER_MONS_SLOT_3 - ENCOUNTER_CHANCE_WATER_MONS_SLOT_2,
+    ENCOUNTER_CHANCE_WATER_MONS_SLOT_4 - ENCOUNTER_CHANCE_WATER_MONS_SLOT_3,
+};
+static const u8 sRockSmashShares[] =
+{
+    ENCOUNTER_CHANCE_ROCK_SMASH_MONS_SLOT_0,
+    ENCOUNTER_CHANCE_ROCK_SMASH_MONS_SLOT_1 - ENCOUNTER_CHANCE_ROCK_SMASH_MONS_SLOT_0,
+    ENCOUNTER_CHANCE_ROCK_SMASH_MONS_SLOT_2 - ENCOUNTER_CHANCE_ROCK_SMASH_MONS_SLOT_1,
+    ENCOUNTER_CHANCE_ROCK_SMASH_MONS_SLOT_3 - ENCOUNTER_CHANCE_ROCK_SMASH_MONS_SLOT_2,
+    ENCOUNTER_CHANCE_ROCK_SMASH_MONS_SLOT_4 - ENCOUNTER_CHANCE_ROCK_SMASH_MONS_SLOT_3,
+};
+static const u8 sFishingShares[] =
+{
+    ENCOUNTER_CHANCE_FISHING_MONS_OLD_ROD_SLOT_0,
+    ENCOUNTER_CHANCE_FISHING_MONS_OLD_ROD_SLOT_1 - ENCOUNTER_CHANCE_FISHING_MONS_OLD_ROD_SLOT_0,
+    ENCOUNTER_CHANCE_FISHING_MONS_GOOD_ROD_SLOT_2,
+    ENCOUNTER_CHANCE_FISHING_MONS_GOOD_ROD_SLOT_3 - ENCOUNTER_CHANCE_FISHING_MONS_GOOD_ROD_SLOT_2,
+    ENCOUNTER_CHANCE_FISHING_MONS_GOOD_ROD_SLOT_4 - ENCOUNTER_CHANCE_FISHING_MONS_GOOD_ROD_SLOT_3,
+    ENCOUNTER_CHANCE_FISHING_MONS_SUPER_ROD_SLOT_5,
+    ENCOUNTER_CHANCE_FISHING_MONS_SUPER_ROD_SLOT_6 - ENCOUNTER_CHANCE_FISHING_MONS_SUPER_ROD_SLOT_5,
+    ENCOUNTER_CHANCE_FISHING_MONS_SUPER_ROD_SLOT_7 - ENCOUNTER_CHANCE_FISHING_MONS_SUPER_ROD_SLOT_6,
+    ENCOUNTER_CHANCE_FISHING_MONS_SUPER_ROD_SLOT_8 - ENCOUNTER_CHANCE_FISHING_MONS_SUPER_ROD_SLOT_7,
+    ENCOUNTER_CHANCE_FISHING_MONS_SUPER_ROD_SLOT_9 - ENCOUNTER_CHANCE_FISHING_MONS_SUPER_ROD_SLOT_8,
+};
+
+void DittoGetFeebasLevels(u8 *minLevel, u8 *maxLevel)
+{
+    *minLevel = sWildFeebas.minLevel;
+    *maxLevel = sWildFeebas.maxLevel;
+}
+
+// The percent of a map's encounters by one method (WILD_METHOD_*) that are this species, at a
+// time of day. Widens *minLevel and *maxLevel to the slots it fills.
+u32 DittoGetWildShare(const struct WildPokemonHeader *header, u32 method, u32 timeOfDay, u16 species, u8 *minLevel, u8 *maxLevel)
+{
+    const struct WildPokemonInfo *info;
+    const u8 *shares;
+    u32 i, first = 0, count, total = 0;
+
+    switch (method)
+    {
+    case WILD_METHOD_LAND:
+        info = header->landMonsInfo;
+        if (timeOfDay == TIME_OF_DAY_MORNING && header->landMonsInfoMorning != NULL)
+            info = header->landMonsInfoMorning;
+        else if (timeOfDay == TIME_OF_DAY_NIGHT && header->landMonsInfoNight != NULL)
+            info = header->landMonsInfoNight;
+        shares = sLandShares;
+        count = ARRAY_COUNT(sLandShares);
+        break;
+    case WILD_METHOD_WATER:
+        info = header->waterMonsInfo;
+        shares = sWaterShares;
+        count = ARRAY_COUNT(sWaterShares);
+        break;
+    case WILD_METHOD_ROCKS:
+        info = header->rockSmashMonsInfo;
+        shares = sRockSmashShares;
+        count = ARRAY_COUNT(sRockSmashShares);
+        break;
+    default:
+        info = header->fishingMonsInfo;
+        if (timeOfDay == TIME_OF_DAY_NIGHT && header->fishingMonsInfoNight != NULL)
+            info = header->fishingMonsInfoNight;
+        shares = sFishingShares;
+        first = (method == WILD_METHOD_OLD_ROD) ? 0 : (method == WILD_METHOD_GOOD_ROD) ? 2 : 5;
+        count = (method == WILD_METHOD_OLD_ROD) ? 2 : (method == WILD_METHOD_GOOD_ROD) ? 3 : 5;
+        break;
+    }
+    if (info == NULL)
+        return 0;
+    for (i = first; i < first + count; i++)
+    {
+        const struct WildPokemon *mon = &info->wildPokemon[i];
+
+        if (mon->species != species)
+            continue;
+        total += shares[i];
+        if (mon->minLevel < *minLevel)
+            *minLevel = mon->minLevel;
+        if (mon->maxLevel > *maxLevel)
+            *maxLevel = mon->maxLevel;
+    }
+    return total;
+}

@@ -4538,12 +4538,12 @@ const struct SpeciesInfo gSpeciesInfo[] =
 
     [SPECIES_MEW] =
     {
-        .baseHP        = 100,
+        .baseHP        = 120,
         .baseAttack    = 100,
-        .baseDefense   = 100,
-        .baseSpeed     = 100,
-        .baseSpAttack  = 100,
-        .baseSpDefense = 100,
+        .baseDefense   = 120,
+        .baseSpeed     = 120,
+        .baseSpAttack  = 150,
+        .baseSpDefense = 120,
         .types = { TYPE_PSYCHIC, TYPE_PSYCHIC },
         .catchRate = 45,
         .expYield = 64,
