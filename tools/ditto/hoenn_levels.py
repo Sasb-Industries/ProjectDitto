@@ -120,6 +120,17 @@ BOSS_SWAPS = {
 }
 STEVEN_PARTNER_LEVELS = [85, 86, 87]     # Metang, Skarmory, Aggron at the Space Center (battle_tower.c)
 NEVER_WILD = ("BattlePyramid", "AlteringCave")
+
+# Slots of finished wild tables given to another species (docs/ditto/legacy_spawns.md):
+# table -> {slot: species}, written as they appear (no further evolving).
+WILD_PICKS = {
+    **{f"gShoalCave_LowTide{r}.land_mons": {2: "PILOSWINE", 6: "PILOSWINE"}                  # 15%
+       for r in ("EntranceRoom", "InnerRoom", "StairsRoom", "LowerRoom")},
+    "gShoalCave_LowTideIceRoom.land_mons": {2: "PILOSWINE", 8: "PILOSWINE", 10: "PILOSWINE"},  # 15%
+    # Surf slots are 60, 30, 5, 4 and 1%: Tentacruel gets 30, so Pelipper has the 60.
+    **{f"gRoute{n}.water_mons": {0: "PELIPPER", 1: "TENTACRUEL", 2: "TENTACOOL", 3: "WAILMER"}
+       for n in range(124, 135)},
+}
 # The Trick House's first four puzzles open with badges 1 to 5, on the first leg.
 EARLY_PUZZLES = tuple(f"Route110_TrickHousePuzzle{i}" for i in range(1, 6))
 
@@ -512,7 +523,7 @@ def plan_wild(snapshot, data):
     group = data["wild_encounter_groups"][0]
     fields = {f["type"]: f for f in group["fields"]}
     evos = W.load_level_evolutions()
-    done = []
+    done, unused = [], set(WILD_PICKS)
     for e in group["encounters"]:
         label = e["base_label"]
         if label.startswith(("gKanto_", "gJohto_", "gSevii")):
@@ -537,8 +548,13 @@ def plan_wild(snapshot, data):
                 mons.append({"min_level": a, "max_level": b, "species": m["species"]})
             rates = fields[base]["encounter_rates"]
             mons = W.evolve(mons, rates, W.groups_for(base, fields), evos, e["map"])
+            for i, species in WILD_PICKS.get(key, {}).items():
+                mons[i]["species"] = "SPECIES_" + species
+            unused.discard(key)
             e[etype]["mons"] = mons
         done.append((stage, name, label))
+    if unused:
+        die(f"WILD_PICKS names tables that are not late Hoenn's: {sorted(unused)}")
     return done
 
 

@@ -46,6 +46,9 @@ Rules (a first draft: see the open points at the bottom; change them here, not b
   the evolution rule applied to its own slots. "all" goes into the morning, day and night
   tables, "night" into the night table only. Route 31's day table holds twelve different species,
   so nothing can be added to it without removing one: its Mareep is met at night only.
+* Picks (PICKS below, docs/ditto/legacy_spawns.md): last of all, the named slots of a finished
+  table are given to another species, which then evolves by the same rule among its own slots.
+  A pick may not remove a species' whole family from a table.
 
 Ownership and re-running: every entry this tool writes has a base_label starting with
 "gJohto_" and sits at the end of gWildMonHeaders. Re-running removes all gJohto_ entries and
@@ -98,6 +101,34 @@ ADDITIONS = [
     ("Route37", "VULPIX", "all"),
     ("Route39", "PONYTA", "all"),
     ("Route44", "ELECTABUZZ", "all"),
+]
+
+# (maps, tables, {slot: species}); see "Picks" above. Land slots are worth LAND_RATES, surf slots
+# WATER_RATES. "day" is also the morning where a map has no morning table of its own.
+_WHIRL = ["WhirlIsland" + x for x in ("NW", "NE", "SW", "SE", "Cave", "B1F", "B2F", "LugiaChamber")]
+_ICE_B2F = ["IcePathB2FMahoganySide", "IcePathB2FBlackthornSide"]
+PICKS = [
+    (["SproutTower3F"], ("morning", "day"), {6: "GASTLY", 7: "GASTLY"}),
+    (["UnionCaveB2F"], ("morning", "day"), {3: "ONIX", 4: "ONIX", 9: "KANGASKHAN", 10: "KANGASKHAN"}),
+    (["UnionCaveB2F"], ("night",), {2: "ONIX", 3: "ONIX", 9: "KANGASKHAN", 10: "KANGASKHAN"}),
+    (["Route33"], ("morning", "day"), {2: "MACHOP"}),
+    (["Route33"], ("night",), {3: "MACHOP"}),
+    (["Route34"], ("morning", "day"), {2: "MANKEY"}),
+    (["Route34"], ("night",), {2: "GRIMER"}),
+    (["Route35"], ("morning", "day", "night"), {2: "YANMA"}),
+    (["Route36"], ("night",), {6: "HOUNDOUR", 7: "HOUNDOUR"}),
+    (["Route38"], ("morning", "day"), {3: "TAUROS", 8: "MILTANK"}),
+    (["Route40"], ("water",), {1: "SHELLDER"}),
+    (["Route41"], ("water",), {1: "HORSEA"}),
+    (_WHIRL, ("night",), {5: "SEEL"}),
+    (["Route42"], ("water",), {1: "REMORAID"}),
+    (["IcePathB1F"], ("morning", "day"), {5: "SNEASEL", 8: "JYNX", 9: "JYNX"}),
+    (["IcePathB1F"], ("night",), {8: "SNEASEL", 9: "SNEASEL"}),
+    (_ICE_B2F, ("morning", "day"), {5: "SNEASEL", 8: "JYNX"}),
+    (_ICE_B2F, ("night",), {8: "SNEASEL"}),
+    (["Route45"], ("morning", "day"), {2: "PHANPY", 6: "PHANPY", 7: "PHANPY", 8: "GRAVELER"}),
+    (["Route45"], ("night",), {3: "MURKROW", 7: "SKARMORY"}),
+    (["Route26", "Route27"], ("night",), {3: "MURKROW"}),
 ]
 
 
@@ -350,6 +381,29 @@ def add_finds(mons, finds, evos, map_id):
     return out
 
 
+def apply_picks(mons, name, table, sp, rates, evos, map_id):
+    """Give the slots PICKS names for this map and table to their new species."""
+    parent = {new: old for old, (_, new) in evos.items()}
+
+    def family(species):
+        while species in parent:
+            species = parent[species]
+        return species
+
+    out = [dict(m) for m in mons]
+    for maps, tables, slots in PICKS:
+        if name not in maps or table not in tables:
+            continue
+        for i, new in slots.items():
+            out[i]["species"] = sp(new)
+        groups = [[i for i, s in slots.items() if s == new] for new in dict.fromkeys(slots.values())]
+        out = evolve(out, rates, groups, evos, map_id)
+    lost = {family(m["species"]) for m in mons} - {family(m["species"]) for m in out}
+    if lost:
+        raise SystemExit(f"PICKS: {name} ({table}) would lose {', '.join(sorted(lost))}")
+    return out
+
+
 def level_scale(lo_hi, levels):
     lo, hi = min(levels), max(levels)
     return lambda x: johto_levels.scale_range(x, x, lo, hi, *lo_hi)
@@ -376,9 +430,9 @@ def build(root):
             raise SystemExit(f"Crystal species {name} has no species here (not in Gen 1-3?)")
         return species[key]
 
-    missing = {m for m, _, _ in ADDITIONS} - set(manifest)
+    missing = ({m for m, _, _ in ADDITIONS} | {m for maps, _, _ in PICKS for m in maps}) - set(manifest)
     if missing:
-        raise SystemExit(f"ADDITIONS names unknown maps: {missing}")
+        raise SystemExit(f"ADDITIONS or PICKS names unknown maps: {missing}")
     entries, report, notes = [], [], []
     skipped = []
     time_diff = []
@@ -404,6 +458,7 @@ def build(root):
                 finds = [sp(s) for m, s, when in ADDITIONS if m == name and when in ("all", period)]
                 mons = evolve(mons, LAND_RATES, [list(range(12))], evos, mj["id"])
                 mons = add_finds(mons, finds, evos, mj["id"])
+                mons = apply_picks(mons, name, period, sp, LAND_RATES, evos, mj["id"])
                 return {"encounter_rate": max(1, round(pct * CRYSTAL_TO_EMERALD_RATE)), "mons": mons}
 
             entry["land_mons"] = land_table(day, rate, "day")
@@ -421,6 +476,7 @@ def build(root):
             mons = [{"min_level": scale(wm[c][0])[0], "max_level": scale(wm[c][0])[1], "species": sp(wm[c][1])}
                     for c in chosen]
             mons = evolve(mons, WATER_RATES, [list(range(5))], evos, mj["id"])
+            mons = apply_picks(mons, name, "water", sp, WATER_RATES, evos, mj["id"])
             entry["water_mons"] = {"encounter_rate": max(1, round(rate * CRYSTAL_TO_EMERALD_RATE)), "mons": mons}
         group = fish_by_map.get(name) or fish_by_map.get(name.replace("Johto_", ""))
         if group and has_water(mj["layout"], layouts, heads, behaviors):
