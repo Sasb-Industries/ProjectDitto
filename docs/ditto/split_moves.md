@@ -1,5 +1,7 @@
 # Which Pokémon lost good moves to the physical/special split
 
+All 386, with every kind of move and today's stats, are in [split_winners.md](split_winners.md) (2026-12-23), which is newer than this page.
+
 Prepared 2026-12-22 by the lead for question 80, to discuss with Sasha before the play-test. Nothing here is decided or built. It compares each fully grown Pokémon's best level-up move of its own type, power times the stat it uses, under Gen 3's rule and under the split. TMs, tutors, accuracy and extra effects are not counted.
 
 ## The short version
