@@ -1,6 +1,6 @@
 # Everything Legacy changed that we do not have
 
-Prepared 2026-12-23 at Sasha's request, after the early level-up moves showed that [legacy_study.md](legacy_study.md) had been incomplete. **Decided the same day, not built yet;** the answers are below.
+Prepared 2026-12-23 at Sasha's request, after the early level-up moves showed that [legacy_study.md](legacy_study.md) had been incomplete. **Decided and built the same day,** except the rematch teams (15); see "As built".
 
 **How it was checked:** a script compared Emerald Legacy's published data, table by table, with the original game and with ours: level-up, TM, tutor and egg moves, stats, abilities, evolutions, moves, wild Pokémon and Hoenn's trainers. The same was done for Crystal Legacy's level-up moves, egg moves, move numbers and ordinary Johto trainers. Both main documents and release notes were read. Nothing was played.
 
@@ -23,6 +23,18 @@ Asked one category at a time. These replace the picks below where they differ.
 | 15 | Rematch teams later, once their levels are planned |
 | 16 | **Now, not after 1.0:** the egg-move teacher, contest and Trick House prizes with Pokéblocks past the limit, and the Battle Frontier teams (still to be compared) |
 | Left out before | **Now taken:** the four type changes (Razor Wind also traps), and Recover, Softboiled and Milk Drink at 5 uses with Waterfall at 70. Still out: Outrage 110, Hi Jump Kick 120, Petal Dance 100, Thrash 100, and the stat changes |
+
+## As built (2026-12-23)
+
+- **Level-up moves:** 1,096 rows on 338 species. A move an evolved form could no longer reach, or that would push a better attack out of wild Pokémon's and trainers' movesets, sits at level 1: the Move Relearner teaches it. 97 egg moves, 89 TM and HM, 10 tutor.
+- **Ordinary Hoenn teams:** 14 of the 131 are fought on the late return, not the first visit. They have Legacy's Pokémon at our late levels (`LEGACY_TEAMS` in `hoenn_levels.py`). 12 teams came out as they were once lowered to our levels. No team's top level moved.
+- **Johto:** the 43 teams are `LEGACY_TEAMS` in `import_crystal_trainers.py`; Legacy's choice where it fits, evolved to suit our levels.
+- **Eggs** take a step off every 192 steps instead of 256. **Fishing** has one round.
+- **Berry seller:** in the flower shop on Route 104. Sitrus costs 200, Lum and Leppa 300, the rest 20.
+- **Egg-move teacher:** beside the Move Relearner in Fallarbor, for a HEART SCALE. Teaches the egg moves of the whole line.
+- **Contest prizes:** the museum's curator in Lilycove gives a Pokémon for each painting (a Master Rank win of 800 or more), once each: Slaking (Cool), Milotic (Beauty), Delcatty (Cute), Gardevoir (Smart), Aggron (Tough). Level 80 rather than Legacy's 50, because late Hoenn is at 82 to 90 here. The Trick House's last puzzle gives an Eevee, also Lv 80 (Legacy: 25).
+- **Pokéblocks:** a Pokémon eats until all five conditions are full. Past 100 sheen a block does less, but always at least 1.
+- **Battle Frontier:** Legacy's 912 sets, trainers' lists, Battle Tents and Frontier Brains. **Left out:** its 23 sets of Mew, Celebi, Jirachi and Deoxys, because the player may not bring those either and our Mew is far stronger; Greta's Deoxys is Emerald's Gengar. Also left out: its change to the Factory opponents' thinking, and Steven's team at the Space Center. 39 of the sets' moves cannot be learned by that Pokémon here; Emerald's own sets did the same. `check_frontier_sets.py` checks all of them.
 
 ## What the first study got wrong
 
@@ -58,15 +70,16 @@ Picks 1, 2, 8 and 9 change what wild Pokémon and trainers know, because the gam
 
 Still the advice, now all in one place:
 
-- Type changes: Cut Bug, Egg Bomb Grass, Spike Cannon Steel, Razor Wind Flying.
-- Recover, Softboiled and Milk Drink at 5 uses; Waterfall 70; Outrage 110, Hi Jump Kick 120, Petal Dance 100, Thrash 100.
+(The type changes, and the weaker Recover, Softboiled, Milk Drink and Waterfall, were on this list and are now in.)
+
+- Outrage 110, Hi Jump Kick 120, Petal Dance 100, Thrash 100.
 - Stats where Legacy made up for having no physical/special split: Entei, Flareon, Sneasel, Crawdaunt, Meditite, Medicham, Marill, Azumarill, and part of its changes to Swinub, Piloswine, Sceptile, Shedinja, Cacturne, Dusclops, Banette and Illumise. Crystal Legacy's stats are otherwise the ones we took.
 - Wild Pokémon: gone through one by one in [legacy_spawns.md](legacy_spawns.md).
 - Repels at 10, free fast travel, unlimited tutors, difficulty modes, Steven as Champion, Zinnia, the developers' battles, Wally's new story and leader rematches (ideas.md).
 
 ## Still not compared
 
-- Battle Frontier sets, and the teams of battles we do not have (leader and Elite Four rematches, Zinnia).
+- The teams of battles we do not have (leader and Elite Four rematches, Zinnia).
 - Crystal Legacy's Kanto trainers and wild Pokémon: our Kanto is FireRed's.
 - 22 Johto trainers whose names did not match, and Crystal Legacy's TM lists, which are not in the files we have.
 
