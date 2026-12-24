@@ -1,5 +1,7 @@
 # What Project Ditto could take from Emerald Legacy and Crystal Legacy
 
+**This study was incomplete.** The full comparison, with everything it missed, is [legacy_audit.md](legacy_audit.md) (2026-12-23).
+
 Prepared 2026-12-22 by the lead, at Sasha's request. **Nothing here is decided or built.** Questions 91-96 in [questions.md](questions.md) ask for the decisions. Both games are by TheSmithPlays (TSP), cRz-Shadows and their team; if we take anything, the credits name them. No licence is stated in either repository, so we take ideas and numbers and write our own data; we copy no code, text or art.
 
 **Read:** both main documents in full, both READMEs and release notes, and from the published source and sheets every stat, move, ability, evolution, level-up, TM and tutor change, Hoenn's wild tables, Johto's grass tables and the boss teams. **Not read line by line:** the ordinary trainers' teams, the match-call rematch teams, the egg-move sheet, and Crystal Legacy's stats and learnsets (known from its document only). Nothing was played.

@@ -4,6 +4,8 @@ Questions 29-88 are answered or tabled; the answers are in design.md. Read as ag
 
 **Open:**
 
+99. What should we take of the Legacy changes the first study missed? The numbered picks are in [legacy_audit.md](legacy_audit.md). Pick: 1, 2 and 4 to 13 in full, three moves of 14; the rest later or not at all. Nothing is built until Sasha chooses.
+
 89. No Pokémon evolves from friendship any more (decided 2026-12-22). What should replace it? Pick: by level, each at the age its family usually grows up. Pichu, Cleffa, Igglybuff and Azurill at 15; Togepi at 20; Golbat at 36; Chansey at 40; Eevee at 30, into Espeon by morning or day and Umbreon at night (stopping the evolution leaves the three stones open as always).
 90. "No level cap anywhere" was read as battles between players. The Battle Frontier also has a LV. 50 challenge beside its open-level one, as in Emerald. Pick: keep that choice; nobody is made to take it.
 
