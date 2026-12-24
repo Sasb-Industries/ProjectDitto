@@ -928,6 +928,7 @@ AI_CV_MirrorMove2:
 AI_CV_MirrorMove_End:
 	end
 
+	.align 1 @ Project Ditto: read as halfwords; at an odd address the end marker is never seen and the game freezes
 AI_CV_MirrorMove_EncouragedMovesToMirror:
 	.2byte MOVE_SLEEP_POWDER
 	.2byte MOVE_LOVELY_KISS
@@ -2741,6 +2742,7 @@ AI_PreferBatonPass_End:
 	score +2
 	end
 
+	.align 1 @ Project Ditto: read as halfwords; at an odd address the end marker is never seen and the game freezes
 sMovesTable_ProtectMoves:
 	.2byte MOVE_PROTECT
 	.2byte MOVE_DETECT
