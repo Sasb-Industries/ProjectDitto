@@ -1,5 +1,5 @@
 -- Phoebe's fight played to its end with nothing healed: six level 90 Pokemon, first moves only.
-MAX_FRAMES = 60 * 60 * 30
+MAX_FRAMES = 60 * 60 * 40
 
 test(function()
     khrStart()

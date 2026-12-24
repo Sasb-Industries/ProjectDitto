@@ -156,7 +156,7 @@ function ke2eAdvance(limit)
         if ktrInBattle() and not inb then inb = true; ke2eBattles = (ke2eBattles or 0) + 1; if ke2eVerbose then local sp, lv = ktrEnemy(1); log("battle begins: " .. keMessage():sub(1, 80) .. " enemy species " .. tostring(sp) .. " lv " .. tostring(lv)) end end
         if ke2eVerbose and n % 10 == 0 then log("msg: " .. keMessage():sub(1, 100)) end
         -- only A is pressed, so a disabled first move would be picked for ever
-        if ktrInBattle() then emu:write16(sym("gDisableStructs") + 4, 0) end
+        if ktrInBattle() then emu:write16(sym("gDisableStructs") + 4, 0); ktrNoTorment() end
         if not (ke2eHook and ke2eHook()) then hold(KEY.A, 4); wait(16) end
         n = n + 1
         if n % 100 == 0 then shot("ke2e_progress") end

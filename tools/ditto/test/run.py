@@ -14,7 +14,7 @@ Needs pokeemerald_modern.gba built with DITTO_TEST_HOOKS (include/config.h) and 
 mgba-headless binary with Lua scripting; see README.md beside this file. The path to
 it comes from $DITTO_MGBA, else ../.ditto-tools/mgba/build/mgba-headless.
 """
-import argparse, functools, os, re, shutil, subprocess, sys, tempfile
+import argparse, functools, os, re, shutil, subprocess, sys, tempfile, threading
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -42,6 +42,9 @@ def symbols():
         sys.exit(f"symbols missing from the ROM (is DITTO_TEST_HOOKS defined?): {missing}")
     return {s: table[s] for s in SYMBOLS}
 
+TIME_LIMIT = 2400  # seconds one test may take
+LINE_LIMIT = 20000  # lines of its own one test may print
+
 
 def constants(names):
     """Evaluate C constants with the host compiler, so tests can use the game's own names."""
@@ -60,6 +63,31 @@ def constants(names):
     return dict(l.split("=") for l in out.splitlines())
 
 
+def emulate(cmd):
+    """Runs the emulator and returns the test's own lines ("[ditto] ..."). The emulator also prints a line
+    for every DMA and odd memory read, which is thrown away as it comes: kept, it once filled 78 GB."""
+    p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    late = threading.Event()
+    timer = threading.Timer(TIME_LIMIT, lambda: (late.set(), p.kill()))
+    timer.start()
+    lines = []
+    try:
+        while raw := p.stdout.readline(65536):
+            if b"[ditto] " in raw:
+                lines.append(raw.decode(errors="replace").split("[ditto] ", 1)[1].rstrip("\n"))
+                if len(lines) > LINE_LIMIT:
+                    lines.append("FAIL stopped: the test printed too many lines")
+                    break
+    finally:
+        timer.cancel()
+        p.kill()
+        p.wait()
+        p.stdout.close()
+    if late.is_set():
+        lines.append("FAIL emulator timed out")
+    return lines
+
+
 def run(test, outdir, rom):
     text = test.read_text()
     helper_text = "".join(h.read_text() for h in (HERE / "helpers").glob("*.lua"))
@@ -71,12 +99,7 @@ def run(test, outdir, rom):
         script = Path(d) / "test.lua"
         helpers = "".join(h.read_text() + "\n" for h in sorted((HERE / "helpers").glob("*.lua")))
         script.write_text(pre + (HERE / "lib.lua").read_text() + "\n" + helpers + text)
-        try:
-            r = subprocess.run([MGBA, "--script", script, rom], capture_output=True, text=True, timeout=2400)
-            output = r.stdout + r.stderr
-        except subprocess.TimeoutExpired as e:
-            output = (e.stdout or b"").decode(errors="replace") + "\n[ditto] FAIL emulator timed out"
-    lines = [l.split("[ditto] ", 1)[1] for l in output.splitlines() if "[ditto] " in l]
+        lines = emulate([MGBA, "--script", str(script), str(rom)])
     ok = any(l == "DONE failures=0" for l in lines)
     return ok, lines
 

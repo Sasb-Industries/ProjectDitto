@@ -42,15 +42,16 @@ test(function()
     expect(ka4Count(C.ITEM_FRESH_WATER) == 1, "bought a FRESH WATER (" .. ka4Count(C.ITEM_FRESH_WATER) .. ")")
     expect(ktrMoney() == 800, "it cost 200 (money " .. ktrMoney() .. ")")
 
-    expect(talkto(5, 4), "reached the thirsty girl (" .. where() .. ")")
-    expect(untilmenu(), "she asks for a drink") -- yes/no
+    local girl = keGfx("KANTO_LITTLE_GIRL") -- she wanders
+    local asked = keTalkToGfx(girl) and untilmenu()
+    expect(asked, "she asks for a drink") -- yes/no
     hold(KEY.A, 4); wait(30)                     -- YES
     expect(ka4Pick(0), "picked FRESH WATER")
     shot("ka4_thirsty_girl")
     advance()
     expect(ka4Count(C.ITEM_TM16) == 1 and ka4Count(C.ITEM_FRESH_WATER) == 0, "traded FRESH WATER for TM16")
     giveitem(C.ITEM_FRESH_WATER)
-    talkto(5, 4)
+    keTalkToGfx(girl)
     untilmenu(); hold(KEY.A, 4); wait(30)
     ka4Pick(0)
     dismiss()

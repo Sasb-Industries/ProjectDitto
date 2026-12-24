@@ -84,6 +84,9 @@ test(function()
     expect(ke2eTo("SlateportCity", 20, 30), "into Slateport (" .. where() .. ")")
     he2eRun()
     -- the shipyard: Dock sends the player to the museum
+    -- test aid: past Lv 28, where a Combusken's new BULK UP would be learned over WATER PULSE in the
+    -- middle of the museum's two fights (only A is pressed, and only the first move is used)
+    cmd(16, 0, 28); he2eSetMove(0, 0, C.MOVE_WATER_PULSE)
     ke2eTo("SlateportCity_SternsShipyard_1F", 5, 6)
     ke2eTalk(5, 5); he2eRun()
     ke2eTo("SlateportCity_OceanicMuseum_2F", 13, 7)
