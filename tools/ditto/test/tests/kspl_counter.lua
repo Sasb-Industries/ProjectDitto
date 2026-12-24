@@ -6,10 +6,10 @@ test(function()
     newgame()
 
     -- The enemy hits with `theirs`, the player answers with `mine` (priority -5). Returns the HP
-    -- the player lost and the HP the enemy lost.
+    -- the player lost and the HP the enemy lost. HO-OH cannot be burned, which would add to both.
     local function exchange(theirs, mine, seed)
         kbaiStart({{species = C.SPECIES_WAILORD, level = 100, moves = {theirs, theirs, theirs, theirs}}},
-            {{species = C.SPECIES_MEW, level = 100, moves = {mine}}}, seed)
+            {{species = C.SPECIES_HO_OH, level = 100, moves = {mine}}}, seed)
         kbaiMenu()
         local mineHp, theirHp = kbaiMon(0, "hp"), kbaiMon(1, "hp")
         kbaiTurn(1, seed)

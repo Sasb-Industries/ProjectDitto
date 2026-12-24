@@ -28,6 +28,9 @@ test(function()
     expect(kmewMew() ~= nil, "there again after fleeing")
 
     expect(kmewChase("kmew_catch_second"), "the second battle")
+    -- MEW outfights a Lv 100 RAYQUAZA and the chase is under test, not the fight: one hit is enough
+    expect(kitmWaitBattleMenu(), "menu")
+    emu:write16(sym("gBattleMons") + 0x58 + 0x28, 1)
     expect(ktrWinBattle(400), "knocked out")
     wait(200); if not hascontrol() then shot("kmew_catch_stuck"); dismiss(20) end
     expect(flag(C.FLAG_DEFEATED_MEW), "beaten")

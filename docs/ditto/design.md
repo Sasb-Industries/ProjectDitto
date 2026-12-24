@@ -171,6 +171,7 @@ One Game Boy Advance game on the Emerald engine covering Hoenn, Kanto, the Sevii
 | Gen 6 type changes | All, as in the later games: Clefairy, Jigglypuff, Togepi, Snubbull and Marill lines, Mr. Mime, Ralts line and Mawile become Fairy; Steel no longer resists Ghost and Dark. (decided 2026-12-22) |
 | Everything in the game | A player never has to look outside the game for what they need, without being spoon-fed. The Pokédex also shows what is effective against what. (decided 2026-12-22) |
 | Mew and Moonlight | As in route.md: Moonlight at night at the marked spot makes Mirage Island solid. (decided 2026-12-22) |
+| Mew's stats | Mew is meant to be the clear best Pokémon in the game: HP 120, Attack 100, Defense 120, Sp. Atk 150, Sp. Def 120, Speed 120, total 730 (it was 100 in each; Mewtwo, Lugia, Ho-Oh and Rayquaza have 680). Do not raise another Pokémon's total to match. (decided 2026-12-23) |
 | Natures and IVs | Cannot be changed. (decided 2026-12-22) |
 | Battles between players | In 1.0: two real Game Boy Advances (or SPs) with this game on cartridges, joined by the classic link cable. Both need the same version of this game; it does not link with the original games. All 386 stay obtainable without trading. (decided 2026-12-22) |
 | Trading between players | In 1.0, over the same cable as battles, as an optional extra. (decided 2026-12-22) |
