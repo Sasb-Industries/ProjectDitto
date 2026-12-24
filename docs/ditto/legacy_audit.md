@@ -1,8 +1,28 @@
 # Everything Legacy changed that we do not have
 
-Prepared 2026-12-23 at Sasha's request, after the early level-up moves showed that [legacy_study.md](legacy_study.md) had been incomplete. **Nothing here is decided or built.** Question 99 in [questions.md](questions.md) asks which picks to take.
+Prepared 2026-12-23 at Sasha's request, after the early level-up moves showed that [legacy_study.md](legacy_study.md) had been incomplete. **Decided the same day, not built yet;** the answers are below.
 
 **How it was checked:** a script compared Emerald Legacy's published data, table by table, with the original game and with ours: level-up, TM, tutor and egg moves, stats, abilities, evolutions, moves, wild Pokémon and Hoenn's trainers. The same was done for Crystal Legacy's level-up moves, egg moves, move numbers and ordinary Johto trainers. Both main documents and release notes were read. Nothing was played.
+
+## Sasha's answers (2026-12-23)
+
+Asked one category at a time. These replace the picks below where they differ.
+
+| | Decided |
+|---|---|
+| 1 | All 18 full lists |
+| 2 | All, both games' attacks |
+| 3 | **All the remaining level-up moves too**, so every move either Legacy game added |
+| 4, 5 | Legacy's Pokémon at our levels, for the 131 ordinary teams and the 19 gym, rival and boss teams |
+| 6 | The 43 one-species Johto teams get varied |
+| 7 | Shroomish for Numel, Whismur for Snorunt, Relicanth for Bagon |
+| 8, 9 | All TM, HM, tutor and egg moves |
+| 10 | The berry shop; Sitrus and Lum only after Norman |
+| 11, 12, 13 | All: Stockpile, Sand Veil, faster eggs, quicker fishing |
+| 14 | All ten move changes, not only the three picked |
+| 15 | Rematch teams later, once their levels are planned |
+| 16 | **Now, not after 1.0:** the egg-move teacher, contest and Trick House prizes with Pokéblocks past the limit, and the Battle Frontier teams (still to be compared) |
+| Left out before | **Now taken:** the four type changes (Razor Wind also traps), and Recover, Softboiled and Milk Drink at 5 uses with Waterfall at 70. Still out: Outrage 110, Hi Jump Kick 120, Petal Dance 100, Thrash 100, and the stat changes |
 
 ## What the first study got wrong
 
