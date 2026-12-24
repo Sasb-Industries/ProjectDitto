@@ -633,3 +633,5 @@ gSpecials::
 	def_special GetMagikarpSizeRecordInfo @ Project Ditto: Route 12's Magikarp record
 	def_special CompareMagikarpSize
 	def_special DittoStartBeastBattle, waitstate=1 @ Project Ditto: Navel Rock's beasts
+	def_special DittoEggMoveTeacherOn @ Project Ditto: the egg-move teacher
+	def_special DittoEggMoveTeacherOff

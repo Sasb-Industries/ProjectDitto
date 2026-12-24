@@ -1,4 +1,5 @@
 #include "global.h"
+#include "ditto_egg_moves.h"
 #include "berry.h"
 #include "malloc.h"
 #include "apprentice.h"
@@ -6324,6 +6325,9 @@ u8 GetMoveRelearnerMoves(struct Pokemon *mon, u16 *moves)
     u8 level = GetMonData(mon, MON_DATA_LEVEL, 0);
     int i, j, k;
 
+    if (gDittoEggMoveTeacher) // Project Ditto
+        return DittoGetTeachableEggMoves(mon, moves);
+
     for (i = 0; i < MAX_MON_MOVES; i++)
         learnedMoves[i] = GetMonData(mon, MON_DATA_MOVE1 + i, 0);
 
@@ -6377,6 +6381,9 @@ u8 GetNumberOfRelearnableMoves(struct Pokemon *mon)
 
     if (species == SPECIES_EGG)
         return 0;
+    if (gDittoEggMoveTeacher) // Project Ditto
+        return DittoGetTeachableEggMoves(mon, moves);
+
     for (i = 0; i < MAX_MON_MOVES; i++)
         learnedMoves[i] = GetMonData(mon, MON_DATA_MOVE1 + i, 0);
 
