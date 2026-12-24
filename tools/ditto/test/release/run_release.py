@@ -7,6 +7,9 @@
 
 boot: title, new game, naming, truck, clock, Route 101's first battle, save, soft reset,
 continue, then the real clock crossing midnight (takes about a minute of real time).
+mysave: continues a real save (--save FILE, .sav or .srm; only a copy is touched), prints what it
+holds, saves and continues again. Run it before giving the player a newer ROM; with `--rom FILE`
+(its .elf beside it) on the ROM the save was made with, the printed lines can be compared.
 lowbatt: the clock reports a power failure (written into memory, the one thing not done by input).
 Screenshots go to build/ditto-test-release/. Setup is as for run.py (README.md).
 """
@@ -20,15 +23,32 @@ import run  # noqa: E402  (run.py: constants(), MGBA, NM)
 import check_save_layout  # noqa: E402
 
 REPO = run.REPO
-ROM, ELF = REPO / "pokeemerald_release.gba", REPO / "pokeemerald_release.elf"
+ROM = REPO / "pokeemerald_release.gba"
 SYMBOLS = ["gSaveBlock1Ptr", "gSaveBlock2Ptr", "gMain", "gPlayerPartyCount", "gBackupMapLayout", "gPlayerAvatar",
-           "gObjectEvents", "gPlayerParty", "sLockFieldControls", "sGlobalScriptContextStatus", "sErrorStatus",
+           "gObjectEvents", "gPlayerParty", "gPokemonStoragePtr", "sLockFieldControls", "sGlobalScriptContextStatus", "sErrorStatus",
            "gPaletteFade", "gTasks", "gLocalTime", "gSaveFileStatus", "gFlashMemoryPresent", "gBattleOutcome"]
 CALLBACKS = ["CB2_Overworld", "CB2_MainMenu", "BattleMainCB2", "CB2_WallClock", "CB2_StartWallClock",
              "CB2_NamingScreen", "CB2_Intro", "CB2_ContinueSavedGame"]
 
 
+def option(args, name):
+    """Takes `name VALUE` out of args."""
+    if name not in args:
+        return None
+    i = args.index(name)
+    value = args[i + 1]
+    del args[i:i + 2]
+    return Path(value).resolve()
+
+
 def main():
+    args = sys.argv[1:]
+    save, ROM = option(args, "--save"), option(args, "--rom") or globals()["ROM"]
+    ELF = ROM.with_suffix(".elf")
+    if save and not args:
+        args = ["mysave"]
+    if "mysave" in args and not save:
+        sys.exit("mysave needs --save FILE")
     for need in (ROM, ELF, run.MGBA):
         if not Path(need).exists():
             sys.exit(f"missing {need} (build with `make release`)")
@@ -49,7 +69,7 @@ def main():
     outdir.mkdir(parents=True, exist_ok=True)
     lib = (HERE.parent / "lib.lua").read_text()
     failed = 0
-    for name in sys.argv[1:] or ["boot", "lowbatt"]:
+    for name in args or ["boot", "lowbatt"]:
         body = (HERE / f"{name.lower()}.lua").read_text()
         common = (HERE / "common.lua").read_text()
         consts = run.constants(set(run.re.findall(r"\bC\.([A-Z][A-Z0-9_]+)", body + common + lib)))
@@ -60,8 +80,10 @@ def main():
             rom = Path(d) / ROM.name
             data = ROM.read_bytes()
             rom.write_bytes(data)
+            if save and name == "mysave":
+                rom.with_suffix(".sav").write_bytes(save.read_bytes())
             script = Path(d) / "s.lua"
-            script.write_text(pre + lib + "\n" + common + body)
+            script.write_text(pre + f'SAVE = "{rom.with_suffix(".sav")}"\n' + lib + "\n" + common + body)
             try:
                 r = subprocess.run([run.MGBA, "--script", script, rom], capture_output=True, text=True, timeout=900)
                 output = r.stdout + r.stderr
