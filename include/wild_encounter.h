@@ -39,6 +39,11 @@ extern const struct WildPokemonHeader gWildMonHeaders[];
 const struct WildPokemonInfo *GetLandMonsInfoForNow(const struct WildPokemonHeader *header);
 const struct WildPokemonInfo *GetFishingMonsInfoForNow(const struct WildPokemonHeader *header);
 
+// Project Ditto: how often a species turns up in one table of a map, for the Pokedex.
+enum { WILD_METHOD_LAND, WILD_METHOD_WATER, WILD_METHOD_ROCKS, WILD_METHOD_OLD_ROD, WILD_METHOD_GOOD_ROD, WILD_METHOD_SUPER_ROD, WILD_METHOD_COUNT };
+void DittoGetFeebasLevels(u8 *minLevel, u8 *maxLevel);
+u32 DittoGetWildShare(const struct WildPokemonHeader *header, u32 method, u32 timeOfDay, u16 species, u8 *minLevel, u8 *maxLevel);
+
 void DisableWildEncounters(bool8 disabled);
 bool8 StandardWildEncounter(u16 curMetatileBehavior, u16 prevMetatileBehavior);
 bool8 SweetScentWildEncounter(void);

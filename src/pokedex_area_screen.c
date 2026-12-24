@@ -403,6 +403,18 @@ static u8 GetNextShownRegion(s32 step)
     return region;
 }
 
+// 0 Hoenn, 1 Kanto, 2 Johto, 3 the Sevii Islands, as the PLACES page counts them.
+u8 DittoGetAreaRegionOfPlayer(void)
+{
+    u8 region = GetRegionOfMap(gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum);
+
+    if (region == AREA_REGION_HOENN)
+        return 0;
+    if (region == AREA_REGION_KANTO)
+        return 1;
+    return region == AREA_REGION_JOHTO ? 2 : 3;
+}
+
 static u8 GetRegionOfMap(u8 group, u8 num)
 {
     u8 region;

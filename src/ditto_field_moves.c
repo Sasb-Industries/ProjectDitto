@@ -269,6 +269,34 @@ static const struct TreeMon *SelectTreeMon(const struct TreeMon *table)
     return NULL;
 }
 
+// The percent of the Pokemon shaken out of a map's trees that are this species, for the
+// Pokedex: of the few trees that are rare for this player, or of all the others.
+u32 DittoGetHeadbuttShare(u32 mapGroup, u32 mapNum, bool32 rareTree, u16 species, u8 *minLevel, u8 *maxLevel)
+{
+    u32 i, j, total = 0;
+
+    for (i = 0; i < ARRAY_COUNT(sTreeMonMaps); i++)
+    {
+        const struct TreeMonSet *set = &sTreeMonSets[sTreeMonMaps[i].set];
+        const struct TreeMon *table = rareTree ? set->rare : set->common;
+
+        if (sTreeMonMaps[i].mapGroup != mapGroup || sTreeMonMaps[i].mapNum != mapNum)
+            continue;
+        for (j = 0; j < TREEMON_COUNT; j++)
+        {
+            if (table[j].species != species)
+                continue;
+            total += table[j].percent;
+            if (table[j].level < *minLevel)
+                *minLevel = table[j].level;
+            if (table[j].level > *maxLevel)
+                *maxLevel = table[j].level;
+        }
+        break;
+    }
+    return total;
+}
+
 // VAR_RESULT = TRUE if a wild Pokemon was prepared for dowildbattle.
 void DittoHeadbuttTree(void)
 {

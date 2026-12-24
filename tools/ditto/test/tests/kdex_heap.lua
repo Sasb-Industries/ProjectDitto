@@ -9,7 +9,7 @@ test(function()
     for i = 1, 50 do
         if i == 1 then kdexData() else hold(KEY.A, 4); wait(120) end
         if not expect(kdexState() ~= nil, "opening " .. i) then return end
-        press(KEY.RIGHT, 1, 12); press(KEY.RIGHT, 1, 12) -- through all three pages
+        press(KEY.RIGHT, 1, 12); press(KEY.RIGHT, 1, 12); press(KEY.RIGHT, 1, 40) -- through all four pages
         press(KEY.SELECT, 1, 12); press(KEY.B, 1, 12)
         press(KEY.B, 1, 130)
         info = info or kdexHeap()

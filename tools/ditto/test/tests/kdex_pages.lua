@@ -1,5 +1,5 @@
 -- The DATA pages opened with real presses for seven species: every move list, EVOLUTION,
--- TYPES, the list scrolled to both ends. Screenshots kdex_<name>_*.png: each move row shows its type
+-- TYPES, PLACES, the list scrolled to both ends. Screenshots kdex_<name>_*.png: each move row shows its type
 -- icon and, right of it, PHY, SPC or STA (Bulbasaur's TM list has all three).
 test(function()
     newgame()
@@ -43,8 +43,10 @@ test(function()
         shot("kdex_" .. s[1] .. "_evolution")
         press(KEY.RIGHT, 1, 30); expect(kdexState().page == 2, s[1] .. ": RIGHT to TYPES")
         shot("kdex_" .. s[1] .. "_types")
-        press(KEY.RIGHT, 1, 20); expect(kdexState().page == 2, s[1] .. ": TYPES is the last page")
-        press(KEY.LEFT, 1, 20); press(KEY.LEFT, 1, 20); expect(kdexState().page == 0, s[1] .. ": and back to MOVES")
+        press(KEY.RIGHT, 1, 40); expect(kdexState().page == 3, s[1] .. ": RIGHT to PLACES")
+        shot("kdex_" .. s[1] .. "_places")
+        press(KEY.RIGHT, 1, 20); expect(kdexState().page == 3, s[1] .. ": PLACES is the last page")
+        press(KEY.LEFT, 1, 20); press(KEY.LEFT, 1, 20); press(KEY.LEFT, 1, 20); expect(kdexState().page == 0, s[1] .. ": and back to MOVES")
         press(KEY.B, 1, 150)
         expect(kdexState() == nil, s[1] .. ": B leaves the data pages")
         shot("kdex_" .. s[1] .. "_back")
