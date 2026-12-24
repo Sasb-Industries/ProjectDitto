@@ -4,7 +4,7 @@ Prepared 2026-12-23. Sasha found Ralts stuck with only Confusion and asked wheth
 
 **Built (decided 2026-12-23):** Ralts, Kirlia and Gardevoir learn Magical Leaf at 14 (our own idea) and Psybeam at 20 (Legacy's, for Kirlia).
 
-**Open:** the table below, for Sasha to pick from. Nothing in it is built. It covers Pokémon met on the first Hoenn visit, where a list this short is felt; Kanto and Johto are played above level 40. Moves are added at Legacy's level and none is removed. A Pokémon that evolves by then gets them too.
+**Also built (decided 2026-12-23, "All picks"):** every row marked yes. The table covers Pokémon met on the first Hoenn visit, where a list this short is felt; Kanto and Johto are played above level 40. Moves are added at Legacy's level and none is removed. An evolved form gets a move only if it can still reach that level by levelling (Lombre, Ludicolo, Nuzleaf, Shiftry, Ninetales): lower down it would teach nobody and push better moves out of wild and trainer movesets.
 
 | Pokémon | First met, level | Attacks by 20 now | Would add | Pick |
 |---|---|---|---|---|
@@ -38,4 +38,4 @@ Prepared 2026-12-23. Sasha found Ralts stuck with only Confusion and asked wheth
 
 Status moves that only come a few levels sooner (Shroomish, Nosepass, Roselia, Sableye and others) are left out.
 
-Source: Emerald Legacy's `level_up_learnsets.h` (links in [legacy_study.md](legacy_study.md)).
+Test: `kleg_mv_early`. Source: Emerald Legacy's `level_up_learnsets.h` (links in [legacy_study.md](legacy_study.md)).

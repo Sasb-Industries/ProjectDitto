@@ -171,7 +171,8 @@ One Game Boy Advance game on the Emerald engine covering Hoenn, Kanto, the Sevii
 | Gen 6 type changes | All, as in the later games: Clefairy, Jigglypuff, Togepi, Snubbull and Marill lines, Mr. Mime, Ralts line and Mawile become Fairy; Steel no longer resists Ghost and Dark. (decided 2026-12-22) |
 | Everything in the game | A player never has to look outside the game for what they need, without being spoon-fed. The Pokédex also shows what is effective against what. (decided 2026-12-22) |
 | Mew and Moonlight | As in route.md: Moonlight at night at the marked spot makes Mirage Island solid. (decided 2026-12-22) |
-| Ralts' early moves | Ralts, Kirlia and Gardevoir learn Magical Leaf at 14 and Psybeam at 20; until then Ralts had only Confusion before level 23. Other early Pokémon: question 98. (decided 2026-12-23) |
+| Early level-up moves | From Emerald Legacy, for Pokémon met on the first Hoenn visit: every pick in [legacy_moves.md](legacy_moves.md). Ralts' line learns Magical Leaf at 14 and Psybeam at 20. (decided 2026-12-23) |
+| Reordering moves | As in Emerald, nothing added: SELECT in the FIGHT menu, or A on the SUMMARY's BATTLE MOVES page. (checked 2026-12-23, test `kqol_move_order`) |
 | Mew's stats | Mew is meant to be the clear best Pokémon in the game: HP 120, Attack 100, Defense 120, Sp. Atk 150, Sp. Def 120, Speed 120, total 730 (it was 100 in each; Mewtwo, Lugia, Ho-Oh and Rayquaza have 680). Do not raise another Pokémon's total to match. (decided 2026-12-23) |
 | The split's losers | Left as they are: no new moves or stats for Muk, Arbok, Scizor and the others the physical/special split weakened. List in [split_winners.md](split_winners.md). (decided 2026-12-23) |
 | Natures and IVs | Cannot be changed. (decided 2026-12-22) |

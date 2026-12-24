@@ -6,11 +6,10 @@ Questions 29-88 are answered or tabled; the answers are in design.md. Read as ag
 
 89. No Pokémon evolves from friendship any more (decided 2026-12-22). What should replace it? Pick: by level, each at the age its family usually grows up. Pichu, Cleffa, Igglybuff and Azurill at 15; Togepi at 20; Golbat at 36; Chansey at 40; Eevee at 30, into Espeon by morning or day and Umbreon at night (stopping the evolution leaves the three stones open as always).
 90. "No level cap anywhere" was read as battles between players. The Battle Frontier also has a LV. 50 challenge beside its open-level one, as in Emerald. Pick: keep that choice; nobody is made to take it.
-98. Which of Emerald Legacy's early level-up moves should Hoenn's Pokémon get? List with picks in [legacy_moves.md](legacy_moves.md). Ralts' two are built.
 
 **Answered 2026-12-22:** 80 and 91-96, "Yes, all of it": every pick of the lead stands (design.md, row "Emerald and Crystal Legacy"; build spec in [legacy_build.md](legacy_build.md)).
 
-**Answered 2026-12-23:** 97, which of Legacy's wild Pokémon to take: all 26 picks in [legacy_spawns.md](legacy_spawns.md).
+**Answered 2026-12-23:** 97, which of Legacy's wild Pokémon to take: all 26 picks in [legacy_spawns.md](legacy_spawns.md); 98, its early level-up moves: every pick in [legacy_moves.md](legacy_moves.md).
 
 **Assumed by the lead while Sasha was at work (2026-12-22), easy to overrule:**
 
