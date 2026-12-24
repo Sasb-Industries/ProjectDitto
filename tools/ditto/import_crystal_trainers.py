@@ -67,7 +67,8 @@ species from the wild tables (grass, water, fishing) of the trainer's map and th
 (warps and connections), evolved to fit the level, matching the class theme (CLASS_THEMES, BIRDS)
 and not already on the team; if none fits, the search widens one map step at a time. Among those
 (sorted by name) the pick is SHA-256("<Crystal constant>:<slot>"), so a re-run gives the same
-result unless the wild tables or maps change; FIXED_SWAPS overrides it. A swapped Pokemon takes its default level-up moves;
+result unless the wild tables or maps change; FIXED_SWAPS overrides it, and LEGACY_TEAMS
+replaces a whole team first. A swapped Pokemon takes its default level-up moves;
 level and held item stay.
 
 Generated, owned by this tool (re-running rewrites them; a second run changes nothing):
@@ -211,6 +212,55 @@ MIN_SWAP_BST = 300
 FIXED_SWAPS = {("GRUNTM_3", 0): "SPECIES_TENTACRUEL", ("GRUNTM_5", 1): "SPECIES_TENTACRUEL",
                ("GRUNTM_5", 2): "SPECIES_GENGAR", ("GRUNTM_5", 3): "SPECIES_VICTREEBEL",
                ("GRUNTF_3", 0): "SPECIES_TENTACRUEL"}
+
+# Teams of one species varied by hand (Sasha, 2026-12-23), mostly with Crystal Legacy's Pokemon, evolved
+# for our levels: Crystal constant -> species. The last has the team's top level, the others one less
+# (never below the old team's lowest). These go before the rule above, gym maps and Magikarp included.
+LEGACY_TEAMS = {
+    "MITCH": "DITTO ELECTRODE",
+    "ALAN1": "TANGELA ARCANINE",
+    "CHAD1": "MR_MIME MAGNETON",
+    "ROD": "XATU PIDGEOT",
+    "JOSE1": "FEAROW PIDGEOT DODRIO FARFETCHD",
+    "BRIDGET": "AIPOM TOGETIC WIGGLYTUFF",
+    "CONNIE1": "RAPIDASH VICTREEBEL AZUMARILL",
+    "PAUL": "KINGDRA DRAGONAIR DRAGONITE",
+    "CODY": "SEADRA GOLDUCK DRAGONITE",
+    "MIKE": "GYARADOS VAPOREON DRAGONITE",
+    "BRIAN": "SCIZOR SNEASEL URSARING SANDSLASH",
+    "ALLEN": "ELECTABUZZ CHARIZARD",
+    "DARIN": "DRAGONAIR GYARADOS DRAGONITE",
+    "FRAN": "SEADRA GYARADOS DRAGONITE",
+    "LOLA": "MANTINE LANTURN DRAGONITE",
+    "BETH1": "AMPHAROS MILTANK LANTURN GENGAR RAPIDASH",
+    "VICTORIA": "FURRET URSARING FURRET",
+    "SAMANTHA": "CLEFABLE PERSIAN",
+    "LARRY": "PUPITAR SLOWBRO",
+    "BEN": "BLASTOISE SLOWBRO",
+    "BRENT1": "VENUSAUR LICKITUNG",
+    "RON": "CHARIZARD NIDOKING",
+    "ZACH": "TYRANITAR HERACROSS RHYDON",
+    "SHIRLEY": "CLEFABLE WIGGLYTUFF",
+    "JOSH": "YANMA PARASECT",
+    "ARNIE1": "YANMA VENOMOTH",
+    "JUSTIN": "MAGIKARP MAGIKARP MAGIKARP TENTACRUEL",
+    "RAYMOND": "MAGIKARP MAGIKARP MAGIKARP VAPOREON",
+    "MATHEW": "QWILFISH KINGLER",
+    "ELAINE": "LANTURN STARMIE",
+    "DENISE": "LAPRAS DEWGONG",
+    "HARRY": "POLIWRATH QUAGSIRE",
+    "TIFFANY1": "WIGGLYTUFF CLEFABLE",
+    "TODD1": "AZUMARILL GOLDUCK",
+    "TED": "URSARING NIDOKING PRIMEAPE",
+    "JEFFREY": "MISDREAVUS GENGAR",
+    "PING": "GENGAR MISDREAVUS GENGAR MISDREAVUS GENGAR",
+    "MARTHA": "GENGAR HOUNDOOM GENGAR",
+    "RONALD": "DEWGONG DELIBIRD DEWGONG",
+    "BRAD": "SNEASEL PILOSWINE",
+    "DOUGLAS": "CLOYSTER DEWGONG CLOYSTER",
+    "DEREK1": "RAPIDASH RAICHU",
+    "JAIME": "UMBREON PERSIAN",
+}
 
 # Crystal move and item names that normalising (dropping punctuation) does not resolve.
 MOVE_ALIASES = {"PSYCHIC_M": "MOVE_PSYCHIC", "SMOKESCREEN": "MOVE_SMOKESCREEN", "DOUBLESLAP": "MOVE_DOUBLE_SLAP",
@@ -654,6 +704,17 @@ class Swaps:
 
     def swap(self, key, map_name, mons):
         cls, const = key
+        if const in LEGACY_TEAMS:
+            top, low = max(m["lvl"] for m in mons), min(m["lvl"] for m in mons)
+            names = LEGACY_TEAMS[const].split()
+            ace = max(mons, key=lambda m: m["lvl"])
+            old = {m["species"] for m in mons}
+            mons[:] = [dict(ace, species="SPECIES_" + n, lvl=top if i == len(names) - 1 else max(low, top - 1) if len(names) <= len(mons) else top - 1,
+                            moves=None, item=ace["item"] if i == len(names) - 1 else None) for i, n in enumerate(names)]
+            for m in mons:
+                if m["lvl"] < self.dex.min_level(m["species"]):
+                    die(f"{const}: {m['species']} cannot be level {m['lvl']}")
+            return sum(m["species"] not in old for m in mons)
         if (len(mons) < 2 or len({m["species"] for m in mons}) != 1 or "Gym" in map_name
                 or cls == "TWINS" or mons[0]["species"] == "SPECIES_MAGIKARP"):
             return 0

@@ -269,6 +269,27 @@ def swap_moves(party, trainer):
     return party
 
 
+# Ordinary late teams with Emerald Legacy's Pokemon (Sasha, 2026-12-23) in place of Emerald's, raised by the
+# same rules from the original top level. CALE keeps BEAUTIFLY: Legacy's second would be a second FLYGON.
+# The party in trainer_parties.h must already hold as many Pokemon as the row here.
+LEGACY_TEAMS = {
+    "sParty_Marcel": "HERACROSS GIRAFARIG",
+    "sParty_Jennifer": "SWALOT",
+    "sParty_Sienna": "LUDICOLO PELIPPER",
+    "sParty_Auron": "MANECTRIC GLALIE BANETTE",
+    "sParty_Athena": "TENTACRUEL MANECTRIC LINOONE",
+    "sParty_Paxton": "SWELLOW BRELOOM CHIMECHO",
+    "sParty_Kent": "PINSIR",
+    "sParty_Aidan": "TROPIUS SKARMORY",
+    "sParty_GruntMagmaHideout6": "NINETALES",
+    "sParty_GruntMagmaHideout14": "WEEZING",
+    "sParty_Darcy": "ALTARIA CACTURNE CAMERUPT",
+    "sParty_Makayla": "ROSELIA GLALIE MEDICHAM",
+    "sParty_Cale": "TRAPINCH BEAUTIFLY",
+    "sParty_Darius": "PELIPPER TROPIUS",
+}
+
+
 def plan_parties(dex, snapshot, current):
     party_of = trainers()
     where = trainer_maps()
@@ -282,6 +303,9 @@ def plan_parties(dex, snapshot, current):
         sym = party_of[t]
         if sym not in snapshot["parties"]:
             snapshot["parties"][sym] = current[sym]
+        if sym in LEGACY_TEAMS:
+            top = max(m["lvl"] for m in snapshot["parties"][sym])
+            return [{"lvl": top, "species": "SPECIES_" + sp, "moves": None} for sp in LEGACY_TEAMS[sym].split()]
         return snapshot["parties"][sym]
 
     # the span of original top levels in each stage, to keep relative strength
