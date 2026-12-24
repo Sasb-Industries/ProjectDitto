@@ -71,6 +71,7 @@ Percentages are the chance per encounter. The step numbers are route.md's: 1 is 
 - Levels and encounter rates did not change, nor did the save. All 386 are still obtainable. Test: `kleg_spawns`.
 - The engine's slots have fixed sizes, so a few shares are a little off the pick: Yanma 11, Skitty 6, Plusle 6, Onix 21, Jynx and Sneasel 9 on Ice Path B1F, Volbeat 6 and Illumise 8. Most Johto picks have a single slot and so appear unevolved.
 - **Eastern seas, Routes 124 to 134:** surfing has slots of 60, 30, 5, 4 and 1%. Giving Tentacruel 30 leaves the 60 for one species. It went to Pelipper, so that Tentacool falls to 5; Wailord keeps its 1% on Route 129.
+- **Johto trainers:** `import_crystal_trainers.py` swaps repeated Pokémon in ordinary Johto teams for ones living nearby, so the new tables changed seven teams: Kate (Muk), Irene (Hypno), Jenn (Alakazam), Megan (Rapidash), Officer Dirk (Houndoom), Simon (Corsola) and Hiker Russell (Onix). Three Rocket grunts (Radio Tower 1F and 2F, Goldenrod Underground) would have gained a Muk; Sasha kept their teams, which are fixed in `FIXED_SWAPS` (decided 2026-12-23).
 
 ## Sources
 

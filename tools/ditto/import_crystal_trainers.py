@@ -67,7 +67,7 @@ species from the wild tables (grass, water, fishing) of the trainer's map and th
 (warps and connections), evolved to fit the level, matching the class theme (CLASS_THEMES, BIRDS)
 and not already on the team; if none fits, the search widens one map step at a time. Among those
 (sorted by name) the pick is SHA-256("<Crystal constant>:<slot>"), so a re-run gives the same
-result unless the wild tables or maps change. A swapped Pokemon takes its default level-up moves;
+result unless the wild tables or maps change; FIXED_SWAPS overrides it. A swapped Pokemon takes its default level-up moves;
 level and held item stay.
 
 Generated, owned by this tool (re-running rewrites them; a second run changes nothing):
@@ -206,6 +206,11 @@ BIRDS = {"PIDGEY", "PIDGEOTTO", "PIDGEOT", "SPEAROW", "FEAROW", "FARFETCHD", "DO
 NEVER_SWAP_IN = {"MAGIKARP", "UNOWN", "RAIKOU", "ENTEI", "SUICUNE", "LUGIA", "HO_OH", "CELEBI", "ARTICUNO",
                  "ZAPDOS", "MOLTRES", "MEWTWO", "MEW"}
 MIN_SWAP_BST = 300
+# Swaps fixed by hand, whatever the wild tables say: (Crystal constant, slot) -> species. Sasha kept
+# these three Rocket teams when the wild tables would have given each a MUK (2026-12-23).
+FIXED_SWAPS = {("GRUNTM_3", 0): "SPECIES_TENTACRUEL", ("GRUNTM_5", 1): "SPECIES_TENTACRUEL",
+               ("GRUNTM_5", 2): "SPECIES_GENGAR", ("GRUNTM_5", 3): "SPECIES_VICTREEBEL",
+               ("GRUNTF_3", 0): "SPECIES_TENTACRUEL"}
 
 # Crystal move and item names that normalising (dropping punctuation) does not resolve.
 MOVE_ALIASES = {"PSYCHIC_M": "MOVE_PSYCHIC", "SMOKESCREEN": "MOVE_SMOKESCREEN", "DOUBLESLAP": "MOVE_DOUBLE_SLAP",
@@ -671,7 +676,7 @@ class Swaps:
                 die(f"{const}: nothing near {map_name} fits {cls}; widen CLASS_THEMES")
             found = sorted(found)
             seed = int(hashlib.sha256(f"{const}:{i}".encode()).hexdigest(), 16)
-            new = found[seed % len(found)]
+            new = FIXED_SWAPS.get((const, i)) or found[seed % len(found)]
             used.add(new)
             mons[i].update(species=new, moves=None)
         return len(slots)
