@@ -1,6 +1,6 @@
 # Project Ditto — status and roadmap
 
-Last updated: 2026-12-25.
+Last updated: 2026-12-26.
 
 This is the first file to read in a new session. It says where the project stands, what is in flight, and what to do next. Keep it current: update it in the same commit as any work that changes what is true here. Nothing important should live only in a chat.
 
@@ -44,6 +44,7 @@ Sasha's usage was running out, so the running work was closed out. How to go on:
 9. **The rest of the Legacy changes are built** (2026-12-23), merged into `main` on 2026-12-24 (612 of 612 in-game tests) and on Sasha's SD card with the save kept: every level-up, TM, tutor and egg move, the move and rule changes, Hoenn and Johto teams, three trades, the berry seller, the egg-move teacher, contest prizes and the Battle Frontier teams. What was built and what was left out: "As built" in [legacy_audit.md](legacy_audit.md). Still to do from it: the rematch teams, whose levels need planning first. The Frontier's new teams have been checked as data and fought in one Battle Tower challenge; the other facilities have not been played. The tests also found a freeze that earlier builds had as well, when a trainer weighed up Mirror Move; it is fixed.
 
 10. **Fixes from Sasha's playthrough** (2026-12-25; Sasha is in Viridian City), on `kanto-first-visit`: Route 135, Tidal Hollow and the Tidal Isle redrawn (`make_sea_link.py`), the PC in Kanto's Pokémon Centers (it turned into another tile after one use), escalators, TVs in Kanto houses, 16 doors in Kanto and Sevii (Oak's lab turned black) and cut grass in Johto (same cause), and Kanto's town map without FireRed's white frame. 616 of 616 in-game tests and the player's build's own tests pass. Saves carry over. Not yet merged into `main` or on Sasha's SD card.
+11. **The sea crossing's Pokémon and trainers** (Sasha, 2026-12-26), on `kanto-first-visit`: wild Pokémon in all five maps, Lv 22 to 28, and two trainers in Tidal Hollow whose teams are new to the player (table in [route.md](route.md)). Saves carry over. Not yet merged into `main` or on Sasha's SD card; Sasha's spreadsheet does not have the new places yet.
 
 ## Where we are
 
@@ -53,7 +54,7 @@ Nothing stands between here and Sasha's first real playthrough.
 
 ## Known gaps
 
-- The sea link has no wild Pokémon, trainers or items. route.md promises the cave "its own Pokémon"; which ones, and their levels, wait for Sasha.
+- The sea link has no items to find.
 - Real cartridges and a real link cable have never been tried.
 - Cosmetic: many Johto people and all Johto trainer pictures are stand-ins; no door animations in Kanto; the player does not spin on spinner tiles.
 - FireRed's Vs. Seeker and Fame Checker, and the link minigames, are left out on purpose.

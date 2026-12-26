@@ -409,3 +409,52 @@ static const struct TrainerMonNoItemDefaultMoves sParty_DittoKimonoWish[] = {
     .species = SPECIES_UMBREON,
     },
 };
+
+// Tidal Hollow's two trainers (Sasha, 2026-12-26): only Pokémon the player cannot have met before
+// the crossing, in the wild or in a trainer's team. A sailor off a JOHTO ship, and a collector
+// from KANTO. tools/ditto/check_crossing_trainers.py checks the "not met before".
+static const struct TrainerMonNoItemDefaultMoves sParty_DittoTidalSailor[] = {
+    {
+    .iv = 60,
+    .lvl = 25,
+    .species = SPECIES_QWILFISH,
+    },
+    {
+    .iv = 60,
+    .lvl = 26,
+    .species = SPECIES_MANTINE,
+    },
+    {
+    .iv = 60,
+    .lvl = 26,
+    .species = SPECIES_QUAGSIRE,
+    },
+    {
+    .iv = 60,
+    .lvl = 27,
+    .species = SPECIES_OCTILLERY,
+    },
+};
+
+static const struct TrainerMonNoItemDefaultMoves sParty_DittoTidalPokemaniac[] = {
+    {
+    .iv = 60,
+    .lvl = 26,
+    .species = SPECIES_CUBONE,
+    },
+    {
+    .iv = 60,
+    .lvl = 26,
+    .species = SPECIES_LICKITUNG,
+    },
+    {
+    .iv = 60,
+    .lvl = 27,
+    .species = SPECIES_HAUNTER,
+    },
+    {
+    .iv = 60,
+    .lvl = 28,
+    .species = SPECIES_SCYTHER,
+    },
+};

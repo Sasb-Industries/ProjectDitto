@@ -4,7 +4,8 @@ test(function()
     newgame()
     fieldparty(); repel()
     setflag(C.FLAG_BADGE05_GET)
-    beaten("TRAINER_DOUGLAS", "TRAINER_KYLA", "TRAINER_ELLIOT_1", "TRAINER_NED")
+    beaten("TRAINER_DOUGLAS", "TRAINER_KYLA", "TRAINER_ELLIOT_1", "TRAINER_NED",
+        "TRAINER_DITTO_TIDAL_SAILOR", "TRAINER_DITTO_TIDAL_POKEMANIAC")
 
     -- Pallet Town's pond leads south onto Route 21.
     warp(C.MAP_PALLET_TOWN, 8, 16)

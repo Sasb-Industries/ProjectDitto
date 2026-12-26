@@ -120,6 +120,7 @@ static bool32 GetSectionBox(u8, mapsec_u16_t, u16 *, u16 *, u16 *, u16 *);
 static mapsec_u16_t GetRegionMapSectionId(u8, u8);
 static u8 MapSpeciesTimes(const struct WildPokemonHeader *, u16);
 static u8 GetRegionOfMap(u8, u8);
+static u8 GetRegionOfWildMap(u8, u8);
 static u8 GetNextShownRegion(s32);
 static void CreateAreaLabelSprites(void);
 static bool8 MonListHasSpecies(const struct WildPokemonInfo *, u16, u16);
@@ -364,7 +365,7 @@ static void FindMapsWithMon(u16 species)
             // Read every header, so the Altering Cave sets are counted in order.
             times = MapSpeciesTimes(&gWildMonHeaders[i], species);
             if (times != 0
-             && GetRegionOfMap(gWildMonHeaders[i].mapGroup, gWildMonHeaders[i].mapNum) == sPokedexAreaScreen->region
+             && GetRegionOfWildMap(gWildMonHeaders[i].mapGroup, gWildMonHeaders[i].mapNum) == sPokedexAreaScreen->region
              && AddMapWithMon(gWildMonHeaders[i].mapGroup, gWildMonHeaders[i].mapNum))
                 sPokedexAreaScreen->timeMask |= times;
         }
@@ -437,6 +438,15 @@ static u8 GetRegionOfMap(u8 group, u8 num)
     return AREA_REGION_HOENN;
 }
 
+// The region whose picture shows a map's wild Pokémon. The sea link counts as Hoenn for the player
+// (as for Fly and the wall map), but its last cave room and the isle outside are on Route 21.
+static u8 GetRegionOfWildMap(u8 group, u8 num)
+{
+    if (group == MAP_GROUP(MAP_ROUTE135) && (num == MAP_NUM(MAP_TIDAL_HOLLOW_WEST) || num == MAP_NUM(MAP_ROUTE21_TIDAL_ISLE)))
+        return AREA_REGION_KANTO;
+    return GetRegionOfMap(group, num);
+}
+
 // A section's square on one region's picture, in screen tiles: from the map itself, or for the
 // Sevii dungeons (which the map picture does not draw) from the table above.
 static bool32 GetSectionBox(u8 region, mapsec_u16_t mapSecId, u16 *x, u16 *y, u16 *width, u16 *height)
@@ -499,6 +509,12 @@ static bool32 AddMapWithMon(u8 mapGroup, u8 mapNum)
         case MAP_GROUP_DUNGEONS:
         case MAP_GROUP_SPECIAL_AREA:
             return SetSpecialMapHasMon(mapGroup, mapNum);
+        case MAP_GROUP(MAP_ROUTE135): // the sea link's Hoenn half
+            if (mapNum == MAP_NUM(MAP_ROUTE135))
+                SetAreaHasMon(mapGroup, mapNum);
+            else
+                return SetSpecialMapHasMon(mapGroup, mapNum);
+            return TRUE;
         }
         return FALSE;
     }

@@ -121,7 +121,7 @@ def other_rows(report, shown):
     """Everything that is not a plain wild encounter: (species, region, place, method, levels, note)."""
     d = report.d
     groups = json.loads(read("data/maps/map_groups.json"))
-    region = {m: next((r for r in places.REGIONS[1:] if g.startswith("gMapGroup_" + r.capitalize())), "HOENN")
+    region = {m: places.region_of(g, m)
               for g in groups["group_order"] for m in groups[g]}
     parents = report.all.parents
     for s in d.sources:

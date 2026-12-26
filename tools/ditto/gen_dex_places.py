@@ -69,6 +69,7 @@ NAMES = {
     **{f"MtEmber_RubyPath_{f}": f"RUBY PATH {f}" for f in ("1F", "B1F", "B2F", "B3F")},
     "MtEmber_RubyPath_B1F_Stairs": "RUBY PATH B1F, 2",
     "MtEmber_RubyPath_B2F_Stairs": "RUBY PATH B2F, 2",
+    "Route21_TidalIsle": "TIDAL ISLE",
     "SafariZone_Southwest": "SAFARI ZONE SW",
     "SafariZone_Southeast": "SAFARI ZONE SE",
     "SafariZone_Northwest": "SAFARI ZONE NW",
@@ -85,6 +86,13 @@ def spaced(name):
     name = re.sub(r"(?<=[a-z])(?=[A-Z0-9])", " ", name)
     name = re.sub(r"(?<=\d)(?=[A-Z][a-z])", " ", name)
     return re.sub(r"\bMT\b", "MT.", name.upper()).replace("POKEMON", "POKéMON")
+
+
+def region_of(group, folder):
+    """The sea link's Kanto end is on Route 21 (GetRegionOfWildMap in src/pokedex_area_screen.c agrees)."""
+    if folder in ("TidalHollow_West", "Route21_TidalIsle"):
+        return "KANTO"
+    return next((r for r in REGIONS[1:] if group.startswith("gMapGroup_" + r.capitalize())), "HOENN")
 
 
 def place_name(folder):
@@ -171,7 +179,7 @@ def build():
         if SKIP in folder:
             continue
         g = group_of[mid]
-        region = next((r for r in REGIONS[1:] if g.startswith("gMapGroup_" + r.capitalize())), "HOENN")
+        region = region_of(g, folder)
         flags = []
         if mid in trees and has_trees(maps[mid]["layout"], layouts, heads, behaviors):
             flags.append("DEX_PLACE_TREES")
