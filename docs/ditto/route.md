@@ -85,6 +85,7 @@ The HM rules in design.md apply to all of these.
 | Rock Climb (HM10, new) | Dragon's Den, with the eighth Johto badge | A cliff path into Victory Road |
 | Dig (HM11, new as an HM) | Diglett's Cave, on the Kanto return | The buried path into eastern Hoenn |
 | Dive | Hoenn return, Mossdeep | As in Emerald |
+| Secret Power (HM12, TM43 in Emerald) | Hoenn, Route 111, as in Emerald; Brawly's badge | Never: it opens secret bases |
 | Moonlight (not an HM) | Natural learners, plus a tutor at Mt. Moon | Never a story gate (confirmed 2026-12-22) |
 
 - Flash and Strength leave early Hoenn. A reachability search found that nothing on the path to Norman needs Flash, Strength or Cut; only the two regrowing rocks on Route 111 at (18,101) and (19,100) need Rock Smash. The Rusturf Tunnel scene, which hands over Strength in Emerald, needs a different reward.

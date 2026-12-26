@@ -46,6 +46,8 @@ Sasha's usage was running out, so the running work was closed out. How to go on:
 10. **Fixes from Sasha's playthrough** (2026-12-25; Sasha is in Viridian City), on `kanto-first-visit`: Route 135, Tidal Hollow and the Tidal Isle redrawn (`make_sea_link.py`), the PC in Kanto's Pokémon Centers (it turned into another tile after one use), escalators, TVs in Kanto houses, 16 doors in Kanto and Sevii (Oak's lab turned black) and cut grass in Johto (same cause), and Kanto's town map without FireRed's white frame. 616 of 616 in-game tests and the player's build's own tests pass. Saves carry over. Not yet merged into `main` or on Sasha's SD card.
 11. **The sea crossing's Pokémon and trainers** (Sasha, 2026-12-26), on `kanto-first-visit`: wild Pokémon in all five maps, Lv 22 to 28, and two trainers in Tidal Hollow whose teams are new to the player (table in [route.md](route.md)). Saves carry over. Not yet merged into `main` or on Sasha's SD card; Sasha's spreadsheet does not have the new places yet.
 
+12. **Sasha's playtest notes of 2026-12-25 are built** (2026-12-26), on `kanto-first-visit`: Route 114's rocks and Meteor Summit, no two moves at one level, the nurse asks nothing, Secret Power is HM12, more Pokémon and night tables on Hoenn's first routes, Roxanne and Brawly easier. Decisions are in [design.md](design.md); the four notes Sasha marked "don't build yet" are in [ideas.md](ideas.md). 618 of 622 in-game tests passed; the other four expected the old levels, the old HM list or a day-only SURSKIT, were updated and pass. The player's build's tests pass. Saves carry over. Whether the two gyms now feel right with a Torchic is Sasha's to judge. Not merged into `main` or on Sasha's SD card.
+
 ## Where we are
 
 The whole story can be played from Littleroot to Red: Hoenn to the storm, Kanto, Sevii, Johto, back through Kanto to Indigo, the end of Hoenn's story and its league, then Mt. Silver. All 386 Pokémon can be obtained (`check_dex.py`, 2026-12-22). How each part came about is in [history.md](history.md).
@@ -55,6 +57,7 @@ Nothing stands between here and Sasha's first real playthrough.
 ## Known gaps
 
 - The sea link has no items to find.
+- Kanto and Johto trainers without hand-made moves still use the moves from before Legacy's level-up changes: re-running `import_frlg_trainers.py` changes 164 teams, many to much stronger moves (Sludge Bomb, Volt Tackle). Found 2026-12-26 and left alone, because it makes both regions harder: Sasha's call.
 - Real cartridges and a real link cable have never been tried.
 - Cosmetic: many Johto people and all Johto trainer pictures are stand-ins; no door animations in Kanto; the player does not spin on spinner tiles.
 - FireRed's Vs. Seeker and Fame Checker, and the link minigames, are left out on purpose.

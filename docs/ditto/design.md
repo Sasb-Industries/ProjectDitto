@@ -176,7 +176,12 @@ One Game Boy Advance game on the Emerald engine covering Hoenn, Kanto, the Sevii
 | Reordering moves | As in Emerald, nothing added: SELECT in the FIGHT menu, or A on the SUMMARY's BATTLE MOVES page. (checked 2026-12-23, test `kqol_move_order`) |
 | Mew's stats | Mew is meant to be the clear best Pokémon in the game: HP 120, Attack 100, Defense 120, Sp. Atk 150, Sp. Def 120, Speed 120, total 730 (it was 100 in each; Mewtwo, Lugia, Ho-Oh and Rayquaza have 680). Do not raise another Pokémon's total to match. (decided 2026-12-23) |
 | The split's losers | Left as they are: no new moves or stats for Muk, Arbok, Scizor and the others the physical/special split weakened. List in [split_winners.md](split_winners.md). (decided 2026-12-23) |
-| Natures and IVs | Cannot be changed. (decided 2026-12-22) |
+| Natures and IVs | Natures cannot be changed (decided 2026-12-22). IVs: any Pokémon can reach perfect IVs, by effort and working things out instead of lucky catches, and the first perfect one is possible before the League (Sasha, playtest notes 2026-12-25; replaces "cannot be changed"). How is not decided and nothing is built: see [ideas.md](ideas.md). |
+| Two moves at one level | No Pokémon learns two moves at the same level; they are at least one level apart, apart from the moves it knows from level 1 (Sasha, 2026-12-25). `tools/ditto/spread_learnsets.py` keeps it so. |
+| Pokémon Center nurse | Asks nothing: she takes the party and heals it at once, as in the Legacy hacks (Sasha, 2026-12-25). |
+| Secret Power | HM12, by this game's HM rules: the HM in the bag, a badge, and a party Pokémon that could learn it, so a base is not tied to one Pokémon (Sasha, 2026-12-25). The lead's details: Brawly's badge, still given on Route 111; there is no TM43, and the one on Kanto's Route 25 is a PP Up. |
+| Hoenn's first routes | More kinds of Pokémon, and tables for day and night: some commoner at night, Oddish and Zubat only at night there (Sasha, 2026-12-25; the lead's tables, first drafts). |
+| Roxanne and Brawly | Easier (Sasha, 2026-12-25: very hard with a Torchic, and Brawly far too hard on arrival). The lead's drafts: Roxanne's Pokémon at 11, 11 and 14, Brawly's at 15, 15 and 17. Level caps unchanged at 30 and 34 until Sasha decides. |
 | Battles between players | In 1.0: two real Game Boy Advances (or SPs) with this game on cartridges, joined by the classic link cable. Both need the same version of this game; it does not link with the original games. All 386 stay obtainable without trading. (decided 2026-12-22) |
 | Trading between players | In 1.0, over the same cable as battles, as an optional extra. (decided 2026-12-22) |
 | Navel Rock | Raikou (summit) and Entei (bottom) are caught here, and only here, before the return to Hoenn (Sasha, 2026-12-22). They still flee the Burned Tower in Johto; Suicune stays in Johto. The lead's details: Lv 75; the Sevii ferry sails there once Indigo is beaten, Suicune's battle is over and an old fisherman (Vermilion's harbor or One Island's) has told of it; one not caught comes back after the Hoenn league; a few simple obstacles on the way down; no Giovanni. |
@@ -210,7 +215,7 @@ Items marked "Resolved" were decided on 2026-12-19 and keep their numbers so old
 9. **Name.** What the game is called at 1.0. No name yet (Sasha, 2026-12-22).
 10. **Who does what.** Code, maps, art, writing, music.
 11. **Region order.** Resolved; see Decided. The player first leaves Hoenn after beating Norman.
-12. ~~**Changing natures and IVs.**~~ Decided 2026-12-22: no.
+12. **Changing natures and IVs.** Natures: no (2026-12-22). IVs: yes, any Pokémon can reach perfect ones (2026-12-25); how is open, see [ideas.md](ideas.md).
 13. **Physical/special details.** Moves that need a call, such as Hidden Power and Curse.
 14. **TM shops.** One shop per TM (decided); the exact list follows the check of missing moves.
 15. **Badge level cap.** Resolved: a generous disobedience cap. See Decided.

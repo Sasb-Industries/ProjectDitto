@@ -110,7 +110,6 @@ Every TM is sold in exactly one shop (checked by `--shops`). Prices are Emerald'
 | 40 | AERIAL ACE | 3000 | CeruleanCity_Mart |  |
 | 41 | TORMENT | 3000 | CeladonCity_DepartmentStore_2F |  |
 | 42 | FACADE | 3000 | CeladonCity_DepartmentStore_2F |  |
-| 43 | SECRET POWER | 3000 | SlateportCity |  |
 | 44 | REST | 3000 | CeladonCity_DepartmentStore_2F |  |
 | 45 | ATTRACT | 3000 | CeladonCity_DepartmentStore_2F |  |
 | 46 | THIEF | 3000 | CeladonCity_DepartmentStore_2F |  |
