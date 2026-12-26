@@ -142,7 +142,7 @@ Rule: where the original games had a real in-game way to earn one, keep it. Tick
 
 ## Level cap
 
-Pokémon above the level the player's badges allow sometimes disobey, as traded Pokémon do in the originals. The cap is generous: about ten levels above the next gym leader's strongest Pokémon, so a player who trains to arrive well ahead rarely meets it, while one who grinds far past it does. Tune by playing.
+Pokémon above the level the player's badges allow sometimes disobey, as traded Pokémon do in the originals. The cap is generous: 10 to 13 levels above the next gym leader's strongest Pokémon in early Hoenn and 15 after that, so a player who trains to arrive well ahead rarely meets it, while one who grinds far past it does. Tune by playing.
 
 ## Build order
 

@@ -2,15 +2,15 @@
 //
 // The badge level cap, in story order: once a row's flag is set (0: from the start), the
 // player's Pokemon up to that level always obey. The furthest row reached counts.
-// To tune, edit the teams or CAP_MARGIN / ESTIMATES in the tool and re-run it.
+// To tune, edit the teams or CAP_MARGIN / CHOSEN / ESTIMATES in the tool and re-run it.
 
 static const struct { u16 flag; u8 cap; } sDittoLevelCaps[] =
 {
-    {0, 30}, // ESTIMATE: ROXANNE_1 planned at Lv 15 (team is Lv 14)
-    {FLAG_BADGE01_GET, 34}, // ESTIMATE: BRAWLY_1 planned at Lv 19 (team is Lv 17)
-    {FLAG_BADGE02_GET, 39}, // next: WATTSON_1, strongest Lv 24
-    {FLAG_BADGE03_GET, 44}, // next: FLANNERY_1, strongest Lv 29
-    {FLAG_BADGE04_GET, 46}, // next: NORMAN_1, strongest Lv 31
+    {0, 26}, // next: ROXANNE_1, strongest Lv 14 (cap chosen by hand)
+    {FLAG_BADGE01_GET, 30}, // next: BRAWLY_1, strongest Lv 17 (cap chosen by hand)
+    {FLAG_BADGE02_GET, 34}, // next: WATTSON_1, strongest Lv 24 (cap chosen by hand)
+    {FLAG_BADGE03_GET, 39}, // next: FLANNERY_1, strongest Lv 29 (cap chosen by hand)
+    {FLAG_BADGE04_GET, 42}, // next: NORMAN_1, strongest Lv 31 (cap chosen by hand)
     {FLAG_BADGE05_GET, 46}, // next: KANTO_LEADER_BROCK, strongest Lv 31
     {FLAG_BADGE_KANTO_1_GET, 50}, // next: KANTO_LEADER_MISTY, strongest Lv 35
     {FLAG_BADGE_KANTO_2_GET, 56}, // next: KANTO_LEADER_LT_SURGE, strongest Lv 41

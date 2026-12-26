@@ -5,10 +5,10 @@ test(function()
     newgame()
     givemon(C.SPECIES_MAGIKARP, 5)
     local cap, d, n = kcapRead()
-    expect(cap == 30, "start cap 30, got " .. cap)
+    expect(cap == 26, "start cap 26, got " .. cap)
     local steps = {
-        {C.FLAG_BADGE01_GET, 34}, {C.FLAG_BADGE02_GET, 39}, {C.FLAG_BADGE03_GET, 44},
-        {C.FLAG_BADGE04_GET, 46}, {C.FLAG_BADGE05_GET, 46},
+        {C.FLAG_BADGE01_GET, 30}, {C.FLAG_BADGE02_GET, 34}, {C.FLAG_BADGE03_GET, 39},
+        {C.FLAG_BADGE04_GET, 42}, {C.FLAG_BADGE05_GET, 46},
         {C.FLAG_BADGE_KANTO_1_GET, 50}, {C.FLAG_BADGE_KANTO_2_GET, 56}, {C.FLAG_BADGE_KANTO_3_GET, 60},
         {C.FLAG_BADGE_KANTO_4_GET, 63}, {C.FLAG_BADGE_KANTO_5_GET, 66}, {C.FLAG_BADGE_KANTO_6_GET, 69},
         {C.FLAG_BADGE_KANTO_7_GET, 73},

@@ -7,7 +7,7 @@ level is read from the real trainer parties, so re-run this after re-tuning a te
 
     python3 tools/ditto/gen_level_cap.py
 
-To tune: change CAP_MARGIN (every step), a team (that step), or ESTIMATES (a leader whose
+To tune: change CAP_MARGIN (every step), CHOSEN (Hoenn's first five gyms), a team (that step), or ESTIMATES (a leader whose
 team is not at the route's levels yet: the estimate is used while it is higher than the real
 team). The cap never goes down along the route. The last step removes the cap.
 """
@@ -21,9 +21,12 @@ CAP_MARGIN = 15
 NO_CAP = 100
 
 # A step whose team is not at the route's levels yet can be given its planned level here.
-# Roxanne and Brawly were made easier on 2026-12-26; their caps (30 and 34) stay as they were until
-# Sasha decides on new ones.
-ESTIMATES = {"TRAINER_ROXANNE_1": 15, "TRAINER_BRAWLY_1": 19}
+ESTIMATES = {}
+
+# Caps chosen by hand, by the leader the player is working towards (Sasha, 2026-12-26: Hoenn's first
+# five gyms, 10 to 13 above the leader). They do not follow a re-tuned team: change them here.
+CHOSEN = {"TRAINER_ROXANNE_1": 26, "TRAINER_BRAWLY_1": 30, "TRAINER_WATTSON_1": 34,
+          "TRAINER_FLANNERY_1": 39, "TRAINER_NORMAN_1": 42}
 
 INDIGO = ["TRAINER_KANTO_ELITE_FOUR_%s" % n for n in ("LORELEI", "BRUNO", "AGATHA", "LANCE")] + [
     "TRAINER_KANTO_CHAMPION_FIRST_%s" % n for n in ("BULBASAUR", "CHARMANDER", "SQUIRTLE")]
@@ -86,7 +89,11 @@ def main():
         note = f"next: {who.replace('TRAINER_', '')}, strongest Lv {real}"
         if planned > real:
             note = f"ESTIMATE: {who.replace('TRAINER_', '')} planned at Lv {planned} (team is Lv {real})"
-        cap = max(cap, min(ace + CAP_MARGIN, NO_CAP))
+        want = min(ace + CAP_MARGIN, NO_CAP)
+        if names[-1] in CHOSEN:
+            want = CHOSEN[names[-1]]
+            note += " (cap chosen by hand)"
+        cap = max(cap, want)
         rows.append((flag, cap, note))
         flag = next_flag
     rows.append((flag, NO_CAP, "the Hoenn league is beaten: nothing disobeys"))
@@ -96,7 +103,7 @@ def main():
         "//",
         "// The badge level cap, in story order: once a row's flag is set (0: from the start), the",
         "// player's Pokemon up to that level always obey. The furthest row reached counts.",
-        "// To tune, edit the teams or CAP_MARGIN / ESTIMATES in the tool and re-run it.",
+        "// To tune, edit the teams or CAP_MARGIN / CHOSEN / ESTIMATES in the tool and re-run it.",
         "",
         "static const struct { u16 flag; u8 cap; } sDittoLevelCaps[] =",
         "{",

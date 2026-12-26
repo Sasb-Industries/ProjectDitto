@@ -2,6 +2,8 @@
 
 Written by the level-curve check (2026-12-21) with `tools/ditto/check_level_curve.py`, and updated the same day after Sasha's answer: tune for a player raising **six** Pokemon, who should find it hard but fair.
 
+The tables below are from before 2026-12-26; since then Roxanne and Brawly are easier and early Hoenn's caps lower ([design.md](design.md)). `--markdown` prints the current ones.
+
 ![Team level against boss levels](overview/level_curve.png)
 
 ## What was changed (2026-12-21)
