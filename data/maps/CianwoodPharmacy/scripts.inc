@@ -31,8 +31,7 @@ CianwoodPharmacy_Mart::
 
 	.align 2
 CianwoodPharmacy_Items:
-	.2byte ITEM_POTION
-	.2byte ITEM_SUPER_POTION
+	.2byte ITEM_MAX_POTION
 	.2byte ITEM_HYPER_POTION
 	.2byte ITEM_FULL_HEAL
 	.2byte ITEM_REVIVE

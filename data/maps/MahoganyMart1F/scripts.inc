@@ -54,12 +54,13 @@ MahoganyMart1F_BlackBeltLanceEntered::
 	release
 	end
 
-@ Crystal's MART_MAHOGANY_1: Tiny Mushroom, Slowpoke Tail, Poke Ball, Potion. This game has no Slowpoke Tail item (as with the Rage Candy Bar in Crystal's other stock), so it is dropped.
-MahoganyMart1F_Items_Mahogany1:
+@ Crystal's MART_MAHOGANY_1 (Tiny Mushroom, Poke Ball, Potion; Slowpoke Tail does not exist here), with balls
+@ and potions fit for the levels here (design.md, "Marts").
 	.align 2
+MahoganyMart1F_Items_Mahogany1:
+	.2byte ITEM_ULTRA_BALL
+	.2byte ITEM_HYPER_POTION
 	.2byte ITEM_TINY_MUSHROOM
-	.2byte ITEM_POKE_BALL
-	.2byte ITEM_POTION
 	pokemartlistend
 
 @ Lance has come in from the Lake of Rage (the hide flag was cleared there), and shows the player
@@ -175,13 +176,7 @@ MahoganyMart1F_Text_LanceSplitUpText:
 MahoganyMart1F_ObjectEvent::
 	end
 
-@ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
-@ Crystal's events for MahoganyMart1F, translated by tools/ditto/import_crystal_events.py.
-@ Crystal scene script not ported (story state): MahoganyMart1FNoopScene, SCENE_MAHOGANYMART1F_NOOP
-@ Crystal scene script not ported (story state): MahoganyMart1FLanceUncoversStairsScene, SCENE_MAHOGANYMART1F_LANCE_UNCOVERS_STAIRS
-@ Crystal map callback not ported: MAPCALLBACK_TILES, MahoganyMart1FStaircaseCallback
-
-@ Crystal's stock also had RAGECANDYBAR, FLOWER_MAIL, which this game does not have.
+@ Project Ditto: stock fits the levels here, not the original game's (design.md, "Marts").
 MahoganyMart1F_GrannyScript::
 	lock
 	faceplayer
@@ -192,14 +187,21 @@ MahoganyMart1F_GrannyScript::
 	release
 	end
 
-MahoganyMart1F_Items_Mahogany2:
 	.align 2
+MahoganyMart1F_Items_Mahogany2:
+	.2byte ITEM_ULTRA_BALL
 	.2byte ITEM_GREAT_BALL
-	.2byte ITEM_SUPER_POTION
+	.2byte ITEM_MAX_POTION
 	.2byte ITEM_HYPER_POTION
-	.2byte ITEM_ANTIDOTE
-	.2byte ITEM_PARALYZE_HEAL
-	.2byte ITEM_SUPER_REPEL
 	.2byte ITEM_REVIVE
+	.2byte ITEM_FULL_HEAL
+	.2byte ITEM_ESCAPE_ROPE
+	.2byte ITEM_MAX_REPEL
 	pokemartlistend
+
+@ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
+@ Crystal's events for MahoganyMart1F, translated by tools/ditto/import_crystal_events.py.
+@ Crystal scene script not ported (story state): MahoganyMart1FNoopScene, SCENE_MAHOGANYMART1F_NOOP
+@ Crystal scene script not ported (story state): MahoganyMart1FLanceUncoversStairsScene, SCENE_MAHOGANYMART1F_LANCE_UNCOVERS_STAIRS
+@ Crystal map callback not ported: MAPCALLBACK_TILES, MahoganyMart1FStaircaseCallback
 @ END ditto:import_crystal_events

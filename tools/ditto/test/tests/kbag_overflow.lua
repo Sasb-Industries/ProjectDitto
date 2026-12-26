@@ -46,7 +46,7 @@ test(function()
     warp(C.MAP_PEWTER_CITY_MART, 4, 6)
     expect(keCheckFrom(2, 5, KEY.UP) and not hascontrol(), "talked to the clerk")
     press(KEY.A, 1, 90); press(KEY.A, 1, 120)
-    press(KEY.DOWN, 1, 30)          -- POTION
+    press(KEY.DOWN, 2, 30)          -- SUPER POTION
     press(KEY.A, 1, 90)             -- how many
     press(KEY.A, 1, 120)            -- one; asks to confirm
     local money = ktrMoney()
@@ -55,13 +55,13 @@ test(function()
         press(KEY.A, 1, 100)
     end
     wait(60); shot("kbag_over_shop")
-    expect(ktrMoney() == money - 300, "paid for it")
-    expect(kbagPCCount(C.ITEM_POTION) == 3, "the bought POTION is in the PC")
+    expect(ktrMoney() == money - 700, "paid for it")
+    expect(kbagPCCount(C.ITEM_SUPER_POTION) == 2, "the bought SUPER POTION is in the PC")
     press(KEY.A, 1, 60); press(KEY.B, 1, 120)
     for _ = 1, 20 do if hascontrol() then break end press(KEY.B, 1, 40) end
 
     ja9bSaveContinue()
-    expect(kbagPCCount(C.ITEM_POTION) == 3 and kbagPCCount(C.ITEM_SUPER_POTION) == 1, "the PC kept them after a reload")
+    expect(kbagPCCount(C.ITEM_POTION) == 2 and kbagPCCount(C.ITEM_SUPER_POTION) == 2, "the PC kept them after a reload")
 
     -- bag and PC both full: the ball stays
     kbagFillPC(C.ITEM_NUGGET)

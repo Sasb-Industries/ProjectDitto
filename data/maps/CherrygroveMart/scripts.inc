@@ -1,17 +1,10 @@
-@ Project Ditto: Crystal's two stocks, switched by the same event: POKE BALLS go on sale once ELM
-@ has the egg (FLAG_JOHTO_A1_GAVE_EGG_TO_ELM).
+@ Project Ditto: one stock from the start, fit for the levels here (design.md, "Marts"). Crystal sells no
+@ POKE BALLS until ELM has the egg, but here the player is a veteran.
 CherrygroveMart_ClerkScript::
 	lock
 	faceplayer
 	message gText_HowMayIServeYou
 	waitmessage
-	goto_if_set FLAG_JOHTO_A1_GAVE_EGG_TO_ELM, CherrygroveMart_EventScript_ClerkBalls
-	pokemart CherrygroveMart_Items_Plain
-	msgbox gText_PleaseComeAgain, MSGBOX_DEFAULT
-	release
-	end
-
-CherrygroveMart_EventScript_ClerkBalls::
 	pokemart CherrygroveMart_Items_Balls
 	msgbox gText_PleaseComeAgain, MSGBOX_DEFAULT
 	release
@@ -20,36 +13,20 @@ CherrygroveMart_EventScript_ClerkBalls::
 CherrygroveMart_CooltrainerMScript::
 	lock
 	faceplayer
-	goto_if_set FLAG_JOHTO_A1_GAVE_EGG_TO_ELM, CherrygroveMart_EventScript_CooltrainerBalls
-	msgbox CherrygroveMart_CooltrainerNoBalls, MSGBOX_DEFAULT
-	release
-	end
-
-CherrygroveMart_EventScript_CooltrainerBalls::
 	msgbox CherrygroveMart_CooltrainerBalls, MSGBOX_DEFAULT
 	release
 	end
 
 	.align 2
-CherrygroveMart_Items_Plain:
-	.2byte ITEM_POTION
-	.2byte ITEM_ANTIDOTE
-	.2byte ITEM_PARALYZE_HEAL
-	.2byte ITEM_AWAKENING
-	pokemartlistend
-
-	.align 2
 CherrygroveMart_Items_Balls:
-	.2byte ITEM_POKE_BALL
-	.2byte ITEM_POTION
-	.2byte ITEM_ANTIDOTE
-	.2byte ITEM_PARALYZE_HEAL
-	.2byte ITEM_AWAKENING
+	.2byte ITEM_ULTRA_BALL
+	.2byte ITEM_GREAT_BALL
+	.2byte ITEM_HYPER_POTION
+	.2byte ITEM_REVIVE
+	.2byte ITEM_FULL_HEAL
+	.2byte ITEM_ESCAPE_ROPE
+	.2byte ITEM_MAX_REPEL
 	pokemartlistend
-
-CherrygroveMart_CooltrainerNoBalls:
-	.string "They're fresh out of POKé BALLS!\p"
-	.string "When will they get more of them?$"
 
 CherrygroveMart_CooltrainerBalls:
 	.string "POKé BALLS are in stock! Now I can\n"

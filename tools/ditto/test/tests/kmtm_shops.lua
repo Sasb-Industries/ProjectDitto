@@ -3,9 +3,9 @@
 -- checks the lists themselves. Screenshots: build/ditto-test/kmtm_*.png.
 local SHOPS = { -- name, map, clerk x, y, items above the TM in the list, the TM
     {"celadon", C.MAP_CELADON_CITY_DEPARTMENT_STORE_2F, 1, 6, 0, C.ITEM_TM03},
-    {"saffron", C.MAP_SAFFRON_CITY_MART, 2, 3, 6, C.ITEM_TM29},
-    {"lavender", C.MAP_LAVENDER_TOWN_MART, 2, 3, 10, C.ITEM_TM57},
-    {"fuchsia", C.MAP_FUCHSIA_CITY_MART, 2, 3, 6, C.ITEM_TM32},
+    {"saffron", C.MAP_SAFFRON_CITY_MART, 2, 3, 7, C.ITEM_TM29},
+    {"lavender", C.MAP_LAVENDER_TOWN_MART, 2, 3, 9, C.ITEM_TM57},
+    {"fuchsia", C.MAP_FUCHSIA_CITY_MART, 2, 3, 7, C.ITEM_TM32},
     {"olivine", C.MAP_OLIVINE_MART, 1, 3, 8, C.ITEM_TM23},
     {"lilycove_attack", C.MAP_LILYCOVE_CITY_DEPARTMENT_STORE_4F, 7, 6, 0, C.ITEM_TM15},
     {"lilycove_defense", C.MAP_LILYCOVE_CITY_DEPARTMENT_STORE_4F, 9, 6, 0, C.ITEM_TM14},

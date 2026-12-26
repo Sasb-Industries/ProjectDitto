@@ -14,12 +14,7 @@ GoldenrodDeptStore2F_Text_Numbers:
 	.string "It's hard to decide which ones to\n"
 	.string "call.$"
 
-@ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
-@ Crystal's events for GoldenrodDeptStore2F, translated by tools/ditto/import_crystal_events.py.
-
-GoldenrodDeptStore2F_MapScripts::
-	.byte 0
-
+@ Project Ditto: stock fits the levels here, not the original game's (design.md, "Marts").
 GoldenrodDeptStore2F_Clerk1Script::
 	lock
 	faceplayer
@@ -30,7 +25,20 @@ GoldenrodDeptStore2F_Clerk1Script::
 	release
 	end
 
-@ Crystal's stock also had FLOWER_MAIL, which this game does not have.
+	.align 2
+GoldenrodDeptStore2F_Items_Goldenrod2F1:
+	.2byte ITEM_HYPER_POTION
+	.2byte ITEM_SUPER_POTION
+	.2byte ITEM_FULL_HEAL
+	.2byte ITEM_REVIVE
+	.2byte ITEM_ANTIDOTE
+	.2byte ITEM_PARALYZE_HEAL
+	.2byte ITEM_AWAKENING
+	.2byte ITEM_BURN_HEAL
+	.2byte ITEM_ICE_HEAL
+	pokemartlistend
+
+@ Project Ditto: stock fits the levels here, not the original game's (design.md, "Marts").
 GoldenrodDeptStore2F_Clerk2Script::
 	lock
 	faceplayer
@@ -40,6 +48,23 @@ GoldenrodDeptStore2F_Clerk2Script::
 	msgbox gText_PleaseComeAgain, MSGBOX_DEFAULT
 	release
 	end
+
+	.align 2
+GoldenrodDeptStore2F_Items_Goldenrod2F2:
+	.2byte ITEM_ULTRA_BALL
+	.2byte ITEM_GREAT_BALL
+	.2byte ITEM_POKE_BALL
+	.2byte ITEM_ESCAPE_ROPE
+	.2byte ITEM_MAX_REPEL
+	.2byte ITEM_SUPER_REPEL
+	.2byte ITEM_POKE_DOLL
+	pokemartlistend
+
+@ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
+@ Crystal's events for GoldenrodDeptStore2F, translated by tools/ditto/import_crystal_events.py.
+
+GoldenrodDeptStore2F_MapScripts::
+	.byte 0
 
 GoldenrodDeptStore2F_CooltrainerFScript::
 	msgbox GoldenrodDeptStore2F_CooltrainerFText, MSGBOX_NPC
@@ -52,28 +77,6 @@ GoldenrodDeptStore2F_GentlemanScript::
 GoldenrodDeptStore2F_Directory::
 	msgbox GoldenrodDeptStore2F_DirectoryText, MSGBOX_SIGN
 	end
-
-GoldenrodDeptStore2F_Items_Goldenrod2F1:
-	.align 2
-	.2byte ITEM_POTION
-	.2byte ITEM_SUPER_POTION
-	.2byte ITEM_ANTIDOTE
-	.2byte ITEM_PARALYZE_HEAL
-	.2byte ITEM_AWAKENING
-	.2byte ITEM_BURN_HEAL
-	.2byte ITEM_ICE_HEAL
-	pokemartlistend
-
-GoldenrodDeptStore2F_Items_Goldenrod2F2:
-	.align 2
-	.2byte ITEM_POKE_BALL
-	.2byte ITEM_GREAT_BALL
-	.2byte ITEM_ESCAPE_ROPE
-	.2byte ITEM_REPEL
-	.2byte ITEM_REVIVE
-	.2byte ITEM_FULL_HEAL
-	.2byte ITEM_POKE_DOLL
-	pokemartlistend
 
 GoldenrodDeptStore2F_CooltrainerFText:
 	.string "I got my ABRA at the GAME CORNER.\p"

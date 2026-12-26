@@ -40,13 +40,7 @@ CeladonCity_DepartmentStore_2F_DittoTMs:
 	.2byte ITEM_TM49
 	pokemartlistend
 
-@ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
-@ FireRed's events for CeladonCity_DepartmentStore_2F, translated by tools/ditto/import_frlg_events.py.
-
-CeladonCity_DepartmentStore_2F_EventScript_Lass::
-	msgbox CeladonCity_DepartmentStore_2F_Text_BuyReviveForLongOutings, MSGBOX_NPC
-	end
-
+@ Project Ditto: stock fits the levels here, not the original game's (design.md, "Marts").
 CeladonCity_DepartmentStore_2F_EventScript_ClerkItems::
 	lock
 	faceplayer
@@ -55,6 +49,30 @@ CeladonCity_DepartmentStore_2F_EventScript_ClerkItems::
 	pokemart CeladonCity_DepartmentStore_2F_Items
 	msgbox gText_PleaseComeAgain, MSGBOX_DEFAULT
 	release
+	end
+
+	.align 2
+CeladonCity_DepartmentStore_2F_Items:
+	.2byte ITEM_ULTRA_BALL
+	.2byte ITEM_GREAT_BALL
+	.2byte ITEM_HYPER_POTION
+	.2byte ITEM_SUPER_POTION
+	.2byte ITEM_REVIVE
+	.2byte ITEM_FULL_HEAL
+	.2byte ITEM_ANTIDOTE
+	.2byte ITEM_PARALYZE_HEAL
+	.2byte ITEM_AWAKENING
+	.2byte ITEM_BURN_HEAL
+	.2byte ITEM_ICE_HEAL
+	.2byte ITEM_ESCAPE_ROPE
+	.2byte ITEM_MAX_REPEL
+	pokemartlistend
+
+@ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
+@ FireRed's events for CeladonCity_DepartmentStore_2F, translated by tools/ditto/import_frlg_events.py.
+
+CeladonCity_DepartmentStore_2F_EventScript_Lass::
+	msgbox CeladonCity_DepartmentStore_2F_Text_BuyReviveForLongOutings, MSGBOX_NPC
 	end
 
 CeladonCity_DepartmentStore_2F_EventScript_Woman::
@@ -67,19 +85,6 @@ CeladonCity_DepartmentStore_2F_EventScript_Woman::
 CeladonCity_DepartmentStore_2F_EventScript_FloorSign::
 	msgbox CeladonCity_DepartmentStore_2F_Text_FloorSign, MSGBOX_SIGN
 	end
-
-	.align 2
-CeladonCity_DepartmentStore_2F_Items:
-	.2byte ITEM_GREAT_BALL
-	.2byte ITEM_SUPER_POTION
-	.2byte ITEM_REVIVE
-	.2byte ITEM_ANTIDOTE
-	.2byte ITEM_PARALYZE_HEAL
-	.2byte ITEM_AWAKENING
-	.2byte ITEM_BURN_HEAL
-	.2byte ITEM_ICE_HEAL
-	.2byte ITEM_SUPER_REPEL
-	pokemartlistend
 
 CeladonCity_DepartmentStore_2F_Text_BuyReviveForLongOutings:
 	.string "For long outings, you should buy\n"
