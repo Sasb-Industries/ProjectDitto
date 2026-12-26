@@ -18,6 +18,7 @@
 #include "sprite.h"
 #include "task.h"
 #include "trig.h"
+#include "tilesets.h"
 #include "constants/abilities.h"
 #include "constants/event_objects.h"
 #include "constants/field_effects.h"
@@ -362,6 +363,13 @@ bool8 FldEff_CutGrass(void)
 // set map grid metatile depending on x, y
 static void SetCutGrassMetatile(s16 x, s16 y)
 {
+    const struct Tileset *primary = gMapHeader.mapLayout->primaryTileset;
+
+    // Project Ditto: these numbers mean Emerald's grass. Kanto's plain grass has the same ones;
+    // Johto's tilesets do not, and the grass would turn into other tiles.
+    if (primary != &gTileset_General && primary != &gTileset_KantoGeneral)
+        return;
+
     switch (MapGridGetMetatileIdAt(x, y))
     {
     case METATILE_Fortree_LongGrass_Root:

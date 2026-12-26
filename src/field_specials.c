@@ -46,6 +46,7 @@
 #include "tv.h"
 #include "wallclock.h"
 #include "window.h"
+#include "tilesets.h"
 #include "constants/battle_frontier.h"
 #include "constants/battle_pyramid.h"
 #include "constants/battle_tower.h"
@@ -1046,29 +1047,32 @@ static void PCTurnOnEffect(struct Task *task)
     task->tTimer++;
 }
 
+// Project Ditto: Kanto's Pokémon Centers draw their PC with FireRed's metatiles. Any other
+// tileset (Johto's) has no lit screen, and gets no effect: Hoenn's metatile numbers are something
+// else there, and the PC would turn into another tile that cannot be used.
+static bool32 GetPCMetatile(bool32 on, u16 *metatileId)
+{
+    const struct Tileset *primary = gMapHeader.mapLayout->primaryTileset;
+
+    if (gSpecialVar_0x8004 == PC_LOCATION_BRENDANS_HOUSE)
+        *metatileId = on ? METATILE_BrendansMaysHouse_BrendanPC_On : METATILE_BrendansMaysHouse_BrendanPC_Off;
+    else if (gSpecialVar_0x8004 == PC_LOCATION_MAYS_HOUSE)
+        *metatileId = on ? METATILE_BrendansMaysHouse_MayPC_On : METATILE_BrendansMaysHouse_MayPC_Off;
+    else if (primary == &gTileset_Building)
+        *metatileId = on ? METATILE_Building_PC_On : METATILE_Building_PC_Off;
+    else if (primary == &gTileset_KantoBuilding)
+        *metatileId = on ? METATILE_KantoBuilding_PC_On : METATILE_KantoBuilding_PC_Off;
+    else
+        return FALSE;
+    return TRUE;
+}
+
 static void PCTurnOnEffect_SetMetatile(s16 isScreenOn, s8 dx, s8 dy)
 {
-    u16 metatileId = 0;
-    if (isScreenOn)
-    {
-        // Screen is on, set it off
-        if (gSpecialVar_0x8004 == PC_LOCATION_OTHER)
-            metatileId = METATILE_Building_PC_Off;
-        else if (gSpecialVar_0x8004 == PC_LOCATION_BRENDANS_HOUSE)
-            metatileId = METATILE_BrendansMaysHouse_BrendanPC_Off;
-        else if (gSpecialVar_0x8004 == PC_LOCATION_MAYS_HOUSE)
-            metatileId = METATILE_BrendansMaysHouse_MayPC_Off;
-    }
-    else
-    {
-        // Screen is off, set it on
-        if (gSpecialVar_0x8004 == PC_LOCATION_OTHER)
-            metatileId = METATILE_Building_PC_On;
-        else if (gSpecialVar_0x8004 == PC_LOCATION_BRENDANS_HOUSE)
-            metatileId = METATILE_BrendansMaysHouse_BrendanPC_On;
-        else if (gSpecialVar_0x8004 == PC_LOCATION_MAYS_HOUSE)
-            metatileId = METATILE_BrendansMaysHouse_MayPC_On;
-    }
+    u16 metatileId;
+    // A lit screen goes off, a dark one on.
+    if (!GetPCMetatile(!isScreenOn, &metatileId))
+        return;
     MapGridSetMetatileIdAt(gSaveBlock1Ptr->pos.x + dx + MAP_OFFSET, gSaveBlock1Ptr->pos.y + dy + MAP_OFFSET, metatileId | MAPGRID_IMPASSABLE);
 }
 
@@ -1082,7 +1086,7 @@ static void PCTurnOffEffect(void)
 {
     s8 dx = 0;
     s8 dy = 0;
-    u16 metatileId = 0;
+    u16 metatileId;
 
     // Get where the PC should be, depending on where the player is looking.
     u8 playerDirection = GetPlayerFacingDirection();
@@ -1102,13 +1106,8 @@ static void PCTurnOffEffect(void)
         break;
     }
 
-    if (gSpecialVar_0x8004 == PC_LOCATION_OTHER)
-        metatileId = METATILE_Building_PC_Off;
-    else if (gSpecialVar_0x8004 == PC_LOCATION_BRENDANS_HOUSE)
-        metatileId = METATILE_BrendansMaysHouse_BrendanPC_Off;
-    else if (gSpecialVar_0x8004 == PC_LOCATION_MAYS_HOUSE)
-        metatileId = METATILE_BrendansMaysHouse_MayPC_Off;
-
+    if (!GetPCMetatile(FALSE, &metatileId))
+        return;
     MapGridSetMetatileIdAt(gSaveBlock1Ptr->pos.x + dx + MAP_OFFSET, gSaveBlock1Ptr->pos.y + dy + MAP_OFFSET, metatileId | MAPGRID_IMPASSABLE);
     DrawWholeMapView();
 }

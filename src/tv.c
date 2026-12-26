@@ -34,6 +34,7 @@
 #include "tv.h"
 #include "pokeball.h"
 #include "data.h"
+#include "tilesets.h"
 #include "constants/battle_frontier.h"
 #include "constants/contest.h"
 #include "constants/decorations.h"
@@ -855,6 +856,10 @@ static void SetTVMetatilesOnMap(int width, int height, u16 metatileId)
 {
     int x;
     int y;
+
+    // Project Ditto: Kanto's TVs have no lit screen, and Hoenn's metatile numbers are other tiles there.
+    if (gMapHeader.mapLayout->primaryTileset != &gTileset_Building)
+        return;
 
     for (y = 0; y < height; y++)
     {

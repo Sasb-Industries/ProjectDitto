@@ -5,6 +5,7 @@
 #include "fieldmap.h"
 #include "metatile_behavior.h"
 #include "task.h"
+#include "tilesets.h"
 #include "constants/songs.h"
 #include "constants/metatile_labels.h"
 
@@ -425,6 +426,13 @@ static const struct DoorAnimFrame *GetLastDoorFrame(const struct DoorAnimFrame *
 
 static const struct DoorGraphics *GetDoorGraphics(const struct DoorGraphics *gfx, u16 metatileNum)
 {
+    const struct Tileset *primary = gMapHeader.mapLayout->primaryTileset;
+
+    // Project Ditto: the table is Emerald's doors, by metatile number alone. A Kanto door can have
+    // the same number (Oak's lab has Mauville's), and has no animation of its own.
+    if (primary == &gTileset_KantoGeneral || primary == &gTileset_KantoBuilding)
+        return NULL;
+
     while (gfx->tiles != NULL)
     {
         if (gfx->metatileNum == metatileNum)

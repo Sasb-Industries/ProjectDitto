@@ -1,6 +1,6 @@
 # Project Ditto — status and roadmap
 
-Last updated: 2026-12-23.
+Last updated: 2026-12-25.
 
 This is the first file to read in a new session. It says where the project stands, what is in flight, and what to do next. Keep it current: update it in the same commit as any work that changes what is true here. Nothing important should live only in a chat.
 
@@ -43,6 +43,8 @@ Sasha's usage was running out, so the running work was closed out. How to go on:
 8. **After `merge22`, merged into `main`** (2026-12-23, after the Kanto playthrough passed 15 of 15): Legacy's 26 wild Pokémon picks ([legacy_spawns.md](legacy_spawns.md)), the Pokédex's PLACES page, and Mew's new stats (total 730). None of them changes the save. Sasha's spreadsheet of stats and locations is [in Google Drive](https://docs.google.com/spreadsheets/d/1eUgmE78jyaiUvE1Y1-9I2W1eniZB4sgwvGNXhCpa3Z4/edit); `export_dex_sheet.py` makes a fresh copy, and changes to stats or wild tables do not reach it by themselves. Seven ordinary Johto teams changed with the new spawns (see legacy_spawns.md). Sasha has started playing (3:11, Rustboro Gym) and got this build on 2026-12-23, with the save carried over; the steps are in save_compat.md.
 9. **The rest of the Legacy changes are built** (2026-12-23), merged into `main` on 2026-12-24 (612 of 612 in-game tests) and on Sasha's SD card with the save kept: every level-up, TM, tutor and egg move, the move and rule changes, Hoenn and Johto teams, three trades, the berry seller, the egg-move teacher, contest prizes and the Battle Frontier teams. What was built and what was left out: "As built" in [legacy_audit.md](legacy_audit.md). Still to do from it: the rematch teams, whose levels need planning first. The Frontier's new teams have been checked as data and fought in one Battle Tower challenge; the other facilities have not been played. The tests also found a freeze that earlier builds had as well, when a trainer weighed up Mirror Move; it is fixed.
 
+10. **Fixes from Sasha's playthrough** (2026-12-25; Sasha is in Viridian City), on `kanto-first-visit`: Route 135, Tidal Hollow and the Tidal Isle redrawn (`make_sea_link.py`), the PC in Kanto's Pokémon Centers (it turned into another tile after one use), escalators, TVs in Kanto houses, 16 doors in Kanto and Sevii (Oak's lab turned black) and cut grass in Johto (same cause), and Kanto's town map without FireRed's white frame. 616 of 616 in-game tests and the player's build's own tests pass. Saves carry over. Not yet merged into `main` or on Sasha's SD card.
+
 ## Where we are
 
 The whole story can be played from Littleroot to Red: Hoenn to the storm, Kanto, Sevii, Johto, back through Kanto to Indigo, the end of Hoenn's story and its league, then Mt. Silver. All 386 Pokémon can be obtained (`check_dex.py`, 2026-12-22). How each part came about is in [history.md](history.md).
@@ -51,6 +53,7 @@ Nothing stands between here and Sasha's first real playthrough.
 
 ## Known gaps
 
+- The sea link has no wild Pokémon, trainers or items. route.md promises the cave "its own Pokémon"; which ones, and their levels, wait for Sasha.
 - Real cartridges and a real link cable have never been tried.
 - Cosmetic: many Johto people and all Johto trainer pictures are stand-ins; no door animations in Kanto; the player does not spin on spinner tiles.
 - FireRed's Vs. Seeker and Fame Checker, and the link minigames, are left out on purpose.

@@ -40,7 +40,7 @@ One Game Boy Advance game on the Emerald engine covering Hoenn, Kanto, the Sevii
 | Exp. Share | As in Gen 3: a held item that shares with one Pokémon. |
 | Shiny rate | 1/4096 (Gen 3 is 1/8192). |
 | Trade evolutions | Use Emerald Legacy's replacements: Kadabra and Haunter evolve at level 42, Graveler and Machoke at 38; Slowking, Steelix, Politoed, Kingdra, Scizor, Porygon2 and Gorebyss evolve by using their trade item like a stone. Any trade evolution not listed (such as Huntail) follows the same item-as-stone pattern; check against Legacy's full docs. |
-| Pokédex | One National Pokédex of all 386. No regional dexes. |
+| Pokédex | One National Pokédex of all 386, from Oak's upgrade after the parcel; until then it lists Hoenn's Pokémon (Sasha, 2026-12-25). No other regional dexes. |
 | PC boxes | 16 (Emerald has 14). Needs one more 4 KB save block per save copy; how to free it is open item 18. |
 | Egg incubator | An incubator upstairs in Pokémon Centers holds eggs and hatches them, so eggs don't take party slots. |
 | Quality of life | Fast saving, fast text and battle text; run indoors; offer another Repel when one runs out; show the move name when a TM or HM is received; use healing items repeatedly from the bag; bigger bag with sorting, overflow to the PC; HM moves can be forgotten freely; switch Mach/Acro Bike with one button; summary screen shows IVs and EVs and colours stats by nature; Kurt makes balls instantly. |
