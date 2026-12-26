@@ -37,6 +37,7 @@ end
 
 test(function()
     khrStart()
+    kclkSet(3, 12) -- Route 102 has SURSKIT by day only
     hunt(C.MAP_ROUTE102, 6, 15, C.SPECIES_SURSKIT, "surskit")
     hunt(C.MAP_ROUTE117, 30, 18, C.SPECIES_ROSELIA, "roselia")
     hunt(C.MAP_ROUTE114, 31, 37, C.SPECIES_ZANGOOSE, "zangoose")

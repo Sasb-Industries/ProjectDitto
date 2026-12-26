@@ -1,6 +1,6 @@
 -- Johto Route 29's morning, day and night grass tables differ (Crystal's): the species met
--- in each period come from that period's table. Route 1 (Kanto) and Route 101 (Hoenn) have a
--- single table and give the same Pokemon at night. Screenshots: tools look at palettes.
+-- in each period come from that period's table. Route 1 (Kanto) has a
+-- single table; Route 101 (Hoenn) has a night one. Screenshots: tools look at palettes.
 test(function()
     newgame()
     givemon(C.SPECIES_LAPRAS, 100, C.MOVE_SURF)
@@ -33,13 +33,13 @@ test(function()
     end
     expect(nightOnly > 0, "at night at least one Pokemon was met that the day table does not have")
 
-    -- Kanto Route 1 and Hoenn Route 101 are unchanged at night: still their single table
+    -- Kanto Route 1 is unchanged at night (its single table); Hoenn Route 101 has a night table
     kclkSet(3, 22)
     warp(C.MAP_ROUTE1, 12, 7)
     local sp = kclkEncounter(11, 20)
     expect(sp and kclkHas(kwildTable("gKanto_Route1", "land_mons"), sp), "Route 1 at night: species is in its one table")
     warp(C.MAP_ROUTE101, 10, 12)
     sp = kclkEncounter(8, 14)
-    expect(sp and kclkHas(kclkTable("gRoute101", "land_mons"), sp), "Route 101 at night: species is in its one table")
+    expect(sp and kclkHas(kclkTable("gRoute101", "land_mons_night"), sp), "Route 101 at night: species is in its night table")
     kclkRelease()
 end)
