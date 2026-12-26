@@ -1,6 +1,6 @@
-# The hidden master: Kiyo, the KARATE KING — draft
+# The hidden master: Kiyo, the KARATE KING
 
-**Not approved. Do not build.** Written 2026-12-26 for Sasha. Levels and teams are first guesses that nobody has played.
+Approved by Sasha and built on 2026-12-26 (`src/ditto_master.c`, `MountMortarB1F`). Nobody has played the bouts yet: their difficulty is a guess. The `kmst_*` tests read the teams from the tables below, so change both together.
 
 ## How it works
 
@@ -192,15 +192,26 @@ deep in the mountain.
 Always the same voice.
 ```
 
-## Checked (2026-12-26)
+**Added while building, not yet seen by Sasha**
+
+```
+{POKEMON}, and no other after it.
+Is that your choice?
+
+That one has to hatch first.
+```
+
+The first is a yes/no question before he takes his one pupil; the second is for an egg.
+
+## As built
 
 - Every move can be learned by that Pokémon at that level in this game (level-up, TM, tutor or egg move).
 - Every line fits the text box.
-- Not checked: how hard the bouts are, or that the bag can be shut off in an ordinary trainer battle.
-- Save space: which Pokémon is the pupil (two story vars at most) and a few flags.
+- A bout gives no experience, EVs or money, and losing is not a blackout. The Pokémon fights as a healed copy, so its HP, held item and friendship are as before afterwards, and the rest of the party is untouched.
+- His Pokémon have perfect IVs and 85 EVs in every stat, and hold nothing. The level cap does not apply in a bout.
+- Save space: one story var and three flags already set aside; the save does not grow.
+- Not known: how hard the bouts are in real play.
 
-## Open
+## Decided with it
 
-1. **Healing between bouts.** The first sketch had none. Five Pokémon in a row on one health bar looked close to impossible, so he heals between them.
-2. **Breeding.** Eggs can inherit up to three of a parent's IVs. The lead's pick: leave it.
-3. **Friday's Lapras** is already perfect and comes earlier. The lead's pick: keep it.
+Breeding still passes on up to three of a parent's IVs, and Friday's Lapras stays perfect (Sasha, 2026-12-26).

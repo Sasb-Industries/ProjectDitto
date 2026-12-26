@@ -1,6 +1,7 @@
 #include "global.h"
 #include "battle.h"
 #include "ditto_trainer_tower.h"
+#include "ditto_master.h"
 #include "ditto_ghost.h"
 #include "battle_anim.h"
 #include "battle_ai_script_commands.h"
@@ -3885,7 +3886,7 @@ static void HandleTurnActionSelectionState(void)
                                             | BATTLE_TYPE_FRONTIER_NO_PYRAMID
                                             | BATTLE_TYPE_EREADER_TRAINER
                                             | BATTLE_TYPE_RECORDED_LINK)
-                     && !gDittoTowerBattle) // Project Ditto: FireRed's tower allows the bag
+                     && (!gDittoTowerBattle || gDittoMasterBattle)) // Project Ditto: FireRed's tower allows the bag
                     {
                         gSelectionBattleScripts[gActiveBattler] = BattleScript_ActionSelectionItemsCantBeUsed;
                         gBattleCommunication[gActiveBattler] = STATE_SELECTION_SCRIPT;

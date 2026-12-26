@@ -52,6 +52,8 @@ Sasha's usage was running out, so the running work was closed out. How to go on:
 
 14. **Lower level caps in early Hoenn** (Sasha, 2026-12-26), on `kanto-first-visit`: 26, 30, 34, 39 and 42 for the first five gyms (were 30, 34, 39, 44, 46). Cap tests pass. Not merged into `main` or on Sasha's SD card.
 
+15. **IV training is built** (Sasha, 2026-12-26), on `kanto-first-visit`: KIYO, the KARATE KING in Mt. Mortar, makes a Pokémon's IVs perfect one stat at a time ([iv_master.md](iv_master.md)). The save does not grow. 630 in-game tests: all pass, 15 of them after a re-run in the default output folder (the map-picture and animation tests need it) and two shop tests after a fix for the new stock. The player's build passes too. Not merged into `main` or on Sasha's SD card. Not known: how hard the bouts are in real play.
+
 ## Where we are
 
 The whole story can be played from Littleroot to Red: Hoenn to the storm, Kanto, Sevii, Johto, back through Kanto to Indigo, the end of Hoenn's story and its league, then Mt. Silver. All 386 Pokémon can be obtained (`check_dex.py`, 2026-12-22). How each part came about is in [history.md](history.md).

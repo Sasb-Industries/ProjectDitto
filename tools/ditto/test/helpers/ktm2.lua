@@ -53,3 +53,13 @@ function ktm2Three(map, x, y, species, move, tag, from, id)
     expect(not confirm and not taught and not kitmHasMove(0, move), tag .. ": refuses a fourth")
     expect(hascontrol(), tag .. ": control back")
 end
+
+-- How many items stand above `item` in the open shop's list; nil if it is not sold.
+function ktm2ShopPlace(item)
+    local list = emu:read32(sym("sMartInfo") + 8)
+    for n = 0, 39 do
+        local id = emu:read16(list + n * 2)
+        if id == item then return n end
+        if id == 0 then return nil end
+    end
+end

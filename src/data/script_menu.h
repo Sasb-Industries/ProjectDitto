@@ -1,4 +1,22 @@
 // multichoice lists
+static const u8 sText_MasterHp[] = _("HP");
+static const u8 sText_MasterAttack[] = _("ATTACK");
+static const u8 sText_MasterDefense[] = _("DEFENSE");
+static const u8 sText_MasterSpeed[] = _("SPEED");
+static const u8 sText_MasterSpAtk[] = _("SP. ATK");
+static const u8 sText_MasterSpDef[] = _("SP. DEF");
+
+// KIYO's training: in the order of MON_DATA_HP_IV
+static const struct MenuAction MultichoiceList_DittoMasterStat[] =
+{
+    {sText_MasterHp},
+    {sText_MasterAttack},
+    {sText_MasterDefense},
+    {sText_MasterSpeed},
+    {sText_MasterSpAtk},
+    {sText_MasterSpDef},
+};
+
 static const struct MenuAction MultichoiceList_BrineyOnDewford[] =
 {
     {gText_Petalburg},
@@ -1110,6 +1128,7 @@ static const struct MultichoiceListStruct sMultichoiceLists[] =
     [MULTI_DITTO_SEA_4567] = MULTICHOICE(MultichoiceList_DittoSea4567),
     [MULTI_DITTO_MUSHROOMS] = MULTICHOICE(MultichoiceList_DittoMushrooms),
     [MULTI_DITTO_TOWER_MODE] = MULTICHOICE(MultichoiceList_DittoTowerMode),
+    [MULTI_DITTO_MASTER_STAT] = MULTICHOICE(MultichoiceList_DittoMasterStat),
     [MULTI_DITTO_INCUBATOR] = MULTICHOICE(MultichoiceList_DittoIncubator),
     [MULTI_DITTO_INCUBATOR_1] = MULTICHOICE(MultichoiceList_DittoIncubator1),
     [MULTI_DITTO_INCUBATOR_2] = MULTICHOICE(MultichoiceList_DittoIncubator2),

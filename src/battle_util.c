@@ -5,6 +5,7 @@
 #include "battle_arena.h"
 #include "battle_pyramid.h"
 #include "battle_util.h"
+#include "ditto_master.h"
 #include "ditto_bug_contest.h"
 #include "pokemon.h"
 #include "international_string_util.h"
@@ -4073,7 +4074,7 @@ u8 IsMonDisobedient(void)
         return DISOBEDIENCE_OBEDIENT;
     if (gBattleTypeFlags & BATTLE_TYPE_SAFARI)
         return DISOBEDIENCE_OBEDIENT;
-    if (gDittoBugContestBattle) // Project Ditto: no badge cap in the Bug-Catching Contest
+    if (gDittoBugContestBattle || gDittoMasterBattle) // Project Ditto: no badge cap in the Bug-Catching Contest or KIYO's bouts
         return DISOBEDIENCE_OBEDIENT;
 #ifdef DITTO_TEST_HOOKS
     if (gDittoTestLevelCapOff)

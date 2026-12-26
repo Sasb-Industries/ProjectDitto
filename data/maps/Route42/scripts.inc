@@ -42,6 +42,26 @@ Route42_Movement_SuicuneRuns:
 Route42_ObjectEvent::
 	end
 
+@ Project Ditto: a hint at KIYO's training (docs/ditto/iv_master.md) follows the original line.
+Route42_TrainerHikerBenjamin::
+	trainerbattle_single TRAINER_JOHTO_HIKER_BENJAMIN, Route42_HikerBenjaminSeenText, Route42_HikerBenjaminBeatenText
+	msgbox Route42_HikerBenjaminAfterBattleText, MSGBOX_AUTOCLOSE
+	end
+
+Route42_HikerBenjaminSeenText:
+	.string "Ah, it's good to be outside! I feel so\n"
+	.string "free!$"
+
+Route42_HikerBenjaminBeatenText:
+	.string "Gahahah!$"
+
+Route42_HikerBenjaminAfterBattleText:
+	.string "Losing feels insignificant if you look\n"
+	.string "up at the big sky!\p"
+	.string "Some nights I hear shouting from\n"
+	.string "deep in the mountain.\p"
+	.string "Always the same voice.$"
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for Route42, translated by tools/ditto/import_crystal_events.py.
 @ Crystal scene script not ported (story state): Route42Noop1Scene, SCENE_ROUTE42_NOOP
@@ -54,11 +74,6 @@ Route42_MapScripts::
 Route42_TrainerFisherTully::
 	trainerbattle_single TRAINER_JOHTO_FISHER_TULLY1, Route42_FisherTullySeenText, Route42_FisherTullyBeatenText
 	msgbox Route42_FisherTullyAfterBattleText, MSGBOX_AUTOCLOSE
-	end
-
-Route42_TrainerHikerBenjamin::
-	trainerbattle_single TRAINER_JOHTO_HIKER_BENJAMIN, Route42_HikerBenjaminSeenText, Route42_HikerBenjaminBeatenText
-	msgbox Route42_HikerBenjaminAfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
 Route42_TrainerPokemaniacShane::
@@ -158,17 +173,6 @@ Route42_FisherTullyAfterBattleText:
 	.string "I want to become the trainer CHAMP\n"
 	.string "using the POKéMON I caught.\p"
 	.string "That's the best part of fishing!$"
-
-Route42_HikerBenjaminSeenText:
-	.string "Ah, it's good to be outside! I feel so\n"
-	.string "free!$"
-
-Route42_HikerBenjaminBeatenText:
-	.string "Gahahah!$"
-
-Route42_HikerBenjaminAfterBattleText:
-	.string "Losing feels insignificant if you look\n"
-	.string "up at the big sky!$"
 
 Route42_PokemaniacShaneSeenText:
 	.string "HEY!\p"

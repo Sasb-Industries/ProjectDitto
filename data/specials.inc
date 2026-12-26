@@ -635,3 +635,8 @@ gSpecials::
 	def_special DittoStartBeastBattle, waitstate=1 @ Project Ditto: Navel Rock's beasts
 	def_special DittoEggMoveTeacherOn @ Project Ditto: the egg-move teacher
 	def_special DittoEggMoveTeacherOff
+	def_special DittoMasterCheckPupil @ Project Ditto: KIYO's training
+	def_special DittoMasterStatIsPerfect
+	def_special DittoMasterTakePupil
+	def_special DittoMasterStartBout, waitstate=1
+	def_special DittoMasterPerfectStat

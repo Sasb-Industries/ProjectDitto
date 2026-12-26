@@ -51,6 +51,7 @@ SPECIAL_SIGNALS = {
     'DittoStartFieldMoveShowMon', 'NameKantoRival', 'DittoStartUnownPuzzle', 'DittoShowUnownWord', 'ChangePokemonNickname',
     'ChooseSendDaycareMon',
     'DittoTrainerTower',  # its battle function starts a battle that resumes the script
+    'DittoMasterStartBout',  # KIYO's bout: resumes the same way (tests kmst_*)
     'EggHatch',  # resumes through FieldCB_ContinueScriptHandleMusic
 }
 # Specials that leave the game for good (the credits), like a warp.

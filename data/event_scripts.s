@@ -30,6 +30,7 @@
 #include "constants/flags.h"
 #include "constants/ditto_field_moves.h"
 #include "constants/ditto_clock.h"
+#include "constants/ditto_master.h"
 #include "constants/frontier_util.h"
 #include "constants/game_stat.h"
 #include "constants/item.h"

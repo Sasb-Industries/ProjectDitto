@@ -213,5 +213,6 @@
 #define MULTI_DITTO_INCUBATOR_4                       171
 #define MULTI_DITTO_INCUBATOR_5                       172
 #define MULTI_DITTO_INCUBATOR_6                       173
+#define MULTI_DITTO_MASTER_STAT                       174
 
 #endif //GUARD_SCRIPT_MENU_CONSTANTS_H

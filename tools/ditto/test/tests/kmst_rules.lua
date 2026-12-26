@@ -1,0 +1,21 @@
+-- Level 76 is refused before the Indigo league, backing out changes nothing; after it anyone goes, foes at Lv 100.
+test(function()
+    newgame()
+    kmstReady(76, C.MOVE_AERIAL_ACE)
+    kmstTalk(); expect(kmstUntil("It is past me"), "Lv 76 is refused"); wait(200); shot("kmst_high"); dismiss()
+    cmd(16, 0, 75)
+    kmstTalk(); expect(kmstUntil("no other after it"), "Lv 75 is taken"); wait(90)
+    hold(KEY.B, 4); wait(60); dismiss()
+    expect(control(), "backed out")
+    expect(not flag(C.FLAG_DITTO_MASTER_HAS_PUPIL), "no pupil yet")
+    cmd(16, 0, 90)
+    setflag(C.FLAG_DITTO_INDIGO_CLEARED)
+    kmstTalk(); expect(kmstUntil("CHAMPION"), "he takes anyone now"); wait(200); shot("kmst_champion")
+    expect(kmstPick(2), "asked for the stat")
+    local before = kmstIVs(0)
+    if not kmstWinStat(2, true) then shot("kmst_stuck_late"); return end
+    expect(kmstUntil("nothing left to show"), "won"); dismiss()
+    before[2] = 31
+    expect(table.concat(kmstIVs(0), " ") == table.concat(before, " "), "ATTACK is perfect")
+    expect(not flag(C.FLAG_DITTO_MASTER_HAS_PUPIL), "no limit after the league")
+end)

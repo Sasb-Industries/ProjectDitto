@@ -1,13 +1,13 @@
 -- TM62 and TM63 bought over the counter at their one shop each (kfry_shop_*.png).
-local SHOPS = { -- name, map, clerk x, y, items above the TM in the list, the TM
-    {"ecruteak", C.MAP_ECRUTEAK_MART, 1, 3, 12, C.ITEM_TM62},
-    {"fuchsia", C.MAP_FUCHSIA_CITY_MART, 2, 3, 8, C.ITEM_TM63},
+local SHOPS = { -- name, map, clerk x, y, the TM
+    {"ecruteak", C.MAP_ECRUTEAK_MART, 1, 3, C.ITEM_TM62},
+    {"fuchsia", C.MAP_FUCHSIA_CITY_MART, 2, 3, C.ITEM_TM63},
 }
 
 test(function()
     newgame()
     for _, s in ipairs(SHOPS) do
-        local name, map, x, y, above, tm = table.unpack(s)
+        local name, map, x, y, tm = table.unpack(s)
         ktm2Money(99999)
         local lily = name:find("lilycove")
         if lily then warp(map, 8, 3) else warp(map, x + 2, y + 2) end; wait(60)
@@ -20,6 +20,8 @@ test(function()
         expect(ok, name .. ": reached the counter")
         wait(100); hold(KEY.A, 4); wait(100) -- "How may I serve you?"
         hold(KEY.A, 4); wait(150)            -- BUY
+        local above = ktm2ShopPlace(tm)
+        if not expect(above, name .. ": sells item " .. tm) then return end
         for _ = 1, above do hold(KEY.DOWN, 4); wait(20) end
         wait(30); shot("kfry_shop_" .. name)
         hold(KEY.A, 4); wait(200); hold(KEY.A, 4); wait(300)

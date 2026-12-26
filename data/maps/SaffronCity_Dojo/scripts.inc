@@ -155,6 +155,27 @@ SaffronCity_Dojo_Text_ReceivedMonFromKarateMaster:
 SaffronCity_Dojo_Text_BetterNotGetGreedy:
 	.string "Better not get greedy…$"
 
+@ Project Ditto: a hint at KIYO's training (docs/ditto/iv_master.md) follows the original line.
+SaffronCity_Dojo_EventScript_Hitoshi::
+	trainerbattle_single TRAINER_KANTO_BLACK_BELT_HITOSHI, SaffronCity_Dojo_Text_HitoshiIntro, SaffronCity_Dojo_Text_HitoshiDefeat
+	msgbox SaffronCity_Dojo_Text_HitoshiPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+SaffronCity_Dojo_Text_HitoshiIntro:
+	.string "Hwaah!\p"
+	.string "You're trespassing in our\n"
+	.string "FIGHTING DOJO!$"
+
+SaffronCity_Dojo_Text_HitoshiDefeat:
+	.string "Oof!\n"
+	.string "I give up!$"
+
+SaffronCity_Dojo_Text_HitoshiPostBattle:
+	.string "The prime fighters across the land\n"
+	.string "train here.\p"
+	.string "The strongest of us left. He said a\n"
+	.string "mountain in JOHTO was quieter.$"
+
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for SaffronCity_Dojo, translated by tools/ditto/import_frlg_events.py.
 @ FireRed trigger not placed: (5, 5) VAR_MAP_SCENE_SAFFRON_CITY_DOJO == 0 -> SaffronCity_Dojo_EventScript_TriggerMasterBattleLeft
@@ -162,11 +183,6 @@ SaffronCity_Dojo_Text_BetterNotGetGreedy:
 
 SaffronCity_Dojo_MapScripts::
 	.byte 0
-
-SaffronCity_Dojo_EventScript_Hitoshi::
-	trainerbattle_single TRAINER_KANTO_BLACK_BELT_HITOSHI, SaffronCity_Dojo_Text_HitoshiIntro, SaffronCity_Dojo_Text_HitoshiDefeat
-	msgbox SaffronCity_Dojo_Text_HitoshiPostBattle, MSGBOX_AUTOCLOSE
-	end
 
 SaffronCity_Dojo_EventScript_Hideki::
 	trainerbattle_single TRAINER_KANTO_BLACK_BELT_HIDEKI, SaffronCity_Dojo_Text_HidekiIntro, SaffronCity_Dojo_Text_HidekiDefeat
@@ -194,19 +210,6 @@ SaffronCity_Dojo_EventScript_LeftScroll::
 SaffronCity_Dojo_EventScript_RightScroll::
 	msgbox SaffronCity_Dojo_Text_GoesAroundComesAround, MSGBOX_SIGN
 	end
-
-SaffronCity_Dojo_Text_HitoshiIntro:
-	.string "Hwaah!\p"
-	.string "You're trespassing in our\n"
-	.string "FIGHTING DOJO!$"
-
-SaffronCity_Dojo_Text_HitoshiDefeat:
-	.string "Oof!\n"
-	.string "I give up!$"
-
-SaffronCity_Dojo_Text_HitoshiPostBattle:
-	.string "The prime fighters across the land\n"
-	.string "train here.$"
 
 SaffronCity_Dojo_Text_HidekiIntro:
 	.string "I hear you're good!\n"

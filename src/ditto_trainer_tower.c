@@ -8,6 +8,8 @@
 #include "battle_tower.h"
 #include "battle_transition.h"
 #include "ditto_bag.h"
+#include "ditto_master.h"
+#include "data.h"
 #include "ditto_trainer_tower.h"
 #include "easy_chat.h"
 #include "event_data.h"
@@ -85,6 +87,7 @@ static const u16 sPrizeFlags[DITTO_TOWER_MODES] = {
     FLAG_DITTO_TOWER_PRIZE_KNOCKOUT, FLAG_DITTO_TOWER_PRIZE_MIXED,
 };
 
+static const u8 sText_MasterSilence[] = _("…"); // KIYO speaks after the bout
 static const u8 sText_TimeBoard[] = _("TIME BOARD");
 static const u8 sText_Time[] = _("{STR_VAR_1} min. {STR_VAR_2}.{STR_VAR_3} sec.");
 static const u8 sText_Single[] = _("SINGLE");
@@ -134,7 +137,7 @@ static void RunTimer(void)
 
 void DittoTowerResumeBattleTimer(void)
 {
-    if (gDittoTowerBattle)
+    if (gDittoTowerBattle && !gDittoMasterBattle)
         RunTimer();
 }
 
@@ -278,22 +281,32 @@ static void DoBattle(void)
 
 u8 DittoTowerOpponentClass(void)
 {
+    if (gDittoMasterBattle) // KIYO in Mt. Mortar borrows the tower's battles
+        return gTrainers[gTrainerBattleOpponent_A].trainerClass;
     return sOpponent->trainerClass;
 }
 
 u8 DittoTowerOpponentPic(void)
 {
+    if (gDittoMasterBattle)
+        return gTrainers[gTrainerBattleOpponent_A].trainerPic;
     return sOpponent->trainerPic;
 }
 
 void DittoTowerOpponentName(u8 *dest)
 {
-    StringCopyN(dest, sOpponent->name, sizeof(sOpponent->name));
+    if (gDittoMasterBattle)
+        StringCopy(dest, gTrainers[gTrainerBattleOpponent_A].trainerName);
+    else
+        StringCopyN(dest, sOpponent->name, sizeof(sOpponent->name));
 }
 
 void DittoTowerOpponentSpeech(u8 *dest, bool32 playerWon)
 {
-    ConvertSpeech(dest, playerWon ? sOpponent->speechLose : sOpponent->speechWin);
+    if (gDittoMasterBattle)
+        StringCopy(dest, sText_MasterSilence);
+    else
+        ConvertSpeech(dest, playerWon ? sOpponent->speechLose : sOpponent->speechWin);
 }
 
 static void StartChallenge(void)

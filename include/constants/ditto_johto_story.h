@@ -493,4 +493,10 @@
 #define FLAG_DITTO_PRIZE_SMART                   JOHTO_STORY_FLAG(568)
 #define FLAG_DITTO_PRIZE_TOUGH                   JOHTO_STORY_FLAG(569)
 
+// KIYO's training in Mt. Mortar (src/ditto_master.c)
+#define FLAG_DITTO_MASTER_OFFERED                JOHTO_STORY_FLAG(570) // he has offered to train a Pokemon
+#define FLAG_DITTO_MASTER_HAS_PUPIL              JOHTO_STORY_FLAG(571) // his one pupil before the Indigo league is chosen
+#define FLAG_DITTO_MASTER_TAKES_ALL              JOHTO_STORY_FLAG(572) // he has said he takes anyone now
+#define VAR_DITTO_MASTER_PUPIL                   JOHTO_STORY_VAR(94)   // the pupil: its personality's halves, XORed
+
 #endif // GUARD_CONSTANTS_DITTO_JOHTO_STORY_H
