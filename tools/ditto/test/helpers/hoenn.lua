@@ -143,9 +143,14 @@ function beaten(...)
         trainerIds = {}
         for _, h in ipairs({"opponents", "opponents_kanto", "opponents_johto"}) do
             for line in io.lines(OUT .. "/../../include/constants/" .. h .. ".h") do
-                local n, v = line:match("^#define (TRAINER_[%w_]+)%s+(%d+)")
+                local n, v = line:match("^#define (TRAINERS?_[%w_]+)%s+(%d+)")
                 if n then trainerIds[n] = tonumber(v) end
             end
+        end
+        -- the hand-made ones are written (TRAINERS_JOHTO_END + n)
+        for line in io.lines(OUT .. "/../../include/constants/opponents.h") do
+            local n, v = line:match("^#define (TRAINER_DITTO_[%w_]+)%s+%(TRAINERS_JOHTO_END %+ (%d+)%)")
+            if n then trainerIds[n] = trainerIds.TRAINERS_JOHTO_END + tonumber(v) end
         end
     end
     for _, name in ipairs({...}) do

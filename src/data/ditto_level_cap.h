@@ -6,8 +6,8 @@
 
 static const struct { u16 flag; u8 cap; } sDittoLevelCaps[] =
 {
-    {0, 30}, // next: ROXANNE_1, strongest Lv 15
-    {FLAG_BADGE01_GET, 34}, // next: BRAWLY_1, strongest Lv 19
+    {0, 30}, // ESTIMATE: ROXANNE_1 planned at Lv 15 (team is Lv 14)
+    {FLAG_BADGE01_GET, 34}, // ESTIMATE: BRAWLY_1 planned at Lv 19 (team is Lv 17)
     {FLAG_BADGE02_GET, 39}, // next: WATTSON_1, strongest Lv 24
     {FLAG_BADGE03_GET, 44}, // next: FLANNERY_1, strongest Lv 29
     {FLAG_BADGE04_GET, 46}, // next: NORMAN_1, strongest Lv 31

@@ -4,6 +4,7 @@
 #include "fieldmap.h"
 #include "fldeff.h"
 #include "task.h"
+#include "tilesets.h"
 #include "constants/metatile_labels.h"
 
 static EWRAM_DATA u8 sEscalatorAnim_TaskId = 0;
@@ -54,6 +55,18 @@ static const s16 sEscalatorMetatiles_2F_2[ESCALATOR_STAGES] = {
     METATILE_PokemonCenter_Escalator2F_Tile2_Frame0,
     METATILE_PokemonCenter_Escalator2F_Tile2_Frame1,
     METATILE_PokemonCenter_Escalator2F_Tile2_Frame2
+};
+
+// Project Ditto: Kanto's Pokémon Centers have FireRed's escalator. Emerald's numbers are the floor
+// and other tiles there. Same order as the cases of Task_DrawEscalator.
+static const s16 sKantoEscalatorMetatiles[][ESCALATOR_STAGES] = {
+    {0x308, 0x30A, 0x2D0}, // BottomNextRail
+    {0x309, 0x30B, 0x2D1}, // BottomRail
+    {0x310, 0x312, 0x2D8}, // BottomNext
+    {0x311, 0x313, 0x2D9}, // Bottom
+    {0x2E3, 0x316, 0x314}, // TopNext
+    {0x2E4, 0x317, 0x315}, // Top
+    {0x2EB, 0x31E, 0x31C}, // TopNextRail
 };
 
 #define tState            data[0]
@@ -117,7 +130,12 @@ static void Task_DrawEscalator(u8 taskId)
     tDrawingEscalator = TRUE;
 
     // Set tile for each section of the escalator in sequence for current transition stage
-    switch (tState)
+    if (gMapHeader.mapLayout->primaryTileset == &gTileset_KantoBuilding)
+    {
+        if (tState < (s16)ARRAY_COUNT(sKantoEscalatorMetatiles))
+            SetEscalatorMetatile(taskId, sKantoEscalatorMetatiles[tState], (tState == 2 || tState == 4) ? MAPGRID_IMPASSABLE : 0);
+    }
+    else switch (tState)
     {
         case 0:
             SetEscalatorMetatile(taskId, sEscalatorMetatiles_1F_0, 0);

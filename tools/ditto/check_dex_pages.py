@@ -40,6 +40,9 @@ def tables():
     for group in ("FOREACH_TM(F)", "FOREACH_TM_JOHTO(F)", "FOREACH_TM_LATE(F)", "FOREACH_HM(F)"):
         body = text.split("#define " + group)[1].split("\n\n")[0]
         order += re.findall(r"F\((\w+)\)", re.sub(r"/\*.*?\*/", "", body))
+    # Secret Power is HM12, listed last, and keeps TM43's place only in the learnset bits.
+    order[order.index("SECRET_POWER")] = None
+    order.append("SECRET_POWER")
     tmhm = {s: set(re.findall(r"\.(\w+)\s*=\s*TRUE", b)) for s, b in blocks(read("src/data/pokemon/tmhm_learnsets.h")).items()}
     tms = {s: [(MOVES["MOVE_" + n], i) for i, n in enumerate(order) if n in names] for s, names in tmhm.items()}
 

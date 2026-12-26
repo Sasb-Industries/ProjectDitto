@@ -62,11 +62,13 @@ class Game:
         order = re.search(r"#define FOREACH_TMHM\(F\)(.*?)(\n\n|\n#endif)", t, re.S).group(1)
         for part in re.findall(r"(FOREACH_\w+)\(F\)", order):
             names += block(part)
-        hms = block("FOREACH_HM")
+        hms = block("FOREACH_HM") + ["SECRET_POWER"]    # HM12, in TM43's place in the list
         self.hm_moves = ["MOVE_" + n for n in hms]
         self.tm_moves = []          # TM01.. in number order
         for n in names:
-            if n not in hms:
+            if n == "SECRET_POWER":
+                self.tm_moves.append(None)  # there is no TM43
+            elif n not in hms:
                 self.tm_moves.append("MOVE_" + n)
 
     def load_learnsets(self):
@@ -304,7 +306,7 @@ def lost_pairs(game, tables):
 # ---------------------------------------------------------------- TM shops
 def shop_lists(game):
     """{TM number: [map...]} for every pokemart list in the scripts."""
-    ids = {m[5:]: i + 1 for i, m in enumerate(game.tm_moves)}
+    ids = {m[5:]: i + 1 for i, m in enumerate(game.tm_moves) if m}
     out = {}
     paths = glob.glob(os.path.join(ROOT, "data/maps/*/scripts.inc")) + glob.glob(os.path.join(ROOT, "data/scripts/*.inc"))
     for p in paths:
@@ -334,7 +336,7 @@ OTHER_TM_SOURCES = ("GameCorner", "PrizeRoom", "DepartmentStore_Roof")
 
 def other_tm_sources(game):
     """Game Corner prizes and the Celadon roof's drink trades: not shops, listed for the table."""
-    ids = {m[5:]: i + 1 for i, m in enumerate(game.tm_moves)}
+    ids = {m[5:]: i + 1 for i, m in enumerate(game.tm_moves) if m}
     out = {}
     for p in glob.glob(os.path.join(ROOT, "data/maps/*/scripts.inc")):
         place = os.path.basename(os.path.dirname(p))
@@ -349,11 +351,13 @@ def check_shops(game, verbose=True):
     shops = shop_lists(game)
     bad = []
     for n in range(1, len(game.tm_moves) + 1):
+        if not game.tm_moves[n - 1]:
+            continue    # TM43 is HM12
         where = shops.get(n, [])
         if len(where) != 1:
             bad.append("TM%02d %s: %s" % (n, pretty(game.tm_moves[n - 1]), where or "no shop"))
     if verbose:
-        print("\n".join(bad) if bad else "every one of %d TMs is in exactly one shop" % len(game.tm_moves))
+        print("\n".join(bad) if bad else "every one of %d TMs is in exactly one shop" % sum(1 for m in game.tm_moves if m))
     return not bad
 
 
@@ -450,6 +454,8 @@ def markdown(game, tables):
     shops, other, prices = shop_lists(game), other_tm_sources(game), tm_prices()
     print("| TM | Move | Price | Shop | Also a prize or trade at |\n|---|---|---|---|---|")
     for n, m in enumerate(game.tm_moves, 1):
+        if not m:
+            continue    # TM43 is HM12
         print("| %02d | %s | %d | %s | %s |" % (n, pretty(m), price_of(game, n, prices),
               ", ".join(shops.get(n, ["NONE"])), ", ".join(sorted(other.get(n, ())))))
 

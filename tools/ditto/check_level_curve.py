@@ -81,7 +81,7 @@ SEGMENTS = [
       "JaggedPass LavaridgeTown*", [boss("Maxie (Mt. Chimney)", "MAXIE_MT_CHIMNEY"),
                                     boss("Flannery", "FLANNERY_1", "FLAG_BADGE04_GET")]),
     S("Hoenn", "h5", "PetalburgCity_Gym", [boss("Norman", "NORMAN_1", "FLAG_BADGE05_GET")]),
-    S("Hoenn", "h5x", "Route105 Route107 Route108 AbandonedShip* Route118 Route134 Route110_TrickHousePuzzle[2-5]"),
+    S("Hoenn", "h5x", "Route105 Route107 Route108 AbandonedShip* Route118 Route134 Route135 TidalHollow_* Route110_TrickHousePuzzle[2-5]"),
     # ------------------------------------------------------------ Kanto, first visit
     S("Kanto", "k1", "Route21_* PalletTown* Route1 ViridianCity* Route22 Route2 Route2_* ViridianForest PewterCity*",
       [boss("Brock", "KANTO_LEADER_BROCK", "FLAG_BADGE_KANTO_1_GET")]),

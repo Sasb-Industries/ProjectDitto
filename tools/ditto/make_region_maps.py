@@ -158,16 +158,26 @@ def kanto(frlg, valid):
 
     sheet = Sheet()
     src = [[sheet.add(cell_rows(ents[r * 30 + c])) for c in range(30)] for r in range(20)]
-    # most common tile in the east and south of the sea, used outside FireRed's picture
-    sea = Counter(src[r][c] for r in range(12, 20) for c in range(20, 28)).most_common(1)[0][0]
+    # FireRed's picture is columns 3-26; columns 2 and 27 are its white frame. The sea goes on
+    # past it to the east and south. To the west the land does: its edge drawn out, falling
+    # away to the south as the coast already does there.
+    sea = Counter(src[r][c] for r in range(12, 20) for c in range(20, 27)).most_common(1)[0][0]
     tm = [[sea] * W for _ in range(H)]
-    for r in range(H):
-        for c in range(W):
-            sr = r + 3
-            if 2 <= c <= 27 and sr < 20:
-                tm[r][c] = src[sr][c]
-            elif 2 <= c <= 27:
-                tm[r][c] = src[19][c]
+    sea_rows = sheet.tiles[sea]
+
+    def west_pixel(x, y):  # x 0-23, y in FireRed's picture
+        d = 24 - x
+        sx, sy = 24 + d // 4, max(16, y - d // 3)
+        colour = sheet.colour(cell_rows(ents[sy // 8 * 30 + sx // 8])[sy % 8][sx % 8])
+        if any(colour in row for row in sea_rows):
+            colour = sea_rows[y % 8][x % 8]
+        return sheet.colours[colour]
+
+    for r in range(17):
+        for c in range(3, 27):
+            tm[r][c] = src[r + 3][c]
+        for c in range(3):
+            tm[r][c] = sheet.add([[west_pixel(c * 8 + x, (r + 3) * 8 + y) for x in range(8)] for y in range(8)])
     n = sheet.write("kanto_map", tm)
 
     # layout: FireRed's LAYER_MAP, 22 x 15
@@ -217,9 +227,9 @@ def sevii(frlg, valid):
         src = [[sheet.add(cell_rows(ents[r * 30 + c])) for c in range(30)] for r in range(20)]
         sea = Counter(src[r][c] for r in range(3, 19) for c in range(3, 27)).most_common(1)[0][0]
         tm = [[sea] * W for _ in range(H)]
-        for r in range(H):
-            for c in range(2, 28):
-                tm[r][c] = src[min(r + 3, 19)][c]
+        for r in range(17):
+            for c in range(3, 27):  # columns 2 and 27 are FireRed's white frame
+                tm[r][c] = src[r + 3][c]
         # the frame has a Kanto page button at columns 24-26, rows 16-18; blank it
         for r in range(13, 16):
             for c in range(24, 27):

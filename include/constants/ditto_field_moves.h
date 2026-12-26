@@ -6,6 +6,7 @@
 // data/scripts/field_move_scripts.inc all read these, so change a badge here and nowhere else.
 // Needs constants/flags.h.
 #define FIELD_MOVE_BADGE_CUT        FLAG_BADGE01_GET
+#define FIELD_MOVE_BADGE_SECRET_POWER FLAG_BADGE02_GET // HM12: making or moving a SECRET BASE
 #define FIELD_MOVE_BADGE_ROCK_SMASH FLAG_BADGE03_GET
 #define FIELD_MOVE_BADGE_SURF       FLAG_BADGE05_GET
 #define FIELD_MOVE_BADGE_DIVE       FLAG_BADGE07_GET

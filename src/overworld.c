@@ -25,6 +25,7 @@ extern const u8 DittoTest_EventScript_WildBattle[];
 #include "day_night.h"
 #include "ditto_cleared_obstacles.h"
 #include "ditto_clock.h"
+#include "ditto_field_moves.h"
 #include "event_data.h"
 #include "event_object_movement.h"
 #include "event_scripts.h"
@@ -1932,6 +1933,7 @@ void CB2_ContinueSavedGame(void)
     UnfreezeObjectEvents();
     DoTimeBasedEvents();
     UpdateMiscOverworldStates();
+    DittoRestoreSecretPowerHm();
     if (gMapHeader.mapLayoutId == LAYOUT_BATTLE_FRONTIER_BATTLE_PYRAMID_FLOOR)
         InitBattlePyramidMap(TRUE);
     else if (trainerHillMapId != 0)

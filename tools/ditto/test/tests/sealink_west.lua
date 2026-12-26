@@ -4,7 +4,8 @@ test(function()
     newgame()
     fieldparty(); repel()
     setflag(C.FLAG_BADGE05_GET)
-    beaten("TRAINER_DOUGLAS", "TRAINER_KYLA", "TRAINER_ELLIOT_1", "TRAINER_NED")
+    beaten("TRAINER_DOUGLAS", "TRAINER_KYLA", "TRAINER_ELLIOT_1", "TRAINER_NED",
+        "TRAINER_DITTO_TIDAL_SAILOR", "TRAINER_DITTO_TIDAL_POKEMANIAC")
 
     -- Route 106: from the beach north of the cave, surf west across the connection.
     warp(C.MAP_ROUTE106, 30, 13)
@@ -62,7 +63,7 @@ test(function()
     expect(dismiss() > 0, "the Tidal Hollow sign can be read")
 
     -- Surf east across the connection into Route 21 North, then north to Pallet Town.
-    expect(go(11, 13) and startSurf(KEY.RIGHT), "Surf starts from the Tidal Isle beach (" .. where() .. ")")
+    expect(go(15, 12) and startSurf(KEY.RIGHT), "Surf starts from the Tidal Isle beach (" .. where() .. ")")
     expect(go(19, 10), "surf to the isle's east edge (" .. where() .. ")")
     shot("sealink_w_12_isle_east_edge")
     expect(cross(KEY.RIGHT), "surf east into Route 21")

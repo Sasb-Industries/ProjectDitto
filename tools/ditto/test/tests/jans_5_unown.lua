@@ -23,10 +23,10 @@ test(function()
     wait(400); dismiss()
     expect(at(C.MAP_RUINS_OF_ALPH_INNER_CHAMBER, 3, 15), "fell in (" .. where() .. ")")
 
-    local got = {}
+    local got, letters = {}, {}
     warp(C.MAP_RUINS_OF_ALPH_INNER_CHAMBER, 10, 12); wait(60)
     local n = 0
-    while not (got[26] and got[27]) and n < 120 do
+    while not (got[26] and got[27]) and n < 300 do -- 28 letters: 120 tries miss one of the two once in 40
         n = n + 1
         setvar(C.VAR_REPEL_STEP_COUNT, 0)
         for i = 1, 300 do
@@ -34,9 +34,10 @@ test(function()
             if not hascontrol() then break end
         end
         wait(300)
-        local l = ja2uLetter()
+        local l = ja2uLetter(); letters[#letters + 1] = l
         if (l == 26 or l == 27) and not got[l] then got[l] = true; shot("jans_unown_" .. l) end
         expect(fleebattle(), "ran")
     end
+    log("letters " .. table.concat(letters, " "))
     expect(got[26] and got[27], "met ! and ? (" .. n .. " encounters)")
 end)

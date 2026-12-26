@@ -114,6 +114,10 @@
 // gTileset_Building
 #define METATILE_Building_PC_Off  0x004
 #define METATILE_Building_PC_On   0x005
+
+// gTileset_KantoBuilding (FireRed)
+#define METATILE_KantoBuilding_PC_Off 0x062
+#define METATILE_KantoBuilding_PC_On  0x063
 #define METATILE_Building_TV_Off  0x002
 #define METATILE_Building_TV_On   0x003
 

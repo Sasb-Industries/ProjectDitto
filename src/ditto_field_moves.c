@@ -16,6 +16,7 @@
 #include "field_camera.h"
 #include "field_effect.h"
 #include "field_player_avatar.h"
+#include "field_screen_effect.h"
 #include "fieldmap.h"
 #include "fldeff.h"
 #include "item.h"
@@ -112,7 +113,15 @@ static const struct
     {MOVE_DIVE,       ITEM_HM08, FIELD_MOVE_BADGE_DIVE},
     {MOVE_WHIRLPOOL,  ITEM_HM09, FIELD_MOVE_BADGE_WHIRLPOOL},
     {MOVE_ROCK_CLIMB, ITEM_HM10, FIELD_MOVE_BADGE_ROCK_CLIMB},
+    {MOVE_SECRET_POWER, ITEM_HM12, FIELD_MOVE_BADGE_SECRET_POWER},
 };
+
+// A save from when SECRET POWER was a TM may have used it up: whoever was given it has the HM.
+void DittoRestoreSecretPowerHm(void)
+{
+    if (FlagGet(FLAG_RECEIVED_SECRET_POWER) && !CheckBagHasItem(ITEM_HM12, 1))
+        AddBagItem(ITEM_HM12, 1);
+}
 
 // TRUE if `move` is in the table above.
 bool32 DittoIsHmFieldMove(u16 move)
@@ -457,6 +466,17 @@ static void Task_RockClimb(u8 taskId)
             Overworld_ChangeMusicTo(MUS_SURF);
         }
         DestroyTask(taskId);
+        // Route 114's cliff leads on to the peak where JIRACHI is met: the ledge at the top is only
+        // the end of the climb, and has no cave mouth. Warp 5 there is the way back, at the foot.
+        if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_ROUTE114)
+         && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_ROUTE114)
+         && player->currentCoords.x == 10 + MAP_OFFSET && player->currentCoords.y == 58 + MAP_OFFSET)
+        {
+            SetWarpDestinationToMapWarp(MAP_GROUP(MAP_METEOR_SUMMIT), MAP_NUM(MAP_METEOR_SUMMIT), 0);
+            DoWarp();
+            ResetInitialPlayerAvatarState();
+            return;
+        }
         ScriptContext_Enable();
         return;
     }

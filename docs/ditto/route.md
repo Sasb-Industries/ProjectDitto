@@ -37,6 +37,27 @@ The regions do not have to sit in a straight line.
 - The railway must never shorten the story. Fly still works only within a region.
 - Boats are acceptable for off-map islands for now, but each island should get its own way of being found.
 
+### The sea crossing's Pokémon and trainers (Sasha, 2026-12-26)
+
+The Pokémon turn from Hoenn's to Kanto's on the way west. Tables: `src/data/wild_encounters.json` (`gRoute135`, `gTidalHollow_*`, `gRoute21_TidalIsle`).
+
+| Map | Levels | Walking | Surfing |
+|---|---|---|---|
+| Route 135 | 22–25 | none | Tentacool 60, Wingull 35, Pelipper 5 |
+| Tidal Hollow East | 23–25 | Zubat 40, Krabby 30, Geodude 10, Golbat 10, Slowpoke 10 | Tentacool 60, Chinchou 30, Krabby 5, Staryu 5 |
+| Tidal Hollow Hall | 24–26 | Golbat 30, Krabby 30, Zubat 20, Slowpoke 10, Seel 10 | Tentacool 60, Chinchou 30, Seel 5, Clamperl 4, Relicanth 1 |
+| Tidal Hollow West | 25–27 | Krabby 40, Golbat 20, Slowpoke 20, Seel 20 | Tentacool 60, Seel 30, Chinchou 9, Shellder 1 |
+| Tidal Isle | 25–28 | none | Tentacool, as Route 21 |
+
+Fishing in the cave: OLD ROD Magikarp 70, Krabby 30; GOOD ROD Krabby 60, Horsea 20, Shellder 20; SUPER ROD Shellder 40, Horsea 40, Chinchou 15, Staryu 4, Clamperl 1. Route 135 has Route 106's fish, the isle Route 21's.
+
+Two trainers stand where the way through passes. Sasha's rule: three or four Pokémon each, none of which the player can have met before (`python3 tools/ditto/check_crossing_trainers.py` checks it).
+
+| Trainer | Where | Team |
+|---|---|---|
+| SAILOR BOWEN, off a Johto ship | Tidal Hollow Hall | Qwilfish 25, Mantine 26, Quagsire 26, Octillery 27 |
+| POKéMANIAC LEIF, from Kanto | Tidal Hollow West | Cubone 26, Lickitung 26, Haunter 27, Scyther 28 |
+
 ### Eastern Hoenn is shut during legs 1–4
 
 A storm blocker goes on the path from Route 118 north into Route 119: tiles (57,0), (58,0) and (59,0) of Route 118. A reachability search over the map data (not a playthrough) found that this one blocker seals all of eastern Hoenn against a player with Surf, Cut, Rock Smash and both bikes. Route 123 can only be travelled westward, and the sea currents east of Slateport only push west. Confirm in mGBA when it is built.
@@ -64,6 +85,7 @@ The HM rules in design.md apply to all of these.
 | Rock Climb (HM10, new) | Dragon's Den, with the eighth Johto badge | A cliff path into Victory Road |
 | Dig (HM11, new as an HM) | Diglett's Cave, on the Kanto return | The buried path into eastern Hoenn |
 | Dive | Hoenn return, Mossdeep | As in Emerald |
+| Secret Power (HM12, TM43 in Emerald) | Hoenn, Route 111, as in Emerald; Brawly's badge | Never: it opens secret bases |
 | Moonlight (not an HM) | Natural learners, plus a tutor at Mt. Moon | Never a story gate (confirmed 2026-12-22) |
 
 - Flash and Strength leave early Hoenn. A reachability search found that nothing on the path to Norman needs Flash, Strength or Cut; only the two regrowing rocks on Route 111 at (18,101) and (19,100) need Rock Smash. The Rusturf Tunnel scene, which hands over Strength in Emerald, needs a different reward.

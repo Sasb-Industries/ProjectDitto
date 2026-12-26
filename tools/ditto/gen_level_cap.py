@@ -21,7 +21,9 @@ CAP_MARGIN = 15
 NO_CAP = 100
 
 # A step whose team is not at the route's levels yet can be given its planned level here.
-ESTIMATES = {}
+# Roxanne and Brawly were made easier on 2026-12-26; their caps (30 and 34) stay as they were until
+# Sasha decides on new ones.
+ESTIMATES = {"TRAINER_ROXANNE_1": 15, "TRAINER_BRAWLY_1": 19}
 
 INDIGO = ["TRAINER_KANTO_ELITE_FOUR_%s" % n for n in ("LORELEI", "BRUNO", "AGATHA", "LANCE")] + [
     "TRAINER_KANTO_CHAMPION_FIRST_%s" % n for n in ("BULBASAUR", "CHARMANDER", "SQUIRTLE")]

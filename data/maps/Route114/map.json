@@ -415,8 +415,8 @@
     },
     {
       "x": 10,
-      "y": 57,
-      "elevation": 0,
+      "y": 64,
+      "elevation": 5,
       "dest_map": "MAP_METEOR_SUMMIT",
       "dest_warp_id": "0"
     }
