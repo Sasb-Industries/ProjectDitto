@@ -16,7 +16,7 @@ test(function()
     shot("sealink_e_01_isle_from_east")
 
     -- Into the cave mouth.
-    expect(go(11, 13) and not surfing(), "land on the Tidal Isle beach (" .. where() .. ")")
+    expect(go(15, 10) and not surfing(), "land on the Tidal Isle beach (" .. where() .. ")")
     expect(go(9, 13), "walk below the cave mouth (" .. where() .. ")")
     local m = map(); step(KEY.UP)
     expect(leftmap(m) and at(C.MAP_TIDAL_HOLLOW_WEST, 7, 16), "the cave mouth leads into Tidal Hollow West at (7,16) (" .. where() .. ")")

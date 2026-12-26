@@ -1,0 +1,21 @@
+-- Pictures along the sea link, and its edges: rocks the player can see close Route 135 and the
+-- Tidal Isle, never a bare map edge (tools/ditto/make_sea_link.py checks every tile of that).
+test(function()
+    newgame()
+    fieldparty(); repel()
+    setflag(C.FLAG_BADGE05_GET)
+    local function look(m, x, y, name) warp(m, x, y); wait(30); shot("kfix_sea_" .. name) end
+    look(C.MAP_ROUTE135, 5, 16, "135_islet")
+    look(C.MAP_ROUTE135, 24, 20, "135_palms")
+    look(C.MAP_ROUTE135, 12, 6, "135_north")
+    look(C.MAP_ROUTE135, 40, 21, "135_southeast")
+    look(C.MAP_TIDAL_HOLLOW_EAST, 23, 4, "east_door")
+    look(C.MAP_TIDAL_HOLLOW_EAST, 10, 18, "east_shore")
+    look(C.MAP_TIDAL_HOLLOW_HALL, 26, 12, "hall_islet")
+    look(C.MAP_TIDAL_HOLLOW_HALL, 38, 6, "hall_ledge")
+    look(C.MAP_TIDAL_HOLLOW_HALL, 39, 12, "hall_gallery")
+    expect(go(35, 21), "the gallery leads down to the passage (" .. where() .. ")")
+    look(C.MAP_TIDAL_HOLLOW_WEST, 9, 15, "west_shore")
+    look(C.MAP_ROUTE21_TIDAL_ISLE, 9, 14, "isle")
+    look(C.MAP_ROUTE21_TIDAL_ISLE, 15, 9, "isle_east")
+end)

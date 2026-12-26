@@ -62,7 +62,7 @@ test(function()
     expect(dismiss() > 0, "the Tidal Hollow sign can be read")
 
     -- Surf east across the connection into Route 21 North, then north to Pallet Town.
-    expect(go(11, 13) and startSurf(KEY.RIGHT), "Surf starts from the Tidal Isle beach (" .. where() .. ")")
+    expect(go(15, 12) and startSurf(KEY.RIGHT), "Surf starts from the Tidal Isle beach (" .. where() .. ")")
     expect(go(19, 10), "surf to the isle's east edge (" .. where() .. ")")
     shot("sealink_w_12_isle_east_edge")
     expect(cross(KEY.RIGHT), "surf east into Route 21")
