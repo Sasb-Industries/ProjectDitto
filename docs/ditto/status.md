@@ -48,6 +48,8 @@ Sasha's usage was running out, so the running work was closed out. How to go on:
 
 12. **Sasha's playtest notes of 2026-12-25 are built** (2026-12-26), on `kanto-first-visit`: Route 114's rocks and Meteor Summit, no two moves at one level, the nurse asks nothing, Secret Power is HM12, more Pokémon and night tables on Hoenn's first routes, Roxanne and Brawly easier. Decisions are in [design.md](design.md); the four notes Sasha marked "don't build yet" are in [ideas.md](ideas.md). 618 of 622 in-game tests passed; the other four expected the old levels, the old HM list or a day-only SURSKIT, were updated and pass. The player's build's tests pass. Saves carry over. Whether the two gyms now feel right with a Torchic is Sasha's to judge. Merged into `main` on 2026-12-26 with Sasha's yes, together with items 10 and 11; not on Sasha's SD card.
 
+13. **Marts fit the levels around them** (Sasha, 2026-12-26), on `kanto-first-visit`: new stock in 20 shops of Kanto, Johto and late Hoenn (rule in [design.md](design.md)). Pewter Gym has two more trainers, and hand-made trainers play the battle music of the region they stand in (they had all played Johto's). Tests: the 73 that pass through shops, then the gym, music and Trainer Tower tests; the full suite was not re-run. Not merged into `main` or on Sasha's SD card.
+
 ## Where we are
 
 The whole story can be played from Littleroot to Red: Hoenn to the storm, Kanto, Sevii, Johto, back through Kanto to Indigo, the end of Hoenn's story and its league, then Mt. Silver. All 386 Pokémon can be obtained (`check_dex.py`, 2026-12-22). How each part came about is in [history.md](history.md).
