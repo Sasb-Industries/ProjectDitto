@@ -4,14 +4,9 @@ Common_EventScript_PkmnCenterNurse::
 	setvar VAR_0x8004, 0
 	specialvar VAR_RESULT, CountPlayerTrainerStars
 	goto_if_eq VAR_RESULT, 4, EventScript_PkmnCenterNurse_GoldCard
-	msgbox gText_WouldYouLikeToRestYourPkmn, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, YES, EventScript_PkmnCenterNurse_HealPkmn
-	goto_if_eq VAR_RESULT, NO, EventScript_PkmnCenterNurse_Goodbye
+	@ Project Ditto: no questions, she heals at once (Sasha, 2026-12-26)
+	goto EventScript_PkmnCenterNurse_HealPkmn
 	end
-
-EventScript_PkmnCenterNurse_Goodbye::
-	message gText_WeHopeToSeeYouAgain
-	return
 
 @ VAR_0x8004 is 1 when player has Gold Card; jumps are identical
 EventScript_PkmnCenterNurse_HealPkmn::
@@ -87,22 +82,12 @@ EventScript_PkmnCenterNurse_ExplainPokerus::
 	return
 
 EventScript_PkmnCenterNurse_GoldCard::
-	goto_if_set FLAG_NURSE_MENTIONS_GOLD_CARD, EventScript_PkmnCenterNurse_AskForUsual
+	goto_if_set FLAG_NURSE_MENTIONS_GOLD_CARD, EventScript_PkmnCenterNurse_GoldCardHealPkmn
 	setflag FLAG_NURSE_MENTIONS_GOLD_CARD
-	msgbox gText_WelcomeCutShort, MSGBOX_DEFAULT
 	playse SE_PIN
 	applywaitmovement VAR_0x800B, Common_Movement_ExclamationMark
 	applywaitmovement VAR_0x800B, Common_Movement_Delay48
-	msgbox gText_NoticesGoldCard, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, YES, EventScript_PkmnCenterNurse_GoldCardHealPkmn
-	message gText_WeHopeToSeeYouAgain2
-	return
-
-EventScript_PkmnCenterNurse_AskForUsual::
-	msgbox gText_YouWantTheUsual, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, YES, EventScript_PkmnCenterNurse_GoldCardHealPkmn
-	message gText_WeHopeToSeeYouAgain2
-	return
+	msgbox gText_NoticesGoldCard, MSGBOX_DEFAULT
 
 EventScript_PkmnCenterNurse_GoldCardHealPkmn::
 	setvar VAR_0x8004, 1
