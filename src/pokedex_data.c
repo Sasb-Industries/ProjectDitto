@@ -390,9 +390,11 @@ static void BuildMoveList(void)
     case LIST_TMHM:
         for (i = 0; i < NUM_TECHNICAL_MACHINES + NUM_HIDDEN_MACHINES; i++)
         {
-            if (CanSpeciesLearnTMHM(species, i))
+            if (TMHM_INDEX_TO_ITEM(i) != ITEM_HM12 && CanSpeciesLearnTMHM(species, i))
                 AddMove(ItemIdToBattleMoveId(TMHM_INDEX_TO_ITEM(i)), i);
         }
+        if (CanSpeciesLearnTMHM(species, ITEM_TO_TMHM_INDEX(ITEM_HM12))) // listed last, as HM12
+            AddMove(ItemIdToBattleMoveId(ITEM_HM12), NUM_TECHNICAL_MACHINES + 11);
         break;
     case LIST_TUTOR:
         for (i = 0; i < DEX_TUTOR_COUNT; i++)

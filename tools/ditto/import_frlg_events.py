@@ -625,6 +625,8 @@ class Importer:
                     if args[0] not in self.items:
                         self.dropped_items[args[0]] += 1
                         return None, f"item {args[0]} does not exist here"
+                    # TM43 is SECRET POWER, which is HM12 here and given on Hoenn's Route 111.
+                    args = ["ITEM_PP_UP" if a == "ITEM_TM43" else a for a in args]
                     out.append("\tfinditem " + ", ".join(args))
                 elif cmd == "setvar" and len(args) == 2 and args[0] == "VAR_0x8004" and args[1].startswith("SPECIES_"):
                     continue  # the argument of FireRed's SetSeenMon special, which is dropped

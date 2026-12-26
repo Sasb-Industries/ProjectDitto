@@ -8,6 +8,7 @@
 
 u8 DittoFindFieldMoveUser(u16 hmItem, u16 move, u16 badgeFlag);
 bool32 DittoIsHmFieldMove(u16 move);
+void DittoRestoreSecretPowerHm(void);
 u8 DittoFindHmUser(u16 move);
 bool32 DittoCanMonUseHm(struct Pokemon *mon, u16 move);
 

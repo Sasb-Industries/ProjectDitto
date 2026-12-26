@@ -50,7 +50,7 @@ Route25_EventScript_Haley::
 	end
 
 Route25_EventScript_ItemTM43::
-	finditem ITEM_TM43
+	finditem ITEM_PP_UP
 	end
 
 Route25_EventScript_Beauty::

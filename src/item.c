@@ -616,6 +616,8 @@ void CompactItemsInBagPocket(struct BagPocket *bagPocket)
 // Project Ditto: TM51-TM56 have ids after HM11 but belong between TM50 and HM01 in the TM/HM pocket.
 static u16 GetBagSortKey(u16 itemId)
 {
+    if (itemId == ITEM_HM12)
+        return NUM_TECHNICAL_MACHINES + NUM_HIDDEN_MACHINES; // last of the HMs
     if (IS_TMHM_ITEM(itemId))
         return ITEM_TO_TMHM_INDEX(itemId);
     return itemId;
