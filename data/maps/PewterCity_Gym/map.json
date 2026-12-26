@@ -52,6 +52,32 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "PewterCity_Gym_EventScript_GymGuy",
       "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_KANTO_PICNICKER",
+      "x": 8,
+      "y": 10,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "PewterCity_Gym_EventScript_Tess",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_KANTO_HIKER",
+      "x": 4,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "PewterCity_Gym_EventScript_Grant",
+      "flag": "0"
     }
   ],
   "warp_events": [

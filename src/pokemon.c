@@ -6445,12 +6445,17 @@ void ClearBattleMonForms(void)
         gBattleMonForms[i] = 0;
 }
 
+static bool8 IsOnKantoMap(void);
+
 // Project Ditto: Kanto (and Sevii) trainers and maps use FireRed's own music.
 // Kanto trainer ids run from TRAINERS_KANTO_START up to (not including) TRAINERS_SEVII_END,
 // where Johto's begin; Kanto map groups
 // are gMapGroup_Kanto* and the Sevii Islands' gMapGroup_Sevii* (each listed together).
+// Hand-made trainers (TRAINER_DITTO_*, from TRAINERS_JOHTO_END up) go by the map they are fought on.
 bool8 IsKantoTrainerId(u16 trainerId)
 {
+    if (trainerId >= TRAINERS_JOHTO_END && trainerId < TRAINERS_COUNT)
+        return IsOnKantoMap();
     return trainerId >= TRAINERS_KANTO_START && trainerId < TRAINERS_SEVII_END;
 }
 
@@ -6459,7 +6464,9 @@ bool8 IsKantoTrainerId(u16 trainerId)
 // groups, gMapGroup_JohtoOlivine to gMapGroup_JohtoCherrygrove, are contiguous.
 bool8 IsJohtoTrainerId(u16 trainerId)
 {
-    return trainerId >= TRAINERS_JOHTO_START && trainerId < TRAINERS_COUNT;
+    if (trainerId >= TRAINERS_JOHTO_END && trainerId < TRAINERS_COUNT)
+        return IsOnJohtoMap();
+    return trainerId >= TRAINERS_JOHTO_START && trainerId < TRAINERS_JOHTO_END;
 }
 
 bool8 IsOnJohtoMap(void)

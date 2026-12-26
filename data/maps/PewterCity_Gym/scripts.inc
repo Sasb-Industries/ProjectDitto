@@ -1,5 +1,5 @@
 @ Project Ditto: Brock, hand-scripted from FireRed (kanto_scripting.md, area 1). Beating him gives
-@ the BOULDERBADGE and TM39 Rock Tomb, marks the gym's trainer beaten, sends the gym guide
+@ the BOULDERBADGE and TM39 Rock Tomb, marks the gym's trainers beaten, sends the gym guide
 @ outside home and brings out Oak's aide by Pewter's east exit (VAR_KANTO_PEWTER_SCENE 1).
 PewterCity_Gym_EventScript_Brock::
 	trainerbattle_single TRAINER_KANTO_LEADER_BROCK, PewterCity_Gym_Text_BrockIntro, PewterCity_Gym_Text_BrockDefeat, PewterCity_Gym_EventScript_DefeatedBrock, NO_MUSIC
@@ -18,6 +18,8 @@ PewterCity_Gym_EventScript_DefeatedBrock::
 	setflag FLAG_KANTO_HIDE_PEWTER_CITY_GYM_GUIDE
 	clearflag FLAG_KANTO_HIDE_PEWTER_CITY_RUNNING_SHOES_GUY
 	settrainerflag TRAINER_KANTO_CAMPER_LIAM
+	settrainerflag TRAINER_DITTO_PEWTER_PICNICKER
+	settrainerflag TRAINER_DITTO_PEWTER_HIKER
 	goto PewterCity_Gym_EventScript_GiveTM39
 	end
 
@@ -60,6 +62,40 @@ PewterCity_Gym_EventScript_GymGuyAdvice::
 	msgbox PewterCity_Gym_Text_TryDifferentPartyOrders
 	release
 	end
+
+@ Project Ditto: two trainers FireRed's gym does not have.
+PewterCity_Gym_EventScript_Tess::
+	trainerbattle_single TRAINER_DITTO_PEWTER_PICNICKER, PewterCity_Gym_Text_TessIntro, PewterCity_Gym_Text_TessDefeat
+	msgbox PewterCity_Gym_Text_TessPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+PewterCity_Gym_EventScript_Grant::
+	trainerbattle_single TRAINER_DITTO_PEWTER_HIKER, PewterCity_Gym_Text_GrantIntro, PewterCity_Gym_Text_GrantDefeat
+	msgbox PewterCity_Gym_Text_GrantPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+@ Project Ditto: NEW LINES for Sasha's review
+PewterCity_Gym_Text_TessIntro:
+	.string "I found my OMANYTE's fossil on a\n"
+	.string "picnic. Want to see it battle?$"
+
+PewterCity_Gym_Text_TessDefeat:
+	.string "Washed away!$"
+
+PewterCity_Gym_Text_TessPostBattle:
+	.string "Not every ROCK type minds water.\n"
+	.string "Remember that when you face BROCK.$"
+
+PewterCity_Gym_Text_GrantIntro:
+	.string "I hauled these POKéMON down from\n"
+	.string "MT. MOON with my own two hands!$"
+
+PewterCity_Gym_Text_GrantDefeat:
+	.string "Whoa! A rockslide!$"
+
+PewterCity_Gym_Text_GrantPostBattle:
+	.string "BROCK is tougher than any mountain\n"
+	.string "I ever climbed. Good luck!$"
 
 PewterCity_Gym_Text_BrockIntro:
 	.string "So, you're here. I'm BROCK.\n"

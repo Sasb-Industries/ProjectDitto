@@ -48,11 +48,11 @@ test(function()
     -- Brock: in through the gym door, past Camper Liam's gaze, to the leader
     expect(enterdoor(C.MAP_PEWTER_CITY, 15, 16, C.MAP_PEWTER_CITY_GYM), "walked in the gym door " .. where())
     local liam = ktrFlag(ktrId("TRAINER_KANTO_CAMPER_LIAM"))
-    go(6, 6)
-    if ktrInBattle() or not hascontrol() then
-        expect(ktrWinBattle(400), "beat Camper Liam on the way")
-        expect(flag(liam), "Liam beaten")
+    for _ = 1, 3 do
+        go(6, 6)
+        if ktrInBattle() or not hascontrol() then expect(ktrWinBattle(400), "won a battle on the way") end
     end
+    expect(flag(liam) and flag(ktrFlag(1761 + 16)) and flag(ktrFlag(1761 + 17)), "Liam, Tess and Grant beaten")
     expect(go(6, 6), "walked up to Brock " .. where())
     face(KEY.UP)
     clearflag(liam) -- so the next check sees Brock's win mark the gym trainer beaten

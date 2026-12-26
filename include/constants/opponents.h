@@ -868,7 +868,7 @@
 // One past the highest trainer id in use; gTrainers is sized by it. Kanto and Sevii
 // ids (constants/opponents_kanto.h, generated) run from MAX_EMERALD_TRAINERS_COUNT;
 // a new region's ids go after them and move this up.
-#define TRAINERS_COUNT                      (TRAINERS_JOHTO_END + 16)
+#define TRAINERS_COUNT                      (TRAINERS_JOHTO_END + 18)
 // Project Ditto: hand-made, after the generated Johto trainers (area 7: Giovanni at the Radio Tower).
 #define TRAINER_DITTO_GIOVANNI_TOWER        TRAINERS_JOHTO_END
 // Project Ditto: SILVER's rematches in the Dragon's Den, named for the starter he uses
@@ -891,6 +891,9 @@
 // The two trainers of Tidal Hollow, on the crossing from Hoenn to Kanto.
 #define TRAINER_DITTO_TIDAL_SAILOR           (TRAINERS_JOHTO_END + 14)
 #define TRAINER_DITTO_TIDAL_POKEMANIAC       (TRAINERS_JOHTO_END + 15)
+// Pewter Gym's two added trainers.
+#define TRAINER_DITTO_PEWTER_PICNICKER       (TRAINERS_JOHTO_END + 16)
+#define TRAINER_DITTO_PEWTER_HIKER           (TRAINERS_JOHTO_END + 17)
 #define EMERALD_TRAINERS_COUNT              855
 #define MAX_EMERALD_TRAINERS_COUNT          864
 #define MAX_TRAINERS_COUNT                  (MAX_EMERALD_TRAINERS_COUNT + 1408) // 2272

@@ -458,3 +458,41 @@ static const struct TrainerMonNoItemDefaultMoves sParty_DittoTidalPokemaniac[] =
     .species = SPECIES_SCYTHER,
     },
 };
+
+// Pewter Gym's two added trainers (Sasha, 2026-12-26: Brock and one CAMPER made a weak gym). Levels are
+// Brock's stage in tools/ditto/kanto_levels.py: trainers 27 to 30.
+static const struct TrainerMonNoItemDefaultMoves sParty_DittoPewterPicnicker[] = {
+    {
+    .iv = 60,
+    .lvl = 28,
+    .species = SPECIES_PHANPY,
+    },
+    {
+    .iv = 60,
+    .lvl = 28,
+    .species = SPECIES_CORSOLA,
+    },
+    {
+    .iv = 60,
+    .lvl = 29,
+    .species = SPECIES_OMANYTE,
+    },
+};
+
+static const struct TrainerMonNoItemDefaultMoves sParty_DittoPewterHiker[] = {
+    {
+    .iv = 60,
+    .lvl = 28,
+    .species = SPECIES_RHYHORN,
+    },
+    {
+    .iv = 60,
+    .lvl = 29,
+    .species = SPECIES_NOSEPASS,
+    },
+    {
+    .iv = 60,
+    .lvl = 30,
+    .species = SPECIES_GRAVELER,
+    },
+};
