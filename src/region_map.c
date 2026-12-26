@@ -190,7 +190,7 @@ static const u8 sRegionMapPlayerIcon_MayGfx[] = INCGFX_U8("graphics/pokenav/regi
 // Kanto: FireRed's picture and layout. Johto: Crystal's town map. Both made by
 // tools/ditto/make_region_maps.py; the tile counts here are the ones it prints.
 static const u16 sKantoMapBg_Pal[] = INCGFX_U16("graphics/pokenav/region_map/kanto_map.pal", ".gbapal");
-static const u32 sKantoMapBg_GfxLZ[] = INCGFX_U32("graphics/pokenav/region_map/kanto_map.png", ".8bpp.lz", "-num_tiles 172 -Wnum_tiles");
+static const u32 sKantoMapBg_GfxLZ[] = INCGFX_U32("graphics/pokenav/region_map/kanto_map.png", ".8bpp.lz", "-num_tiles 200 -Wnum_tiles");
 static const u32 sKantoMapBg_TilemapLZ[] = INCGFX_U32("graphics/pokenav/region_map/kanto_map.bin", ".lz");
 static const u16 sJohtoMapBg_Pal[] = INCGFX_U16("graphics/pokenav/region_map/johto_map.pal", ".gbapal");
 static const u32 sJohtoMapBg_GfxLZ[] = INCGFX_U32("graphics/pokenav/region_map/johto_map.png", ".8bpp.lz", "-num_tiles 38 -Wnum_tiles");
