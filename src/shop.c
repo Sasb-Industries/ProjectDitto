@@ -589,6 +589,29 @@ static void BuyMenuSetListEntry(struct ListMenuItem *menuItem, u16 item, u8 *nam
     menuItem->id = item;
 }
 
+static u8 *BuyMenuAppendMoveNumber(u8 *str, u32 number, bool32 hasNumber)
+{
+    if (!hasNumber)
+        return StringCopy(str, gText_ThreeDashes);
+    return ConvertIntToDecimalStringN(str, number, STR_CONV_MODE_LEFT_ALIGN, 3);
+}
+
+// Project Ditto: a TM or HM shows its move's name, power and accuracy instead of a description.
+// Dashes as on the summary screen: no fixed power (0 or 1), or a move that never misses.
+static const u8 *BuyMenuGetMoveDetails(u16 item)
+{
+    static const u8 sText_Power[] = _("\nPOWER ");
+    static const u8 sText_Accuracy[] = _("\nACCURACY ");
+    u16 move = ItemIdToBattleMoveId(item);
+    u8 *str = StringCopy(gStringVar4, gMoveNames[move]);
+
+    str = StringCopy(str, sText_Power);
+    str = BuyMenuAppendMoveNumber(str, gBattleMoves[move].power, gBattleMoves[move].power > 1);
+    str = StringCopy(str, sText_Accuracy);
+    BuyMenuAppendMoveNumber(str, gBattleMoves[move].accuracy, gBattleMoves[move].accuracy != 0);
+    return gStringVar4;
+}
+
 static void BuyMenuPrintItemDescriptionAndShowItemIcon(s32 item, bool8 onInit, struct ListMenu *list)
 {
     const u8 *description;
@@ -604,7 +627,9 @@ static void BuyMenuPrintItemDescriptionAndShowItemIcon(s32 item, bool8 onInit, s
     sShopData->iconSlot ^= 1;
     if (item != LIST_CANCEL)
     {
-        if (sMartInfo.martType == MART_TYPE_NORMAL)
+        if (sMartInfo.martType == MART_TYPE_NORMAL && GetItemPocket(item) == POCKET_TM_HM)
+            description = BuyMenuGetMoveDetails(item);
+        else if (sMartInfo.martType == MART_TYPE_NORMAL)
             description = GetItemDescription(item);
         else
             description = gDecorations[item].description;

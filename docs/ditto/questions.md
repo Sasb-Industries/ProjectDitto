@@ -7,6 +7,19 @@ Questions 29-88 are answered or tabled; the answers are in design.md. Read as ag
 89. No Pokémon evolves from friendship any more (decided 2026-12-22). What should replace it? Pick: by level, each at the age its family usually grows up. Pichu, Cleffa, Igglybuff and Azurill at 15; Togepi at 20; Golbat at 36; Chansey at 40; Eevee at 30, into Espeon by morning or day and Umbreon at night (stopping the evolution leaves the three stones open as always).
 90. "No level cap anywhere" was read as battles between players. The Battle Frontier also has a LV. 50 challenge beside its open-level one, as in Emerald. Pick: keep that choice; nobody is made to take it.
 
+**From Sasha's playtest notes of 2026-12-29. Sasha wants to be asked about each before anything is built:**
+
+100. Pop-in on Route 9: objects of the next map appear only once the player crosses the border. FireRed hid this with border copies ("clones", 9 of them); `import_frlg_events.py` skips them. Port them, or only move Route 9's tree and guard?
+101. Kanto and Sevii doors have no opening animation (FireRed's were never ported). All of them, and Johto's too?
+102. Wild Pokémon: Hoenn's first routes were done on 2026-12-26. Kanto has no night tables (0 of 124). Which routes, what at night, and lower levels or fewer evolved Pokémon?
+103. Brawly is at 15, 15 and 17 since 2026-12-26 (was 17, 16, 19). Enough?
+104. Caps are 30 for Brawly, 34 for Wattson, 50 for Misty. Sasha's new note calls them undecided. Are they final?
+105. At least three Pokémon per trainer: about half of Kanto's and Johto's teams and most of Hoenn's have one or two. Where, and at what levels?
+106. TMs found or given more than once: 38, 29 of them with a copy on the ground (Thief: Slateport's museum and Mt. Moon). Which count as duplicates, and what replaces them?
+107. Secret bases in Kanto and Johto: how many bases at once, and where?
+108. Roadblocks that hint at what is behind them: which, and how openly? Zapdos opens with Koga's badge now; what does "right after Hoenn" mean?
+109. EVs: how they are earned, whether they can be reset before Route 118 reopens, and which League "before the League" means.
+
 **Answered 2026-12-22:** 80 and 91-96, "Yes, all of it": every pick of the lead stands (design.md, row "Emerald and Crystal Legacy"; build spec in [legacy_build.md](legacy_build.md)).
 
 **Answered 2026-12-23:** 97, which of Legacy's wild Pokémon to take: all 26 picks in [legacy_spawns.md](legacy_spawns.md); 98, its early level-up moves: every pick in [legacy_moves.md](legacy_moves.md); 99, the changes the first study missed: answered one by one in [legacy_audit.md](legacy_audit.md).

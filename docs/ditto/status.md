@@ -1,6 +1,6 @@
 # Project Ditto — status and roadmap
 
-Last updated: 2026-12-26.
+Last updated: 2026-12-29.
 
 This is the first file to read in a new session. It says where the project stands, what is in flight, and what to do next. Keep it current: update it in the same commit as any work that changes what is true here. Nothing important should live only in a chat.
 
@@ -55,6 +55,8 @@ Sasha's usage was running out, so the running work was closed out. How to go on:
 15. **IV training is built** (Sasha, 2026-12-26), on `kanto-first-visit`: KIYO, the KARATE KING in Mt. Mortar, makes a Pokémon's IVs perfect one stat at a time ([iv_master.md](iv_master.md)). The save does not grow. 630 in-game tests: all pass, 15 of them after a re-run in the default output folder (the map-picture and animation tests need it) and two shop tests after a fix for the new stock. The player's build passes too. Not merged into `main`. On Sasha's SD card since 2026-12-26. Not known: how hard the bouts are in real play.
 
 16. **Sasha's SD card has the build of `45f1e0388`** (2026-12-26, everything up to and including IV training), with the save kept: play time 12:44, five Hoenn badges, on Route 21 heading for Pallet. The save was continued and saved again on this build in the emulator first. The old game, save and save states are in `~/Documents/Project Ditto save backups/2026-12-26 before update`. Not yet started on the handheld itself.
+
+17. **TMs in shops show the move's name, power and accuracy** (Sasha, 2026-12-29), on `kanto-first-visit`. Test `kpla_tm_panel`; the shop tests pass, the full suite was not re-run. Not merged into `main`, not on Sasha's SD card. Sasha's newest playtest notes are questions 100 to 109 in [questions.md](questions.md): build none of them before Sasha answers. Sasha's save on 2026-12-29: 20:32, Celadon City, three Kanto badges.
 
 ## Where we are
 
