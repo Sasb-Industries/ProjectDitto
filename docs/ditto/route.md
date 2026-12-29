@@ -117,7 +117,7 @@ Rule: where the original games had a real in-game way to earn one, keep it. Tick
 
 | Pokémon | How | Leg |
 |---|---|---|
-| Zapdos | Power Plant, as in FireRed | 2 |
+| Zapdos | Power Plant, open from the Thunder Badge; level 50 | 2 |
 | Moltres | Mt. Ember, as in FireRed | 2 (Sevii 1–3) |
 | Articuno | Seafoam Islands, on an ice ledge visible on the first visit and reached with Rock Climb | 4 |
 | Mewtwo | Cerulean Cave, after Indigo and Celio's Ruby and Sapphire, as in FireRed (decided 2026-12-22) | 4 |

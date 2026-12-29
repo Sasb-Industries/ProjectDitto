@@ -119,7 +119,7 @@ One Game Boy Advance game on the Emerald engine covering Hoenn, Kanto, the Sevii
 | Unown | "!" and "?" are the reward for solving all four Ruins of Alph puzzles. Each Tanoby Ruins chamber has FireRed's own letters. (decided 2026-12-21) |
 | Swarms | None. (decided 2026-12-21) |
 | Draft levels | The Johto, Sevii and late Hoenn levels are accepted; tune by playing. (decided 2026-12-21) |
-| Gift, prize and static levels | The area's level, rounded to a multiple of 5 (Dratini 65, Ho-Oh 75; Suicune, Lugia and Celebi 70, lowered from 75 on 2026-12-22 so they do not outclass the bosses around them). Zapdos stays at 55, although it may disobey if caught before the third Kanto badge. (decided 2026-12-21) |
+| Gift, prize and static levels | The area's level, rounded to a multiple of 5 (Dratini 65, Ho-Oh 75; Suicune, Lugia and Celebi 70, lowered from 75 on 2026-12-22 so they do not outclass the bosses around them). Zapdos is 50 (Sasha, 2026-12-29; it was 55). (decided 2026-12-21) |
 | Radio Tower | Giovanni's team there is accepted. The Radio Tower and Underground trainers go up to 65–70. (decided 2026-12-21) |
 | High-level Graveler, Machoke, Haunter, Kadabra | Appear evolved only if their pre-evolutions can be caught elsewhere at appropriate levels. (decided 2026-12-21) |
 | Up-Grade and Deep Sea items | Celadon's department store sells the Up-Grade; wild Clamperl sometimes hold a Deep Sea Tooth or a Deep Sea Scale. (decided 2026-12-21) |
@@ -151,6 +151,10 @@ One Game Boy Advance game on the Emerald engine covering Hoenn, Kanto, the Sevii
 | TMs brought back | Curse, Zap Cannon, Sweet Scent and Detect become TMs, each with its one shop. (decided 2026-12-22) |
 | Move tutors | A tutor who taught a move once now teaches it three times in all, so it stays rare; read as every one-time tutor in the game, not only Rollout, Swagger and Sleep Talk. (decided 2026-12-22) |
 | Icicle Spear | Shellder and Cloyster learn it by level. (decided 2026-12-22) |
+| Kanto's wild Pokémon | More kinds, by day and by night, on the first visit's routes: some only by day or only at night, others with different chances. Johto Pokémon may appear at night; Tauros, Scyther and Pinsir stay in the Safari Zone. Levels unchanged. Tables: [kanto_wild.md](kanto_wild.md) (Sasha, 2026-12-29). |
+| Way to Zapdos | Open with the Thunder Badge, as soon as Route 9 is: the boats that closed Route 10's channel until the Soul Badge are gone, because they had no good reason to be there (Sasha, 2026-12-29). |
+| Objects across a border | A tree or person just over a map border is seen before crossing it, at FireRed's nine places in Kanto and Sevii and for the people we placed beside those trees (Sasha, 2026-12-29). |
+| Doors in Kanto and Johto | No opening animation; left as they are (Sasha, 2026-12-29). |
 | TMs in shops | The details panel shows the move's name, power and accuracy instead of a description, in every shop (Sasha, 2026-12-29, asked for Celadon; the shops share one screen). |
 | TMs sold in Lilycove | Most of its 20 move to Kanto and Johto shops, because Lilycove opens so late; still one shop per TM. (decided 2026-12-22) |
 | Emerald and Crystal Legacy | Take everything the lead recommended: fuller boss teams with held items in Johto and late Hoenn, better weak moves, better level-up moves (question 80 too), stronger weak Pokémon, ten earlier evolutions, small extras. Left for after 1.0: Wally as the true rival, leader rematches with prizes, prize Pokémon. Credit TheSmithPlays, cRz-Shadows and team. Details in [legacy_study.md](legacy_study.md) and [legacy_build.md](legacy_build.md). (decided 2026-12-22) The lead's small choices, open to change: the BLACK BELT is also sold in Celadon's Department Store; an EVERSTONE always passes the nature on, whichever parent holds it; STENCH may make a foe flinch; TRIPLE KICK's three hits are 20, 40 and 60; Drake has a Dragonite, Morty only Ghosts and Whitney no Granbull, so their own words stay true. |

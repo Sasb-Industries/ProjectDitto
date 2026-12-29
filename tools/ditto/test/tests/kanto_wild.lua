@@ -13,6 +13,7 @@ end
 
 test(function()
     newgame()
+    kclkSet(3, 12) -- noon: at night these maps use another table
     -- fast enough to always escape; knows Surf for the water half
     giveitem(C.ITEM_HM03)
     givemon(C.SPECIES_LAPRAS, 100, C.MOVE_SURF)

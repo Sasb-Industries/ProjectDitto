@@ -14,16 +14,18 @@ test(function()
     end
     local function close() press(KEY.B, 1, 150); kdexClose() end
 
-    -- Murkrow lives in Sevii and Johto only; the player is in Hoenn
+    -- Murkrow lives in Kanto, Sevii and Johto; the player is in Hoenn
     local l = open(198)
-    expect(l.first[2] == 0 and l.region == 2, "MURKROW: opens on SEVII, the first region that has it")
+    expect(l.first[1] == 0 and l.region == 1, "MURKROW: opens on KANTO, the first region that has it")
+    shot("kdex_places_murkrow_kanto")
+    press(256, 1, 20); expect(kdexPlaces().region == 2, "R: SEVII")
     shot("kdex_places_murkrow_sevii")
     press(256, 1, 20); l = kdexPlaces()
     expect(l.region == 3, "R: JOHTO")
     local row = l.rows[l.first[3]]
     expect(row.morning == 0 and row.day == 0 and row.night == 10 and row.min == 51, "MURKROW: at night only, 10%, Lv 51")
     shot("kdex_places_murkrow_johto")
-    press(256, 1, 20); expect(kdexPlaces().region == 2, "R again: past the empty regions, back to SEVII")
+    press(256, 1, 20); expect(kdexPlaces().region == 1, "R again: past HOENN, which has none, back to KANTO")
     press(512, 1, 20); expect(kdexPlaces().region == 3, "L: JOHTO")
     close()
 

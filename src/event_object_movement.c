@@ -4,6 +4,7 @@
 #include "berry.h"
 #include "day_night.h"
 #include "decoration.h"
+#include "ditto_cleared_obstacles.h"
 #include "event_data.h"
 #include "event_object_movement.h"
 #include "event_scripts.h"
@@ -28,6 +29,7 @@
 #include "constants/event_objects.h"
 #include "constants/field_effects.h"
 #include "constants/items.h"
+#include "constants/maps.h"
 #include "constants/mauville_old_man.h"
 #include "constants/trainer_types.h"
 #include "constants/union_room.h"
@@ -1690,6 +1692,55 @@ u8 CreateVirtualObject(u16 graphicsId, u8 virtualObjId, s16 x, s16 y, u8 elevati
     return spriteId;
 }
 
+struct BorderObject
+{
+    u16 host;
+    u16 target;
+    s16 x;
+    s16 y;
+    s16 hostX;
+    s16 hostY;
+};
+
+#include "data/ditto_border_objects.h"
+
+// Project Ditto: spawns the listed objects of the maps next door, so they do not pop in when the
+// player crosses the border (tools/ditto/gen_border_objects.py). They are the neighbor's own
+// objects: on crossing, the camera update moves their coordinates and the new map finds them there.
+static void TrySpawnBorderObjects(s16 left, s16 right, s16 top, s16 bottom, s16 cameraX, s16 cameraY)
+{
+    u32 i, j;
+    u16 host = (gSaveBlock1Ptr->location.mapGroup << 8) | gSaveBlock1Ptr->location.mapNum;
+
+    for (i = 0; i < ARRAY_COUNT(sBorderObjects); i++)
+    {
+        const struct BorderObject *entry = &sBorderObjects[i];
+        const struct MapEvents *events;
+        s16 x = entry->hostX + MAP_OFFSET;
+        s16 y = entry->hostY + MAP_OFFSET;
+
+        if (entry->host != host || y < top || y > bottom || x < left || x > right)
+            continue;
+        events = Overworld_GetMapHeaderByGroupAndId(MAP_GROUP(entry->target), MAP_NUM(entry->target))->events;
+        for (j = 0; j < events->objectEventCount; j++)
+        {
+            struct ObjectEventTemplate template = events->objectEvents[j];
+
+            if (template.x != entry->x || template.y != entry->y)
+                continue;
+            // A temporary flag belongs to whichever map the player is on, so it says nothing here.
+            if (template.flagId > TEMP_FLAGS_END && FlagGet(template.flagId))
+                break;
+            if (DittoIsObstacleCleared(MAP_GROUP(entry->target), MAP_NUM(entry->target), entry->x, entry->y))
+                break;
+            template.x = entry->hostX;
+            template.y = entry->hostY;
+            TrySpawnObjectEventTemplate(&template, MAP_NUM(entry->target), MAP_GROUP(entry->target), cameraX, cameraY);
+            break;
+        }
+    }
+}
+
 void TrySpawnObjectEvents(s16 cameraX, s16 cameraY)
 {
     u8 i;
@@ -1719,6 +1770,7 @@ void TrySpawnObjectEvents(s16 cameraX, s16 cameraY)
                 && !FlagGet(template->flagId))
                 TrySpawnObjectEventTemplate(template, gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup, cameraX, cameraY);
         }
+        TrySpawnBorderObjects(left, right, top, bottom, cameraX, cameraY);
     }
 }
 

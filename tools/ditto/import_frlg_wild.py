@@ -39,6 +39,11 @@ Rules (design calls already made; change them here, not by hand in the JSON):
   may_evolve() says the family can be caught elsewhere.
   The evolved forms are the only species added beyond what FireRed and LeafGreen had on a
   map; no other Gen 2/3 placement happens here (that is a later design pass).
+* Day and night (DAY_NIGHT below; Sasha, 2026-12-29): on most of the first visit's routes, in
+  Viridian Forest and on two floors of Mt. Moon, the grass or cave table is replaced, last of all, by a hand-made
+  one for the morning and day and another for the night (land_mons_night), given as species and
+  chance. Levels stay the slot's own, raised only where a species does not exist that young.
+  Every family FireRed and LeafGreen had there must be in one of the two.
 * Only Gen 1-3 species constants that exist in this repo; anything else stops the import.
 * Safari Zone tables are imported as ordinary tables. The Kanto Safari Zone mechanic
   (balls, bait, step limit) is not ported yet, so they are normal wild battles for now.
@@ -67,6 +72,7 @@ import json
 import re
 import sys
 from collections import Counter, defaultdict
+from itertools import combinations
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -175,6 +181,121 @@ def merge_versions(fr, lg, rates, groups, turn, log):
 # Species that stay in their base form in the wild whatever the level.
 # Magikarp: Old Rods should hook Magikarp, not Gyarados.
 NEVER_EVOLVE = {"SPECIES_MAGIKARP"}
+
+# (maps, by day and in the morning, at night); see "Day and night" above. Chances add up to 100.
+DAY_NIGHT = [
+    (["Route1"],
+     "PIDGEOTTO 20 RATICATE 20 PIDGEY 10 RATTATA 10 NIDORAN_F 10 NIDORAN_M 10 MANKEY 10 DODUO 5 LEDIAN 5",
+     "HOOTHOOT 20 RATICATE 20 RATTATA 10 NOCTOWL 10 ODDISH 10 VENONAT 10 MEOWTH 10 GASTLY 5 CLEFAIRY 5"),
+    (["Route2"],
+     "PIDGEOTTO 20 RATICATE 20 PIDGEY 10 RATTATA 10 BUTTERFREE 10 BEEDRILL 10 CATERPIE 5 WEEDLE 5 NIDORAN_F 5 NIDORAN_M 5",
+     "RATICATE 20 HOOTHOOT 20 RATTATA 10 SPINARAK 10 VENONAT 10 NOCTOWL 10 ODDISH 10 ARIADOS 5 GASTLY 5"),
+    (["ViridianForest"],
+     "BUTTERFREE 20 BEEDRILL 20 CATERPIE 10 WEEDLE 10 METAPOD 10 KAKUNA 10 PIKACHU 10 PIDGEOTTO 5 PARAS 5",
+     "SPINARAK 20 VENONAT 20 ODDISH 10 ARIADOS 10 PARAS 10 METAPOD 10 KAKUNA 10 PIKACHU 5 GASTLY 5"),
+    (["Route22"],
+     "MANKEY 20 RATICATE 20 NIDORAN_F 10 NIDORAN_M 10 PRIMEAPE 10 RATTATA 10 SPEAROW 10 FEAROW 5 PONYTA 5",
+     "RATICATE 20 HOOTHOOT 20 RATTATA 10 MEOWTH 10 POLIWAG 10 ZUBAT 10 EKANS 10 NOCTOWL 5 HOUNDOUR 5"),
+    (["Route3"],
+     "FEAROW 20 PIDGEOTTO 20 JIGGLYPUFF 10 MANKEY 10 NIDORINO 10 SPEAROW 10 NIDORAN_M 5 NIDORAN_F 5 PIDGEY 5 NIDORINA 5",
+     "JIGGLYPUFF 20 GOLBAT 20 ZUBAT 10 NOCTOWL 10 NIDORINO 10 NIDORINA 10 MEOWTH 10 CLEFAIRY 5 HOUNDOUR 5"),
+    (["Route4"],
+     "FEAROW 20 RATICATE 20 SPEAROW 10 SANDSHREW 10 SANDSLASH 10 MANKEY 10 PRIMEAPE 10 RATTATA 5 EKANS 5",
+     "RATICATE 20 GOLBAT 20 EKANS 10 ARBOK 10 CLEFAIRY 10 ZUBAT 10 CUBONE 10 RATTATA 5 MURKROW 5"),
+    (["Route24", "Route25"],
+     "PIDGEOT 20 BELLSPROUT 20 CATERPIE 10 WEEDLE 10 BUTTERFREE 10 BEEDRILL 10 PIDGEY 10 ABRA 5 METAPOD 5",
+     "VENONAT 20 GLOOM 20 ODDISH 10 KADABRA 10 VENOMOTH 10 NOCTOWL 10 POLIWHIRL 10 ABRA 5 KAKUNA 5"),
+    (["Route5", "Route6"],
+     "PIDGEOT 20 PERSIAN 20 BELLSPROUT 10 MEOWTH 10 PIDGEOTTO 10 JIGGLYPUFF 10 MANKEY 10 PIDGEY 5 GROWLITHE 5",
+     "PERSIAN 20 GLOOM 20 ODDISH 10 MEOWTH 10 NOCTOWL 10 VENONAT 10 DROWZEE 10 VULPIX 5 MURKROW 5"),
+    (["Route11"],
+     "FEAROW 20 SANDSLASH 20 SANDSHREW 10 SPEAROW 10 ARBOK 10 RATICATE 10 DROWZEE 10 MAGNEMITE 5 MR_MIME 5",
+     "HYPNO 20 ARBOK 20 DROWZEE 10 EKANS 10 RATICATE 10 NOCTOWL 10 GOLBAT 10 HAUNTER 5 HOUNDOOM 5"),
+    (["Route9"],
+     "FEAROW 20 RATICATE 20 SANDSLASH 10 SPEAROW 10 PRIMEAPE 10 NIDORINO 10 NIDORINA 10 SANDSHREW 5 RATTATA 5",
+     "ARBOK 20 RATICATE 20 GOLBAT 10 EKANS 10 MAROWAK 10 VENOMOTH 10 NOCTOWL 10 CUBONE 5 HAUNTER 5"),
+    (["Route10"],
+     "FEAROW 20 ELECTRODE 20 VOLTORB 10 MAGNEMITE 10 SANDSLASH 10 SPEAROW 10 MAGNETON 10 SANDSHREW 5 ELECTABUZZ 5",
+     "ELECTRODE 20 ARBOK 20 VOLTORB 10 MAGNETON 10 GOLBAT 10 EKANS 10 NOCTOWL 10 ELECTABUZZ 10"),
+    (["Route7"],
+     "PIDGEOT 20 GROWLITHE 20 BELLSPROUT 10 PIDGEY 10 PERSIAN 10 MEOWTH 10 WEEPINBELL 10 VULPIX 5 JIGGLYPUFF 5",
+     "VULPIX 30 PERSIAN 20 GLOOM 10 ODDISH 10 MEOWTH 10 NOCTOWL 10 HAUNTER 5 MURKROW 5"),
+    (["Route8"],
+     "GROWLITHE 20 PIDGEOT 20 SANDSLASH 10 PIDGEY 10 PERSIAN 10 MEOWTH 10 KADABRA 10 VULPIX 5 SANDSHREW 5",
+     "VULPIX 20 ARBOK 20 HAUNTER 10 PERSIAN 10 MEOWTH 10 GASTLY 10 NOCTOWL 10 EKANS 5 HOUNDOOM 5"),
+    (["Route12", "Route13"],
+     "PIDGEOT 20 WEEPINBELL 20 BELLSPROUT 10 PIDGEY 10 FARFETCHD 10 SLOWPOKE 10 PIDGEOTTO 10 DITTO 5 POLIWAG 5",
+     "VENOMOTH 20 GLOOM 20 VENONAT 10 ODDISH 10 NOCTOWL 10 POLIWHIRL 10 QUAGSIRE 10 HAUNTER 5 DITTO 5"),
+    (["Route14", "Route15"],
+     "PIDGEOT 20 WEEPINBELL 20 BELLSPROUT 10 PIDGEY 10 DITTO 10 NIDORINO 10 NIDORINA 10 PIDGEOTTO 5 BUTTERFREE 5",
+     "VENOMOTH 20 GLOOM 20 VENONAT 10 ODDISH 10 DITTO 10 NOCTOWL 10 HYPNO 10 HAUNTER 5 ARIADOS 5"),
+    (["Route16", "Route17", "Route18"],
+     "DODRIO 20 FEAROW 20 DODUO 10 SPEAROW 10 RATICATE 10 PONYTA 10 RAPIDASH 10 GRIMER 5 RATTATA 5",
+     "RATICATE 20 MUK 20 GRIMER 10 RATTATA 10 MURKROW 10 HOUNDOOM 10 WEEZING 10 KOFFING 5 HAUNTER 5"),
+    (["MtMoon_1F", "MtMoon_B2F"],
+     "GOLBAT 20 GRAVELER 20 ZUBAT 10 GEODUDE 10 PARASECT 10 PARAS 10 SANDSHREW 10 CLEFAIRY 5 ONIX 5",
+     "CLEFAIRY 30 GOLBAT 20 GRAVELER 10 GEODUDE 10 ZUBAT 10 PARASECT 10 PARAS 5 ONIX 5"),
+]
+
+
+def day_night_mons(spec, base, rates, evos):
+    """The 12 slots for "SPECIES chance ..." with the levels of the slots in base."""
+    words = spec.split()
+    chances = [("SPECIES_" + s, int(c)) for s, c in zip(words[::2], words[1::2])]
+    chances.sort(key=lambda x: -x[1])
+    grown_at = {to: level for level, to in evos.values()}
+    # the slots, in the units the tables are written in: the last four pair up to 5% each
+    units = [([i], rates[i]) for i in range(8)] + [([8, 10], rates[8] + rates[10]), ([9, 11], rates[9] + rates[11])]
+    top = max(m["max_level"] for m in base)
+
+    def place(n, free):
+        if n == len(chances):
+            return [] if not free else None
+        for size in range(1, 4):
+            for pick in combinations(free, size):
+                if sum(units[u][1] for u in pick) == chances[n][1]:
+                    rest = place(n + 1, [u for u in free if u not in pick])
+                    if rest is not None:
+                        return [(chances[n][0], pick)] + rest
+        return None
+
+    placed = place(0, list(range(len(units))))
+    if placed is None:
+        raise SystemExit(f"DAY_NIGHT: these chances do not fit the slots: {spec}")
+    out = [None] * len(base)
+    for species, pick in placed:
+        youngest = grown_at.get(species, 1)
+        if youngest > top:
+            raise SystemExit(f"DAY_NIGHT: {species} does not exist at level {top}")
+        for u in pick:
+            for i in units[u][0]:
+                lo = max(base[i]["min_level"], youngest)
+                out[i] = {"min_level": lo, "max_level": max(base[i]["max_level"], lo), "species": species}
+    return out
+
+
+def apply_day_night(entries, our_names, rates, evos, species_ok):
+    before = {to: frm for frm, (_, to) in evos.items()}
+
+    def family(species):
+        while species in before:
+            species = before[species]
+        return species
+
+    by_name = {our_names[e["map"]]: e for e in entries}
+    for maps, day, night in DAY_NIGHT:
+        for name in maps:
+            entry = by_name[name]
+            base = entry["land_mons"]
+            tables = [day_night_mons(spec, base["mons"], rates["land_mons"], evos) for spec in (day, night)]
+            now = {m["species"] for t in tables for m in t}
+            if now - set(species_ok):
+                raise SystemExit(f"DAY_NIGHT {name}: unknown species {now - set(species_ok)}")
+            lost = {family(m["species"]) for m in base["mons"]} - {family(s) for s in now}
+            if lost:
+                raise SystemExit(f"DAY_NIGHT {name}: {sorted(lost)} would be gone from the map")
+            entry["land_mons"] = {"encounter_rate": base["encounter_rate"], "mons": tables[0]}
+            entry["land_mons_night"] = {"encounter_rate": base["encounter_rate"], "mons": tables[1]}
 
 
 def evolve(mons, rates, groups, evos, map_id):
@@ -332,6 +453,7 @@ def build(frlg):
         log += l
         seen_species |= seen
         skipped += skip
+    apply_day_night(entries, {our_id[n]: n for n in ours}, rates, evos, species_ok)
     return em_json, em_group, entries, report, log, seen_species, skipped
 
 
@@ -368,7 +490,7 @@ def summary(report, seen_species):
         print(f"\n== {stage}  wild {kanto_levels.wild_range(stage)}")
         for name, entry in by_stage[stage]:
             parts = []
-            for t in TYPES:
+            for t in TYPES + ["land_mons_night"]:
                 if t not in entry:
                     continue
                 lv = Counter()
@@ -393,7 +515,7 @@ def main():
     frlg = Path(args[0]).resolve()
     em_json, em_group, entries, report, log, seen, skipped = build(frlg)
     kept = write(em_json, em_group, entries)
-    species = {s["species"] for e in entries for t in TYPES if t in e for s in e[t]["mons"]}
+    species = {s["species"] for e in entries for t in TYPES + ["land_mons_night"] if t in e for s in e[t]["mons"]}
     print(f"Kanto wild tables: {len(entries)} maps, {len(species)} species "
           f"(kept {kept} other headers; skipped {len(skipped)} non-mainland FireRed maps)")
     for line in log:

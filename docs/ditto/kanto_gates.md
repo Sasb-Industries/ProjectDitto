@@ -65,7 +65,6 @@ Each state is run twice: with this game's HMs (Cut, Surf, Rock Smash held on arr
 | route2_cave_guards | surge |  |  | holds |
 | route9_tunnel_guard | surge | Route10 surge<br>RockTunnel_1F surge<br>LavenderTown surge | Route10 surge<br>RockTunnel_1F surge<br>LavenderTown surge | holds |
 | route12_pier_nets | snorlax | Route13 snorlax<br>FuchsiaCity snorlax | Route13 snorlax<br>FuchsiaCity snorlax | holds |
-| route10_channel_boats | koga | PowerPlant koga | PowerPlant koga | holds |
 | vermilion_gym_guard | surge | VermilionCity_Gym surge | VermilionCity_Gym surge | holds |
 | sea_blockade | silph | CinnabarIsland silph | CinnabarIsland silph | holds |
 | route19_blockade | silph | Route20 silph<br>SeafoamIslands_1F silph | Route20 silph<br>SeafoamIslands_1F silph | holds |
@@ -113,7 +112,6 @@ Each state is run twice: with this game's HMs (Cut, Surf, Rock Smash held on arr
 | route2_cave_guards | `FLAG_BADGE_KANTO_3_GET` unset | Two hiker objects at (18,25) and (11,14) behind the cut trees into the Diglett's Cave pocket (added 2026-12-20) |
 | route9_tunnel_guard | `FLAG_BADGE_KANTO_3_GET` unset | Camper object at (3,8) behind Route 9's cut tree (added 2026-12-20) |
 | route12_pier_nets | `FLAG_KANTO_HIDE_ROUTE_12_SNORLAX` unset | Fishermen at (8,88), (9,88) and boats at (20,88), (21,88): row y=88 (added 2026-12-20) |
-| route10_channel_boats | `FLAG_BADGE_KANTO_5_GET` unset | Three boats at (19..21,30) in Route 10's channel (added 2026-12-20) |
 | sea_blockade | `FLAG_KANTO_STORY_HIDE_SEA_BLOCKADE` unset | The boat and grunt objects across Route 21 South, y=45 |
 | route19_blockade | `FLAG_KANTO_STORY_HIDE_SEA_BLOCKADE` unset | Route 19's boats at (7,12), (8,12), (16,12) and grunts at (9..12,12), (14,12), (15,12). They were already counted as ordinary objects; the rule only names them so the gate table reports Route 20 and Seafoam. |
 | silph_door_guard | `FLAG_KANTO_RESCUED_MR_FUJI` unset | The Saffron grunt at (33,31) stands in front of Silph Co.'s door; after the rescue he moves to (34,31) (`ditto_silph.inc`) |
@@ -175,14 +173,13 @@ Every blocker is an object in the map's `map.json` with a hide flag that already
 | 3 | Route 9 at (3,8), just east of the cut tree (2,8) | Camper, faces left | Thunder Badge | The tree is the only way east from Cerulean. It leads to Route 10, Rock Tunnel, Lavender and, by Route 8, Celadon. FireRed opens Rock Tunnel at the same point, with Cut from the S.S. Anne. One blocker covers Route 10's cut trees and Route 8's cut trees too: nothing reaches them before this point (see "Not needed" below). |
 | 4 | Route 12 row y=88: (8,88) and (9,88) on the pier | Two fishermen, face up | The Snorlax is gone (`FLAG_KANTO_HIDE_ROUTE_12_SNORLAX`, state `snorlax`) | With Surf the water either side of the sleeping Snorlax at (14,70) can be crossed, which opens Route 13, Fuchsia, Routes 14-18 and Route 19 at `surge` instead of `snorlax`. Row 88 is the narrowest line south of the Snorlax: only four tiles are open (pier x=8, 9; water x=20, 21). |
 | 5 | Route 12 row y=88: (20,88) and (21,88) on the water | Two boats with fishing nets (sign text), face up | Same as 4 | The other two tiles of the line. Uses the boat sprite, as the sea blockade does. |
-| 6 | Route 10 channel, row y=30: (19,30), (20,30), (21,30) | Three boats (sign text), face up | Soul Badge (`FLAG_BADGE_KANTO_5_GET`, state `koga`) | The 3-wide channel is the only way from Route 10's north half to the Power Plant side, and it also bypasses Rock Tunnel. FireRed needs Surf for it, which comes with the Soul Badge. |
+| 6 | (Removed 2026-12-29: the channel leads only to the Power Plant, so it skips nothing.) Route 10 channel, row y=30: (19,30), (20,30), (21,30) | Three boats (sign text), face up | Soul Badge (`FLAG_BADGE_KANTO_5_GET`, state `koga`) | The 3-wide channel is the only way from Route 10's north half to the Power Plant side, and it also bypasses Rock Tunnel. FireRed needs Surf for it, which comes with the Soul Badge. |
 | 7 | Vermilion City at (14,26), the one tile in front of the gym door | Gym guide, faces up | The S.S. Anne's captain helped (`FLAG_KANTO_GOT_HM01`, state `surge`) | The tree at (19,24) can be cut on arrival (and the inlet crossed by Surf), so the gym was open before the ship. Sasha decided it waits (design.md). Standing on the door's only approach closes tree and Surf alike. The flag already exists (set when the captain gives his reward). Text: the gym is closed while LT. SURGE is aboard the S.S. ANNE. |
 
 Texts (all two or three short pages, in the style of the Viridian gardener):
 
 - Route 2 and Route 9: "The way to DIGLETT'S CAVE (ROCK TUNNEL) is closed right now. Come back once you've beaten LT. SURGE." The wording names Lt. Surge so the player knows what to do; the real condition is the Thunder Badge.
 - Route 12: the fishermen say a huge Pokémon is asleep up the road and they've strung nets so nobody wakes it; the boats say nets are strung across the water.
-- Route 10: "A boat is moored here. The current ahead is far too strong to cross for now."
 
 ### Not needed (the checker shows nothing reaches them early once the six above stand)
 

@@ -1,13 +1,13 @@
 @ Project Ditto: Power Plant statics, hand-scripted from FireRed (kanto_scripting.md, area 7).
 @ Levels follow the brief: the two ELECTRODE at the top of this area's wild band (kanto_levels.py, stage
-@ "blaine": 47-50) instead of FireRed's 34; ZAPDOS, a legendary, at the band's top + 5 (FireRed's 50 is not
-@ higher than the band). Like FireRed they are gone once beaten, caught or run from, and stay if the player
+@ "blaine": 47-50) instead of FireRed's 34; ZAPDOS at FireRed's own 50 (Sasha, 2026-12-29: the plant opens
+@ with the Thunder Badge, when a team is about Lv 50). Like FireRed they are gone once beaten, caught or run from, and stay if the player
 @ whites out (the hide flag is set only after the battle).
 
 PowerPlant_EventScript_Zapdos::
 	lock
 	faceplayer
-	seteventmon SPECIES_ZAPDOS, 55
+	seteventmon SPECIES_ZAPDOS, 50
 	waitse
 	playmoncry SPECIES_ZAPDOS, CRY_MODE_ENCOUNTER
 	message PowerPlant_Text_Gyaoo

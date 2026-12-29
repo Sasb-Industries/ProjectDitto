@@ -56,7 +56,9 @@ Sasha's usage was running out, so the running work was closed out. How to go on:
 
 16. **Sasha's SD card has the build of `45f1e0388`** (2026-12-26, everything up to and including IV training), with the save kept: play time 12:44, five Hoenn badges, on Route 21 heading for Pallet. The save was continued and saved again on this build in the emulator first. The old game, save and save states are in `~/Documents/Project Ditto save backups/2026-12-26 before update`. Not yet started on the handheld itself.
 
-17. **TMs in shops show the move's name, power and accuracy** (Sasha, 2026-12-29), on `kanto-first-visit`. Test `kpla_tm_panel`; the shop tests pass, the full suite was not re-run. Not merged into `main`, not on Sasha's SD card. Sasha's newest playtest notes are questions 100 to 109 in [questions.md](questions.md): build none of them before Sasha answers. Sasha's save on 2026-12-29: 20:32, Celadon City, three Kanto badges.
+17. **TMs in shops show the move's name, power and accuracy** (Sasha, 2026-12-29), on `kanto-first-visit`. Test `kpla_tm_panel`; the shop tests pass, the full suite was not re-run. Not merged into `main`, not on Sasha's SD card. Sasha's playtest notes of that day are answered in [questions.md](questions.md) (100 to 109). Sasha's save on 2026-12-29: 20:32, Celadon City, three Kanto badges.
+
+18. **Border pop-in, Zapdos and Kanto's day and night** (Sasha, 2026-12-29), on `kanto-first-visit`: trees and people just over a border no longer pop in (`gen_border_objects.py`); Route 10's boats are gone and Zapdos is Lv 50; 24 Kanto maps have day and night tables ([kanto_wild.md](kanto_wild.md)). Saves carry over. Not merged into `main`, on Sasha's SD card since 2026-12-29. All 633 in-game tests pass; the player's build loads Sasha's real save.
 
 ## Where we are
 

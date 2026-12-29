@@ -613,11 +613,6 @@ ROADBLOCKS = [
       "(20,88), (21,88), until the Snorlax is gone (added 2026-12-20; hide flag FLAG_KANTO_HIDE_ROUTE_12_SNORLAX).",
       "Route12 map.json objects, scripts Route12_EventScript_PierGuard / _NetBoat",
       lambda s: not s.flag("FLAG_KANTO_HIDE_ROUTE_12_SNORLAX"), targets=["Route13", "FuchsiaCity"]),
-    R("route10_channel_boats",
-      "Route 10's water channel (x = 19-21) to the Power Plant: three boats at (19..21,30) until the Soul Badge (added 2026-12-20; "
-      "hide flag FLAG_BADGE_KANTO_5_GET).",
-      "Route10 map.json objects, script Route10_EventScript_ChannelBoat",
-      lambda s: not s.flag("FLAG_BADGE_KANTO_5_GET"), targets=["PowerPlant"]),
     R("vermilion_gym_guard",
       "Vermilion City: a guard stands at (14,26), the only tile in front of the gym door, until the S.S. Anne's captain has been "
       "helped (added 2026-12-20; hide flag FLAG_KANTO_GOT_HM01). Closes the cut tree and the Surf inlet alike.",
@@ -1644,8 +1639,8 @@ def self_check(world):
     check("Route 12 pier: with the Snorlax gone, Route 13 and Route 17 open",
           world.by_name["Route13"].id in g3.maps_reached() and world.by_name["Route17"].id in g3.maps_reached())
     pp = world.by_name["PowerPlant"].id
-    check("closed bypass: the Power Plant is not reached by Surf before the Soul Badge, but is at koga",
-          pp not in g3.maps_reached() and pp in run_state(world, "koga").maps_reached())
+    check("the Power Plant opens with Route 9 (Sasha, 2026-12-29): not at misty_bill, but at surge",
+          pp not in run_state(world, "misty_bill").maps_reached() and pp in run_state(world, "surge").maps_reached())
     ok &= self_check_ship(world, check)
     ok &= self_check_sevii(world, check)
     ok &= self_check_scripted(world, check)
