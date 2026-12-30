@@ -78,7 +78,7 @@ The HM rules in design.md apply to all of these.
 | Cut, Rock Smash, Surf | Hoenn, as in Emerald | Rock Smash: Route 111 north of Mauville. Surf: the Hoenn–Kanto link |
 | Flash | Kanto | Rock Tunnel |
 | Fly | Kanto, FireRed's spot; Vermilion badge | — |
-| Strength | Kanto | To be designed |
+| Strength | Kanto, Fuchsia: the Warden, for his Gold Teeth, which are the Secret House's prize; Koga's badge | Not a gate on the first visit |
 | Waterfall | Reward at the end of the Sevii 1–3 quest | Tohjo Falls |
 | Headbutt | Johto | Not a gate |
 | Whirlpool (HM09) | Johto | Whirl Islands |

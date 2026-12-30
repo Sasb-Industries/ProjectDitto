@@ -1,6 +1,6 @@
 # Project Ditto — status and roadmap
 
-Last updated: 2026-12-29.
+Last updated: 2026-12-30.
 
 This is the first file to read in a new session. It says where the project stands, what is in flight, and what to do next. Keep it current: update it in the same commit as any work that changes what is true here. Nothing important should live only in a chat.
 
@@ -59,6 +59,8 @@ Sasha's usage was running out, so the running work was closed out. How to go on:
 17. **TMs in shops show the move's name, power and accuracy** (Sasha, 2026-12-29), on `kanto-first-visit`. Test `kpla_tm_panel`; the shop tests pass, and the full suite of 2026-12-29 (633 of 633). Merged into `main` and on Sasha's SD card since 2026-12-29. Sasha's playtest notes of that day are answered in [questions.md](questions.md) (100 to 109). Sasha's save on 2026-12-29: 20:32, Celadon City, three Kanto badges.
 
 18. **Border pop-in, Zapdos and Kanto's day and night** (Sasha, 2026-12-29), on `kanto-first-visit`: trees and people just over a border no longer pop in (`gen_border_objects.py`); Route 10's boats are gone and Zapdos is Lv 50; 24 Kanto maps have day and night tables ([kanto_wild.md](kanto_wild.md)). Saves carry over. Merged into `main` on 2026-12-29, on Sasha's SD card since 2026-12-29. All 633 in-game tests pass; the player's build loads Sasha's real save.
+
+19. **The Gold Teeth quest** (Sasha, 2026-12-30), on `kanto-first-visit`: the Secret House's prize is the Warden's teeth and he gives Strength for them (design.md, "Strength and the Secret House"). Tests `kpla_gold_teeth*`. The 20 related tests pass; the full suite has not been run on it. Saves carry over, whatever was already picked up. Not merged into `main`, not on Sasha's SD card. Next, being workshopped with Sasha: a better reward than a second Exp. Share from Oak's aide on Route 15 (50 species).
 
 ## Where we are
 

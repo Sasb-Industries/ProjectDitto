@@ -12,6 +12,7 @@ test(function()
     newgame()
     giveitem(C.ITEM_HM01)
     expect(hmcount(C.ITEM_HM01) == 1, "the bag reader sees HM01 once (" .. hmcount(C.ITEM_HM01) .. ")")
+    giveitem(C.ITEM_GOLD_TEETH) -- the warden's price; the quest itself is kpla_gold_teeth
     for _, g in ipairs(GIVERS) do
         local name, outside, dx, dy, inside, sprite, hm = table.unpack(g)
         expect(enterdoor(outside, dx, dy, inside), name .. ": entered through the door (" .. where() .. ")")

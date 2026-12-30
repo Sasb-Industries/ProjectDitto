@@ -1,12 +1,13 @@
+@ Project Ditto: the GOLD TEETH lay here in FireRed; now they are the SECRET HOUSE's prize (Sasha, 2026-12-30).
+SafariZone_West_EventScript_ItemGoldTeeth::
+	finditem ITEM_PP_UP, 3
+	end
+
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)
 @ FireRed's events for SafariZone_West, translated by tools/ditto/import_frlg_events.py.
 
 SafariZone_West_MapScripts::
 	.byte 0
-
-SafariZone_West_EventScript_ItemGoldTeeth::
-	finditem ITEM_GOLD_TEETH
-	end
 
 SafariZone_West_EventScript_ItemTM32::
 	finditem ITEM_TM32

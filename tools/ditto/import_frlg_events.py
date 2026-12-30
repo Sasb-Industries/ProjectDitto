@@ -124,6 +124,8 @@ HAND_OVERRIDES = {
     "PalletTown_PlayersHouse_1F": {"PalletTown_PlayersHouse_1F_EventScript_Mom": {"graphics_id": "OBJ_EVENT_GFX_KANTO_WOMAN_1"}},
     # The Deoxys puzzle uses Emerald's triangle: its palettes are what the puzzle code changes.
     "Kanto_BirthIsland_Exterior": {"BirthIsland_Exterior_EventScript_Triangle": {"graphics_id": "OBJ_EVENT_GFX_DEOXYS_TRIANGLE"}},
+    # The ball that held the GOLD TEETH holds PP UPs (they are the Secret House's prize): keep its old flag.
+    "SafariZone_West": {"SafariZone_West_EventScript_ItemGoldTeeth": {"keep_flag": False, "flag": "FLAG_KANTO_ITEM_SAFARI_ZONE_WEST_GOLD_TEETH"}},
     # Navel Rock: RAIKOU and ENTEI wait where FireRed's ticket-only HO-OH and LUGIA do (design.md). "x", "y",
     # "flag" and "local_id" replace FireRed's too; their scripts add them when the player comes near.
     "NavelRock_Summit": {"0x0": {"label": "NavelRock_Summit_EventScript_Raikou", "graphics_id": "OBJ_EVENT_GFX_KANTO_RAIKOU",

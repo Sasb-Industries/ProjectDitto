@@ -156,6 +156,7 @@ One Game Boy Advance game on the Emerald engine covering Hoenn, Kanto, the Sevii
 | Objects across a border | A tree or person just over a map border is seen before crossing it, at FireRed's nine places in Kanto and Sevii and for the people we placed beside those trees (Sasha, 2026-12-29). |
 | Doors in Kanto and Johto | No opening animation; left as they are (Sasha, 2026-12-29). |
 | TMs in shops | The details panel shows the move's name, power and accuracy instead of a description, in every shop (Sasha, 2026-12-29, asked for Celadon; the shops share one screen). |
+| Strength and the Secret House | One quest: the Warden cannot be understood without his Gold Teeth; the Secret House's "fabulous prize" is those teeth; he gives Strength for them. A neighbour hints at it without naming the errand. 3 PP Ups lie where the teeth lay in FireRed (Sasha, 2026-12-30). |
 | TMs sold in Lilycove | Most of its 20 move to Kanto and Johto shops, because Lilycove opens so late; still one shop per TM. (decided 2026-12-22) |
 | Emerald and Crystal Legacy | Take everything the lead recommended: fuller boss teams with held items in Johto and late Hoenn, better weak moves, better level-up moves (question 80 too), stronger weak Pokémon, ten earlier evolutions, small extras. Left for after 1.0: Wally as the true rival, leader rematches with prizes, prize Pokémon. Credit TheSmithPlays, cRz-Shadows and team. Details in [legacy_study.md](legacy_study.md) and [legacy_build.md](legacy_build.md). (decided 2026-12-22) The lead's small choices, open to change: the BLACK BELT is also sold in Celadon's Department Store; an EVERSTONE always passes the nature on, whichever parent holds it; STENCH may make a foe flinch; TRIPLE KICK's three hits are 20, 40 and 60; Drake has a Dragonite, Morty only Ghosts and Whitney no Granbull, so their own words stay true. |
 | Legacy's wild Pokémon | Take 26 spawn changes for Hoenn and Johto, among them Mawile and Meditite on the first Hoenn visit and less Rattata and Zubat in Johto. List in [legacy_spawns.md](legacy_spawns.md). (decided 2026-12-23) |
@@ -216,7 +217,7 @@ Items marked "Resolved" were decided on 2026-12-19 and keep their numbers so old
 1. **Gyms and leagues.** Resolved; see Decided. Still open: tuning the level curve by play.
 2. **Region links.** Resolved; see Decided.
 3. **Sevii Islands.** Resolved; see Decided.
-4. **Story.** The through-line is decided in outline (route.md). Still open: the scenes and dialogue, and the story gate for Strength.
+4. **Story.** The through-line is decided in outline (route.md). Still open: the scenes and dialogue.
 5. **Starters and mythicals.** Resolved; see route.md.
 6. **Legendaries and former version exclusives.** Legendaries resolved; see route.md. Still open: where former version exclusives live, and which hidden Dig areas we add.
 7. ~~**Link features.**~~ Decided 2026-12-22: battles and trading over the cable.
