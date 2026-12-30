@@ -3918,6 +3918,9 @@ u32 GetBoxMonData3(struct BoxPokemon *boxMon, s32 field, u8 *data)
         else
             retVal = substruct3->pokeball;
         break;
+    case MON_DATA_AIDE_DITTO:
+        retVal = substruct0->aideDitto;
+        break;
     case MON_DATA_OT_GENDER:
         retVal = substruct3->otGender;
         break;
@@ -4331,6 +4334,9 @@ void SetBoxMonData(struct BoxPokemon *boxMon, s32 field, const void *dataArg)
         }
         break;
     }
+    case MON_DATA_AIDE_DITTO:
+        SET8(substruct0->aideDitto);
+        break;
     case MON_DATA_OT_GENDER:
         SET8(substruct3->otGender);
         break;

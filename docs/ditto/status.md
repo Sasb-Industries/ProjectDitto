@@ -60,7 +60,9 @@ Sasha's usage was running out, so the running work was closed out. How to go on:
 
 18. **Border pop-in, Zapdos and Kanto's day and night** (Sasha, 2026-12-29), on `kanto-first-visit`: trees and people just over a border no longer pop in (`gen_border_objects.py`); Route 10's boats are gone and Zapdos is Lv 50; 24 Kanto maps have day and night tables ([kanto_wild.md](kanto_wild.md)). Saves carry over. Merged into `main` on 2026-12-29, on Sasha's SD card since 2026-12-29. All 633 in-game tests pass; the player's build loads Sasha's real save.
 
-19. **The Gold Teeth quest** (Sasha, 2026-12-30), on `kanto-first-visit`: the Secret House's prize is the Warden's teeth and he gives Strength for them (design.md, "Strength and the Secret House"). Tests `kpla_gold_teeth*`. The 20 related tests pass; the full suite has not been run on it. Saves carry over, whatever was already picked up. Not merged into `main`, not on Sasha's SD card. Next, being workshopped with Sasha: a better reward than a second Exp. Share from Oak's aide on Route 15 (50 species).
+19. **The Gold Teeth quest** (Sasha, 2026-12-30), on `kanto-first-visit`: the Secret House's prize is the Warden's teeth and he gives Strength for them (design.md, "Strength and the Secret House"). Tests `kpla_gold_teeth*`. The 20 related tests pass; the full suite has not been run on it. Saves carry over, whatever was already picked up. Not merged into `main`, not on Sasha's SD card.
+
+20. **The aide's Ditto** (Sasha, 2026-12-30), on `kanto-first-visit`: an EGG from Oak's aide on Route 15 and its breeding rules (design.md, "The aide's Ditto"; `src/daycare.c`). Test `kpla_aide_ditto`; the related tests pass, the full suite has not been run on it. Saves carry over: `check_save_layout.py` reports `PokemonSubstruct0.filler`, because the DITTO's mark (`aideDitto`) is one bit of it, always 0 until now. A save that already had his Exp. Share still gets the EGG. Not merged into `main`, not on Sasha's SD card.
 
 ## Where we are
 

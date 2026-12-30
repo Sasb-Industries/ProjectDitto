@@ -23,6 +23,8 @@ void RejectEggFromDayCare(void);
 void CreateEgg(struct Pokemon *mon, u16 species, bool8 setHotSpringsLocation);
 void GiveEggFromDaycare(void);
 void GiveOddEgg(void); // Project Ditto: Crystal's Day-Care man's ODD EGG
+void GiveAideDittoEgg(void); // Project Ditto: PROF. OAK's aide on Route 15
+u16 IsAideDittoInParty(void);
 bool8 ShouldEggHatch(void);
 u16 GetSelectedMonNicknameAndSpecies(void);
 void GetDaycareMonNicknames(void);

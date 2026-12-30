@@ -640,3 +640,5 @@ gSpecials::
 	def_special DittoMasterTakePupil
 	def_special DittoMasterStartBout, waitstate=1
 	def_special DittoMasterPerfectStat
+	def_special GiveAideDittoEgg @ Project Ditto: PROF. OAK's aide on Route 15
+	def_special IsAideDittoInParty
