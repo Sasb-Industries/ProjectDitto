@@ -33,7 +33,7 @@ open -a mGBA pokeemerald_modern.gba  # play it
 - After changing a tileset or graphics file, if the result looks stale, run `make tidymodern` and rebuild.
 - "It builds" is the minimum bar for every change. For anything visible, also load the ROM in mGBA and look.
 - In-game tests play the built ROM in a headless emulator: `python3 tools/ditto/test/run.py`; `-j 4` runs four at a time, each on its own ROM copy (chained playthroughs stay in order; `--out` must be a folder directly under `build/`) (setup and helpers in [tools/ditto/test/README.md](tools/ditto/test/README.md)). Run them after changing a gate, link, field move or placeholder, add a test for anything new on the story route, and look at the screenshots they save in `build/ditto-test/`.
-- Match testing to the change (Sasha, 2026-12-30): for a small one, run only the tests that touch it (`run.py <words>`). Run the full suite only before a merge into `main`, before a build for Sasha's SD card, or after an engine or save change.
+- Match testing to the change (Sasha, 2026-12-30): run only the tests that touch it (`run.py <words>`), and keep it quick. Never run the full suite per change, engine and save changes included: run it once for a batch of changes, before a merge into `main` or a build for Sasha's SD card.
 - `DITTO_TEST_HOOKS` in `include/config.h` compiles in the hooks those tests drive. `make release` leaves them out.
 
 ## Hard rules
