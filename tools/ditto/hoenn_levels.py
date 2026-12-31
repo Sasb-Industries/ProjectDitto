@@ -29,6 +29,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import check_hoenn_reach as H  # noqa: E402
+import editor_overrides  # noqa: E402
 import import_frlg_trainers as T  # noqa: E402
 import import_frlg_wild as W  # noqa: E402
 import kanto_levels  # noqa: E402
@@ -631,6 +632,7 @@ def main():
     snapshot = json.loads(SNAPSHOT.read_text()) if SNAPSHOT.exists() else {"parties": {}, "wild": {}}
     dex = T.Dex()
 
+    editor_overrides.restore_trainers("hoenn")   # computed from the originals, put back below
     text = PARTIES.read_text()
     current = {m[2]: [parse_mon(x) for x in MON_RE.findall(m[3])] for m in PARTY_RE.finditer(text)}
     plan, tops, late = plan_parties(dex, snapshot, current)
@@ -662,6 +664,7 @@ def main():
     PARTIES.write_text(new_parties)
     WILD.write_text(wild_text(wild_raw, old_data, data))
     TRAINERS_H.write_text(team_macros(TRAINERS_H.read_text()))
+    editor_overrides.apply_trainers("hoenn")
     TOWER.write_text(steven(TOWER.read_text()))
     SNAPSHOT.write_text(json.dumps(snapshot, indent=1, sort_keys=True) + "\n")
 

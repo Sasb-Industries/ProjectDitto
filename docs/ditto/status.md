@@ -64,6 +64,8 @@ Sasha's usage was running out, so the running work was closed out. How to go on:
 
 20. **The aide's Ditto** (Sasha, 2026-12-30), on `kanto-first-visit`: an EGG from Oak's aide on Route 15 and its breeding rules (design.md, "The aide's Ditto"; `src/daycare.c`). Test `kpla_aide_ditto`; the related tests pass, the full suite has not been run on it. Saves carry over: `check_save_layout.py` reports `PokemonSubstruct0.filler`, because the DITTO's mark (`aideDitto`) is one bit of it, always 0 until now. A save that already had his Exp. Share still gets the EGG. Not merged into `main`, not on Sasha's SD card.
 
+21. **Decomp Studio** (Sasha, 2026-12-30): a general editor for trainers, teams and dialogue in its own repository, `../decomp-studio` (private on GitHub: Sasb-Industries/decomp-studio). This repo's side is on branch `trainer-editor` (from `kanto-first-visit`): `decomp-studio.json`, `tools/ditto/editor_overrides.py` and one call in each of five tools, so edits to generated data survive them. Its checks pass on this game, plain pokeemerald and plain pokefirered; no game data was changed. Not merged. What comes next for it is in its own `docs/plan.md`.
+
 ## Where we are
 
 The whole story can be played from Littleroot to Red: Hoenn to the storm, Kanto, Sevii, Johto, back through Kanto to Indigo, the end of Hoenn's story and its league, then Mt. Silver. All 386 Pokémon can be obtained (`check_dex.py`, 2026-12-22). How each part came about is in [history.md](history.md).

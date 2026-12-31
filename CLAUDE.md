@@ -92,6 +92,12 @@ Our own tooling goes in `tools/ditto/` and is written in Python (needs Pillow).
 - `import_crystal.py <pokecrystal checkout>` imports Johto. See below.
 - `convert_crystal_music.py <pokecrystal checkout>` converts Crystal's 102 songs to GBA songs (`MUS_GSC_*`, in `sound/songs/gsc/`) in their original Game Boy sound, and writes `crystal_music_map.json`. Run it before `import_crystal.py`, which reads that file.
 
+Humans edit trainers, teams and dialogue in Decomp Studio, a general editor in its own repository (`../decomp-studio`, see its README); this game's settings for it are `decomp-studio.json`. Keep anything specific to this game there, never in the editor. Its edits to generated data (Kanto's, Johto's and late Hoenn's trainers, and text inside the `ditto:` blocks) are kept in `tools/ditto/editor_overrides.json`; `hoenn_levels.py` and the four trainer and event importers put them back at the end of each run and print their names.
+
+- An edited trainer is kept whole: a later change to its team or levels in a tool's tables does not reach it. `python3 tools/ditto/editor_overrides.py` lists the edits. Do not drop one without asking; the editor's "Back to original" removes it.
+- Commit `editor_overrides.json` with the game files it belongs to. `--check` says whether every edit is in place.
+- A new tool that writes trainers or scripts must call `apply_trainers` / `apply_texts` too. After changing one of those tools' output format, run `python3 ../decomp-studio/tests/test_studio.py . --then "python3 tools/ditto/<tool>.py <checkout>"`; it works on a throwaway copy.
+
 `tools/ditto/test/` holds the in-game tests.
 
 - `check_dex.py` lists where each of the 386 species can be obtained (`--missing`, `--species NAME`, `--self-check`). It follows warps and connections only and ignores gates, badges and flags. Re-run it after merging content: `python3 tools/ditto/check_dex.py --markdown > docs/ditto/dex_coverage.md`.

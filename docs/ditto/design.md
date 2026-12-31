@@ -110,7 +110,7 @@ One Game Boy Advance game on the Emerald engine covering Hoenn, Kanto, the Sevii
 | Johto trades and gift Pokémon | Every gift Pokémon and the four in-game trades are built now (decided 2026-12-20). |
 | Rocket base, postgame, Fast Ship | The Mahogany base's traps and cameras are ported. The postgame (Mt. Silver, Red, Battle Tower) gets its own plan after the Hoenn return. The Fast Ship stays shut for now; its fate is decided then (decided 2026-12-20). |
 | Kanto rival's name | Chosen by the player, as in FireRed (decided 2026-12-19). Saved; defaults to BLUE. Text uses `{KANTO_RIVAL}`; the naming screen opens from Oak's lab on arrival in Kanto. |
-| Map tooling | Porymap for humans, plus our own Python toolkit in `tools/ditto/` that AI agents drive. No custom map editor. |
+| Map tooling | Porymap for humans, plus our own Python toolkit in `tools/ditto/` that AI agents drive. No custom map editor. Trainers, teams and dialogue are edited in Decomp Studio, a general editor for any pokeemerald or pokefirered project, in its own repository and with nothing about this game in it (Sasha, 2026-12-30). |
 | Repo | Public. Started from a snapshot of pokeemerald without its history; we do not merge upstream updates. No ROM files committed. |
 | Workflow | No enforced process. Hand coding, Claude Code and hand editing are all fine. |
 | Former Ruby and Sapphire exclusives | Surskit, Lunatone, Meditite, Roselia and Zangoose live in ordinary wild spots in Hoenn. (decided 2026-12-21) |

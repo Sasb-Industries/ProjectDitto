@@ -85,6 +85,7 @@ from collections import Counter, OrderedDict, defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import editor_overrides  # noqa: E402
 import import_frlg_trainers as kt  # noqa: E402  (Dex, evolve, update_moves and the evolution rules)
 import johto_levels  # noqa: E402
 import johto_trainer_teams  # noqa: E402
@@ -883,6 +884,7 @@ def main():
     cr, dex, order, info, parties, used_classes, skipped, stats = build(args[0])
     ids, last, new_classes = write_all(cr, dex, order, info, parties, used_classes)
     ensure_hooks()
+    editor_overrides.apply_trainers("johto")
     first = next(iter(ids.values()))
     print(f"trainers: {len(order)} Johto ({first}-{last - 1}); {MAX_ID - last} ids left")
     mapped = {class_info(cr, g)[0] for g in used_classes}

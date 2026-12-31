@@ -86,6 +86,7 @@ from collections import Counter, OrderedDict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import editor_overrides  # noqa: E402
 import import_frlg  # noqa: E402  (map selection and names)
 from frlg_gfx_map import gfx as fr_gfx, movement as fr_movement  # noqa: E402
 
@@ -1006,7 +1007,7 @@ class Importer:
                     parts.append("\n".join(head + [f"{label}::"] + body))
             text = outside.rstrip("\n")
             text = (text + "\n\n" if text else "") + f"{BEGIN}\n" + "\n\n".join(parts) + f"\n{END}\n"
-            path.write_text(text)
+            path.write_text(editor_overrides.apply_texts(text))
         if by_owner:
             raise SystemExit(f"labels with no map to hold them: {sorted(by_owner)[:5]}")
         self.flags.write()
