@@ -56,6 +56,7 @@ GoldenrodDeptStore2F_Items_Goldenrod2F2:
 	.2byte ITEM_POKE_BALL
 	.2byte ITEM_ESCAPE_ROPE
 	.2byte ITEM_MAX_REPEL
+	.2byte ITEM_ULTRA_REPEL
 	.2byte ITEM_SUPER_REPEL
 	.2byte ITEM_POKE_DOLL
 	pokemartlistend

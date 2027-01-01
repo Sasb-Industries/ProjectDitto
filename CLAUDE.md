@@ -61,6 +61,7 @@ The build prints memory usage. `SaveBlock1` is 92% used (about 14600 of 15872 by
 - Key items: `ITEM_SQUIRT_BOTTLE`, `ITEM_SECRET_POTION`, `ITEM_CLEAR_BELL`, `ITEM_SILVER_WING`, `ITEM_RAINBOW_WING`, `ITEM_GS_BALL`, `ITEM_MYSTERY_EGG`, `ITEM_RED_SCALE`, `ITEM_LOST_ITEM`, `ITEM_MACHINE_PART`, `ITEM_BLUE_CARD`, `ITEM_PASS`. No use function; scripts check them with `checkitem`. The Pokégear and its cards do not exist.
 - Apricorns: `ITEM_RED_APRICORN` … `ITEM_PINK_APRICORN` (Items pocket; shown as BLU, YLW, GRN, WHT, BLK, PNK APRICORN).
 - Balls: Emerald's 12 are ids 1–12 and the Pokémon data holds a 4-bit ball id, so Kurt's seven (`ITEM_LEVEL_BALL`, `_LURE_`, `_MOON_`, `_FRIEND_`, `_FAST_`, `_HEAVY_`, `ITEM_LOVE_BALL`) are items outside that range, with their own look (`tools/ditto/make_kurt_balls.py`) and the nearest Emerald ball's opening particles. The ball a Pokémon was caught in is kept in 3 spare bits (`kurtBall`, `PokemonSubstruct0`); `MON_DATA_POKEBALL` reads and writes the real item id as a u16 (Friend Ball sets friendship 200). Use `IS_BALL_ITEM`, never `<= LAST_BALL`. Rules and code: `src/ditto_balls.c`.
+- `ITEM_ULTRA_REPEL` (500 steps) is the last item id. `holdEffectParam` in `struct Item` is 16 bits for it, placed last so the struct stays 44 bytes. `import_frlg_events.py` stocks it beside MAX REPEL. Test `kqol_ultra_repel`.
 - Tests: `kitm_*.lua`, helper `helpers/kitm.lua`. Test hook commands (`include/overworld.h`): clock 10–12, wall map 13, wild battle 14, read mon 15, set level 16, read moves 17.
 
 ## Where things are

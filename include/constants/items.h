@@ -461,6 +461,8 @@ enum {
 
     ITEM_STAR_CHART, // Jirachi's seven wishes
 
+    ITEM_ULTRA_REPEL, // 500 steps
+
     ITEMS_COUNT
 };
 

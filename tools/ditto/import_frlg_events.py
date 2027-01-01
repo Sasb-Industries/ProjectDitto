@@ -727,6 +727,8 @@ class Importer:
             (items if v in self.items else dropped).append(v)
         for d in dropped:
             self.dropped_items[d] += 1
+        if "ITEM_MAX_REPEL" in items:  # this game's ULTRA REPEL is sold wherever MAX REPEL is
+            items.insert(items.index("ITEM_MAX_REPEL") + 1, "ITEM_ULTRA_REPEL")
         lines = ["\tlock", "\tfaceplayer", "\tmessage gText_HowMayIServeYou", "\twaitmessage",
                  f"\tpokemart {items_label}", "\tmsgbox gText_PleaseComeAgain, MSGBOX_DEFAULT", "\trelease", "\tend"]
         if dropped:

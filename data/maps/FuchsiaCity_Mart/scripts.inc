@@ -18,6 +18,7 @@ FuchsiaCity_Mart_DittoItems:
 	.2byte ITEM_FULL_HEAL
 	.2byte ITEM_ESCAPE_ROPE
 	.2byte ITEM_MAX_REPEL
+	.2byte ITEM_ULTRA_REPEL
 	.2byte ITEM_TM32
 	.2byte ITEM_TM20
 	.2byte ITEM_TM63

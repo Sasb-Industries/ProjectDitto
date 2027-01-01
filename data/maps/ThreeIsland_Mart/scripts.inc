@@ -34,6 +34,7 @@ ThreeIsland_Mart_Items:
 	.2byte ITEM_FULL_HEAL
 	.2byte ITEM_ESCAPE_ROPE
 	.2byte ITEM_MAX_REPEL
+	.2byte ITEM_ULTRA_REPEL
 	pokemartlistend
 
 ThreeIsland_Mart_Text_TrueThatCeldadonDeptStoreBigger:

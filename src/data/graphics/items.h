@@ -173,6 +173,8 @@ const u32 gItemIconPalette_FluffyTail[] = INCGFX_U32("graphics/items/icon_palett
 const u32 gItemIcon_Repel[] = INCGFX_U32("graphics/items/icons/repel.png", ".4bpp.lz");
 const u32 gItemIconPalette_SuperRepel[] = INCGFX_U32("graphics/items/icon_palettes/super_repel.pal", ".gbapal.lz");
 const u32 gItemIconPalette_MaxRepel[] = INCGFX_U32("graphics/items/icon_palettes/max_repel.pal", ".gbapal.lz");
+const u32 gItemIcon_UltraRepel[] = INCGFX_U32("graphics/items/icons/ultra_repel.png", ".4bpp.lz");
+const u32 gItemIconPalette_UltraRepel[] = INCGFX_U32("graphics/items/icon_palettes/ultra_repel.pal", ".gbapal.lz");
 
 const u32 gItemIcon_EscapeRope[] = INCGFX_U32("graphics/items/icons/escape_rope.png", ".4bpp.lz");
 

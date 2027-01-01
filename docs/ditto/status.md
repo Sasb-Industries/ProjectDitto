@@ -1,6 +1,6 @@
 # Project Ditto — status and roadmap
 
-Last updated: 2026-12-30.
+Last updated: 2027-01-01.
 
 This is the first file to read in a new session. It says where the project stands, what is in flight, and what to do next. Keep it current: update it in the same commit as any work that changes what is true here. Nothing important should live only in a chat.
 
@@ -65,6 +65,8 @@ Sasha's usage was running out, so the running work was closed out. How to go on:
 20. **The aide's Ditto** (Sasha, 2026-12-30), on `kanto-first-visit`: an EGG from Oak's aide on Route 15 and its breeding rules (design.md, "The aide's Ditto"; `src/daycare.c`). Test `kpla_aide_ditto`; the related tests pass, the full suite has not been run on it. Saves carry over: `check_save_layout.py` reports `PokemonSubstruct0.filler`, because the DITTO's mark (`aideDitto`) is one bit of it, always 0 until now. A save that already had his Exp. Share still gets the EGG. Not merged into `main`, not on Sasha's SD card.
 
 21. **Decomp Studio** (Sasha, 2026-12-30): a general editor for trainers, teams and dialogue in its own repository, `../decomp-studio` (private on GitHub: Sasb-Industries/decomp-studio). This repo's side is on branch `trainer-editor` (from `kanto-first-visit`): `decomp-studio.json`, `tools/ditto/editor_overrides.py` and one call in each of five tools, so edits to generated data survive them. Its checks pass on this game, plain pokeemerald and plain pokefirered; no game data was changed. Not merged. What comes next for it is in its own `docs/plan.md`.
+
+22. **Cheap Repels and the ULTRA REPEL** (Sasha, 2027-01-01), on `trainer-editor`: see design.md, "Repels". The icon is drawn by `tools/ditto/make_ultra_repel.py`. Test `kqol_ultra_repel`; the shop and bag tests pass, the full suite has not been run on it. Saves carry over; the link fingerprint changes. Not merged, not on Sasha's SD card.
 
 ## Where we are
 

@@ -13,7 +13,6 @@ struct Item
     u16 itemId;
     u16 price;
     u8 holdEffect;
-    u8 holdEffectParam;
     const u8 *description;
     u8 importance;
     bool8 registrability; // unused
@@ -23,6 +22,7 @@ struct Item
     u8 battleUsage;
     ItemUseFunc battleUseFunc;
     u8 secondaryId;
+    u16 holdEffectParam; // Project Ditto: 16 bits, for ULTRA REPEL's 500 steps; here it fills padding
 };
 
 struct BagPocket
@@ -66,7 +66,7 @@ bool8 RemovePyramidBagItem(u16 itemId, u16 count);
 const u8 *GetItemName(u16 itemId);
 u16 GetItemPrice(u16 itemId);
 u8 GetItemHoldEffect(u16 itemId);
-u8 GetItemHoldEffectParam(u16 itemId);
+u16 GetItemHoldEffectParam(u16 itemId);
 const u8 *GetItemDescription(u16 itemId);
 u8 GetItemImportance(u16 itemId);
 u8 GetItemPocket(u16 itemId);
