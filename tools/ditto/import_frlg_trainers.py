@@ -82,6 +82,7 @@ from pathlib import Path
 from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import editor_overrides  # noqa: E402
 import import_frlg  # noqa: E402
 import kanto_levels  # noqa: E402
 import kanto_trainer_teams  # noqa: E402
@@ -870,6 +871,7 @@ def main():
     fr, dex, order, mainland, sevii, info, ourid, classes, pics, parties = build(frlg)
     last_id, new_classes, pic_list, pic_base, class_base = write_all(frlg, fr, dex, order, mainland, sevii, info, ourid, classes, pics, parties)
     ensure_hooks(last_id)
+    editor_overrides.apply_trainers("kanto")
     kanto_end = FIRST_ID + len(mainland)
     kanto_end += sum(1 for i in SKIP_IDS if i < kanto_end)
     print(f"trainers: {len(mainland)} Kanto ({FIRST_ID}-{kanto_end - 1}), "

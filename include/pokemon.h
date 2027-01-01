@@ -94,6 +94,7 @@ enum {
     MON_DATA_SPEED2,
     MON_DATA_SPATK2,
     MON_DATA_SPDEF2,
+    MON_DATA_AIDE_DITTO, // Project Ditto
 };
 
 struct PokemonSubstruct0
@@ -105,7 +106,8 @@ struct PokemonSubstruct0
     u8 friendship;
     // Project Ditto: was `u16 filler`, which the game never wrote (ZeroBoxMonData leaves it 0).
     u16 kurtBall:3; // 0: the ball in substruct 3; 1-7: ITEM_LEVEL_BALL..ITEM_LOVE_BALL
-    u16 filler:13;
+    u16 aideDitto:1; // the DITTO from PROF. OAK's aide: its young have good IVs (src/daycare.c)
+    u16 filler:12;
 };
 
 struct PokemonSubstruct1

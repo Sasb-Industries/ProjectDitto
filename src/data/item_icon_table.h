@@ -412,6 +412,7 @@ const u32 *const gItemIconTable[ITEMS_COUNT + 1][2] =
     [ITEM_SQUIRT_BOTTLE] = {gItemIcon_WailmerPail, gItemIconPalette_WailmerPail},
     [ITEM_SECRET_POTION] = {gItemIcon_LargePotion, gItemIconPalette_FullRestore},
     [ITEM_CLEAR_BELL] = {gItemIcon_SootheBell, gItemIconPalette_SootheBell},
+    [ITEM_ULTRA_REPEL] = {gItemIcon_UltraRepel, gItemIconPalette_UltraRepel},
     [ITEM_STAR_CHART] = {gItemIcon_TownMap, gItemIconPalette_TownMap},
     [ITEM_SILVER_WING] = {gItemIcon_SharpBeak, gItemIconPalette_SilverPowder},
     [ITEM_RAINBOW_WING] = {gItemIcon_SharpBeak, gItemIconPalette_RainbowPass},

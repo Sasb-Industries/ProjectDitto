@@ -66,6 +66,7 @@ CeladonCity_DepartmentStore_2F_Items:
 	.2byte ITEM_ICE_HEAL
 	.2byte ITEM_ESCAPE_ROPE
 	.2byte ITEM_MAX_REPEL
+	.2byte ITEM_ULTRA_REPEL
 	pokemartlistend
 
 @ BEGIN ditto:import_frlg_events (generated, do not edit by hand)

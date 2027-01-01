@@ -1,5 +1,5 @@
 -- Fuchsia City's buildings: the Good Rod brother (and his Net Ball substitute), the Move
--- Deleter, the Safari Zone's info attendant (the Safari game itself: tests/ksaf_*) and the Secret House attendant (HM03, or PP Ups if Surf is owned).
+-- Deleter, and the Safari Zone's info attendant (the Safari game itself: tests/ksaf_*). The Secret House: kpla_gold_teeth.
 test(function()
     newgame()
     ka5FastText()
@@ -45,16 +45,4 @@ test(function()
     shot("ka5_safari_info")
     wait(60); dismiss(200)
     expect(hascontrol(), "safari: the info attendant explained and let go")
-
-    -- Secret House (6,5): HM03 if missing, PP Ups if the bag has it
-    warp(C.MAP_SAFARI_ZONE_SECRET_HOUSE, 5, 6)
-    talkto(6, 5)
-    wait(60); dismiss(200)
-    shot("ka5_secret_hm03")
-    expect(hmcount(C.ITEM_HM03) == 1 and flag(C.FLAG_KANTO_GOT_HM03) and ka5Count(C.ITEM_PP_UP) == 0, "secret house: without HM03, FireRed's HM03 is given")
-    clearflag(C.FLAG_KANTO_GOT_HM03)
-    interact(); wait(60); dismiss(200)
-    shot("ka5_secret_ppup")
-    expect(hmcount(C.ITEM_HM03) == 1 and ka5Count(C.ITEM_PP_UP) == 3 and flag(C.FLAG_KANTO_GOT_HM03), "secret house: owning HM03 gives 3 PP Ups instead")
-    interact(); expect(dismiss() > 0 and ka5Count(C.ITEM_PP_UP) == 3, "secret house: a second talk gives nothing")
 end)

@@ -1,29 +1,45 @@
-@ Project Ditto: the Secret House attendant, from FireRed. FireRed's prize is HM03 SURF; this player
-@ already has SURF from Hoenn, so a player who owns HM03 gets 3 PP UPs instead (substitution, and a design
-@ question in the area 5 report). A player without HM03 gets it as in FireRed. Flag: FireRed's GOT_HM03.
+@ Project Ditto: the Secret House attendant (Sasha, 2026-12-30). FireRed's prize is HM03 SURF, which this
+@ player has from Hoenn. Here the fabulous prize is the WARDEN's lost GOLD TEETH; he gives STRENGTH for them.
+@ FLAG_KANTO_GOT_HM03 means "prize given". In a save from before the quest it may be set with no teeth given,
+@ so whoever has neither the teeth nor STRENGTH gets the teeth anyway; and whoever picked the teeth up
+@ outside, where they used to lie, gets 3 PP UPs instead.
 SafariZone_SecretHouse_EventScript_Attendant::
 	lock
 	faceplayer
-	goto_if_set FLAG_KANTO_GOT_HM03, SafariZone_SecretHouse_EventScript_AlreadyGotPrize
+	goto_if_set FLAG_KANTO_GOT_HM03, SafariZone_SecretHouse_EventScript_PrizeGiven
 	msgbox SafariZone_SecretHouse_Text_CongratsYouveWon
-	checkitem ITEM_HM_SURF
+	checkitem ITEM_GOLD_TEETH
 	goto_if_eq VAR_RESULT, TRUE, SafariZone_SecretHouse_EventScript_GivePPUps
-	checkpcitem ITEM_HM_SURF
+	checkpcitem ITEM_GOLD_TEETH
 	goto_if_eq VAR_RESULT, TRUE, SafariZone_SecretHouse_EventScript_GivePPUps
-	checkitemspace ITEM_HM_SURF
+SafariZone_SecretHouse_EventScript_GiveTeeth::
+	checkitemspace ITEM_GOLD_TEETH
 	goto_if_eq VAR_RESULT, FALSE, SafariZone_SecretHouse_EventScript_NoRoomForPrize
-	giveitem ITEM_HM_SURF
+	@ Project Ditto: NEW LINE for Sasha's review
+	msgbox SafariZone_SecretHouse_Text_BeholdPrize
+	giveitem ITEM_GOLD_TEETH
 	setflag FLAG_KANTO_GOT_HM03
-	msgbox SafariZone_SecretHouse_Text_ExplainSurf
+	msgbox SafariZone_SecretHouse_Text_FoundInGrass
 	release
 	end
+
+SafariZone_SecretHouse_EventScript_PrizeGiven::
+	checkitem ITEM_GOLD_TEETH
+	goto_if_eq VAR_RESULT, TRUE, SafariZone_SecretHouse_EventScript_AlreadyGotPrize
+	checkpcitem ITEM_GOLD_TEETH
+	goto_if_eq VAR_RESULT, TRUE, SafariZone_SecretHouse_EventScript_AlreadyGotPrize
+	checkitem ITEM_HM_STRENGTH
+	goto_if_eq VAR_RESULT, TRUE, SafariZone_SecretHouse_EventScript_AlreadyGotPrize
+	checkpcitem ITEM_HM_STRENGTH
+	goto_if_eq VAR_RESULT, TRUE, SafariZone_SecretHouse_EventScript_AlreadyGotPrize
+	goto SafariZone_SecretHouse_EventScript_GiveTeeth
 
 SafariZone_SecretHouse_EventScript_GivePPUps::
 	checkitemspace ITEM_PP_UP, 3
 	goto_if_eq VAR_RESULT, FALSE, SafariZone_SecretHouse_EventScript_NoRoomForPrize
-	msgbox SafariZone_SecretHouse_Text_AlreadyKnowSurf
 	giveitem ITEM_PP_UP, 3
 	setflag FLAG_KANTO_GOT_HM03
+SafariZone_SecretHouse_EventScript_AlreadyGotPrize::
 	msgbox SafariZone_SecretHouse_Text_LuckyForWinning
 	release
 	end
@@ -32,21 +48,6 @@ SafariZone_SecretHouse_EventScript_NoRoomForPrize::
 	msgbox SafariZone_SecretHouse_Text_DontHaveRoomForPrize
 	release
 	end
-
-SafariZone_SecretHouse_EventScript_AlreadyGotPrize::
-	msgbox SafariZone_SecretHouse_Text_LuckyForWinning
-	release
-	end
-
-SafariZone_SecretHouse_Text_AlreadyKnowSurf:
-	.string "Ah, but I see you can already\n"
-	.string "SURF across the water!\p"
-	.string "Then take these as your prize\n"
-	.string "instead!$"
-
-SafariZone_SecretHouse_Text_LuckyForWinning:
-	.string "You're super lucky for winning this\n"
-	.string "fabulous prize!$"
 
 SafariZone_SecretHouse_Text_CongratsYouveWon:
 	.string "Ah! Finally!\p"
@@ -59,12 +60,17 @@ SafariZone_SecretHouse_Text_CongratsYouveWon:
 	.string "Congratulations!\n"
 	.string "You have won!$"
 
-SafariZone_SecretHouse_Text_ExplainSurf:
-	.string "HM03 is SURF.\p"
-	.string "POKéMON will be able to ferry you\n"
-	.string "across water using it.\p"
-	.string "And, this HM isn't disposable, so\n"
-	.string "you can use it over and over.\p"
+SafariZone_SecretHouse_Text_BeholdPrize:
+	.string "Behold! Our fabulous prize!$"
+
+SafariZone_SecretHouse_Text_FoundInGrass:
+	.string "Aren't they gorgeous? Solid gold!\p"
+	.string "I found them lying in the grass,\n"
+	.string "smiling right at me.\p"
+	.string "Who would ever lose something\n"
+	.string "like that?$"
+
+SafariZone_SecretHouse_Text_LuckyForWinning:
 	.string "You're super lucky for winning this\n"
 	.string "fabulous prize!$"
 

@@ -41,6 +41,7 @@ EverGrandeCity_PokemonLeague_1F_Pokemart:
 	.2byte ITEM_FULL_HEAL
 	.2byte ITEM_REVIVE
 	.2byte ITEM_MAX_REPEL
+	.2byte ITEM_ULTRA_REPEL
 	pokemartlistend
 
 @ Project Ditto: Emerald checks only Winona's badge, because Waterfall (from Sootopolis) proves the

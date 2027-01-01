@@ -39,21 +39,14 @@ test(function()
     expect(ka5Count(C.ITEM_TM27) == 1 and flag(C.FLAG_KANTO_GOT_TM27), "tm27: given once")
     kqolTalkWanderer(7, 5); expect(dismiss() > 0 and ka5Count(C.ITEM_TM27) == 1, "tm27: a second talk only explains")
 
-    -- Route 15 aide: 50 caught needed
+    -- Route 15 aide: 50 caught needed (his EGG: kpla_aide_ditto)
     warp(C.MAP_ROUTE15_WEST_ENTRANCE_2F, 6, 7)
     talkto(5, 5)
     ka5PagesThenAnswer(5, true)
     wait(60); dismiss(200)
     shot("ka5_aide15_notenough")
-    expect(ka5Count(C.ITEM_EXP_SHARE) == 0 and not flag(C.FLAG_KANTO_GOT_EXP_SHARE_FROM_OAKS_AIDE), "aide 15: no Exp. Share without 50 caught")
-    -- with 50 caught the aide gives the Exp. Share, once
+    expect(not flag(C.FLAG_DITTO_GOT_AIDE_DITTO_EGG), "aide 15: nothing without 50 caught")
     ka5SetCaught(50)
-    interact()
-    ka5PagesThenAnswer(5, true)
-    wait(60); dismiss(200)
-    shot("ka5_aide15_gives")
-    expect(ka5Count(C.ITEM_EXP_SHARE) == 1 and flag(C.FLAG_KANTO_GOT_EXP_SHARE_FROM_OAKS_AIDE), "aide 15: the Exp. Share is given at 50 caught")
-    interact(); expect(dismiss() > 0 and ka5Count(C.ITEM_EXP_SHARE) == 1, "aide 15: a second talk only explains")
 
     -- Route 16 aide: 40 caught needed (50 are caught now, so first drop to 39)
     ka5SetCaught(39)

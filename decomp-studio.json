@@ -1,0 +1,26 @@
+{
+  "name": "Project Ditto",
+  "regions": {
+    "Kanto": ["gMapGroup_Kanto*"],
+    "Sevii": ["gMapGroup_Sevii*"],
+    "Johto": ["gMapGroup_Johto*"],
+    "Hoenn": ["*"]
+  },
+  "build": {
+    "command": ["make", "modern", "-j8"],
+    "rom": "pokeemerald_modern.gba"
+  },
+  "generated": {
+    "store": "tools/ditto/editor_overrides.json",
+    "trainers": ["TRAINER_KANTO_*", "TRAINER_JOHTO_*"],
+    "partiesListedIn": "tools/ditto/hoenn_levels.original.json",
+    "textBlock": ["@ BEGIN ditto:", "@ END ditto:"]
+  },
+  "afterTrainerSave": [
+    {
+      "run": ["python3", "tools/ditto/gen_level_cap.py"],
+      "writes": ["src/data/ditto_level_cap.h"],
+      "note": "The obedience level cap follows this team, so it was updated too. Check the level this gym's badge speech mentions."
+    }
+  ]
+}

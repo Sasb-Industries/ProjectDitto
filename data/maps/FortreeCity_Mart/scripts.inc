@@ -21,6 +21,7 @@ FortreeCity_Mart_Pokemart:
 	.2byte ITEM_FULL_HEAL
 	.2byte ITEM_ESCAPE_ROPE
 	.2byte ITEM_MAX_REPEL
+	.2byte ITEM_ULTRA_REPEL
 	.2byte ITEM_WOOD_MAIL
 	pokemartlistend
 

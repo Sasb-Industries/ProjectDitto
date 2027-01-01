@@ -86,6 +86,7 @@ from collections import Counter, OrderedDict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import editor_overrides  # noqa: E402
 import import_frlg  # noqa: E402  (map selection and names)
 from frlg_gfx_map import gfx as fr_gfx, movement as fr_movement  # noqa: E402
 
@@ -124,6 +125,8 @@ HAND_OVERRIDES = {
     "PalletTown_PlayersHouse_1F": {"PalletTown_PlayersHouse_1F_EventScript_Mom": {"graphics_id": "OBJ_EVENT_GFX_KANTO_WOMAN_1"}},
     # The Deoxys puzzle uses Emerald's triangle: its palettes are what the puzzle code changes.
     "Kanto_BirthIsland_Exterior": {"BirthIsland_Exterior_EventScript_Triangle": {"graphics_id": "OBJ_EVENT_GFX_DEOXYS_TRIANGLE"}},
+    # The ball that held the GOLD TEETH holds PP UPs (they are the Secret House's prize): keep its old flag.
+    "SafariZone_West": {"SafariZone_West_EventScript_ItemGoldTeeth": {"keep_flag": False, "flag": "FLAG_KANTO_ITEM_SAFARI_ZONE_WEST_GOLD_TEETH"}},
     # Navel Rock: RAIKOU and ENTEI wait where FireRed's ticket-only HO-OH and LUGIA do (design.md). "x", "y",
     # "flag" and "local_id" replace FireRed's too; their scripts add them when the player comes near.
     "NavelRock_Summit": {"0x0": {"label": "NavelRock_Summit_EventScript_Raikou", "graphics_id": "OBJ_EVENT_GFX_KANTO_RAIKOU",
@@ -724,6 +727,8 @@ class Importer:
             (items if v in self.items else dropped).append(v)
         for d in dropped:
             self.dropped_items[d] += 1
+        if "ITEM_MAX_REPEL" in items:  # this game's ULTRA REPEL is sold wherever MAX REPEL is
+            items.insert(items.index("ITEM_MAX_REPEL") + 1, "ITEM_ULTRA_REPEL")
         lines = ["\tlock", "\tfaceplayer", "\tmessage gText_HowMayIServeYou", "\twaitmessage",
                  f"\tpokemart {items_label}", "\tmsgbox gText_PleaseComeAgain, MSGBOX_DEFAULT", "\trelease", "\tend"]
         if dropped:
@@ -1004,7 +1009,7 @@ class Importer:
                     parts.append("\n".join(head + [f"{label}::"] + body))
             text = outside.rstrip("\n")
             text = (text + "\n\n" if text else "") + f"{BEGIN}\n" + "\n\n".join(parts) + f"\n{END}\n"
-            path.write_text(text)
+            path.write_text(editor_overrides.apply_texts(text))
         if by_owner:
             raise SystemExit(f"labels with no map to hold them: {sorted(by_owner)[:5]}")
         self.flags.write()

@@ -633,6 +633,78 @@ static void InheritIVs(struct Pokemon *egg, struct DayCare *daycare)
     }
 }
 
+// Project Ditto: the DITTO from PROF. OAK's aide (Route 15). Its young have three random IVs of 27 to 31
+// and the other three at least 16; a better inherited IV stays. Rules and odds: docs/ditto/design.md.
+#define AIDE_DITTO_MIN_IV        24
+#define AIDE_DITTO_STRONG_IVS    3
+#define AIDE_DITTO_STRONG_MIN_IV 27
+#define AIDE_DITTO_OTHER_MIN_IV  16
+
+static u32 RandomIVFrom(u32 min)
+{
+    return min + Random() % (MAX_PER_STAT_IVS + 1 - min);
+}
+
+static void RaiseIVsForAideDitto(struct Pokemon *egg, struct DayCare *daycare)
+{
+    u32 i;
+    u32 strongLeft = AIDE_DITTO_STRONG_IVS;
+
+    if (!GetBoxMonData(&daycare->mons[0].mon, MON_DATA_AIDE_DITTO)
+     && !GetBoxMonData(&daycare->mons[1].mon, MON_DATA_AIDE_DITTO))
+        return;
+
+    for (i = 0; i < NUM_STATS; i++)
+    {
+        u32 iv = GetMonData(egg, MON_DATA_HP_IV + i);
+
+        // Picks exactly AIDE_DITTO_STRONG_IVS of the stats, each as likely as the others
+        if (Random() % (NUM_STATS - i) < strongLeft)
+        {
+            u32 roll = RandomIVFrom(AIDE_DITTO_STRONG_MIN_IV);
+
+            strongLeft--;
+            if (iv < roll)
+                iv = roll;
+        }
+        else if (iv < AIDE_DITTO_OTHER_MIN_IV)
+        {
+            iv = RandomIVFrom(AIDE_DITTO_OTHER_MIN_IV);
+        }
+        SetMonData(egg, MON_DATA_HP_IV + i, &iv);
+    }
+}
+
+// special
+void GiveAideDittoEgg(void)
+{
+    struct Pokemon egg;
+    u32 i, iv;
+    u8 isAideDitto = TRUE;
+
+    CreateEgg(&egg, SPECIES_DITTO, FALSE);
+    for (i = 0; i < NUM_STATS; i++)
+    {
+        iv = RandomIVFrom(AIDE_DITTO_MIN_IV);
+        SetMonData(&egg, MON_DATA_HP_IV + i, &iv);
+    }
+    SetMonData(&egg, MON_DATA_AIDE_DITTO, &isAideDitto);
+    DittoGiveEggMon(&egg);
+}
+
+// special: TRUE if the aide's DITTO is in the party, hatched
+u16 IsAideDittoInParty(void)
+{
+    u32 i;
+
+    for (i = 0; i < gPlayerPartyCount; i++)
+    {
+        if (!GetMonData(&gPlayerParty[i], MON_DATA_IS_EGG) && GetMonData(&gPlayerParty[i], MON_DATA_AIDE_DITTO))
+            return TRUE;
+    }
+    return FALSE;
+}
+
 // Counts the number of egg moves a Pokémon learns and stores the moves in
 // the given array.
 static u8 GetEggMoves(struct Pokemon *pokemon, u16 *eggMoves)
@@ -865,6 +937,7 @@ static void _GiveEggFromDaycare(struct DayCare *daycare)
     AlterEggSpeciesWithIncenseItem(&species, daycare);
     SetInitialEggData(&egg, species, daycare);
     InheritIVs(&egg, daycare);
+    RaiseIVsForAideDitto(&egg, daycare);
     BuildEggMoveset(&egg, &daycare->mons[parentSlots[1]].mon, &daycare->mons[parentSlots[0]].mon);
 
     if (species == SPECIES_PICHU)

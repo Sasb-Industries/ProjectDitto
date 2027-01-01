@@ -24,7 +24,7 @@ void DittoRememberRepel(u16 itemId)
 // VAR_RESULT = the Repel to offer, or ITEM_NONE if the bag has none.
 void DittoFindRepel(void)
 {
-    static const u16 sRepels[] = {ITEM_REPEL, ITEM_SUPER_REPEL, ITEM_MAX_REPEL};
+    static const u16 sRepels[] = {ITEM_REPEL, ITEM_SUPER_REPEL, ITEM_MAX_REPEL, ITEM_ULTRA_REPEL};
     u32 i;
 
     gSpecialVar_Result = ITEM_NONE;
