@@ -21,16 +21,16 @@ test(function()
     shot("ja5_gifts_monica_2")
     kclkRelease()
 
-    -- ---- the Cafe sailor: a BLACK BELT instead of HM Strength, once
+    -- ---- the Cafe sailor: PROTEIN instead of HM Strength, once
     warp(C.MAP_OLIVINE_CAFE, 4, 5); wait(30)
     local sg = keGfx("SAILOR")
     expect(keTalkToGfx(sg), "talked to the Strength sailor")
     wait(30); shot("ja5_gifts_sailor_1")
     advance(80)
-    expect(ja5Count(C.ITEM_BLACK_BELT) == 1 and flag(C.FLAG_JOHTO_STORY_GOT_STRENGTH_SUBSTITUTE), "the BLACK BELT was given")
+    expect(ja5Count(C.ITEM_PROTEIN) == 5 and flag(C.FLAG_JOHTO_STORY_GOT_STRENGTH_SUBSTITUTE), "five PROTEIN were given")
     expect(keTalkToGfx(sg), "talked to him again")
     advance(60)
-    expect(ja5Count(C.ITEM_BLACK_BELT) == 1, "only one BLACK BELT")
+    expect(ja5Count(C.ITEM_PROTEIN) == 5, "only once")
 
     -- ---- the Good Rod guru: a rod to a player with none, NET BALLs to one who has a rod
     warp(C.MAP_OLIVINE_GOOD_ROD_HOUSE, 2, 5); wait(30)

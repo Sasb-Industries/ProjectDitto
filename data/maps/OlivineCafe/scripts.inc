@@ -1,14 +1,14 @@
 @ Project Ditto: the Cafe's Strength sailor, hand-scripted from Crystal (johto_scripting.md, area 5).
-@ Crystal gives HM04 Strength; the player already has Strength by now, so he hands over a BLACK BELT
-@ (substitution, listed for review). The once-only flag is FLAG_JOHTO_STORY_GOT_STRENGTH_SUBSTITUTE.
+@ Crystal gives HM04 Strength; the player already has Strength by now, so he hands over five
+@ PROTEIN (substitution, listed for review; the BLACK BELT is the one at the Lake of Rage). The once-only flag is FLAG_JOHTO_STORY_GOT_STRENGTH_SUBSTITUTE.
 OlivineCafe_StrengthSailorScript::
 	lock
 	faceplayer
 	goto_if_set FLAG_JOHTO_STORY_GOT_STRENGTH_SUBSTITUTE, OlivineCafe_SailorGotGift
 	msgbox OlivineCafe_Text_StrengthSailor, MSGBOX_DEFAULT
-	checkitemspace ITEM_BLACK_BELT
+	checkitemspace ITEM_PROTEIN, 5
 	goto_if_eq VAR_RESULT, FALSE, OlivineCafe_SailorNoRoom
-	giveitem ITEM_BLACK_BELT
+	giveitem ITEM_PROTEIN, 5
 	setflag FLAG_JOHTO_STORY_GOT_STRENGTH_SUBSTITUTE
 OlivineCafe_SailorGotGift::
 	msgbox OlivineCafe_Text_SailorGotStrength, MSGBOX_DEFAULT
@@ -24,8 +24,8 @@ OlivineCafe_SailorNoRoom::
 OlivineCafe_Text_StrengthSailor:
 	.string "Hah! Your POKéMON look tough. Want\n"
 	.string "to know the secret of my buff bod?\p"
-	.string "It's all in the belt!\n"
-	.string "Here, take this.$"
+	.string "It's all in what I drink!\n"
+	.string "Here, take some of mine.$"
 
 OlivineCafe_Text_SailorGotStrength:
 	.string "On the sea, the only thing you can\n"

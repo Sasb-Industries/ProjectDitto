@@ -450,6 +450,17 @@ GoldenrodUnderground_SupernerdTeruAfterBattleText:
 	.string "I know my POKéMON type alignments.\p"
 	.string "But I only use one type of POKéMON.$"
 
+@ Project Ditto: most players bring a COIN CASE from HOENN or KANTO; for them the ball holds a RARE CANDY.
+GoldenrodUnderground_CoinCase::
+	checkitem ITEM_COIN_CASE
+	goto_if_eq VAR_RESULT, TRUE, GoldenrodUnderground_CoinCase_Owned
+	finditem ITEM_COIN_CASE
+	end
+
+GoldenrodUnderground_CoinCase_Owned::
+	finditem ITEM_RARE_CANDY
+	end
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for GoldenrodUnderground, translated by tools/ditto/import_crystal_events.py.
 @ Crystal map callback not ported: MAPCALLBACK_NEWMAP, GoldenrodUndergroundResetSwitchesCallback
@@ -464,10 +475,6 @@ GoldenrodUnderground_TrainerSupernerdEric::
 GoldenrodUnderground_TrainerPokemaniacIssac::
 	trainerbattle_single TRAINER_JOHTO_POKEMANIAC_ISSAC, GoldenrodUnderground_PokemaniacIssacSeenText, GoldenrodUnderground_PokemaniacIssacBeatenText
 	msgbox GoldenrodUnderground_PokemaniacIssacAfterBattleText, MSGBOX_AUTOCLOSE
-	end
-
-GoldenrodUnderground_CoinCase::
-	finditem ITEM_COIN_CASE
 	end
 
 GoldenrodUnderground_NoEntrySign::

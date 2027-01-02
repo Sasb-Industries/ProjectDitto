@@ -319,7 +319,7 @@ Marts, bargain stalls, prizes for coins, Kurt's made balls and fruit trees are n
 | EcruteakGym | 59-62 | TM30 | - |
 | Route39 | 59-62 | NUGGET (hidden) | - |
 | Route39Farmhouse | 59-62 | MOOMOO_MILK, LEFTOVERS | - |
-| OlivineCafe | 61-64 | BLACK_BELT | - |
+| OlivineCafe | 61-64 | PROTEIN x5 | - |
 | OlivineGoodRodHouse | 61-64 | GOOD_ROD, NET_BALL x10 | GOOD_ROD: only if no GOOD or SUPER ROD (NET BALLS are for both) |
 | OlivinePort | 61-64 | PROTEIN (hidden) | - |
 | OlivineLighthouse3F | 61-64 | MAX_ETHER | - |
@@ -340,14 +340,14 @@ Marts, bargain stalls, prizes for coins, Kurt's made balls and fruit trees are n
 | MahoganyTown | 65-68 | SODA_POP | SODA_POP: WEAK: 60 HP, sold for 300 (the RageCandyBar stand-in) |
 | Route43 | 65-68 | MAX_ETHER | - |
 | Route43Gate | 65-68 | TM36 | - |
-| LakeOfRage | 65-68 | RED_SCALE, BLACK_BELT, ELIXIR, TM61, FULL_RESTORE (hidden), RARE_CANDY (hidden), MAX_POTION (hidden) | BLACK_BELT: WEAK: second BLACK BELT (Olivine Cafe gave one) |
+| LakeOfRage | 65-68 | RED_SCALE, BLACK_BELT, ELIXIR, TM61, FULL_RESTORE (hidden), RARE_CANDY (hidden), MAX_POTION (hidden) | |
 | LakeOfRageHiddenPowerHouse | 65-68 | TM10 | - |
 | LakeOfRageMagikarpHouse | 65-68 | ELIXIR | - |
 | TeamRocketBaseB1F | 65-68 | MAX_POTION x2, NUGGET, PP_UP, REVIVE (hidden) | - |
 | TeamRocketBaseB2F | 65-68 | HM09, FULL_HEAL (hidden) | - |
 | TeamRocketBaseB3F | 65-68 | PROTEIN, CALCIUM, FULL_HEAL, FULL_RESTORE, ULTRA_BALL | - |
 | MahoganyGym | 65-68 | TM54 | - |
-| GoldenrodUnderground | 57-60 | NUGGET, PEARL, BIG_PEARL, STARDUST, STAR_PIECE, COIN_CASE, STAR_PIECE (hidden), MAX_POTION (hidden), PP_UP (hidden) | COIN_CASE: WEAK: a second COIN CASE if Mauville or Celadon gave one |
+| GoldenrodUnderground | 57-60 | NUGGET, PEARL, BIG_PEARL, STARDUST, STAR_PIECE, COIN_CASE, STAR_PIECE (hidden), MAX_POTION (hidden), PP_UP (hidden) | COIN_CASE: a RARE CANDY for a player who has one |
 | GoldenrodUndergroundSwitchRoomEntrances | 57-60 | SMOKE_BALL, FULL_HEAL, MAX_POTION (hidden), REVIVE (hidden) | - |
 | GoldenrodUndergroundWarehouse | 57-60 | CARD_KEY, MAX_ETHER, ULTRA_BALL | - |
 | RadioTower1F | 57-60 | MASTER_BALL, EXP_SHARE, PP_UP | - |

@@ -38,7 +38,7 @@ test(function()
 
     warp(C.MAP_OLIVINE_CAFE, 4, 5); wait(30)
     t = talk("SAILOR", "jp4_cafe")
-    expect(t:find("belt", 1, true) ~= nil, "the sailor (" .. t .. ")")
+    expect(t:find("drink", 1, true) ~= nil, "the sailor (" .. t .. ")")
 
     warp(C.MAP_CIANWOOD_POKECENTER_1F, 5, 5); wait(30)
     talk("KANTO_GYM_GUY", "jp4_cian_guide")

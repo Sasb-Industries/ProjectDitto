@@ -734,6 +734,8 @@ class Importer:
         base = event[len("EVENT_"):] if event.startswith("EVENT_") else event
         if kind == "HIDDEN_ITEM":
             base = re.sub(r"_HIDDEN(?=_|$)", "", base, count=1) if "_HIDDEN_" in base else base
+        if kind == "HIDE" and f"FLAG_JOHTO_ITEM_{base}" in self.flags.order:
+            kind = "ITEM"  # an item ball scripted by hand later keeps its flag
         return self.flags.get(f"FLAG_JOHTO_{kind}_{base}")
 
     # -------------------------------------------------------------- emission

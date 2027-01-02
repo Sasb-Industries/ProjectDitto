@@ -200,8 +200,8 @@ DragonsDenB1F_EggNoRoom::
 
 @ Project Ditto: NEW LINE for Sasha's review
 DragonsDenB1F_Text_EggOffer:
-	.string "SILVER: Wait. That POKéMON you let me\n"
-	.string "walk off with…\p"
+	.string "SILVER: Wait. The POKéMON I took from\n"
+	.string "that lab…\p"
 	.string "It had an EGG. I've no time for it.\n"
 	.string "You want it?$"
 
