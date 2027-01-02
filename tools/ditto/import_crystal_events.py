@@ -477,6 +477,12 @@ class Text:
                 continue
             if paras and not re.search(r"[.!?…:)\"'\u201d]$", paras[-1][-1]) and not paras[-1][-1].endswith("$") \
                     and not (self.is_title(paras[-1]) and not words[0][:1].islower()):
+                joined = None
+                if paras[-1][-1].endswith("-") and len(paras[-1][-1]) > 1:
+                    joined = join_split(paras[-1][-1][:-1], words[0])      # split over a page break
+                if joined:
+                    paras[-1][-1] = joined
+                    words = words[1:]
                 paras[-1] += words
             else:
                 paras.append(words)

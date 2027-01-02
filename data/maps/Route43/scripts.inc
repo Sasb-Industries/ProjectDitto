@@ -163,7 +163,7 @@ Route43_TrainerTipsText:
 	.string "TRAINER TIPS\p"
 	.string "All POKéMON have pros and cons\n"
 	.string "depending on their types.\p"
-	.string "If their types differ, a higher- level\n"
+	.string "If their types differ, a higher-level\n"
 	.string "POKéMON may lose in battle.\p"
 	.string "Learn which types are strong and weak\n"
 	.string "against your POKéMON's type.$"

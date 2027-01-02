@@ -219,7 +219,7 @@ Route34_CamperTodd1BeatenText:
 	.string "Did I screw up my training?$"
 
 Route34_CamperTodd1AfterText:
-	.string "Maybe I should take one to a DAY- CARE.\n"
+	.string "Maybe I should take one to a DAY-CARE.\n"
 	.string "Or maybe use some items…$"
 
 Route34_YoungsterSamuelSeenText:
