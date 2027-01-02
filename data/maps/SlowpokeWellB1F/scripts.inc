@@ -30,6 +30,8 @@ SlowpokeWellB1F_EventScript_RocketsLeave::
 	applymovement SlowpokeWellB1F_Obj_Kurt, SlowpokeWellB1F_Movement_KurtVictory
 	applymovement OBJ_EVENT_ID_PLAYER, SlowpokeWellB1F_Movement_PlayerFaceRight
 	waitmovement 0
+	@ Spoken to from the west, the player stands a tile short of where Crystal has him: Kurt comes round to him.
+	call_if_eq VAR_FACING, DIR_EAST, SlowpokeWellB1F_EventScript_KurtComesRound
 	msgbox SlowpokeWellB1F_Text_KurtLeaveSlowpokeWellText, MSGBOX_DEFAULT
 	closemessage
 	@ Crystal's flags for the rescue: the Well is cleared, SILVER waits in Azalea, the Ilex Forest quest starts, the
@@ -52,6 +54,17 @@ SlowpokeWellB1F_EventScript_RocketsLeave::
 	warp MAP_KURTS_HOUSE, 3, 3
 	waitstate
 	end
+
+SlowpokeWellB1F_EventScript_KurtComesRound::
+	applymovement SlowpokeWellB1F_Obj_Kurt, SlowpokeWellB1F_Movement_KurtComesRound
+	waitmovement 0
+	return
+
+SlowpokeWellB1F_Movement_KurtComesRound:
+	walk_left
+	walk_up
+	face_left
+	step_end
 
 SlowpokeWellB1F_Movement_PlayerFaceRight:
 	face_right
@@ -97,11 +110,10 @@ SlowpokeWellB1F_Text_GruntM1BeatenText:
 	.string "You did OK today, but wait till next\n"
 	.string "time!$"
 
+@ Project Ditto: NEW LINE for Sasha's review
 SlowpokeWellB1F_Text_TrainerGruntM1WhenTalkText:
-	.string "Yeah, TEAM ROCKET was broken up three\n"
-	.string "years ago.\p"
-	.string "But we continued our activities\n"
-	.string "underground.\p"
+	.string "Think SILPH CO. finished us? We've got\n"
+	.string "plenty going on down here.\p"
 	.string "Now you can have fun watching us stir\n"
 	.string "up trouble!$"
 

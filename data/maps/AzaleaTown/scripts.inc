@@ -288,6 +288,17 @@ AzaleaTown_Text_KurtNoRoom:
 	.string "KURT: Your BAG is full.\n"
 	.string "Make some room, and I'll hand it over.$"
 
+AzaleaTown_YoungsterScript::
+	msgbox AzaleaTown_Text_Youngster, MSGBOX_NPC
+	end
+
+@ Project Ditto: NEW LINE for Sasha's review
+AzaleaTown_Text_Youngster:
+	.string "The CHARCOAL MAN's FARFETCH'D knows how\n"
+	.string "to CUT.\p"
+	.string "It's always running off into ILEX\n"
+	.string "FOREST, though.$"
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for AzaleaTown, translated by tools/ditto/import_crystal_events.py.
 @ Crystal scene script not ported (story state): AzaleaTownNoop1Scene, SCENE_AZALEATOWN_NOOP
@@ -304,10 +315,6 @@ AzaleaTown_Rocket1Script::
 
 AzaleaTown_TeacherScript::
 	msgbox AzaleaTown_TeacherText, MSGBOX_NPC
-	end
-
-AzaleaTown_YoungsterScript::
-	msgbox AzaleaTown_YoungsterText, MSGBOX_NPC
 	end
 
 AzaleaTown_WhiteApricornTree::
@@ -372,14 +379,6 @@ AzaleaTown_TeacherText:
 	.string "Did you come to get KURT to make some\n"
 	.string "BALLS?\p"
 	.string "A lot of people do just that.$"
-
-AzaleaTown_YoungsterText:
-	.string "Cut through AZALEA and you'll be in\n"
-	.string "ILEX FOREST.\p"
-	.string "But these skinny trees make it\n"
-	.string "impossible to get through.\p"
-	.string "The CHARCOAL MAN's POKéMON can CUT\n"
-	.string "down trees.$"
 
 AzaleaTown_Rocket2Text:
 	.string "Do you know about SLOWPOKETAIL? I\n"
