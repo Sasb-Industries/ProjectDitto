@@ -248,8 +248,14 @@ DittoSeagallop_OldFisherman::
 	goto_if_unset FLAG_JOHTO_STORY_FOUGHT_SUICUNE, DittoSeagallop_OldFishermanNoBites
 	msgbox DittoSeagallop_Text_Rumour
 	setflag FLAG_DITTO_HEARD_NAVEL_RUMOUR
+	@ A player who turned BILL down has no pass for the sailors yet.
+	call_if_le VAR_KANTO_SEVII, 1, DittoSeagallop_OldFishermanNoPass
 	release
 	end
+
+DittoSeagallop_OldFishermanNoPass::
+	msgbox DittoSeagallop_Text_NoPass
+	return
 
 DittoSeagallop_OldFishermanNoBites::
 	msgbox DittoSeagallop_Text_NoBites
@@ -267,6 +273,12 @@ DittoSeagallop_Text_Rumour:
 	.string "bird used to come down there.\p"
 	.string "The SEAGALLOP sailors know the way.\n"
 	.string "Ask them about NAVEL ROCK.$"
+
+@ Project Ditto: NEW LINE for Sasha's review
+DittoSeagallop_Text_NoPass:
+	.string "No pass for the SEAGALLOP? Then ask\n"
+	.string "that BILL fellow. Last I heard, he was\l"
+	.string "at CINNABAR's POKéMON CENTER.$"
 
 @ Project Ditto: NEW LINE for Sasha's review
 DittoSeagallop_Text_NoBites:
