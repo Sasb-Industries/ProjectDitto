@@ -1,0 +1,9 @@
+set Mahogany
+primary General
+rules outdoor path=sand
+include common
+include houses
+include trad
+include city
+put house_green 6 0
+put house_green_low 26 29

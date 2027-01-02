@@ -1,0 +1,14 @@
+set BattleTower
+primary General
+rules outdoor path=sand brick=pave odd=20
+include common
+include houses
+include city
+include park
+fill 10 9 1 1 = G:0DC
+put gate 7 22
+put park_tower 4 0
+fill 5 26 1 2 = G:005
+fill 11 9 1 1 = G:0DC+G:005
+at 5 25
+G:026 G:027

@@ -23,3 +23,63 @@ G:064 G:03D G:065 G:066
 stamp gate2
 G:054 G:067 G:055 G:056
 G:064 G:03D G:065 G:066
+
+# A gatehouse one walks through sideways: 'put' it one row above the building, its porches (houses.inc) beside it
+stamp gate_side
++G:044/o +G:045/o +G:045/o +G:046/o
+G:04C G:04D G:04D G:04E
+G:183 G:184 G:184 G:185
+G:1B6 G:1B5 G:1B5 G:1B7
+G:064 G:065 G:065 G:066
+
+# The back of a gatehouse, at a map's bottom edge
+stamp gate_back
+G:044 G:045 G:045 G:046
+G:04C G:04D G:04D G:04E
+
+stamp gate_back4
+G:044 G:045 G:045 G:046
+G:04C G:04D G:04D G:04E
+G:04C G:04D G:04D G:04E
+G:04C G:04D G:04D G:04E
+
+# The Magnet Train's station: the big gatehouse of Route 6, door in column 2 or 3
+stamp station
++G:044/o +G:045/o +G:045/o +G:045/o +G:045/o +G:046/o
+G:04C G:04D G:04D G:04D G:04D G:04E
+G:183 G:184 G:184 G:184 G:184 G:185
+G:05C G:188 G:18A G:1B5 G:1B5 G:1B7
+G:064 G:190 G:192 G:065 G:065 G:066
+
+# A gatehouse entered from its far side, its front windows towards us: with a 'lip' in the row above
+stamp gate_behind
+G:044 G:045 G:045 G:046
+G:183 G:184 G:184 G:185
+G:1B6 G:1B5 G:1B5 G:1B7
+G:064 G:065 G:065 G:066
+
+
+# The six-wide gatehouses of National Park and Ilex Forest: walked through sideways, seen from behind, and with a door
+stamp gate6_side
+G:044 G:045 G:045 G:045 G:045 G:046
+G:04C G:04D G:04D G:04D G:04D G:04E
+G:04C G:04D G:04D G:04D G:04D G:04E
+G:183 G:184 G:184 G:184 G:184 G:185
+G:1B6 G:1B5 G:1B5 G:1B5 G:1B5 G:1B7
+G:064 G:065 G:065 G:065 G:065 G:066
+
+stamp gate6_back
+G:044 G:045 G:045 G:045 G:045 G:046
+G:04C G:04D G:04D G:04D G:04D G:04E
+G:04C G:04D G:04D G:04D G:04D G:04E
+G:04C G:04D G:04D G:04D G:04D G:04E
+G:04C G:04D G:04D G:04D G:04D G:04E
+G:04C G:04D G:04D G:04D G:04D G:04E
+
+stamp gate6
+G:044 G:045 G:045 G:045 G:045 G:046
+G:04C G:04D G:04D G:04D G:04D G:04E
+G:04C G:04D G:04D G:04D G:04D G:04E
+G:04C G:04D G:04D G:04D G:04D G:04E
+G:054 G:067 G:055 G:055 G:055 G:056
+G:064 G:03D G:065 G:065 G:065 G:066

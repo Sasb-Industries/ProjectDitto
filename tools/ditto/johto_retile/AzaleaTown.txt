@@ -1,0 +1,19 @@
+set Azalea
+primary General
+rules outdoor path=sand
+include common
+include houses
+include trad
+include city
+put mart 20 2
+put house_brown_low 8 3
+put center 14 5
+put gym 8 11
+put house_brown_low 20 11
+put gate_side -2 7
+put porch_e 2 8
+at 30 6
+G:068 G:069 G:06A
+G:070 G:0A9 G:072
+G:078 G:089 G:07A
+

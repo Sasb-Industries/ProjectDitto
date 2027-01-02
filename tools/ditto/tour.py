@@ -11,8 +11,9 @@ held against `retile_johto.py --show`. People stand where they stand in a new ga
 are saved as DIR/<Map>_<x>_<y>.png. Needs the ROM built with test hooks (test/README.md).
 """
 import argparse
+import concurrent.futures
 import json
-import re
+import shutil
 import struct
 import sys
 import tempfile
@@ -63,18 +64,26 @@ def main():
     for text in a.maps:
         m, _, at = text.partition(":")
         spots += [(m, tuple(int(v) for v in at.split(",")), True)] if at else [(m, p, False) for p in cover(m, a.max)]
-    lua = ["test(function()", "newgame()", "setflag(C.FLAG_SYS_POKEMON_GET)", "givemon(C.SPECIES_MEWTWO, 100)",
-           f"kclkSet(1, {a.hour})"]
-    for m, (x, y), _ in spots:
-        const = json.loads((REPO / "data/maps" / m / "map.json").read_text())["id"]
-        lua.append(f'if pcall(warp, C.{const}, {x}, {y}) then wait(150); shot("raw_{m}_{x}_{y}") else log("no {m} {x},{y}") end')
-    lua.append("end)")
     for f in out.glob("raw_*.png"):
         f.unlink()
-    with tempfile.NamedTemporaryFile("w", suffix=".lua") as t:
-        t.write("\n".join(lua))
-        t.flush()
-        _, lines = run.run(Path(t.name), out, run.ROM)
+
+    def play(m):
+        """One map in an emulator of its own, so that one that gets stuck costs no other."""
+        lua = ["test(function()", "newgame()", "setflag(C.FLAG_SYS_POKEMON_GET)", "setflag(C.FLAG_HIDE_MAP_NAME_POPUP)",
+               "givemon(C.SPECIES_MEWTWO, 100)", f"kclkSet(1, {a.hour})", "kjtBeatAll()", "repel()"]
+        const = json.loads((REPO / "data/maps" / m / "map.json").read_text())["id"]
+        for n, (x, y), _ in spots:
+            if n == m:
+                lua.append(f'if pcall(warp, C.{const}, {x}, {y}) then wait(20); shot("raw_{m}_{x}_{y}") else log("no {m} {x},{y}") end')
+        lua.append("end)")
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / f"tour_{m}.lua").write_text("\n".join(lua))
+            rom = Path(d) / "tour.gba"
+            shutil.copy(run.ROM, rom)
+            return run.run(Path(d) / f"tour_{m}.lua", out, rom)[1]
+
+    with concurrent.futures.ThreadPoolExecutor(6) as pool:
+        lines = [l for part in pool.map(play, dict.fromkeys(s[0] for s in spots)) for l in part]
     print("\n".join(l for l in lines if not l.startswith("DONE")))
     for m in dict.fromkeys(s[0] for s in spots):
         mine = [s for s in spots if s[0] == m and (out / f"raw_{m}_{s[1][0]}_{s[1][1]}.png").exists()]

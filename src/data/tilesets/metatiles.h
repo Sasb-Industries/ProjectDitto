@@ -654,9 +654,51 @@ const u16 gMetatileAttributes_JohtoPlayersRoom_Indoor[] = INCBIN_U16("data/tiles
 // END ditto:import_crystal
 
 // BEGIN ditto:retile_johto (generated, do not edit by hand)
+const u16 gMetatiles_JohtoFrAzalea[] = INCBIN_U16("data/tilesets/secondary/johto_fr_azalea/metatiles.bin");
+const u16 gMetatileAttributes_JohtoFrAzalea[] = INCBIN_U16("data/tilesets/secondary/johto_fr_azalea/metatile_attributes.bin");
+
+const u16 gMetatiles_JohtoFrBattleTower[] = INCBIN_U16("data/tilesets/secondary/johto_fr_battle_tower/metatiles.bin");
+const u16 gMetatileAttributes_JohtoFrBattleTower[] = INCBIN_U16("data/tilesets/secondary/johto_fr_battle_tower/metatile_attributes.bin");
+
+const u16 gMetatiles_JohtoFrBlackthorn[] = INCBIN_U16("data/tilesets/secondary/johto_fr_blackthorn/metatiles.bin");
+const u16 gMetatileAttributes_JohtoFrBlackthorn[] = INCBIN_U16("data/tilesets/secondary/johto_fr_blackthorn/metatile_attributes.bin");
+
+const u16 gMetatiles_JohtoFrCianwood[] = INCBIN_U16("data/tilesets/secondary/johto_fr_cianwood/metatiles.bin");
+const u16 gMetatileAttributes_JohtoFrCianwood[] = INCBIN_U16("data/tilesets/secondary/johto_fr_cianwood/metatile_attributes.bin");
+
+const u16 gMetatiles_JohtoFrEcruteak[] = INCBIN_U16("data/tilesets/secondary/johto_fr_ecruteak/metatiles.bin");
+const u16 gMetatileAttributes_JohtoFrEcruteak[] = INCBIN_U16("data/tilesets/secondary/johto_fr_ecruteak/metatile_attributes.bin");
+
+const u16 gMetatiles_JohtoFrForest[] = INCBIN_U16("data/tilesets/secondary/johto_fr_forest/metatiles.bin");
+const u16 gMetatileAttributes_JohtoFrForest[] = INCBIN_U16("data/tilesets/secondary/johto_fr_forest/metatile_attributes.bin");
+
+const u16 gMetatiles_JohtoFrGoldenrod[] = INCBIN_U16("data/tilesets/secondary/johto_fr_goldenrod/metatiles.bin");
+const u16 gMetatileAttributes_JohtoFrGoldenrod[] = INCBIN_U16("data/tilesets/secondary/johto_fr_goldenrod/metatile_attributes.bin");
+
 const u16 gMetatiles_JohtoFrHouse[] = INCBIN_U16("data/tilesets/secondary/johto_fr_house/metatiles.bin");
 const u16 gMetatileAttributes_JohtoFrHouse[] = INCBIN_U16("data/tilesets/secondary/johto_fr_house/metatile_attributes.bin");
 
+const u16 gMetatiles_JohtoFrMahogany[] = INCBIN_U16("data/tilesets/secondary/johto_fr_mahogany/metatiles.bin");
+const u16 gMetatileAttributes_JohtoFrMahogany[] = INCBIN_U16("data/tilesets/secondary/johto_fr_mahogany/metatile_attributes.bin");
+
 const u16 gMetatiles_JohtoFrNewBark[] = INCBIN_U16("data/tilesets/secondary/johto_fr_new_bark/metatiles.bin");
 const u16 gMetatileAttributes_JohtoFrNewBark[] = INCBIN_U16("data/tilesets/secondary/johto_fr_new_bark/metatile_attributes.bin");
+
+const u16 gMetatiles_JohtoFrOlivine[] = INCBIN_U16("data/tilesets/secondary/johto_fr_olivine/metatiles.bin");
+const u16 gMetatileAttributes_JohtoFrOlivine[] = INCBIN_U16("data/tilesets/secondary/johto_fr_olivine/metatile_attributes.bin");
+
+const u16 gMetatiles_JohtoFrPark[] = INCBIN_U16("data/tilesets/secondary/johto_fr_park/metatiles.bin");
+const u16 gMetatileAttributes_JohtoFrPark[] = INCBIN_U16("data/tilesets/secondary/johto_fr_park/metatile_attributes.bin");
+
+const u16 gMetatiles_JohtoFrRoute34[] = INCBIN_U16("data/tilesets/secondary/johto_fr_route34/metatiles.bin");
+const u16 gMetatileAttributes_JohtoFrRoute34[] = INCBIN_U16("data/tilesets/secondary/johto_fr_route34/metatile_attributes.bin");
+
+const u16 gMetatiles_JohtoFrRoute39[] = INCBIN_U16("data/tilesets/secondary/johto_fr_route39/metatiles.bin");
+const u16 gMetatileAttributes_JohtoFrRoute39[] = INCBIN_U16("data/tilesets/secondary/johto_fr_route39/metatile_attributes.bin");
+
+const u16 gMetatiles_JohtoFrSilver[] = INCBIN_U16("data/tilesets/secondary/johto_fr_silver/metatiles.bin");
+const u16 gMetatileAttributes_JohtoFrSilver[] = INCBIN_U16("data/tilesets/secondary/johto_fr_silver/metatile_attributes.bin");
+
+const u16 gMetatiles_JohtoFrViolet[] = INCBIN_U16("data/tilesets/secondary/johto_fr_violet/metatiles.bin");
+const u16 gMetatileAttributes_JohtoFrViolet[] = INCBIN_U16("data/tilesets/secondary/johto_fr_violet/metatile_attributes.bin");
 // END ditto:retile_johto

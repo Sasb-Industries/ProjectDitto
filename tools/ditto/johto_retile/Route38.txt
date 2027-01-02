@@ -1,0 +1,9 @@
+set Ecruteak
+primary General
+rules outdoor path=sand
+include common
+include houses
+include trad
+include city
+put gate_side 36 5
+put porch_w 35 6

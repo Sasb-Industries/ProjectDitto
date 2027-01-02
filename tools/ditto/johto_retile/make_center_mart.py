@@ -18,7 +18,7 @@ def grid(rows):
     im = r.paint([r.source("G").pic(t) if t else None for row in rows for t in row], len(rows[0]), len(rows))
     im = im.convert("RGBA")
     px = im.load()
-    grass = {r.c24(c) for c in r.backing()}
+    grass = {r.c24(c) for c in r.backing()} | {(165, 231, 198)}
     for y in range(im.height):
         for x in range(im.width):
             if px[x, y][:3] in grass or px[x, y][:3] == (255, 0, 255):
