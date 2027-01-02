@@ -116,8 +116,8 @@ RIVAL_NAME = "SILVER"     # Crystal's <RIVAL>: the Johto rival's name is fixed (
 # Compounds that keep their hyphen when Crystal breaks a line after it (the other line-end hyphens
 # are only Crystal's word splitting).
 KEEP_HYPHEN = {"type", "looking", "trained", "colored", "black", "rate", "bearing", "pack", "arm", "strong",
-               "ing-type", "great-grandpa"}
-KEEP_PAIRS = {("super", "effective"), ("fire", "breather"), ("fire", "breathing")}
+               "great-grandpa"}
+KEEP_PAIRS = {("super", "effective"), ("fire", "breather"), ("fire", "breathing"), ("far", "off"), ("post", "evolution")}
 
 HAND_OVERRIDES = {
     "AzaleaGym": {"AzaleaGymBugsyScript": {"label": "AzaleaGym_EventScript_Bugsy", "keep": True}},

@@ -62,7 +62,7 @@ BlackthornPokecenter1F_TwinScript::
 	end
 
 BlackthornPokecenter1F_GentlemanText:
-	.string "Deep inside faroff INDIGO PLATEAU is\n"
+	.string "Deep inside far-off INDIGO PLATEAU is\n"
 	.string "the POKéMON LEAGUE.\p"
 	.string "I hear the best trainers gather there\n"
 	.string "from around the country.$"

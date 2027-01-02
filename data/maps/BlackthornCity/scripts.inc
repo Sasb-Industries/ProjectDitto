@@ -140,6 +140,16 @@ BlackthornCity_Text_SantosSaturday:
 BlackthornCity_Text_SantosNotSaturday:
 	.string "SANTOS: Today's not Saturday…$"
 
+BlackthornCity_TrainerTips::
+	msgbox BlackthornCity_TrainerTipsText, MSGBOX_SIGN
+	end
+
+@ Project Ditto: NEW LINE for Sasha's review
+BlackthornCity_TrainerTipsText:
+	.string "TRAINER TIPS\p"
+	.string "Hop the ledges of ROUTE 45 and there's\n"
+	.string "no climbing back up.$"
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for BlackthornCity, translated by tools/ditto/import_crystal_events.py.
 @ Crystal map callback not ported: MAPCALLBACK_NEWMAP, BlackthornCityFlypointCallback
@@ -179,10 +189,6 @@ BlackthornCity_MoveDeletersHouseSign::
 
 BlackthornCity_DragonDensSign::
 	msgbox BlackthornCity_DragonDensSignText, MSGBOX_SIGN
-	end
-
-BlackthornCity_TrainerTips::
-	msgbox BlackthornCity_TrainerTipsText, MSGBOX_SIGN
 	end
 
 BlackthornCity_MartSign::
@@ -226,9 +232,4 @@ BlackthornCity_MoveDeletersHouseSignText:
 
 BlackthornCity_DragonDensSignText:
 	.string "DRAGON'S DEN AHEAD$"
-
-BlackthornCity_TrainerTipsText:
-	.string "TRAINER TIPS\p"
-	.string "A POKéMON holding a MIRACLEBERRY will\n"
-	.string "cure itself of any status problem.$"
 @ END ditto:import_crystal_events
