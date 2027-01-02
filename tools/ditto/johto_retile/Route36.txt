@@ -1,0 +1,12 @@
+set Violet
+primary General
+rules outdoor path=sand
+include common
+include houses
+include trad
+include city
+put gate_side 14 5
+put porch_e 18 6
+put porch_w 13 6
+put gate_back4 46 14
+put lip 47 13

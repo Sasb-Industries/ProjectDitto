@@ -5,15 +5,39 @@
 @ the same hide flag and is lifted at the same moment. Proved by tests ja1_route30_* and
 @ check_johto_reach.py.
 
+@ Crystal's battle in progress: each RATTATA tackles in turn while JOEY speaks.
 Route30_YoungsterJoey_ImportantBattleScript::
 	lock
 	msgbox Route30_UseTackle, MSGBOX_DEFAULT
-	applymovement LOCALID_ROUTE30_JOEY_BATTLE, Common_Movement_FaceOriginalDirection
+	closemessage
+	playse SE_M_HEADBUTT
+	applymovement LOCALID_ROUTE30_JOEY_RATTATA, Route30_Movement_TackleUp
 	waitmovement 0
 	faceplayer
 	msgbox Route30_BigBattle, MSGBOX_DEFAULT
+	applymovement LOCALID_ROUTE30_JOEY_BATTLE, Common_Movement_FaceUp
+	waitmovement 0
+	closemessage
+	playse SE_M_HEADBUTT
+	applymovement LOCALID_ROUTE30_MIKEY_RATTATA, Route30_Movement_TackleDown
+	waitmovement 0
 	release
 	end
+
+@ The one tile they step into is the other RATTATA's: that is the hit.
+Route30_Movement_TackleUp:
+	lock_facing_direction
+	walk_fast_up
+	walk_fast_down
+	unlock_facing_direction
+	step_end
+
+Route30_Movement_TackleDown:
+	lock_facing_direction
+	walk_fast_down
+	walk_fast_up
+	unlock_facing_direction
+	step_end
 
 Route30_ObjectEvent::
 	end
@@ -60,6 +84,16 @@ Route30_Directions:
 Route30_EveryoneBattling:
 	.string "Everyone's having fun battling! You\n"
 	.string "should too!$"
+
+@ Project Ditto: NEW LINE for Sasha's review (Crystal warns a beginner about trainers)
+Route30_CooltrainerFScript::
+	msgbox Route30_Text_Watching, MSGBOX_NPC
+	end
+
+Route30_Text_Watching:
+	.string "I'm not a trainer.\p"
+	.string "But I love to watch a good battle.\n"
+	.string "You look like you've had plenty!$"
 
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for Route30, translated by tools/ditto/import_crystal_events.py.
@@ -120,10 +154,6 @@ Route30_FruitTree2_PickedToday::
 	setvar VAR_0x8009, TRUE
 	return
 
-Route30_CooltrainerFScript::
-	msgbox Route30_CooltrainerFText, MSGBOX_NPC
-	end
-
 Route30_Antidote::
 	finditem ITEM_PP_UP
 	end
@@ -182,11 +212,6 @@ Route30_BugCatcherDonAfterText:
 	.string "I ran out of POKé BALLS while I was\n"
 	.string "catching POKéMON.\p"
 	.string "I should've bought some more…$"
-
-Route30_CooltrainerFText:
-	.string "I'm not a trainer.\p"
-	.string "But if you look one in the eyes, prepare\n"
-	.string "to battle.$"
 
 Route30_SignText:
 	.string "ROUTE 30\p"

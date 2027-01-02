@@ -37,6 +37,8 @@ PlayersHouse1F_MomScript::
 	setflag FLAG_JOHTO_A1_MET_RELATIVE
 @ Project Ditto: NEW LINE for Sasha's review (the relative's welcome)
 	msgbox PlayersHouse1F_Text_Welcome, MSGBOX_DEFAULT
+	goto_if_ne VAR_JOHTO_A1_PROGRESS, 0, PlayersHouse1F_EventScript_RelativeHeal
+	msgbox PlayersHouse1F_Text_ElmWasLooking, MSGBOX_DEFAULT
 	goto PlayersHouse1F_EventScript_RelativeHeal
 	end
 
@@ -107,7 +109,10 @@ PlayersHouse1F_Text_Welcome:
 	.string "GRANDMA: {PLAYER}! You came all the\n"
 	.string "way from KANTO!\p"
 	.string "Welcome back to NEW BARK TOWN. I keep\n"
-	.string "this house ready for you.\p"
+	.string "this house ready for you.$"
+
+@ Only before PROF.ELM has been met: a player who skips the house first hears this later.
+PlayersHouse1F_Text_ElmWasLooking:
 	.string "PROF.ELM was looking for you.$"
 
 PlayersHouse1F_Text_YouShouldTakeQuickRest:

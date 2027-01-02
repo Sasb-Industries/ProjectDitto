@@ -1,0 +1,8 @@
+set Olivine
+primary General
+rules outdoor path=sand
+include common
+include houses
+include trad
+include city
+put gate 8 2

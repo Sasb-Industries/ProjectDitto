@@ -1,6 +1,5 @@
--- Johto items: Route 29's ball is picked up once and stays gone, Route 30's hidden item is
--- found once, and a cave ball (Dark Cave) is picked up too. The items are the stronger ones
--- that replaced Crystal's POTIONs (tools/ditto/johto_items.py).
+-- Johto items: Route 29's NUGGET ball is picked up once and stays gone, Route 30's hidden
+-- BIG PEARL is found once, and a cave ball (Dark Cave) is picked up too.
 test(function()
     newgame()
     warp(C.MAP_ROUTE_29, 46, 2)
@@ -32,7 +31,7 @@ test(function()
     interact()
     expect(dismiss() == 0 and keBagCount(C.ITEM_BIG_PEARL) == before + 1, "a second look finds nothing")
 
-    -- cave: Dark Cave's ball at (6,8), where Crystal's POTION was
+    -- cave: Dark Cave's CALCIUM at (6,8)
     before = keBagCount(C.ITEM_CALCIUM)
     warp(C.MAP_DARK_CAVE_VIOLET_ENTRANCE, 6, 10)
     wait(30)
@@ -40,5 +39,5 @@ test(function()
     expect(keObjectAt(6, 8) ~= nil, "the ball is in the Dark Cave at (6,8)")
     expect(talkto(6, 8) and not hascontrol(), "picked up the cave ball (" .. where() .. ")")
     dismiss()
-    expect(keBagCount(C.ITEM_CALCIUM) == before + 1 and keObjectAt(6, 8) == nil, "the cave ball's item is in the bag and the ball gone")
+    expect(keBagCount(C.ITEM_CALCIUM) == before + 1 and keObjectAt(6, 8) == nil, "the cave CALCIUM is in the bag and the ball gone")
 end)

@@ -1,0 +1,20 @@
+set Gate
+primary Building
+include rooms
+include low
+alias f = GenericBuilding2:281
+alias v = GenericBuilding2:28D
+alias h = GenericBuilding2:2A5
+alias cbl = q(GenericBuilding2:28D,GenericBuilding2:28D,GenericBuilding2:2A5,GenericBuilding2:2A5)
+alias cbr = q(GenericBuilding2:28D,GenericBuilding2:28D,GenericBuilding2:2A5,GenericBuilding2:2A5)
+alias ctr = q(GenericBuilding2:2A5,GenericBuilding2:2A6,GenericBuilding2:28D,GenericBuilding2:28D)
+alias ctl = q(GenericBuilding2:2A4,GenericBuilding2:2A5,GenericBuilding2:28D,GenericBuilding2:28D)
+at 0 0
+p.low p.win p.low p.win p.low p.low p.post p.low p.win p.pc
+GenericBuilding2:282 GenericBuilding2:282 GenericBuilding2:282 GenericBuilding2:282 GenericBuilding2:282 v GenericBuilding2:282 GenericBuilding2:282 GenericBuilding2:282 B:062
+f f f f f v f f f f
+f GenericBuilding2:2A4 h h h cbr f f f f
+f+mate1/u GenericBuilding2:284 GenericBuilding2:284 GenericBuilding2:2E6 GenericBuilding2:284 GenericBuilding2:284 f f f f+matw1/u
+f+mate2/u f f f f f f f f f+matw2/u
+f f f f f f f f f f
+f f f f f f f f f f

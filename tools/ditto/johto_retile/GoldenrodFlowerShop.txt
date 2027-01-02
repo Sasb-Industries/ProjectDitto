@@ -1,0 +1,15 @@
+set Houses
+primary Building
+include rooms
+include low
+alias t1 = B:001+trough1/u
+alias t2 = B:001+trough2/u
+at 0 0
+o.low o.pic o.low o.win o.win o.low o.low o.win
+B:009 B:009 t1 t2 B:009 B:009 t1 t2
+t1 B:001 B:001 B:001 B:001 B:001 t2 t1
+t2 B:001 B:001 B:001 B:001 B:001 B:001 B:047
+t1 t2 B:001 B:064 B:010 B:011 B:001 B:04F
+t2 t1 B:001 B:001 B:058 B:059 B:001 B:04F
+B:047 B:001 B:001 B:001 B:001 B:001 B:001 B:047
+B:04F B:001 B:001+matl/u B:001+matr/u B:001 B:001 B:001 B:04F

@@ -1,0 +1,14 @@
+set Cianwood
+primary General
+rules outdoor path=sand
+include common
+include houses
+include trad
+include city
+put house_red_low 4 15
+put house_red_low 8 29
+put house_red_low 14 35
+put gym 6 39
+put house_red_low 16 39
+put center 22 39
+put house_red_low 14 45
