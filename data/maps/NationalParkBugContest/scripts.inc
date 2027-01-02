@@ -59,6 +59,16 @@ DittoBugContest_Text_AlreadyCaught:
 	.string "THIS: {STR_VAR_3}\p"
 	.string "Switch POKéMON?$"
 
+NationalParkBugContest_TrainerTipsSign::
+	msgbox NationalParkBugContest_Text_Tips, MSGBOX_SIGN
+	end
+
+@ Project Ditto: NEW LINE for Sasha's review
+NationalParkBugContest_Text_Tips:
+	.string "TRAINER TIPS\p"
+	.string "In the Bug-Catching Contest, a catch\n"
+	.string "with lots of HP left scores higher.$"
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for NationalParkBugContest, translated by tools/ditto/import_crystal_events.py.
 
@@ -147,10 +157,6 @@ NationalParkBugContest_BattleNoticeSign::
 	msgbox NationalParkBugContest_BattleNoticeText, MSGBOX_SIGN
 	end
 
-NationalParkBugContest_TrainerTipsSign::
-	msgbox NationalParkBugContest_TrainerTipsText, MSGBOX_SIGN
-	end
-
 NationalParkBugContest_BugCatchingContestant1AText:
 	.string "DON: I'm going to win! Don't bother me.$"
 
@@ -200,9 +206,4 @@ NationalParkBugContest_BattleNoticeText:
 	.string "What is this notice?\p"
 	.string "Please battle only in the grass.\p"
 	.string "NATIONAL PARK WARDEN'S OFFICE$"
-
-NationalParkBugContest_TrainerTipsText:
-	.string "TRAINER TIPS\p"
-	.string "Print out MAIL by opening it then\n"
-	.string "pressing START.$"
 @ END ditto:import_crystal_events
