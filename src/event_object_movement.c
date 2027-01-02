@@ -559,6 +559,11 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_KantoMeteorite,          OBJ_EVENT_PAL_TAG_KANTO_METEORITE},
     {gObjectEventPal_KantoSeagallop,          OBJ_EVENT_PAL_TAG_KANTO_SEAGALLOP},
     {gObjectEventPal_KantoSSAnne,             OBJ_EVENT_PAL_TAG_KANTO_SS_ANNE},
+    {gObjectEventPal_KantoNpcWhiteReflection, OBJ_EVENT_PAL_TAG_KANTO_NPC_WHITE_REFLECTION},
+    {gObjectEventPal_KantoNpcPinkReflection,  OBJ_EVENT_PAL_TAG_KANTO_NPC_PINK_REFLECTION},
+    {gObjectEventPal_KantoNpcBlueReflection,  OBJ_EVENT_PAL_TAG_KANTO_NPC_BLUE_REFLECTION},
+    {gObjectEventPal_KantoNpcGreenReflection, OBJ_EVENT_PAL_TAG_KANTO_NPC_GREEN_REFLECTION},
+// ditto:kanto_palettes end
     {gObjectEventPal_DittoJirachi,            OBJ_EVENT_PAL_TAG_DITTO_JIRACHI},
 // ditto:johto_mons_palettes begin (make_johto_pokemon_objects.py)
     {gObjectEventPal_JohtoMon0, OBJ_EVENT_PAL_TAG_JOHTO_MON_0},
@@ -566,11 +571,6 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_JohtoMon2, OBJ_EVENT_PAL_TAG_JOHTO_MON_2},
     {gObjectEventPal_JohtoMonRed, OBJ_EVENT_PAL_TAG_JOHTO_MON_RED},
 // ditto:johto_mons_palettes end
-    {gObjectEventPal_KantoNpcWhiteReflection, OBJ_EVENT_PAL_TAG_KANTO_NPC_WHITE_REFLECTION},
-    {gObjectEventPal_KantoNpcPinkReflection,  OBJ_EVENT_PAL_TAG_KANTO_NPC_PINK_REFLECTION},
-    {gObjectEventPal_KantoNpcBlueReflection,  OBJ_EVENT_PAL_TAG_KANTO_NPC_BLUE_REFLECTION},
-    {gObjectEventPal_KantoNpcGreenReflection, OBJ_EVENT_PAL_TAG_KANTO_NPC_GREEN_REFLECTION},
-// ditto:kanto_palettes end
 // ditto:johto_people_palettes begin (make_johto_people_objects.py)
     {gObjectEventPal_JohtoSilver, OBJ_EVENT_PAL_TAG_JOHTO_SILVER},
     {gObjectEventPal_JohtoSilverReflection, OBJ_EVENT_PAL_TAG_JOHTO_SILVER_REFLECTION},
