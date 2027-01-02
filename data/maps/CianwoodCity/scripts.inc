@@ -107,18 +107,18 @@ CianwoodCity_Movement_PlayerFaceDown:
 	face_down
 	step_end
 
-@ Crystal has Suicune jump down the path and then off over the sea; here it runs down the path
-@ beside the player and away along the shore, then vanishes (an object cannot walk onto water).
+@ Crystal's fast_jump_step: Suicune leaps down past the player and away over the sea, two tiles a bound
 CianwoodCity_Movement_SuicuneApproach:
-	walk_fast_down
-	walk_fast_down
+	jump_2_down
+	jump_2_down
+	jump_2_right
 	step_end
 
 CianwoodCity_Movement_SuicuneDepart:
-	walk_fast_down
-	walk_fast_right
-	walk_fast_right
-	walk_fast_right
+	jump_2_right
+	jump_2_up
+	jump_2_right
+	jump_2_right
 	step_end
 
 CianwoodCity_Movement_EusineApproach:

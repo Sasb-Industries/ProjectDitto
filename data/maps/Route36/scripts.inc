@@ -46,13 +46,14 @@ Route36_SuicuneScript::
 	releaseall
 	end
 
+@ Crystal's fast_jump_step: two tiles a bound, over whatever is there
 Route36_Movement_SuicuneRuns:
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	walk_fast_right
-	walk_fast_right
-	walk_fast_right
+	jump_2_down
+	jump_2_down
+	jump_2_down
+	jump_2_right
+	jump_2_right
+	jump_2_right
 	step_end
 
 Route36_SudowoodoScript::
