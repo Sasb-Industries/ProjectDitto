@@ -30,19 +30,19 @@ UnionCave1F_TrainerFirebreatherBill::
 	end
 
 UnionCave1F_GreatBall::
-	finditem ITEM_GREAT_BALL
+	finditem ITEM_ULTRA_BALL, 3
 	end
 
 UnionCave1F_XAttack::
-	finditem ITEM_X_ATTACK
+	finditem ITEM_PROTEIN
 	end
 
 UnionCave1F_Potion::
-	finditem ITEM_POTION
+	finditem ITEM_NUGGET
 	end
 
 UnionCave1F_Awakening::
-	finditem ITEM_AWAKENING
+	finditem ITEM_MAX_REVIVE
 	end
 
 UnionCave1F_HikerDanielSeenText:

@@ -906,7 +906,7 @@ IlexForest_EventScript_Moonstone::
 @ Crystal map callback not ported: MAPCALLBACK_OBJECTS, IlexForestFarfetchdCallback
 
 IlexForest_Revive::
-	finditem ITEM_REVIVE
+	finditem ITEM_MAX_REVIVE
 	end
 
 IlexForest_LassScript::
@@ -919,15 +919,15 @@ IlexForest_TrainerBugCatcherWayne::
 	end
 
 IlexForest_XAttack::
-	finditem ITEM_X_ATTACK
+	finditem ITEM_BIG_MUSHROOM, 2
 	end
 
 IlexForest_Antidote::
-	finditem ITEM_ANTIDOTE
+	finditem ITEM_CARBOS
 	end
 
 IlexForest_Ether::
-	finditem ITEM_ETHER
+	finditem ITEM_MAX_ETHER
 	end
 
 IlexForest_Signpost::

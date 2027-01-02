@@ -19,7 +19,7 @@ OlivineLighthouse5F_RareCandy::
 	end
 
 OlivineLighthouse5F_SuperRepel::
-	finditem ITEM_SUPER_REPEL
+	finditem ITEM_ULTRA_REPEL, 3
 	end
 
 OlivineLighthouse5F_SailorErnestSeenText:

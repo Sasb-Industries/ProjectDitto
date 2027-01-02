@@ -51,7 +51,7 @@
       "x": 2,
       "y": 10,
       "elevation": 0,
-      "item": "ITEM_ICE_HEAL",
+      "item": "ITEM_MAX_REVIVE",
       "flag": "FLAG_JOHTO_HIDDEN_ITEM_ICE_PATH_B2F_BLACKTHORN_SIDE_ICE_HEAL"
     }
   ]

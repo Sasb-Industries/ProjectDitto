@@ -1,0 +1,9 @@
+# New Bark Town: Pallet's twin, as in the originals.
+set NewBark
+primary General
+rules outdoor path=sand
+include pallet
+put lab6 4 0
+put house44 12 1
+put house3 2 9
+put house3 10 11

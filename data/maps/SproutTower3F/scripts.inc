@@ -168,7 +168,7 @@ SproutTower3F_TrainerSageNeal::
 	end
 
 SproutTower3F_Potion::
-	finditem ITEM_POTION
+	finditem ITEM_STAR_PIECE
 	end
 
 SproutTower3F_EscapeRope::

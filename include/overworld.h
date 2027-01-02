@@ -194,6 +194,20 @@ struct DittoTestMailbox
 };
 
 extern struct DittoTestMailbox gDittoTest;
+
+// src/event_object_movement.c: scripted steps into a wall (1), onto water (2) or onto somebody (3)
+#define DITTO_BAD_STEPS 32
+struct DittoBadStep
+{
+    u8 kind;
+    u8 localId;
+    u8 mapGroup;
+    u8 mapNum;
+    s16 x;
+    s16 y;
+};
+extern struct DittoBadStep gDittoBadSteps[DITTO_BAD_STEPS];
+extern u16 gDittoBadStepCount;
 void CB2_DittoTestNewGame(void);
 #endif
 

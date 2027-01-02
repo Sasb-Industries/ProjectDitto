@@ -1,0 +1,23 @@
+set Ecruteak
+primary General
+rules outdoor path=cobble
+include common
+include houses
+include trad
+include city
+put mart 28 18
+put gym 4 23
+put center 22 23
+put gate_side 36 23
+put porch_w 35 24
+put trad_tin 36 0
+put trad_house_blind 16 0
+put trad_house_blind 12 8
+put trad_hall 16 8
+put trad_house_blind 4 14
+put trad_house_blind 12 14
+put trad_house_blind 28 24
+put trad_house 22 18
+put trad_house 12 24
+put trad_burned 4 1
+put trad_house_low 4 19

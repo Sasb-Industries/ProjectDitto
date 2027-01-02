@@ -675,7 +675,7 @@ TeamRocketBaseB1F_TrainerScientistJed::
 	end
 
 TeamRocketBaseB1F_HyperPotion::
-	finditem ITEM_HYPER_POTION
+	finditem ITEM_MAX_POTION, 2
 	end
 
 TeamRocketBaseB1F_Nugget::
@@ -683,7 +683,7 @@ TeamRocketBaseB1F_Nugget::
 	end
 
 TeamRocketBaseB1F_GuardSpec::
-	finditem ITEM_GUARD_SPEC
+	finditem ITEM_PP_UP
 	end
 
 TeamRocketBaseB1F_SecurityCamera::

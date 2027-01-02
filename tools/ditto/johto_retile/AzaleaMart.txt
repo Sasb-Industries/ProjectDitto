@@ -1,0 +1,15 @@
+# Johto's Poké Marts: FireRed's shelves and counter.
+set Mart
+primary Building
+include rooms
+include low
+alias f = Mart:281
+at 0 0
+Mart:286 Mart:287 Mart:285 Mart:292 Mart:293 Mart:294 Mart:292 Mart:293 Mart:294 Mart:292 Mart:293 Mart:294
+Mart:28E Mart:28F Mart:295 Mart:29A Mart:29B Mart:29C Mart:29A Mart:29B Mart:29C Mart:29A Mart:29B Mart:29C
+Mart:284 Mart:284 Mart:29D Mart:2A2 Mart:2A3 Mart:2A4 Mart:2A2 Mart:2A3 Mart:2A4 Mart:2A2 Mart:2A3 Mart:2A4
+Mart:2A9 Mart:2AA Mart:2A5 Mart:28B Mart:296 Mart:297 Mart:296 Mart:297 Mart:296 Mart:297 f Mart:296
+Mart:2B1 Mart:2B2 Mart:2AD Mart:28B Mart:29E Mart:29F Mart:29E Mart:29F Mart:29E Mart:29F Mart:28B Mart:29E
+Mart:2C1 Mart:2C2 Mart:28B f Mart:2AE Mart:2AF Mart:2AE Mart:2AF Mart:2AE Mart:2AF Mart:28B Mart:2A6
+Mart:284 Mart:284 Mart:28C f Mart:284 Mart:284 Mart:284 Mart:284 Mart:284 Mart:284 Mart:28C Mart:2A6
+f f f+matl/u f+matr/u f f f f f f f Mart:2AE

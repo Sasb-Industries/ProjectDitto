@@ -272,7 +272,7 @@ MountMortarB1F_MapScripts::
 	.byte 0
 
 MountMortarB1F_HyperPotion::
-	finditem ITEM_HYPER_POTION
+	finditem ITEM_STAR_PIECE
 	end
 
 MountMortarB1F_Carbos::

@@ -7,6 +7,9 @@
     python3 tools/ditto/test/run.py --out DIR    # where screenshots go (default: build/ditto-test)
     python3 tools/ditto/test/run.py -j 4         # run 4 tests at a time (default 1)
 
+A BADSTEP line names a scripted step that put somebody in a wall, on water or on top of
+somebody else. It does not fail the test: some are meant (boarding a boat), most are not.
+
 Every test runs on its own copy of the ROM, so in-game saves never meet. The chained
 playthroughs (CHAINS) load the state the part before them saved: each chain runs in order.
 
@@ -24,7 +27,7 @@ ROM = REPO / "pokeemerald_modern.gba"
 ELF = REPO / "pokeemerald_modern.elf"
 NM = Path(os.environ.get("DEVKITARM", "/opt/devkitpro/devkitARM")) / "bin/arm-none-eabi-nm"
 MGBA = Path(os.environ.get("DITTO_MGBA", REPO.parent / ".ditto-tools/mgba/build/mgba-headless"))
-SYMBOLS = ["gDittoTest", "gSaveBlock1Ptr", "gSaveBlock2Ptr", "gMain", "gPlayerPartyCount", "gBackupMapLayout", "gPlayerAvatar", "gObjectEvents", "gPlayerParty", "gStringVar4"]
+SYMBOLS = ["gDittoTest", "gSaveBlock1Ptr", "gSaveBlock2Ptr", "gMain", "gPlayerPartyCount", "gBackupMapLayout", "gPlayerAvatar", "gObjectEvents", "gPlayerParty", "gStringVar4", "gDittoBadSteps", "gDittoBadStepCount"]
 HEADERS = ["constants/flags.h", "constants/vars.h", "constants/items.h", "constants/moves.h",
            "constants/species.h", "constants/map_groups.h", "constants/maps.h", "constants/songs.h",
            "constants/opponents.h", "constants/abilities.h"]
@@ -134,7 +137,7 @@ def main():
                 except BaseException as e:  # a broken test must count as a failure, not vanish
                     ok, lines = False, [f"FAIL the runner stopped: {e!r}"]
                 out = [("ok   " if ok else "FAIL ") + t.name]
-                out += ["       " + l for l in lines if args.verbose or not ok or l.startswith("FAIL")]
+                out += ["       " + l for l in lines if args.verbose or not ok or l.startswith(("FAIL", "BADSTEP"))]
                 print("\n".join(out) + "\n", end="", flush=True)
                 bad += not ok
         return bad

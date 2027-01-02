@@ -125,7 +125,7 @@
       "x": 3,
       "y": 13,
       "elevation": 0,
-      "item": "ITEM_HYPER_POTION",
+      "item": "ITEM_MAX_POTION",
       "flag": "FLAG_JOHTO_HIDDEN_ITEM_OLIVINE_LIGHTHOUSE_5F_HYPER_POTION"
     }
   ]

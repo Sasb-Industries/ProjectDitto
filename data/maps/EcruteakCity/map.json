@@ -61,7 +61,7 @@
       "x": 21,
       "y": 29,
       "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_WALK_LEFT_AND_RIGHT",
+      "movement_type": "MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT",
       "movement_range_x": 2,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
@@ -87,7 +87,7 @@
       "x": 9,
       "y": 22,
       "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_WALK_LEFT_AND_RIGHT",
+      "movement_type": "MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT",
       "movement_range_x": 1,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
@@ -292,7 +292,7 @@
       "x": 23,
       "y": 14,
       "elevation": 0,
-      "item": "ITEM_HYPER_POTION",
+      "item": "ITEM_MAX_ELIXIR",
       "flag": "FLAG_JOHTO_HIDDEN_ITEM_ECRUTEAK_CITY_HYPER_POTION"
     }
   ]

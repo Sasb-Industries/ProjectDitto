@@ -20,6 +20,7 @@
 #include "overworld.h"
 #include "palette.h"
 #include "random.h"
+#include "script.h"
 #include "sprite.h"
 #include "task.h"
 #include "trainer_see.h"
@@ -2392,8 +2393,54 @@ static void UNUSED IncrementObjectEventCoords(struct ObjectEvent *objectEvent, s
     objectEvent->currentCoords.y += y;
 }
 
+#ifdef DITTO_TEST_HOOKS
+// Project Ditto: every scripted step (applymovement) that ends somewhere a person could not stand: in a wall, on
+// water or on top of somebody else. The test runner prints them (lib.lua); a player's build has none of this.
+EWRAM_DATA struct DittoBadStep gDittoBadSteps[DITTO_BAD_STEPS] = {0};
+EWRAM_DATA u16 gDittoBadStepCount = 0;
+
+static void DittoCheckScriptedStep(struct ObjectEvent *objectEvent, s16 x, s16 y)
+{
+    u32 i, kind = 0;
+    u32 behavior = MapGridGetMetatileBehaviorAt(x, y);
+    struct DittoBadStep *step;
+
+    if (!objectEvent->heldMovementActive || !ArePlayerFieldControlsLocked() || objectEvent->invisible)
+        return;
+    if (x == objectEvent->currentCoords.x && y == objectEvent->currentCoords.y)
+        return;
+    if (MapGridGetCollisionAt(x, y) != 0 && !MetatileBehavior_IsDoor(behavior) && !MetatileBehavior_IsNonAnimDoor(behavior))
+        kind = 1;
+    else if (MetatileBehavior_IsSurfableWaterOrUnderwater(behavior)
+          && !MetatileBehavior_IsSurfableWaterOrUnderwater(MapGridGetMetatileBehaviorAt(objectEvent->currentCoords.x, objectEvent->currentCoords.y)))
+        kind = 2;
+    else
+    {
+        for (i = 0; i < OBJECT_EVENTS_COUNT; i++)
+        {
+            if (gObjectEvents[i].active && &gObjectEvents[i] != objectEvent && !gObjectEvents[i].invisible
+             && gObjectEvents[i].currentCoords.x == x && gObjectEvents[i].currentCoords.y == y)
+                kind = 3;
+        }
+    }
+    if (kind == 0)
+        return;
+    step = &gDittoBadSteps[gDittoBadStepCount % DITTO_BAD_STEPS];
+    step->kind = kind;
+    step->localId = objectEvent->localId;
+    step->mapNum = gSaveBlock1Ptr->location.mapNum;
+    step->mapGroup = gSaveBlock1Ptr->location.mapGroup;
+    step->x = x - MAP_OFFSET;
+    step->y = y - MAP_OFFSET;
+    gDittoBadStepCount++;
+}
+#endif
+
 void ShiftObjectEventCoords(struct ObjectEvent *objectEvent, s16 x, s16 y)
 {
+#ifdef DITTO_TEST_HOOKS
+    DittoCheckScriptedStep(objectEvent, x, y);
+#endif
     objectEvent->previousCoords.x = objectEvent->currentCoords.x;
     objectEvent->previousCoords.y = objectEvent->currentCoords.y;
     objectEvent->currentCoords.x = x;

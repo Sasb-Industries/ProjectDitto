@@ -1,0 +1,4 @@
+# The Ice Path: Icefall Cave's ice.
+set CaveIce
+primary General
+rules cave look=ice
