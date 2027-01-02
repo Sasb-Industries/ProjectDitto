@@ -27,6 +27,7 @@ extern const struct TilesetTimePalettes gTilesetTimePalettes[]; // ends with an 
 void DayNight_LatchPeriod(void);
 const u16 (*DayNight_GetTilesetPalettes(const struct Tileset *tileset))[16];
 void DayNight_TintBgPalettes(u16 offset, u16 numColors);
+void DayNight_TintSceneColors(u16 offset, u16 numColors);
 void DayNight_OnPrimaryTilesetPaletteLoaded(const struct MapLayout *mapLayout);
 bool8 DayNight_PrimaryTilesetPaletteIsStale(const struct MapLayout *mapLayout);
 void DayNight_ClearObjectPaletteRecords(void);
