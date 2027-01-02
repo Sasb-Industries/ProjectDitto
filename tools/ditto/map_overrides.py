@@ -159,4 +159,8 @@ def patch_warps(name, warps):
                 raise SystemExit(f"map_overrides: {name} has no warp {i}")
             warps[i]["dest_map"], warps[i]["dest_warp_id"] = dest_map, dest_id
     warps.extend(dict(w) for w in EXTRA_WARPS.get(name, []))
+    # Crystal's Pokémon Centers have stairs to a cable club floor that does not exist here (the attendant
+    # is on the ground floor): a warp onto itself, always the last one. The stairs are drawn as floor.
+    if name.endswith("Pokecenter1F") and len(warps) > 2 and warps[-1]["dest_warp_id"] == str(len(warps) - 1):
+        warps.pop()
     return warps

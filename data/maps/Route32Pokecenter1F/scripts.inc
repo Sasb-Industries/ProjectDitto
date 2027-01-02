@@ -1,6 +1,6 @@
 
 @ ---- Area 2 hand script. Crystal's FishingGuru gives the OLD ROD; the player already has one from Hoenn, so a
-@ player who owns an OLD ROD gets a MYSTIC WATER instead (the brief's substitute rule, review wanted).
+@ player who owns any rod gets a MYSTIC WATER instead (the brief's substitute rule, review wanted).
 Route32Pokecenter1F_FishingGuruScript::
 	lock
 	faceplayer
@@ -9,6 +9,10 @@ Route32Pokecenter1F_FishingGuruScript::
 	goto_if_eq VAR_RESULT, NO, Route32Pokecenter1F_FishingGuruScript_No
 	msgbox Route32Pokecenter1F_Text_Route32Pokecenter1FFishingGuruText_Yes, MSGBOX_DEFAULT
 	checkitem ITEM_OLD_ROD
+	goto_if_eq VAR_RESULT, TRUE, Route32Pokecenter1F_FishingGuruScript_Substitute
+	checkitem ITEM_GOOD_ROD
+	goto_if_eq VAR_RESULT, TRUE, Route32Pokecenter1F_FishingGuruScript_Substitute
+	checkitem ITEM_SUPER_ROD
 	goto_if_eq VAR_RESULT, TRUE, Route32Pokecenter1F_FishingGuruScript_Substitute
 	checkitemspace ITEM_OLD_ROD
 	goto_if_eq VAR_RESULT, FALSE, Route32Pokecenter1F_FishingGuruScript_NoRoom
@@ -43,9 +47,10 @@ Route32Pokecenter1F_FishingGuruScript_After::
 
 @ Project Ditto: NEW LINE for Sasha's review (the OLD ROD substitute)
 Route32Pokecenter1F_Text_AlreadyHaveRod:
-	.string "Oh, you already have a ROD of your\n"
-	.string "own! Then take this instead.\p"
-	.string "It makes water-type moves stronger.$"
+	.string "Oh, but you've fished plenty already,\n"
+	.string "haven't you? I can tell.\p"
+	.string "Then take this instead. It makes\n"
+	.string "WATER-type moves stronger.$"
 
 @ Project Ditto: NEW LINE for Sasha's review
 Route32Pokecenter1F_Text_NoRoom:
@@ -57,9 +62,9 @@ Route32Pokecenter1F_Text_Route32Pokecenter1FFishingGuruText_Question:
 	.string "You saw people fishing? How about you?\p"
 	.string "Would you like one of my RODS?$"
 
+@ Project Ditto: NEW LINE for Sasha's review
 Route32Pokecenter1F_Text_Route32Pokecenter1FFishingGuruText_Yes:
-	.string "Heh, that's good to hear.\p"
-	.string "Now you're an angler too!$"
+	.string "Heh, that's good to hear.$"
 
 Route32Pokecenter1F_Text_Route32Pokecenter1FFishingGuruText_GiveOldRod:
 	.string "Fishing is great!\p"

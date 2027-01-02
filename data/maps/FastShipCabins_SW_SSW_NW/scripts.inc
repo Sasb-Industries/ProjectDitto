@@ -74,7 +74,7 @@ FastShipCabins_SW_SSW_NW_FastShipCabinsNorthwestCabinTrashcan::
 
 FastShipCabins_SW_SSW_NW_FirebreatherLyleSeenText:
 	.string "I'm going to KANTO to put on\n"
-	.string "fire-breathing shows!$"
+	.string "firebreathing shows!$"
 
 FastShipCabins_SW_SSW_NW_FirebreatherLyleBeatenText:
 	.string "Fizzle… The flame's tiny…$"

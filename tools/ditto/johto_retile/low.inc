@@ -1,4 +1,4 @@
-# Made by make_low_walls.py: walls one cell high, for the looks o (olive), g (green), s (grey), p (pale).
+# Made by make_low_walls.py: walls one cell high, for the looks o (olive), g (green), s (grey), p (pale), l (laboratory).
 alias o.low = art:low@0,0
 alias o.pic = art:low@1,0
 alias o.win = art:low@2,0
@@ -43,6 +43,17 @@ alias p.tv = art:low@7,3
 alias p.pc = art:low@8,3
 alias p.dl = art:low@9,3
 alias p.dr = art:low@10,3
+alias l.low = art:low@0,4
+alias l.pic = art:low@1,4
+alias l.win = art:low@2,4
+alias l.post = art:low@3,4
+alias l.clock = art:low@4,4
+alias l.radio = art:low@5,4
+alias l.plant = art:low@6,4
+alias l.tv = art:low@7,4
+alias l.pc = art:low@8,4
+alias l.dl = art:low@9,4
+alias l.dr = art:low@10,4
 alias mate1 = art:bits@0,0
 alias matw1 = art:bits@1,0
 alias trough1 = art:bits@2,0

@@ -251,11 +251,11 @@ CianwoodCity_LassText:
 	.string "fighting POKéMON.$"
 
 CianwoodCity_SignText:
-	.string "CIANWOOD CITY\p"
+	.string "CIANWOOD CITY\n"
 	.string "A Port Surrounded by Rough Seas$"
 
 CianwoodCity_CianwoodGymSignText:
-	.string "CIANWOOD CITY POKéMON GYM\p"
+	.string "CIANWOOD CITY POKéMON GYM\n"
 	.string "LEADER: CHUCK\p"
 	.string "His Roaring Fists Do the Talking$"
 
@@ -265,7 +265,7 @@ CianwoodCity_CianwoodPharmacySignText:
 	.string "Queries$"
 
 CianwoodCity_CianwoodPhotoStudioSignText:
-	.string "CIANWOOD CITY PHOTO STUDIO\p"
+	.string "CIANWOOD CITY PHOTO STUDIO\n"
 	.string "Take a Snapshot as a Keepsake!$"
 
 CianwoodCity_CianwoodPokeSeerSignText:

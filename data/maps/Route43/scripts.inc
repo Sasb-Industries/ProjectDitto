@@ -159,10 +159,10 @@ Route43_CamperSpencerAfterBattleText:
 	.string "We were planning to camp there.$"
 
 Route43_Sign1Text:
-	.string "ROUTE 43\p"
+	.string "ROUTE 43\n"
 	.string "LAKE OF RAGE - MAHOGANY TOWN$"
 
 Route43_Sign2Text:
-	.string "ROUTE 43\p"
+	.string "ROUTE 43\n"
 	.string "LAKE OF RAGE - MAHOGANY TOWN$"
 @ END ditto:import_crystal_events

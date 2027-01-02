@@ -156,6 +156,6 @@ Route26_FisherScottAfterBattleText:
 	.string "POKéMON if you give up.$"
 
 Route26_SignText:
-	.string "ROUTE 26\p"
+	.string "ROUTE 26\n"
 	.string "POKéMON LEAGUE RECEPTION GATE$"
 @ END ditto:import_crystal_events

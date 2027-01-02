@@ -219,13 +219,13 @@ BlackthornCity_BlackthornCooltrainerF2Text:
 	.string "You must be a real hotshot trainer!$"
 
 BlackthornCity_SignText:
-	.string "BLACKTHORN CITY\p"
+	.string "BLACKTHORN CITY\n"
 	.string "A Quiet Mountain Retreat$"
 
 BlackthornCity_BlackthornGymSignText:
 	.string "BLACKTHORN CITY POKéMON GYM LEADER:\n"
-	.string "CLAIR\p"
-	.string "The Blessed User of Dragon POKéMON$"
+	.string "CLAIR The Blessed User of Dragon\l"
+	.string "POKéMON$"
 
 BlackthornCity_MoveDeletersHouseSignText:
 	.string "MOVE DELETER'S HOUSE$"

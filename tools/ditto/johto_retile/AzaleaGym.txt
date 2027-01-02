@@ -1,0 +1,29 @@
+# Made by make_gyms.py from Crystal's plan. Celadon's greenhouse, gone wild.
+set GymBug
+primary Building
+include rooms
+include gyms
+alias f = CeladonGym:2A5
+alias big0 = art:bigtree@0,0
+alias big1 = art:bigtree@1,0
+alias big2 = art:bigtree@0,1
+alias big3 = art:bigtree@1,1
+alias big4 = art:bigtree@0,2
+alias big5 = art:bigtree@1,2
+at 0 0
+glass glass glass glass glass glass glass glass glass glass
+CeladonGym:281+bloom/u CeladonGym:281+bloom/u CeladonGym:281+bloom/u CeladonGym:281+bloom/u CeladonGym:281+bloom/u CeladonGym:281+bloom/u CeladonGym:281+bloom/u CeladonGym:281+bloom/u CeladonGym:281+bloom/u CeladonGym:281+bloom/u
+CeladonGym:281 CeladonGym:281 CeladonGym:281 CeladonGym:281 CeladonGym:281 CeladonGym:281 CeladonGym:281 CeladonGym:281 CeladonGym:282 CeladonGym:281
+CeladonGym:281 CeladonGym:282 CeladonGym:281 CeladonGym:281 CeladonGym:281 CeladonGym:281 CeladonGym:281 CeladonGym:281 CeladonGym:281 CeladonGym:281
+CeladonGym:281 CeladonGym:281 CeladonGym:281+bloom/u CeladonGym:281+bush/u CeladonGym:281 CeladonGym:282 CeladonGym:281+bush/u CeladonGym:281+bloom/u CeladonGym:281 CeladonGym:281
+CeladonGym:281 CeladonGym:281 f+bush/u f CeladonGym:281+big0/u CeladonGym:281+big1/u f f+bush/u CeladonGym:281 CeladonGym:282
+f f+bloom/u f f CeladonGym:281+big2/u CeladonGym:281+big3/u f f f+bloom/u f
+f f+bloom/u f f CeladonGym:281+big4/u CeladonGym:281+big5/u f f f+bloom/u f
+CeladonGym:281 CeladonGym:281 f+bush/u f CeladonGym:281 CeladonGym:281 f f+bush/u CeladonGym:281 CeladonGym:281
+CeladonGym:281 CeladonGym:281 CeladonGym:281+bloom/u CeladonGym:281+bush/u CeladonGym:281 CeladonGym:281 CeladonGym:281+bush/u CeladonGym:281+bloom/u CeladonGym:281 CeladonGym:281
+CeladonGym:281 CeladonGym:281 CeladonGym:281 CeladonGym:281 CeladonGym:281 CeladonGym:281 CeladonGym:281 CeladonGym:282 CeladonGym:281 CeladonGym:281
+CeladonGym:282 CeladonGym:281 CeladonGym:281 CeladonGym:281 CeladonGym:281 CeladonGym:281 CeladonGym:281 CeladonGym:281 CeladonGym:281 CeladonGym:281
+CeladonGym:281+bush/u CeladonGym:281+bush/u f f+statue/u f f f+statue/u f CeladonGym:281+bush/u CeladonGym:281+bush/u
+CeladonGym:281+bloom/u CeladonGym:281+bloom/u f f+statue_/u f f f+statue_/u f CeladonGym:281+bloom/u CeladonGym:281+bloom/u
+CeladonGym:281+bush/u CeladonGym:281+bush/u f+bloom/u f f f f f CeladonGym:281+bush/u CeladonGym:281+bush/u
+CeladonGym:281+bloom/u CeladonGym:281+bloom/u f+bloom/u f f+matl/u f+matr/u f f CeladonGym:281+bloom/u CeladonGym:281+bloom/u

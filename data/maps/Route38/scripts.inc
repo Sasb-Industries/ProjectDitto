@@ -104,7 +104,7 @@ Route38_BeautyOliviaBeatenText:
 	.string "We drink MOOMOO MILK every day.$"
 
 Route38_SignText:
-	.string "ROUTE 38\p"
+	.string "ROUTE 38\n"
 	.string "OLIVINE CITY - ECRUTEAK CITY$"
 
 Route38_TrainerTipsText:

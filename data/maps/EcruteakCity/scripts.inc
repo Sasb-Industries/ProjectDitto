@@ -141,14 +141,13 @@ EcruteakCity_TinTowerSignText:
 
 EcruteakCity_EcruteakGymSignText:
 	.string "ECRUTEAK CITY POKéMON GYM LEADER:\n"
-	.string "MORTY\p"
-	.string "The Mystic Seer of the Future$"
+	.string "MORTY The Mystic Seer of the Future$"
 
 EcruteakCity_EcruteakDanceTheaterSignText:
 	.string "ECRUTEAK DANCE THEATER$"
 
 EcruteakCity_BurnedTowerSignText:
-	.string "BURNED TOWER\p"
+	.string "BURNED TOWER\n"
 	.string "It was destroyed by a mysterious fire.\p"
 	.string "Please stay away, as it is unsafe.$"
 @ END ditto:import_crystal_events

@@ -346,16 +346,16 @@ VioletCity_YoungsterText:
 	.string "Cool!$"
 
 VioletCity_SignText:
-	.string "VIOLET CITY\p"
+	.string "VIOLET CITY\n"
 	.string "The City of Nostalgic Scents$"
 
 VioletCity_VioletGymSignText:
 	.string "VIOLET CITY POKéMON GYM LEADER:\n"
-	.string "FALKNER\p"
-	.string "The Elegant Master of Flying POKéMON$"
+	.string "FALKNER The Elegant Master of Flying\l"
+	.string "POKéMON$"
 
 VioletCity_SproutTowerSignText:
-	.string "SPROUT TOWER\p"
+	.string "SPROUT TOWER\n"
 	.string "Experience the Way of POKéMON$"
 
 VioletCity_EarlsPokemonAcademySignText:

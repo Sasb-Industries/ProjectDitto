@@ -162,7 +162,7 @@ DittoJohto_EventScript_TeamRocketOath::
 	end
 
 DittoJohto_Text_TeamRocketOathText:
-	.string "TEAM ROCKET OATH\p"
+	.string "TEAM ROCKET OATH\n"
 	.string "Steal POKéMON for profit!\p"
 	.string "Exploit POKéMON for profit!\p"
 	.string "All POKéMON exist for the glory of TEAM\n"

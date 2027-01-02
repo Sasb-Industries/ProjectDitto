@@ -572,7 +572,7 @@ CherrygroveCity_PokecenterSign::
 	goto DittoJohto_EventScript_PokecenterSign
 
 CherrygroveCity_SignText:
-	.string "CHERRYGROVE CITY\p"
+	.string "CHERRYGROVE CITY\n"
 	.string "The City of Cute, Fragrant Flowers$"
 
 CherrygroveCity_GuideGentsHouseSignText:

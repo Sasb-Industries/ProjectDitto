@@ -115,10 +115,6 @@ RIVAL_NAME = "SILVER"     # Crystal's <RIVAL>: the Johto rival's name is fixed (
 # for a Crystal one (the object keeps Crystal's place, sprite and movement). Per map.
 # Compounds that keep their hyphen when Crystal breaks a line after it (the other line-end hyphens
 # are only Crystal's word splitting).
-KEEP_HYPHEN = {"type", "looking", "trained", "colored", "black", "rate", "bearing", "pack", "arm", "strong",
-               "great-grandpa"}
-KEEP_PAIRS = {("super", "effective"), ("fire", "breather"), ("fire", "breathing"), ("far", "off"), ("post", "evolution")}
-
 # A page that ends in one of these has not ended its sentence.
 ABBREVIATIONS = {"MT.", "PROF.", "DEPT.", "CAPT.", "MR.", "MRS."}
 
@@ -402,6 +398,29 @@ class Charmap:
         return sum(self.widths.get(ch, 6) for ch in line)
 
 
+# Crystal breaks a long word over two lines with a hyphen ("be-" "lieve", "#-" "MON", "SLOWPOKE-" "TAIL").
+# The two halves are joined without it, except for these words, whose hyphen is part of them.
+KEEP_HYPHEN = {
+    "grass-type", "fire-type", "ghost-type", "normal-type", "rock-type", "dark-type", "dragon-type", "pitch-black",
+    "rainbow-colored", "silver-colored", "serious-looking", "mean-looking", "well-trained", "scary-strong",
+    "six-pack", "nine-tier", "straight-arm", "far-off", "post-evolution", "first-rate", "higher-level", "hot-shot",
+    "great-great", "DAY-CARE",
+}
+
+
+def join_split(head, tail):
+    """The word Crystal split into `head`- and `tail`, or None if the two stay as they are."""
+    if head.endswith("POKé"):
+        return head + tail
+    a = re.search(r"[A-Za-zé]*$", head)[0]
+    b = re.match(r"[A-Za-zé]*", tail)[0]
+    if (head[-1:].islower() and tail[:1].islower()) or (head[-1:].isupper() and tail[:1].isupper() and len(b) > 1):
+        return f"{head}-{tail}" if f"{a}-{b}" in KEEP_HYPHEN else head + tail
+    if not tail[:1].islower():
+        return f"{head}-{tail}"
+    return None
+
+
 class Text:
     """A Crystal text label converted to paragraphs of plain words."""
 
@@ -435,8 +454,9 @@ class Text:
 
     def convert(self, s):
         s = s.replace("<……>", "……").replace("<PLAYER>", "{PLAYER}").replace("<PLAY_G>", "{PLAYER}")
+        split = s.replace("@", "").endswith("#-")      # "#-" "MON": keep the hyphen for join_split
         s = s.replace("<RIVAL>", RIVAL_NAME).replace("#-", "#").replace("#", "POKé")
-        s = s.replace("‥", "..").replace("@", "")
+        s = s.replace("‥", "..").replace("@", "") + ("-" if split else "")
         left = re.findall(r"<[^>]*>", s)
         for t in left:
             self.problems[f"text code {t} (stripped)"] += 1
@@ -447,48 +467,42 @@ class Text:
                 self.problems[f"character {ch!r}"] += 1
         return s
 
-    def join(self, words, ws, glued):
-        """Appends a line's words to the ones before it, mending a word split at the line end:
-        "#-" + "MON" is POKéMON, "be-" + "lieve" and "CHAM-" + "PION" lose the hyphen, "fire-" + "type"
-        keeps it."""
-        if glued and words and ws:
-            words[-1] += ws[0]
-            ws = ws[1:]
-        elif (words and ws and len(words[-1]) > 1 and words[-1].endswith("-") and not words[-1].endswith("--")
-              and ws[0] not in ("and", "or")):
-            prev, nxt = words[-1][:-1], ws[0]
-            if nxt.rstrip(".,!?…'s") in KEEP_HYPHEN or (prev, nxt.rstrip(".,!?…")) in KEEP_PAIRS:
-                words[-1] += nxt
-                ws = ws[1:]
-            elif (prev[-1:].islower() and nxt[:1].islower()) or (prev[-1:].isupper() and nxt[:1].isupper()):
-                words[-1] = prev + nxt
-                ws = ws[1:]
-            elif not nxt[:1].islower():
-                words[-1] += nxt
-                ws = ws[1:]
-        words += ws
-
     def merged(self):
         """Paragraphs as lists of converted words. Crystal's \"para\" is a page break of its two-line
         box, often in mid-sentence; a break after a line that does not end a sentence is joined. A
         page in capitals only is a sign's heading and keeps its page."""
         paras = []
-        glued = False                      # the last line ended in "#-"
         for lines in self.paragraphs:
-            words, before = [], glued
+            words = []
             for i, ln in enumerate(lines):
-                self.join(words, self.convert(ln).split(), glued and i > 0)
-                glued = ln.rstrip().rstrip("@").endswith("#-")
+                ws = self.convert(ln).split()
+                if words and words[-1].endswith("-") and ws and len(words[-1]) > 1:
+                    joined = join_split(words[-1][:-1], ws[0])     # a word hyphenated at the line end
+                    if joined:
+                        words[-1] = joined
+                        ws = ws[1:]
+                words += ws
             if not words:
                 continue
-            last = paras[-1] if paras else None
-            heading = last and len(last) > 1 and not re.search(r"[a-z]", re.sub(r"\{[^}]*\}|é", "", " ".join(last)))
-            if last and not heading and (last[-1] in ABBREVIATIONS
-                    or not re.search(r"[.!?…:)\"'\u201d]$", last[-1]) and not last[-1].endswith("$")):
-                self.join(last, words, before)
+            if paras and (paras[-1][-1] in ABBREVIATIONS or not re.search(r"[.!?…:)\"'\u201d]$", paras[-1][-1])
+                    and not paras[-1][-1].endswith("$")
+                    and not (self.is_title(paras[-1]) and not words[0][:1].islower())):
+                joined = None
+                if paras[-1][-1].endswith("-") and len(paras[-1][-1]) > 1:
+                    joined = join_split(paras[-1][-1][:-1], words[0])      # split over a page break
+                if joined:
+                    paras[-1][-1] = joined
+                    words = words[1:]
+                paras[-1] += words
             else:
                 paras.append(words)
         return paras
+
+    @staticmethod
+    def is_title(words):
+        """A sign's or notice's heading ("ROUTE 32"): capitals only, not a sentence running over the page."""
+        text = " ".join(words)
+        return len(text) <= 30 and bool(re.search(r"[A-Z]", text)) and not re.search(r"[a-z,{]", text.replace("é", ""))
 
     def flowed(self, first_only=False):
         """The .string lines: paragraphs re-flowed to TEXT_WIDTH, \\n \\l between lines, \\p between paragraphs."""
@@ -510,8 +524,13 @@ class Text:
             for ri, row in enumerate(rows):
                 last_row = ri == len(rows) - 1
                 last_para = pi == len(paras) - 1
+                # a one-line heading shares its box with a one-line second paragraph
+                heading = pi == 0 and len(paras) > 1 and len(rows) == 1 and self.is_title(words) \
+                    and self.charmap.width(" ".join(paras[1])) <= TEXT_WIDTH
                 if last_row and last_para:
                     sep = "$"
+                elif last_row and heading:
+                    sep = "\\n"
                 elif last_row:
                     sep = "\\p"
                 else:

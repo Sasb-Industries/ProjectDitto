@@ -194,7 +194,7 @@ OlivineCity_Sailor2Text:
 	.string "Sing with me! Yo-ho! Blow the man down!…$"
 
 OlivineCity_SignText:
-	.string "OLIVINE CITY\p"
+	.string "OLIVINE CITY\n"
 	.string "The Port Closest to Foreign Lands$"
 
 OlivineCity_PortSignText:
@@ -202,8 +202,7 @@ OlivineCity_PortSignText:
 
 OlivineCity_OlivineGymSignText:
 	.string "OLIVINE CITY POKéMON GYM LEADER:\n"
-	.string "JASMINE\p"
-	.string "The Steel-Clad Defense Girl$"
+	.string "JASMINE The Steel-Clad Defense Girl$"
 
 OlivineCity_OlivineLighthouseSignText:
 	.string "OLIVINE LIGHTHOUSE Also known as the\n"

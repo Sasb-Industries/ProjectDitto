@@ -718,7 +718,7 @@ GoldenrodUndergroundSwitchRoomEntrances_BurglarEddieBeatenText:
 	.string "Over the top!$"
 
 GoldenrodUndergroundSwitchRoomEntrances_BurglarEddieAfterBattleText:
-	.string "UNDERGROUND WAREHOUSE?\p"
+	.string "UNDERGROUND WAREHOUSE?\n"
 	.string "What do you want to go there for?\p"
 	.string "There's nothing down there.$"
 

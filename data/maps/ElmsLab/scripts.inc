@@ -1039,6 +1039,6 @@ ElmsLab_TrashcanText:
 	.string "ate is in there…$"
 
 ElmsLab_PCText:
-	.string "OBSERVATIONS ON POKéMON EVOLUTION\p"
+	.string "OBSERVATIONS ON POKéMON EVOLUTION\n"
 	.string "…It says on the screen…$"
 @ END ditto:import_crystal_events

@@ -13,7 +13,7 @@ from PIL import Image, ImageDraw
 
 r, px = m.r, m.px
 G2 = r.source("GenericBuilding2")
-LOOKS = {"o": (0x20, 0x28, None), "g": (0xAE, 0xB0, None), "s": (0x10B, 0x110, None), "p": (0x303, 0x28F, G2)}
+LOOKS = {"o": (0x20, 0x28, None), "g": (0xAE, 0xB0, None), "s": (0x10B, 0x110, None), "p": (0x303, 0x28F, G2), "l": (0x69, 0x71, None)}
 
 
 def two(a, b, src=None):
@@ -51,7 +51,7 @@ tv = off(one(0x2D), one(0x20))
 pc = off(one(0x285, PC), one(0x284, PC))
 print(picture.size, window.size, poster.size)
 out = Image.new("RGBA", (16 * 11, 16 * len(LOOKS)))
-lines = ["# Made by make_low_walls.py: walls one cell high, for the looks o (olive), g (green), s (grey), p (pale)."]
+lines = ["# Made by make_low_walls.py: walls one cell high, for the looks o (olive), g (green), s (grey), p (pale), l (laboratory)."]
 for n, (look, (a, b, src)) in enumerate(LOOKS.items()):
     full = two(a, b, src)
     low = Image.new("RGBA", (16, 16))

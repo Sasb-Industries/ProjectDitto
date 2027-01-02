@@ -146,4 +146,4 @@ Pokémon above the level the player's badges allow sometimes disobey, as traded 
 
 ## Build order
 
-Skeleton first: make the whole route walkable from Littleroot to the credits, with every link, gate and new HM working and the regions otherwise empty. Then fill content region by region. This forces the save-space problem early. There is no tile converter: each region keeps its own tiles (decided 2026-12-21). Formerly planned to run alongside, because it touches different files.
+Skeleton first: make the whole route walkable from Littleroot to the credits, with every link, gate and new HM working and the regions otherwise empty. Then fill content region by region. This forces the save-space problem early. Johto is redrawn in FireRed's tiles (2027-01-02, design.md). Formerly planned to run alongside, because it touches different files.

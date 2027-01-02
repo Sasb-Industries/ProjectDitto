@@ -176,11 +176,11 @@ MahoganyTown_LassText:
 	.string "that nobody else has.$"
 
 MahoganyTown_SignText:
-	.string "MAHOGANY TOWN\p"
+	.string "MAHOGANY TOWN\n"
 	.string "Welcome to the Home of the Ninja$"
 
 MahoganyTown_MahoganyGymSignText:
 	.string "MAHOGANY TOWN POKéMON GYM LEADER:\n"
-	.string "PRYCE\p"
-	.string "The Teacher of Winter's Harshness$"
+	.string "PRYCE The Teacher of Winter's\l"
+	.string "Harshness$"
 @ END ditto:import_crystal_events

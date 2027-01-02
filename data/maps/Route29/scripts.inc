@@ -192,10 +192,10 @@ Route29_Sign2::
 	end
 
 Route29_Sign1Text:
-	.string "ROUTE 29\p"
+	.string "ROUTE 29\n"
 	.string "CHERRYGROVE CITY - NEW BARK TOWN$"
 
 Route29_Sign2Text:
-	.string "ROUTE 29\p"
+	.string "ROUTE 29\n"
 	.string "CHERRYGROVE CITY - NEW BARK TOWN$"
 @ END ditto:import_crystal_events

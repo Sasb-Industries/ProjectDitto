@@ -55,6 +55,8 @@ GoldenrodGym_EventScript_WhitneyGoodCry::
 @ Trigger (8,5), live while the scene var is 1: Bridget walks up and says why Whitney is crying.
 GoldenrodGym_EventScript_WhitneyCriesScene::
 	lockall
+	applymovement LOCALID_GOLDENRODGYM_LASS2, Common_Movement_ExclamationMark
+	waitmovement 0
 	applymovement LOCALID_GOLDENRODGYM_LASS2, GoldenrodGym_Movement_BridgetWalksUp
 	waitmovement 0
 	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_FaceDown
@@ -154,12 +156,13 @@ GoldenrodGym_Text_BridgetWhitneyCries:
 	.string "It's OK. She'll stop soon. She\n"
 	.string "always cries when she loses.$"
 
+@ Project Ditto: NEW LINE for Sasha's review
 GoldenrodGym_Text_GuideAdvice:
 	.string "Yo! CHAMP in making!\p"
-	.string "This GYM is home to normal-type\n"
-	.string "POKéMON trainers.\p"
-	.string "I recommend you use fighting-type\n"
-	.string "POKéMON.$"
+	.string "With all those BADGES, you don't need me\n"
+	.string "to say FIGHTING beats NORMAL.\p"
+	.string "Here's news instead: her CLEFABLE is a\n"
+	.string "FAIRY type, so don't punch that one!$"
 
 GoldenrodGym_Text_GuideWon:
 	.string "You won? Great! I was busy\n"

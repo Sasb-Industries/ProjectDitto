@@ -12,24 +12,24 @@ BlackthornGym1F_OnLoad:
 	end
 
 BlackthornGym1F_Fill1::
-	setmetatile 8, 2, 46, TRUE
-	setmetatile 9, 2, 7, FALSE
-	setmetatile 8, 3, 54, FALSE
-	setmetatile 9, 3, 7, FALSE
+	setmetatile 8, 2, METATILE_Johto_GymDragon_LAVA, TRUE
+	setmetatile 9, 2, METATILE_Johto_GymDragon_FLOOR, FALSE
+	setmetatile 8, 3, METATILE_Johto_GymDragon_BOULDER, FALSE
+	setmetatile 9, 3, METATILE_Johto_GymDragon_FLOOR, FALSE
 	return
 
 BlackthornGym1F_Fill2::
-	setmetatile 2, 4, 22, TRUE
-	setmetatile 3, 4, 7, FALSE
-	setmetatile 2, 5, 54, FALSE
-	setmetatile 3, 5, 20, TRUE
+	setmetatile 2, 4, METATILE_Johto_GymDragon_LAVA, TRUE
+	setmetatile 3, 4, METATILE_Johto_GymDragon_FLOOR, FALSE
+	setmetatile 2, 5, METATILE_Johto_GymDragon_BOULDER, FALSE
+	setmetatile 3, 5, METATILE_Johto_GymDragon_LAVA_EDGE, TRUE
 	return
 
 BlackthornGym1F_Fill3::
-	setmetatile 8, 6, 46, TRUE
-	setmetatile 9, 6, 7, FALSE
-	setmetatile 8, 7, 54, FALSE
-	setmetatile 9, 7, 7, FALSE
+	setmetatile 8, 6, METATILE_Johto_GymDragon_LAVA, TRUE
+	setmetatile 9, 6, METATILE_Johto_GymDragon_FLOOR, FALSE
+	setmetatile 8, 7, METATILE_Johto_GymDragon_BOULDER, FALSE
+	setmetatile 9, 7, METATILE_Johto_GymDragon_FLOOR, FALSE
 	return
 
 BlackthornGym1F_EventScript_Clair::

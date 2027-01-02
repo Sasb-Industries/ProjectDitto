@@ -214,7 +214,7 @@ Route30_BugCatcherDonAfterText:
 	.string "I should've bought some more…$"
 
 Route30_SignText:
-	.string "ROUTE 30\p"
+	.string "ROUTE 30\n"
 	.string "VIOLET CITY - CHERRYGROVE CITY$"
 
 Route30_MrPokemonsHouseDirectionsSignText:
@@ -224,7 +224,7 @@ Route30_MrPokemonsHouseSignText:
 	.string "MR.POKéMON'S HOUSE$"
 
 Route30_TrainerTipsText:
-	.string "TRAINER TIPS\p"
+	.string "TRAINER TIPS\n"
 	.string "No stealing other people's POKéMON!\p"
 	.string "POKé BALLS are to be thrown only at wild\n"
 	.string "POKéMON!$"
