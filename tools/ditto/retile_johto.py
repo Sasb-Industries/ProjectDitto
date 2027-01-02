@@ -401,8 +401,11 @@ class Crystal:
         return bool(self.cells[y * self.w + x] & 0xC00)
 
     def attr(self, ident):
-        ts = self.ts[ident >= 512]
-        return struct.unpack_from("<H", ts.attrs, (ident % 512) * 2)[0]
+        ts, b = self.ts[ident >= 512], behaviours()
+        a = struct.unpack_from("<H", ts.attrs, (ident % 512) * 2)[0]
+        if a & 0xFF == b["MB_LONG_GRASS"]:  # only National Park's: Emerald hides people in it behind its own bright grass
+            a = a & ~0xFF | b["MB_TALL_GRASS"]
+        return a
 
 
 @functools.lru_cache(maxsize=None)

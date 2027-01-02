@@ -291,7 +291,7 @@ class Map:
         elif k == "searock":
             out = self.searock(x, y)
         elif k == "whirl":
-            out = ground
+            out = "G:12B+art:park_whirl@0,0"
         elif k == "fence":
             f = self.fence(x, y)
             loose = {"G:0E7": 2, "G:0EE": 3, "G:0EF": 4, "G:0F4": 5, "G:0F5": 6}[f]
