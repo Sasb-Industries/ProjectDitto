@@ -4,5 +4,9 @@
 
 #define METATILE_Johto_CaveBrown_FLOOR 0x287
 #define METATILE_Johto_CaveBrown_LADDER 0x2B2
+#define METATILE_Johto_GymDragon_BOULDER 0x28C
+#define METATILE_Johto_GymDragon_FLOOR 0x285
+#define METATILE_Johto_GymDragon_LAVA 0x284
+#define METATILE_Johto_GymDragon_LAVA_EDGE 0x282
 
 #endif // GUARD_CONSTANTS_DITTO_JOHTO_METATILES_H
