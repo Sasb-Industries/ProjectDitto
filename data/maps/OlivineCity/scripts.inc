@@ -53,7 +53,7 @@ OlivineCity_RivalApproachesBottom::
 OlivineCity_RivalLeavesTop::
 	applymovement LOCALID_PLAYER, OlivineCity_Movement_PlayerStepsAsideTop
 	waitmovement 0
-	applymovement LOCALID_OLIVINE_CITY_RIVAL, OlivineCity_Movement_RivalLeaves
+	applymovement LOCALID_OLIVINE_CITY_RIVAL, OlivineCity_Movement_RivalLeavesTop
 	waitmovement 0
 	return
 
@@ -91,6 +91,21 @@ OlivineCity_Movement_PlayerStepsAsideTop:
 OlivineCity_Movement_PlayerStepsAsideBottom:
 	walk_up
 	face_right
+	step_end
+
+OlivineCity_Movement_RivalLeavesTop:
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_up
 	step_end
 
 OlivineCity_Movement_RivalLeaves:

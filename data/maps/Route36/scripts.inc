@@ -86,15 +86,26 @@ Route36_EventScript_SudowoodoHaveBottle::
 	dowildbattle
 	specialvar VAR_RESULT, GetBattleOutcome
 	@ Beaten, caught or run from, the tree is gone for good (Crystal). A whiteout never gets here.
+	call_if_eq VAR_RESULT, B_OUTCOME_RAN, Route36_EventScript_SudowoodoFlees
 	setflag FLAG_JOHTO_STORY_FOUGHT_SUDOWOODO
 	setflag FLAG_JOHTO_HIDE_ROUTE_36_SUDOWOODO
 	removeobject LOCALID_ROUTE36_SUDOWOODO
 	release
 	end
 
+Route36_EventScript_SudowoodoFlees::
+	applymovement LOCALID_ROUTE36_SUDOWOODO, Route36_Movement_SudowoodoFlees
+	waitmovement 0
+	return
+
 Route36_EventScript_DidntUseBottle::
 	release
 	end
+
+Route36_Movement_SudowoodoFlees:
+	jump_2_up
+	jump_2_up
+	step_end
 
 Route36_Movement_SudowoodoShake:
 	walk_in_place_fast_left

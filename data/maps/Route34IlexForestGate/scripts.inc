@@ -63,8 +63,9 @@ Route34IlexForestGate_TurnBack::
 	applymovement Route34IlexForestGate_Obj_WalkwayTeacher, Common_Movement_ExclamationMark
 	waitmovement 0
 	applymovement Route34IlexForestGate_Obj_WalkwayTeacher, Common_Movement_FaceLeft
-	applymovement OBJ_EVENT_ID_PLAYER, Route34IlexForestGate_Movement_Back
 	waitmovement 0
+	@ Crystal's follow: she steps after the player as they are turned back
+	applymovement OBJ_EVENT_ID_PLAYER, Route34IlexForestGate_Movement_Back
 	applymovement Route34IlexForestGate_Obj_WalkwayTeacher, Route34IlexForestGate_Movement_StepOut
 	waitmovement 0
 	msgbox Route34IlexForestGate_Text_Restless, MSGBOX_DEFAULT
@@ -81,11 +82,14 @@ Route34IlexForestGate_Movement_Back:
 	step_end
 
 Route34IlexForestGate_Movement_StepOut:
+	delay_1
 	walk_left
+	walk_up
 	face_up
 	step_end
 
 Route34IlexForestGate_Movement_StepBack:
+	walk_down
 	walk_right
 	face_up
 	step_end
