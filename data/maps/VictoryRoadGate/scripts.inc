@@ -1,45 +1,85 @@
 
-@ Project Ditto: the guard between the gate's hall and the Route 26 door.
-@ He lets the player into Johto once all seven of Kanto's first badges are earned and
-@ HM07 WATERFALL is in the bag (the walk back from New Bark needs it; a Pokémon need
-@ not have learned it yet), then leaves for good (FLAG_DITTO_JOHTO_GATE_OPEN is his
-@ hide flag).
-VictoryRoadGate_EventScript_JohtoGuard::
+@ Project Ditto: the gate's attendant, behind the counter. Nobody blocks the road into JOHTO: without
+@ WATERFALL it simply ends at TOHJO FALLS (Route 27). The attendant says so when talked to, and calls it out
+@ once a visit to a traveller heading for the ROUTE 26 door without HM07.
+VictoryRoadGate_EventScript_Attendant::
 	lock
 	faceplayer
-	goto_if_unset FLAG_BADGE_KANTO_1_GET, VictoryRoadGate_EventScript_JohtoGuardNeedBadges
-	goto_if_unset FLAG_BADGE_KANTO_2_GET, VictoryRoadGate_EventScript_JohtoGuardNeedBadges
-	goto_if_unset FLAG_BADGE_KANTO_3_GET, VictoryRoadGate_EventScript_JohtoGuardNeedBadges
-	goto_if_unset FLAG_BADGE_KANTO_4_GET, VictoryRoadGate_EventScript_JohtoGuardNeedBadges
-	goto_if_unset FLAG_BADGE_KANTO_5_GET, VictoryRoadGate_EventScript_JohtoGuardNeedBadges
-	goto_if_unset FLAG_BADGE_KANTO_6_GET, VictoryRoadGate_EventScript_JohtoGuardNeedBadges
-	goto_if_unset FLAG_BADGE_KANTO_7_GET, VictoryRoadGate_EventScript_JohtoGuardNeedBadges
 	checkitem ITEM_HM07
-	goto_if_eq VAR_RESULT, FALSE, VictoryRoadGate_EventScript_JohtoGuardNeedWaterfall
-	msgbox VictoryRoadGate_Text_JohtoGuardWayIsOpen, MSGBOX_DEFAULT
-	closemessage
-	setflag FLAG_DITTO_JOHTO_GATE_OPEN
-	applymovement LOCALID_VICTORY_ROAD_GATE_JOHTO_GUARD, VictoryRoadGate_Movement_JohtoGuardLeaves
+	goto_if_eq VAR_RESULT, FALSE, VictoryRoadGate_EventScript_AttendantNoWaterfall
+	checkpartymove MOVE_WATERFALL
+	goto_if_eq VAR_RESULT, PARTY_SIZE, VictoryRoadGate_EventScript_AttendantNotTaught
+	msgbox VictoryRoadGate_Text_AttendantSafeTravels
+	release
+	end
+
+VictoryRoadGate_EventScript_AttendantNotTaught::
+	msgbox VictoryRoadGate_Text_AttendantTeachIt
+	release
+	end
+
+VictoryRoadGate_EventScript_AttendantNoWaterfall::
+	msgbox VictoryRoadGate_Text_AttendantNoWaterfall
+	@ BILL has HM07 for a player with BLAINE's badge.
+	call_if_set FLAG_BADGE_KANTO_7_GET, VictoryRoadGate_EventScript_AttendantBill
+	release
+	end
+
+VictoryRoadGate_EventScript_AttendantBill::
+	msgbox VictoryRoadGate_Text_AttendantBill
+	return
+
+VictoryRoadGate_EventScript_CallOut::
+	lockall
+	specialvar VAR_RESULT, GetPlayerFacingDirection
+	goto_if_ne VAR_RESULT, DIR_SOUTH, VictoryRoadGate_EventScript_CallOutDone
+	checkitem ITEM_HM07
+	goto_if_eq VAR_RESULT, TRUE, VictoryRoadGate_EventScript_CallOutDone
+	setvar VAR_TEMP_1, 1
+	playse SE_PIN
+	applymovement LOCALID_VICTORY_ROAD_GATE_ATTENDANT, Common_Movement_ExclamationMark
 	waitmovement 0
-	removeobject LOCALID_VICTORY_ROAD_GATE_JOHTO_GUARD
-	release
+	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
+	waitmovement 0
+	msgbox VictoryRoadGate_Text_AttendantCallOut
+	closemessage
+VictoryRoadGate_EventScript_CallOutDone::
+	releaseall
 	end
 
-VictoryRoadGate_EventScript_JohtoGuardNeedBadges::
-	msgbox VictoryRoadGate_Text_JohtoGuardNeedBadges, MSGBOX_DEFAULT
-	release
-	end
+@ Project Ditto: NEW LINE for Sasha's review
+VictoryRoadGate_Text_AttendantCallOut:
+	.string "Off to JOHTO? Just so you know, the\n"
+	.string "road ends at TOHJO FALLS.\p"
+	.string "You can't get past without a POKéMON\n"
+	.string "that can climb a waterfall.$"
 
-VictoryRoadGate_EventScript_JohtoGuardNeedWaterfall::
-	msgbox VictoryRoadGate_Text_JohtoGuardNeedWaterfall, MSGBOX_DEFAULT
-	release
-	end
+@ Project Ditto: NEW LINE for Sasha's review
+VictoryRoadGate_Text_AttendantNoWaterfall:
+	.string "Welcome to the LEAGUE's reception\n"
+	.string "gate!\p"
+	.string "The road west runs into TOHJO FALLS,\n"
+	.string "and it ends there unless you can\l"
+	.string "climb a waterfall.\p"
+	.string "It's a long way to walk for a dead\n"
+	.string "end, so I like people to know.$"
 
-VictoryRoadGate_Movement_JohtoGuardLeaves:
-	walk_down
-	walk_down
-	walk_down
-	step_end
+@ Project Ditto: NEW LINE for Sasha's review
+VictoryRoadGate_Text_AttendantBill:
+	.string "Oh, and BILL was asking after you.\n"
+	.string "Try CINNABAR's POKéMON CENTER.$"
+
+@ Project Ditto: NEW LINE for Sasha's review
+VictoryRoadGate_Text_AttendantTeachIt:
+	.string "You've got HM07 WATERFALL!\p"
+	.string "Teach it to a POKéMON before you try\n"
+	.string "TOHJO FALLS.$"
+
+@ Project Ditto: NEW LINE for Sasha's review
+VictoryRoadGate_Text_AttendantSafeTravels:
+	.string "JOHTO's through the south door.\p"
+	.string "TOHJO FALLS won't stop you.\n"
+	.string "Safe travels!$"
 
 @ Project Ditto: keeps Route 28 and Mt. Silver shut until the Hoenn league is
 @ beaten (FLAG_SYS_GAME_CLEAR is his hide flag). He stands in the one-tile passage into

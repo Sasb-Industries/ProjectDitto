@@ -125,6 +125,8 @@ HAND_OVERRIDES = {
         "label": "DittoRailway_EventScript_GoldenrodAttendant", "keep": True}},
     "DragonShrine": {"DragonShrineElder1Script": {"label": "DragonShrine_EventScript_Elder", "keep": True}},
     "BlackthornGym1F": {"BlackthornGymClairScript": {"label": "BlackthornGym1F_EventScript_Clair", "keep": True}},
+    # The first-step fisher stands by Tohjo Falls' west door, where a player from Kanto comes out.
+    "Route27": {"Route27FisherScript": {"label": "Route27_FisherScript", "keep": True}},
 }
 
 # Crystal script label -> graphics id, per map, where Crystal draws one object with a sprite that
