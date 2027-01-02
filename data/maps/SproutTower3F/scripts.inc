@@ -38,8 +38,12 @@ SproutTower3F_RivalScene::
 	waitmovement 0
 	msgbox SproutTower3F_RivalEscapeRope, MSGBOX_DEFAULT
 	closemessage
-	playse SE_WARP_IN
+	@ behind a fade, as in Crystal, instead of popping out of view
+	playse SE_WARP_OUT
+	fadescreen FADE_TO_BLACK
 	removeobject LOCALID_SPROUT_TOWER_3F_RIVAL
+	waitse
+	fadescreen FADE_FROM_BLACK
 	setflag FLAG_JOHTO_HIDE_RIVAL_SPROUT_TOWER
 	setflag FLAG_JOHTO_A1_SEEN_SPROUT_RIVAL
 	fadedefaultbgm
@@ -143,6 +147,22 @@ SproutTower3F_SageLiAfter:
 	.string "I hope you learn and grow from your\n"
 	.string "journey.$"
 
+@ Project Ditto: NEW LINE for Sasha's review (there is no HM to win here)
+SproutTower3F_TrainerSageNeal::
+	trainerbattle_single TRAINER_JOHTO_SAGE_NEAL, SproutTower3F_Text_NealSeen, SproutTower3F_SageNealBeatenText
+	msgbox SproutTower3F_SageNealAfterBattleText, MSGBOX_AUTOCLOSE
+	end
+
+SproutTower3F_Text_NealSeen:
+	.string "The ELDER's light reaches even pitch\n"
+	.string "black darkness.$"
+
+SproutTower3F_SageNealBeatenText:
+	.string "It is my head that is bright!$"
+
+SproutTower3F_SageNealAfterBattleText:
+	.string "Let there be light on your journey.$"
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for SproutTower3F, translated by tools/ditto/import_crystal_events.py.
 @ Crystal scene script not ported (story state): SproutTower3FNoop1Scene, SCENE_SPROUTTOWER3F_RIVAL_ENCOUNTER
@@ -160,11 +180,6 @@ SproutTower3F_TrainerSageJin::
 SproutTower3F_TrainerSageTroy::
 	trainerbattle_single TRAINER_JOHTO_SAGE_TROY, SproutTower3F_SageTroySeenText, SproutTower3F_SageTroyBeatenText
 	msgbox SproutTower3F_SageTroyAfterBattleText, MSGBOX_AUTOCLOSE
-	end
-
-SproutTower3F_TrainerSageNeal::
-	trainerbattle_single TRAINER_JOHTO_SAGE_NEAL, SproutTower3F_SageNealSeenText, SproutTower3F_SageNealBeatenText
-	msgbox SproutTower3F_SageNealAfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
 SproutTower3F_Potion::
@@ -205,16 +220,6 @@ SproutTower3F_SageTroyBeatenText:
 
 SproutTower3F_SageTroyAfterBattleText:
 	.string "It is not far to the ELDER.$"
-
-SproutTower3F_SageNealSeenText:
-	.string "The ELDER's HM lights even pitchblack\n"
-	.string "darkness.$"
-
-SproutTower3F_SageNealBeatenText:
-	.string "It is my head that is bright!$"
-
-SproutTower3F_SageNealAfterBattleText:
-	.string "Let there be light on your journey.$"
 
 SproutTower3F_StatueText:
 	.string "A POKéMON statue…\p"
