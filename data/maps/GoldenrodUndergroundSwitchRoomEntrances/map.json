@@ -145,7 +145,7 @@
       "flag": "FLAG_JOHTO_ITEM_GOLDENROD_UNDERGROUND_SWITCH_ROOM_ENTRANCES_FULL_HEAL"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_BOY_3",
+      "graphics_id": "OBJ_EVENT_GFX_JOHTO_SILVER",
       "x": 23,
       "y": 3,
       "elevation": 3,

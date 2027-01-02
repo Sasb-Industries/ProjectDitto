@@ -499,6 +499,12 @@ const u8 gInitialMovementTypeFacingDirections[] = {
 #define OBJ_EVENT_PAL_TAG_JOHTO_MON_2 0x1153
 #define OBJ_EVENT_PAL_TAG_JOHTO_MON_RED 0x1154
 // ditto:johto_mons_tags end
+// ditto:johto_people_tags begin (make_johto_people_objects.py)
+#define OBJ_EVENT_PAL_TAG_JOHTO_SILVER 0x1160
+#define OBJ_EVENT_PAL_TAG_JOHTO_SILVER_REFLECTION 0x1161
+#define OBJ_EVENT_PAL_TAG_JOHTO_VIOLET 0x1162
+#define OBJ_EVENT_PAL_TAG_JOHTO_VIOLET_REFLECTION 0x1163
+// ditto:johto_people_tags end
 #define OBJ_EVENT_PAL_TAG_NONE                    0x11FF
 
 #include "data/object_events/object_event_graphics_info_pointers.h"
@@ -565,6 +571,12 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_KantoNpcBlueReflection,  OBJ_EVENT_PAL_TAG_KANTO_NPC_BLUE_REFLECTION},
     {gObjectEventPal_KantoNpcGreenReflection, OBJ_EVENT_PAL_TAG_KANTO_NPC_GREEN_REFLECTION},
 // ditto:kanto_palettes end
+// ditto:johto_people_palettes begin (make_johto_people_objects.py)
+    {gObjectEventPal_JohtoSilver, OBJ_EVENT_PAL_TAG_JOHTO_SILVER},
+    {gObjectEventPal_JohtoSilverReflection, OBJ_EVENT_PAL_TAG_JOHTO_SILVER_REFLECTION},
+    {gObjectEventPal_JohtoViolet, OBJ_EVENT_PAL_TAG_JOHTO_VIOLET},
+    {gObjectEventPal_JohtoVioletReflection, OBJ_EVENT_PAL_TAG_JOHTO_VIOLET_REFLECTION},
+// ditto:johto_people_palettes end
 #ifdef BUGFIX
     {NULL,                                  OBJ_EVENT_PAL_TAG_NONE},
 #else
@@ -707,6 +719,10 @@ static const u16 sNpcReflectionPaletteTags[][2] = {
     {OBJ_EVENT_PAL_TAG_KANTO_NPC_BLUE, OBJ_EVENT_PAL_TAG_KANTO_NPC_BLUE_REFLECTION},
     {OBJ_EVENT_PAL_TAG_KANTO_NPC_GREEN, OBJ_EVENT_PAL_TAG_KANTO_NPC_GREEN_REFLECTION},
 // ditto:kanto_reflection_tags end
+// ditto:johto_people_reflections begin (make_johto_people_objects.py)
+    {OBJ_EVENT_PAL_TAG_JOHTO_SILVER, OBJ_EVENT_PAL_TAG_JOHTO_SILVER_REFLECTION},
+    {OBJ_EVENT_PAL_TAG_JOHTO_VIOLET, OBJ_EVENT_PAL_TAG_JOHTO_VIOLET_REFLECTION},
+// ditto:johto_people_reflections end
     {OBJ_EVENT_PAL_TAG_NONE, OBJ_EVENT_PAL_TAG_NONE},
 };
 

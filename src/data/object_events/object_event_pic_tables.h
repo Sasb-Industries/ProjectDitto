@@ -3761,3 +3761,159 @@ static const struct SpriteFrameImage sPicTable_KantoSSAnne[] = {
 };
 
 // ditto:kanto_pic_tables end
+// ditto:johto_people begin (make_johto_people_objects.py)
+static const struct SpriteFrameImage sPicTable_JohtoPersonSilver[] = {
+    overworld_frame(gObjectEventPic_JohtoPersonSilver, 2, 4, 0),
+    overworld_frame(gObjectEventPic_JohtoPersonSilver, 2, 4, 1),
+    overworld_frame(gObjectEventPic_JohtoPersonSilver, 2, 4, 2),
+    overworld_frame(gObjectEventPic_JohtoPersonSilver, 2, 4, 3),
+    overworld_frame(gObjectEventPic_JohtoPersonSilver, 2, 4, 4),
+    overworld_frame(gObjectEventPic_JohtoPersonSilver, 2, 4, 5),
+    overworld_frame(gObjectEventPic_JohtoPersonSilver, 2, 4, 6),
+    overworld_frame(gObjectEventPic_JohtoPersonSilver, 2, 4, 7),
+    overworld_frame(gObjectEventPic_JohtoPersonSilver, 2, 4, 8),
+};
+static const struct SpriteFrameImage sPicTable_JohtoPersonElm[] = {
+    overworld_frame(gObjectEventPic_JohtoPersonElm, 2, 4, 0),
+    overworld_frame(gObjectEventPic_JohtoPersonElm, 2, 4, 1),
+    overworld_frame(gObjectEventPic_JohtoPersonElm, 2, 4, 2),
+    overworld_frame(gObjectEventPic_JohtoPersonElm, 2, 4, 3),
+    overworld_frame(gObjectEventPic_JohtoPersonElm, 2, 4, 4),
+    overworld_frame(gObjectEventPic_JohtoPersonElm, 2, 4, 5),
+    overworld_frame(gObjectEventPic_JohtoPersonElm, 2, 4, 6),
+    overworld_frame(gObjectEventPic_JohtoPersonElm, 2, 4, 7),
+    overworld_frame(gObjectEventPic_JohtoPersonElm, 2, 4, 8),
+};
+static const struct SpriteFrameImage sPicTable_JohtoPersonFalkner[] = {
+    overworld_frame(gObjectEventPic_JohtoPersonFalkner, 2, 4, 0),
+    overworld_frame(gObjectEventPic_JohtoPersonFalkner, 2, 4, 1),
+    overworld_frame(gObjectEventPic_JohtoPersonFalkner, 2, 4, 2),
+    overworld_frame(gObjectEventPic_JohtoPersonFalkner, 2, 4, 3),
+    overworld_frame(gObjectEventPic_JohtoPersonFalkner, 2, 4, 4),
+    overworld_frame(gObjectEventPic_JohtoPersonFalkner, 2, 4, 5),
+    overworld_frame(gObjectEventPic_JohtoPersonFalkner, 2, 4, 6),
+    overworld_frame(gObjectEventPic_JohtoPersonFalkner, 2, 4, 7),
+    overworld_frame(gObjectEventPic_JohtoPersonFalkner, 2, 4, 8),
+};
+static const struct SpriteFrameImage sPicTable_JohtoPersonBugsy[] = {
+    overworld_frame(gObjectEventPic_JohtoPersonBugsy, 2, 4, 0),
+    overworld_frame(gObjectEventPic_JohtoPersonBugsy, 2, 4, 1),
+    overworld_frame(gObjectEventPic_JohtoPersonBugsy, 2, 4, 2),
+    overworld_frame(gObjectEventPic_JohtoPersonBugsy, 2, 4, 3),
+    overworld_frame(gObjectEventPic_JohtoPersonBugsy, 2, 4, 4),
+    overworld_frame(gObjectEventPic_JohtoPersonBugsy, 2, 4, 5),
+    overworld_frame(gObjectEventPic_JohtoPersonBugsy, 2, 4, 6),
+    overworld_frame(gObjectEventPic_JohtoPersonBugsy, 2, 4, 7),
+    overworld_frame(gObjectEventPic_JohtoPersonBugsy, 2, 4, 8),
+};
+static const struct SpriteFrameImage sPicTable_JohtoPersonWhitney[] = {
+    overworld_frame(gObjectEventPic_JohtoPersonWhitney, 2, 4, 0),
+    overworld_frame(gObjectEventPic_JohtoPersonWhitney, 2, 4, 1),
+    overworld_frame(gObjectEventPic_JohtoPersonWhitney, 2, 4, 2),
+    overworld_frame(gObjectEventPic_JohtoPersonWhitney, 2, 4, 3),
+    overworld_frame(gObjectEventPic_JohtoPersonWhitney, 2, 4, 4),
+    overworld_frame(gObjectEventPic_JohtoPersonWhitney, 2, 4, 5),
+    overworld_frame(gObjectEventPic_JohtoPersonWhitney, 2, 4, 6),
+    overworld_frame(gObjectEventPic_JohtoPersonWhitney, 2, 4, 7),
+    overworld_frame(gObjectEventPic_JohtoPersonWhitney, 2, 4, 8),
+};
+static const struct SpriteFrameImage sPicTable_JohtoPersonMorty[] = {
+    overworld_frame(gObjectEventPic_JohtoPersonMorty, 2, 4, 0),
+    overworld_frame(gObjectEventPic_JohtoPersonMorty, 2, 4, 1),
+    overworld_frame(gObjectEventPic_JohtoPersonMorty, 2, 4, 2),
+    overworld_frame(gObjectEventPic_JohtoPersonMorty, 2, 4, 3),
+    overworld_frame(gObjectEventPic_JohtoPersonMorty, 2, 4, 4),
+    overworld_frame(gObjectEventPic_JohtoPersonMorty, 2, 4, 5),
+    overworld_frame(gObjectEventPic_JohtoPersonMorty, 2, 4, 6),
+    overworld_frame(gObjectEventPic_JohtoPersonMorty, 2, 4, 7),
+    overworld_frame(gObjectEventPic_JohtoPersonMorty, 2, 4, 8),
+};
+static const struct SpriteFrameImage sPicTable_JohtoPersonChuck[] = {
+    overworld_frame(gObjectEventPic_JohtoPersonChuck, 2, 4, 0),
+    overworld_frame(gObjectEventPic_JohtoPersonChuck, 2, 4, 1),
+    overworld_frame(gObjectEventPic_JohtoPersonChuck, 2, 4, 2),
+    overworld_frame(gObjectEventPic_JohtoPersonChuck, 2, 4, 3),
+    overworld_frame(gObjectEventPic_JohtoPersonChuck, 2, 4, 4),
+    overworld_frame(gObjectEventPic_JohtoPersonChuck, 2, 4, 5),
+    overworld_frame(gObjectEventPic_JohtoPersonChuck, 2, 4, 6),
+    overworld_frame(gObjectEventPic_JohtoPersonChuck, 2, 4, 7),
+    overworld_frame(gObjectEventPic_JohtoPersonChuck, 2, 4, 8),
+};
+static const struct SpriteFrameImage sPicTable_JohtoPersonJasmine[] = {
+    overworld_frame(gObjectEventPic_JohtoPersonJasmine, 2, 4, 0),
+    overworld_frame(gObjectEventPic_JohtoPersonJasmine, 2, 4, 1),
+    overworld_frame(gObjectEventPic_JohtoPersonJasmine, 2, 4, 2),
+    overworld_frame(gObjectEventPic_JohtoPersonJasmine, 2, 4, 3),
+    overworld_frame(gObjectEventPic_JohtoPersonJasmine, 2, 4, 4),
+    overworld_frame(gObjectEventPic_JohtoPersonJasmine, 2, 4, 5),
+    overworld_frame(gObjectEventPic_JohtoPersonJasmine, 2, 4, 6),
+    overworld_frame(gObjectEventPic_JohtoPersonJasmine, 2, 4, 7),
+    overworld_frame(gObjectEventPic_JohtoPersonJasmine, 2, 4, 8),
+};
+static const struct SpriteFrameImage sPicTable_JohtoPersonPryce[] = {
+    overworld_frame(gObjectEventPic_JohtoPersonPryce, 2, 4, 0),
+    overworld_frame(gObjectEventPic_JohtoPersonPryce, 2, 4, 1),
+    overworld_frame(gObjectEventPic_JohtoPersonPryce, 2, 4, 2),
+    overworld_frame(gObjectEventPic_JohtoPersonPryce, 2, 4, 3),
+    overworld_frame(gObjectEventPic_JohtoPersonPryce, 2, 4, 4),
+    overworld_frame(gObjectEventPic_JohtoPersonPryce, 2, 4, 5),
+    overworld_frame(gObjectEventPic_JohtoPersonPryce, 2, 4, 6),
+    overworld_frame(gObjectEventPic_JohtoPersonPryce, 2, 4, 7),
+    overworld_frame(gObjectEventPic_JohtoPersonPryce, 2, 4, 8),
+};
+static const struct SpriteFrameImage sPicTable_JohtoPersonClair[] = {
+    overworld_frame(gObjectEventPic_JohtoPersonClair, 2, 4, 0),
+    overworld_frame(gObjectEventPic_JohtoPersonClair, 2, 4, 1),
+    overworld_frame(gObjectEventPic_JohtoPersonClair, 2, 4, 2),
+    overworld_frame(gObjectEventPic_JohtoPersonClair, 2, 4, 3),
+    overworld_frame(gObjectEventPic_JohtoPersonClair, 2, 4, 4),
+    overworld_frame(gObjectEventPic_JohtoPersonClair, 2, 4, 5),
+    overworld_frame(gObjectEventPic_JohtoPersonClair, 2, 4, 6),
+    overworld_frame(gObjectEventPic_JohtoPersonClair, 2, 4, 7),
+    overworld_frame(gObjectEventPic_JohtoPersonClair, 2, 4, 8),
+};
+static const struct SpriteFrameImage sPicTable_JohtoPersonKimonoGirl[] = {
+    overworld_frame(gObjectEventPic_JohtoPersonKimonoGirl, 2, 4, 0),
+    overworld_frame(gObjectEventPic_JohtoPersonKimonoGirl, 2, 4, 1),
+    overworld_frame(gObjectEventPic_JohtoPersonKimonoGirl, 2, 4, 2),
+    overworld_frame(gObjectEventPic_JohtoPersonKimonoGirl, 2, 4, 3),
+    overworld_frame(gObjectEventPic_JohtoPersonKimonoGirl, 2, 4, 4),
+    overworld_frame(gObjectEventPic_JohtoPersonKimonoGirl, 2, 4, 5),
+    overworld_frame(gObjectEventPic_JohtoPersonKimonoGirl, 2, 4, 6),
+    overworld_frame(gObjectEventPic_JohtoPersonKimonoGirl, 2, 4, 7),
+    overworld_frame(gObjectEventPic_JohtoPersonKimonoGirl, 2, 4, 8),
+};
+static const struct SpriteFrameImage sPicTable_JohtoPersonSage[] = {
+    overworld_frame(gObjectEventPic_JohtoPersonSage, 2, 4, 0),
+    overworld_frame(gObjectEventPic_JohtoPersonSage, 2, 4, 1),
+    overworld_frame(gObjectEventPic_JohtoPersonSage, 2, 4, 2),
+    overworld_frame(gObjectEventPic_JohtoPersonSage, 2, 4, 3),
+    overworld_frame(gObjectEventPic_JohtoPersonSage, 2, 4, 4),
+    overworld_frame(gObjectEventPic_JohtoPersonSage, 2, 4, 5),
+    overworld_frame(gObjectEventPic_JohtoPersonSage, 2, 4, 6),
+    overworld_frame(gObjectEventPic_JohtoPersonSage, 2, 4, 7),
+    overworld_frame(gObjectEventPic_JohtoPersonSage, 2, 4, 8),
+};
+static const struct SpriteFrameImage sPicTable_JohtoPersonEusine[] = {
+    overworld_frame(gObjectEventPic_JohtoPersonEusine, 2, 4, 0),
+    overworld_frame(gObjectEventPic_JohtoPersonEusine, 2, 4, 1),
+    overworld_frame(gObjectEventPic_JohtoPersonEusine, 2, 4, 2),
+    overworld_frame(gObjectEventPic_JohtoPersonEusine, 2, 4, 3),
+    overworld_frame(gObjectEventPic_JohtoPersonEusine, 2, 4, 4),
+    overworld_frame(gObjectEventPic_JohtoPersonEusine, 2, 4, 5),
+    overworld_frame(gObjectEventPic_JohtoPersonEusine, 2, 4, 6),
+    overworld_frame(gObjectEventPic_JohtoPersonEusine, 2, 4, 7),
+    overworld_frame(gObjectEventPic_JohtoPersonEusine, 2, 4, 8),
+};
+static const struct SpriteFrameImage sPicTable_JohtoPersonKurt[] = {
+    overworld_frame(gObjectEventPic_JohtoPersonKurt, 2, 4, 0),
+    overworld_frame(gObjectEventPic_JohtoPersonKurt, 2, 4, 1),
+    overworld_frame(gObjectEventPic_JohtoPersonKurt, 2, 4, 2),
+    overworld_frame(gObjectEventPic_JohtoPersonKurt, 2, 4, 3),
+    overworld_frame(gObjectEventPic_JohtoPersonKurt, 2, 4, 4),
+    overworld_frame(gObjectEventPic_JohtoPersonKurt, 2, 4, 5),
+    overworld_frame(gObjectEventPic_JohtoPersonKurt, 2, 4, 6),
+    overworld_frame(gObjectEventPic_JohtoPersonKurt, 2, 4, 7),
+    overworld_frame(gObjectEventPic_JohtoPersonKurt, 2, 4, 8),
+};
+// ditto:johto_people end
