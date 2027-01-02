@@ -5229,4 +5229,38 @@ extern const u16 gMonMarkingsMenu_Pal[];
 extern const u32 gGhostFrontPic[];
 extern const u32 gGhostPalette[];
 
+// BEGIN ditto:johto_trainer_pics:pics (make_johto_trainer_pics.py)
+extern const u32 gTrainerFrontPic_JohtoRival1[];
+extern const u32 gTrainerPalette_JohtoRival1[];
+extern const u32 gTrainerFrontPic_JohtoRival2[];
+extern const u32 gTrainerPalette_JohtoRival2[];
+extern const u32 gTrainerFrontPic_JohtoFalkner[];
+extern const u32 gTrainerPalette_JohtoFalkner[];
+extern const u32 gTrainerFrontPic_JohtoBugsy[];
+extern const u32 gTrainerPalette_JohtoBugsy[];
+extern const u32 gTrainerFrontPic_JohtoWhitney[];
+extern const u32 gTrainerPalette_JohtoWhitney[];
+extern const u32 gTrainerFrontPic_JohtoMorty[];
+extern const u32 gTrainerPalette_JohtoMorty[];
+extern const u32 gTrainerFrontPic_JohtoChuck[];
+extern const u32 gTrainerPalette_JohtoChuck[];
+extern const u32 gTrainerFrontPic_JohtoJasmine[];
+extern const u32 gTrainerPalette_JohtoJasmine[];
+extern const u32 gTrainerFrontPic_JohtoPryce[];
+extern const u32 gTrainerPalette_JohtoPryce[];
+extern const u32 gTrainerFrontPic_JohtoClair[];
+extern const u32 gTrainerPalette_JohtoClair[];
+extern const u32 gTrainerFrontPic_JohtoExecutiveM[];
+extern const u32 gTrainerPalette_JohtoExecutiveM[];
+extern const u32 gTrainerFrontPic_JohtoExecutiveF[];
+extern const u32 gTrainerPalette_JohtoExecutiveF[];
+extern const u32 gTrainerFrontPic_JohtoKimonoGirl[];
+extern const u32 gTrainerPalette_JohtoKimonoGirl[];
+extern const u32 gTrainerFrontPic_JohtoSage[];
+extern const u32 gTrainerPalette_JohtoSage[];
+extern const u32 gTrainerFrontPic_JohtoMedium[];
+extern const u32 gTrainerPalette_JohtoMedium[];
+extern const u32 gTrainerFrontPic_JohtoMysticalman[];
+extern const u32 gTrainerPalette_JohtoMysticalman[];
+// END ditto:johto_trainer_pics:pics
 #endif //GUARD_GRAPHICS_H

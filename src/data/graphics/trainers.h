@@ -412,3 +412,37 @@ const u32 gTrainerPalette_KantoLady[] = INCGFX_U32("graphics/trainers/front_pics
 const u32 gTrainerFrontPic_KantoPainter[] = INCGFX_U32("graphics/trainers/front_pics/kanto_painter.png", ".4bpp.lz");
 const u32 gTrainerPalette_KantoPainter[] = INCGFX_U32("graphics/trainers/front_pics/kanto_painter.png", ".gbapal.lz");
 // END ditto:import_frlg_trainers:pics
+// BEGIN ditto:johto_trainer_pics:pics (make_johto_trainer_pics.py)
+const u32 gTrainerFrontPic_JohtoRival1[] = INCGFX_U32("graphics/trainers/front_pics/johto_rival1.png", ".4bpp.lz");
+const u32 gTrainerPalette_JohtoRival1[] = INCGFX_U32("graphics/trainers/front_pics/johto_rival1.png", ".gbapal.lz");
+const u32 gTrainerFrontPic_JohtoRival2[] = INCGFX_U32("graphics/trainers/front_pics/johto_rival2.png", ".4bpp.lz");
+const u32 gTrainerPalette_JohtoRival2[] = INCGFX_U32("graphics/trainers/front_pics/johto_rival2.png", ".gbapal.lz");
+const u32 gTrainerFrontPic_JohtoFalkner[] = INCGFX_U32("graphics/trainers/front_pics/johto_falkner.png", ".4bpp.lz");
+const u32 gTrainerPalette_JohtoFalkner[] = INCGFX_U32("graphics/trainers/front_pics/johto_falkner.png", ".gbapal.lz");
+const u32 gTrainerFrontPic_JohtoBugsy[] = INCGFX_U32("graphics/trainers/front_pics/johto_bugsy.png", ".4bpp.lz");
+const u32 gTrainerPalette_JohtoBugsy[] = INCGFX_U32("graphics/trainers/front_pics/johto_bugsy.png", ".gbapal.lz");
+const u32 gTrainerFrontPic_JohtoWhitney[] = INCGFX_U32("graphics/trainers/front_pics/johto_whitney.png", ".4bpp.lz");
+const u32 gTrainerPalette_JohtoWhitney[] = INCGFX_U32("graphics/trainers/front_pics/johto_whitney.png", ".gbapal.lz");
+const u32 gTrainerFrontPic_JohtoMorty[] = INCGFX_U32("graphics/trainers/front_pics/johto_morty.png", ".4bpp.lz");
+const u32 gTrainerPalette_JohtoMorty[] = INCGFX_U32("graphics/trainers/front_pics/johto_morty.png", ".gbapal.lz");
+const u32 gTrainerFrontPic_JohtoChuck[] = INCGFX_U32("graphics/trainers/front_pics/johto_chuck.png", ".4bpp.lz");
+const u32 gTrainerPalette_JohtoChuck[] = INCGFX_U32("graphics/trainers/front_pics/johto_chuck.png", ".gbapal.lz");
+const u32 gTrainerFrontPic_JohtoJasmine[] = INCGFX_U32("graphics/trainers/front_pics/johto_jasmine.png", ".4bpp.lz");
+const u32 gTrainerPalette_JohtoJasmine[] = INCGFX_U32("graphics/trainers/front_pics/johto_jasmine.png", ".gbapal.lz");
+const u32 gTrainerFrontPic_JohtoPryce[] = INCGFX_U32("graphics/trainers/front_pics/johto_pryce.png", ".4bpp.lz");
+const u32 gTrainerPalette_JohtoPryce[] = INCGFX_U32("graphics/trainers/front_pics/johto_pryce.png", ".gbapal.lz");
+const u32 gTrainerFrontPic_JohtoClair[] = INCGFX_U32("graphics/trainers/front_pics/johto_clair.png", ".4bpp.lz");
+const u32 gTrainerPalette_JohtoClair[] = INCGFX_U32("graphics/trainers/front_pics/johto_clair.png", ".gbapal.lz");
+const u32 gTrainerFrontPic_JohtoExecutiveM[] = INCGFX_U32("graphics/trainers/front_pics/johto_executive_m.png", ".4bpp.lz");
+const u32 gTrainerPalette_JohtoExecutiveM[] = INCGFX_U32("graphics/trainers/front_pics/johto_executive_m.png", ".gbapal.lz");
+const u32 gTrainerFrontPic_JohtoExecutiveF[] = INCGFX_U32("graphics/trainers/front_pics/johto_executive_f.png", ".4bpp.lz");
+const u32 gTrainerPalette_JohtoExecutiveF[] = INCGFX_U32("graphics/trainers/front_pics/johto_executive_f.png", ".gbapal.lz");
+const u32 gTrainerFrontPic_JohtoKimonoGirl[] = INCGFX_U32("graphics/trainers/front_pics/johto_kimono_girl.png", ".4bpp.lz");
+const u32 gTrainerPalette_JohtoKimonoGirl[] = INCGFX_U32("graphics/trainers/front_pics/johto_kimono_girl.png", ".gbapal.lz");
+const u32 gTrainerFrontPic_JohtoSage[] = INCGFX_U32("graphics/trainers/front_pics/johto_sage.png", ".4bpp.lz");
+const u32 gTrainerPalette_JohtoSage[] = INCGFX_U32("graphics/trainers/front_pics/johto_sage.png", ".gbapal.lz");
+const u32 gTrainerFrontPic_JohtoMedium[] = INCGFX_U32("graphics/trainers/front_pics/johto_medium.png", ".4bpp.lz");
+const u32 gTrainerPalette_JohtoMedium[] = INCGFX_U32("graphics/trainers/front_pics/johto_medium.png", ".gbapal.lz");
+const u32 gTrainerFrontPic_JohtoMysticalman[] = INCGFX_U32("graphics/trainers/front_pics/johto_mysticalman.png", ".4bpp.lz");
+const u32 gTrainerPalette_JohtoMysticalman[] = INCGFX_U32("graphics/trainers/front_pics/johto_mysticalman.png", ".gbapal.lz");
+// END ditto:johto_trainer_pics:pics
