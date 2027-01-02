@@ -132,6 +132,13 @@ HAND_OVERRIDES = {
 # sprite it will show. AzaleaTown's "ObjectEvent" is the rival, drawn as a Rocket until the Well is cleared.
 GFX_OVERRIDES = {
     "AzaleaTown": {"ObjectEvent": "OBJ_EVENT_GFX_BOY_3"},
+    # the rival again: Crystal only makes this sprite a swimmer once he has gone
+    "OlivineCity": {"ObjectEvent": "OBJ_EVENT_GFX_BOY_3"},
+    "Route37": {"TrainerTwinsAnnandanne1": "OBJ_EVENT_GFX_TWIN", "TrainerTwinsAnnandanne2": "OBJ_EVENT_GFX_TWIN"},
+    # MILTANK and AMPHY in their own party pictures (tools/ditto/make_johto_pokemon_objects.py)
+    "Route39": {"Route39Miltank": "OBJ_EVENT_GFX_JOHTO_MILTANK"},
+    "Route39Barn": {"MoomooScript": "OBJ_EVENT_GFX_JOHTO_MILTANK"},
+    "OlivineLighthouse6F": {"OlivineLighthouseAmphy": "OBJ_EVENT_GFX_JOHTO_AMPHAROS"},
     # Crystal's Mom is the player's grandmother here (Sasha, 2026-12-21).
     "PlayersHouse1F": {"MomScript": "OBJ_EVENT_GFX_OLD_WOMAN"},
 }
@@ -747,6 +754,9 @@ class Importer:
     # -------------------------------------------------------------- emission
 
     def emit(self, label, owner, kind, lines):
+        # a text defined by hand outside the blocks replaces Crystal's words under the same name
+        if kind == "text" and label in self.hand_labels:
+            return
         if label not in self.emitted:
             self.emitted[label] = (owner, kind, lines)
 

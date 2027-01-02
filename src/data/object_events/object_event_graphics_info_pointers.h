@@ -61,6 +61,8 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_ItemBall;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_JohtoFruitTree;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_DittoIncubator;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_DittoJirachi;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_JohtoMiltank;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_JohtoAmpharos;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_DittoSkyRock;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BerryTree;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BerryTreeEarlyStages;
@@ -448,6 +450,8 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_DITTO_INCUBATOR] =          &gObjectEventGraphicsInfo_DittoIncubator,
     [OBJ_EVENT_GFX_DITTO_JIRACHI] =            &gObjectEventGraphicsInfo_DittoJirachi,
     [OBJ_EVENT_GFX_DITTO_SKY_ROCK] =           &gObjectEventGraphicsInfo_DittoSkyRock,
+    [OBJ_EVENT_GFX_JOHTO_MILTANK] =            &gObjectEventGraphicsInfo_JohtoMiltank,
+    [OBJ_EVENT_GFX_JOHTO_AMPHAROS] =           &gObjectEventGraphicsInfo_JohtoAmpharos,
     [OBJ_EVENT_GFX_ITEM_BALL] =                &gObjectEventGraphicsInfo_ItemBall,
     [OBJ_EVENT_GFX_BERRY_TREE] =               &gObjectEventGraphicsInfo_BerryTree,
     [OBJ_EVENT_GFX_BERRY_TREE_EARLY_STAGES] =  &gObjectEventGraphicsInfo_BerryTreeEarlyStages,

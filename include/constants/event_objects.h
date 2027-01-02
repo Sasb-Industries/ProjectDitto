@@ -395,7 +395,11 @@
 
 #define OBJ_EVENT_GFX_DITTO_SKY_ROCK             (OBJ_EVENT_GFX_DITTO_JIRACHI + 1)
 
-#define NUM_OBJ_EVENT_GFX                        (OBJ_EVENT_GFX_DITTO_SKY_ROCK + 1)
+#define OBJ_EVENT_GFX_JOHTO_MILTANK              (OBJ_EVENT_GFX_DITTO_SKY_ROCK + 1)
+
+#define OBJ_EVENT_GFX_JOHTO_AMPHAROS             (OBJ_EVENT_GFX_JOHTO_MILTANK + 1)
+
+#define NUM_OBJ_EVENT_GFX                        (OBJ_EVENT_GFX_JOHTO_AMPHAROS + 1)
 
 
 // These are dynamic object gfx ids.
