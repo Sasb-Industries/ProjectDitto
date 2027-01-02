@@ -26,12 +26,13 @@ constants/opponents_kanto.h) up, in Crystal's class order then Crystal's order w
 Beat flags come from the second trainer-flag range (TRAINER_FLAG()), so no save space is used.
 TRAINERS_COUNT becomes the end of the Johto run.
 
-Classes and pictures (no new art)
----------------------------------
+Classes and pictures
+--------------------
 CLASS_MAP below gives every Crystal class an Emerald class (or a Kanto-ported one, or a new
 TRAINER_CLASS_JOHTO_* where nothing is near enough: the new classes only add a name and a prize
-money multiplier) and a picture. EVERY PICTURE IS A STAND-IN: the nearest existing picture,
-Emerald's or FireRed's, until Johto gets its own. The mapping is a table to edit, not a decision.
+money multiplier) and a picture. The leaders, SILVER, the Rocket executives, the Kimono Girls, sages,
+mediums and EUSINE have Johto's own (make_johto_trainer_pics.py, run first); every other picture is a
+stand-in, the nearest of Emerald's or FireRed's. The mapping is a table to edit, not a decision.
 Encounter music: Crystal's per-class song, stored as the nearest Emerald encounter id
 (ENCOUNTER_IDS) and turned back into Crystal's song for Johto trainer ids in
 PlayTrainerEncounterMusic. The female bit comes from Crystal's class genders.
@@ -104,20 +105,20 @@ JOHTO_BRANCH_CHOICE = {"SPECIES_POLIWHIRL": "SPECIES_POLIWRATH", "SPECIES_SLOWPO
 
 # Crystal class -> (our class, our picture, note). "new:NAME" makes TRAINER_CLASS_JOHTO_NAME with
 # that display name (the number after it is its prize money multiplier, Crystal's base reward).
-# Every picture is a STAND-IN (see the docstring).
+# Pictures that are not JOHTO_* are stand-ins (see the docstring).
 L = "TRAINER_CLASS_"
 P = "TRAINER_PIC_"
 CLASS_MAP = {
-    # leaders: one Hoenn or Kanto leader picture each, nothing to do with the real ones
-    "FALKNER": (L + "LEADER", P + "LEADER_JUAN"),
-    "WHITNEY": (L + "LEADER", P + "LEADER_FLANNERY"),
-    "BUGSY": (L + "LEADER", P + "LEADER_BRAWLY"),
-    "MORTY": (L + "LEADER", P + "LEADER_WATTSON"),
-    "PRYCE": (L + "LEADER", P + "KANTO_LEADER_BLAINE"),
-    "JASMINE": (L + "LEADER", P + "LEADER_WINONA"),
-    "CHUCK": (L + "LEADER", P + "LEADER_NORMAN"),
-    "CLAIR": (L + "LEADER", P + "LEADER_ROXANNE"),
-    "RIVAL1": (L + "RIVAL", P + "WALLY"),
+    # the leaders and SILVER have their own (tools/ditto/make_johto_trainer_pics.py)
+    "FALKNER": (L + "LEADER", P + "JOHTO_FALKNER"),
+    "WHITNEY": (L + "LEADER", P + "JOHTO_WHITNEY"),
+    "BUGSY": (L + "LEADER", P + "JOHTO_BUGSY"),
+    "MORTY": (L + "LEADER", P + "JOHTO_MORTY"),
+    "PRYCE": (L + "LEADER", P + "JOHTO_PRYCE"),
+    "JASMINE": (L + "LEADER", P + "JOHTO_JASMINE"),
+    "CHUCK": (L + "LEADER", P + "JOHTO_CHUCK"),
+    "CLAIR": (L + "LEADER", P + "JOHTO_CLAIR"),
+    "RIVAL1": (L + "RIVAL", P + "JOHTO_RIVAL1"),
     "RED": ("new:{PKMN} TRAINER:25", P + "RED"),
     "SCIENTIST": (L + "KANTO_SCIENTIST", P + "KANTO_SCIENTIST"),
     "YOUNGSTER": (L + "YOUNGSTER", P + "YOUNGSTER"),
@@ -146,20 +147,20 @@ CLASS_MAP = {
     "FIREBREATHER": (L + "KINDLER", P + "KINDLER"),
     "JUGGLER": (L + "KANTO_JUGGLER", P + "KANTO_JUGGLER"),
     "BLACKBELT_T": (L + "BLACK_BELT", P + "BLACK_BELT"),
-    "EXECUTIVEM": ("new:EXECUTIVE:18", P + "AQUA_ADMIN_M"),
-    "EXECUTIVEF": ("new:EXECUTIVE:18", P + "AQUA_ADMIN_F"),
+    "EXECUTIVEM": ("new:EXECUTIVE:18", P + "JOHTO_EXECUTIVE_M"),
+    "EXECUTIVEF": ("new:EXECUTIVE:18", P + "JOHTO_EXECUTIVE_F"),
     "PSYCHIC_T": (L + "PSYCHIC", P + "PSYCHIC_M"),
     "PICNICKER": (L + "PICNICKER", P + "PICNICKER"),
     "CAMPER": (L + "CAMPER", P + "CAMPER"),
-    "SAGE": ("new:SAGE:8", P + "EXPERT_M"),
-    "MEDIUM": ("new:MEDIUM:10", P + "PSYCHIC_F"),
+    "SAGE": ("new:SAGE:8", P + "JOHTO_SAGE"),
+    "MEDIUM": ("new:MEDIUM:10", P + "JOHTO_MEDIUM"),
     "BOARDER": ("new:BOARDER:18", P + "RUNNING_TRIATHLETE_M"),
     "POKEFANM": (L + "POKEFAN", P + "POKEFAN_M"),
     "POKEFANF": (L + "POKEFAN", P + "POKEFAN_F"),
-    "KIMONO_GIRL": ("new:KIMONO GIRL:18", P + "PARASOL_LADY"),
+    "KIMONO_GIRL": ("new:KIMONO GIRL:18", P + "JOHTO_KIMONO_GIRL"),
     "TWINS": (L + "TWINS", P + "TWINS"),
     "OFFICER": ("new:OFFICER:10", P + "COLLECTOR"),
-    "MYSTICALMAN": ("new:MYSTICALMAN:25", P + "EXPERT_M"),
+    "MYSTICALMAN": ("new:MYSTICALMAN:25", P + "JOHTO_MYSTICALMAN"),
 }
 
 # Crystal's encounter song -> Emerald encounter-music id stored in the trainer (and back, in
@@ -776,7 +777,7 @@ def write_all(cr, dex, order, info, parties, used_classes):
     if class_base + len(new_classes) > 255:
         die("trainerClass is u8: too many classes")
     body = "// Johto trainer classes with no Emerald or Kanto equivalent (names and prize money only; the\n"
-    body += "// pictures are stand-ins, see tools/ditto/import_crystal_trainers.py).\n"
+    body += "// pictures: see tools/ditto/import_crystal_trainers.py).\n"
     for i, sym in enumerate(new_classes):
         body += f"#define {sym:<40} 0x{class_base + i:x}\n"
     put_block(REPO / "include/constants/trainers.h", "constants", body, kt.before_regex(r"^#endif\s*//\s*GUARD_TRAINERS_H"))
@@ -891,7 +892,7 @@ def main():
     print(f"classes: {len(used_classes)} Crystal classes -> {len(mapped)} of ours ({len(new_classes)} new: "
           f"{', '.join(new_classes)})")
     pics = sorted({CLASS_MAP[g][1] for g in used_classes})
-    print(f"pictures: {len(pics)} distinct stand-ins, none new")
+    print(f"pictures: {len(pics)} distinct")
     for k, v in sorted(stats.items()):
         print(f"  {k}: {v}")
     print(f"rematch variants skipped ({len(skipped)}): {', '.join(sorted(skipped))}")

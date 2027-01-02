@@ -55,7 +55,7 @@
       "flag": "FLAG_JOHTO_HIDE_TIN_TOWER_1F_ENTEI"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_MANIAC",
+      "graphics_id": "OBJ_EVENT_GFX_JOHTO_EUSINE",
       "x": 8,
       "y": 3,
       "elevation": 3,
@@ -69,7 +69,7 @@
       "local_id": "LOCALID_TIN_TOWER_1F_EUSINE"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_EXPERT_M",
+      "graphics_id": "OBJ_EVENT_GFX_JOHTO_SAGE",
       "x": 5,
       "y": 9,
       "elevation": 3,
@@ -83,7 +83,7 @@
       "local_id": "LOCALID_TIN_TOWER_1F_SAGE1"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_EXPERT_M",
+      "graphics_id": "OBJ_EVENT_GFX_JOHTO_SAGE",
       "x": 11,
       "y": 11,
       "elevation": 3,
@@ -97,7 +97,7 @@
       "local_id": "LOCALID_TIN_TOWER_1F_SAGE2"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_EXPERT_M",
+      "graphics_id": "OBJ_EVENT_GFX_JOHTO_SAGE",
       "x": 14,
       "y": 6,
       "elevation": 3,
@@ -111,7 +111,7 @@
       "local_id": "LOCALID_TIN_TOWER_1F_SAGE3"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_EXPERT_M",
+      "graphics_id": "OBJ_EVENT_GFX_JOHTO_SAGE",
       "x": 4,
       "y": 2,
       "elevation": 3,
@@ -124,7 +124,7 @@
       "flag": "FLAG_JOHTO_HIDE_TIN_TOWER_1F_WISE_TRIO_2"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_EXPERT_M",
+      "graphics_id": "OBJ_EVENT_GFX_JOHTO_SAGE",
       "x": 9,
       "y": 1,
       "elevation": 3,
@@ -137,7 +137,7 @@
       "flag": "FLAG_JOHTO_HIDE_TIN_TOWER_1F_WISE_TRIO_2"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_EXPERT_M",
+      "graphics_id": "OBJ_EVENT_GFX_JOHTO_SAGE",
       "x": 14,
       "y": 2,
       "elevation": 3,

@@ -10284,7 +10284,7 @@ const struct Trainer gTrainers[TRAINERS_COUNT] = {
     {
         .trainerClass = TRAINER_CLASS_RIVAL,
         .encounterMusic_gender = TRAINER_ENCOUNTER_MUSIC_INTERVIEWER,
-        .trainerPic = TRAINER_PIC_WALLY,
+        .trainerPic = TRAINER_PIC_JOHTO_RIVAL2,
         .trainerName = _("SILVER"),
         .items = {},
         .doubleBattle = FALSE,
@@ -10296,7 +10296,7 @@ const struct Trainer gTrainers[TRAINERS_COUNT] = {
     {
         .trainerClass = TRAINER_CLASS_RIVAL,
         .encounterMusic_gender = TRAINER_ENCOUNTER_MUSIC_INTERVIEWER,
-        .trainerPic = TRAINER_PIC_WALLY,
+        .trainerPic = TRAINER_PIC_JOHTO_RIVAL2,
         .trainerName = _("SILVER"),
         .items = {},
         .doubleBattle = FALSE,
@@ -10308,7 +10308,7 @@ const struct Trainer gTrainers[TRAINERS_COUNT] = {
     {
         .trainerClass = TRAINER_CLASS_RIVAL,
         .encounterMusic_gender = TRAINER_ENCOUNTER_MUSIC_INTERVIEWER,
-        .trainerPic = TRAINER_PIC_WALLY,
+        .trainerPic = TRAINER_PIC_JOHTO_RIVAL2,
         .trainerName = _("SILVER"),
         .items = {},
         .doubleBattle = FALSE,
@@ -10320,7 +10320,7 @@ const struct Trainer gTrainers[TRAINERS_COUNT] = {
     {
         .trainerClass = TRAINER_CLASS_RIVAL,
         .encounterMusic_gender = TRAINER_ENCOUNTER_MUSIC_INTERVIEWER,
-        .trainerPic = TRAINER_PIC_WALLY,
+        .trainerPic = TRAINER_PIC_JOHTO_RIVAL2,
         .trainerName = _("SILVER"),
         .items = {},
         .doubleBattle = FALSE,
@@ -10332,7 +10332,7 @@ const struct Trainer gTrainers[TRAINERS_COUNT] = {
     {
         .trainerClass = TRAINER_CLASS_RIVAL,
         .encounterMusic_gender = TRAINER_ENCOUNTER_MUSIC_INTERVIEWER,
-        .trainerPic = TRAINER_PIC_WALLY,
+        .trainerPic = TRAINER_PIC_JOHTO_RIVAL2,
         .trainerName = _("SILVER"),
         .items = {},
         .doubleBattle = FALSE,
@@ -10344,7 +10344,7 @@ const struct Trainer gTrainers[TRAINERS_COUNT] = {
     {
         .trainerClass = TRAINER_CLASS_RIVAL,
         .encounterMusic_gender = TRAINER_ENCOUNTER_MUSIC_INTERVIEWER,
-        .trainerPic = TRAINER_PIC_WALLY,
+        .trainerPic = TRAINER_PIC_JOHTO_RIVAL2,
         .trainerName = _("SILVER"),
         .items = {},
         .doubleBattle = FALSE,
@@ -10428,7 +10428,7 @@ const struct Trainer gTrainers[TRAINERS_COUNT] = {
     {
         .trainerClass = TRAINER_CLASS_JOHTO_KIMONO_GIRL,
         .encounterMusic_gender = TRAINER_ENCOUNTER_MUSIC_TWINS | F_TRAINER_FEMALE,
-        .trainerPic = TRAINER_PIC_PARASOL_LADY,
+        .trainerPic = TRAINER_PIC_JOHTO_KIMONO_GIRL,
         .trainerName = _("HANA"),
         .items = {ITEM_FULL_RESTORE},
         .doubleBattle = FALSE,

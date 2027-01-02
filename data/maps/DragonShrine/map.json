@@ -41,7 +41,7 @@
       "flag": "FLAG_JOHTO_HIDE_TEMPORARY_UNTIL_MAP_RELOAD_1"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_GIRL_2",
+      "graphics_id": "OBJ_EVENT_GFX_JOHTO_CLAIR",
       "x": 4,
       "y": 8,
       "elevation": 3,

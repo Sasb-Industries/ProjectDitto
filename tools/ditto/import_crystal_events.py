@@ -138,9 +138,9 @@ HAND_OVERRIDES = {
 # its script swaps at run time (variablesprite): the object keeps Crystal's place and gets the
 # sprite it will show. AzaleaTown's "ObjectEvent" is the rival, drawn as a Rocket until the Well is cleared.
 GFX_OVERRIDES = {
-    "AzaleaTown": {"ObjectEvent": "OBJ_EVENT_GFX_BOY_3"},
+    "AzaleaTown": {"ObjectEvent": "OBJ_EVENT_GFX_JOHTO_SILVER"},
     # the rival again: Crystal only makes this sprite a swimmer once he has gone
-    "OlivineCity": {"ObjectEvent": "OBJ_EVENT_GFX_BOY_3"},
+    "OlivineCity": {"ObjectEvent": "OBJ_EVENT_GFX_JOHTO_SILVER"},
     "Route37": {"TrainerTwinsAnnandanne1": "OBJ_EVENT_GFX_TWIN", "TrainerTwinsAnnandanne2": "OBJ_EVENT_GFX_TWIN"},
     # MILTANK and AMPHY in their own party pictures (tools/ditto/make_johto_pokemon_objects.py)
     "Route39": {"Route39Miltank": "OBJ_EVENT_GFX_JOHTO_MILTANK"},
@@ -1096,6 +1096,8 @@ class Importer:
                 continue
             self.sprites_used[spr] += 1
             g = GFX_OVERRIDES.get(name, {}).get(script, g)
+            if spr == "SUPER_NERD" and "EUSINE" in evflag:
+                g = "OBJ_EVENT_GFX_JOHTO_EUSINE"   # his flag tells him from the other super nerds
             obj = OrderedDict([
                 ("graphics_id", g), ("x", x), ("y", y), ("elevation", 3), ("movement_type", mt),
                 ("movement_range_x", int(rx)), ("movement_range_y", int(ry)),

@@ -533,4 +533,22 @@ const union AnimCmd *const *const gTrainerFrontAnimsPtrTable[] =
     [TRAINER_PIC_KANTO_LADY] = sAnims_Kanto,
     [TRAINER_PIC_KANTO_PAINTER] = sAnims_Kanto,
     // END ditto:import_frlg_trainers:anims
+    // BEGIN ditto:johto_trainer_pics:anims (make_johto_trainer_pics.py)
+    [TRAINER_PIC_JOHTO_RIVAL1] = sAnims_Kanto,
+    [TRAINER_PIC_JOHTO_RIVAL2] = sAnims_Kanto,
+    [TRAINER_PIC_JOHTO_FALKNER] = sAnims_Kanto,
+    [TRAINER_PIC_JOHTO_BUGSY] = sAnims_Kanto,
+    [TRAINER_PIC_JOHTO_WHITNEY] = sAnims_Kanto,
+    [TRAINER_PIC_JOHTO_MORTY] = sAnims_Kanto,
+    [TRAINER_PIC_JOHTO_CHUCK] = sAnims_Kanto,
+    [TRAINER_PIC_JOHTO_JASMINE] = sAnims_Kanto,
+    [TRAINER_PIC_JOHTO_PRYCE] = sAnims_Kanto,
+    [TRAINER_PIC_JOHTO_CLAIR] = sAnims_Kanto,
+    [TRAINER_PIC_JOHTO_EXECUTIVE_M] = sAnims_Kanto,
+    [TRAINER_PIC_JOHTO_EXECUTIVE_F] = sAnims_Kanto,
+    [TRAINER_PIC_JOHTO_KIMONO_GIRL] = sAnims_Kanto,
+    [TRAINER_PIC_JOHTO_SAGE] = sAnims_Kanto,
+    [TRAINER_PIC_JOHTO_MEDIUM] = sAnims_Kanto,
+    [TRAINER_PIC_JOHTO_MYSTICALMAN] = sAnims_Kanto,
+    // END ditto:johto_trainer_pics:anims
 };

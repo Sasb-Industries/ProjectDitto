@@ -83,7 +83,7 @@ Nothing stands between here and Sasha's first real playthrough.
 - The sea link has no items to find.
 - Kanto and Johto trainers without hand-made moves still use the moves from before Legacy's level-up changes: re-running `import_frlg_trainers.py` changes 164 teams, many to much stronger moves (Sludge Bomb, Volt Tackle). Found 2026-12-26 and left alone, because it makes both regions harder: Sasha's call.
 - Real cartridges and a real link cable have never been tried.
-- Cosmetic: many Johto people and all Johto trainer pictures are stand-ins; no door animations in Kanto; the player does not spin on spinner tiles.
+- Cosmetic: Johto's named people have battle pictures and map sprites of their own (2027-01-02, not yet seen by Sasha); ordinary Johto trainers and townspeople still borrow Emerald's and FireRed's, Pryce, Bugsy and the rest have no cane or net on the map; no door animations in Kanto; the player does not spin on spinner tiles.
 - FireRed's Vs. Seeker and Fame Checker, and the link minigames, are left out on purpose.
 - Levels in all three regions, and most boss teams, are first drafts to be judged by playing. `check_level_curve.py` only estimates.
 - Elm's first starter is lost if the party and all 16 boxes are full (left alone: practically unreachable).

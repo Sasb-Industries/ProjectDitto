@@ -74,7 +74,8 @@ def main():
     for n in names:
         ids.append(f"#define OBJ_EVENT_GFX_JOHTO_{const(n)} ({prev} + 1)")
         prev = f"OBJ_EVENT_GFX_JOHTO_{const(n)}"
-    block(REPO / "include/constants/event_objects.h", "", ids + [f"#define NUM_OBJ_EVENT_GFX ({prev} + 1)"])
+    # make_johto_people_objects.py numbers its pictures from MONS_END and defines NUM_OBJ_EVENT_GFX
+    block(REPO / "include/constants/event_objects.h", "", ids + [f"#define OBJ_EVENT_GFX_JOHTO_MONS_END ({prev} + 1)"])
     move = REPO / "src/event_object_movement.c"
     block(move, "_tags", [f"#define OBJ_EVENT_PAL_TAG_JOHTO_MON_{p.upper()} 0x{0x1151 + k:X}" for k, p in enumerate(pals)])
     block(move, "_palettes", [f"    {{gObjectEventPal_JohtoMon{p}, OBJ_EVENT_PAL_TAG_JOHTO_MON_{p.upper()}}}," for p in pals])

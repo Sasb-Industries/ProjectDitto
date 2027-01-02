@@ -1,6 +1,8 @@
 """Which object graphics Johto's people use, and how Crystal's movement types map to Emerald's.
 
-PLACEHOLDER TABLE. Nobody has drawn Crystal's overworld sprites for the GBA yet, so every
+PLACEHOLDER TABLE. Nobody has drawn Crystal's overworld sprites for the GBA yet. Johto's named
+people (and its sages and kimono girls) have redrawn sheets of their own
+(tools/ditto/make_johto_people_objects.py, OBJ_EVENT_GFX_JOHTO_*); every other
 Crystal SPRITE_* is shown with the nearest sprite this game already has: Emerald's own
 (OBJ_EVENT_GFX_*) or FireRed's ported ones (OBJ_EVENT_GFX_KANTO_*). Sasha: review the
 "looks wrong" list at the bottom (WORST) first. When real Johto sprites exist, change this
@@ -18,18 +20,18 @@ SPRITES = {
     # --- the player and named characters
     "CHRIS": "OBJ_EVENT_GFX_BRENDAN_NORMAL", "CHRIS_BIKE": "OBJ_EVENT_GFX_BRENDAN_NORMAL",
     "KRIS": "OBJ_EVENT_GFX_MAY_NORMAL", "KRIS_BIKE": "OBJ_EVENT_GFX_MAY_NORMAL",
-    "RIVAL": "OBJ_EVENT_GFX_BOY_3",               # Crystal's red-haired rival: no match
+    "RIVAL": "OBJ_EVENT_GFX_JOHTO_SILVER",
     "OLIVINE_RIVAL": "OBJ_EVENT_GFX_KANTO_SWIMMER_M_WATER",   # Crystal draws its swimmer guy under this name
     "OAK": "OBJ_EVENT_GFX_KANTO_PROF_OAK", "RED": "OBJ_EVENT_GFX_RED", "BLUE": "OBJ_EVENT_GFX_KANTO_BLUE",
     "BILL": "OBJ_EVENT_GFX_KANTO_BILL", "ELDER": "OBJ_EVENT_GFX_KANTO_OLD_MAN_1",
     "JANINE": "OBJ_EVENT_GFX_NINJA_BOY", "JANINE_IMPERSONATOR": "OBJ_EVENT_GFX_NINJA_BOY",
-    "KURT": "OBJ_EVENT_GFX_KANTO_OLD_MAN_2", "KURT_OUTSIDE": "OBJ_EVENT_GFX_KANTO_OLD_MAN_2",
+    "KURT": "OBJ_EVENT_GFX_JOHTO_KURT", "KURT_OUTSIDE": "OBJ_EVENT_GFX_JOHTO_KURT",
     "MOM": "OBJ_EVENT_GFX_MOM", "REDS_MOM": "OBJ_EVENT_GFX_KANTO_MOM", "DAISY": "OBJ_EVENT_GFX_KANTO_DAISY",
-    "ELM": "OBJ_EVENT_GFX_PROF_BIRCH", "COPYCAT": "OBJ_EVENT_GFX_GIRL_1", "CAL": "OBJ_EVENT_GFX_BOY_1",
+    "ELM": "OBJ_EVENT_GFX_JOHTO_ELM", "COPYCAT": "OBJ_EVENT_GFX_GIRL_1", "CAL": "OBJ_EVENT_GFX_BOY_1",
     # --- gym leaders, Elite Four, champion
-    "FALKNER": "OBJ_EVENT_GFX_BOY_2", "BUGSY": "OBJ_EVENT_GFX_BUG_CATCHER", "WHITNEY": "OBJ_EVENT_GFX_GIRL_1",
-    "MORTY": "OBJ_EVENT_GFX_HEX_MANIAC", "CHUCK": "OBJ_EVENT_GFX_BLACK_BELT", "JASMINE": "OBJ_EVENT_GFX_GIRL_3",
-    "PRYCE": "OBJ_EVENT_GFX_OLD_MAN", "CLAIR": "OBJ_EVENT_GFX_GIRL_2",
+    "FALKNER": "OBJ_EVENT_GFX_JOHTO_FALKNER", "BUGSY": "OBJ_EVENT_GFX_JOHTO_BUGSY", "WHITNEY": "OBJ_EVENT_GFX_JOHTO_WHITNEY",
+    "MORTY": "OBJ_EVENT_GFX_JOHTO_MORTY", "CHUCK": "OBJ_EVENT_GFX_JOHTO_CHUCK", "JASMINE": "OBJ_EVENT_GFX_JOHTO_JASMINE",
+    "PRYCE": "OBJ_EVENT_GFX_JOHTO_PRYCE", "CLAIR": "OBJ_EVENT_GFX_JOHTO_CLAIR",
     "WILL": "OBJ_EVENT_GFX_PSYCHIC_M", "KAREN": "OBJ_EVENT_GFX_GLACIA", "BRUNO": "OBJ_EVENT_GFX_KANTO_BRUNO",
     "LANCE": "OBJ_EVENT_GFX_KANTO_LANCE", "BROCK": "OBJ_EVENT_GFX_KANTO_BROCK", "MISTY": "OBJ_EVENT_GFX_KANTO_MISTY",
     "SURGE": "OBJ_EVENT_GFX_KANTO_LT_SURGE", "ERIKA": "OBJ_EVENT_GFX_KANTO_ERIKA", "KOGA": "OBJ_EVENT_GFX_KANTO_KOGA",
@@ -47,8 +49,8 @@ SPRITES = {
     "RECEPTIONIST": "OBJ_EVENT_GFX_LINK_RECEPTIONIST", "CLERK": "OBJ_EVENT_GFX_MART_EMPLOYEE",
     "FISHER": "OBJ_EVENT_GFX_FISHERMAN", "FISHING_GURU": "OBJ_EVENT_GFX_KANTO_FISHER",
     "SCIENTIST": "OBJ_EVENT_GFX_SCIENTIST_1", "PHARMACIST": "OBJ_EVENT_GFX_SCIENTIST_2",
-    "KIMONO_GIRL": "OBJ_EVENT_GFX_GIRL_3",       # no kimono sprite
-    "SAGE": "OBJ_EVENT_GFX_EXPERT_M",            # robed monks look like Emerald's EXPERT_M at best
+    "KIMONO_GIRL": "OBJ_EVENT_GFX_JOHTO_KIMONO_GIRL",
+    "SAGE": "OBJ_EVENT_GFX_JOHTO_SAGE",
     "UNUSED_GUY": "OBJ_EVENT_GFX_MAN_1", "GENTLEMAN": "OBJ_EVENT_GFX_GENTLEMAN", "BLACK_BELT": "OBJ_EVENT_GFX_BLACK_BELT",
     "OFFICER": "OBJ_EVENT_GFX_KANTO_POLICEMAN", "CAPTAIN": "OBJ_EVENT_GFX_KANTO_CAPTAIN",
     "GYM_GUIDE": "OBJ_EVENT_GFX_KANTO_GYM_GUY", "SAILOR": "OBJ_EVENT_GFX_SAILOR", "BIKER": "OBJ_EVENT_GFX_KANTO_BIKER",
@@ -89,8 +91,7 @@ SPRITES = {
 
 # Stand-ins that look worst, for Sasha's review (also printed by the importer's report).
 WORST = [
-    "RIVAL (Emerald BOY_3: not the red-haired rival)",
-    "KIMONO_GIRL, SAGE, TEACHER, SUPER_NERD, PHARMACIST (nearest Emerald person)",
+    "TEACHER, SUPER_NERD, PHARMACIST (nearest Emerald person; EUSINE, a SUPER_NERD in Crystal, has his own)",
     "SQUIRTLE, CHARMANDER, BULBASAUR, STARMIE, DIGLETT, GEODUDE, UNOWN, "
     "WEEDLE, EKANS, GRIMER, PARAS, SHELLDER, TENTACOOL, ODDISH, TAUROS, BIG_ONIX (no sprite for that Pokemon at all)",
     "N64, SNES, FAMICOM, VIRTUAL_BOY, CONSOLE, PAPER (shown as FireRed's clipboard)",

@@ -7,7 +7,7 @@
     {
         .trainerClass = TRAINER_CLASS_LEADER,
         .encounterMusic_gender = TRAINER_ENCOUNTER_MUSIC_MALE,
-        .trainerPic = TRAINER_PIC_LEADER_JUAN,
+        .trainerPic = TRAINER_PIC_JOHTO_FALKNER,
         .trainerName = _("FALKNER"),
         .items = {},
         .doubleBattle = FALSE,
@@ -19,7 +19,7 @@
     {
         .trainerClass = TRAINER_CLASS_LEADER,
         .encounterMusic_gender = TRAINER_ENCOUNTER_MUSIC_GIRL | F_TRAINER_FEMALE,
-        .trainerPic = TRAINER_PIC_LEADER_FLANNERY,
+        .trainerPic = TRAINER_PIC_JOHTO_WHITNEY,
         .trainerName = _("WHITNEY"),
         .items = {},
         .doubleBattle = FALSE,
@@ -31,7 +31,7 @@
     {
         .trainerClass = TRAINER_CLASS_LEADER,
         .encounterMusic_gender = TRAINER_ENCOUNTER_MUSIC_MALE,
-        .trainerPic = TRAINER_PIC_LEADER_BRAWLY,
+        .trainerPic = TRAINER_PIC_JOHTO_BUGSY,
         .trainerName = _("BUGSY"),
         .items = {},
         .doubleBattle = FALSE,
@@ -43,7 +43,7 @@
     {
         .trainerClass = TRAINER_CLASS_LEADER,
         .encounterMusic_gender = TRAINER_ENCOUNTER_MUSIC_INTENSE,
-        .trainerPic = TRAINER_PIC_LEADER_WATTSON,
+        .trainerPic = TRAINER_PIC_JOHTO_MORTY,
         .trainerName = _("MORTY"),
         .items = {},
         .doubleBattle = FALSE,
@@ -55,7 +55,7 @@
     {
         .trainerClass = TRAINER_CLASS_LEADER,
         .encounterMusic_gender = TRAINER_ENCOUNTER_MUSIC_INTENSE,
-        .trainerPic = TRAINER_PIC_KANTO_LEADER_BLAINE,
+        .trainerPic = TRAINER_PIC_JOHTO_PRYCE,
         .trainerName = _("PRYCE"),
         .items = {ITEM_HYPER_POTION},
         .doubleBattle = FALSE,
@@ -67,7 +67,7 @@
     {
         .trainerClass = TRAINER_CLASS_LEADER,
         .encounterMusic_gender = TRAINER_ENCOUNTER_MUSIC_GIRL | F_TRAINER_FEMALE,
-        .trainerPic = TRAINER_PIC_LEADER_WINONA,
+        .trainerPic = TRAINER_PIC_JOHTO_JASMINE,
         .trainerName = _("JASMINE"),
         .items = {ITEM_HYPER_POTION},
         .doubleBattle = FALSE,
@@ -79,7 +79,7 @@
     {
         .trainerClass = TRAINER_CLASS_LEADER,
         .encounterMusic_gender = TRAINER_ENCOUNTER_MUSIC_INTENSE,
-        .trainerPic = TRAINER_PIC_LEADER_NORMAN,
+        .trainerPic = TRAINER_PIC_JOHTO_CHUCK,
         .trainerName = _("CHUCK"),
         .items = {ITEM_FULL_HEAL},
         .doubleBattle = FALSE,
@@ -91,7 +91,7 @@
     {
         .trainerClass = TRAINER_CLASS_LEADER,
         .encounterMusic_gender = TRAINER_ENCOUNTER_MUSIC_FEMALE | F_TRAINER_FEMALE,
-        .trainerPic = TRAINER_PIC_LEADER_ROXANNE,
+        .trainerPic = TRAINER_PIC_JOHTO_CLAIR,
         .trainerName = _("CLAIR"),
         .items = {ITEM_FULL_HEAL, ITEM_HYPER_POTION},
         .doubleBattle = FALSE,
@@ -103,7 +103,7 @@
     {
         .trainerClass = TRAINER_CLASS_RIVAL,
         .encounterMusic_gender = TRAINER_ENCOUNTER_MUSIC_INTERVIEWER,
-        .trainerPic = TRAINER_PIC_WALLY,
+        .trainerPic = TRAINER_PIC_JOHTO_RIVAL1,
         .trainerName = _("???"),
         .items = {},
         .doubleBattle = FALSE,
@@ -115,7 +115,7 @@
     {
         .trainerClass = TRAINER_CLASS_RIVAL,
         .encounterMusic_gender = TRAINER_ENCOUNTER_MUSIC_INTERVIEWER,
-        .trainerPic = TRAINER_PIC_WALLY,
+        .trainerPic = TRAINER_PIC_JOHTO_RIVAL1,
         .trainerName = _("???"),
         .items = {},
         .doubleBattle = FALSE,
@@ -127,7 +127,7 @@
     {
         .trainerClass = TRAINER_CLASS_RIVAL,
         .encounterMusic_gender = TRAINER_ENCOUNTER_MUSIC_INTERVIEWER,
-        .trainerPic = TRAINER_PIC_WALLY,
+        .trainerPic = TRAINER_PIC_JOHTO_RIVAL1,
         .trainerName = _("???"),
         .items = {},
         .doubleBattle = FALSE,
@@ -139,7 +139,7 @@
     {
         .trainerClass = TRAINER_CLASS_RIVAL,
         .encounterMusic_gender = TRAINER_ENCOUNTER_MUSIC_INTERVIEWER,
-        .trainerPic = TRAINER_PIC_WALLY,
+        .trainerPic = TRAINER_PIC_JOHTO_RIVAL1,
         .trainerName = _("SILVER"),
         .items = {},
         .doubleBattle = FALSE,
@@ -151,7 +151,7 @@
     {
         .trainerClass = TRAINER_CLASS_RIVAL,
         .encounterMusic_gender = TRAINER_ENCOUNTER_MUSIC_INTERVIEWER,
-        .trainerPic = TRAINER_PIC_WALLY,
+        .trainerPic = TRAINER_PIC_JOHTO_RIVAL1,
         .trainerName = _("SILVER"),
         .items = {},
         .doubleBattle = FALSE,
@@ -163,7 +163,7 @@
     {
         .trainerClass = TRAINER_CLASS_RIVAL,
         .encounterMusic_gender = TRAINER_ENCOUNTER_MUSIC_INTERVIEWER,
-        .trainerPic = TRAINER_PIC_WALLY,
+        .trainerPic = TRAINER_PIC_JOHTO_RIVAL1,
         .trainerName = _("SILVER"),
         .items = {},
         .doubleBattle = FALSE,
@@ -175,7 +175,7 @@
     {
         .trainerClass = TRAINER_CLASS_RIVAL,
         .encounterMusic_gender = TRAINER_ENCOUNTER_MUSIC_INTERVIEWER,
-        .trainerPic = TRAINER_PIC_WALLY,
+        .trainerPic = TRAINER_PIC_JOHTO_RIVAL1,
         .trainerName = _("SILVER"),
         .items = {},
         .doubleBattle = FALSE,
@@ -187,7 +187,7 @@
     {
         .trainerClass = TRAINER_CLASS_RIVAL,
         .encounterMusic_gender = TRAINER_ENCOUNTER_MUSIC_INTERVIEWER,
-        .trainerPic = TRAINER_PIC_WALLY,
+        .trainerPic = TRAINER_PIC_JOHTO_RIVAL1,
         .trainerName = _("SILVER"),
         .items = {},
         .doubleBattle = FALSE,
@@ -199,7 +199,7 @@
     {
         .trainerClass = TRAINER_CLASS_RIVAL,
         .encounterMusic_gender = TRAINER_ENCOUNTER_MUSIC_INTERVIEWER,
-        .trainerPic = TRAINER_PIC_WALLY,
+        .trainerPic = TRAINER_PIC_JOHTO_RIVAL1,
         .trainerName = _("SILVER"),
         .items = {},
         .doubleBattle = FALSE,
@@ -211,7 +211,7 @@
     {
         .trainerClass = TRAINER_CLASS_RIVAL,
         .encounterMusic_gender = TRAINER_ENCOUNTER_MUSIC_INTERVIEWER,
-        .trainerPic = TRAINER_PIC_WALLY,
+        .trainerPic = TRAINER_PIC_JOHTO_RIVAL1,
         .trainerName = _("SILVER"),
         .items = {},
         .doubleBattle = FALSE,
@@ -223,7 +223,7 @@
     {
         .trainerClass = TRAINER_CLASS_RIVAL,
         .encounterMusic_gender = TRAINER_ENCOUNTER_MUSIC_INTERVIEWER,
-        .trainerPic = TRAINER_PIC_WALLY,
+        .trainerPic = TRAINER_PIC_JOHTO_RIVAL1,
         .trainerName = _("SILVER"),
         .items = {},
         .doubleBattle = FALSE,
@@ -235,7 +235,7 @@
     {
         .trainerClass = TRAINER_CLASS_RIVAL,
         .encounterMusic_gender = TRAINER_ENCOUNTER_MUSIC_INTERVIEWER,
-        .trainerPic = TRAINER_PIC_WALLY,
+        .trainerPic = TRAINER_PIC_JOHTO_RIVAL1,
         .trainerName = _("SILVER"),
         .items = {},
         .doubleBattle = FALSE,
@@ -2575,7 +2575,7 @@
     {
         .trainerClass = TRAINER_CLASS_JOHTO_EXECUTIVE,
         .encounterMusic_gender = TRAINER_ENCOUNTER_MUSIC_AQUA,
-        .trainerPic = TRAINER_PIC_AQUA_ADMIN_M,
+        .trainerPic = TRAINER_PIC_JOHTO_EXECUTIVE_M,
         .trainerName = _("EXECUTIVE"),
         .items = {},
         .doubleBattle = FALSE,
@@ -2587,7 +2587,7 @@
     {
         .trainerClass = TRAINER_CLASS_JOHTO_EXECUTIVE,
         .encounterMusic_gender = TRAINER_ENCOUNTER_MUSIC_AQUA,
-        .trainerPic = TRAINER_PIC_AQUA_ADMIN_M,
+        .trainerPic = TRAINER_PIC_JOHTO_EXECUTIVE_M,
         .trainerName = _("EXECUTIVE"),
         .items = {},
         .doubleBattle = FALSE,
@@ -2599,7 +2599,7 @@
     {
         .trainerClass = TRAINER_CLASS_JOHTO_EXECUTIVE,
         .encounterMusic_gender = TRAINER_ENCOUNTER_MUSIC_AQUA,
-        .trainerPic = TRAINER_PIC_AQUA_ADMIN_M,
+        .trainerPic = TRAINER_PIC_JOHTO_EXECUTIVE_M,
         .trainerName = _("EXECUTIVE"),
         .items = {},
         .doubleBattle = FALSE,
@@ -2611,7 +2611,7 @@
     {
         .trainerClass = TRAINER_CLASS_JOHTO_EXECUTIVE,
         .encounterMusic_gender = TRAINER_ENCOUNTER_MUSIC_AQUA,
-        .trainerPic = TRAINER_PIC_AQUA_ADMIN_M,
+        .trainerPic = TRAINER_PIC_JOHTO_EXECUTIVE_M,
         .trainerName = _("EXECUTIVE"),
         .items = {},
         .doubleBattle = FALSE,
@@ -2923,7 +2923,7 @@
     {
         .trainerClass = TRAINER_CLASS_JOHTO_EXECUTIVE,
         .encounterMusic_gender = TRAINER_ENCOUNTER_MUSIC_AQUA | F_TRAINER_FEMALE,
-        .trainerPic = TRAINER_PIC_AQUA_ADMIN_F,
+        .trainerPic = TRAINER_PIC_JOHTO_EXECUTIVE_F,
         .trainerName = _("EXECUTIVE"),
         .items = {},
         .doubleBattle = FALSE,
@@ -2935,7 +2935,7 @@
     {
         .trainerClass = TRAINER_CLASS_JOHTO_EXECUTIVE,
         .encounterMusic_gender = TRAINER_ENCOUNTER_MUSIC_AQUA | F_TRAINER_FEMALE,
-        .trainerPic = TRAINER_PIC_AQUA_ADMIN_F,
+        .trainerPic = TRAINER_PIC_JOHTO_EXECUTIVE_F,
         .trainerName = _("EXECUTIVE"),
         .items = {},
         .doubleBattle = FALSE,
@@ -2947,7 +2947,7 @@
     {
         .trainerClass = TRAINER_CLASS_JOHTO_SAGE,
         .encounterMusic_gender = TRAINER_ENCOUNTER_MUSIC_COOL,
-        .trainerPic = TRAINER_PIC_EXPERT_M,
+        .trainerPic = TRAINER_PIC_JOHTO_SAGE,
         .trainerName = _("CHOW"),
         .items = {},
         .doubleBattle = FALSE,
@@ -2959,7 +2959,7 @@
     {
         .trainerClass = TRAINER_CLASS_JOHTO_SAGE,
         .encounterMusic_gender = TRAINER_ENCOUNTER_MUSIC_COOL,
-        .trainerPic = TRAINER_PIC_EXPERT_M,
+        .trainerPic = TRAINER_PIC_JOHTO_SAGE,
         .trainerName = _("NICO"),
         .items = {},
         .doubleBattle = FALSE,
@@ -2971,7 +2971,7 @@
     {
         .trainerClass = TRAINER_CLASS_JOHTO_SAGE,
         .encounterMusic_gender = TRAINER_ENCOUNTER_MUSIC_COOL,
-        .trainerPic = TRAINER_PIC_EXPERT_M,
+        .trainerPic = TRAINER_PIC_JOHTO_SAGE,
         .trainerName = _("JIN"),
         .items = {},
         .doubleBattle = FALSE,
@@ -2983,7 +2983,7 @@
     {
         .trainerClass = TRAINER_CLASS_JOHTO_SAGE,
         .encounterMusic_gender = TRAINER_ENCOUNTER_MUSIC_COOL,
-        .trainerPic = TRAINER_PIC_EXPERT_M,
+        .trainerPic = TRAINER_PIC_JOHTO_SAGE,
         .trainerName = _("TROY"),
         .items = {},
         .doubleBattle = FALSE,
@@ -2995,7 +2995,7 @@
     {
         .trainerClass = TRAINER_CLASS_JOHTO_SAGE,
         .encounterMusic_gender = TRAINER_ENCOUNTER_MUSIC_COOL,
-        .trainerPic = TRAINER_PIC_EXPERT_M,
+        .trainerPic = TRAINER_PIC_JOHTO_SAGE,
         .trainerName = _("JEFFREY"),
         .items = {},
         .doubleBattle = FALSE,
@@ -3007,7 +3007,7 @@
     {
         .trainerClass = TRAINER_CLASS_JOHTO_SAGE,
         .encounterMusic_gender = TRAINER_ENCOUNTER_MUSIC_COOL,
-        .trainerPic = TRAINER_PIC_EXPERT_M,
+        .trainerPic = TRAINER_PIC_JOHTO_SAGE,
         .trainerName = _("PING"),
         .items = {},
         .doubleBattle = FALSE,
@@ -3019,7 +3019,7 @@
     {
         .trainerClass = TRAINER_CLASS_JOHTO_SAGE,
         .encounterMusic_gender = TRAINER_ENCOUNTER_MUSIC_COOL,
-        .trainerPic = TRAINER_PIC_EXPERT_M,
+        .trainerPic = TRAINER_PIC_JOHTO_SAGE,
         .trainerName = _("EDMOND"),
         .items = {},
         .doubleBattle = FALSE,
@@ -3031,7 +3031,7 @@
     {
         .trainerClass = TRAINER_CLASS_JOHTO_SAGE,
         .encounterMusic_gender = TRAINER_ENCOUNTER_MUSIC_COOL,
-        .trainerPic = TRAINER_PIC_EXPERT_M,
+        .trainerPic = TRAINER_PIC_JOHTO_SAGE,
         .trainerName = _("NEAL"),
         .items = {},
         .doubleBattle = FALSE,
@@ -3043,7 +3043,7 @@
     {
         .trainerClass = TRAINER_CLASS_JOHTO_SAGE,
         .encounterMusic_gender = TRAINER_ENCOUNTER_MUSIC_COOL,
-        .trainerPic = TRAINER_PIC_EXPERT_M,
+        .trainerPic = TRAINER_PIC_JOHTO_SAGE,
         .trainerName = _("LI"),
         .items = {},
         .doubleBattle = FALSE,
@@ -3055,7 +3055,7 @@
     {
         .trainerClass = TRAINER_CLASS_JOHTO_SAGE,
         .encounterMusic_gender = TRAINER_ENCOUNTER_MUSIC_COOL,
-        .trainerPic = TRAINER_PIC_EXPERT_M,
+        .trainerPic = TRAINER_PIC_JOHTO_SAGE,
         .trainerName = _("GAKU"),
         .items = {},
         .doubleBattle = FALSE,
@@ -3067,7 +3067,7 @@
     {
         .trainerClass = TRAINER_CLASS_JOHTO_SAGE,
         .encounterMusic_gender = TRAINER_ENCOUNTER_MUSIC_COOL,
-        .trainerPic = TRAINER_PIC_EXPERT_M,
+        .trainerPic = TRAINER_PIC_JOHTO_SAGE,
         .trainerName = _("MASA"),
         .items = {},
         .doubleBattle = FALSE,
@@ -3079,7 +3079,7 @@
     {
         .trainerClass = TRAINER_CLASS_JOHTO_SAGE,
         .encounterMusic_gender = TRAINER_ENCOUNTER_MUSIC_COOL,
-        .trainerPic = TRAINER_PIC_EXPERT_M,
+        .trainerPic = TRAINER_PIC_JOHTO_SAGE,
         .trainerName = _("KOJI"),
         .items = {},
         .doubleBattle = FALSE,
@@ -3091,7 +3091,7 @@
     {
         .trainerClass = TRAINER_CLASS_JOHTO_MEDIUM,
         .encounterMusic_gender = TRAINER_ENCOUNTER_MUSIC_COOL | F_TRAINER_FEMALE,
-        .trainerPic = TRAINER_PIC_PSYCHIC_F,
+        .trainerPic = TRAINER_PIC_JOHTO_MEDIUM,
         .trainerName = _("MARTHA"),
         .items = {},
         .doubleBattle = FALSE,
@@ -3103,7 +3103,7 @@
     {
         .trainerClass = TRAINER_CLASS_JOHTO_MEDIUM,
         .encounterMusic_gender = TRAINER_ENCOUNTER_MUSIC_COOL | F_TRAINER_FEMALE,
-        .trainerPic = TRAINER_PIC_PSYCHIC_F,
+        .trainerPic = TRAINER_PIC_JOHTO_MEDIUM,
         .trainerName = _("GRACE"),
         .items = {},
         .doubleBattle = FALSE,
@@ -3211,7 +3211,7 @@
     {
         .trainerClass = TRAINER_CLASS_JOHTO_KIMONO_GIRL,
         .encounterMusic_gender = TRAINER_ENCOUNTER_MUSIC_TWINS | F_TRAINER_FEMALE,
-        .trainerPic = TRAINER_PIC_PARASOL_LADY,
+        .trainerPic = TRAINER_PIC_JOHTO_KIMONO_GIRL,
         .trainerName = _("NAOKO"),
         .items = {},
         .doubleBattle = FALSE,
@@ -3223,7 +3223,7 @@
     {
         .trainerClass = TRAINER_CLASS_JOHTO_KIMONO_GIRL,
         .encounterMusic_gender = TRAINER_ENCOUNTER_MUSIC_TWINS | F_TRAINER_FEMALE,
-        .trainerPic = TRAINER_PIC_PARASOL_LADY,
+        .trainerPic = TRAINER_PIC_JOHTO_KIMONO_GIRL,
         .trainerName = _("SAYO"),
         .items = {},
         .doubleBattle = FALSE,
@@ -3235,7 +3235,7 @@
     {
         .trainerClass = TRAINER_CLASS_JOHTO_KIMONO_GIRL,
         .encounterMusic_gender = TRAINER_ENCOUNTER_MUSIC_TWINS | F_TRAINER_FEMALE,
-        .trainerPic = TRAINER_PIC_PARASOL_LADY,
+        .trainerPic = TRAINER_PIC_JOHTO_KIMONO_GIRL,
         .trainerName = _("ZUKI"),
         .items = {},
         .doubleBattle = FALSE,
@@ -3247,7 +3247,7 @@
     {
         .trainerClass = TRAINER_CLASS_JOHTO_KIMONO_GIRL,
         .encounterMusic_gender = TRAINER_ENCOUNTER_MUSIC_TWINS | F_TRAINER_FEMALE,
-        .trainerPic = TRAINER_PIC_PARASOL_LADY,
+        .trainerPic = TRAINER_PIC_JOHTO_KIMONO_GIRL,
         .trainerName = _("KUNI"),
         .items = {},
         .doubleBattle = FALSE,
@@ -3259,7 +3259,7 @@
     {
         .trainerClass = TRAINER_CLASS_JOHTO_KIMONO_GIRL,
         .encounterMusic_gender = TRAINER_ENCOUNTER_MUSIC_TWINS | F_TRAINER_FEMALE,
-        .trainerPic = TRAINER_PIC_PARASOL_LADY,
+        .trainerPic = TRAINER_PIC_JOHTO_KIMONO_GIRL,
         .trainerName = _("MIKI"),
         .items = {},
         .doubleBattle = FALSE,
@@ -3499,7 +3499,7 @@
     {
         .trainerClass = TRAINER_CLASS_JOHTO_MYSTICALMAN,
         .encounterMusic_gender = TRAINER_ENCOUNTER_MUSIC_HIKER,
-        .trainerPic = TRAINER_PIC_EXPERT_M,
+        .trainerPic = TRAINER_PIC_JOHTO_MYSTICALMAN,
         .trainerName = _("EUSINE"),
         .items = {},
         .doubleBattle = FALSE,
