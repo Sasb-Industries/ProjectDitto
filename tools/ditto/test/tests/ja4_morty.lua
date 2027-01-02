@@ -3,7 +3,7 @@
 test(function()
     ja4Ready()
     -- before the Burned Tower scene: the old man sends the player out
-    warp(C.MAP_ECRUTEAK_GYM, 4, 16); wait(20)
+    warp(C.MAP_ECRUTEAK_GYM, 4, 17); wait(20)  -- where the city door arrives
     shot("ja4_gym_closed_1")
     for i = 1, 40 do
         if map() == C.MAP_ECRUTEAK_CITY then break end

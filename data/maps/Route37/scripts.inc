@@ -77,6 +77,12 @@ Route37_Text_SunnyNotSunday:
 	.string "SUNNY: Isn't today Sunday?\n"
 	.string "Um… I forgot!$"
 
+@ Project Ditto: NEW LINE for Sasha's review
+Route37_PsychicGregAfterBattleText:
+	.string "I can read minds, you know. Yours is\n"
+	.string "full of places far from here.\p"
+	.string "HOENN? KANTO? You've really traveled!$"
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for Route37, translated by tools/ditto/import_crystal_events.py.
 @ Crystal map callback not ported: MAPCALLBACK_OBJECTS, Route37SunnyCallback
@@ -184,10 +190,6 @@ Route37_PsychicGregSeenText:
 
 Route37_PsychicGregBeatenText:
 	.string "I lost. That's pretty sad…$"
-
-Route37_PsychicGregAfterBattleText:
-	.string "Putting POKéMON to sleep or paralyzing\n"
-	.string "them are good battle techniques.$"
 
 Route37_SignText:
 	.string "ROUTE 37$"

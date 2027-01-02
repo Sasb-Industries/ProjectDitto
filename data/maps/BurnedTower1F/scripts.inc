@@ -31,6 +31,7 @@ BurnedTower1F_MeetEusine::
 	waitmovement 0
 	applymovement LOCALID_BURNED_TOWER_1F_EUSINE, BurnedTower1F_Movement_EusineApproaches
 	waitmovement 0
+	setobjectxyperm LOCALID_BURNED_TOWER_1F_EUSINE, 9, 14
 	msgbox BurnedTower1F_Text_EusineIntro, MSGBOX_DEFAULT
 	closemessage
 	setflag FLAG_JOHTO_STORY_MET_EUSINE

@@ -132,37 +132,37 @@ BurnedTowerB1F_ObjectEvent::
 	end
 
 BurnedTowerB1F_Movement_RaikouFlees:
-	jump_special_down
-	jump_special_left
+	jump_2_down
+	jump_2_left
 	step_end
 
 BurnedTowerB1F_Movement_EnteiFlees:
-	jump_special_right
-	jump_special_down
-	jump_special_right
+	jump_2_right
+	jump_2_down
+	jump_2_right
 	step_end
 
 BurnedTowerB1F_Movement_SuicuneCircles1:
-	jump_special_right
-	jump_special_down
-	jump_special_down
-	jump_special_left
+	jump_2_right
+	jump_2_down
+	jump_2_down
+	jump_2_left
 	step_end
 
 BurnedTowerB1F_Movement_SuicuneCircles2:
-	jump_special_left
-	jump_special_up
+	jump_2_left
+	jump_2_up
 	walk_faster_up
-	jump_special_right
+	jump_2_right
 	step_end
 
 BurnedTowerB1F_Movement_SuicuneFlees:
 	walk_faster_up
-	jump_special_right
-	jump_special_down
-	jump_special_down
-	jump_special_down
-	jump_special_down
+	jump_2_right
+	jump_2_down
+	jump_2_down
+	jump_2_down
+	jump_2_down
 	step_end
 
 BurnedTowerB1F_Movement_EusineLeaves1:
