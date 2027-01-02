@@ -29,24 +29,25 @@ CherrygroveMart_Items_Balls:
 	.2byte ITEM_ULTRA_REPEL
 	pokemartlistend
 
+@ Project Ditto: NEW LINE for Sasha's review
 CherrygroveMart_CooltrainerBalls:
-	.string "POKé BALLS are in stock! Now I can\n"
-	.string "catch POKéMON!$"
+	.string "ULTRA BALLS are in stock! Now nothing\n"
+	.string "will get away from me!$"
+
+@ Project Ditto: NEW LINE for Sasha's review (Crystal's youngster teaches the ANTIDOTE)
+CherrygroveMart_YoungsterScript::
+	msgbox CherrygroveMart_Text_Youngster, MSGBOX_NPC
+	end
+
+CherrygroveMart_Text_Youngster:
+	.string "I once walked home from VIOLET with a\n"
+	.string "poisoned POKéMON. Never again!\p"
+	.string "Now I don't leave town without a\n"
+	.string "FULL HEAL.$"
 
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for CherrygroveMart, translated by tools/ditto/import_crystal_events.py.
 
 CherrygroveMart_MapScripts::
 	.byte 0
-
-CherrygroveMart_YoungsterScript::
-	msgbox CherrygroveMart_YoungsterText, MSGBOX_NPC
-	end
-
-CherrygroveMart_YoungsterText:
-	.string "When I was walking in the grass, a bug\n"
-	.string "POKéMON poisoned my POKéMON!\p"
-	.string "I just kept going, but then my POKéMON\n"
-	.string "fainted.\p"
-	.string "You should keep an ANTIDOTE with you.$"
 @ END ditto:import_crystal_events

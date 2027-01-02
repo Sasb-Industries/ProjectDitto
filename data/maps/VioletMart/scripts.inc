@@ -25,30 +25,30 @@ VioletMart_DittoItems:
 	.2byte ITEM_TM60
 	pokemartlistend
 
+@ Project Ditto: NEW LINE for Sasha's review
+VioletMart_GrannyScript::
+	msgbox VioletMart_Text_SweetScent, MSGBOX_NPC
+	end
+
+VioletMart_Text_SweetScent:
+	.string "I've shopped here since it was one\n"
+	.string "little stall.\p"
+	.string "Now they even sell SWEET SCENT on a\n"
+	.string "TM!$"
+
+@ Project Ditto: NEW LINE for Sasha's review
+VioletMart_CooltrainerMScript::
+	msgbox VioletMart_Text_FruitTrees, MSGBOX_NPC
+	end
+
+VioletMart_Text_FruitTrees:
+	.string "The fruit trees around here bear again\n"
+	.string "every day.\p"
+	.string "I never pass one without looking!$"
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for VioletMart, translated by tools/ditto/import_crystal_events.py.
 
 VioletMart_MapScripts::
 	.byte 0
-
-VioletMart_GrannyScript::
-	msgbox VioletMart_GrannyText, MSGBOX_NPC
-	end
-
-VioletMart_CooltrainerMScript::
-	msgbox VioletMart_CooltrainerMText, MSGBOX_NPC
-	end
-
-VioletMart_GrannyText:
-	.string "When you first catch a POKéMON, it may\n"
-	.string "be weak.\p"
-	.string "But it will eventually grow to be strong.\p"
-	.string "It's important to treat POKéMON with\n"
-	.string "love.$"
-
-VioletMart_CooltrainerMText:
-	.string "POKéMON can hold items like POTION and\n"
-	.string "ANTIDOTE.\p"
-	.string "But they don't appear to know how to\n"
-	.string "use manmade items.$"
 @ END ditto:import_crystal_events

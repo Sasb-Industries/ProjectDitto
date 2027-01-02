@@ -40,11 +40,47 @@ VioletPokecenter1F_EventScript_AideAnswer::
 @ Project Ditto: NEW LINE for Sasha's review (Crystal: "Please call PROF. ELM when that EGG hatches!", no phones here)
 	msgbox VioletPokecenter1F_Text_AideGiveEgg, MSGBOX_DEFAULT
 	closemessage
+	@ He walks out, as in Crystal; round a player who stands between him and the door.
+	goto_if_eq VAR_FACING, DIR_NORTH, VioletPokecenter1F_EventScript_AideGoesRound
+	applymovement LOCALID_PLAYER, Common_Movement_FaceDown
+	applymovement LOCALID_VIOLET_POKECENTER_1F_ELMS_AIDE, VioletPokecenter1F_Movement_AideStraightOut
+	waitmovement 0
+	goto VioletPokecenter1F_EventScript_AideGone
+	end
+
+VioletPokecenter1F_EventScript_AideGoesRound::
+	applymovement LOCALID_VIOLET_POKECENTER_1F_ELMS_AIDE, VioletPokecenter1F_Movement_AideAroundPlayer
+	waitmovement 0
+	applymovement LOCALID_PLAYER, Common_Movement_FaceDown
+	applymovement LOCALID_VIOLET_POKECENTER_1F_ELMS_AIDE, VioletPokecenter1F_Movement_AideFinishLeaving
+	waitmovement 0
+	goto VioletPokecenter1F_EventScript_AideGone
+	end
+
+VioletPokecenter1F_EventScript_AideGone::
 	playse SE_EXIT
 	removeobject LOCALID_VIOLET_POKECENTER_1F_ELMS_AIDE
 	setflag FLAG_JOHTO_HIDE_ELMS_AIDE_IN_VIOLET_POKEMON_CENTER
 	release
 	end
+
+VioletPokecenter1F_Movement_AideStraightOut:
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	step_end
+
+VioletPokecenter1F_Movement_AideAroundPlayer:
+	walk_left
+	walk_down
+	step_end
+
+VioletPokecenter1F_Movement_AideFinishLeaving:
+	walk_down
+	walk_down
+	walk_down
+	step_end
 
 VioletPokecenter1F_EventScript_AideRefused::
 	msgbox VioletPokecenter1F_AideRefuse, MSGBOX_DEFAULT
@@ -61,10 +97,8 @@ VioletPokecenter1F_Text_ReceivedEgg:
 	.string "{PLAYER} received the EGG!$"
 
 VioletPokecenter1F_Text_AideGiveEgg:
-	.string "A POKéMON will not hatch until it grows\n"
-	.string "in the EGG.\p"
-	.string "It also has to be with other active\n"
-	.string "POKéMON to hatch.\p"
+	.string "You've raised EGGS before, I'm sure.\n"
+	.string "Keep it with lively POKéMON.\p"
 	.string "{PLAYER}, you're the only person we can\n"
 	.string "rely on.\p"
 	.string "Please bring that EGG to PROF. ELM\n"
@@ -88,6 +122,28 @@ VioletPokecenter1F_AideFull:
 	.string "I'll wait here while you make room for\n"
 	.string "the EGG.$"
 
+@ Project Ditto: NEW LINE for Sasha's review
+VioletPokecenter1F_GameboyKidScript::
+	msgbox VioletPokecenter1F_Text_Bill, MSGBOX_NPC
+	end
+
+VioletPokecenter1F_Text_Bill:
+	.string "A guy named BILL made the POKéMON PC\n"
+	.string "storage system.\p"
+	.string "What, you've met him? No way!$"
+
+@ Project Ditto: NEW LINE for Sasha's review (Crystal's is about RED, three years ago)
+VioletPokecenter1F_GentlemanScript::
+	msgbox VioletPokecenter1F_Text_Silph, MSGBOX_NPC
+	end
+
+VioletPokecenter1F_Text_Silph:
+	.string "Not long ago, TEAM ROCKET was up to\n"
+	.string "no good over in KANTO.\p"
+	.string "Then some young trainer broke them up\n"
+	.string "at SILPH CO.\p"
+	.string "…Say, you're about that age.$"
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for VioletPokecenter1F, translated by tools/ditto/import_crystal_events.py.
 
@@ -99,28 +155,9 @@ VioletPokecenter1F_VioletPokecenterNurse::
 	release
 	end
 
-VioletPokecenter1F_GameboyKidScript::
-	msgbox VioletPokecenter1F_GameboyKidText, MSGBOX_NPC
-	end
-
-VioletPokecenter1F_GentlemanScript::
-	msgbox VioletPokecenter1F_GentlemanText, MSGBOX_NPC
-	end
-
 VioletPokecenter1F_YoungsterScript::
 	msgbox VioletPokecenter1F_YoungsterText, MSGBOX_NPC
 	end
-
-VioletPokecenter1F_GameboyKidText:
-	.string "A guy named BILL made the POKéMON PC\n"
-	.string "storage system.$"
-
-VioletPokecenter1F_GentlemanText:
-	.string "It was around three years ago.\p"
-	.string "TEAM ROCKET was up to no good with\n"
-	.string "POKéMON.\p"
-	.string "But justice prevailed--a young kid\n"
-	.string "broke 'em up.$"
 
 VioletPokecenter1F_YoungsterText:
 	.string "POKéMON are smart. They won't obey a\n"

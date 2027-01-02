@@ -1,10 +1,10 @@
 -- AREA 1: Elm's lab, first meeting and the Cyndaquil ball. The player walks in, Elm greets them and
 -- sends them to MR.POKEMON, the player cannot leave before choosing, takes CYNDAQUIL's ball (a level
--- 40 QUILAVA joins the party), the other two balls stay, the aide hands over a POTION as they leave.
+-- 40 QUILAVA joins the party), the other two balls stay, the aide hands over two FULL RESTOREs as they leave.
 test(function()
     ja1Start()
     expect(var(C.VAR_JOHTO_A1_PROGRESS) == 0 and var(C.VAR_JOHTO_STARTER) == 0, "nothing done yet")
-    warp(C.MAP_ELMS_LAB, 4, 10)
+    warp(C.MAP_ELMS_LAB, 4, 11)
     local n = ja1Mash("ja1_lab_cyn_meet", 120, 5)
     expect(var(C.VAR_JOHTO_A1_PROGRESS) == 1, "Elm met: progress 1 (is " .. var(C.VAR_JOHTO_A1_PROGRESS) .. ", " .. n .. " presses)")
     shot("ja1_lab_cyn_after_meet")
@@ -37,14 +37,14 @@ test(function()
     expect(keMessage():find("caught by", 1, true) ~= nil, "a taken ball only says it was caught by Elm: " .. keMessage())
     ja1Mash(nil, 20)
     expect(ja1PartyCount() == 3, "no second starter")
-    -- leaving: the aide's POTION
-    local potions = ja1Count(C.ITEM_POTION)
+    -- leaving: the aide's two FULL RESTOREs
+    local restores = ja1Count(C.ITEM_FULL_RESTORE)
     expect(go(4, 7, {replans = 10}), "walked to (4,7)")
     wait(10)
     for _ = 1, 3 do step(KEY.DOWN); if not hascontrol() then break end end
     wait(30)
     ja1Mash("ja1_lab_cyn_aide", 60, 3)
-    expect(ja1Count(C.ITEM_POTION) == potions + 1, "the aide gave a POTION")
+    expect(ja1Count(C.ITEM_FULL_RESTORE) == restores + 2, "the aide gave two FULL RESTOREs")
     expect(var(C.VAR_JOHTO_A1_PROGRESS) == 3, "progress 3 (on the errand)")
     shot("ja1_lab_cyn_done")
 end)
