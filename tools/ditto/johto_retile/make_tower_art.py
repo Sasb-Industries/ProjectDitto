@@ -98,7 +98,7 @@ def key(c, x, y):
 
     if c.name == "TinTowerRoof":
         if ident == 0x000:
-            return f"sky:{cloud(x, y)}"
+            return f"sky:{cloud(x, y, c)}"
         if ident in (0x017, 0x018, 0x01C, 0x01D):
             side = "l" if ident < 0x01C else "r"
             edge = "e" if at(x + (-1 if side == "l" else 1), y) == 0 else ""
@@ -190,8 +190,11 @@ def joins(ident, other, dx, dy):
     return True
 
 
-def cloud(x, y):
-    return f"{(x + 3 * (y // 3)) % 7}{y % 3}" if (x + 3 * (y // 3)) % 7 < 3 and y % 3 < 2 else "--"
+def cloud(x, y, c):
+    """Which part of a cloud (3 by 2 cells) is here; none that the map's edge would cut."""
+    part, row = (x + 3 * (y // 3)) % 7, y % 3
+    left, top = x - part, y - row
+    return f"{part}{row}" if part < 3 and row < 2 and left >= 0 and left + 3 <= c.w and top + 2 <= c.h else "--"
 
 
 # ------------------------------------------------------------------ drawing
