@@ -40,13 +40,6 @@
 #include "sprite.h"
 #include "constants/songs.h"
 
-struct FieldMoveReplacement
-{
-    const struct Tileset *tileset; // the map's primary tileset
-    u16 from;
-    u16 to;
-};
-
 struct TreeMon
 {
     u8 percent;
@@ -228,28 +221,11 @@ void DittoStartFieldMoveShowMon(void)
 void DittoClearWhirlpool(void)
 {
     s16 x, y;
-    u32 i, metatile;
 
     GetXYCoordsOneStepInFrontOfPlayer(&x, &y);
-    if (gMapHeader.mapLayout->primaryTileset == &gTileset_KantoGeneral)
-    {
-        // Johto's seas are drawn in FireRed's tiles; they all have its plain sea. It comes back on reload, too.
-        MapGridSetMetatileIdAt(x, y, METATILE_KantoGeneral_Sea);
-        CurrentMapDrawMetatileAt(x, y);
-        return;
-    }
-    metatile = MapGridGetMetatileIdAt(x, y);
-    for (i = 0; i < ARRAY_COUNT(sWhirlpoolReplacements); i++)
-    {
-        if (sWhirlpoolReplacements[i].tileset == gMapHeader.mapLayout->primaryTileset
-         && sWhirlpoolReplacements[i].from == metatile)
-        {
-            // The whirlpool comes back when the map reloads, as in Crystal.
-            MapGridSetMetatileIdAt(x, y, sWhirlpoolReplacements[i].to);
-            CurrentMapDrawMetatileAt(x, y);
-            return;
-        }
-    }
+    // Every whirlpool lies in FireRed's plain sea. It comes back when the map reloads, as in Crystal.
+    MapGridSetMetatileIdAt(x, y, METATILE_KantoGeneral_Sea);
+    CurrentMapDrawMetatileAt(x, y);
 }
 
 enum { TREE_SCORE_BAD, TREE_SCORE_GOOD, TREE_SCORE_RARE };

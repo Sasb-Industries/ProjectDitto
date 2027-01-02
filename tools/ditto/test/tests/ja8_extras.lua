@@ -1,5 +1,5 @@
--- Area 8's smaller pieces: the pharmacist, the substitute item balls, Camper Quentin, the rival in
--- the Den on Tuesdays and Thursdays, the Dragon Fang, and Elm's third starter.
+-- Area 8's smaller pieces: the pharmacist, the substitute item balls, Camper Quentin, SILVER in
+-- the Den (daily until his EGG is taken, then Tuesday, Thursday and Saturday), the Dragon Fang, and Elm's third starter.
 test(function()
     ja8Ready(1, 12)
     local function at_(map_, x, y) warp(map_, x, y); wait(30); face(KEY.UP) end
@@ -24,7 +24,11 @@ test(function()
     expect(keObjectAt(20, 23) == nil, "no rival without the eighth badge")
     setflag(C.FLAG_BADGE_JOHTO_8_GET)
     warp(C.MAP_DRAGONS_DEN_B1F, 20, 24); wait(30)
-    expect(keObjectAt(20, 23) == nil, "no rival on a Monday")
+    expect(keObjectAt(20, 23) ~= nil, "SILVER is there on a Monday while he still has the EGG")
+    setflag(C.FLAG_JOHTO_STORY_GOT_RIVAL_EGG)
+    warp(C.MAP_DRAGONS_DEN_B1F, 20, 24); wait(30)
+    expect(keObjectAt(20, 23) == nil, "no SILVER on a Monday once the EGG is taken")
+    clearflag(C.FLAG_JOHTO_STORY_GOT_RIVAL_EGG)
     kclkSet(2, 12)
     at_(C.MAP_DRAGONS_DEN_B1F, 20, 24)
     local r
