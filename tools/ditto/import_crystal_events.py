@@ -119,6 +119,9 @@ KEEP_HYPHEN = {"type", "looking", "trained", "colored", "black", "rate", "bearin
                "great-grandpa"}
 KEEP_PAIRS = {("super", "effective"), ("fire", "breather"), ("fire", "breathing"), ("far", "off"), ("post", "evolution")}
 
+# A page that ends in one of these has not ended its sentence.
+ABBREVIATIONS = {"MT.", "PROF.", "DEPT.", "CAPT.", "MR.", "MRS."}
+
 HAND_OVERRIDES = {
     "AzaleaGym": {"AzaleaGymBugsyScript": {"label": "AzaleaGym_EventScript_Bugsy", "keep": True}},
     "VioletGym": {"VioletGymFalknerScript": {"label": "VioletGym_EventScript_Falkner", "keep": True}},
@@ -479,7 +482,8 @@ class Text:
                 continue
             last = paras[-1] if paras else None
             heading = last and len(last) > 1 and not re.search(r"[a-z]", re.sub(r"\{[^}]*\}|é", "", " ".join(last)))
-            if last and not heading and not re.search(r"[.!?…:)\"'\u201d]$", last[-1]) and not last[-1].endswith("$"):
+            if last and not heading and (last[-1] in ABBREVIATIONS
+                    or not re.search(r"[.!?…:)\"'\u201d]$", last[-1]) and not last[-1].endswith("$")):
                 self.join(last, words, before)
             else:
                 paras.append(words)
