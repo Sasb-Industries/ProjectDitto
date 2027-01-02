@@ -398,8 +398,8 @@ AzaleaTown_AzaleaGymSignText:
 	.string "The Walking Bug POKéMON Encyclopedia$"
 
 AzaleaTown_SlowpokeWellSignText:
-	.string "SLOWPOKE WELL Also known as the\n"
-	.string "RAINMAKER WELL.\p"
+	.string "SLOWPOKE WELL\n"
+	.string "Also known as the RAINMAKER WELL.\p"
 	.string "Locals believe that a SLOWPOKE's yawn\n"
 	.string "summons rain.\p"
 	.string "Records show that a SLOWPOKE's yawn\n"
@@ -409,5 +409,6 @@ AzaleaTown_CharcoalKilnSignText:
 	.string "CHARCOAL KILN$"
 
 AzaleaTown_IlexForestSignText:
-	.string "ILEX FOREST Enter through the gate.$"
+	.string "ILEX FOREST\n"
+	.string "Enter through the gate.$"
 @ END ditto:import_crystal_events

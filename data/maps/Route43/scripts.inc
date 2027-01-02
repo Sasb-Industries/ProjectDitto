@@ -94,7 +94,7 @@ Route43_PokemaniacBrentSeenText:
 	.string "Hey! Do you have any rare POKéMON?$"
 
 Route43_PokemaniacBrentBeatenText:
-	.string "Oh, my poor POKé MON! Darlings!$"
+	.string "Oh, my poor POKéMON! Darlings!$"
 
 Route43_PokemaniacBrentAfterBattleText:
 	.string "I'd be happy just to own a single rare\n"
@@ -104,7 +104,7 @@ Route43_PokemaniacRonSeenText:
 	.string "Would you get this?\p"
 	.string "Some SILVER guy made fun of my\n"
 	.string "POKéMON!\p"
-	.string "Darn it! My POKé MON's great!$"
+	.string "Darn it! My POKéMON's great!$"
 
 Route43_PokemaniacRonBeatenText:
 	.string "My NIDOKING did pretty right on!$"
@@ -152,14 +152,17 @@ Route43_CamperSpencerAfterBattleText:
 	.string "We were planning to camp there.$"
 
 Route43_Sign1Text:
-	.string "ROUTE 43 LAKE OF RAGE - MAHOGANY TOWN$"
+	.string "ROUTE 43\n"
+	.string "LAKE OF RAGE - MAHOGANY TOWN$"
 
 Route43_Sign2Text:
-	.string "ROUTE 43 LAKE OF RAGE - MAHOGANY TOWN$"
+	.string "ROUTE 43\n"
+	.string "LAKE OF RAGE - MAHOGANY TOWN$"
 
 Route43_TrainerTipsText:
-	.string "TRAINER TIPS All POKéMON have pros and\n"
-	.string "cons depending on their types.\p"
+	.string "TRAINER TIPS\p"
+	.string "All POKéMON have pros and cons\n"
+	.string "depending on their types.\p"
 	.string "If their types differ, a higher- level\n"
 	.string "POKéMON may lose in battle.\p"
 	.string "Learn which types are strong and weak\n"

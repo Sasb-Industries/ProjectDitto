@@ -266,6 +266,6 @@ BlackthornGym1F_CooltrainerfLolaBeatenText:
 	.string "Way to go!$"
 
 BlackthornGym1F_CooltrainerfLolaAfterBattleText:
-	.string "Dragons are weak against dragontype\n"
+	.string "Dragons are weak against dragon-type\n"
 	.string "moves.$"
 @ END ditto:import_crystal_events

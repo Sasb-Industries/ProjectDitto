@@ -36,6 +36,6 @@ GoldenrodPPSpeechHouse_FisherText:
 GoldenrodPPSpeechHouse_LassText:
 	.string "Sometimes, a healthy POKéMON may be\n"
 	.string "unable to use its moves.\p"
-	.string "If that happens, heal it at a POKé MON\n"
+	.string "If that happens, heal it at a POKéMON\n"
 	.string "CENTER or use an item.$"
 @ END ditto:import_crystal_events

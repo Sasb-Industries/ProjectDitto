@@ -188,8 +188,8 @@ Route31_CooltrainerMText:
 	.string "it.$"
 
 Route31_SignText:
-	.string "ROUTE 31 VIOLET CITY - CHERRYGROVE\n"
-	.string "CITY$"
+	.string "ROUTE 31\n"
+	.string "VIOLET CITY - CHERRYGROVE CITY$"
 
 Route31_DarkCaveSignText:
 	.string "DARK CAVE$"

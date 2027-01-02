@@ -185,10 +185,10 @@ Route29_FisherText:
 	.string "record my progress.$"
 
 Route29_Sign1Text:
-	.string "ROUTE 29 CHERRYGROVE CITY - NEW BARK\n"
-	.string "TOWN$"
+	.string "ROUTE 29\n"
+	.string "CHERRYGROVE CITY - NEW BARK TOWN$"
 
 Route29_Sign2Text:
-	.string "ROUTE 29 CHERRYGROVE CITY - NEW BARK\n"
-	.string "TOWN$"
+	.string "ROUTE 29\n"
+	.string "CHERRYGROVE CITY - NEW BARK TOWN$"
 @ END ditto:import_crystal_events

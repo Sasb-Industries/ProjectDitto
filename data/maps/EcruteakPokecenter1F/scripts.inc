@@ -166,7 +166,7 @@ EcruteakPokecenter1F_CooltrainerFText:
 	.string "His POKéMON are really tough too.$"
 
 EcruteakPokecenter1F_GymGuideText:
-	.string "LAKE OF RAGE…\p"
+	.string "LAKE OF RAGE…\n"
 	.string "The appearance of a GYARADOS swarm…\p"
 	.string "I smell a conspiracy. I know it!$"
 @ END ditto:import_crystal_events

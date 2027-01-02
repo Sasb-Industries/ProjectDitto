@@ -301,16 +301,18 @@ Route34_CooltrainerfKateOfferSoftSandText:
 	.string "Here. You deserve this.$"
 
 Route34_SignText:
-	.string "ROUTE 34 GOLDENROD CITY - AZALEA TOWN\n"
+	.string "ROUTE 34\n"
+	.string "GOLDENROD CITY - AZALEA TOWN\p"
 	.string "ILEX FOREST SOMEWHERE BETWEEN$"
 
 Route34_TrainerTipsText:
-	.string "TRAINER TIPS BERRY trees grow new\n"
-	.string "BERRIES every day.\p"
+	.string "TRAINER TIPS\p"
+	.string "BERRY trees grow new BERRIES every\n"
+	.string "day.\p"
 	.string "Make a note of which trees bear which\n"
 	.string "BERRIES.$"
 
 Route34_DayCareSignText:
-	.string "DAY-CARE LET US RAISE YOUR POKéMON\n"
-	.string "FOR YOU!$"
+	.string "DAY-CARE\n"
+	.string "LET US RAISE YOUR POKéMON FOR YOU!$"
 @ END ditto:import_crystal_events

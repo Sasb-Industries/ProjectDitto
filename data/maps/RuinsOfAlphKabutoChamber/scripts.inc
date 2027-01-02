@@ -191,7 +191,7 @@ RuinsOfAlphKabutoChamber_ReceptionistText:
 	.string "some newly found patterns.$"
 
 RuinsOfAlphKabutoChamber_AncientReplicaText:
-	.string "It's a replica of an ancient POKé MON.$"
+	.string "It's a replica of an ancient POKéMON.$"
 
 RuinsOfAlphKabutoChamber_DescriptionText:
 	.string "A POKéMON that hid on the sea floor.\p"

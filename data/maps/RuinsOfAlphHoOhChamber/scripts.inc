@@ -141,7 +141,7 @@ RuinsOfAlphHoOhChamber_DescriptionSign::
 	end
 
 RuinsOfAlphHoOhChamber_AncientReplicaText:
-	.string "It's a replica of an ancient POKé MON.$"
+	.string "It's a replica of an ancient POKéMON.$"
 
 RuinsOfAlphHoOhChamber_DescriptionText:
 	.string "A POKéMON that flew gracefully on\n"

@@ -154,7 +154,7 @@ Route27_CooltrainerfMeganBeatenText:
 
 Route27_CooltrainerfMeganAfterBattleText:
 	.string "I'm checking out pre- and\n"
-	.string "postevolution POKéMON.\p"
+	.string "post-evolution POKéMON.\p"
 	.string "Evolution really does make POKéMON\n"
 	.string "stronger.\p"
 	.string "But evolved forms also learn moves\n"
@@ -186,6 +186,6 @@ Route27_BirdKeeperJose2AfterBattleText:
 	.string "to command POKéMON.$"
 
 Route27_TohjoFallsSignText:
-	.string "TOHJO FALLS THE LINK BETWEEN KANTO\n"
-	.string "AND JOHTO$"
+	.string "TOHJO FALLS\n"
+	.string "THE LINK BETWEEN KANTO AND JOHTO$"
 @ END ditto:import_crystal_events
