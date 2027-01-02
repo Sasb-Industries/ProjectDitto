@@ -1,0 +1,18 @@
+set Olivine
+primary General
+rules outdoor path=sand
+include common
+include houses
+include trad
+include city
+put gym 8 7
+put house_blue_low 12 13
+put mart 18 14
+put house_blue 6 18
+put center 12 17
+put house_blue_low 24 9
+put house_blue_low 28 9
+fill 28 14 4 14 = G:0DC
+put city_lighthouse 28 13
+put gate_behind 18 28
+put lip 19 27

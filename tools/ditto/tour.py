@@ -63,11 +63,11 @@ def main():
     for text in a.maps:
         m, _, at = text.partition(":")
         spots += [(m, tuple(int(v) for v in at.split(",")), True)] if at else [(m, p, False) for p in cover(m, a.max)]
-    lua = ["test(function()", "newgame()", "setflag(C.FLAG_SYS_POKEMON_GET)", "givemon(C.SPECIES_MEWTWO, 100)",
+    lua = ["test(function()", "newgame()", "setflag(C.FLAG_SYS_POKEMON_GET)", "setflag(C.FLAG_HIDE_MAP_NAME_POPUP)", "givemon(C.SPECIES_MEWTWO, 100)",
            f"kclkSet(1, {a.hour})"]
     for m, (x, y), _ in spots:
         const = json.loads((REPO / "data/maps" / m / "map.json").read_text())["id"]
-        lua.append(f'if pcall(warp, C.{const}, {x}, {y}) then wait(150); shot("raw_{m}_{x}_{y}") else log("no {m} {x},{y}") end')
+        lua.append(f'if pcall(warp, C.{const}, {x}, {y}) then wait(20); shot("raw_{m}_{x}_{y}") else log("no {m} {x},{y}") end')
     lua.append("end)")
     for f in out.glob("raw_*.png"):
         f.unlink()
