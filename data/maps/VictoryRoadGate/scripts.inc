@@ -93,25 +93,6 @@ VictoryRoadGate_EventScript_SealedPassage::
 	msgbox VictoryRoadGate_Text_SealedPassage, MSGBOX_SIGN
 	end
 
-VictoryRoadGate_Text_JohtoGuardNeedBadges:
-	.string "Beyond this gate lies JOHTO.\p"
-	.string "Only TRAINERS with seven KANTO\n"
-	.string "GYM BADGES may pass this way.\p"
-	.string "Come back when you have earned\n"
-	.string "them.$"
-
-@ Project Ditto: NEW LINE for Sasha's review
-VictoryRoadGate_Text_JohtoGuardNeedWaterfall:
-	.string "Seven KANTO BADGES! But the way\n"
-	.string "home from JOHTO is up a waterfall.\p"
-	.string "Come back once you carry\n"
-	.string "HM07 WATERFALL.$"
-
-VictoryRoadGate_Text_JohtoGuardWayIsOpen:
-	.string "Oh! Seven KANTO BADGES!\p"
-	.string "The way to JOHTO is open.\n"
-	.string "Go on through, and good luck!$"
-
 VictoryRoadGate_Text_MtSilverClosed:
 	.string "The road beyond leads to\n"
 	.string "ROUTE 28 and MT. SILVER.\p"
