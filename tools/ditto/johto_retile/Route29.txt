@@ -1,0 +1,5 @@
+set NewBark
+primary General
+rules outdoor path=sand
+include common
+put gate2 26 0
