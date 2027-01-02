@@ -1,0 +1,754 @@
+{
+ "AzaleaGym": [
+  "gTileset_JohtoEliteFourRoom",
+  "gTileset_JohtoEliteFourRoom_Indoor"
+ ],
+ "AzaleaMart": [
+  "gTileset_JohtoMart",
+  "gTileset_JohtoMart_Indoor"
+ ],
+ "AzaleaPokecenter1F": [
+  "gTileset_JohtoPokecenter",
+  "gTileset_JohtoPokecenter_Indoor"
+ ],
+ "AzaleaTown": [
+  "gTileset_JohtoOutdoorModern",
+  "gTileset_JohtoOutdoorModern_OutdoorAzalea"
+ ],
+ "BattleTower1F": [
+  "gTileset_JohtoBattleTowerInside",
+  "gTileset_JohtoBattleTowerInside_BattleTowerInside"
+ ],
+ "BattleTowerBattleRoom": [
+  "gTileset_JohtoBattleTowerInside",
+  "gTileset_JohtoBattleTowerInside_BattleTowerInside"
+ ],
+ "BattleTowerElevator": [
+  "gTileset_JohtoBattleTowerInside",
+  "gTileset_JohtoBattleTowerInside_BattleTowerInside"
+ ],
+ "BattleTowerHallway": [
+  "gTileset_JohtoBattleTowerInside",
+  "gTileset_JohtoBattleTowerInside_BattleTowerInside"
+ ],
+ "BattleTowerOutside": [
+  "gTileset_JohtoBattleTowerOutside",
+  "gTileset_JohtoBattleTowerOutside_OutdoorCianwood"
+ ],
+ "BillsFamilysHouse": [
+  "gTileset_JohtoHouse",
+  "gTileset_JohtoHouse_House"
+ ],
+ "BlackthornCity": [
+  "gTileset_JohtoOutdoor",
+  "gTileset_JohtoOutdoor_OutdoorBlackthorn"
+ ],
+ "BlackthornGym1F": [
+  "gTileset_JohtoEliteFourRoom",
+  "gTileset_JohtoEliteFourRoom_Indoor"
+ ],
+ "BlackthornGym2F": [
+  "gTileset_JohtoEliteFourRoom",
+  "gTileset_JohtoEliteFourRoom_Indoor"
+ ],
+ "BurnedTower1F": [
+  "gTileset_JohtoTower",
+  "gTileset_JohtoTower_Cave"
+ ],
+ "BurnedTowerB1F": [
+  "gTileset_JohtoCave",
+  "gTileset_JohtoCave_Cave"
+ ],
+ "CherrygroveCity": [
+  "gTileset_JohtoOutdoor",
+  "gTileset_JohtoOutdoor_OutdoorCherrygrove"
+ ],
+ "CianwoodCity": [
+  "gTileset_JohtoOutdoor",
+  "gTileset_JohtoOutdoor_OutdoorCianwood"
+ ],
+ "CianwoodGym": [
+  "gTileset_JohtoTower",
+  "gTileset_JohtoTower_Indoor"
+ ],
+ "DanceTheater": [
+  "gTileset_JohtoTraditionalHouse",
+  "gTileset_JohtoTraditionalHouse_Indoor"
+ ],
+ "DarkCaveBlackthornEntrance": [
+  "gTileset_JohtoDarkCave",
+  "gTileset_JohtoDarkCave_Cave"
+ ],
+ "DarkCaveVioletEntrance": [
+  "gTileset_JohtoDarkCave",
+  "gTileset_JohtoDarkCave_Cave"
+ ],
+ "DayCare": [
+  "gTileset_JohtoHouse",
+  "gTileset_JohtoHouse_House"
+ ],
+ "DragonShrine": [
+  "gTileset_JohtoLab",
+  "gTileset_JohtoLab_Indoor"
+ ],
+ "DragonsDen1F": [
+  "gTileset_JohtoCave",
+  "gTileset_JohtoCave_Cave"
+ ],
+ "DragonsDenB1F": [
+  "gTileset_JohtoOutdoor",
+  "gTileset_JohtoOutdoor_Cave"
+ ],
+ "EarlsPokemonAcademy": [
+  "gTileset_JohtoLab",
+  "gTileset_JohtoLab_Indoor"
+ ],
+ "EcruteakCity": [
+  "gTileset_JohtoOutdoor",
+  "gTileset_JohtoOutdoor_OutdoorEcruteak"
+ ],
+ "EcruteakGym": [
+  "gTileset_JohtoTower",
+  "gTileset_JohtoTower_Indoor"
+ ],
+ "EcruteakItemfinderHouse": [
+  "gTileset_JohtoTraditionalHouse",
+  "gTileset_JohtoTraditionalHouse_Indoor"
+ ],
+ "EcruteakTinTowerEntrance": [
+  "gTileset_JohtoTower",
+  "gTileset_JohtoTower_Indoor"
+ ],
+ "ElmsHouse": [
+  "gTileset_JohtoPlayersHouse",
+  "gTileset_JohtoPlayersHouse_Indoor"
+ ],
+ "ElmsLab": [
+  "gTileset_JohtoLab",
+  "gTileset_JohtoLab_Indoor"
+ ],
+ "FastShip1F": [
+  "gTileset_JohtoLighthouse",
+  "gTileset_JohtoLighthouse_Indoor"
+ ],
+ "FastShipB1F": [
+  "gTileset_JohtoLighthouse",
+  "gTileset_JohtoLighthouse_Indoor"
+ ],
+ "FastShipCabins_NNW_NNE_NE": [
+  "gTileset_JohtoLighthouse",
+  "gTileset_JohtoLighthouse_Indoor"
+ ],
+ "FastShipCabins_SE_SSE_CaptainsCabin": [
+  "gTileset_JohtoLighthouse",
+  "gTileset_JohtoLighthouse_Indoor"
+ ],
+ "FastShipCabins_SW_SSW_NW": [
+  "gTileset_JohtoLighthouse",
+  "gTileset_JohtoLighthouse_Indoor"
+ ],
+ "GoldenrodBikeShop": [
+  "gTileset_JohtoChampionsRoom",
+  "gTileset_JohtoChampionsRoom_Indoor"
+ ],
+ "GoldenrodCity": [
+  "gTileset_JohtoOutdoorModern",
+  "gTileset_JohtoOutdoorModern_OutdoorGoldenrod"
+ ],
+ "GoldenrodDeptStore1F": [
+  "gTileset_JohtoMart",
+  "gTileset_JohtoMart_Indoor"
+ ],
+ "GoldenrodDeptStore2F": [
+  "gTileset_JohtoMart",
+  "gTileset_JohtoMart_Indoor"
+ ],
+ "GoldenrodDeptStore3F": [
+  "gTileset_JohtoMart",
+  "gTileset_JohtoMart_Indoor"
+ ],
+ "GoldenrodDeptStore4F": [
+  "gTileset_JohtoMart",
+  "gTileset_JohtoMart_Indoor"
+ ],
+ "GoldenrodDeptStore5F": [
+  "gTileset_JohtoMart",
+  "gTileset_JohtoMart_Indoor"
+ ],
+ "GoldenrodDeptStore6F": [
+  "gTileset_JohtoMart",
+  "gTileset_JohtoMart_Indoor"
+ ],
+ "GoldenrodDeptStoreB1F": [
+  "gTileset_JohtoUnderground",
+  "gTileset_JohtoUnderground_Cave"
+ ],
+ "GoldenrodDeptStoreElevator": [
+  "gTileset_JohtoMart",
+  "gTileset_JohtoMart_Indoor"
+ ],
+ "GoldenrodDeptStoreRoof": [
+  "gTileset_JohtoMart",
+  "gTileset_JohtoMart_Indoor"
+ ],
+ "GoldenrodFlowerShop": [
+  "gTileset_JohtoHouse",
+  "gTileset_JohtoHouse_House"
+ ],
+ "GoldenrodGameCorner": [
+  "gTileset_JohtoGameCorner",
+  "gTileset_JohtoGameCorner_Indoor"
+ ],
+ "GoldenrodGym": [
+  "gTileset_JohtoEliteFourRoom",
+  "gTileset_JohtoEliteFourRoom_Indoor"
+ ],
+ "GoldenrodMagnetTrainStation": [
+  "gTileset_JohtoTrainStation",
+  "gTileset_JohtoTrainStation_Indoor"
+ ],
+ "GoldenrodUnderground": [
+  "gTileset_JohtoGate",
+  "gTileset_JohtoGate_Cave"
+ ],
+ "GoldenrodUndergroundSwitchRoomEntrances": [
+  "gTileset_JohtoEliteFourRoom",
+  "gTileset_JohtoEliteFourRoom_Cave"
+ ],
+ "GoldenrodUndergroundWarehouse": [
+  "gTileset_JohtoUnderground",
+  "gTileset_JohtoUnderground_Cave"
+ ],
+ "IcePath1F": [
+  "gTileset_JohtoIcePath",
+  "gTileset_JohtoIcePath_IcePath"
+ ],
+ "IcePathB1F": [
+  "gTileset_JohtoIcePath",
+  "gTileset_JohtoIcePath_IcePath"
+ ],
+ "IcePathB2FBlackthornSide": [
+  "gTileset_JohtoIcePath",
+  "gTileset_JohtoIcePath_IcePath"
+ ],
+ "IcePathB2FMahoganySide": [
+  "gTileset_JohtoIcePath",
+  "gTileset_JohtoIcePath_IcePath"
+ ],
+ "IcePathB3F": [
+  "gTileset_JohtoIcePath",
+  "gTileset_JohtoIcePath_IcePath"
+ ],
+ "IlexForest": [
+  "gTileset_JohtoForest",
+  "gTileset_JohtoForest_Cave"
+ ],
+ "IlexForestAzaleaGate": [
+  "gTileset_JohtoGate",
+  "gTileset_JohtoGate_Indoor"
+ ],
+ "KurtsHouse": [
+  "gTileset_JohtoTraditionalHouse",
+  "gTileset_JohtoTraditionalHouse_Indoor"
+ ],
+ "LakeOfRage": [
+  "gTileset_JohtoOutdoor",
+  "gTileset_JohtoOutdoor_OutdoorLakeOfRage"
+ ],
+ "MahoganyGym": [
+  "gTileset_JohtoEliteFourRoom",
+  "gTileset_JohtoEliteFourRoom_Indoor"
+ ],
+ "MahoganyMart1F": [
+  "gTileset_JohtoTraditionalHouse",
+  "gTileset_JohtoTraditionalHouse_Indoor"
+ ],
+ "MahoganyTown": [
+  "gTileset_JohtoOutdoor",
+  "gTileset_JohtoOutdoor_OutdoorMahogany"
+ ],
+ "MountMortar1FInside": [
+  "gTileset_JohtoDarkCave",
+  "gTileset_JohtoDarkCave_Cave"
+ ],
+ "MountMortar1FOutside": [
+  "gTileset_JohtoDarkCave",
+  "gTileset_JohtoDarkCave_Cave"
+ ],
+ "MountMortar2FInside": [
+  "gTileset_JohtoDarkCave",
+  "gTileset_JohtoDarkCave_Cave"
+ ],
+ "MountMortarB1F": [
+  "gTileset_JohtoDarkCave",
+  "gTileset_JohtoDarkCave_Cave"
+ ],
+ "MrPokemonsHouse": [
+  "gTileset_JohtoFacility",
+  "gTileset_JohtoFacility_Indoor"
+ ],
+ "NationalPark": [
+  "gTileset_JohtoPark",
+  "gTileset_JohtoPark_OutdoorDungeons"
+ ],
+ "NewBarkTown": [
+  "gTileset_JohtoOutdoor",
+  "gTileset_JohtoOutdoor_OutdoorNewBark"
+ ],
+ "OlivineCafe": [
+  "gTileset_JohtoGameCorner",
+  "gTileset_JohtoGameCorner_Indoor"
+ ],
+ "OlivineCity": [
+  "gTileset_JohtoOutdoor",
+  "gTileset_JohtoOutdoor_OutdoorOlivine"
+ ],
+ "OlivineGym": [
+  "gTileset_JohtoChampionsRoom",
+  "gTileset_JohtoChampionsRoom_Indoor"
+ ],
+ "OlivineLighthouse1F": [
+  "gTileset_JohtoLighthouse",
+  "gTileset_JohtoLighthouse_Cave"
+ ],
+ "OlivineLighthouse2F": [
+  "gTileset_JohtoLighthouse",
+  "gTileset_JohtoLighthouse_Cave"
+ ],
+ "OlivineLighthouse3F": [
+  "gTileset_JohtoLighthouse",
+  "gTileset_JohtoLighthouse_Cave"
+ ],
+ "OlivineLighthouse4F": [
+  "gTileset_JohtoLighthouse",
+  "gTileset_JohtoLighthouse_Cave"
+ ],
+ "OlivineLighthouse5F": [
+  "gTileset_JohtoLighthouse",
+  "gTileset_JohtoLighthouse_Cave"
+ ],
+ "OlivineLighthouse6F": [
+  "gTileset_JohtoLighthouse",
+  "gTileset_JohtoLighthouse_Cave"
+ ],
+ "OlivinePort": [
+  "gTileset_JohtoPort",
+  "gTileset_JohtoPort_OutdoorFastShip"
+ ],
+ "OlivinePortPassage": [
+  "gTileset_JohtoUnderground",
+  "gTileset_JohtoUnderground_Indoor"
+ ],
+ "PlayersHouse1F": [
+  "gTileset_JohtoPlayersHouse",
+  "gTileset_JohtoPlayersHouse_Indoor"
+ ],
+ "PlayersHouse2F": [
+  "gTileset_JohtoPlayersRoom",
+  "gTileset_JohtoPlayersRoom_Indoor"
+ ],
+ "PokecomCenterAdminOfficeMobile": [
+  "gTileset_JohtoPokeComCenter",
+  "gTileset_JohtoPokeComCenter_PokecomCenter"
+ ],
+ "RadioTower1F": [
+  "gTileset_JohtoRadioTower",
+  "gTileset_JohtoRadioTower_RadioTower"
+ ],
+ "RadioTower2F": [
+  "gTileset_JohtoRadioTower",
+  "gTileset_JohtoRadioTower_RadioTower"
+ ],
+ "RadioTower3F": [
+  "gTileset_JohtoRadioTower",
+  "gTileset_JohtoRadioTower_RadioTower"
+ ],
+ "RadioTower4F": [
+  "gTileset_JohtoRadioTower",
+  "gTileset_JohtoRadioTower_RadioTower"
+ ],
+ "RadioTower5F": [
+  "gTileset_JohtoRadioTower",
+  "gTileset_JohtoRadioTower_RadioTower"
+ ],
+ "Route26": [
+  "gTileset_JohtoOutdoor",
+  "gTileset_JohtoOutdoor_OutdoorNewBark"
+ ],
+ "Route27": [
+  "gTileset_JohtoOutdoor",
+  "gTileset_JohtoOutdoor_OutdoorNewBark"
+ ],
+ "Route28": [
+  "gTileset_JohtoKanto",
+  "gTileset_JohtoKanto_OutdoorSilver"
+ ],
+ "Route29": [
+  "gTileset_JohtoOutdoor",
+  "gTileset_JohtoOutdoor_OutdoorNewBark"
+ ],
+ "Route29Route46Gate": [
+  "gTileset_JohtoGate",
+  "gTileset_JohtoGate_Indoor"
+ ],
+ "Route30": [
+  "gTileset_JohtoOutdoor",
+  "gTileset_JohtoOutdoor_OutdoorCherrygrove"
+ ],
+ "Route31": [
+  "gTileset_JohtoOutdoor",
+  "gTileset_JohtoOutdoor_OutdoorCherrygrove"
+ ],
+ "Route32": [
+  "gTileset_JohtoOutdoor",
+  "gTileset_JohtoOutdoor_OutdoorViolet"
+ ],
+ "Route33": [
+  "gTileset_JohtoOutdoorModern",
+  "gTileset_JohtoOutdoorModern_OutdoorAzalea"
+ ],
+ "Route34": [
+  "gTileset_JohtoOutdoorModern",
+  "gTileset_JohtoOutdoorModern_OutdoorGoldenrod"
+ ],
+ "Route35": [
+  "gTileset_JohtoOutdoor",
+  "gTileset_JohtoOutdoor_OutdoorViolet"
+ ],
+ "Route35NationalParkGate": [
+  "gTileset_JohtoGate",
+  "gTileset_JohtoGate_Indoor"
+ ],
+ "Route36": [
+  "gTileset_JohtoOutdoor",
+  "gTileset_JohtoOutdoor_OutdoorViolet"
+ ],
+ "Route36NationalParkGate": [
+  "gTileset_JohtoGate",
+  "gTileset_JohtoGate_Indoor"
+ ],
+ "Route37": [
+  "gTileset_JohtoOutdoor",
+  "gTileset_JohtoOutdoor_OutdoorViolet"
+ ],
+ "Route38": [
+  "gTileset_JohtoOutdoor",
+  "gTileset_JohtoOutdoor_OutdoorOlivine"
+ ],
+ "Route39": [
+  "gTileset_JohtoOutdoor",
+  "gTileset_JohtoOutdoor_OutdoorOlivine"
+ ],
+ "Route39Barn": [
+  "gTileset_JohtoTraditionalHouse",
+  "gTileset_JohtoTraditionalHouse_Indoor"
+ ],
+ "Route40": [
+  "gTileset_JohtoOutdoor",
+  "gTileset_JohtoOutdoor_OutdoorCianwood"
+ ],
+ "Route41": [
+  "gTileset_JohtoOutdoor",
+  "gTileset_JohtoOutdoor_OutdoorCianwood"
+ ],
+ "Route42": [
+  "gTileset_JohtoOutdoor",
+  "gTileset_JohtoOutdoor_OutdoorMahogany"
+ ],
+ "Route43": [
+  "gTileset_JohtoOutdoor",
+  "gTileset_JohtoOutdoor_OutdoorLakeOfRage"
+ ],
+ "Route44": [
+  "gTileset_JohtoOutdoor",
+  "gTileset_JohtoOutdoor_OutdoorMahogany"
+ ],
+ "Route45": [
+  "gTileset_JohtoOutdoor",
+  "gTileset_JohtoOutdoor_OutdoorBlackthorn"
+ ],
+ "Route46": [
+  "gTileset_JohtoOutdoor",
+  "gTileset_JohtoOutdoor_OutdoorBlackthorn"
+ ],
+ "RuinsOfAlphAerodactylChamber": [
+  "gTileset_JohtoRuinsOfAlph",
+  "gTileset_JohtoRuinsOfAlph_Cave"
+ ],
+ "RuinsOfAlphAerodactylItemRoom": [
+  "gTileset_JohtoRuinsOfAlph",
+  "gTileset_JohtoRuinsOfAlph_Cave"
+ ],
+ "RuinsOfAlphAerodactylWordRoom": [
+  "gTileset_JohtoAerodactylWordRoom",
+  "gTileset_JohtoAerodactylWordRoom_Cave"
+ ],
+ "RuinsOfAlphHoOhWordRoom": [
+  "gTileset_JohtoHoOhWordRoom",
+  "gTileset_JohtoHoOhWordRoom_Cave"
+ ],
+ "RuinsOfAlphInnerChamber": [
+  "gTileset_JohtoRuinsOfAlph",
+  "gTileset_JohtoRuinsOfAlph_Cave"
+ ],
+ "RuinsOfAlphKabutoWordRoom": [
+  "gTileset_JohtoKabutoWordRoom",
+  "gTileset_JohtoKabutoWordRoom_Cave"
+ ],
+ "RuinsOfAlphOmanyteWordRoom": [
+  "gTileset_JohtoOmanyteWordRoom",
+  "gTileset_JohtoOmanyteWordRoom_Cave"
+ ],
+ "RuinsOfAlphOutside": [
+  "gTileset_JohtoOutdoor",
+  "gTileset_JohtoOutdoor_OutdoorDungeons"
+ ],
+ "RuinsOfAlphResearchCenter": [
+  "gTileset_JohtoFacility",
+  "gTileset_JohtoFacility_Indoor"
+ ],
+ "SilverCaveItemRooms": [
+  "gTileset_JohtoCave",
+  "gTileset_JohtoCave_Cave"
+ ],
+ "SilverCaveOutside": [
+  "gTileset_JohtoKanto",
+  "gTileset_JohtoKanto_OutdoorSilver"
+ ],
+ "SilverCaveRoom1": [
+  "gTileset_JohtoDarkCave",
+  "gTileset_JohtoDarkCave_Cave"
+ ],
+ "SilverCaveRoom2": [
+  "gTileset_JohtoCave",
+  "gTileset_JohtoCave_Cave"
+ ],
+ "SilverCaveRoom3": [
+  "gTileset_JohtoCave",
+  "gTileset_JohtoCave_Cave"
+ ],
+ "SlowpokeWellB1F": [
+  "gTileset_JohtoCave",
+  "gTileset_JohtoCave_Cave"
+ ],
+ "SlowpokeWellB2F": [
+  "gTileset_JohtoCave",
+  "gTileset_JohtoCave_Cave"
+ ],
+ "SproutTower1F": [
+  "gTileset_JohtoTower",
+  "gTileset_JohtoTower_Cave"
+ ],
+ "SproutTower2F": [
+  "gTileset_JohtoTower",
+  "gTileset_JohtoTower_Cave"
+ ],
+ "SproutTower3F": [
+  "gTileset_JohtoTower",
+  "gTileset_JohtoTower_Cave"
+ ],
+ "TeamRocketBaseB1F": [
+  "gTileset_JohtoUnderground",
+  "gTileset_JohtoUnderground_Cave"
+ ],
+ "TeamRocketBaseB2F": [
+  "gTileset_JohtoFacility",
+  "gTileset_JohtoFacility_Cave"
+ ],
+ "TeamRocketBaseB3F": [
+  "gTileset_JohtoFacility",
+  "gTileset_JohtoFacility_Cave"
+ ],
+ "TinTower1F": [
+  "gTileset_JohtoTower",
+  "gTileset_JohtoTower_Cave"
+ ],
+ "TinTower2F": [
+  "gTileset_JohtoTower",
+  "gTileset_JohtoTower_Cave"
+ ],
+ "TinTower3F": [
+  "gTileset_JohtoTower",
+  "gTileset_JohtoTower_Cave"
+ ],
+ "TinTower4F": [
+  "gTileset_JohtoTower",
+  "gTileset_JohtoTower_Cave"
+ ],
+ "TinTower5F": [
+  "gTileset_JohtoTower",
+  "gTileset_JohtoTower_Cave"
+ ],
+ "TinTower6F": [
+  "gTileset_JohtoTower",
+  "gTileset_JohtoTower_Cave"
+ ],
+ "TinTower7F": [
+  "gTileset_JohtoTower",
+  "gTileset_JohtoTower_Cave"
+ ],
+ "TinTower8F": [
+  "gTileset_JohtoTower",
+  "gTileset_JohtoTower_Cave"
+ ],
+ "TinTower9F": [
+  "gTileset_JohtoTower",
+  "gTileset_JohtoTower_Cave"
+ ],
+ "TinTowerRoof": [
+  "gTileset_JohtoTower",
+  "gTileset_JohtoTower_OutdoorFastShip"
+ ],
+ "TohjoFalls": [
+  "gTileset_JohtoCave",
+  "gTileset_JohtoCave_Cave"
+ ],
+ "UnionCave1F": [
+  "gTileset_JohtoCave",
+  "gTileset_JohtoCave_Cave"
+ ],
+ "UnionCaveB1F": [
+  "gTileset_JohtoCave",
+  "gTileset_JohtoCave_Cave"
+ ],
+ "UnionCaveB2F": [
+  "gTileset_JohtoCave",
+  "gTileset_JohtoCave_Cave"
+ ],
+ "VictoryRoadGate": [
+  "gTileset_JohtoGate",
+  "gTileset_JohtoGate_Indoor"
+ ],
+ "VioletCity": [
+  "gTileset_JohtoOutdoor",
+  "gTileset_JohtoOutdoor_OutdoorViolet"
+ ],
+ "VioletGym": [
+  "gTileset_JohtoEliteFourRoom",
+  "gTileset_JohtoEliteFourRoom_Indoor"
+ ],
+ "WhirlIslandB1F": [
+  "gTileset_JohtoDarkCave",
+  "gTileset_JohtoDarkCave_Cave"
+ ],
+ "WhirlIslandB2F": [
+  "gTileset_JohtoDarkCave",
+  "gTileset_JohtoDarkCave_Cave"
+ ],
+ "WhirlIslandCave": [
+  "gTileset_JohtoDarkCave",
+  "gTileset_JohtoDarkCave_Cave"
+ ],
+ "WhirlIslandLugiaChamber": [
+  "gTileset_JohtoDarkCave",
+  "gTileset_JohtoDarkCave_Cave"
+ ],
+ "WhirlIslandNE": [
+  "gTileset_JohtoDarkCave",
+  "gTileset_JohtoDarkCave_Cave"
+ ],
+ "WhirlIslandNW": [
+  "gTileset_JohtoDarkCave",
+  "gTileset_JohtoDarkCave_Cave"
+ ],
+ "WhirlIslandSE": [
+  "gTileset_JohtoDarkCave",
+  "gTileset_JohtoDarkCave_Cave"
+ ],
+ "WhirlIslandSW": [
+  "gTileset_JohtoDarkCave",
+  "gTileset_JohtoDarkCave_Cave"
+ ],
+ "WiseTriosRoom": [
+  "gTileset_JohtoTraditionalHouse",
+  "gTileset_JohtoTraditionalHouse_Indoor"
+ ],
+ "_tilesets": {
+  "gTileset_JohtoAerodactylWordRoom": "data/tilesets/primary/johto_aerodactyl_word_room",
+  "gTileset_JohtoAerodactylWordRoom_Cave": "data/tilesets/secondary/johto_aerodactyl_word_room_cave",
+  "gTileset_JohtoBattleTowerInside": "data/tilesets/primary/johto_battle_tower_inside",
+  "gTileset_JohtoBattleTowerInside_BattleTowerInside": "data/tilesets/secondary/johto_battle_tower_inside_battle_tower_inside",
+  "gTileset_JohtoBattleTowerOutside": "data/tilesets/primary/johto_battle_tower_outside",
+  "gTileset_JohtoBattleTowerOutside_OutdoorCianwood": "data/tilesets/secondary/johto_battle_tower_outside_outdoor_cianwood",
+  "gTileset_JohtoCave": "data/tilesets/primary/johto_cave",
+  "gTileset_JohtoCave_Cave": "data/tilesets/secondary/johto_cave_cave",
+  "gTileset_JohtoChampionsRoom": "data/tilesets/primary/johto_champions_room",
+  "gTileset_JohtoChampionsRoom_Indoor": "data/tilesets/secondary/johto_champions_room_indoor",
+  "gTileset_JohtoDarkCave": "data/tilesets/primary/johto_dark_cave",
+  "gTileset_JohtoDarkCave_Cave": "data/tilesets/secondary/johto_dark_cave_cave",
+  "gTileset_JohtoEliteFourRoom": "data/tilesets/primary/johto_elite_four_room",
+  "gTileset_JohtoEliteFourRoom_Cave": "data/tilesets/secondary/johto_elite_four_room_cave",
+  "gTileset_JohtoEliteFourRoom_Indoor": "data/tilesets/secondary/johto_elite_four_room_indoor",
+  "gTileset_JohtoFacility": "data/tilesets/primary/johto_facility",
+  "gTileset_JohtoFacility_Cave": "data/tilesets/secondary/johto_facility_cave",
+  "gTileset_JohtoFacility_Indoor": "data/tilesets/secondary/johto_facility_indoor",
+  "gTileset_JohtoForest": "data/tilesets/primary/johto_forest",
+  "gTileset_JohtoForest_Cave": "data/tilesets/secondary/johto_forest_cave",
+  "gTileset_JohtoGameCorner": "data/tilesets/primary/johto_game_corner",
+  "gTileset_JohtoGameCorner_Indoor": "data/tilesets/secondary/johto_game_corner_indoor",
+  "gTileset_JohtoGate": "data/tilesets/primary/johto_gate",
+  "gTileset_JohtoGate_Cave": "data/tilesets/secondary/johto_gate_cave",
+  "gTileset_JohtoGate_Indoor": "data/tilesets/secondary/johto_gate_indoor",
+  "gTileset_JohtoHoOhWordRoom": "data/tilesets/primary/johto_ho_oh_word_room",
+  "gTileset_JohtoHoOhWordRoom_Cave": "data/tilesets/secondary/johto_ho_oh_word_room_cave",
+  "gTileset_JohtoHouse": "data/tilesets/primary/johto_house",
+  "gTileset_JohtoHouse_House": "data/tilesets/secondary/johto_house_house",
+  "gTileset_JohtoIcePath": "data/tilesets/primary/johto_ice_path",
+  "gTileset_JohtoIcePath_IcePath": "data/tilesets/secondary/johto_ice_path_ice_path",
+  "gTileset_JohtoKabutoWordRoom": "data/tilesets/primary/johto_kabuto_word_room",
+  "gTileset_JohtoKabutoWordRoom_Cave": "data/tilesets/secondary/johto_kabuto_word_room_cave",
+  "gTileset_JohtoKanto": "data/tilesets/primary/johto_kanto",
+  "gTileset_JohtoKanto_OutdoorSilver": "data/tilesets/secondary/johto_kanto_outdoor_silver",
+  "gTileset_JohtoLab": "data/tilesets/primary/johto_lab",
+  "gTileset_JohtoLab_Indoor": "data/tilesets/secondary/johto_lab_indoor",
+  "gTileset_JohtoLighthouse": "data/tilesets/primary/johto_lighthouse",
+  "gTileset_JohtoLighthouse_Cave": "data/tilesets/secondary/johto_lighthouse_cave",
+  "gTileset_JohtoLighthouse_Indoor": "data/tilesets/secondary/johto_lighthouse_indoor",
+  "gTileset_JohtoMart": "data/tilesets/primary/johto_mart",
+  "gTileset_JohtoMart_Indoor": "data/tilesets/secondary/johto_mart_indoor",
+  "gTileset_JohtoOmanyteWordRoom": "data/tilesets/primary/johto_omanyte_word_room",
+  "gTileset_JohtoOmanyteWordRoom_Cave": "data/tilesets/secondary/johto_omanyte_word_room_cave",
+  "gTileset_JohtoOutdoor": "data/tilesets/primary/johto_outdoor",
+  "gTileset_JohtoOutdoorModern": "data/tilesets/primary/johto_outdoor_modern",
+  "gTileset_JohtoOutdoorModern_OutdoorAzalea": "data/tilesets/secondary/johto_outdoor_modern_outdoor_azalea",
+  "gTileset_JohtoOutdoorModern_OutdoorGoldenrod": "data/tilesets/secondary/johto_outdoor_modern_outdoor_goldenrod",
+  "gTileset_JohtoOutdoor_Cave": "data/tilesets/secondary/johto_outdoor_cave",
+  "gTileset_JohtoOutdoor_OutdoorBlackthorn": "data/tilesets/secondary/johto_outdoor_outdoor_blackthorn",
+  "gTileset_JohtoOutdoor_OutdoorCherrygrove": "data/tilesets/secondary/johto_outdoor_outdoor_cherrygrove",
+  "gTileset_JohtoOutdoor_OutdoorCianwood": "data/tilesets/secondary/johto_outdoor_outdoor_cianwood",
+  "gTileset_JohtoOutdoor_OutdoorDungeons": "data/tilesets/secondary/johto_outdoor_outdoor_dungeons",
+  "gTileset_JohtoOutdoor_OutdoorEcruteak": "data/tilesets/secondary/johto_outdoor_outdoor_ecruteak",
+  "gTileset_JohtoOutdoor_OutdoorLakeOfRage": "data/tilesets/secondary/johto_outdoor_outdoor_lake_of_rage",
+  "gTileset_JohtoOutdoor_OutdoorMahogany": "data/tilesets/secondary/johto_outdoor_outdoor_mahogany",
+  "gTileset_JohtoOutdoor_OutdoorNewBark": "data/tilesets/secondary/johto_outdoor_outdoor_new_bark",
+  "gTileset_JohtoOutdoor_OutdoorOlivine": "data/tilesets/secondary/johto_outdoor_outdoor_olivine",
+  "gTileset_JohtoOutdoor_OutdoorViolet": "data/tilesets/secondary/johto_outdoor_outdoor_violet",
+  "gTileset_JohtoPark": "data/tilesets/primary/johto_park",
+  "gTileset_JohtoPark_OutdoorDungeons": "data/tilesets/secondary/johto_park_outdoor_dungeons",
+  "gTileset_JohtoPlayersHouse": "data/tilesets/primary/johto_players_house",
+  "gTileset_JohtoPlayersHouse_Indoor": "data/tilesets/secondary/johto_players_house_indoor",
+  "gTileset_JohtoPlayersRoom": "data/tilesets/primary/johto_players_room",
+  "gTileset_JohtoPlayersRoom_Indoor": "data/tilesets/secondary/johto_players_room_indoor",
+  "gTileset_JohtoPokeComCenter": "data/tilesets/primary/johto_poke_com_center",
+  "gTileset_JohtoPokeComCenter_PokecomCenter": "data/tilesets/secondary/johto_poke_com_center_pokecom_center",
+  "gTileset_JohtoPokecenter": "data/tilesets/primary/johto_pokecenter",
+  "gTileset_JohtoPokecenter_Indoor": "data/tilesets/secondary/johto_pokecenter_indoor",
+  "gTileset_JohtoPort": "data/tilesets/primary/johto_port",
+  "gTileset_JohtoPort_OutdoorFastShip": "data/tilesets/secondary/johto_port_outdoor_fast_ship",
+  "gTileset_JohtoRadioTower": "data/tilesets/primary/johto_radio_tower",
+  "gTileset_JohtoRadioTower_RadioTower": "data/tilesets/secondary/johto_radio_tower_radio_tower",
+  "gTileset_JohtoRuinsOfAlph": "data/tilesets/primary/johto_ruins_of_alph",
+  "gTileset_JohtoRuinsOfAlph_Cave": "data/tilesets/secondary/johto_ruins_of_alph_cave",
+  "gTileset_JohtoTower": "data/tilesets/primary/johto_tower",
+  "gTileset_JohtoTower_Cave": "data/tilesets/secondary/johto_tower_cave",
+  "gTileset_JohtoTower_Indoor": "data/tilesets/secondary/johto_tower_indoor",
+  "gTileset_JohtoTower_OutdoorFastShip": "data/tilesets/secondary/johto_tower_outdoor_fast_ship",
+  "gTileset_JohtoTraditionalHouse": "data/tilesets/primary/johto_traditional_house",
+  "gTileset_JohtoTraditionalHouse_Indoor": "data/tilesets/secondary/johto_traditional_house_indoor",
+  "gTileset_JohtoTrainStation": "data/tilesets/primary/johto_train_station",
+  "gTileset_JohtoTrainStation_Indoor": "data/tilesets/secondary/johto_train_station_indoor",
+  "gTileset_JohtoUnderground": "data/tilesets/primary/johto_underground",
+  "gTileset_JohtoUnderground_Cave": "data/tilesets/secondary/johto_underground_cave",
+  "gTileset_JohtoUnderground_Indoor": "data/tilesets/secondary/johto_underground_indoor"
+ }
+}

@@ -1,0 +1,14 @@
+# The house most of Johto lives in: FireRed's olive room, with Crystal's furniture on Crystal's cells.
+set Houses
+primary Building
+include rooms
+include low
+at 0 0
+B:02B B:02C B:02D o.pic o.low o.win o.low o.radio
+B:033 B:034 B:035 B:009 B:009 B:009 B:009 B:030
+B:03B B:03C B:03D B:001 B:001 B:001 B:001 B:038
+B:001 B:001 B:064 B:010 B:011 B:065 B:001 B:001
+B:001 B:001 B:064 B:018 B:019 B:065 B:001 B:001
+B:001 B:001 B:001 B:001 B:001 B:001 B:001 B:001
+B:057 B:001 B:001 B:001 B:001 B:001 B:001 B:047
+B:05F B:001 B:001+matl/u B:001+matr/u B:001 B:001 B:001 B:04F

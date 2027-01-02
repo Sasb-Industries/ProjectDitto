@@ -1,0 +1,12 @@
+set Forest
+primary General
+rules outdoor path=sand
+include common
+include houses
+include city
+include park
+put gate6 0 0
+put gate6_side 4 38
+fill 3 42 1 2 = G:001
+put porch_w 3 40
+put park_shrine 8 22

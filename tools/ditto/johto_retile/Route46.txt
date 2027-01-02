@@ -1,0 +1,9 @@
+set NewBark
+primary General
+rules outdoor path=sand
+include common
+include houses
+include trad
+include city
+put gate_back 6 34
+put lip 7 33

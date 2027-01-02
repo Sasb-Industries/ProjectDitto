@@ -1,0 +1,7 @@
+set Blackthorn
+primary General
+rules outdoor path=tan
+include common
+include houses
+include trad
+include city
