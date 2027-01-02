@@ -44,6 +44,19 @@ by hand), `rules_outdoor.py` (drawing by rule), `make_rooms_art.py` (new art fro
 8. People and item balls stand on cells: check in the game (`tour.py`) that nobody stands inside furniture.
 9. Anything a person's reflection could fall on is handled by the tool.
 
+## Rooms: the recipe
+
+Crystal's rooms have one row of wall where FireRed's have two. `BillsFamilysHouse.txt` shows how they fit: furniture
+that stands on a solid second row keeps FireRed's full wall behind it (`B:02B` over `B:033`), and where the player can
+walk in the second row the wall is one cell high (`o.low`, `o.pic`, `o.win`, `o.tv`, `o.pc`, `o.plant`, `o.dl o.dr`
+from `low.inc`, made by `make_low_walls.py`, in the looks `o` `g` `s` `p`). Mats, side-door mats, stairs, ladders and
+flower troughs are in `rooms.inc` and `low.inc`. `q(a,b,c,d)` puts a cell together from quarters of four metatiles:
+that makes counter corners (`IlexForestAzaleaGate.txt`). Look at these drawings before you start: the shared house,
+`AzaleaPokecenter1F`, `AzaleaMart`, `Route29Route46Gate`, `ElmsHouse`, `GoldenrodFlowerShop`.
+
+After a `git checkout` of built files, run the tool without `--only` once: `--only` rewrites `layouts.json` for every
+map but builds only the sets you name.
+
 ## Limits
 
 A set holds 384 new metatiles, 384 tiles and six palettes of 15 colours; the tool stops if a set is too full. Maps that
