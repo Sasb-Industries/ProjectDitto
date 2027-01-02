@@ -14,7 +14,6 @@ test(function()
     giveitem(C.ITEM_HM03); giveitem(C.ITEM_HM07) -- a field move needs its HM in the bag
     setflag(C.FLAG_BADGE05_GET)
     kantobadges(7)
-    setflag(C.FLAG_DITTO_JOHTO_GATE_OPEN)
 
     -- Kanto to Johto.
     warp(C.MAP_ROUTE_26, 7, 6)
@@ -34,6 +33,13 @@ test(function()
     expect(goany(13, 14), "and on to the west exit (" .. where() .. ")")
     shot("kjlink_tohjo_west_side")
     expect(pushwarp(KEY.DOWN) and at(C.MAP_ROUTE_27), "the west exit leads to Route 27 (" .. where() .. ")")
+    -- The fisher by the door speaks up at the first step away from it.
+    step(KEY.DOWN); wait(40)
+    for _ = 1, 40 do
+        if hascontrol() then break end
+        hold(KEY.A, 4); wait(45)
+    end
+    expect(flag(C.FLAG_JOHTO_A1_SEEN_ROUTE27_FISHER), "the fisher greets the player into JOHTO")
     expect(goany(0, 8), "Route 27: surfed west to New Bark Town's edge (" .. where() .. ")")
     cross(KEY.LEFT, C.MAP_NEW_BARK_TOWN, "and on into New Bark Town")
     shot("kjlink_new_bark")

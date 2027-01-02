@@ -6,6 +6,7 @@ Kanto_BirthIsland_Harbor_EventScript_Sailor::
 	faceplayer
 	msgbox Kanto_BirthIsland_Harbor_Text_SailBack, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, Kanto_BirthIsland_Harbor_EventScript_Stay
+	setvar VAR_0x8004, DITTO_SEA_BIRTH
 	setvar VAR_0x8006, DITTO_SEA_SEVEN
 	goto DittoSeagallop_Sail
 	end

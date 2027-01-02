@@ -12,6 +12,7 @@ Kanto_NavelRock_Harbor_EventScript_Sailor::
 	end
 
 Kanto_NavelRock_Harbor_EventScript_ToVermilion::
+	setvar VAR_0x8004, DITTO_SEA_NAVEL
 	setvar VAR_0x8006, DITTO_SEA_VERMILION
 	goto DittoSeagallop_Sail
 	end

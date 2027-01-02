@@ -10,7 +10,7 @@ test(function()
     expect(var(C.VAR_KANTO_SEVII) == 1, "BILL waits")
     expect(talkto(11, 5), "talked to BILL (" .. where() .. ")")
     local calm = 0
-    for i = 1, 200 do
+    for i = 1, 400 do
         calm = (at(C.MAP_ONE_ISLAND_POKEMON_CENTER_1F) and hascontrol()) and calm + 1 or 0
         if calm >= 4 then break end
         if i % 10 == 0 then shot("krid_sevii_walk_" .. i) end
