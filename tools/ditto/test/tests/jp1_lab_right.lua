@@ -1,5 +1,5 @@
 -- AREA 1: ELM's lab from the right-hand door tile throughout: the meeting, TOTODILE, the "where are you
--- going" row, the aide's FULL RESTOREs, the policeman, ELM from his right after the theft and the
+-- going" row, the aide's FULL RESTOREs, the policeman, ELM after the theft and the
 -- aide's ULTRA BALLs. No one may be left in a wall or on anybody.
 test(function()
     ja1Start()
@@ -39,8 +39,9 @@ test(function()
     wait(30)
     ja1Mash("jp1_labr_cop", 200, 6)
     expect(var(C.VAR_JOHTO_A1_PROGRESS) == 5, "progress 5")
-    expect(go(6, 2, {replans = 8}), "walked to (6,2)")
-    face(KEY.LEFT); interact()
+    -- the table shuts off ELM's right side: talk to him from below, where the policeman stood
+    expect(go(5, 3), "walked to (5,3)")
+    face(KEY.UP); interact()
     ja1Mash("jp1_labr_elm", 120, 6)
     expect(var(C.VAR_JOHTO_A1_PROGRESS) == 6, "progress 6")
     ex, ey = ka1Object(1)
