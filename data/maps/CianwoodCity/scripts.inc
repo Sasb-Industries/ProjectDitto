@@ -107,18 +107,18 @@ CianwoodCity_Movement_PlayerFaceDown:
 	face_down
 	step_end
 
-@ Crystal has Suicune jump down the path and then off over the sea; here it runs down the path
-@ beside the player and away along the shore, then vanishes (an object cannot walk onto water).
+@ Crystal's fast_jump_step: Suicune leaps down past the player and away over the sea, two tiles a bound
 CianwoodCity_Movement_SuicuneApproach:
-	walk_fast_down
-	walk_fast_down
+	jump_2_down
+	jump_2_down
+	jump_2_right
 	step_end
 
 CianwoodCity_Movement_SuicuneDepart:
-	walk_fast_down
-	walk_fast_right
-	walk_fast_right
-	walk_fast_right
+	jump_2_right
+	jump_2_up
+	jump_2_right
+	jump_2_right
 	step_end
 
 CianwoodCity_Movement_EusineApproach:
@@ -140,10 +140,9 @@ CianwoodCity_Text_WifeGiveGift:
 	.string "That's CIANWOOD's GYM BADGE!\p"
 	.string "Then you should take this.$"
 
-@ Project Ditto: NEW LINE for Sasha's review
+@ Project Ditto: NEW LINE for Sasha's review (Chuck's wife's gift instead of HM Fly)
 CianwoodCity_Text_WifeGiftExplained:
-	.string "You can FLY already, I see. So here is\n"
-	.string "something nicer.\p"
+	.string "It's a SCOPE LENS.\p"
 	.string "Hold it, and your POKéMON will spot\n"
 	.string "weak points.$"
 
@@ -175,11 +174,11 @@ CianwoodCity_Text_EusineAfter:
 	.string "I'm sure we'll see each other again.\p"
 	.string "See you around!$"
 
+@ Project Ditto: NEW LINE for Sasha's review
 CianwoodCity_Text_WifeEasierToFly:
 	.string "You crossed the sea to get here?\p"
-	.string "That must have been hard.\p"
-	.string "It would be much easier if your POKéMON\n"
-	.string "knew how to FLY…$"
+	.string "That takes real toughness. Almost as\n"
+	.string "tough as my husband!$"
 
 @ Project Ditto: NEW LINE for Sasha's review
 CianwoodCity_Text_WifeBeatChuck:
@@ -192,6 +191,18 @@ CianwoodCity_Text_WifeChubby:
 	.string "train harder.\p"
 	.string "That's good, since he was getting a\n"
 	.string "little chubby.$"
+
+@ Project Ditto: NEW LINE for Sasha's review
+CianwoodCity_YoungsterText:
+	.string "The waves out there are huge. Did you\n"
+	.string "really SURF all the way here? Wow!$"
+
+@ Project Ditto: NEW LINE for Sasha's review (hidden REVIVE and MAX ETHER under the rocks)
+CianwoodCity_PokefanMText:
+	.string "The boulders north of town might be\n"
+	.string "hiding something.\p"
+	.string "I dropped a thing or two there once\n"
+	.string "and never found it.$"
 
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for CianwoodCity, translated by tools/ditto/import_crystal_events.py.
@@ -234,17 +245,6 @@ CianwoodCity_CianwoodPhotoStudioSign::
 CianwoodCity_CianwoodPokeSeerSign::
 	msgbox CianwoodCity_CianwoodPokeSeerSignText, MSGBOX_SIGN
 	end
-
-CianwoodCity_YoungsterText:
-	.string "If you use FLY, you can get back to\n"
-	.string "OLIVINE instantly.$"
-
-CianwoodCity_PokefanMText:
-	.string "Boulders to the north of town can be\n"
-	.string "crushed.\p"
-	.string "They may be hiding something.\p"
-	.string "Your POKéMON could use ROCK SMASH to\n"
-	.string "break them.$"
 
 CianwoodCity_LassText:
 	.string "CHUCK, the GYM LEADER, spars with his\n"

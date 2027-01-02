@@ -134,6 +134,13 @@ HAND_OVERRIDES = {
 # sprite it will show. AzaleaTown's "ObjectEvent" is the rival, drawn as a Rocket until the Well is cleared.
 GFX_OVERRIDES = {
     "AzaleaTown": {"ObjectEvent": "OBJ_EVENT_GFX_BOY_3"},
+    # the rival again: Crystal only makes this sprite a swimmer once he has gone
+    "OlivineCity": {"ObjectEvent": "OBJ_EVENT_GFX_BOY_3"},
+    "Route37": {"TrainerTwinsAnnandanne1": "OBJ_EVENT_GFX_TWIN", "TrainerTwinsAnnandanne2": "OBJ_EVENT_GFX_TWIN"},
+    # MILTANK and AMPHY in their own party pictures (tools/ditto/make_johto_pokemon_objects.py)
+    "Route39": {"Route39Miltank": "OBJ_EVENT_GFX_JOHTO_MILTANK"},
+    "Route39Barn": {"MoomooScript": "OBJ_EVENT_GFX_JOHTO_MILTANK"},
+    "OlivineLighthouse6F": {"OlivineLighthouseAmphy": "OBJ_EVENT_GFX_JOHTO_AMPHAROS"},
     # Crystal's Mom is the player's grandmother here (Sasha, 2026-12-21).
     "PlayersHouse1F": {"MomScript": "OBJ_EVENT_GFX_OLD_WOMAN"},
 }
@@ -310,9 +317,9 @@ class CrystalFile:
             line = self.strip_comment(raw)
             if not line.strip():
                 continue
-            m = re.match(r"^(\.?\w+):{1,2}\s*$", line)
+            m = re.match(r"^(\.?\w+):{1,2}\s*$|^(\.\w+)\s*$", line)   # a local label may lack its colon
             if m:
-                name = m.group(1)
+                name = m.group(1) or m.group(2)
                 if name.startswith("."):
                     name = (parent or "") + name
                 else:
@@ -715,6 +722,9 @@ class Importer:
     # -------------------------------------------------------------- emission
 
     def emit(self, label, owner, kind, lines):
+        # a text defined by hand outside the blocks replaces Crystal's words under the same name
+        if kind == "text" and label in self.hand_labels:
+            return
         if label not in self.emitted:
             self.emitted[label] = (owner, kind, lines)
 
@@ -890,7 +900,8 @@ class Importer:
         if seen_l is None or win_l is None:
             return None, f"trainer text {seen if seen_l is None else win} not found"
         after_l = None
-        for cmd, args in self.closure(cf, after):
+        # The script's own lines only: its branches are the phone's rematches and gifts.
+        for cmd, args in (cf.labels[after].cmds if after in cf.labels else []):
             if cmd == "writetext" and args and cf.is_text(args[0]):
                 after_l = self.trainer_text(cf, mapname, args[0])
                 break

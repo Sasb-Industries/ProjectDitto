@@ -179,7 +179,7 @@ EcruteakTinTowerEntrance_Text_WanderBell:
 	.string "have returned to the top!$"
 
 EcruteakTinTowerEntrance_Text_Wander:
-	.string "The TIN TOWER ahead is a nine- tier\n"
+	.string "The TIN TOWER ahead is a nine-tier\n"
 	.string "tower of divine beauty.\p"
 	.string "It soothes the soul of all who see it.$"
 

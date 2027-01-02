@@ -28,13 +28,14 @@ Route42_SuicuneNotYet::
 	releaseall
 	end
 
+@ Crystal's fast_jump_step: two tiles a bound, over whatever is there
 Route42_Movement_SuicuneRuns:
-	walk_faster_up
-	walk_faster_up
-	walk_faster_up
-	walk_faster_right
-	walk_faster_right
-	walk_faster_right
+	jump_2_up
+	jump_2_up
+	jump_2_up
+	jump_2_right
+	jump_2_right
+	jump_2_right
 	step_end
 
 @ Crystal assigns this object's script at run time: it is shown only during cutscenes, when nothing can

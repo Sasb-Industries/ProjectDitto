@@ -99,6 +99,17 @@ FastShipB1F_Text_FastShipB1FOnDutySailorDirectionsText:
 	.string "The stairs at the end lead to the\n"
 	.string "CAPTAIN's cabin.$"
 
+@ Project Ditto: NEW LINE for Sasha's review
+FastShipB1F_SailorKennethAfterBattleText:
+	.string "So many BADGES! You must have beaten\n"
+	.string "a lot of GYM LEADERS.\p"
+	.string "No wonder you're so good!$"
+
+@ Project Ditto: NEW LINE for Sasha's review
+FastShipB1F_SchoolboyNateAfterBattleText:
+	.string "The POKéMON in the RUINS are shaped\n"
+	.string "like letters!$"
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for FastShipB1F, translated by tools/ditto/import_crystal_events.py.
 @ Crystal scene script not ported (story state): FastShipB1FNoop1Scene, SCENE_FASTSHIPB1F_SAILOR_BLOCKS
@@ -235,11 +246,6 @@ FastShipB1F_SailorKennethSeenText:
 FastShipB1F_SailorKennethBeatenText:
 	.string "My lack of training is obvious…$"
 
-FastShipB1F_SailorKennethAfterBattleText:
-	.string "Eight BADGES! They must prove that\n"
-	.string "you've beaten GYM LEADERS.\p"
-	.string "No wonder you're so good!$"
-
 FastShipB1F_TeacherShirleySeenText:
 	.string "Don't lay a finger on my students!$"
 
@@ -255,10 +261,6 @@ FastShipB1F_SchoolboyNateSeenText:
 
 FastShipB1F_SchoolboyNateBeatenText:
 	.string "Yaargh!$"
-
-FastShipB1F_SchoolboyNateAfterBattleText:
-	.string "Radios pick up strange signals inside\n"
-	.string "the RUINS.$"
 
 FastShipB1F_SchoolboyRickySeenText:
 	.string "There are some odd stone panels in the\n"

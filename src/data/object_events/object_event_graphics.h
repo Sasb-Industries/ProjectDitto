@@ -130,6 +130,11 @@ const u32 gObjectEventPic_DittoJirachi[] = INCGFX_U32("graphics/object_events/pi
 // The flat rock of the two sky spots: the Strength boulder, pressed flat.
 const u32 gObjectEventPic_DittoSkyRock[] = INCGFX_U32("graphics/object_events/pics/misc/ditto_sky_rock.png", ".4bpp", "-mwidth 2 -mheight 2");
 const u16 gObjectEventPal_DittoJirachi[] = INCGFX_U16("graphics/object_events/palettes/ditto_jirachi.pal", ".gbapal");
+// MILTANK and AMPHAROS: their party icons (tools/ditto/make_johto_pokemon_objects.py).
+const u32 gObjectEventPic_JohtoMiltank[] = INCGFX_U32("graphics/object_events/pics/misc/johto_miltank.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u16 gObjectEventPal_JohtoMiltank[] = INCGFX_U16("graphics/object_events/palettes/johto_miltank.pal", ".gbapal");
+const u32 gObjectEventPic_JohtoAmpharos[] = INCGFX_U32("graphics/object_events/pics/misc/johto_ampharos.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u16 gObjectEventPal_JohtoAmpharos[] = INCGFX_U16("graphics/object_events/palettes/johto_ampharos.pal", ".gbapal");
 const u32 gObjectEventPic_DittoIncubator[] = INCGFX_U32("graphics/object_events/pics/misc/ditto_incubator.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u32 gObjectEventPic_ItemBall[] = INCGFX_U32("graphics/object_events/pics/misc/item_ball.png", ".4bpp");
 const u32 gObjectEventPic_ProfBirch[] = INCGFX_U32("graphics/object_events/pics/people/prof_birch.png", ".4bpp", "-mwidth 2 -mheight 4");

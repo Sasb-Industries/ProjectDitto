@@ -111,12 +111,12 @@ CianwoodGym_Text_ChuckLoss:
 
 @ Project Ditto: NEW LINE for Sasha's review
 CianwoodGym_Text_ExplainBadge:
-	.string "STORMBADGE makes all POKéMON up to L78\n"
+	.string "STORMBADGE makes all POKéMON up to L83\n"
 	.string "obey, even traded ones.\p"
 	.string "Here, take this too!$"
 
 CianwoodGym_Text_ExplainTM:
-	.string "That is DYNAMIC-PUNCH.\p"
+	.string "That is DYNAMICPUNCH.\p"
 	.string "It doesn't always hit, but when it does,\n"
 	.string "it causes confusion!$"
 

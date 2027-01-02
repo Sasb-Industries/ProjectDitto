@@ -30,7 +30,13 @@ test(function()
     for _, ob in ipairs(keObjects()) do if ob.localId ~= 0xFF and ob.x >= 14 and ob.x <= 18 and ob.y >= 7 and ob.y <= 10 and ob.y >= 8 then sunny = ob end end
     expect(sunny ~= nil, "SUNNY stands there on Sunday")
     if sunny then
-        expect(talkto(sunny.x, sunny.y), "reached SUNNY")
+        -- SUNNY strolls: if SUNNY has moved on by the time A is pressed, walk up again
+        local id = sunny.localId
+        for _ = 1, 5 do
+            for _, ob in ipairs(keObjects()) do if ob.localId == id then sunny = ob end end
+            if talkto(sunny.x, sunny.y) and not hascontrol() then break end
+        end
+        expect(not hascontrol(), "reached SUNNY")
         t = ja4Read("ja4_sunny_talk", 60)
         expect(ja4Count(C.ITEM_MAGNET) == 1 and flag(C.FLAG_JOHTO_STORY_GOT_MAGNET), "MAGNET (" .. t .. ")")
     end
