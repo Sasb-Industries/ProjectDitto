@@ -13,7 +13,7 @@ RuinsOfAlphOmanyteItemRoom_MysticWater::
 	end
 
 RuinsOfAlphOmanyteItemRoom_Stardust::
-	finditem ITEM_STARDUST
+	finditem ITEM_BIG_PEARL
 	end
 
 RuinsOfAlphOmanyteItemRoom_StarPiece::

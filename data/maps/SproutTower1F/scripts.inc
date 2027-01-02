@@ -26,7 +26,7 @@ SproutTower1F_TrainerSageChow::
 	end
 
 SproutTower1F_ParlyzHeal::
-	finditem ITEM_PARALYZE_HEAL
+	finditem ITEM_FULL_RESTORE
 	end
 
 SproutTower1F_Statue::

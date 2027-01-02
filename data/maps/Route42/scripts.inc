@@ -143,7 +143,7 @@ Route42_UltraBall::
 	end
 
 Route42_SuperPotion::
-	finditem ITEM_SUPER_POTION
+	finditem ITEM_MAX_REVIVE
 	end
 
 Route42_Sign1::

@@ -15,7 +15,7 @@ SproutTower2F_TrainerSageEdmond::
 	end
 
 SproutTower2F_XAccuracy::
-	finditem ITEM_X_ACCURACY
+	finditem ITEM_ZINC
 	end
 
 SproutTower2F_Statue::

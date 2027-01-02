@@ -113,7 +113,7 @@
       "x": 25,
       "y": 22,
       "elevation": 0,
-      "item": "ITEM_HYPER_POTION",
+      "item": "ITEM_MAX_POTION",
       "flag": "FLAG_JOHTO_HIDDEN_ITEM_MOUNT_MORTAR_1F_OUTSIDE_HYPER_POTION"
     }
   ]

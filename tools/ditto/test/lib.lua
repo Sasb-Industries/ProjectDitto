@@ -210,6 +210,18 @@ end
 -- that way the tap may take a step, so only call it after a warp or a known turn.
 function face(dir) hold(dir, 2); wait(10) end
 
+-- Prints the scripted steps that ended in a wall, on water or on somebody (src/event_object_movement.c).
+function badsteps()
+    local n = emu:read16(SYM.gDittoBadStepCount)
+    local kinds = {"in a wall", "onto water", "onto somebody"}
+    for i = 0, math.min(n, 32) - 1 do
+        local a = SYM.gDittoBadSteps + i * 8
+        local id = emu:read8(a + 1)
+        log(string.format("BADSTEP map %d.%d: %s steps %s at (%d,%d)", emu:read8(a + 2), emu:read8(a + 3),
+            id == 255 and "the player" or "object " .. id, kinds[emu:read8(a)] or "?", emu:read16(a + 4), emu:read16(a + 6)))
+    end
+end
+
 function test(body)
     local co = coroutine.create(body)
     local frames = 0
@@ -221,6 +233,7 @@ function test(body)
         end
         if coroutine.status(co) == "dead" or frames > (MAX_FRAMES or 60 * 60 * 10) then
             if frames > (MAX_FRAMES or 60 * 60 * 10) then failures = failures + 1; log("FAIL timed out; " .. where()) shot("timeout") end
+            badsteps()
             log("DONE failures=" .. failures)
             os.exit(failures == 0 and 0 or 1)
         end

@@ -125,7 +125,7 @@ Route30_CooltrainerFScript::
 	end
 
 Route30_Antidote::
-	finditem ITEM_ANTIDOTE
+	finditem ITEM_PP_UP
 	end
 
 Route30_Sign::

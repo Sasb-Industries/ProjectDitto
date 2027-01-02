@@ -65,11 +65,11 @@ UnionCaveB2F_TrainerCooltrainerfEmma::
 	end
 
 UnionCaveB2F_Elixer::
-	finditem ITEM_ELIXIR
+	finditem ITEM_MAX_ELIXIR
 	end
 
 UnionCaveB2F_HyperPotion::
-	finditem ITEM_HYPER_POTION
+	finditem ITEM_FULL_RESTORE
 	end
 
 UnionCaveB2F_CooltrainermNickSeenText:

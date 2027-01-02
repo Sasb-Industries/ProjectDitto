@@ -158,7 +158,7 @@ Route29_FisherScript::
 	end
 
 Route29_Potion::
-	finditem ITEM_POTION
+	finditem ITEM_NUGGET
 	end
 
 Route29_Sign1::

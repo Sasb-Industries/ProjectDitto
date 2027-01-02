@@ -309,7 +309,7 @@
       "x": 12,
       "y": 67,
       "elevation": 0,
-      "item": "ITEM_GREAT_BALL",
+      "item": "ITEM_ULTRA_BALL",
       "flag": "FLAG_JOHTO_HIDDEN_ITEM_ROUTE_32_GREAT_BALL"
     },
     {
@@ -317,7 +317,7 @@
       "x": 11,
       "y": 40,
       "elevation": 0,
-      "item": "ITEM_SUPER_POTION",
+      "item": "ITEM_MAX_POTION",
       "flag": "FLAG_JOHTO_HIDDEN_ITEM_ROUTE_32_SUPER_POTION"
     }
   ]

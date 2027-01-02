@@ -148,11 +148,11 @@ Route31_FruitTree_PickedToday::
 	return
 
 Route31_Potion::
-	finditem ITEM_POTION
+	finditem ITEM_HP_UP
 	end
 
 Route31_PokeBall::
-	finditem ITEM_POKE_BALL
+	finditem ITEM_ULTRA_BALL, 5
 	end
 
 Route31_Sign::

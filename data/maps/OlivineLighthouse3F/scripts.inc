@@ -20,7 +20,7 @@ OlivineLighthouse3F_TrainerBirdKeeperTheo::
 	end
 
 OlivineLighthouse3F_Ether::
-	finditem ITEM_ETHER
+	finditem ITEM_MAX_ETHER
 	end
 
 OlivineLighthouse3F_SailorTerrellSeenText:

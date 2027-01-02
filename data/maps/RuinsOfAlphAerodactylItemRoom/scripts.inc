@@ -13,7 +13,7 @@ RuinsOfAlphAerodactylItemRoom_MoonStone::
 	end
 
 RuinsOfAlphAerodactylItemRoom_HealPowder::
-	finditem ITEM_HEAL_POWDER
+	finditem ITEM_REVIVAL_HERB
 	end
 
 RuinsOfAlphAerodactylItemRoom_EnergyRoot::

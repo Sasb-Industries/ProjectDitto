@@ -58,7 +58,7 @@ Route46_FruitTree2_PickedToday::
 	return
 
 Route46_XSpeed::
-	finditem ITEM_X_SPEED
+	finditem ITEM_CARBOS
 	end
 
 Route46_Sign::
