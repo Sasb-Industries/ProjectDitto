@@ -15,7 +15,7 @@
   "connections": null,
   "object_events": [
     {
-      "graphics_id": "OBJ_EVENT_GFX_EXPERT_M",
+      "graphics_id": "OBJ_EVENT_GFX_JOHTO_SAGE",
       "x": 6,
       "y": 2,
       "elevation": 3,
@@ -28,11 +28,11 @@
       "flag": "FLAG_JOHTO_HIDE_WISE_TRIOS_ROOM_WISE_TRIO_1"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_EXPERT_M",
+      "graphics_id": "OBJ_EVENT_GFX_JOHTO_SAGE",
       "x": 6,
       "y": 7,
       "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_WALK_LEFT_AND_RIGHT",
+      "movement_type": "MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT",
       "movement_range_x": 1,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
@@ -41,7 +41,7 @@
       "flag": "FLAG_JOHTO_HIDE_WISE_TRIOS_ROOM_WISE_TRIO_1"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_EXPERT_M",
+      "graphics_id": "OBJ_EVENT_GFX_JOHTO_SAGE",
       "x": 7,
       "y": 5,
       "elevation": 3,
@@ -55,7 +55,7 @@
       "local_id": "LOCALID_WISE_TRIOS_ROOM_SAGE3"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_EXPERT_M",
+      "graphics_id": "OBJ_EVENT_GFX_JOHTO_SAGE",
       "x": 4,
       "y": 2,
       "elevation": 3,
@@ -68,7 +68,7 @@
       "flag": "FLAG_JOHTO_HIDE_WISE_TRIOS_ROOM_WISE_TRIO_2"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_EXPERT_M",
+      "graphics_id": "OBJ_EVENT_GFX_JOHTO_SAGE",
       "x": 4,
       "y": 6,
       "elevation": 3,
@@ -81,7 +81,7 @@
       "flag": "FLAG_JOHTO_HIDE_WISE_TRIOS_ROOM_WISE_TRIO_2"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_EXPERT_M",
+      "graphics_id": "OBJ_EVENT_GFX_JOHTO_SAGE",
       "x": 6,
       "y": 4,
       "elevation": 3,

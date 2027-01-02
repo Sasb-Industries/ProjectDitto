@@ -1,0 +1,32 @@
+# The four chambers of the RUINS OF ALPH (one layout): FireRed's Tanoby Ruins.
+set Ruins
+primary Building
+include under
+rules under style=ruin
+alias f = TanobyRuins:288
+
+# the patterns on the wall, and the hole that opens beside them
+at 3 0
++pattern +wallhole
+
+# the replicas of ancient POKéMON and the panel of sliding stones between them
+at 2 2
+f+idol1 f+panel_l f+panel_r f+idol1
+f+idol2 . . f+idol2
+
+# the floor that gives way under a solved puzzle
+at 3 3
+f+pit f+pit
+
+at 2 4
+step_l step step step_r
+
+at 3 9
+TanobyRuins:2B6 TanobyRuins:2B6
+
+# what the scripts put back
+extra FLOOR_L 004 = f+slab
+extra FLOOR_R 006 = f+slab
+extra PIT 01B = f+pit
+extra WALL_SHUT 027 = art:under_ruin@10,0+cracked
+extra WALL_HOLE 028 = art:under_ruin@10,0+wallhole

@@ -13,7 +13,7 @@ RuinsOfAlphAerodactylItemRoom_MoonStone::
 	end
 
 RuinsOfAlphAerodactylItemRoom_HealPowder::
-	finditem ITEM_HEAL_POWDER
+	finditem ITEM_REVIVAL_HERB
 	end
 
 RuinsOfAlphAerodactylItemRoom_EnergyRoot::
@@ -25,5 +25,5 @@ RuinsOfAlphAerodactylItemRoom_AncientReplica::
 	end
 
 RuinsOfAlphAerodactylItemRoom_AncientReplicaText:
-	.string "It's a replica of an ancient POKé MON.$"
+	.string "It's a replica of an ancient POKéMON.$"
 @ END ditto:import_crystal_events

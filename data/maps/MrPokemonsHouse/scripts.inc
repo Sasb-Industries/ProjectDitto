@@ -19,6 +19,10 @@ MrPokemonsHouse_EventScript_MeetMrPokemon::
 	applymovement LOCALID_MR_POKEMONS_HOUSE_MR_POKEMON, Common_Movement_FaceDown
 	waitmovement 0
 	msgbox MrPokemonsHouse_Intro1, MSGBOX_DEFAULT
+	closemessage
+	@ from the door (2, 7) to stand below MR.POKEMON, as in Crystal
+	applymovement LOCALID_PLAYER, MrPokemonsHouse_Movement_ToMrPokemon
+	waitmovement 0
 	msgbox MrPokemonsHouse_Intro2, MSGBOX_DEFAULT
 	giveitem ITEM_MYSTERY_EGG
 	setflag FLAG_JOHTO_A1_GOT_MYSTERY_EGG
@@ -30,7 +34,10 @@ MrPokemonsHouse_EventScript_MeetMrPokemon::
 	applymovement LOCALID_MR_POKEMONS_HOUSE_OAK, Common_Movement_FaceLeft
 	waitmovement 0
 	msgbox MrPokemonsHouse_Intro5, MSGBOX_DEFAULT
-	@ Oak
+	closemessage
+	playbgm MUS_GSC_PROF_OAK, FALSE
+	applymovement LOCALID_MR_POKEMONS_HOUSE_OAK, MrPokemonsHouse_Movement_OakToPlayer
+	waitmovement 0
 	applymovement LOCALID_PLAYER, Common_Movement_FaceRight
 	waitmovement 0
 @ Project Ditto: NEW LINE for Sasha's review (Crystal's Oak gives a POKeDEX; the player owns one, so he gives RARE CANDIES)
@@ -40,10 +47,14 @@ MrPokemonsHouse_EventScript_MeetMrPokemon::
 	msgbox MrPokemonsHouse_Oak2, MSGBOX_DEFAULT
 	closemessage
 	applymovement LOCALID_PLAYER, Common_Movement_FaceDown
+	applymovement LOCALID_MR_POKEMONS_HOUSE_OAK, MrPokemonsHouse_Movement_OakExits
+	waitmovement 0
 	playse SE_EXIT
 	removeobject LOCALID_MR_POKEMONS_HOUSE_OAK
 	setflag FLAG_JOHTO_HIDE_MR_POKEMONS_HOUSE_OAK
 	waitse
+	fadedefaultbgm
+	delay 15
 	applymovement LOCALID_PLAYER, Common_Movement_FaceUp
 	waitmovement 0
 	msgbox MrPokemonsHouse_Heal, MSGBOX_DEFAULT
@@ -64,6 +75,23 @@ MrPokemonsHouse_EventScript_MeetMrPokemon::
 	setvar VAR_JOHTO_A1_PROGRESS, 4
 	releaseall
 	end
+
+MrPokemonsHouse_Movement_ToMrPokemon:
+	walk_right
+	walk_up
+	step_end
+
+MrPokemonsHouse_Movement_OakToPlayer:
+	walk_down
+	walk_left
+	walk_left
+	step_end
+
+MrPokemonsHouse_Movement_OakExits:
+	walk_down
+	walk_left
+	face_down
+	step_end
 
 MrPokemonsHouse_EventScript_RivalTookChikorita::
 	setflag FLAG_JOHTO_HIDE_CHIKORITA_POKEBALL_IN_ELMS_LAB
@@ -118,10 +146,11 @@ MrPokemonsHouse_ObjectEvent::
 	msgbox MrPokemonsHouse_Text_OakWaiting, MSGBOX_NPC
 	end
 
+@ Project Ditto: NEW LINE for Sasha's review
 MrPokemonsHouse_Text_OakSpeech:
-	.string "OAK: Aha! So you're {PLAYER}!\p"
-	.string "I'm OAK! A POKéMON researcher. We met\n"
-	.string "in KANTO, remember?\p"
+	.string "OAK: Aha! {PLAYER}! It's me, OAK!\p"
+	.string "Fancy meeting you all the way out\n"
+	.string "here!\p"
 	.string "I was just visiting my old friend\n"
 	.string "MR.POKéMON.\p"
 	.string "I heard you were running an errand for\n"

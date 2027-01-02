@@ -1,0 +1,4 @@
+# The Whirl Islands: sea caves, as Kanto's Seafoam Islands.
+set CaveSea
+primary General
+rules cave look=sea

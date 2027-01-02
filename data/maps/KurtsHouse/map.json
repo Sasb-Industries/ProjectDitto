@@ -15,7 +15,7 @@
   "connections": null,
   "object_events": [
     {
-      "graphics_id": "OBJ_EVENT_GFX_KANTO_OLD_MAN_2",
+      "graphics_id": "OBJ_EVENT_GFX_JOHTO_KURT",
       "x": 3,
       "y": 2,
       "elevation": 3,
@@ -54,7 +54,7 @@
       "flag": "FLAG_JOHTO_HIDE_KURTS_HOUSE_SLOWPOKE"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_KANTO_OLD_MAN_2",
+      "graphics_id": "OBJ_EVENT_GFX_JOHTO_KURT",
       "x": 14,
       "y": 3,
       "elevation": 3,

@@ -47,6 +47,30 @@ EcruteakCity_Text_FisherCured:
 	.string "Boats can safely sail out to sea at\n"
 	.string "night again.$"
 
+@ Project Ditto: stale once the Mahogany base is cleared
+EcruteakCity_YoungsterScript::
+	lock
+	faceplayer
+	goto_if_set FLAG_JOHTO_STORY_ROCKET_BASE_CLEARED, EcruteakCity_YoungsterScript_Cleared
+	msgbox EcruteakCity_YoungsterText, MSGBOX_DEFAULT
+	release
+	end
+
+EcruteakCity_YoungsterScript_Cleared::
+	msgbox EcruteakCity_YoungsterText_Cleared, MSGBOX_DEFAULT
+	release
+	end
+
+EcruteakCity_YoungsterText:
+	.string "I hear POKéMON are rampaging at the\n"
+	.string "LAKE OF RAGE. I'd like to see that.$"
+
+@ Project Ditto: NEW LINE for Sasha's review
+EcruteakCity_YoungsterText_Cleared:
+	.string "The LAKE OF RAGE has calmed down\n"
+	.string "already?\p"
+	.string "And I never got to see it!$"
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for EcruteakCity, translated by tools/ditto/import_crystal_events.py.
 @ Crystal map callback not ported: MAPCALLBACK_NEWMAP, EcruteakCityFlypointCallback
@@ -64,10 +88,6 @@ EcruteakCity_Gramps2Script::
 
 EcruteakCity_Lass1Script::
 	msgbox EcruteakCity_Lass1Text, MSGBOX_NPC
-	end
-
-EcruteakCity_YoungsterScript::
-	msgbox EcruteakCity_YoungsterText, MSGBOX_NPC
 	end
 
 EcruteakCity_Gramps3Script::
@@ -115,10 +135,6 @@ EcruteakCity_Lass1Text:
 	.string "I'm going to practice at the DANCE\n"
 	.string "THEATER. Care to join me?$"
 
-EcruteakCity_YoungsterText:
-	.string "I hear POKéMON are rampaging at the\n"
-	.string "LAKE OF RAGE. I'd like to see that.$"
-
 EcruteakCity_Gramps3Text:
 	.string "In the distant past…\p"
 	.string "This tower burned in a fire. Three\n"
@@ -135,8 +151,9 @@ EcruteakCity_SignText:
 	.string "the Past Meets the Present$"
 
 EcruteakCity_TinTowerSignText:
-	.string "TIN TOWER A legendary POKé MON is said\n"
-	.string "to roost here.$"
+	.string "TIN TOWER\p"
+	.string "A legendary POKéMON is said to roost\n"
+	.string "here.$"
 
 EcruteakCity_EcruteakGymSignText:
 	.string "ECRUTEAK CITY POKéMON GYM LEADER:\n"
@@ -146,7 +163,7 @@ EcruteakCity_EcruteakDanceTheaterSignText:
 	.string "ECRUTEAK DANCE THEATER$"
 
 EcruteakCity_BurnedTowerSignText:
-	.string "BURNED TOWER It was destroyed by a\n"
-	.string "mysterious fire.\p"
+	.string "BURNED TOWER\n"
+	.string "It was destroyed by a mysterious fire.\p"
 	.string "Please stay away, as it is unsafe.$"
 @ END ditto:import_crystal_events

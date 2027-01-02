@@ -18,7 +18,7 @@ OlivineLighthouse1F_SailorText:
 	.string "the trainers.$"
 
 OlivineLighthouse1F_PokefanFText:
-	.string "In the past, POKé MON used to light the\n"
+	.string "In the past, POKéMON used to light the\n"
 	.string "sea around OLIVINE at night.\p"
 	.string "The LIGHTHOUSE was made in honor of\n"
 	.string "those POKéMON.$"

@@ -66,14 +66,12 @@ EcruteakItemfinderHouse_Text_TrueSpirit:
 	.string "of adventure.\p"
 	.string "I like that! Take this with you.$"
 
-@ Project Ditto: NEW LINE for Sasha's review (covers both the ITEMFINDER and the QUICK CLAW substitute)
+@ Project Ditto: NEW LINE for Sasha's review (nobody explains an ITEMFINDER to this player; the hidden items are real)
 EcruteakItemfinderHouse_Text_Explain:
-	.string "There are many items lying about that\n"
-	.string "aren't obvious.\p"
-	.string "An ITEMFINDER can tell you if there\n"
-	.string "is one near you.\p"
-	.string "Oh yeah--I heard there are items in\n"
-	.string "ECRUTEAK's BURNED TOWER.$"
+	.string "There are things lying about that\n"
+	.string "you'd never spot at a glance.\p"
+	.string "Some are hiding in the BURNED TOWER.\n"
+	.string "Search every corner!$"
 
 EcruteakItemfinderHouse_Text_ToEach:
 	.string "Oh… To each his own, I suppose…$"

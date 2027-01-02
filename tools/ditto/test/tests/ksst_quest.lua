@@ -1,4 +1,4 @@
--- The whole Sevii 1-3 quest in play, from Blaine's badge to HM07, each step shut before its turn.
+-- The whole Sevii 1-3 quest in play, from Blaine's badge to its end, each step shut before its turn.
 test(function()
     ksstStart(6)
     warp(C.MAP_CINNABAR_ISLAND, 20, 5)
@@ -16,7 +16,7 @@ test(function()
     expect(at(C.MAP_ONE_ISLAND_POKEMON_CENTER_1F), "Bill took us to One Island and into the Center (" .. where() .. ")")
     expect(ksstSevii() == 4, "Celio met (" .. ksstSevii() .. ")")
     expect(ksstKey(C.ITEM_METEORITE) == 1 and ksstKey(C.ITEM_TRI_PASS) == 1, "Meteorite and Tri-Pass")
-    expect(hmcount(C.ITEM_HM07) == 0, "no Waterfall yet")
+    expect(hmcount(C.ITEM_HM07) == 1, "BILL gave HM07 outside CINNABAR's gym")
     shot("ksst_one_center")
 
     -- the leave trigger is not armed yet
@@ -84,7 +84,7 @@ test(function()
     ksstRun("delivery", 3)
     expect(ksstSevii() == 8 and ksstKey(C.ITEM_METEORITE) == 0, "Meteorite delivered")
     expect(keBagCount(C.ITEM_MOON_STONE) == 1, "Moon Stone")
-    expect(hmcount(C.ITEM_HM07) == 0, "still no Waterfall")
+    expect(hmcount(C.ITEM_HM07) == 1, "still one HM07")
 
     -- Home: One Island Center, then Cinnabar
     warp(C.MAP_ONE_ISLAND_HARBOR, 8, 5)
@@ -95,7 +95,7 @@ test(function()
     expect(at(C.MAP_CINNABAR_ISLAND), "sailed home (" .. where() .. ")")
     expect(ksstSevii() == 10, "quest done (" .. ksstSevii() .. ")")
     expect(flag(C.FLAG_KANTO_STORY_SEVII_QUEST_DONE), "the quest flag")
-    expect(hmcount(C.ITEM_HM07) == 1, "HM07 Waterfall (" .. hmcount(C.ITEM_HM07) .. ")")
+    expect(hmcount(C.ITEM_HM07) == 1 and keBagCount(C.ITEM_CHOICE_BAND) == 1, "no second HM07; CELIO's CHOICE BAND (" .. hmcount(C.ITEM_HM07) .. ")")
     shot("ksst_home")
 
     -- afterwards: no more scenes, Center Bill gone

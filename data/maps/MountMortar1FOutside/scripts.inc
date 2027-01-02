@@ -5,10 +5,10 @@ MountMortar1FOutside_MapScripts::
 	.byte 0
 
 MountMortar1FOutside_Ether::
-	finditem ITEM_ETHER
+	finditem ITEM_MAX_ETHER
 	end
 
 MountMortar1FOutside_Revive::
-	finditem ITEM_REVIVE
+	finditem ITEM_MAX_REVIVE
 	end
 @ END ditto:import_crystal_events

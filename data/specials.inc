@@ -642,3 +642,4 @@ gSpecials::
 	def_special DittoMasterPerfectStat
 	def_special GiveAideDittoEgg @ Project Ditto: PROF. OAK's aide on Route 15
 	def_special IsAideDittoInParty
+	def_special DittoSeagallopScene, waitstate=1 @ Project Ditto: FireRed's ferry at sea

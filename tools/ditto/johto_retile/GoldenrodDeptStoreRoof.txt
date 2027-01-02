@@ -1,0 +1,6 @@
+# Goldenrod Department Store's roof: Celadon's railing and vending machines, a skylight in the middle.
+set DeptStore
+primary Building
+include rooms
+include modern_dept
+rules dept floor=roof

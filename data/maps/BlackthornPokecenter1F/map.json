@@ -59,7 +59,7 @@
       "x": 7,
       "y": 6,
       "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_WALK_LEFT_AND_RIGHT",
+      "movement_type": "MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT",
       "movement_range_x": 1,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
@@ -108,13 +108,6 @@
       "elevation": 0,
       "dest_map": "MAP_BLACKTHORN_CITY",
       "dest_warp_id": "4"
-    },
-    {
-      "x": 0,
-      "y": 7,
-      "elevation": 0,
-      "dest_map": "MAP_BLACKTHORN_POKECENTER_1F",
-      "dest_warp_id": "2"
     }
   ],
   "coord_events": [],

@@ -1,0 +1,8 @@
+set Silver
+primary General
+rules outdoor path=tan
+include common
+include houses
+include city
+include park
+put center 22 15

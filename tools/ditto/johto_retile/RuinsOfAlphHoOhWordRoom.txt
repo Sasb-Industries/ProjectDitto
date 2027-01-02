@@ -1,0 +1,26 @@
+# The word room of the HOOH chamber: Crystal's words, each letter where Crystal has it, carved into
+# Tanoby's floor. Written over by nothing: the ids are this room's own.
+set Ruins
+primary Building
+include under
+rules under style=ruin
+alias f = TanobyRuins:288
+each 01A = f+pit
+each 001 = f+art:under_unown@1,1
+each 002 = f+art:under_unown@2,1
+each 004 = f+art:under_unown@4,1
+each 005 = f+art:under_unown@5,1
+each 006 = f+art:under_unown@6,1
+each 007 = f+art:under_unown@7,1
+each 008 = f+art:under_unown@8,1
+each 009 = f+art:under_unown@9,1
+each 00A = f+art:under_unown@10,1
+each 00B = f+art:under_unown@11,1
+each 00C = f+art:under_unown@12,1
+each 00D = f+art:under_unown@13,1
+each 00E = f+art:under_unown@14,1
+each 00F = f+art:under_unown@15,1
+each 021 = f+art:under_unown@33,1
+each 022 = f+art:under_unown@34,1
+each 023 = f+art:under_unown@35,1
+each 024 = f+art:under_unown@36,1

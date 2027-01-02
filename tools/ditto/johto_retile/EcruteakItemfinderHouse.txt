@@ -1,0 +1,4 @@
+# Ecruteak's and Violet's houses (four maps share this layout).
+set TradRooms
+primary Building
+rules tradroom

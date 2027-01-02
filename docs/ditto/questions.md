@@ -7,6 +7,15 @@ Questions 29-88 are answered or tabled; the answers are in design.md. Read as ag
 89. No Pokémon evolves from friendship any more (decided 2026-12-22). What should replace it? Pick: by level, each at the age its family usually grows up. Pichu, Cleffa, Igglybuff and Azurill at 15; Togepi at 20; Golbat at 36; Chansey at 40; Eevee at 30, into Espeon by morning or day and Umbreon at night (stopping the evolution leaves the three stones open as always).
 90. "No level cap anywhere" was read as battles between players. The Battle Frontier also has a LV. 50 challenge beside its open-level one, as in Emerald. Pick: keep that choice; nobody is made to take it.
 
+**From the Johto pass (2027-01-02); each is built with the pick, none is blocking:**
+
+110. The woodcutter's block in Ilex Forest and the man's block on Route 32 stay, as in Crystal. Pick: keep both; they are scenes, not "you need X" guards.
+111. Goldenrod's Card Flip table is closed. Pick: leave it out; the slots work.
+112. The attendant at the League gate speaks only when talked to. Pick: yes.
+113. New gifts: CHOICE BAND from Celio, LEFTOVERS from the Moomoo Farm wife (TM Rest in Crystal), five PROTEIN from the Olivine Cafe sailor.
+114. TOGEPI and the Odd Egg hatch at Lv 5, like every egg. Pick: keep; they are for raising.
+115. Route 28's guard asks for the HOENN league, which comes after Indigo. Pick: keep, since Mt. Silver is the last place in the game.
+
 **Answered 2026-12-29:** 102, Kanto by day and night as drafted, with Johto Pokémon at night, and Tauros, Scyther and Pinsir kept to the Safari Zone ([kanto_wild.md](kanto_wild.md)); 108, the boats on Route 10 are gone and Zapdos is Lv 50; 100, border copies everywhere (built); 101, doors stay as they are; 103 and 104, Brawly and the caps of 26 December are good; 105, leave the trainers alone, noted in [ideas.md](ideas.md); 106, a piece of work of its own, later ([next_steps.md](next_steps.md)); 107 and 109, secret bases and IV and EV training are good as they are.
 
 **Answered 2026-12-22:** 80 and 91-96, "Yes, all of it": every pick of the lead stands (design.md, row "Emerald and Crystal Legacy"; build spec in [legacy_build.md](legacy_build.md)).

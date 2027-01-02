@@ -14,7 +14,7 @@ BurnedTowerB1F_MapScripts::
 BurnedTowerB1F_OnTransition:
 	goto_if_set FLAG_JOHTO_STORY_BEASTS_RELEASED, BurnedTowerB1F_AfterRelease
 	clearflag FLAG_JOHTO_HIDE_BURNED_TOWER_B1F_BEASTS_2
-	setmetatile 7, 15, 0x001, FALSE
+	setmetatile 7, 15, METATILE_Johto_CaveBrown_FLOOR, FALSE
 	end
 
 BurnedTowerB1F_AfterRelease::
@@ -77,6 +77,7 @@ BurnedTowerB1F_ReleaseTheBeasts::
 	delay 30
 	playse SE_WARP_OUT
 	applymovement LOCALID_BURNED_TOWER_B1F_SUICUNE_1, BurnedTowerB1F_Movement_SuicuneFlees
+	waitmovement 0
 	applymovement LOCALID_PLAYER, Common_Movement_FaceDown
 	waitmovement 0
 	removeobject LOCALID_BURNED_TOWER_B1F_SUICUNE_1
@@ -101,7 +102,7 @@ BurnedTowerB1F_ChaseStepKept::
 	setflag FLAG_JOHTO_HIDE_BURNED_TOWER_1F_EUSINE
 	clearflag FLAG_JOHTO_HIDE_EUSINE_IN_BURNED_TOWER
 	addobject LOCALID_BURNED_TOWER_B1F_EUSINE
-	setmetatile 7, 15, 0x016, FALSE
+	setmetatile 7, 15, METATILE_Johto_CaveBrown_LADDER, FALSE
 	special DrawWholeMapView
 	releaseall
 	end
@@ -132,37 +133,37 @@ BurnedTowerB1F_ObjectEvent::
 	end
 
 BurnedTowerB1F_Movement_RaikouFlees:
-	jump_special_down
-	jump_special_left
+	jump_2_down
+	jump_2_left
 	step_end
 
 BurnedTowerB1F_Movement_EnteiFlees:
-	jump_special_right
-	jump_special_down
-	jump_special_right
+	jump_2_right
+	jump_2_down
+	jump_2_right
 	step_end
 
 BurnedTowerB1F_Movement_SuicuneCircles1:
-	jump_special_right
-	jump_special_down
-	jump_special_down
-	jump_special_left
+	jump_2_right
+	jump_2_down
+	jump_2_down
+	jump_2_left
 	step_end
 
 BurnedTowerB1F_Movement_SuicuneCircles2:
-	jump_special_left
-	jump_special_up
+	jump_2_left
+	jump_2_up
 	walk_faster_up
-	jump_special_right
+	jump_2_right
 	step_end
 
 BurnedTowerB1F_Movement_SuicuneFlees:
 	walk_faster_up
-	jump_special_right
-	jump_special_down
-	jump_special_down
-	jump_special_down
-	jump_special_down
+	jump_2_right
+	jump_2_down
+	jump_2_down
+	jump_2_down
+	jump_2_down
 	step_end
 
 BurnedTowerB1F_Movement_EusineLeaves1:

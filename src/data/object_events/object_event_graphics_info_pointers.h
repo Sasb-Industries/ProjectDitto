@@ -61,6 +61,19 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_ItemBall;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_JohtoFruitTree;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_DittoIncubator;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_DittoJirachi;
+// ditto:johto_mons_extern begin (make_johto_pokemon_objects.py)
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_JohtoMiltank;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_JohtoAmpharos;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_JohtoRedGyarados;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_JohtoDragonite;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_JohtoFarfetchd;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_JohtoMurkrow;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_JohtoElectrode;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_JohtoDratini;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_JohtoPersian;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_JohtoButterfree;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_JohtoRattata;
+// ditto:johto_mons_extern end
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_DittoSkyRock;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BerryTree;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BerryTreeEarlyStages;
@@ -384,6 +397,22 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_KantoDeoxys
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_KantoSSAnne;
 // ditto:kanto_graphics_info_decls end
 
+// ditto:johto_people_extern begin (make_johto_people_objects.py)
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_JohtoPersonSilver;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_JohtoPersonElm;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_JohtoPersonFalkner;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_JohtoPersonBugsy;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_JohtoPersonWhitney;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_JohtoPersonMorty;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_JohtoPersonChuck;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_JohtoPersonJasmine;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_JohtoPersonPryce;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_JohtoPersonClair;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_JohtoPersonKimonoGirl;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_JohtoPersonSage;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_JohtoPersonEusine;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_JohtoPersonKurt;
+// ditto:johto_people_extern end
 const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM_OBJ_EVENT_GFX] = {
     [OBJ_EVENT_GFX_BRENDAN_NORMAL] =           &gObjectEventGraphicsInfo_BrendanNormal,
     [OBJ_EVENT_GFX_BRENDAN_MACH_BIKE] =        &gObjectEventGraphicsInfo_BrendanMachBike,
@@ -448,6 +477,19 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_DITTO_INCUBATOR] =          &gObjectEventGraphicsInfo_DittoIncubator,
     [OBJ_EVENT_GFX_DITTO_JIRACHI] =            &gObjectEventGraphicsInfo_DittoJirachi,
     [OBJ_EVENT_GFX_DITTO_SKY_ROCK] =           &gObjectEventGraphicsInfo_DittoSkyRock,
+// ditto:johto_mons begin (make_johto_pokemon_objects.py)
+    [OBJ_EVENT_GFX_JOHTO_MILTANK] = &gObjectEventGraphicsInfo_JohtoMiltank,
+    [OBJ_EVENT_GFX_JOHTO_AMPHAROS] = &gObjectEventGraphicsInfo_JohtoAmpharos,
+    [OBJ_EVENT_GFX_JOHTO_RED_GYARADOS] = &gObjectEventGraphicsInfo_JohtoRedGyarados,
+    [OBJ_EVENT_GFX_JOHTO_DRAGONITE] = &gObjectEventGraphicsInfo_JohtoDragonite,
+    [OBJ_EVENT_GFX_JOHTO_FARFETCHD] = &gObjectEventGraphicsInfo_JohtoFarfetchd,
+    [OBJ_EVENT_GFX_JOHTO_MURKROW] = &gObjectEventGraphicsInfo_JohtoMurkrow,
+    [OBJ_EVENT_GFX_JOHTO_ELECTRODE] = &gObjectEventGraphicsInfo_JohtoElectrode,
+    [OBJ_EVENT_GFX_JOHTO_DRATINI] = &gObjectEventGraphicsInfo_JohtoDratini,
+    [OBJ_EVENT_GFX_JOHTO_PERSIAN] = &gObjectEventGraphicsInfo_JohtoPersian,
+    [OBJ_EVENT_GFX_JOHTO_BUTTERFREE] = &gObjectEventGraphicsInfo_JohtoButterfree,
+    [OBJ_EVENT_GFX_JOHTO_RATTATA] = &gObjectEventGraphicsInfo_JohtoRattata,
+// ditto:johto_mons end
     [OBJ_EVENT_GFX_ITEM_BALL] =                &gObjectEventGraphicsInfo_ItemBall,
     [OBJ_EVENT_GFX_BERRY_TREE] =               &gObjectEventGraphicsInfo_BerryTree,
     [OBJ_EVENT_GFX_BERRY_TREE_EARLY_STAGES] =  &gObjectEventGraphicsInfo_BerryTreeEarlyStages,
@@ -762,6 +804,22 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_KANTO_DEOXYS_N] = &gObjectEventGraphicsInfo_KantoDeoxysN,
     [OBJ_EVENT_GFX_KANTO_SS_ANNE] = &gObjectEventGraphicsInfo_KantoSSAnne,
 // ditto:kanto_graphics_info_pointers end
+// ditto:johto_people begin (make_johto_people_objects.py)
+    [OBJ_EVENT_GFX_JOHTO_SILVER] = &gObjectEventGraphicsInfo_JohtoPersonSilver,
+    [OBJ_EVENT_GFX_JOHTO_ELM] = &gObjectEventGraphicsInfo_JohtoPersonElm,
+    [OBJ_EVENT_GFX_JOHTO_FALKNER] = &gObjectEventGraphicsInfo_JohtoPersonFalkner,
+    [OBJ_EVENT_GFX_JOHTO_BUGSY] = &gObjectEventGraphicsInfo_JohtoPersonBugsy,
+    [OBJ_EVENT_GFX_JOHTO_WHITNEY] = &gObjectEventGraphicsInfo_JohtoPersonWhitney,
+    [OBJ_EVENT_GFX_JOHTO_MORTY] = &gObjectEventGraphicsInfo_JohtoPersonMorty,
+    [OBJ_EVENT_GFX_JOHTO_CHUCK] = &gObjectEventGraphicsInfo_JohtoPersonChuck,
+    [OBJ_EVENT_GFX_JOHTO_JASMINE] = &gObjectEventGraphicsInfo_JohtoPersonJasmine,
+    [OBJ_EVENT_GFX_JOHTO_PRYCE] = &gObjectEventGraphicsInfo_JohtoPersonPryce,
+    [OBJ_EVENT_GFX_JOHTO_CLAIR] = &gObjectEventGraphicsInfo_JohtoPersonClair,
+    [OBJ_EVENT_GFX_JOHTO_KIMONO_GIRL] = &gObjectEventGraphicsInfo_JohtoPersonKimonoGirl,
+    [OBJ_EVENT_GFX_JOHTO_SAGE] = &gObjectEventGraphicsInfo_JohtoPersonSage,
+    [OBJ_EVENT_GFX_JOHTO_EUSINE] = &gObjectEventGraphicsInfo_JohtoPersonEusine,
+    [OBJ_EVENT_GFX_JOHTO_KURT] = &gObjectEventGraphicsInfo_JohtoPersonKurt,
+// ditto:johto_people end
 };
 
 const struct ObjectEventGraphicsInfo *const gMauvilleOldManGraphicsInfoPointers[] = {

@@ -138,17 +138,17 @@ GoldenrodUndergroundSwitchRoomEntrances_EventScript_Clear4::
 	goto GoldenrodUndergroundSwitchRoomEntrances_EventScript_Shut4
 
 GoldenrodUndergroundSwitchRoomEntrances_EventScript_Open4::
-	setmetatile 16, 6, 7, FALSE
-	setmetatile 17, 6, 7, FALSE
-	setmetatile 16, 7, 7, FALSE
-	setmetatile 17, 7, 7, FALSE
+	setmetatile 16, 6, METATILE_Johto_Hideout_SW_FLOOR, FALSE
+	setmetatile 17, 6, METATILE_Johto_Hideout_SW_FLOOR, FALSE
+	setmetatile 16, 7, METATILE_Johto_Hideout_SW_FLOOR, FALSE
+	setmetatile 17, 7, METATILE_Johto_Hideout_SW_FLOOR, FALSE
 	return
 
 GoldenrodUndergroundSwitchRoomEntrances_EventScript_Shut4::
-	setmetatile 16, 6, 15, TRUE
-	setmetatile 17, 6, 14, TRUE
-	setmetatile 16, 7, 57, TRUE
-	setmetatile 17, 7, 57, TRUE
+	setmetatile 16, 6, METATILE_Johto_Hideout_SW_CAP_W, TRUE
+	setmetatile 17, 6, METATILE_Johto_Hideout_SW_CAP_E, TRUE
+	setmetatile 16, 7, METATILE_Johto_Hideout_SW_SHUTTER, TRUE
+	setmetatile 17, 7, METATILE_Johto_Hideout_SW_SHUTTER, TRUE
 	return
 
 GoldenrodUndergroundSwitchRoomEntrances_EventScript_Set5::
@@ -160,17 +160,17 @@ GoldenrodUndergroundSwitchRoomEntrances_EventScript_Clear5::
 	goto GoldenrodUndergroundSwitchRoomEntrances_EventScript_Shut5
 
 GoldenrodUndergroundSwitchRoomEntrances_EventScript_Open5::
-	setmetatile 10, 6, 7, FALSE
-	setmetatile 11, 6, 7, FALSE
-	setmetatile 10, 7, 7, FALSE
-	setmetatile 11, 7, 7, FALSE
+	setmetatile 10, 6, METATILE_Johto_Hideout_SW_FLOOR, FALSE
+	setmetatile 11, 6, METATILE_Johto_Hideout_SW_FLOOR, FALSE
+	setmetatile 10, 7, METATILE_Johto_Hideout_SW_FLOOR, FALSE
+	setmetatile 11, 7, METATILE_Johto_Hideout_SW_FLOOR, FALSE
 	return
 
 GoldenrodUndergroundSwitchRoomEntrances_EventScript_Shut5::
-	setmetatile 10, 6, 15, TRUE
-	setmetatile 11, 6, 14, TRUE
-	setmetatile 10, 7, 57, TRUE
-	setmetatile 11, 7, 57, TRUE
+	setmetatile 10, 6, METATILE_Johto_Hideout_SW_CAP_W, TRUE
+	setmetatile 11, 6, METATILE_Johto_Hideout_SW_CAP_E, TRUE
+	setmetatile 10, 7, METATILE_Johto_Hideout_SW_SHUTTER, TRUE
+	setmetatile 11, 7, METATILE_Johto_Hideout_SW_SHUTTER, TRUE
 	return
 
 GoldenrodUndergroundSwitchRoomEntrances_EventScript_Set6::
@@ -182,17 +182,17 @@ GoldenrodUndergroundSwitchRoomEntrances_EventScript_Clear6::
 	goto GoldenrodUndergroundSwitchRoomEntrances_EventScript_Shut6
 
 GoldenrodUndergroundSwitchRoomEntrances_EventScript_Open6::
-	setmetatile 2, 6, 7, FALSE
-	setmetatile 3, 6, 7, FALSE
-	setmetatile 2, 7, 7, FALSE
-	setmetatile 3, 7, 7, FALSE
+	setmetatile 2, 6, METATILE_Johto_Hideout_SW_FLOOR, FALSE
+	setmetatile 3, 6, METATILE_Johto_Hideout_SW_FLOOR, FALSE
+	setmetatile 2, 7, METATILE_Johto_Hideout_SW_FLOOR, FALSE
+	setmetatile 3, 7, METATILE_Johto_Hideout_SW_FLOOR, FALSE
 	return
 
 GoldenrodUndergroundSwitchRoomEntrances_EventScript_Shut6::
-	setmetatile 2, 6, 15, TRUE
-	setmetatile 3, 6, 14, TRUE
-	setmetatile 2, 7, 57, TRUE
-	setmetatile 3, 7, 57, TRUE
+	setmetatile 2, 6, METATILE_Johto_Hideout_SW_CAP_W, TRUE
+	setmetatile 3, 6, METATILE_Johto_Hideout_SW_CAP_E, TRUE
+	setmetatile 2, 7, METATILE_Johto_Hideout_SW_SHUTTER, TRUE
+	setmetatile 3, 7, METATILE_Johto_Hideout_SW_SHUTTER, TRUE
 	return
 
 GoldenrodUndergroundSwitchRoomEntrances_EventScript_Set7::
@@ -204,17 +204,17 @@ GoldenrodUndergroundSwitchRoomEntrances_EventScript_Clear7::
 	goto GoldenrodUndergroundSwitchRoomEntrances_EventScript_Shut7
 
 GoldenrodUndergroundSwitchRoomEntrances_EventScript_Open7::
-	setmetatile 2, 10, 7, FALSE
-	setmetatile 3, 10, 7, FALSE
-	setmetatile 2, 11, 7, FALSE
-	setmetatile 3, 11, 7, FALSE
+	setmetatile 2, 10, METATILE_Johto_Hideout_SW_FLOOR, FALSE
+	setmetatile 3, 10, METATILE_Johto_Hideout_SW_FLOOR, FALSE
+	setmetatile 2, 11, METATILE_Johto_Hideout_SW_FLOOR, FALSE
+	setmetatile 3, 11, METATILE_Johto_Hideout_SW_FLOOR, FALSE
 	return
 
 GoldenrodUndergroundSwitchRoomEntrances_EventScript_Shut7::
-	setmetatile 2, 10, 15, TRUE
-	setmetatile 3, 10, 14, TRUE
-	setmetatile 2, 11, 57, TRUE
-	setmetatile 3, 11, 57, TRUE
+	setmetatile 2, 10, METATILE_Johto_Hideout_SW_CAP_W, TRUE
+	setmetatile 3, 10, METATILE_Johto_Hideout_SW_CAP_E, TRUE
+	setmetatile 2, 11, METATILE_Johto_Hideout_SW_SHUTTER, TRUE
+	setmetatile 3, 11, METATILE_Johto_Hideout_SW_SHUTTER, TRUE
 	return
 
 GoldenrodUndergroundSwitchRoomEntrances_EventScript_Set8::
@@ -226,17 +226,17 @@ GoldenrodUndergroundSwitchRoomEntrances_EventScript_Clear8::
 	goto GoldenrodUndergroundSwitchRoomEntrances_EventScript_Shut8
 
 GoldenrodUndergroundSwitchRoomEntrances_EventScript_Open8::
-	setmetatile 10, 10, 7, FALSE
-	setmetatile 11, 10, 7, FALSE
-	setmetatile 10, 11, 7, FALSE
-	setmetatile 11, 11, 7, FALSE
+	setmetatile 10, 10, METATILE_Johto_Hideout_SW_FLOOR, FALSE
+	setmetatile 11, 10, METATILE_Johto_Hideout_SW_FLOOR, FALSE
+	setmetatile 10, 11, METATILE_Johto_Hideout_SW_FLOOR, FALSE
+	setmetatile 11, 11, METATILE_Johto_Hideout_SW_FLOOR, FALSE
 	return
 
 GoldenrodUndergroundSwitchRoomEntrances_EventScript_Shut8::
-	setmetatile 10, 10, 15, TRUE
-	setmetatile 11, 10, 14, TRUE
-	setmetatile 10, 11, 57, TRUE
-	setmetatile 11, 11, 57, TRUE
+	setmetatile 10, 10, METATILE_Johto_Hideout_SW_CAP_W, TRUE
+	setmetatile 11, 10, METATILE_Johto_Hideout_SW_CAP_E, TRUE
+	setmetatile 10, 11, METATILE_Johto_Hideout_SW_SHUTTER, TRUE
+	setmetatile 11, 11, METATILE_Johto_Hideout_SW_SHUTTER, TRUE
 	return
 
 GoldenrodUndergroundSwitchRoomEntrances_EventScript_Set9::
@@ -248,17 +248,17 @@ GoldenrodUndergroundSwitchRoomEntrances_EventScript_Clear9::
 	goto GoldenrodUndergroundSwitchRoomEntrances_EventScript_Shut9
 
 GoldenrodUndergroundSwitchRoomEntrances_EventScript_Open9::
-	setmetatile 16, 10, 7, FALSE
-	setmetatile 17, 10, 7, FALSE
-	setmetatile 16, 11, 7, FALSE
-	setmetatile 17, 11, 7, FALSE
+	setmetatile 16, 10, METATILE_Johto_Hideout_SW_FLOOR, FALSE
+	setmetatile 17, 10, METATILE_Johto_Hideout_SW_FLOOR, FALSE
+	setmetatile 16, 11, METATILE_Johto_Hideout_SW_FLOOR, FALSE
+	setmetatile 17, 11, METATILE_Johto_Hideout_SW_FLOOR, FALSE
 	return
 
 GoldenrodUndergroundSwitchRoomEntrances_EventScript_Shut9::
-	setmetatile 16, 10, 15, TRUE
-	setmetatile 17, 10, 14, TRUE
-	setmetatile 16, 11, 57, TRUE
-	setmetatile 17, 11, 57, TRUE
+	setmetatile 16, 10, METATILE_Johto_Hideout_SW_CAP_W, TRUE
+	setmetatile 17, 10, METATILE_Johto_Hideout_SW_CAP_E, TRUE
+	setmetatile 16, 11, METATILE_Johto_Hideout_SW_SHUTTER, TRUE
+	setmetatile 17, 11, METATILE_Johto_Hideout_SW_SHUTTER, TRUE
 	return
 
 GoldenrodUndergroundSwitchRoomEntrances_EventScript_Set10::
@@ -270,25 +270,25 @@ GoldenrodUndergroundSwitchRoomEntrances_EventScript_Clear10::
 	goto GoldenrodUndergroundSwitchRoomEntrances_EventScript_Shut10
 
 GoldenrodUndergroundSwitchRoomEntrances_EventScript_Open10::
-	setmetatile 12, 6, 15, TRUE
-	setmetatile 13, 6, 14, TRUE
-	setmetatile 12, 7, 16, TRUE
-	setmetatile 13, 7, 16, TRUE
-	setmetatile 12, 8, 7, FALSE
-	setmetatile 13, 8, 7, FALSE
-	setmetatile 12, 9, 7, FALSE
-	setmetatile 13, 9, 7, FALSE
+	setmetatile 12, 6, METATILE_Johto_Hideout_SW_CAP_W, TRUE
+	setmetatile 13, 6, METATILE_Johto_Hideout_SW_CAP_E, TRUE
+	setmetatile 12, 7, METATILE_Johto_Hideout_SW_FACE, TRUE
+	setmetatile 13, 7, METATILE_Johto_Hideout_SW_FACE, TRUE
+	setmetatile 12, 8, METATILE_Johto_Hideout_SW_FLOOR, FALSE
+	setmetatile 13, 8, METATILE_Johto_Hideout_SW_FLOOR, FALSE
+	setmetatile 12, 9, METATILE_Johto_Hideout_SW_FLOOR, FALSE
+	setmetatile 13, 9, METATILE_Johto_Hideout_SW_FLOOR, FALSE
 	return
 
 GoldenrodUndergroundSwitchRoomEntrances_EventScript_Shut10::
-	setmetatile 12, 6, 15, TRUE
-	setmetatile 13, 6, 14, TRUE
-	setmetatile 12, 7, 56, TRUE
-	setmetatile 13, 7, 16, TRUE
-	setmetatile 12, 8, 56, TRUE
-	setmetatile 13, 8, 7, FALSE
-	setmetatile 12, 9, 56, TRUE
-	setmetatile 13, 9, 7, FALSE
+	setmetatile 12, 6, METATILE_Johto_Hideout_SW_CAP_W, TRUE
+	setmetatile 13, 6, METATILE_Johto_Hideout_SW_CAP_E, TRUE
+	setmetatile 12, 7, METATILE_Johto_Hideout_SW_VSHUTTER, TRUE
+	setmetatile 13, 7, METATILE_Johto_Hideout_SW_FACE, TRUE
+	setmetatile 12, 8, METATILE_Johto_Hideout_SW_VSHUTTER, TRUE
+	setmetatile 13, 8, METATILE_Johto_Hideout_SW_FLOOR, FALSE
+	setmetatile 12, 9, METATILE_Johto_Hideout_SW_VSHUTTER, TRUE
+	setmetatile 13, 9, METATILE_Johto_Hideout_SW_FLOOR, FALSE
 	return
 
 GoldenrodUndergroundSwitchRoomEntrances_EventScript_Set11::
@@ -300,25 +300,25 @@ GoldenrodUndergroundSwitchRoomEntrances_EventScript_Clear11::
 	goto GoldenrodUndergroundSwitchRoomEntrances_EventScript_Shut11
 
 GoldenrodUndergroundSwitchRoomEntrances_EventScript_Open11::
-	setmetatile 6, 6, 15, TRUE
-	setmetatile 7, 6, 14, TRUE
-	setmetatile 6, 7, 16, TRUE
-	setmetatile 7, 7, 16, TRUE
-	setmetatile 6, 8, 7, FALSE
-	setmetatile 7, 8, 7, FALSE
-	setmetatile 6, 9, 7, FALSE
-	setmetatile 7, 9, 7, FALSE
+	setmetatile 6, 6, METATILE_Johto_Hideout_SW_CAP_W, TRUE
+	setmetatile 7, 6, METATILE_Johto_Hideout_SW_CAP_E, TRUE
+	setmetatile 6, 7, METATILE_Johto_Hideout_SW_FACE, TRUE
+	setmetatile 7, 7, METATILE_Johto_Hideout_SW_FACE, TRUE
+	setmetatile 6, 8, METATILE_Johto_Hideout_SW_FLOOR, FALSE
+	setmetatile 7, 8, METATILE_Johto_Hideout_SW_FLOOR, FALSE
+	setmetatile 6, 9, METATILE_Johto_Hideout_SW_FLOOR, FALSE
+	setmetatile 7, 9, METATILE_Johto_Hideout_SW_FLOOR, FALSE
 	return
 
 GoldenrodUndergroundSwitchRoomEntrances_EventScript_Shut11::
-	setmetatile 6, 6, 15, TRUE
-	setmetatile 7, 6, 14, TRUE
-	setmetatile 6, 7, 56, TRUE
-	setmetatile 7, 7, 16, TRUE
-	setmetatile 6, 8, 56, TRUE
-	setmetatile 7, 8, 7, FALSE
-	setmetatile 6, 9, 56, TRUE
-	setmetatile 7, 9, 7, FALSE
+	setmetatile 6, 6, METATILE_Johto_Hideout_SW_CAP_W, TRUE
+	setmetatile 7, 6, METATILE_Johto_Hideout_SW_CAP_E, TRUE
+	setmetatile 6, 7, METATILE_Johto_Hideout_SW_VSHUTTER, TRUE
+	setmetatile 7, 7, METATILE_Johto_Hideout_SW_FACE, TRUE
+	setmetatile 6, 8, METATILE_Johto_Hideout_SW_VSHUTTER, TRUE
+	setmetatile 7, 8, METATILE_Johto_Hideout_SW_FLOOR, FALSE
+	setmetatile 6, 9, METATILE_Johto_Hideout_SW_VSHUTTER, TRUE
+	setmetatile 7, 9, METATILE_Johto_Hideout_SW_FLOOR, FALSE
 	return
 
 GoldenrodUndergroundSwitchRoomEntrances_EventScript_Set12::
@@ -330,25 +330,25 @@ GoldenrodUndergroundSwitchRoomEntrances_EventScript_Clear12::
 	goto GoldenrodUndergroundSwitchRoomEntrances_EventScript_Shut12
 
 GoldenrodUndergroundSwitchRoomEntrances_EventScript_Open12::
-	setmetatile 12, 10, 15, TRUE
-	setmetatile 13, 10, 14, TRUE
-	setmetatile 12, 11, 16, TRUE
-	setmetatile 13, 11, 16, TRUE
-	setmetatile 12, 12, 7, FALSE
-	setmetatile 13, 12, 7, FALSE
-	setmetatile 12, 13, 7, FALSE
-	setmetatile 13, 13, 7, FALSE
+	setmetatile 12, 10, METATILE_Johto_Hideout_SW_CAP_W, TRUE
+	setmetatile 13, 10, METATILE_Johto_Hideout_SW_CAP_E, TRUE
+	setmetatile 12, 11, METATILE_Johto_Hideout_SW_FACE, TRUE
+	setmetatile 13, 11, METATILE_Johto_Hideout_SW_FACE, TRUE
+	setmetatile 12, 12, METATILE_Johto_Hideout_SW_FLOOR, FALSE
+	setmetatile 13, 12, METATILE_Johto_Hideout_SW_FLOOR, FALSE
+	setmetatile 12, 13, METATILE_Johto_Hideout_SW_FLOOR, FALSE
+	setmetatile 13, 13, METATILE_Johto_Hideout_SW_FLOOR, FALSE
 	return
 
 GoldenrodUndergroundSwitchRoomEntrances_EventScript_Shut12::
-	setmetatile 12, 10, 15, TRUE
-	setmetatile 13, 10, 14, TRUE
-	setmetatile 12, 11, 56, TRUE
-	setmetatile 13, 11, 16, TRUE
-	setmetatile 12, 12, 56, TRUE
-	setmetatile 13, 12, 7, FALSE
-	setmetatile 12, 13, 56, TRUE
-	setmetatile 13, 13, 7, FALSE
+	setmetatile 12, 10, METATILE_Johto_Hideout_SW_CAP_W, TRUE
+	setmetatile 13, 10, METATILE_Johto_Hideout_SW_CAP_E, TRUE
+	setmetatile 12, 11, METATILE_Johto_Hideout_SW_VSHUTTER, TRUE
+	setmetatile 13, 11, METATILE_Johto_Hideout_SW_FACE, TRUE
+	setmetatile 12, 12, METATILE_Johto_Hideout_SW_VSHUTTER, TRUE
+	setmetatile 13, 12, METATILE_Johto_Hideout_SW_FLOOR, FALSE
+	setmetatile 12, 13, METATILE_Johto_Hideout_SW_VSHUTTER, TRUE
+	setmetatile 13, 13, METATILE_Johto_Hideout_SW_FLOOR, FALSE
 	return
 
 GoldenrodUndergroundSwitchRoomEntrances_EventScript_Set13::
@@ -360,25 +360,25 @@ GoldenrodUndergroundSwitchRoomEntrances_EventScript_Clear13::
 	goto GoldenrodUndergroundSwitchRoomEntrances_EventScript_Shut13
 
 GoldenrodUndergroundSwitchRoomEntrances_EventScript_Open13::
-	setmetatile 6, 10, 15, TRUE
-	setmetatile 7, 10, 14, TRUE
-	setmetatile 6, 11, 16, TRUE
-	setmetatile 7, 11, 16, TRUE
-	setmetatile 6, 12, 7, FALSE
-	setmetatile 7, 12, 7, FALSE
-	setmetatile 6, 13, 7, FALSE
-	setmetatile 7, 13, 7, FALSE
+	setmetatile 6, 10, METATILE_Johto_Hideout_SW_CAP_W, TRUE
+	setmetatile 7, 10, METATILE_Johto_Hideout_SW_CAP_E, TRUE
+	setmetatile 6, 11, METATILE_Johto_Hideout_SW_FACE, TRUE
+	setmetatile 7, 11, METATILE_Johto_Hideout_SW_FACE, TRUE
+	setmetatile 6, 12, METATILE_Johto_Hideout_SW_FLOOR, FALSE
+	setmetatile 7, 12, METATILE_Johto_Hideout_SW_FLOOR, FALSE
+	setmetatile 6, 13, METATILE_Johto_Hideout_SW_FLOOR, FALSE
+	setmetatile 7, 13, METATILE_Johto_Hideout_SW_FLOOR, FALSE
 	return
 
 GoldenrodUndergroundSwitchRoomEntrances_EventScript_Shut13::
-	setmetatile 6, 10, 15, TRUE
-	setmetatile 7, 10, 14, TRUE
-	setmetatile 6, 11, 56, TRUE
-	setmetatile 7, 11, 16, TRUE
-	setmetatile 6, 12, 56, TRUE
-	setmetatile 7, 12, 7, FALSE
-	setmetatile 6, 13, 56, TRUE
-	setmetatile 7, 13, 7, FALSE
+	setmetatile 6, 10, METATILE_Johto_Hideout_SW_CAP_W, TRUE
+	setmetatile 7, 10, METATILE_Johto_Hideout_SW_CAP_E, TRUE
+	setmetatile 6, 11, METATILE_Johto_Hideout_SW_VSHUTTER, TRUE
+	setmetatile 7, 11, METATILE_Johto_Hideout_SW_FACE, TRUE
+	setmetatile 6, 12, METATILE_Johto_Hideout_SW_VSHUTTER, TRUE
+	setmetatile 7, 12, METATILE_Johto_Hideout_SW_FLOOR, FALSE
+	setmetatile 6, 13, METATILE_Johto_Hideout_SW_VSHUTTER, TRUE
+	setmetatile 7, 13, METATILE_Johto_Hideout_SW_FLOOR, FALSE
 	return
 
 GoldenrodUndergroundSwitchRoomEntrances_EventScript_Set14::
@@ -390,25 +390,25 @@ GoldenrodUndergroundSwitchRoomEntrances_EventScript_Clear14::
 	goto GoldenrodUndergroundSwitchRoomEntrances_EventScript_Shut14
 
 GoldenrodUndergroundSwitchRoomEntrances_EventScript_Open14::
-	setmetatile 18, 10, 15, TRUE
-	setmetatile 19, 10, 14, TRUE
-	setmetatile 18, 11, 16, TRUE
-	setmetatile 19, 11, 16, TRUE
-	setmetatile 18, 12, 7, FALSE
-	setmetatile 19, 12, 7, FALSE
-	setmetatile 18, 13, 7, FALSE
-	setmetatile 19, 13, 7, FALSE
+	setmetatile 18, 10, METATILE_Johto_Hideout_SW_CAP_W, TRUE
+	setmetatile 19, 10, METATILE_Johto_Hideout_SW_CAP_E, TRUE
+	setmetatile 18, 11, METATILE_Johto_Hideout_SW_FACE, TRUE
+	setmetatile 19, 11, METATILE_Johto_Hideout_SW_FACE, TRUE
+	setmetatile 18, 12, METATILE_Johto_Hideout_SW_FLOOR, FALSE
+	setmetatile 19, 12, METATILE_Johto_Hideout_SW_FLOOR, FALSE
+	setmetatile 18, 13, METATILE_Johto_Hideout_SW_FLOOR, FALSE
+	setmetatile 19, 13, METATILE_Johto_Hideout_SW_FLOOR, FALSE
 	return
 
 GoldenrodUndergroundSwitchRoomEntrances_EventScript_Shut14::
-	setmetatile 18, 10, 15, TRUE
-	setmetatile 19, 10, 14, TRUE
-	setmetatile 18, 11, 56, TRUE
-	setmetatile 19, 11, 16, TRUE
-	setmetatile 18, 12, 56, TRUE
-	setmetatile 19, 12, 7, FALSE
-	setmetatile 18, 13, 56, TRUE
-	setmetatile 19, 13, 7, FALSE
+	setmetatile 18, 10, METATILE_Johto_Hideout_SW_CAP_W, TRUE
+	setmetatile 19, 10, METATILE_Johto_Hideout_SW_CAP_E, TRUE
+	setmetatile 18, 11, METATILE_Johto_Hideout_SW_VSHUTTER, TRUE
+	setmetatile 19, 11, METATILE_Johto_Hideout_SW_FACE, TRUE
+	setmetatile 18, 12, METATILE_Johto_Hideout_SW_VSHUTTER, TRUE
+	setmetatile 19, 12, METATILE_Johto_Hideout_SW_FLOOR, FALSE
+	setmetatile 18, 13, METATILE_Johto_Hideout_SW_VSHUTTER, TRUE
+	setmetatile 19, 13, METATILE_Johto_Hideout_SW_FLOOR, FALSE
 	return
 
 GoldenrodUndergroundSwitchRoomEntrances_EventScript_Position0::
@@ -524,6 +524,7 @@ GoldenrodUndergroundSwitchRoomEntrances_EventScript_Rival2::
 
 GoldenrodUndergroundSwitchRoomEntrances_EventScript_RivalEnters::
 	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_FaceRight
+	waitmovement 0
 	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_ExclamationMark
 	waitmovement 0
 	fadeoutbgm 1
@@ -717,7 +718,7 @@ GoldenrodUndergroundSwitchRoomEntrances_BurglarEddieBeatenText:
 	.string "Over the top!$"
 
 GoldenrodUndergroundSwitchRoomEntrances_BurglarEddieAfterBattleText:
-	.string "UNDERGROUND WARE-HOUSE?\p"
+	.string "UNDERGROUND WAREHOUSE?\n"
 	.string "What do you want to go there for?\p"
 	.string "There's nothing down there.$"
 

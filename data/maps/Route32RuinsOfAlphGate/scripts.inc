@@ -1,12 +1,19 @@
+@ Project Ditto: Crystal's two lines ran into one sentence ("Tourist Site Try the").
+Route32RuinsOfAlphGate_OfficerScript::
+	msgbox Route32RuinsOfAlphGate_Text_LookAndTouch, MSGBOX_NPC
+	end
+
+@ Project Ditto: NEW LINE for Sasha's review
+Route32RuinsOfAlphGate_Text_LookAndTouch:
+	.string "The RUINS OF ALPH are a look-and-touch\n"
+	.string "tourist site.\p"
+	.string "Try the sliding stone panels!$"
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for Route32RuinsOfAlphGate, translated by tools/ditto/import_crystal_events.py.
 
 Route32RuinsOfAlphGate_MapScripts::
 	.byte 0
-
-Route32RuinsOfAlphGate_OfficerScript::
-	msgbox Route32RuinsOfAlphGate_OfficerText, MSGBOX_NPC
-	end
 
 Route32RuinsOfAlphGate_PokefanMScript::
 	msgbox Route32RuinsOfAlphGate_PokefanMText, MSGBOX_NPC
@@ -15,11 +22,6 @@ Route32RuinsOfAlphGate_PokefanMScript::
 Route32RuinsOfAlphGate_YoungsterScript::
 	msgbox Route32RuinsOfAlphGate_YoungsterText, MSGBOX_NPC
 	end
-
-Route32RuinsOfAlphGate_OfficerText:
-	.string "RUINS OF ALPH A Look-and-Touch\n"
-	.string "Tourist Site Try the sliding stone\l"
-	.string "panels!$"
 
 Route32RuinsOfAlphGate_PokefanMText:
 	.string "You're studying the RUINS?\p"

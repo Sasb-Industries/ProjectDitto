@@ -24,16 +24,16 @@ DarkCaveBlackthornEntrance_NoRoom::
 
 DarkCaveBlackthornEntrance_Text_Meet:
 	.string "Whoa! You startled me there!\p"
-	.string "I had my BLACK-GLASSES on, so I didn't\n"
+	.string "I had my BLACKGLASSES on, so I didn't\n"
 	.string "notice you at all.\p"
 	.string "What am I doing here?\p"
 	.string "Hey, don't you worry about it.\p"
-	.string "I'll give you a pair of BLACK-GLASSES,\n"
+	.string "I'll give you a pair of BLACKGLASSES,\n"
 	.string "so forget you saw me, OK?$"
 
 DarkCaveBlackthornEntrance_Text_Info:
 	.string "BLACKGLASSES ups the power of\n"
-	.string "darktype moves.$"
+	.string "dark-type moves.$"
 
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for DarkCaveBlackthornEntrance, translated by tools/ditto/import_crystal_events.py.
@@ -42,6 +42,6 @@ DarkCaveBlackthornEntrance_MapScripts::
 	.byte 0
 
 DarkCaveBlackthornEntrance_Revive::
-	finditem ITEM_REVIVE
+	finditem ITEM_MAX_REVIVE
 	end
 @ END ditto:import_crystal_events

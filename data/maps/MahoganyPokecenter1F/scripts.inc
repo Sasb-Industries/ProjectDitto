@@ -1,3 +1,29 @@
+@ Project Ditto: stale once the Mahogany base is cleared
+MahoganyPokecenter1F_PokefanMScript::
+	lock
+	faceplayer
+	goto_if_set FLAG_JOHTO_STORY_ROCKET_BASE_CLEARED, MahoganyPokecenter1F_PokefanMScript_Cleared
+	msgbox MahoganyPokecenter1F_PokefanMText, MSGBOX_DEFAULT
+	release
+	end
+
+MahoganyPokecenter1F_PokefanMScript_Cleared::
+	msgbox MahoganyPokecenter1F_PokefanMText_Cleared, MSGBOX_DEFAULT
+	release
+	end
+
+MahoganyPokecenter1F_PokefanMText:
+	.string "What's this? TEAM ROCKET has come\n"
+	.string "back?\p"
+	.string "I saw some men in black at LAKE OF\n"
+	.string "RAGE…$"
+
+@ Project Ditto: NEW LINE for Sasha's review
+MahoganyPokecenter1F_PokefanMText_Cleared:
+	.string "So TEAM ROCKET had a hideout right\n"
+	.string "under this town?\p"
+	.string "And I never noticed a thing!$"
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for MahoganyPokecenter1F, translated by tools/ditto/import_crystal_events.py.
 
@@ -17,10 +43,6 @@ MahoganyPokecenter1F_NurseScript::
 	release
 	end
 
-MahoganyPokecenter1F_PokefanMScript::
-	msgbox MahoganyPokecenter1F_PokefanMText, MSGBOX_NPC
-	end
-
 MahoganyPokecenter1F_YoungsterScript::
 	msgbox MahoganyPokecenter1F_YoungsterText, MSGBOX_NPC
 	end
@@ -28,12 +50,6 @@ MahoganyPokecenter1F_YoungsterScript::
 MahoganyPokecenter1F_CooltrainerFScript::
 	msgbox MahoganyPokecenter1F_CooltrainerFText, MSGBOX_NPC
 	end
-
-MahoganyPokecenter1F_PokefanMText:
-	.string "What's this? TEAM ROCKET has come\n"
-	.string "back?\p"
-	.string "I saw some men in black at LAKE OF\n"
-	.string "RAGE…$"
 
 MahoganyPokecenter1F_YoungsterText:
 	.string "I stop my POKéMON from evolving too\n"

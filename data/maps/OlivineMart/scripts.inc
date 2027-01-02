@@ -23,6 +23,12 @@ OlivineMart_DittoItems:
 	.2byte ITEM_TM23
 	pokemartlistend
 
+@ Project Ditto: NEW LINE for Sasha's review
+OlivineMart_CooltrainerFText:
+	.string "Surfing over to CIANWOOD? Buy some\n"
+	.string "ULTRA REPELS first.\p"
+	.string "The TENTACOOL never end out there.$"
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for OlivineMart, translated by tools/ditto/import_crystal_events.py.
 
@@ -36,10 +42,6 @@ OlivineMart_CooltrainerFScript::
 OlivineMart_LassScript::
 	msgbox OlivineMart_LassText, MSGBOX_NPC
 	end
-
-OlivineMart_CooltrainerFText:
-	.string "Do your POKéMON already know the move\n"
-	.string "for carrying people on water?$"
 
 OlivineMart_LassText:
 	.string "My BUTTERFREE came from my boyfriend\n"

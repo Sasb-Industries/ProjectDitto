@@ -185,8 +185,8 @@ Route23_EventScript_MissingTrigger::
 	msgbox Route23_Text_OnlyPassWithBadgeDontHaveYet
 	playse SE_BOO
 	closemessage
-	applymovement LOCALID_PLAYER, Route23_Movement_WalkDown
 	applymovement VAR_0x8009, Common_Movement_WalkInPlaceFasterDown
+	applymovement LOCALID_PLAYER, Route23_Movement_WalkDown
 	waitmovement 0
 	releaseall
 	end

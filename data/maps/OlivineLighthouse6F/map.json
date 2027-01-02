@@ -15,7 +15,7 @@
   "connections": null,
   "object_events": [
     {
-      "graphics_id": "OBJ_EVENT_GFX_GIRL_3",
+      "graphics_id": "OBJ_EVENT_GFX_JOHTO_JASMINE",
       "x": 8,
       "y": 8,
       "elevation": 3,
@@ -29,7 +29,7 @@
       "local_id": "LOCALID_OLIVINE_LIGHTHOUSE_JASMINE"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_ZIGZAGOON_1",
+      "graphics_id": "OBJ_EVENT_GFX_JOHTO_AMPHAROS",
       "x": 9,
       "y": 8,
       "elevation": 3,

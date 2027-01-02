@@ -100,8 +100,8 @@ AzaleaGym_Text_BugsyText_ResearchIncomplete:
 
 @ Project Ditto: NEW LINE for Sasha's review (Crystal also says CUT works outside battle; the player has Cut already)
 AzaleaGym_Text_BugsyText_HiveBadgeSpeech:
-	.string "Do you know the benefits of\n"
-	.string "HIVE-BADGE?\p"
+	.string "Do you know the benefits of the\n"
+	.string "HIVEBADGE?\p"
 	.string "If you have it, POKéMON up to L77 will\n"
 	.string "obey you, even traded ones.\p"
 	.string "Here, I also want you to have this.$"
@@ -120,15 +120,15 @@ AzaleaGym_Text_BugsyText_BugMonsAreDeep:
 	.string "mysteries to be explored.\p"
 	.string "Study your favorites thoroughly.$"
 
+@ Project Ditto: NEW LINE for Sasha's review
 AzaleaGym_Text_AzaleaGymGuideText:
 	.string "Yo, challenger!\p"
 	.string "BUGSY's young, but his knowledge of bug\n"
 	.string "POKéMON is for real.\p"
-	.string "It's going to be tough without my\n"
-	.string "advice.\p"
-	.string "Let's see… Bug POKéMON don't like fire.\p"
-	.string "Flying-type moves are super-effective\n"
-	.string "too.$"
+	.string "I bet you know FIRE hurts every bug he\n"
+	.string "has. Well, so does he.\p"
+	.string "So he taught some of them ROCK SLIDE.\n"
+	.string "Mind your FIRE POKéMON!$"
 
 AzaleaGym_Text_AzaleaGymGuideWinText:
 	.string "Well done! That was a great clash of\n"
@@ -136,16 +136,29 @@ AzaleaGym_Text_AzaleaGymGuideWinText:
 	.string "With people like you, the future of\n"
 	.string "POKéMON is bright!$"
 
+@ Hand-written only for the line after the battle.
+AzaleaGym_TrainerBugCatcherBenny::
+	trainerbattle_single TRAINER_JOHTO_BUG_CATCHER_BENNY, AzaleaGym_BugCatcherBennySeenText, AzaleaGym_BugCatcherBennyBeatenText
+	msgbox AzaleaGym_Text_BennyAfter, MSGBOX_AUTOCLOSE
+	end
+
+AzaleaGym_BugCatcherBennySeenText:
+	.string "Bug POKéMON evolve young. So they get\n"
+	.string "stronger that much faster.$"
+
+AzaleaGym_BugCatcherBennyBeatenText:
+	.string "Just evolving isn't enough!$"
+
+@ Project Ditto: NEW LINE for Sasha's review
+AzaleaGym_Text_BennyAfter:
+	.string "I've evolved every last one of mine.\n"
+	.string "What else does it take?$"
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for AzaleaGym, translated by tools/ditto/import_crystal_events.py.
 
 AzaleaGym_MapScripts::
 	.byte 0
-
-AzaleaGym_TrainerBugCatcherBenny::
-	trainerbattle_single TRAINER_JOHTO_BUG_CATCHER_BENNY, AzaleaGym_BugCatcherBennySeenText, AzaleaGym_BugCatcherBennyBeatenText
-	msgbox AzaleaGym_BugCatcherBennyAfterBattleText, MSGBOX_AUTOCLOSE
-	end
 
 AzaleaGym_TrainerBugCatcherAl::
 	trainerbattle_single TRAINER_JOHTO_BUG_CATCHER_AL, AzaleaGym_BugCatcherAlSeenText, AzaleaGym_BugCatcherAlBeatenText
@@ -166,17 +179,6 @@ AzaleaGym_TrainerTwinsAmyandmay2::
 	trainerbattle_single TRAINER_JOHTO_TWINS_AMYANDMAY2, AzaleaGym_TwinsAmyandmay2SeenText, AzaleaGym_TwinsAmyandmay2BeatenText
 	msgbox AzaleaGym_TwinsAmyandmay2AfterBattleText, MSGBOX_AUTOCLOSE
 	end
-
-AzaleaGym_BugCatcherBennySeenText:
-	.string "Bug POKéMON evolve young. So they get\n"
-	.string "stronger that much faster.$"
-
-AzaleaGym_BugCatcherBennyBeatenText:
-	.string "Just evolving isn't enough!$"
-
-AzaleaGym_BugCatcherBennyAfterBattleText:
-	.string "POKéMON become stronger if they\n"
-	.string "evolve. Really!$"
 
 AzaleaGym_BugCatcherAlSeenText:
 	.string "Bug POKéMON are cool and tough!\p"
@@ -221,6 +223,6 @@ AzaleaGym_TwinsAmyandmay2BeatenText:
 	.string "AMY & MAY: Oh, double goodness!$"
 
 AzaleaGym_TwinsAmyandmay2AfterBattleText:
-	.string "MAY: Our bug POKé MON lost! Oh, what a\n"
+	.string "MAY: Our bug POKéMON lost! Oh, what a\n"
 	.string "shame.$"
 @ END ditto:import_crystal_events

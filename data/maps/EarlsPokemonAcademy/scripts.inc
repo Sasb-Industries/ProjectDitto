@@ -62,27 +62,28 @@ EarlsPokemonAcademy_EventScript_NotebookDone::
 	releaseall
 	end
 
+@ Project Ditto: NEW LINE for Sasha's review (EARL teaches his class; the player only listens in)
 EarlsPokemonAcademy_EarlIntro:
 	.string "EARL, I am!\p"
 	.string "Wonderful are POKéMON, yes!\p"
-	.string "Teach you I will to be a better trainer!\p"
-	.string "What you want to know? Want to be a\n"
-	.string "winner is you?$"
+	.string "A visitor from far away! Honored my\n"
+	.string "academy is!\p"
+	.string "Of winning, my lesson today is. Hear\n"
+	.string "it, would you?$"
 
 EarlsPokemonAcademy_EarlWin:
-	.string "Good! Teach you, I will!\p"
-	.string "In battle, POKéMON top on list jump out\n"
-	.string "first!\p"
-	.string "Change order in list, make battle easy,\n"
-	.string "maybe!\p"
-	.string "More from me you want to hear?$"
+	.string "Good! My students, this I tell:\p"
+	.string "In battle, POKéMON top on list jump\n"
+	.string "out first!\p"
+	.string "Know it already you do, I see!\p"
+	.string "More, you want to hear?$"
 
 EarlsPokemonAcademy_EarlMore:
-	.string "So, want to know how to raise POKéMON\n"
-	.string "well?$"
+	.string "So, my lesson on raising POKéMON, hear\n"
+	.string "it would you?$"
 
 EarlsPokemonAcademy_EarlRaise:
-	.string "Fine! Teach you, I will!\p"
+	.string "Fine! My students, this I tell:\p"
 	.string "If POKéMON come out in battle even\n"
 	.string "briefly, some EXP. Points it gets.\p"
 	.string "At top of list put weak POKéMON.\p"
@@ -90,8 +91,8 @@ EarlsPokemonAcademy_EarlRaise:
 	.string "This way, weak POKéMON strong become!$"
 
 EarlsPokemonAcademy_EarlNoMore:
-	.string "Oh! Smart student you are! Nothing more\n"
-	.string "do I teach!\p"
+	.string "Oh! Much more than my students you\n"
+	.string "know! Nothing is there to teach.\p"
 	.string "Good to POKéMON you must be!$"
 
 EarlsPokemonAcademy_Kid1:

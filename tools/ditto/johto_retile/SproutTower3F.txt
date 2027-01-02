@@ -1,0 +1,4 @@
+# Sprout Tower 3F.
+set SproutTower
+primary Building
+rules tower

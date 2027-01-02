@@ -20,6 +20,7 @@
 #include "overworld.h"
 #include "palette.h"
 #include "random.h"
+#include "script.h"
 #include "sprite.h"
 #include "task.h"
 #include "trainer_see.h"
@@ -492,6 +493,18 @@ const u8 gInitialMovementTypeFacingDirections[] = {
 #define OBJ_EVENT_PAL_TAG_KANTO_NPC_GREEN_REFLECTION  0x114A
 // ditto:kanto_pal_tags end
 #define OBJ_EVENT_PAL_TAG_DITTO_JIRACHI           0x1150
+// ditto:johto_mons_tags begin (make_johto_pokemon_objects.py)
+#define OBJ_EVENT_PAL_TAG_JOHTO_MON_0 0x1151
+#define OBJ_EVENT_PAL_TAG_JOHTO_MON_1 0x1152
+#define OBJ_EVENT_PAL_TAG_JOHTO_MON_2 0x1153
+#define OBJ_EVENT_PAL_TAG_JOHTO_MON_RED 0x1154
+// ditto:johto_mons_tags end
+// ditto:johto_people_tags begin (make_johto_people_objects.py)
+#define OBJ_EVENT_PAL_TAG_JOHTO_SILVER 0x1160
+#define OBJ_EVENT_PAL_TAG_JOHTO_SILVER_REFLECTION 0x1161
+#define OBJ_EVENT_PAL_TAG_JOHTO_VIOLET 0x1162
+#define OBJ_EVENT_PAL_TAG_JOHTO_VIOLET_REFLECTION 0x1163
+// ditto:johto_people_tags end
 #define OBJ_EVENT_PAL_TAG_NONE                    0x11FF
 
 #include "data/object_events/object_event_graphics_info_pointers.h"
@@ -546,12 +559,24 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_KantoMeteorite,          OBJ_EVENT_PAL_TAG_KANTO_METEORITE},
     {gObjectEventPal_KantoSeagallop,          OBJ_EVENT_PAL_TAG_KANTO_SEAGALLOP},
     {gObjectEventPal_KantoSSAnne,             OBJ_EVENT_PAL_TAG_KANTO_SS_ANNE},
-    {gObjectEventPal_DittoJirachi,            OBJ_EVENT_PAL_TAG_DITTO_JIRACHI},
     {gObjectEventPal_KantoNpcWhiteReflection, OBJ_EVENT_PAL_TAG_KANTO_NPC_WHITE_REFLECTION},
     {gObjectEventPal_KantoNpcPinkReflection,  OBJ_EVENT_PAL_TAG_KANTO_NPC_PINK_REFLECTION},
     {gObjectEventPal_KantoNpcBlueReflection,  OBJ_EVENT_PAL_TAG_KANTO_NPC_BLUE_REFLECTION},
     {gObjectEventPal_KantoNpcGreenReflection, OBJ_EVENT_PAL_TAG_KANTO_NPC_GREEN_REFLECTION},
 // ditto:kanto_palettes end
+    {gObjectEventPal_DittoJirachi,            OBJ_EVENT_PAL_TAG_DITTO_JIRACHI},
+// ditto:johto_mons_palettes begin (make_johto_pokemon_objects.py)
+    {gObjectEventPal_JohtoMon0, OBJ_EVENT_PAL_TAG_JOHTO_MON_0},
+    {gObjectEventPal_JohtoMon1, OBJ_EVENT_PAL_TAG_JOHTO_MON_1},
+    {gObjectEventPal_JohtoMon2, OBJ_EVENT_PAL_TAG_JOHTO_MON_2},
+    {gObjectEventPal_JohtoMonRed, OBJ_EVENT_PAL_TAG_JOHTO_MON_RED},
+// ditto:johto_mons_palettes end
+// ditto:johto_people_palettes begin (make_johto_people_objects.py)
+    {gObjectEventPal_JohtoSilver, OBJ_EVENT_PAL_TAG_JOHTO_SILVER},
+    {gObjectEventPal_JohtoSilverReflection, OBJ_EVENT_PAL_TAG_JOHTO_SILVER_REFLECTION},
+    {gObjectEventPal_JohtoViolet, OBJ_EVENT_PAL_TAG_JOHTO_VIOLET},
+    {gObjectEventPal_JohtoVioletReflection, OBJ_EVENT_PAL_TAG_JOHTO_VIOLET_REFLECTION},
+// ditto:johto_people_palettes end
 #ifdef BUGFIX
     {NULL,                                  OBJ_EVENT_PAL_TAG_NONE},
 #else
@@ -694,6 +719,10 @@ static const u16 sNpcReflectionPaletteTags[][2] = {
     {OBJ_EVENT_PAL_TAG_KANTO_NPC_BLUE, OBJ_EVENT_PAL_TAG_KANTO_NPC_BLUE_REFLECTION},
     {OBJ_EVENT_PAL_TAG_KANTO_NPC_GREEN, OBJ_EVENT_PAL_TAG_KANTO_NPC_GREEN_REFLECTION},
 // ditto:kanto_reflection_tags end
+// ditto:johto_people_reflections begin (make_johto_people_objects.py)
+    {OBJ_EVENT_PAL_TAG_JOHTO_SILVER, OBJ_EVENT_PAL_TAG_JOHTO_SILVER_REFLECTION},
+    {OBJ_EVENT_PAL_TAG_JOHTO_VIOLET, OBJ_EVENT_PAL_TAG_JOHTO_VIOLET_REFLECTION},
+// ditto:johto_people_reflections end
     {OBJ_EVENT_PAL_TAG_NONE, OBJ_EVENT_PAL_TAG_NONE},
 };
 
@@ -2392,8 +2421,57 @@ static void UNUSED IncrementObjectEventCoords(struct ObjectEvent *objectEvent, s
     objectEvent->currentCoords.y += y;
 }
 
+#ifdef DITTO_TEST_HOOKS
+// Project Ditto: every scripted step (applymovement) that ends somewhere a person could not stand: in a wall, on
+// water or on top of somebody else. The test runner prints them (lib.lua); a player's build has none of this.
+EWRAM_DATA struct DittoBadStep gDittoBadSteps[DITTO_BAD_STEPS] = {0};
+EWRAM_DATA u16 gDittoBadStepCount = 0;
+
+static void DittoCheckScriptedStep(struct ObjectEvent *objectEvent, s16 x, s16 y)
+{
+    u32 i, kind = 0;
+    u32 behavior = MapGridGetMetatileBehaviorAt(x, y);
+    struct DittoBadStep *step;
+
+    if (!objectEvent->heldMovementActive || !ArePlayerFieldControlsLocked() || objectEvent->invisible)
+        return;
+    if (x == objectEvent->currentCoords.x && y == objectEvent->currentCoords.y)
+        return;
+    if (MapGridGetCollisionAt(x, y) != 0 && !MetatileBehavior_IsDoor(behavior) && !MetatileBehavior_IsNonAnimDoor(behavior))
+        kind = 1;
+    else if (MetatileBehavior_IsSurfableWaterOrUnderwater(behavior)
+          && !MetatileBehavior_IsSurfableWaterOrUnderwater(MapGridGetMetatileBehaviorAt(objectEvent->currentCoords.x, objectEvent->currentCoords.y))
+          // the jump onto the surf blob is the field move itself
+          && (objectEvent->movementActionId < MOVEMENT_ACTION_JUMP_SPECIAL_DOWN
+           || objectEvent->movementActionId > MOVEMENT_ACTION_JUMP_SPECIAL_RIGHT))
+        kind = 2;
+    else
+    {
+        for (i = 0; i < OBJECT_EVENTS_COUNT; i++)
+        {
+            if (gObjectEvents[i].active && &gObjectEvents[i] != objectEvent && !gObjectEvents[i].invisible
+             && gObjectEvents[i].currentCoords.x == x && gObjectEvents[i].currentCoords.y == y)
+                kind = 3;
+        }
+    }
+    if (kind == 0)
+        return;
+    step = &gDittoBadSteps[gDittoBadStepCount % DITTO_BAD_STEPS];
+    step->kind = kind;
+    step->localId = objectEvent->localId;
+    step->mapNum = gSaveBlock1Ptr->location.mapNum;
+    step->mapGroup = gSaveBlock1Ptr->location.mapGroup;
+    step->x = x - MAP_OFFSET;
+    step->y = y - MAP_OFFSET;
+    gDittoBadStepCount++;
+}
+#endif
+
 void ShiftObjectEventCoords(struct ObjectEvent *objectEvent, s16 x, s16 y)
 {
+#ifdef DITTO_TEST_HOOKS
+    DittoCheckScriptedStep(objectEvent, x, y);
+#endif
     objectEvent->previousCoords.x = objectEvent->currentCoords.x;
     objectEvent->previousCoords.y = objectEvent->currentCoords.y;
     objectEvent->currentCoords.x = x;

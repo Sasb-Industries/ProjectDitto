@@ -13,7 +13,7 @@ RuinsOfAlphOmanyteItemRoom_MysticWater::
 	end
 
 RuinsOfAlphOmanyteItemRoom_Stardust::
-	finditem ITEM_STARDUST
+	finditem ITEM_BIG_PEARL
 	end
 
 RuinsOfAlphOmanyteItemRoom_StarPiece::
@@ -25,5 +25,5 @@ RuinsOfAlphOmanyteItemRoom_AncientReplica::
 	end
 
 RuinsOfAlphOmanyteItemRoom_AncientReplicaText:
-	.string "It's a replica of an ancient POKé MON.$"
+	.string "It's a replica of an ancient POKéMON.$"
 @ END ditto:import_crystal_events

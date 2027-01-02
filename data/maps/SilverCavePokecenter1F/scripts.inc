@@ -22,7 +22,7 @@ SilverCavePokecenter1F_GrannyScript::
 	end
 
 SilverCavePokecenter1F_GrannyText:
-	.string "Trainers who seek power climb MT.\p"
+	.string "Trainers who seek power climb MT.\n"
 	.string "SILVER despite its many dangers…\p"
 	.string "With their trusted POKéMON, they must\n"
 	.string "feel they can go anywhere…$"

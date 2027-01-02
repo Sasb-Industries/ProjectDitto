@@ -62,19 +62,20 @@ VioletKylesHouse_Text_KyleComplete:
 VioletKylesHouse_Text_KyleAfter:
 	.string "Hi, how's my old {STR_VAR_2} doing?$"
 
+@ Project Ditto: NEW LINE for Sasha's review (Crystal explains obedience)
+VioletKylesHouse_PokefanMScript::
+	msgbox VioletKylesHouse_Text_MyBoy, MSGBOX_NPC
+	end
+
+@ Project Ditto: NEW LINE for Sasha's review (no trading lesson)
+VioletKylesHouse_Text_MyBoy:
+	.string "My boy would swap his own shoes for a\n"
+	.string "POKéMON if anybody asked.\p"
+	.string "So watch your feet while he's around!$"
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for VioletKylesHouse, translated by tools/ditto/import_crystal_events.py.
 
 VioletKylesHouse_MapScripts::
 	.byte 0
-
-VioletKylesHouse_PokefanMScript::
-	msgbox VioletKylesHouse_PokefanMText, MSGBOX_NPC
-	end
-
-VioletKylesHouse_PokefanMText:
-	.string "A POKéMON you get in a trade grows\n"
-	.string "quickly.\p"
-	.string "But if you don't have the right GYM\n"
-	.string "BADGE, they may disobey you.$"
 @ END ditto:import_crystal_events

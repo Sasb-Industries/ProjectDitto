@@ -1,0 +1,106 @@
+{
+"backwall:wp": [
+0,
+0
+],
+"backwall:": [
+1,
+0
+],
+"backwall:p": [
+2,
+0
+],
+"statuetop:bird:W": [
+3,
+0
+],
+"backwall:ep": [
+4,
+0
+],
+"rail:NS": [
+5,
+0
+],
+"floor:TL": [
+6,
+0
+],
+"floor:T": [
+7,
+0
+],
+"statuebase:bird": [
+8,
+0
+],
+"floor:L": [
+9,
+0
+],
+"floor:": [
+10,
+0
+],
+"floor:k": [
+11,
+0
+],
+"rail:E": [
+12,
+0
+],
+"rail:W": [
+13,
+0
+],
+"floor:j": [
+14,
+0
+],
+"rail:NES": [
+15,
+0
+],
+"rail:EW": [
+0,
+1
+],
+"rail:NSW": [
+1,
+1
+],
+"boulder:T": [
+2,
+1
+],
+"gymstatue:0T": [
+3,
+1
+],
+"gymstatue:1": [
+4,
+1
+],
+"rail:NE": [
+5,
+1
+],
+"rail:NW": [
+6,
+1
+],
+"mat:0": [
+7,
+1
+],
+"mat:1": [
+8,
+1
+],
+"void": [
+9,
+1
+]
+}

@@ -9,6 +9,36 @@ Route43_OnTransition::
 	setvar VAR_JOHTO_A6_ROUTE43_TOLL, 0
 	end
 
+@ Project Ditto: grammar ("a ULTRA BALL" in Crystal).
+Route43_TrainerFisherMarvin::
+	trainerbattle_single TRAINER_JOHTO_FISHER_MARVIN, Route43_FisherMarvinSeenText, Route43_FisherMarvinBeatenText
+	msgbox Route43_FisherMarvinAfterBattleText, MSGBOX_AUTOCLOSE
+	end
+
+Route43_FisherMarvinSeenText:
+	.string "I'm in a slump.\p"
+	.string "Maybe it's the gear I'm using.\p"
+	.string "Let's battle for a change of pace!$"
+
+Route43_FisherMarvinBeatenText:
+	.string "I lost, but I feel better anyway.$"
+
+Route43_FisherMarvinAfterBattleText:
+	.string "KURT's LURE BALL is the best for\n"
+	.string "catching hooked POKéMON.\p"
+	.string "It's much more effective than an ULTRA\n"
+	.string "BALL.$"
+
+Route43_TrainerTips::
+	msgbox Route43_TrainerTipsText, MSGBOX_SIGN
+	end
+
+@ Project Ditto: NEW LINE for Sasha's review (the night wild Pokémon instead of the type lesson)
+Route43_TrainerTipsText:
+	.string "TRAINER TIPS\p"
+	.string "NOCTOWL and VENOMOTH come out on\n"
+	.string "ROUTE 43 only at night.$"
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for Route43, translated by tools/ditto/import_crystal_events.py.
 @ Crystal map callback not ported: MAPCALLBACK_NEWMAP, Route43CheckIfRocketsScene
@@ -26,11 +56,6 @@ Route43_TrainerPokemaniacBrent::
 Route43_TrainerPokemaniacRon::
 	trainerbattle_single TRAINER_JOHTO_POKEMANIAC_RON, Route43_PokemaniacRonSeenText, Route43_PokemaniacRonBeatenText
 	msgbox Route43_PokemaniacRonAfterBattleText, MSGBOX_AUTOCLOSE
-	end
-
-Route43_TrainerFisherMarvin::
-	trainerbattle_single TRAINER_JOHTO_FISHER_MARVIN, Route43_FisherMarvinSeenText, Route43_FisherMarvinBeatenText
-	msgbox Route43_FisherMarvinAfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
 Route43_TrainerPicnickerTiffany::
@@ -74,10 +99,6 @@ Route43_Sign2::
 	msgbox Route43_Sign2Text, MSGBOX_SIGN
 	end
 
-Route43_TrainerTips::
-	msgbox Route43_TrainerTipsText, MSGBOX_SIGN
-	end
-
 Route43_PokemaniacBenSeenText:
 	.string "I love POKéMON!\p"
 	.string "That's why I started--and why I'll keep\n"
@@ -94,7 +115,7 @@ Route43_PokemaniacBrentSeenText:
 	.string "Hey! Do you have any rare POKéMON?$"
 
 Route43_PokemaniacBrentBeatenText:
-	.string "Oh, my poor POKé MON! Darlings!$"
+	.string "Oh, my poor POKéMON! Darlings!$"
 
 Route43_PokemaniacBrentAfterBattleText:
 	.string "I'd be happy just to own a single rare\n"
@@ -104,7 +125,7 @@ Route43_PokemaniacRonSeenText:
 	.string "Would you get this?\p"
 	.string "Some SILVER guy made fun of my\n"
 	.string "POKéMON!\p"
-	.string "Darn it! My POKé MON's great!$"
+	.string "Darn it! My POKéMON's great!$"
 
 Route43_PokemaniacRonBeatenText:
 	.string "My NIDOKING did pretty right on!$"
@@ -114,20 +135,6 @@ Route43_PokemaniacRonAfterBattleText:
 	.string "types of POKéMON.\p"
 	.string "POKéMON isn't just about having the\n"
 	.string "most powerful one.$"
-
-Route43_FisherMarvinSeenText:
-	.string "I'm in a slump.\p"
-	.string "Maybe it's the gear I'm using.\p"
-	.string "Let's battle for a change of pace!$"
-
-Route43_FisherMarvinBeatenText:
-	.string "I lost, but I feel better anyway.$"
-
-Route43_FisherMarvinAfterBattleText:
-	.string "KURT's LURE BALL is the best for\n"
-	.string "catching hooked POKéMON.\p"
-	.string "It's much more effective than a ULTRA\n"
-	.string "BALL.$"
 
 Route43_PicnickerTiffanySeenText:
 	.string "Are you going to LAKE OF RAGE too?\p"
@@ -152,16 +159,10 @@ Route43_CamperSpencerAfterBattleText:
 	.string "We were planning to camp there.$"
 
 Route43_Sign1Text:
-	.string "ROUTE 43 LAKE OF RAGE - MAHOGANY TOWN$"
+	.string "ROUTE 43\n"
+	.string "LAKE OF RAGE - MAHOGANY TOWN$"
 
 Route43_Sign2Text:
-	.string "ROUTE 43 LAKE OF RAGE - MAHOGANY TOWN$"
-
-Route43_TrainerTipsText:
-	.string "TRAINER TIPS All POKéMON have pros and\n"
-	.string "cons depending on their types.\p"
-	.string "If their types differ, a higher- level\n"
-	.string "POKéMON may lose in battle.\p"
-	.string "Learn which types are strong and weak\n"
-	.string "against your POKéMON's type.$"
+	.string "ROUTE 43\n"
+	.string "LAKE OF RAGE - MAHOGANY TOWN$"
 @ END ditto:import_crystal_events

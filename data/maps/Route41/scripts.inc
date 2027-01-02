@@ -1,3 +1,14 @@
+@ Project Ditto: NEW LINE for Sasha's review (there is no STARYU on Route 41)
+Route41_SwimmerfWendySeenText:
+	.string "CHINCHOU blink just under the\n"
+	.string "water's surface.$"
+
+@ Project Ditto: NEW LINE for Sasha's review (there is no STARYU on Route 41)
+Route41_SwimmerfWendyAfterBattleText:
+	.string "Their lights all flash at the same\n"
+	.string "time.\p"
+	.string "It's so beautiful, it's scary.$"
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for Route41, translated by tools/ditto/import_crystal_events.py.
 
@@ -124,7 +135,7 @@ Route41_SwimmerfKayleeBeatenText:
 	.string "Is that how you do it?$"
 
 Route41_SwimmerfKayleeAfterBattleText:
-	.string "There's supposed to be a big POKé MON\n"
+	.string "There's supposed to be a big POKéMON\n"
 	.string "deep beneath WHIRL ISLANDS.\p"
 	.string "I wonder what it could be?$"
 
@@ -163,15 +174,6 @@ Route41_SwimmerfKaraAfterBattleText:
 	.string "I heard roars from deep inside the\n"
 	.string "ISLANDS.$"
 
-Route41_SwimmerfWendySeenText:
-	.string "At night, STARYU gather near the\n"
-	.string "water's surface.$"
-
 Route41_SwimmerfWendyBeatenText:
 	.string "Oh, dear…$"
-
-Route41_SwimmerfWendyAfterBattleText:
-	.string "The clusters of STARYU light up at the\n"
-	.string "same time.\p"
-	.string "It's so beautiful, it's scary.$"
 @ END ditto:import_crystal_events

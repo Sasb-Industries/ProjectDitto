@@ -44,14 +44,20 @@ ElmsLab_EventScript_ElmAccepted::
 	msgbox ElmsLab_Text_ResearchAmbitions, MSGBOX_DEFAULT
 	playse SE_PC_LOGIN
 	waitse
+	delay 30
+	applymovement LOCALID_ELMS_LAB_ELM, Common_Movement_ExclamationMark
+	waitmovement 0
 	applymovement LOCALID_ELMS_LAB_ELM, Common_Movement_FaceDown
 	waitmovement 0
 	msgbox ElmsLab_Text_GotAnEmail, MSGBOX_DEFAULT
 	applymovement LOCALID_ELMS_LAB_ELM, Common_Movement_FaceRight
 	waitmovement 0
 	msgbox ElmsLab_Text_Mission, MSGBOX_DEFAULT
-	applymovement LOCALID_ELMS_LAB_ELM, ElmsLab_Movement_ElmBackToDesk
+	applymovement LOCALID_ELMS_LAB_ELM, ElmsLab_Movement_ElmStepBack
+	waitmovement 0
 	applymovement LOCALID_PLAYER, Common_Movement_FaceUp
+	waitmovement 0
+	applymovement LOCALID_ELMS_LAB_ELM, ElmsLab_Movement_ElmBackToDesk
 	waitmovement 0
 	applymovement LOCALID_PLAYER, Common_Movement_FaceRight
 	waitmovement 0
@@ -84,8 +90,8 @@ ElmsLab_CyndaquilPokeBallScript::
 	setvar VAR_0x8005, SPECIES_QUILAVA
 	applymovement LOCALID_ELMS_LAB_ELM, Common_Movement_FaceDown
 	waitmovement 0
-	showmonpic SPECIES_CYNDAQUIL, 10, 3
-	playmoncry SPECIES_CYNDAQUIL, CRY_MODE_NORMAL
+	showmonpic SPECIES_QUILAVA, 10, 3
+	playmoncry SPECIES_QUILAVA, CRY_MODE_NORMAL
 	waitmoncry
 	msgbox ElmsLab_Text_TakeCyndaquil, MSGBOX_YESNO
 	hidemonpic
@@ -101,8 +107,8 @@ ElmsLab_TotodilePokeBallScript::
 	setvar VAR_0x8005, SPECIES_CROCONAW
 	applymovement LOCALID_ELMS_LAB_ELM, Common_Movement_FaceDown
 	waitmovement 0
-	showmonpic SPECIES_TOTODILE, 10, 3
-	playmoncry SPECIES_TOTODILE, CRY_MODE_NORMAL
+	showmonpic SPECIES_CROCONAW, 10, 3
+	playmoncry SPECIES_CROCONAW, CRY_MODE_NORMAL
 	waitmoncry
 	msgbox ElmsLab_Text_TakeTotodile, MSGBOX_YESNO
 	hidemonpic
@@ -118,8 +124,8 @@ ElmsLab_ChikoritaPokeBallScript::
 	setvar VAR_0x8005, SPECIES_BAYLEEF
 	applymovement LOCALID_ELMS_LAB_ELM, Common_Movement_FaceDown
 	waitmovement 0
-	showmonpic SPECIES_CHIKORITA, 10, 3
-	playmoncry SPECIES_CHIKORITA, CRY_MODE_NORMAL
+	showmonpic SPECIES_BAYLEEF, 10, 3
+	playmoncry SPECIES_BAYLEEF, CRY_MODE_NORMAL
 	waitmoncry
 	msgbox ElmsLab_Text_TakeChikorita, MSGBOX_YESNO
 	hidemonpic
@@ -146,7 +152,7 @@ ElmsLab_EventScript_TakeStarter::
 	message ElmsLab_Text_ReceivedStarter
 	waitmessage
 	waitfanfare
-	givemon VAR_0x8005, 40, ITEM_ORAN_BERRY
+	givemon VAR_0x8005, 40, ITEM_SITRUS_BERRY
 	goto_if_ne VAR_RESULT, MON_GIVEN_TO_PARTY, ElmsLab_EventScript_StarterSentToPC
 	goto ElmsLab_EventScript_StarterTaken
 	end
@@ -161,7 +167,8 @@ ElmsLab_EventScript_StarterTaken::
 	setflag FLAG_JOHTO_STORY_GOT_STARTER
 	@ Crystal's EVENT_GOT_A_POKEMON_FROM_ELM; the rival waits in Cherrygrove from now on
 	setvar VAR_JOHTO_A1_PROGRESS, 2
-	call_if_eq VAR_0x8004, SPECIES_CYNDAQUIL, ElmsLab_EventScript_StepAfterCyndaquil
+	@ Crystal moves nobody if CYNDAQUIL was taken from the west, at (5, 3): the player is already there
+	call_if_eq VAR_0x8004, SPECIES_CYNDAQUIL, ElmsLab_EventScript_MaybeStepAfterCyndaquil
 	call_if_eq VAR_0x8004, SPECIES_TOTODILE, ElmsLab_EventScript_StepAfterTotodile
 	call_if_eq VAR_0x8004, SPECIES_CHIKORITA, ElmsLab_EventScript_StepAfterChikorita
 	applymovement LOCALID_PLAYER, Common_Movement_FaceUp
@@ -176,6 +183,10 @@ ElmsLab_EventScript_StarterTaken::
 	msgbox ElmsLab_Text_Directions3, MSGBOX_DEFAULT
 	releaseall
 	end
+
+ElmsLab_EventScript_MaybeStepAfterCyndaquil::
+	call_if_ne VAR_FACING, DIR_EAST, ElmsLab_EventScript_StepAfterCyndaquil
+	return
 
 ElmsLab_EventScript_StepAfterCyndaquil::
 	applymovement LOCALID_PLAYER, ElmsLab_Movement_AfterCyndaquil
@@ -238,7 +249,7 @@ ElmsLab_EventScript_GiveThird::
 @ Project Ditto: NEW LINE for Sasha's review
 	msgbox ElmsLab_Text_ThirdStarterOffer, MSGBOX_DEFAULT
 	bufferspeciesname STR_VAR_1, VAR_0x8005
-	givemon VAR_0x8005, 40, ITEM_ORAN_BERRY
+	givemon VAR_0x8005, 40, ITEM_SITRUS_BERRY
 	goto_if_eq VAR_RESULT, MON_CANT_GIVE, ElmsLab_EventScript_ThirdNoRoom
 	setflag FLAG_JOHTO_A8_GOT_THIRD_STARTER
 	call_if_eq VAR_JOHTO_STARTER, SPECIES_CHIKORITA, ElmsLab_EventScript_TakeTotodileBall
@@ -292,11 +303,11 @@ ElmsLab_EventScript_ElmAfterTheft::
 	goto_if_eq VAR_RESULT, FALSE, ElmsLab_EventScript_NoEggYet
 	msgbox ElmsLab_Text_AfterTheft2, MSGBOX_DEFAULT
 	removeitem ITEM_MYSTERY_EGG
-	applymovement LOCALID_ELMS_LAB_ELM, ElmsLab_Movement_ElmJumpBack
-	waitmovement 0
+	call_if_eq VAR_FACING, DIR_EAST, ElmsLab_EventScript_ElmStartsRight
+	call_if_ne VAR_FACING, DIR_EAST, ElmsLab_EventScript_ElmStartsUp
 	msgbox ElmsLab_Text_AfterTheft3, MSGBOX_DEFAULT
-	applymovement LOCALID_ELMS_LAB_ELM, ElmsLab_Movement_ElmJumpForward
-	waitmovement 0
+	call_if_eq VAR_FACING, DIR_EAST, ElmsLab_EventScript_ElmReturnsLeft
+	call_if_ne VAR_FACING, DIR_EAST, ElmsLab_EventScript_ElmReturnsDown
 	msgbox ElmsLab_Text_AfterTheft4, MSGBOX_DEFAULT
 @ Project Ditto: NEW LINE for Sasha's review (Crystal's POKeDEX line reworded: the player already owns one)
 	msgbox ElmsLab_Text_AfterTheft5, MSGBOX_DEFAULT
@@ -309,6 +320,26 @@ ElmsLab_EventScript_ElmAfterTheft::
 	setvar VAR_JOHTO_A1_PROGRESS, 6
 	release
 	end
+
+ElmsLab_EventScript_ElmStartsRight::
+	applymovement LOCALID_ELMS_LAB_ELM, ElmsLab_Movement_ElmStartRight
+	waitmovement 0
+	return
+
+ElmsLab_EventScript_ElmStartsUp::
+	applymovement LOCALID_ELMS_LAB_ELM, ElmsLab_Movement_ElmStartUp
+	waitmovement 0
+	return
+
+ElmsLab_EventScript_ElmReturnsLeft::
+	applymovement LOCALID_ELMS_LAB_ELM, ElmsLab_Movement_ElmReturnLeft
+	waitmovement 0
+	return
+
+ElmsLab_EventScript_ElmReturnsDown::
+	applymovement LOCALID_ELMS_LAB_ELM, ElmsLab_Movement_ElmReturnDown
+	waitmovement 0
+	return
 
 ElmsLab_EventScript_NoEggYet::
 	release
@@ -358,7 +389,7 @@ ElmsLab_EventScript_AideAfterTheft::
 	release
 	end
 
-@ Leaving after the starter: the aide hurries over with a POTION (Crystal: AideScript_WalkPotion1/2).
+@ Leaving after the starter: the aide hurries over with two FULL RESTOREs (Crystal gives a POTION).
 ElmsLab_EventScript_AidePotionLeft::
 	lockall
 	setvar VAR_0x8004, 0
@@ -378,7 +409,7 @@ ElmsLab_EventScript_AideGivesPotion::
 	applymovement LOCALID_PLAYER, Common_Movement_FaceDown
 	waitmovement 0
 	msgbox ElmsLab_Text_AideGivePotion, MSGBOX_DEFAULT
-	giveitem ITEM_POTION
+	giveitem ITEM_FULL_RESTORE, 2
 	goto_if_eq VAR_RESULT, FALSE, ElmsLab_EventScript_AideBagFull
 	msgbox ElmsLab_Text_AideAlwaysBusy, MSGBOX_DEFAULT
 	setvar VAR_JOHTO_A1_PROGRESS, 3
@@ -387,11 +418,15 @@ ElmsLab_EventScript_AideGivesPotion::
 	releaseall
 	end
 
+@ The aide goes back to work either way (Crystal); the trigger offers the gift again later.
 ElmsLab_EventScript_AideBagFull::
+	msgbox gText_TooBadBagIsFull, MSGBOX_DEFAULT
+	call_if_eq VAR_0x8004, 0, ElmsLab_EventScript_AideWalksBack1
+	call_if_eq VAR_0x8004, 1, ElmsLab_EventScript_AideWalksBack2
 	releaseall
 	end
 
-@ the balls, after the egg is in Elm's hands (Crystal: AideScript_WalkBalls1/2)
+@ ten ULTRA BALLs (Crystal: five POKe BALLs), after the egg is in Elm's hands (AideScript_WalkBalls1/2)
 ElmsLab_EventScript_AideBallsLeft::
 	lockall
 	applymovement LOCALID_ELMS_LAB_AIDE, ElmsLab_Movement_AideWalksRight1
@@ -411,7 +446,7 @@ ElmsLab_EventScript_AideGivesBalls::
 	applymovement LOCALID_PLAYER, Common_Movement_FaceDown
 	waitmovement 0
 	msgbox ElmsLab_Text_AideGiveBalls, MSGBOX_DEFAULT
-	giveitem ITEM_POKE_BALL, 5
+	giveitem ITEM_ULTRA_BALL, 10
 	goto_if_eq VAR_RESULT, FALSE, ElmsLab_EventScript_AideBagFull
 	msgbox ElmsLab_Text_AideExplainBalls, MSGBOX_DEFAULT
 	setvar VAR_JOHTO_A1_PROGRESS, 7
@@ -459,6 +494,7 @@ ElmsLab_CopScript::
 	msgbox ElmsLab_Text_Officer2, MSGBOX_DEFAULT
 	applymovement LOCALID_ELMS_LAB_COP, ElmsLab_Movement_OfficerLeaves
 	waitmovement 0
+	playse SE_EXIT
 	removeobject LOCALID_ELMS_LAB_COP
 	setflag FLAG_JOHTO_HIDE_COP_IN_ELMS_LAB
 	setvar VAR_JOHTO_A1_PROGRESS, 5
@@ -483,7 +519,9 @@ ElmsLab_EventScript_HealingMachineNo::
 
 ElmsLab_Window::
 	lockall
+	goto_if_set FLAG_JOHTO_VISITED_VIOLET_CITY, ElmsLab_EventScript_WindowNormal
 	goto_if_ge VAR_JOHTO_A1_PROGRESS, 4, ElmsLab_EventScript_WindowBreakIn
+ElmsLab_EventScript_WindowNormal::
 	msgbox ElmsLab_Text_Window1, MSGBOX_DEFAULT
 	releaseall
 	end
@@ -505,23 +543,38 @@ ElmsLab_Movement_WalkUpToElm:
 	face_left
 	step_end
 
-ElmsLab_Movement_ElmBackToDesk:
+ElmsLab_Movement_ElmStepBack:
 	walk_up
+	step_end
+
+ElmsLab_Movement_ElmBackToDesk:
 	walk_right
 	walk_right
 	walk_up
 	face_down
 	step_end
 
-ElmsLab_Movement_ElmJumpBack:
+ElmsLab_Movement_ElmStartUp:
 	lock_facing_direction
-	jump_2_up
+	walk_fast_up
 	unlock_facing_direction
 	step_end
 
-ElmsLab_Movement_ElmJumpForward:
+ElmsLab_Movement_ElmReturnDown:
 	lock_facing_direction
-	jump_2_down
+	walk_fast_down
+	unlock_facing_direction
+	step_end
+
+ElmsLab_Movement_ElmStartRight:
+	lock_facing_direction
+	walk_fast_right
+	unlock_facing_direction
+	step_end
+
+ElmsLab_Movement_ElmReturnLeft:
+	lock_facing_direction
+	walk_fast_left
 	unlock_facing_direction
 	step_end
 
@@ -540,6 +593,9 @@ ElmsLab_Movement_CopWalkUp:
 	step_end
 
 ElmsLab_Movement_OfficerLeaves:
+	walk_down
+	walk_down
+	walk_down
 	walk_down
 	walk_down
 	walk_down
@@ -632,10 +688,9 @@ ElmsLab_Text_OfficerName:
 @ Project Ditto: story thread
 ElmsLab_Text_AfterTheft5:
 	.string "ELM: What?!?\p"
-	.string "PROF.OAK was there, and he praised\n"
-	.string "you?\p"
-	.string "{PLAYER}, is that true? Th-that's\n"
-	.string "incredible!\p"
+	.string "PROF.OAK came all this way to see you?\p"
+	.string "{PLAYER}, you must have really made an\n"
+	.string "impression on him!\p"
 	.string "He is superb at seeing the potential of\n"
 	.string "people as trainers.\p"
 	.string "All those BADGES already…\p"
@@ -684,24 +739,32 @@ ElmsLab_Text_Mission:
 	.string "I know!\p"
 	.string "{PLAYER}, can you go in our place?$"
 
+@ Project Ditto: NEW LINE for Sasha's review
 ElmsLab_Text_LetYourMonBattle:
-	.string "If a wild POKéMON appears, let your\n"
-	.string "POKéMON battle it!$"
+	.string "ELM: Go ahead, choose one of the BALLS.\p"
+	.string "Any of them would be glad to travel\n"
+	.string "with you.$"
 
 ElmsLab_Text_WhereGoing:
 	.string "ELM: Wait! Where are you going?$"
 
+@ Project Ditto: NEW LINE for Sasha's review
 ElmsLab_Text_TakeCyndaquil:
-	.string "ELM: You'll take CYNDAQUIL, the fire\n"
-	.string "POKéMON?$"
+	.string "ELM: This CYNDAQUIL has grown into a\n"
+	.string "QUILAVA.\p"
+	.string "You'll take the fire POKéMON?$"
 
+@ Project Ditto: NEW LINE for Sasha's review
 ElmsLab_Text_TakeTotodile:
-	.string "ELM: Do you want TOTODILE, the water\n"
-	.string "POKéMON?$"
+	.string "ELM: This TOTODILE has grown into a\n"
+	.string "CROCONAW.\p"
+	.string "Do you want the water POKéMON?$"
 
+@ Project Ditto: NEW LINE for Sasha's review
 ElmsLab_Text_TakeChikorita:
-	.string "ELM: So, you like CHIKORITA, the grass\n"
-	.string "POKéMON?$"
+	.string "ELM: This CHIKORITA has grown into a\n"
+	.string "BAYLEEF.\p"
+	.string "So, you like the grass POKéMON?$"
 
 ElmsLab_Text_DidntChoose:
 	.string "ELM: Think it over carefully.\p"
@@ -710,9 +773,9 @@ ElmsLab_Text_DidntChoose:
 ElmsLab_Text_ChoseStarter:
 	.string "ELM: I think that's a great POKéMON too!$"
 
+@ Project Ditto: NEW LINE for Sasha's review
 ElmsLab_Text_Directions2:
-	.string "If your POKéMON is hurt, you should heal\n"
-	.string "it with this machine.\p"
+	.string "That's my healing machine over there.\p"
 	.string "Feel free to use it anytime.$"
 
 ElmsLab_Text_Directions3:
@@ -728,8 +791,11 @@ ElmsLab_Text_PokeBall:
 	.string "It contains a POKéMON caught by\n"
 	.string "PROF.ELM.$"
 
+@ Project Ditto: NEW LINE for Sasha's review
 ElmsLab_Text_Healing1:
-	.string "I wonder what this does?$"
+	.string "A machine for healing POKéMON.\p"
+	.string "I'd better ask PROF.ELM before using\n"
+	.string "it.$"
 
 ElmsLab_Text_Healing2:
 	.string "Would you like to heal your POKéMON?$"
@@ -752,8 +818,9 @@ ElmsLab_Text_AfterTheft4:
 
 @ Project Ditto: NEW LINE for Sasha's review
 ElmsLab_Text_StudyingEgg:
-	.string "ELM: Don't give up! Drop by again once\n"
-	.string "you've earned a GYM BADGE.$"
+	.string "ELM: Drop by again once you've earned\n"
+	.string "a GYM BADGE here.\p"
+	.string "I'll know more about that EGG by then.$"
 
 ElmsLab_Text_AideHasEgg:
 	.string "ELM: {PLAYER}? Didn't you meet my\n"
@@ -789,14 +856,12 @@ ElmsLab_Text_Everstone1:
 	.string "I want you to have this as a token of\n"
 	.string "our appreciation.$"
 
+@ Project Ditto: NEW LINE for Sasha's review
 ElmsLab_Text_Everstone2:
-	.string "That's an EVERSTONE.\p"
-	.string "Some species of POKéMON evolve when\n"
-	.string "they grow to certain levels.\p"
-	.string "A POKéMON holding the EVERSTONE won't\n"
-	.string "evolve.\p"
-	.string "Give it to a POKéMON you don't want to\n"
-	.string "evolve.$"
+	.string "That's an EVERSTONE. A POKéMON holding\n"
+	.string "it won't evolve.\p"
+	.string "And if a parent holds it at the DAY\n"
+	.string "CARE, the young take on its nature.$"
 
 ElmsLab_Text_CallYou:
 	.string "ELM: {PLAYER}, I'll call you if anything\n"
@@ -809,7 +874,7 @@ ElmsLab_Text_AideAfterTheft:
 	.string "person turns bad itself.$"
 
 ElmsLab_Text_AideGivePotion:
-	.string "{PLAYER}, I want you to have this for\n"
+	.string "{PLAYER}, I want you to have these for\n"
 	.string "your errand.$"
 
 ElmsLab_Text_AideAlwaysBusy:
@@ -831,11 +896,12 @@ ElmsLab_Text_AideGiveBalls:
 	.string "{PLAYER}!\p"
 	.string "Use these on your POKéDEX quest!$"
 
+@ Project Ditto: NEW LINE for Sasha's review (Crystal explains catching)
 ElmsLab_Text_AideExplainBalls:
-	.string "To add to your POKéDEX, you have to\n"
-	.string "catch POKéMON.\p"
-	.string "Throw POKé BALLS at wild POKéMON to get\n"
-	.string "them.$"
+	.string "Some of JOHTO's POKéMON only come out\n"
+	.string "at night.\p"
+	.string "Your POKéDEX won't be full unless you\n"
+	.string "go looking after dark.$"
 
 ElmsLab_Text_Officer1:
 	.string "I heard a POKéMON was stolen here…\p"
@@ -898,6 +964,47 @@ ElmsLab_EventScript_EverstoneNoRoom::
 	release
 	end
 
+ElmsLab_TravelTip1::
+	msgbox ElmsLab_Text_TravelTip1, MSGBOX_SIGN
+	end
+
+ElmsLab_TravelTip2::
+	msgbox ElmsLab_Text_TravelTip2, MSGBOX_SIGN
+	end
+
+ElmsLab_TravelTip3::
+	msgbox ElmsLab_Text_TravelTip3, MSGBOX_SIGN
+	end
+
+ElmsLab_TravelTip4::
+	msgbox ElmsLab_Text_TravelTip4, MSGBOX_SIGN
+	end
+
+@ Project Ditto: NEW LINE for Sasha's review (Crystal's four travel tips teach START, SAVE and buttons)
+ElmsLab_Text_TravelTip1:
+	.string "{PLAYER} opened a book.\p"
+	.string "Travel Tip 1:\p"
+	.string "A fruit tree that has been picked bears\n"
+	.string "again the next day.$"
+
+ElmsLab_Text_TravelTip2:
+	.string "{PLAYER} opened a book.\p"
+	.string "Travel Tip 2:\p"
+	.string "KURT of AZALEA TOWN can make special\n"
+	.string "BALLS out of APRICORNS.$"
+
+ElmsLab_Text_TravelTip3:
+	.string "{PLAYER} opened a book.\p"
+	.string "Travel Tip 3:\p"
+	.string "Some POKéMON only fall out of trees\n"
+	.string "when HEADBUTT shakes them.$"
+
+ElmsLab_Text_TravelTip4:
+	.string "{PLAYER} opened a book.\p"
+	.string "Travel Tip 4:\p"
+	.string "In JOHTO, morning, day and night each\n"
+	.string "bring out different POKéMON.$"
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for ElmsLab, translated by tools/ditto/import_crystal_events.py.
 @ Crystal scene script not ported (story state): ElmsLabMeetElmScene, SCENE_ELMSLAB_MEET_ELM
@@ -919,22 +1026,6 @@ ElmsLab_EventScript_EverstoneNoRoom::
 ElmsLab_Bookshelf::
 	goto DittoJohto_EventScript_DifficultBookshelf
 
-ElmsLab_TravelTip1::
-	msgbox ElmsLab_TravelTip1Text, MSGBOX_SIGN
-	end
-
-ElmsLab_TravelTip2::
-	msgbox ElmsLab_TravelTip2Text, MSGBOX_SIGN
-	end
-
-ElmsLab_TravelTip3::
-	msgbox ElmsLab_TravelTip3Text, MSGBOX_SIGN
-	end
-
-ElmsLab_TravelTip4::
-	msgbox ElmsLab_TravelTip4Text, MSGBOX_SIGN
-	end
-
 ElmsLab_Trashcan::
 	msgbox ElmsLab_TrashcanText, MSGBOX_SIGN
 	end
@@ -942,28 +1033,6 @@ ElmsLab_Trashcan::
 ElmsLab_PC::
 	msgbox ElmsLab_PCText, MSGBOX_SIGN
 	end
-
-ElmsLab_TravelTip1Text:
-	.string "{PLAYER} opened a book.\p"
-	.string "Travel Tip 1:\p"
-	.string "Press START to open the MENU.$"
-
-ElmsLab_TravelTip2Text:
-	.string "{PLAYER} opened a book.\p"
-	.string "Travel Tip 2:\p"
-	.string "Record your trip with SAVE!$"
-
-ElmsLab_TravelTip3Text:
-	.string "{PLAYER} opened a book.\p"
-	.string "Travel Tip 3:\p"
-	.string "Open your PACK and press SELECT to\n"
-	.string "move items.$"
-
-ElmsLab_TravelTip4Text:
-	.string "{PLAYER} opened a book.\p"
-	.string "Travel Tip 4:\p"
-	.string "Check your POKéMON moves. Press the A\n"
-	.string "Button to switch moves.$"
 
 ElmsLab_TrashcanText:
 	.string "The wrapper from the snack PROF.ELM\n"

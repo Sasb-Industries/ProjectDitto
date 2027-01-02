@@ -22,16 +22,16 @@ RuinsOfAlphAerodactylChamber_OnLoad::
 	end
 
 RuinsOfAlphAerodactylChamber_CloseFloor::
-	setmetatile 3, 3, 4, FALSE
-	setmetatile 4, 3, 6, FALSE
+	setmetatile 3, 3, METATILE_Johto_Ruins_FLOOR_L, FALSE
+	setmetatile 4, 3, METATILE_Johto_Ruins_FLOOR_R, FALSE
 	return
 
 RuinsOfAlphAerodactylChamber_CloseWall::
-	setmetatile 4, 0, 39, TRUE
+	setmetatile 4, 0, METATILE_Johto_Ruins_WALL_SHUT, TRUE
 	return
 
 RuinsOfAlphAerodactylChamber_OpenWall::
-	setmetatile 4, 0, 40, FALSE
+	setmetatile 4, 0, METATILE_Johto_Ruins_WALL_HOLE, FALSE
 	special DrawWholeMapView
 	return
 
@@ -50,6 +50,10 @@ RuinsOfAlphAerodactylChamber_WallOpens::
 	setvar VAR_0x8007, 3
 	special ShakeCamera
 	waitstate
+	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_ExclamationMark
+	waitmovement 0
+	delay 20
+	playse SE_M_ROCK_THROW
 	call RuinsOfAlphAerodactylChamber_OpenWall
 	releaseall
 	end
@@ -67,10 +71,12 @@ RuinsOfAlphAerodactylChamber_Puzzle::
 	setflag FLAG_JOHTO_A2_SOLVED_AERODACTYL_PUZZLE
 	call RuinsOfAlph_CheckAllPuzzles
 	setflag FLAG_JOHTO_HIDE_RUINS_OF_ALPH_INNER_CHAMBER_TOURISTS
+	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_ExclamationMark
+	waitmovement 0
 	delay 20
 	playse SE_M_ROCK_THROW
-	setmetatile 3, 3, 27, FALSE
-	setmetatile 4, 3, 27, FALSE
+	setmetatile 3, 3, METATILE_Johto_Ruins_PIT, FALSE
+	setmetatile 4, 3, METATILE_Johto_Ruins_PIT, FALSE
 	special DrawWholeMapView
 	setvar VAR_0x8004, 0
 	setvar VAR_0x8005, 2
@@ -138,6 +144,10 @@ RuinsOfAlphAerodactylChamber_FlashOpensWall::
 	setvar VAR_0x8007, 3
 	special ShakeCamera
 	waitstate
+	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_ExclamationMark
+	waitmovement 0
+	delay 20
+	playse SE_M_ROCK_THROW
 	call RuinsOfAlphAerodactylChamber_OpenWall
 	releaseall
 	end
@@ -157,9 +167,9 @@ RuinsOfAlphAerodactylChamber_DescriptionSign::
 	end
 
 RuinsOfAlphAerodactylChamber_AncientReplicaText:
-	.string "It's a replica of an ancient POKé MON.$"
+	.string "It's a replica of an ancient POKéMON.$"
 
 RuinsOfAlphAerodactylChamber_DescriptionText:
-	.string "This flying POKé MON attacked its prey\n"
+	.string "This flying POKéMON attacked its prey\n"
 	.string "with saw-like fangs.$"
 @ END ditto:import_crystal_events

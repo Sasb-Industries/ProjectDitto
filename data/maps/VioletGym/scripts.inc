@@ -98,37 +98,49 @@ VioletGym_FalknerBadgeSpeech:
 	.string "me.\p"
 	.string "Here--take this too.$"
 
+@ Project Ditto: NEW LINE for Sasha's review (MUD-SLAP is TM51 here; the TM lesson is dropped)
 VioletGym_FalknerTMSpeech:
-	.string "By using a TM, a POKéMON will instantly\n"
-	.string "learn a new move.\p"
-	.string "Think before you act--a TM can be used\n"
-	.string "only once.\p"
-	.string "TM31 contains MUD-SLAP.\p"
+	.string "TM51 contains MUD-SLAP.\p"
 	.string "It reduces the enemy's accuracy while\n"
 	.string "it causes damage.\p"
 	.string "In other words, it is both defensive and\n"
 	.string "offensive.$"
 
+@ Project Ditto: NEW LINE for Sasha's review
 VioletGym_FalknerFightDone:
-	.string "There are POKéMON GYMS in cities and\n"
-	.string "towns ahead.\p"
-	.string "You should test your skills at these\n"
-	.string "GYMS.\p"
+	.string "More POKéMON GYMS wait ahead in JOHTO.\n"
+	.string "I doubt they'll give you much trouble.\p"
 	.string "I'm going to train harder to become the\n"
 	.string "greatest bird master!$"
 
+@ Project Ditto: NEW LINE for Sasha's review (Crystal teaches a beginner the types)
 VioletGym_GuideText:
-	.string "Hey! I'm no trainer but I can give some\n"
-	.string "advice!\p"
-	.string "Believe me! If you believe, a\n"
-	.string "championship dream can come true.\p"
-	.string "You believe? Then listen.\p"
-	.string "The grass-type is weak against the\n"
-	.string "flying-type. Keep this in mind.$"
+	.string "Hey! I'm no trainer, but I know a\n"
+	.string "winner when I see one!\p"
+	.string "You don't need my advice. Here's some\n"
+	.string "anyway: FALKNER fights with pride.\p"
+	.string "His father trained those birds first.$"
 
 VioletGym_GuideWin:
 	.string "Nice battle! Keep it up, and you'll be\n"
 	.string "the CHAMP in no time at all!$"
+
+@ Project Ditto: NEW LINE for Sasha's review (Crystal calls the player a rookie)
+VioletGym_TrainerBirdKeeperAbe::
+	trainerbattle_single TRAINER_JOHTO_BIRD_KEEPER_ABE, VioletGym_BirdKeeperAbeSeenText, VioletGym_BirdKeeperAbeBeatenText
+	msgbox VioletGym_Text_AbeAfter, MSGBOX_AUTOCLOSE
+	end
+
+VioletGym_BirdKeeperAbeSeenText:
+	.string "Let me see if you are good enough to\n"
+	.string "face FALKNER!$"
+
+VioletGym_BirdKeeperAbeBeatenText:
+	.string "This can't be true!$"
+
+VioletGym_Text_AbeAfter:
+	.string "This is pathetic. I never stood a\n"
+	.string "chance…$"
 
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for VioletGym, translated by tools/ditto/import_crystal_events.py.
@@ -139,11 +151,6 @@ VioletGym_MapScripts::
 VioletGym_TrainerBirdKeeperRod::
 	trainerbattle_single TRAINER_JOHTO_BIRD_KEEPER_ROD, VioletGym_BirdKeeperRodSeenText, VioletGym_BirdKeeperRodBeatenText
 	msgbox VioletGym_BirdKeeperRodAfterBattleText, MSGBOX_AUTOCLOSE
-	end
-
-VioletGym_TrainerBirdKeeperAbe::
-	trainerbattle_single TRAINER_JOHTO_BIRD_KEEPER_ABE, VioletGym_BirdKeeperAbeSeenText, VioletGym_BirdKeeperAbeBeatenText
-	msgbox VioletGym_BirdKeeperAbeAfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
 VioletGym_BirdKeeperRodSeenText:
@@ -159,15 +166,4 @@ VioletGym_BirdKeeperRodAfterBattleText:
 	.string "FALKNER's skills are for real!\p"
 	.string "Don't get cocky just because you beat\n"
 	.string "me!$"
-
-VioletGym_BirdKeeperAbeSeenText:
-	.string "Let me see if you are good enough to\n"
-	.string "face FALKNER!$"
-
-VioletGym_BirdKeeperAbeBeatenText:
-	.string "This can't be true!$"
-
-VioletGym_BirdKeeperAbeAfterBattleText:
-	.string "This is pathetic, losing to some rookie\n"
-	.string "trainer…$"
 @ END ditto:import_crystal_events

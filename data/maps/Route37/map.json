@@ -26,7 +26,7 @@
   ],
   "object_events": [
     {
-      "graphics_id": "OBJ_EVENT_GFX_SUDOWOODO",
+      "graphics_id": "OBJ_EVENT_GFX_TWIN",
       "x": 6,
       "y": 12,
       "elevation": 3,
@@ -39,7 +39,7 @@
       "flag": "0"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_SUDOWOODO",
+      "graphics_id": "OBJ_EVENT_GFX_TWIN",
       "x": 7,
       "y": 12,
       "elevation": 3,
@@ -133,7 +133,7 @@
       "x": 4,
       "y": 2,
       "elevation": 0,
-      "item": "ITEM_ETHER",
+      "item": "ITEM_MAX_ETHER",
       "flag": "FLAG_JOHTO_HIDDEN_ITEM_ROUTE_37_ETHER"
     }
   ]

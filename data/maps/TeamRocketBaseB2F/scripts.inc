@@ -15,10 +15,10 @@ TeamRocketBaseB2F_OnLoad::
 	end
 
 TeamRocketBaseB2F_OpenDoorTiles::
-	setmetatile 14, 12, 2, FALSE
-	setmetatile 15, 12, 2, FALSE
-	setmetatile 14, 13, 2, FALSE
-	setmetatile 15, 13, 2, FALSE
+	setmetatile 14, 12, METATILE_Johto_Hideout_DOOR_OPEN, FALSE
+	setmetatile 15, 12, METATILE_Johto_Hideout_DOOR_OPEN, FALSE
+	setmetatile 14, 13, METATILE_Johto_Hideout_DOOR_OPEN, FALSE
+	setmetatile 15, 13, METATILE_Johto_Hideout_DOOR_OPEN, FALSE
 	end
 
 TeamRocketBaseB2F_ObjectEvent::
@@ -26,19 +26,18 @@ TeamRocketBaseB2F_ObjectEvent::
 
 TeamRocketBaseB2F_LanceHealsScript1::
 	lockall
-	setvar VAR_0x8004, 0
 	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_FaceUp
 	waitmovement 0
 	goto TeamRocketBaseB2F_LanceHealsCommon
 
 TeamRocketBaseB2F_LanceHealsScript2::
 	lockall
-	setvar VAR_0x8004, 1
 	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_FaceRight
 	applymovement 3, Common_Movement_FaceLeft
 	waitmovement 0
 TeamRocketBaseB2F_LanceHealsCommon::
 	msgbox TeamRocketBaseB2F_Text_LanceHealsText1, MSGBOX_DEFAULT
+	closemessage
 	fadescreen FADE_TO_WHITE
 	playse SE_USE_ITEM
 	special HealPlayerParty
@@ -46,35 +45,27 @@ TeamRocketBaseB2F_LanceHealsCommon::
 	msgbox TeamRocketBaseB2F_Text_LanceHealsText2, MSGBOX_DEFAULT
 	setvar VAR_JOHTO_A6_B2F_SCENE, 1
 	setflag FLAG_JOHTO_A6_LANCE_HEALED_PLAYER
-	call_if_eq VAR_0x8004, 1, TeamRocketBaseB2F_LanceLeavesRight
-	call_if_ne VAR_0x8004, 1, TeamRocketBaseB2F_LanceLeavesDown
+	applymovement 3, TeamRocketBaseB2F_Movement_LanceLeavesAfterHeal
 	waitmovement 0
 	removeobject 3
 	setflag FLAG_JOHTO_HIDE_TEAM_ROCKET_BASE_B2F_LANCE
 	releaseall
 	end
 
-TeamRocketBaseB2F_LanceLeavesDown::
-	applymovement 3, TeamRocketBaseB2F_Movement_LanceLeavesAfterHeal
-	return
-
-TeamRocketBaseB2F_LanceLeavesRight::
-	applymovement 3, TeamRocketBaseB2F_Movement_LanceLeavesAfterHealRight
-	return
-
-@ The executive. Left (14,11) puts Lance beside the Dragonite at (9,13); right (15,11) stands the
-@ Rockets at (21,16) and Lance at (10,13), as in Crystal.
+@ The executive. Right (15,11) stands the Rockets at (21,16), as in Crystal. The Dragonite and Lance
+@ start three steps farther left than in Crystal (off this screen), so they are not seen to appear.
 TeamRocketBaseB2F_BossLeft::
 	lockall
-	setobjectxyperm 3, 9, 13
+	setobjectxyperm 4, 6, 13
+	setobjectxyperm 3, 6, 13
 	goto TeamRocketBaseB2F_BossScript
 
 TeamRocketBaseB2F_BossRight::
 	lockall
 	setobjectxyperm 2, 21, 16
 	setobjectxyperm 1, 21, 16
-	setobjectxyperm 4, 10, 13
-	setobjectxyperm 3, 10, 13
+	setobjectxyperm 4, 7, 13
+	setobjectxyperm 3, 7, 13
 	goto TeamRocketBaseB2F_BossScript
 
 TeamRocketBaseB2F_BossScript::
@@ -83,15 +74,22 @@ TeamRocketBaseB2F_BossScript::
 	addobject 2
 	addobject 1
 	msgbox TeamRocketBaseB2F_Text_ExecutiveFHoldIt, MSGBOX_DEFAULT
+	closemessage
+	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_FaceDown
+	waitmovement 0
+	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_ExclamationMark
+	waitmovement 0
 	applymovement OBJ_EVENT_ID_PLAYER, TeamRocketBaseB2F_Movement_PlayerApproachesBossF
 	waitmovement 0
 	playbgm MUS_GSC_ROCKET_ENCOUNTER, FALSE
 	applymovement 2, TeamRocketBaseB2F_Movement_BossFApproachesPlayer
+	waitmovement 0 @ as in Crystal, her grunt sets off when she has arrived
 	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_FaceUp
 	waitmovement 0
 	applymovement 1, TeamRocketBaseB2F_Movement_GruntApproachesPlayer
 	waitmovement 0
 	msgbox TeamRocketBaseB2F_Text_BossFThrash, MSGBOX_DEFAULT
+	closemessage
 	playmoncry SPECIES_DRAGONITE, CRY_MODE_NORMAL
 	applymovement 2, Common_Movement_FaceLeft
 	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_FaceLeft
@@ -101,6 +99,7 @@ TeamRocketBaseB2F_BossScript::
 	applymovement 4, TeamRocketBaseB2F_Movement_DragoniteAttacks
 	waitmovement 0
 	applymovement 2, TeamRocketBaseB2F_Movement_BossFHit
+	waitmovement 0
 	applymovement 1, TeamRocketBaseB2F_Movement_GruntProtectsBossF
 	waitmovement 0
 	clearflag FLAG_JOHTO_HIDE_TEAM_ROCKET_BASE_B2F_LANCE
@@ -108,11 +107,14 @@ TeamRocketBaseB2F_BossScript::
 	applymovement 3, TeamRocketBaseB2F_Movement_LanceApproachesBossF
 	waitmovement 0
 	msgbox TeamRocketBaseB2F_Text_LanceShareFun, MSGBOX_DEFAULT
+	closemessage
 	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_FaceRight
 	applymovement 2, TeamRocketBaseB2F_Movement_BossFFacesPlayer
 	waitmovement 0
 	msgbox TeamRocketBaseB2F_Text_BossDontMeddle, MSGBOX_DEFAULT
+	closemessage
 	applymovement 1, TeamRocketBaseB2F_Movement_GruntBattlesLance
+	waitmovement 0
 	applymovement 2, TeamRocketBaseB2F_Movement_BossFBattlesPlayer
 	waitmovement 0
 	setvar VAR_LAST_TALKED, 2
@@ -120,6 +122,7 @@ TeamRocketBaseB2F_BossScript::
 	removeobject 4
 	setflag FLAG_JOHTO_HIDE_TEAM_ROCKET_BASE_B2F_DRAGONITE
 	msgbox TeamRocketBaseB2F_Text_BossRetreat, MSGBOX_DEFAULT
+	closemessage
 	fadescreen FADE_TO_BLACK
 	removeobject 1
 	removeobject 2
@@ -134,15 +137,21 @@ TeamRocketBaseB2F_BossScript::
 	applymovement 3, Common_Movement_FaceDown
 	waitmovement 0
 	msgbox TeamRocketBaseB2F_Text_LancePostBattle, MSGBOX_DEFAULT
+	closemessage
 	applymovement 3, TeamRocketBaseB2F_Movement_LanceChecksPlayer
+	waitmovement 0
 	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_FaceUp
 	waitmovement 0
 	msgbox TeamRocketBaseB2F_Text_LancePowerOff, MSGBOX_DEFAULT
+	closemessage
+	@ Crystal's follow: the player walks up behind him, a frame later so each tile is free
 	applymovement 3, TeamRocketBaseB2F_Movement_LanceApproachesMachine
+	applymovement OBJ_EVENT_ID_PLAYER, TeamRocketBaseB2F_Movement_PlayerFollowsLance
 	waitmovement 0
 	applymovement 3, TeamRocketBaseB2F_Movement_LancePaces
 	waitmovement 0
 	msgbox TeamRocketBaseB2F_Text_LanceElectrodeFaint, MSGBOX_DEFAULT
+	closemessage
 	applymovement 3, TeamRocketBaseB2F_Movement_LanceApproachesElectrodes
 	waitmovement 0
 	removeobject 3
@@ -160,6 +169,7 @@ TeamRocketBaseB2F_CantLeaveScript::
 TeamRocketBaseB2F_LancesSideScript::
 	lockall
 	msgbox TeamRocketBaseB2F_Text_LancesSide, MSGBOX_DEFAULT
+	closemessage
 	applymovement OBJ_EVENT_ID_PLAYER, TeamRocketBaseB2F_Movement_PlayerCantGoRight
 	waitmovement 0
 	releaseall
@@ -169,6 +179,7 @@ TeamRocketBaseB2F_LancesSideScript::
 @ Each hides its twin (ids 8-10) too. Winning or catching all three ends the scene.
 TeamRocketBaseB2F_RocketElectrode1::
 	lock
+	setvar VAR_0x8005, 1
 	playmoncry SPECIES_ELECTRODE, CRY_MODE_ENCOUNTER
 	waitmoncry
 	setwildbattle SPECIES_ELECTRODE, 65
@@ -186,6 +197,7 @@ TeamRocketBaseB2F_RocketElectrode1::
 
 TeamRocketBaseB2F_RocketElectrode2::
 	lock
+	setvar VAR_0x8005, 2
 	playmoncry SPECIES_ELECTRODE, CRY_MODE_ENCOUNTER
 	waitmoncry
 	setwildbattle SPECIES_ELECTRODE, 65
@@ -203,6 +215,7 @@ TeamRocketBaseB2F_RocketElectrode2::
 
 TeamRocketBaseB2F_RocketElectrode3::
 	lock
+	setvar VAR_0x8005, 3
 	playmoncry SPECIES_ELECTRODE, CRY_MODE_ENCOUNTER
 	waitmoncry
 	setwildbattle SPECIES_ELECTRODE, 65
@@ -228,18 +241,26 @@ TeamRocketBaseB2F_ElectrodeCheckAll::
 	goto_if_unset FLAG_JOHTO_HIDE_TEAM_ROCKET_BASE_B2F_ELECTRODE_3, TeamRocketBaseB2F_ElectrodeEnd
 	lockall
 	playbgm MUS_GSC_ROCKET_HIDEOUT, FALSE
+	@ Crystal walks the player from the last Electrode back to the room's door side
+	call_if_eq VAR_0x8005, 1, TeamRocketBaseB2F_PlayerLeavesElectrode1
+	call_if_eq VAR_0x8005, 2, TeamRocketBaseB2F_PlayerLeavesElectrode2
+	call_if_eq VAR_0x8005, 3, TeamRocketBaseB2F_PlayerLeavesElectrode3
+	waitmovement 0
 	setobjectxyperm 3, 18, 6
 	clearflag FLAG_JOHTO_HIDE_TEAM_ROCKET_BASE_B2F_LANCE
 	addobject 3
 	applymovement 3, TeamRocketBaseB2F_Movement_LanceLeavesElectrodes
+	waitmovement 0
 	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_FaceRight
 	waitmovement 0
 	msgbox TeamRocketBaseB2F_Text_LanceElectrodeDone, MSGBOX_DEFAULT
 	call TeamRocketBaseB2F_GiveHM09
 	msgbox TeamRocketBaseB2F_Text_LanceWhirlpool, MSGBOX_DEFAULT
+	closemessage
 	applymovement 3, Common_Movement_FaceDown
 	waitmovement 0
 	msgbox TeamRocketBaseB2F_Text_LanceMonMaster, MSGBOX_DEFAULT
+	closemessage
 	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_FaceDown
 	applymovement 3, TeamRocketBaseB2F_Movement_LanceLeavesBase
 	waitmovement 0
@@ -259,6 +280,57 @@ TeamRocketBaseB2F_ElectrodeCheckAll::
 	setvar VAR_JOHTO_A6_B2F_SCENE, 3
 	releaseall
 	end
+
+TeamRocketBaseB2F_PlayerLeavesElectrode1::
+	applymovement OBJ_EVENT_ID_PLAYER, TeamRocketBaseB2F_Movement_PlayerLeavesElectrode1
+	return
+
+TeamRocketBaseB2F_PlayerLeavesElectrode2::
+	applymovement OBJ_EVENT_ID_PLAYER, TeamRocketBaseB2F_Movement_PlayerLeavesElectrode2
+	return
+
+TeamRocketBaseB2F_PlayerLeavesElectrode3::
+	applymovement OBJ_EVENT_ID_PLAYER, TeamRocketBaseB2F_Movement_PlayerLeavesElectrode3
+	return
+
+TeamRocketBaseB2F_Movement_PlayerLeavesElectrode1:
+	walk_right
+	walk_right
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	step_end
+
+TeamRocketBaseB2F_Movement_PlayerLeavesElectrode2:
+	walk_right
+	walk_right
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	step_end
+
+TeamRocketBaseB2F_Movement_PlayerLeavesElectrode3:
+	walk_right
+	walk_right
+	walk_down
+	walk_down
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	step_end
 
 @ HM09 Whirlpool, from Lance. The bag-and-PC check and FLAG_DITTO_RECEIVED_HM09 are as for the
 @ Kanto HM givers: a player who already holds HM09 is not given a second.
@@ -295,10 +367,10 @@ TeamRocketBaseB2F_LockedDoor::
 TeamRocketBaseB2F_KnowsPassword::
 	msgbox TeamRocketBaseB2F_Text_DoorKnowPassword, MSGBOX_DEFAULT
 	playse SE_DOOR
-	setmetatile 14, 12, 2, FALSE
-	setmetatile 15, 12, 2, FALSE
-	setmetatile 14, 13, 2, FALSE
-	setmetatile 15, 13, 2, FALSE
+	setmetatile 14, 12, METATILE_Johto_Hideout_DOOR_OPEN, FALSE
+	setmetatile 15, 12, METATILE_Johto_Hideout_DOOR_OPEN, FALSE
+	setmetatile 14, 13, METATILE_Johto_Hideout_DOOR_OPEN, FALSE
+	setmetatile 15, 13, METATILE_Johto_Hideout_DOOR_OPEN, FALSE
 	special DrawWholeMapView
 	setflag FLAG_JOHTO_A6_TRANSMITTER_DOOR_OPEN
 	waitse
@@ -321,16 +393,12 @@ TeamRocketBaseB2F_TransmitterOff::
 	releaseall
 	end
 
+@ Crystal's walk is 6 (or 5) steps, which leaves a Game Boy's screen; 9 leaves this one.
 TeamRocketBaseB2F_Movement_LanceLeavesAfterHeal:
 	walk_right
 	walk_right
 	walk_right
 	walk_right
-	walk_right
-	walk_right
-	step_end
-
-TeamRocketBaseB2F_Movement_LanceLeavesAfterHealRight:
 	walk_right
 	walk_right
 	walk_right
@@ -372,11 +440,15 @@ TeamRocketBaseB2F_Movement_DragoniteAttacks:
 	walk_fast_right
 	walk_fast_right
 	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
 	step_end
 
+@ Crystal's jump_step is two tiles: with one she and her grunt end on the same tile.
 TeamRocketBaseB2F_Movement_BossFHit:
 	lock_facing_direction
-	jump_right
+	jump_2_right
 	unlock_facing_direction
 	step_end
 
@@ -386,6 +458,9 @@ TeamRocketBaseB2F_Movement_BossFFacesPlayer:
 	step_end
 
 TeamRocketBaseB2F_Movement_LanceApproachesBossF:
+	walk_right
+	walk_right
+	walk_right
 	walk_right
 	walk_right
 	walk_right
@@ -412,6 +487,13 @@ TeamRocketBaseB2F_Movement_LanceChecksPlayer:
 	step_end
 
 TeamRocketBaseB2F_Movement_LanceApproachesMachine:
+	walk_up
+	walk_up
+	walk_up
+	step_end
+
+TeamRocketBaseB2F_Movement_PlayerFollowsLance:
+	delay_1
 	walk_up
 	walk_up
 	walk_up
@@ -473,6 +555,9 @@ TeamRocketBaseB2F_Movement_LanceLeavesElectrodes:
 TeamRocketBaseB2F_Movement_LanceLeavesBase:
 	walk_down
 	walk_down
+	walk_left
+	walk_left
+	walk_left
 	walk_left
 	walk_left
 	walk_left
@@ -668,7 +753,7 @@ TeamRocketBaseB2F_GruntM18AfterBattleText:
 	.string "I got wiped out on the last mission by a\n"
 	.string "kid too.\p"
 	.string "When we were abducting POKéMON, this\n"
-	.string "kid with long red hair and mean- looking\l"
+	.string "kid with long red hair and mean-looking\l"
 	.string "eyes just creamed me…$"
 
 TeamRocketBaseB2F_GruntM19SeenText:

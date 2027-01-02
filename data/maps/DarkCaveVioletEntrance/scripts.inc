@@ -5,18 +5,18 @@ DarkCaveVioletEntrance_MapScripts::
 	.byte 0
 
 DarkCaveVioletEntrance_Potion::
-	finditem ITEM_POTION
+	finditem ITEM_CALCIUM
 	end
 
 DarkCaveVioletEntrance_FullHeal::
-	finditem ITEM_FULL_HEAL
+	finditem ITEM_FULL_RESTORE
 	end
 
 DarkCaveVioletEntrance_HyperPotion::
-	finditem ITEM_HYPER_POTION
+	finditem ITEM_MAX_POTION, 2
 	end
 
 DarkCaveVioletEntrance_DireHit::
-	finditem ITEM_DIRE_HIT
+	finditem ITEM_STAR_PIECE
 	end
 @ END ditto:import_crystal_events

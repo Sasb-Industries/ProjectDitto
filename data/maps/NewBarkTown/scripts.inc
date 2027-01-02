@@ -23,6 +23,10 @@ NewBarkTown_EventScript_TeacherLeaving::
 	release
 	end
 
+@ Crystal's scene, step for step. SILVER can only be talked to from the west, at (2, 2). He pushes the
+@ player down one step and follows into their place (Crystal's `follow`, done here by moving both at
+@ once), faces down, then shoves them two more tiles while he steps back to (3, 2). Leaving out the
+@ follow walked him into the lab's wall.
 NewBarkTown_RivalScript::
 	lockall
 	msgbox NewBarkTown_RivalText1, MSGBOX_DEFAULT
@@ -30,16 +34,38 @@ NewBarkTown_RivalScript::
 	waitmovement 0
 	msgbox NewBarkTown_RivalText2, MSGBOX_DEFAULT
 	closemessage
+	applymovement LOCALID_PLAYER, NewBarkTown_Movement_PushedAway
+	applymovement LOCALID_NEW_BARK_TOWN_RIVAL, NewBarkTown_Movement_RivalFollows
+	waitmovement 0
+	delay 10
+	applymovement LOCALID_NEW_BARK_TOWN_RIVAL, Common_Movement_FaceDown
+	waitmovement 0
+	delay 10
 	playse SE_M_STRENGTH
-	applymovement LOCALID_PLAYER, NewBarkTown_Movement_RivalShovesYou
+	applymovement LOCALID_PLAYER, NewBarkTown_Movement_ShovedOut
+	waitmovement 0
 	applymovement LOCALID_NEW_BARK_TOWN_RIVAL, NewBarkTown_Movement_RivalBackToShadows
 	waitmovement 0
 	releaseall
 	end
 
-NewBarkTown_Movement_RivalShovesYou:
+@ The player keeps facing up, at SILVER, while being pushed back.
+NewBarkTown_Movement_PushedAway:
+	face_up
 	lock_facing_direction
-	jump_down
+	walk_down
+	unlock_facing_direction
+	step_end
+
+@ One frame late, so that the player has left (2, 2) when SILVER steps into it.
+NewBarkTown_Movement_RivalFollows:
+	delay_4
+	walk_left
+	step_end
+
+NewBarkTown_Movement_ShovedOut:
+	lock_facing_direction
+	jump_2_down
 	unlock_facing_direction
 	step_end
 
@@ -53,8 +79,9 @@ NewBarkTown_Text_TeacherMeetElm:
 	.string "asking after you.$"
 
 NewBarkTown_Text_TeacherLeaving:
-	.string "{PLAYER}, if you are going on a trip,\n"
-	.string "let your family know first!$"
+	.string "Off again already, {PLAYER}?\p"
+	.string "Say goodbye to your GRANDMA before you\n"
+	.string "leave!$"
 
 NewBarkTown_YourMonIsAdorable:
 	.string "Oh! Your POKéMON is adorable! I wish I\n"
@@ -104,8 +131,9 @@ NewBarkTown_Text_ElmDiscoveredNewMon:
 	.string "POKéMON.$"
 
 NewBarkTown_SignText:
-	.string "NEW BARK TOWN The Town Where the Winds\n"
-	.string "of a New Beginning Blow$"
+	.string "NEW BARK TOWN\p"
+	.string "The Town Where the Winds of a New\n"
+	.string "Beginning Blow$"
 
 NewBarkTown_PlayersHouseSignText:
 	.string "{PLAYER}'s House$"

@@ -1,0 +1,16 @@
+# Johto's Pokémon Centers: FireRed's, in Crystal's smaller room.
+set Center
+primary Building
+include rooms
+include low
+alias f = PokemonCenter:281
+alias w = q(PokemonCenter:284,PokemonCenter:284,PokemonCenter:28C,PokemonCenter:28C)
+at 0 0
+PokemonCenter:2AA PokemonCenter:2AB PokemonCenter:2AC w w PokemonCenter:2AD w w w PokemonCenter:285
+PokemonCenter:2B2 PokemonCenter:2B3 PokemonCenter:2B4 PokemonCenter:290 PokemonCenter:363 PokemonCenter:2B5 PokemonCenter:2B7 PokemonCenter:2B7 PokemonCenter:2B7 B:062
+PokemonCenter:2BC PokemonCenter:2BC PokemonCenter:2BC PokemonCenter:298 PokemonCenter:2BC PokemonCenter:2BD PokemonCenter:2C5 f f PokemonCenter:295
+PokemonCenter:2B7 PokemonCenter:2B7 PokemonCenter:2B7 PokemonCenter:2B7 PokemonCenter:2B7 PokemonCenter:2B7 PokemonCenter:2BF f f f
+f f f f f f f f f f
+f f f f f f f PokemonCenter:2F5 PokemonCenter:2FD f
+f f f f f f f f f f
+f f f f+matl/u f+matr/u f f PokemonCenter:2FD PokemonCenter:2F5 f

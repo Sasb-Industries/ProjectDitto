@@ -156,6 +156,24 @@ const struct MonCoords gTrainerFrontPicCoords[] =
     [TRAINER_PIC_KANTO_LADY] = {.size = 8, .y_offset = 1},
     [TRAINER_PIC_KANTO_PAINTER] = {.size = 8, .y_offset = 1},
     // END ditto:import_frlg_trainers:coords
+    // BEGIN ditto:johto_trainer_pics:coords (make_johto_trainer_pics.py)
+    [TRAINER_PIC_JOHTO_RIVAL1] = {.size = 8, .y_offset = 1},
+    [TRAINER_PIC_JOHTO_RIVAL2] = {.size = 8, .y_offset = 1},
+    [TRAINER_PIC_JOHTO_FALKNER] = {.size = 8, .y_offset = 1},
+    [TRAINER_PIC_JOHTO_BUGSY] = {.size = 8, .y_offset = 1},
+    [TRAINER_PIC_JOHTO_WHITNEY] = {.size = 8, .y_offset = 1},
+    [TRAINER_PIC_JOHTO_MORTY] = {.size = 8, .y_offset = 1},
+    [TRAINER_PIC_JOHTO_CHUCK] = {.size = 8, .y_offset = 1},
+    [TRAINER_PIC_JOHTO_JASMINE] = {.size = 8, .y_offset = 1},
+    [TRAINER_PIC_JOHTO_PRYCE] = {.size = 8, .y_offset = 1},
+    [TRAINER_PIC_JOHTO_CLAIR] = {.size = 8, .y_offset = 1},
+    [TRAINER_PIC_JOHTO_EXECUTIVE_M] = {.size = 8, .y_offset = 1},
+    [TRAINER_PIC_JOHTO_EXECUTIVE_F] = {.size = 8, .y_offset = 1},
+    [TRAINER_PIC_JOHTO_KIMONO_GIRL] = {.size = 8, .y_offset = 1},
+    [TRAINER_PIC_JOHTO_SAGE] = {.size = 8, .y_offset = 1},
+    [TRAINER_PIC_JOHTO_MEDIUM] = {.size = 8, .y_offset = 1},
+    [TRAINER_PIC_JOHTO_MYSTICALMAN] = {.size = 8, .y_offset = 1},
+    // END ditto:johto_trainer_pics:coords
 };
 
 #define TRAINER_SPRITE(trainerPic, sprite, size) [TRAINER_PIC_##trainerPic] = {sprite, size, TRAINER_PIC_##trainerPic}
@@ -318,6 +336,24 @@ const struct CompressedSpriteSheet gTrainerFrontPicTable[] =
     TRAINER_SPRITE(KANTO_LADY, gTrainerFrontPic_KantoLady, TRAINER_PIC_SIZE),
     TRAINER_SPRITE(KANTO_PAINTER, gTrainerFrontPic_KantoPainter, TRAINER_PIC_SIZE),
     // END ditto:import_frlg_trainers:sprites
+    // BEGIN ditto:johto_trainer_pics:sprites (make_johto_trainer_pics.py)
+    TRAINER_SPRITE(JOHTO_RIVAL1, gTrainerFrontPic_JohtoRival1, TRAINER_PIC_SIZE),
+    TRAINER_SPRITE(JOHTO_RIVAL2, gTrainerFrontPic_JohtoRival2, TRAINER_PIC_SIZE),
+    TRAINER_SPRITE(JOHTO_FALKNER, gTrainerFrontPic_JohtoFalkner, TRAINER_PIC_SIZE),
+    TRAINER_SPRITE(JOHTO_BUGSY, gTrainerFrontPic_JohtoBugsy, TRAINER_PIC_SIZE),
+    TRAINER_SPRITE(JOHTO_WHITNEY, gTrainerFrontPic_JohtoWhitney, TRAINER_PIC_SIZE),
+    TRAINER_SPRITE(JOHTO_MORTY, gTrainerFrontPic_JohtoMorty, TRAINER_PIC_SIZE),
+    TRAINER_SPRITE(JOHTO_CHUCK, gTrainerFrontPic_JohtoChuck, TRAINER_PIC_SIZE),
+    TRAINER_SPRITE(JOHTO_JASMINE, gTrainerFrontPic_JohtoJasmine, TRAINER_PIC_SIZE),
+    TRAINER_SPRITE(JOHTO_PRYCE, gTrainerFrontPic_JohtoPryce, TRAINER_PIC_SIZE),
+    TRAINER_SPRITE(JOHTO_CLAIR, gTrainerFrontPic_JohtoClair, TRAINER_PIC_SIZE),
+    TRAINER_SPRITE(JOHTO_EXECUTIVE_M, gTrainerFrontPic_JohtoExecutiveM, TRAINER_PIC_SIZE),
+    TRAINER_SPRITE(JOHTO_EXECUTIVE_F, gTrainerFrontPic_JohtoExecutiveF, TRAINER_PIC_SIZE),
+    TRAINER_SPRITE(JOHTO_KIMONO_GIRL, gTrainerFrontPic_JohtoKimonoGirl, TRAINER_PIC_SIZE),
+    TRAINER_SPRITE(JOHTO_SAGE, gTrainerFrontPic_JohtoSage, TRAINER_PIC_SIZE),
+    TRAINER_SPRITE(JOHTO_MEDIUM, gTrainerFrontPic_JohtoMedium, TRAINER_PIC_SIZE),
+    TRAINER_SPRITE(JOHTO_MYSTICALMAN, gTrainerFrontPic_JohtoMysticalman, TRAINER_PIC_SIZE),
+    // END ditto:johto_trainer_pics:sprites
 };
 
 #define TRAINER_PAL(trainerPic, pal) [TRAINER_PIC_##trainerPic] = {pal, TRAINER_PIC_##trainerPic}
@@ -480,4 +516,22 @@ const struct CompressedSpritePalette gTrainerFrontPicPaletteTable[] =
     TRAINER_PAL(KANTO_LADY, gTrainerPalette_KantoLady),
     TRAINER_PAL(KANTO_PAINTER, gTrainerPalette_KantoPainter),
     // END ditto:import_frlg_trainers:palettes
+    // BEGIN ditto:johto_trainer_pics:palettes (make_johto_trainer_pics.py)
+    TRAINER_PAL(JOHTO_RIVAL1, gTrainerPalette_JohtoRival1),
+    TRAINER_PAL(JOHTO_RIVAL2, gTrainerPalette_JohtoRival2),
+    TRAINER_PAL(JOHTO_FALKNER, gTrainerPalette_JohtoFalkner),
+    TRAINER_PAL(JOHTO_BUGSY, gTrainerPalette_JohtoBugsy),
+    TRAINER_PAL(JOHTO_WHITNEY, gTrainerPalette_JohtoWhitney),
+    TRAINER_PAL(JOHTO_MORTY, gTrainerPalette_JohtoMorty),
+    TRAINER_PAL(JOHTO_CHUCK, gTrainerPalette_JohtoChuck),
+    TRAINER_PAL(JOHTO_JASMINE, gTrainerPalette_JohtoJasmine),
+    TRAINER_PAL(JOHTO_PRYCE, gTrainerPalette_JohtoPryce),
+    TRAINER_PAL(JOHTO_CLAIR, gTrainerPalette_JohtoClair),
+    TRAINER_PAL(JOHTO_EXECUTIVE_M, gTrainerPalette_JohtoExecutiveM),
+    TRAINER_PAL(JOHTO_EXECUTIVE_F, gTrainerPalette_JohtoExecutiveF),
+    TRAINER_PAL(JOHTO_KIMONO_GIRL, gTrainerPalette_JohtoKimonoGirl),
+    TRAINER_PAL(JOHTO_SAGE, gTrainerPalette_JohtoSage),
+    TRAINER_PAL(JOHTO_MEDIUM, gTrainerPalette_JohtoMedium),
+    TRAINER_PAL(JOHTO_MYSTICALMAN, gTrainerPalette_JohtoMysticalman),
+    // END ditto:johto_trainer_pics:palettes
 };

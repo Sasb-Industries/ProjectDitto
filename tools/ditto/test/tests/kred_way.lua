@@ -1,5 +1,5 @@
 -- The road to Mt. Silver: the real Hall of Fame and credits open the League gate's Route 28
--- guard; then Route 28 and its house (TM47), the Silver Cave Pokemon Center (heal, respawn)
+-- guard; then Route 28 and its house (PP MAX), the Silver Cave Pokemon Center (heal, respawn)
 -- and the cave, walked with real inputs.
 test(function()
     ke2eActive = true
@@ -45,7 +45,7 @@ test(function()
     expect(emu:read16(hp) == emu:read16(hp + 2), "healed")
     kredShot("center")
 
-    -- The celebrity's house: TM47 once. As in Crystal it is reached from Mt. Silver's side:
+    -- The celebrity's house: a PP MAX once. As in Crystal it is reached from Mt. Silver's side:
     -- two cut trees, then back onto Route 28 by its south-west.
     for _, t in ipairs({{31, 24}, {34, 23}}) do
         expect(ke2eTo("SilverCaveOutside") and ke2eTalk(t[1], t[2]), "at the cut tree (" .. where() .. ")")
@@ -56,7 +56,7 @@ test(function()
     expect(ke2eTalk(2, 3), "talked to the celebrity (" .. where() .. ")")
     kredShot("celebrity")
     ke2eRead()
-    expect(flag(C.FLAG_JOHTO_LEFTOVER_GOT_STEEL_WING), "got TM47")
+    expect(flag(C.FLAG_JOHTO_LEFTOVER_GOT_STEEL_WING), "got the gift")
     expect(ke2eTalk(2, 3), "talked again")
     kredShot("celebrity_again")
     ke2eRead()

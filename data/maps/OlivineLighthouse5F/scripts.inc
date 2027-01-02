@@ -1,3 +1,10 @@
+@ Project Ditto: NEW LINE for Sasha's review
+OlivineLighthouse5F_BirdKeeperDenisAfterBattleText:
+	.string "My POKéMON learned to FLY a long\n"
+	.string "time ago.\p"
+	.string "Well, since I'm a loser, I'll FLY across\n"
+	.string "the sea…$"
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for OlivineLighthouse5F, translated by tools/ditto/import_crystal_events.py.
 
@@ -19,7 +26,7 @@ OlivineLighthouse5F_RareCandy::
 	end
 
 OlivineLighthouse5F_SuperRepel::
-	finditem ITEM_SUPER_REPEL
+	finditem ITEM_ULTRA_REPEL, 3
 	end
 
 OlivineLighthouse5F_SailorErnestSeenText:
@@ -40,10 +47,4 @@ OlivineLighthouse5F_BirdKeeperDenisSeenText:
 
 OlivineLighthouse5F_BirdKeeperDenisBeatenText:
 	.string "Oops…They crashed…$"
-
-OlivineLighthouse5F_BirdKeeperDenisAfterBattleText:
-	.string "My POKéMON learned how to use FLY in\n"
-	.string "CIANWOOD.\p"
-	.string "Well, since I'm a loser, I'll FLY across\n"
-	.string "the sea…$"
 @ END ditto:import_crystal_events

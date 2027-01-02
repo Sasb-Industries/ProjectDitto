@@ -47,7 +47,7 @@ Route36NationalParkGate_GoBackToContest::
 Route36NationalParkGate_Results::
 	lockall
 	setvar VAR_TEMP_1, 0
-	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_FaceRight
+	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_FaceUp
 	waitmovement 0
 	call DittoBugContest_Results
 	releaseall
@@ -67,6 +67,8 @@ DittoBugContest_AskToFinish::
 	return
 
 @ Crystal's BugContestResultsScript and BugContestResults_*
+@ Third place gives a LUM BERRY and everyone else a SITRUS BERRY (Crystal: GOLD BERRY and BERRY), which a team
+@ at these levels can use. The held-prize flags keep their names (..._SITRUS is third place, ..._ORAN the rest).
 DittoBugContest_Results::
 	clearflag FLAG_JOHTO_STORY_BUG_CONTEST_PRIZE_SUN
 	clearflag FLAG_JOHTO_STORY_BUG_CONTEST_PRIZE_EVER
@@ -90,8 +92,8 @@ DittoBugContest_Results::
 	case 2, DittoBugContest_SecondPlace
 	case 3, DittoBugContest_ThirdPlace
 	msgbox DittoBugContest_Text_ConsolationPrize, MSGBOX_DEFAULT
-	bufferitemname STR_VAR_2, ITEM_ORAN_BERRY
-	giveitem ITEM_ORAN_BERRY
+	bufferitemname STR_VAR_2, ITEM_SITRUS_BERRY
+	giveitem ITEM_SITRUS_BERRY
 	goto_if_eq VAR_RESULT, FALSE, DittoBugContest_NoRoomForOran
 DittoBugContest_DidNotWin:
 	msgbox DittoBugContest_Text_DidNotWin, MSGBOX_DEFAULT
@@ -113,9 +115,9 @@ DittoBugContest_SecondPlace:
 	goto DittoBugContest_ReturnAfterWinnersPrize
 
 DittoBugContest_ThirdPlace:
-	bufferitemname STR_VAR_2, ITEM_SITRUS_BERRY
+	bufferitemname STR_VAR_2, ITEM_LUM_BERRY
 	msgbox DittoBugContest_Text_PlayerWonAPrize, MSGBOX_DEFAULT
-	giveitem ITEM_SITRUS_BERRY
+	giveitem ITEM_LUM_BERRY
 	goto_if_eq VAR_RESULT, FALSE, DittoBugContest_NoRoomForSitrus
 	goto DittoBugContest_ReturnAfterWinnersPrize
 
@@ -177,14 +179,14 @@ DittoBugContest_HeldEverstone:
 
 DittoBugContest_HeldSitrus:
 	msgbox DittoBugContest_Text_HeresThePrize, MSGBOX_DEFAULT
-	giveitem ITEM_SITRUS_BERRY
+	giveitem ITEM_LUM_BERRY
 	goto_if_eq VAR_RESULT, FALSE, DittoBugContest_HeldNoRoom
 	clearflag FLAG_JOHTO_STORY_BUG_CONTEST_PRIZE_SITRUS
 	return
 
 DittoBugContest_HeldOran:
 	msgbox DittoBugContest_Text_HeresThePrize, MSGBOX_DEFAULT
-	giveitem ITEM_ORAN_BERRY
+	giveitem ITEM_SITRUS_BERRY
 	goto_if_eq VAR_RESULT, FALSE, DittoBugContest_HeldNoRoom
 	clearflag FLAG_JOHTO_STORY_BUG_CONTEST_PRIZE_ORAN
 	return
@@ -464,7 +466,7 @@ Route36NationalParkGate_BugCatchingContestant5BStillCompetingText:
 	.string "BENNY: I caught a SCYTHER before, but I\n"
 	.string "didn't win.$"
 Route36NationalParkGate_BugCatchingContestant6BText:
-	.string "BARRY: That POKé MON you caught… it's\n"
+	.string "BARRY: That POKéMON you caught… it's\n"
 	.string "awesome!$"
 Route36NationalParkGate_BugCatchingContestant6BStillCompetingText:
 	.string "BARRY: It's easier to win if you get a\n"
@@ -526,7 +528,7 @@ Route36NationalParkGate_Text_OkGoFinish:
 	.string "OK. Please go back outside and finish\n"
 	.string "up.$"
 DittoBugContest_Text_WellHoldPrize:
-	.string "Uh-oh… Your PACK is full.\p"
+	.string "Uh-oh… Your BAG is full.\p"
 	.string "We'll hold on to your prize, but only for\n"
 	.string "today.\p"
 	.string "Please make room, then come see me.$"
@@ -544,9 +546,10 @@ DittoBugContest_Text_JoinUsNextTime:
 	.string "Please join us for the next Contest!$"
 DittoBugContest_Text_DidNotWin:
 	.string "We hope you do better next time.$"
+@ Project Ditto: NEW LINE for Sasha's review
 DittoBugContest_Text_AskToParticipate:
-	.string "Today's {STR_VAR_1}. That means the\n"
-	.string "Bug-Catching Contest is on today.\p"
+	.string "Today's {STR_VAR_1}. The Bug-Catching\n"
+	.string "Contest is on, as it is every day.\p"
 	.string "The rules are simple.\p"
 	.string "Using one of your POKéMON, catch a bug\n"
 	.string "POKéMON to be judged.\p"
@@ -583,10 +586,10 @@ DittoBugContest_Text_MakeRoomInBox:
 	.string "POKéMON you catch.\p"
 	.string "Please make room in your PC BOXES, then\n"
 	.string "come see me.$"
-@ Project Ditto: NEW LINE for Sasha's review (the PARK BALLS need room in the PACK)
+@ Project Ditto: NEW LINE for Sasha's review (the PARK BALLS need room in the BAG)
 DittoBugContest_Text_MakeRoomInPack:
 	.string "Uh-oh…\p"
-	.string "Your PACK has no room for the PARK\n"
+	.string "Your BAG has no room for the PARK\n"
 	.string "BALLS.\p"
 	.string "Please make room, then come see me.$"
 @ Project Ditto: NEW LINE for Sasha's review (Crystal counts minutes; the Contest here counts steps)
@@ -598,10 +601,10 @@ DittoBugContest_Text_PlayerWonAPrize:
 	.string "wins {STR_VAR_2}!$"
 @ Project Ditto: NEW LINE for Sasha's review (the BERRY is an ORAN BERRY here)
 DittoBugContest_Text_ConsolationPrize:
-	.string "Everyone else gets an ORAN BERRY as a\n"
+	.string "Everyone else gets a SITRUS BERRY as a\n"
 	.string "consolation prize!$"
 DittoBugContest_Text_PrizeNoRoom:
-	.string "Oh? Your PACK is full.\p"
+	.string "Oh? Your BAG is full.\p"
 	.string "We'll keep this for you today, so come\n"
 	.string "back when you have room.$"
 @ Project Ditto: NEW LINE for Sasha's review (Crystal's text names BILL's PC)

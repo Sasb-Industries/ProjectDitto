@@ -1,0 +1,23 @@
+# The item rooms behind the chambers' walls (one layout for the four).
+set Ruins
+primary Building
+include under
+rules under style=ruin
+alias f = TanobyRuins:288
+
+# the doorway between two replicas
+at 2 0
+art:under_ruin@10,0+idol1 arch_l1 arch_r1 art:under_ruin@10,0+idol1
+f+idol2 arch_l2 arch_r2 f+idol2
+
+at 2 2
+step_l step step step_r
+
+at 2 4
+f+pedestal . . f+pedestal
+
+at 2 6
+f+pedestal . . f+pedestal
+
+at 3 9
+TanobyRuins:2B6 TanobyRuins:2B6

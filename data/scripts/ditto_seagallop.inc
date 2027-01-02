@@ -1,5 +1,4 @@
-@ Project Ditto: the Seagallop ferry to the Sevii Islands. FireRed's ferry scene (src/seagallop.c) is
-@ not ported: the screen fades and the player steps off at the destination. Stops 4-7 are offered only
+@ Project Ditto: the Seagallop ferry to the Sevii Islands. Stops 4-7 are offered only
 @ once CELIO has the RUBY (FLAG_DITTO_SEVII_4567_OPEN, the RAINBOW PASS, after the Indigo league), as in
 @ FireRed. Departure from FireRed: VERMILION is offered from the islands before the 1-3 quest is over
 @ (the way back must always work).
@@ -20,6 +19,7 @@
 	.set DITTO_SEA_SEVEN, 7
 	.set DITTO_SEA_CINNABAR, 8
 	.set DITTO_SEA_NAVEL, 9
+	.set DITTO_SEA_BIRTH, 10
 	.set DITTO_SEA_NONE, 255
 
 DittoSeagallop_Choose::
@@ -204,60 +204,13 @@ DittoSeagallop_Announce::
 	goto DittoSeagallop_Sail
 	end
 
-@ Sails to VAR_0x8006 with no announcement.
+@ Sails to VAR_0x8006 with no announcement: FireRed's ferry scene (src/ditto_seagallop.c) shows the
+@ boat at sea and puts the player down at that harbor. VAR_0x8004 = the harbor left (it picks which way
+@ the boat goes). Does not return.
 DittoSeagallop_Sail::
 	delay 20
 	fadescreen FADE_TO_BLACK
-	playse SE_SHIP
-	delay 60
-	switch VAR_0x8006
-	case DITTO_SEA_VERMILION, DittoSeagallop_ToVermilion
-	case DITTO_SEA_ONE, DittoSeagallop_ToOne
-	case DITTO_SEA_TWO, DittoSeagallop_ToTwo
-	case DITTO_SEA_THREE, DittoSeagallop_ToThree
-	case DITTO_SEA_FOUR, DittoSeagallop_ToFour
-	case DITTO_SEA_FIVE, DittoSeagallop_ToFive
-	case DITTO_SEA_SIX, DittoSeagallop_ToSix
-	case DITTO_SEA_SEVEN, DittoSeagallop_ToSeven
-	case DITTO_SEA_CINNABAR, DittoSeagallop_ToCinnabar
-	case DITTO_SEA_NAVEL, DittoSeagallop_ToNavel
-	releaseall
-	end
-
-DittoSeagallop_ToVermilion::
-	warpsilent MAP_VERMILION_CITY, 23, 32
-	goto DittoSeagallop_Arrive
-DittoSeagallop_ToOne::
-	warpsilent MAP_ONE_ISLAND_HARBOR, 8, 5
-	goto DittoSeagallop_Arrive
-DittoSeagallop_ToTwo::
-	warpsilent MAP_TWO_ISLAND_HARBOR, 8, 5
-	goto DittoSeagallop_Arrive
-DittoSeagallop_ToThree::
-	warpsilent MAP_THREE_ISLAND_HARBOR, 8, 5
-	goto DittoSeagallop_Arrive
-DittoSeagallop_ToFour::
-	warpsilent MAP_FOUR_ISLAND_HARBOR, 8, 5
-	goto DittoSeagallop_Arrive
-DittoSeagallop_ToFive::
-	warpsilent MAP_FIVE_ISLAND_HARBOR, 8, 5
-	goto DittoSeagallop_Arrive
-DittoSeagallop_ToSix::
-	warpsilent MAP_SIX_ISLAND_HARBOR, 8, 5
-	goto DittoSeagallop_Arrive
-DittoSeagallop_ToSeven::
-	warpsilent MAP_SEVEN_ISLAND_HARBOR, 8, 5
-	goto DittoSeagallop_Arrive
-DittoSeagallop_ToCinnabar::
-	warpsilent MAP_CINNABAR_ISLAND, 21, 7
-	goto DittoSeagallop_Arrive
-
-DittoSeagallop_ToNavel::
-	warpsilent MAP_KANTO_NAVEL_ROCK_HARBOR, 8, 5
-	goto DittoSeagallop_Arrive
-
-DittoSeagallop_Arrive::
-	waitstate
+	special DittoSeagallopScene
 	releaseall
 	end
 
@@ -295,8 +248,14 @@ DittoSeagallop_OldFisherman::
 	goto_if_unset FLAG_JOHTO_STORY_FOUGHT_SUICUNE, DittoSeagallop_OldFishermanNoBites
 	msgbox DittoSeagallop_Text_Rumour
 	setflag FLAG_DITTO_HEARD_NAVEL_RUMOUR
+	@ A player who turned BILL down has no pass for the sailors yet.
+	call_if_le VAR_KANTO_SEVII, 1, DittoSeagallop_OldFishermanNoPass
 	release
 	end
+
+DittoSeagallop_OldFishermanNoPass::
+	msgbox DittoSeagallop_Text_NoPass
+	return
 
 DittoSeagallop_OldFishermanNoBites::
 	msgbox DittoSeagallop_Text_NoBites
@@ -314,6 +273,12 @@ DittoSeagallop_Text_Rumour:
 	.string "bird used to come down there.\p"
 	.string "The SEAGALLOP sailors know the way.\n"
 	.string "Ask them about NAVEL ROCK.$"
+
+@ Project Ditto: NEW LINE for Sasha's review
+DittoSeagallop_Text_NoPass:
+	.string "No pass for the SEAGALLOP? Then ask\n"
+	.string "that BILL fellow. Last I heard, he was\l"
+	.string "at CINNABAR's POKéMON CENTER.$"
 
 @ Project Ditto: NEW LINE for Sasha's review
 DittoSeagallop_Text_NoBites:

@@ -72,6 +72,25 @@ GoldenrodDeptStoreRoof_Text_NerdOhWow:
 GoldenrodDeptStoreRoof_Text_NerdQuit:
 	.string "Will you quit bothering me?$"
 
+GoldenrodDeptStoreRoof_TeacherScript::
+	msgbox GoldenrodDeptStoreRoof_Text_Teacher, MSGBOX_NPC
+	end
+
+@ Project Ditto: NEW LINE for Sasha's review
+GoldenrodDeptStoreRoof_Text_Teacher:
+	.string "Oh, everything is so cheap!\p"
+	.string "I bought so much, my BAG's crammed!$"
+
+GoldenrodDeptStoreRoof_Binoculars1::
+	msgbox GoldenrodDeptStoreRoof_Text_Binoculars1, MSGBOX_SIGN
+	end
+
+@ Project Ditto: NEW LINE for Sasha's review
+GoldenrodDeptStoreRoof_Text_Binoculars1:
+	.string "These binoculars let me see far away.\n"
+	.string "Is that NEW BARK TOWN over there?\p"
+	.string "That's where we lived before HOENN.$"
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for GoldenrodDeptStoreRoof, translated by tools/ditto/import_crystal_events.py.
 @ Crystal map callback not ported: MAPCALLBACK_TILES, GoldenrodDeptStoreRoofCheckSaleChangeBlockCallback
@@ -89,16 +108,8 @@ GoldenrodDeptStoreRoof_PokefanMScript::
 	msgbox GoldenrodDeptStoreRoof_PokefanMText, MSGBOX_NPC
 	end
 
-GoldenrodDeptStoreRoof_TeacherScript::
-	msgbox GoldenrodDeptStoreRoof_TeacherText, MSGBOX_NPC
-	end
-
 GoldenrodDeptStoreRoof_BugCatcherScript::
 	msgbox GoldenrodDeptStoreRoof_BugCatcherText, MSGBOX_NPC
-	end
-
-GoldenrodDeptStoreRoof_Binoculars1::
-	msgbox GoldenrodDeptStoreRoof_Binoculars1Text, MSGBOX_SIGN
 	end
 
 GoldenrodDeptStoreRoof_Binoculars2::
@@ -128,20 +139,11 @@ GoldenrodDeptStoreRoof_PokefanMText:
 	.string "Maybe I'll sell off the BERRIES I've\n"
 	.string "collected…$"
 
-GoldenrodDeptStoreRoof_TeacherText:
-	.string "Oh, everything is so cheap!\p"
-	.string "I bought so much, my PACK's crammed!$"
-
 GoldenrodDeptStoreRoof_BugCatcherText:
 	.string "My POKéMON always get paralyzed or\n"
 	.string "poisoned when the chips are down…\p"
 	.string "So I came to buy some FULL HEAL.\p"
 	.string "I wonder if there's any left?$"
-
-GoldenrodDeptStoreRoof_Binoculars1Text:
-	.string "These binoculars let me see far away.\n"
-	.string "Maybe I can see my own house.\p"
-	.string "Is it the one with the green roof?$"
 
 GoldenrodDeptStoreRoof_Binoculars2Text:
 	.string "Hey! Some trainers are battling on the\n"

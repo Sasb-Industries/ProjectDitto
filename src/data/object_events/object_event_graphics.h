@@ -130,6 +130,24 @@ const u32 gObjectEventPic_DittoJirachi[] = INCGFX_U32("graphics/object_events/pi
 // The flat rock of the two sky spots: the Strength boulder, pressed flat.
 const u32 gObjectEventPic_DittoSkyRock[] = INCGFX_U32("graphics/object_events/pics/misc/ditto_sky_rock.png", ".4bpp", "-mwidth 2 -mheight 2");
 const u16 gObjectEventPal_DittoJirachi[] = INCGFX_U16("graphics/object_events/palettes/ditto_jirachi.pal", ".gbapal");
+// MILTANK and AMPHAROS: their party icons (tools/ditto/make_johto_pokemon_objects.py).
+// ditto:johto_mons begin (make_johto_pokemon_objects.py)
+const u32 gObjectEventPic_JohtoMiltank[] = INCGFX_U32("graphics/object_events/pics/misc/johto_miltank.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_JohtoAmpharos[] = INCGFX_U32("graphics/object_events/pics/misc/johto_ampharos.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_JohtoRedGyarados[] = INCGFX_U32("graphics/object_events/pics/misc/johto_red_gyarados.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_JohtoDragonite[] = INCGFX_U32("graphics/object_events/pics/misc/johto_dragonite.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_JohtoFarfetchd[] = INCGFX_U32("graphics/object_events/pics/misc/johto_farfetchd.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_JohtoMurkrow[] = INCGFX_U32("graphics/object_events/pics/misc/johto_murkrow.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_JohtoElectrode[] = INCGFX_U32("graphics/object_events/pics/misc/johto_electrode.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_JohtoDratini[] = INCGFX_U32("graphics/object_events/pics/misc/johto_dratini.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_JohtoPersian[] = INCGFX_U32("graphics/object_events/pics/misc/johto_persian.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_JohtoButterfree[] = INCGFX_U32("graphics/object_events/pics/misc/johto_butterfree.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_JohtoRattata[] = INCGFX_U32("graphics/object_events/pics/misc/johto_rattata.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u16 gObjectEventPal_JohtoMon0[] = INCGFX_U16("graphics/object_events/palettes/johto_mon_0.pal", ".gbapal");
+const u16 gObjectEventPal_JohtoMon1[] = INCGFX_U16("graphics/object_events/palettes/johto_mon_1.pal", ".gbapal");
+const u16 gObjectEventPal_JohtoMon2[] = INCGFX_U16("graphics/object_events/palettes/johto_mon_2.pal", ".gbapal");
+const u16 gObjectEventPal_JohtoMonRed[] = INCGFX_U16("graphics/object_events/palettes/johto_mon_red.pal", ".gbapal");
+// ditto:johto_mons end
 const u32 gObjectEventPic_DittoIncubator[] = INCGFX_U32("graphics/object_events/pics/misc/ditto_incubator.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u32 gObjectEventPic_ItemBall[] = INCGFX_U32("graphics/object_events/pics/misc/item_ball.png", ".4bpp");
 const u32 gObjectEventPic_ProfBirch[] = INCGFX_U32("graphics/object_events/pics/people/prof_birch.png", ".4bpp", "-mwidth 2 -mheight 4");
@@ -513,3 +531,23 @@ const u16 gObjectEventPal_KantoNpcPinkReflection[] = INCGFX_U16("graphics/object
 const u16 gObjectEventPal_KantoNpcBlueReflection[] = INCGFX_U16("graphics/object_events/palettes/kanto/npc_blue_reflection.pal", ".gbapal");
 const u16 gObjectEventPal_KantoNpcGreenReflection[] = INCGFX_U16("graphics/object_events/palettes/kanto/npc_green_reflection.pal", ".gbapal");
 // ditto:kanto_graphics end
+// ditto:johto_people begin (make_johto_people_objects.py)
+const u32 gObjectEventPic_JohtoPersonSilver[] = INCGFX_U32("graphics/object_events/pics/people/johto/silver.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u32 gObjectEventPic_JohtoPersonElm[] = INCGFX_U32("graphics/object_events/pics/people/johto/elm.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u32 gObjectEventPic_JohtoPersonFalkner[] = INCGFX_U32("graphics/object_events/pics/people/johto/falkner.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u32 gObjectEventPic_JohtoPersonBugsy[] = INCGFX_U32("graphics/object_events/pics/people/johto/bugsy.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u32 gObjectEventPic_JohtoPersonWhitney[] = INCGFX_U32("graphics/object_events/pics/people/johto/whitney.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u32 gObjectEventPic_JohtoPersonMorty[] = INCGFX_U32("graphics/object_events/pics/people/johto/morty.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u32 gObjectEventPic_JohtoPersonChuck[] = INCGFX_U32("graphics/object_events/pics/people/johto/chuck.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u32 gObjectEventPic_JohtoPersonJasmine[] = INCGFX_U32("graphics/object_events/pics/people/johto/jasmine.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u32 gObjectEventPic_JohtoPersonPryce[] = INCGFX_U32("graphics/object_events/pics/people/johto/pryce.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u32 gObjectEventPic_JohtoPersonClair[] = INCGFX_U32("graphics/object_events/pics/people/johto/clair.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u32 gObjectEventPic_JohtoPersonKimonoGirl[] = INCGFX_U32("graphics/object_events/pics/people/johto/kimono_girl.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u32 gObjectEventPic_JohtoPersonSage[] = INCGFX_U32("graphics/object_events/pics/people/johto/sage.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u32 gObjectEventPic_JohtoPersonEusine[] = INCGFX_U32("graphics/object_events/pics/people/johto/eusine.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u32 gObjectEventPic_JohtoPersonKurt[] = INCGFX_U32("graphics/object_events/pics/people/johto/kurt.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_JohtoSilver[] = INCGFX_U16("graphics/object_events/palettes/johto_silver.pal", ".gbapal");
+const u16 gObjectEventPal_JohtoSilverReflection[] = INCGFX_U16("graphics/object_events/palettes/johto_silver_reflection.pal", ".gbapal");
+const u16 gObjectEventPal_JohtoViolet[] = INCGFX_U16("graphics/object_events/palettes/johto_violet.pal", ".gbapal");
+const u16 gObjectEventPal_JohtoVioletReflection[] = INCGFX_U16("graphics/object_events/palettes/johto_violet_reflection.pal", ".gbapal");
+// ditto:johto_people end

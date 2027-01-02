@@ -49,16 +49,40 @@ RuinsOfAlphOutside_ScientistScript::
 	lockall
 	faceplayer
 	setvar VAR_0x8004, 0
+	@ which side he was spoken to from decides how the two of them set off
+	call_if_eq VAR_FACING, DIR_SOUTH, RuinsOfAlphOutside_FromAbove
+	call_if_eq VAR_FACING, DIR_EAST, RuinsOfAlphOutside_FromLeft
+	call_if_eq VAR_FACING, DIR_WEST, RuinsOfAlphOutside_FromRight
 RuinsOfAlphOutside_ScientistSceneContinue::
 	msgbox RuinsOfAlphOutside_Text_RuinsOfAlphOutsideScientistText, MSGBOX_DEFAULT
 	closemessage
 	setflag FLAG_JOHTO_A2_MET_RUINS_SCIENTIST
 	playbgm MUS_GSC_SHOW_ME_AROUND, FALSE
 	@ the scientist leads, the player follows one step behind (Crystal's `follow`)
+	goto_if_eq VAR_0x8004, 3, RuinsOfAlphOutside_Follow3
 	applymovement RuinsOfAlphOutside_Obj_Scientist, RuinsOfAlphOutside_Movement_ScientistWalksToLab
 	goto_if_eq VAR_0x8004, 1, RuinsOfAlphOutside_Follow1
 	goto_if_eq VAR_0x8004, 2, RuinsOfAlphOutside_Follow2
 	goto RuinsOfAlphOutside_Follow0
+
+RuinsOfAlphOutside_FromAbove::
+	setvar VAR_0x8004, 1
+	return
+
+RuinsOfAlphOutside_FromLeft::
+	setvar VAR_0x8004, 2
+	return
+
+RuinsOfAlphOutside_FromRight::
+	setvar VAR_0x8004, 3
+	return
+
+@ Spoken to from the east, the player stands on his road: he goes round by the north and the player falls in behind.
+@ (Crystal walks him straight through.)
+RuinsOfAlphOutside_Follow3::
+	applymovement RuinsOfAlphOutside_Obj_Scientist, RuinsOfAlphOutside_Movement_ScientistGoesRound
+	applymovement OBJ_EVENT_ID_PLAYER, RuinsOfAlphOutside_Movement_PlayerFollowsFromRight
+	goto RuinsOfAlphOutside_FollowDone
 
 RuinsOfAlphOutside_Follow1::
 	applymovement OBJ_EVENT_ID_PLAYER, RuinsOfAlphOutside_Movement_PlayerFollowsFromAbove
@@ -97,6 +121,34 @@ RuinsOfAlphOutside_Movement_ScientistWalksToLab:
 	step_end
 
 @ The player's trail: first into the scientist's tile, one step behind from there. (The delay lets the scientist leave.)
+@ (11,15) -> UP, RIGHT x4, UP, RIGHT x2, UP x2 -> (17,11)
+RuinsOfAlphOutside_Movement_ScientistGoesRound:
+	walk_up
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_up
+	walk_right
+	walk_right
+	walk_up
+	walk_up
+	step_end
+
+RuinsOfAlphOutside_Movement_PlayerFollowsFromRight:
+	delay_16
+	walk_left
+	walk_up
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_up
+	walk_right
+	walk_right
+	walk_up
+	step_end
+
 RuinsOfAlphOutside_Movement_PlayerFollowsFromAbove:
 	delay_16
 	walk_down
@@ -164,17 +216,18 @@ RuinsOfAlphOutside_Movement_StepUp:
 	walk_up
 	step_end
 
+@ Project Ditto: NEW LINE for Sasha's review
 RuinsOfAlphOutside_Text_RuinsOfAlphOutsideScientistText:
-	.string "Hm? That's a POKé DEX, isn't it? May I\n"
+	.string "Hm? That's a POKéDEX, isn't it? May I\n"
 	.string "see it?\p"
 	.string "There are so many kinds of POKéMON.\p"
 	.string "Hm? What's this?\p"
 	.string "What is this POKéMON?\p"
 	.string "It looks like the strange writing on the\n"
 	.string "walls of the RUINS.\p"
-	.string "If those drawings are really POKé MON,\n"
+	.string "If those drawings are really POKéMON,\n"
 	.string "there should be many more.\p"
-	.string "I know! Let me upgrade your POKé DEX.\n"
+	.string "I know! Bring that POKéDEX to the lab.\n"
 	.string "Follow me.$"
 
 RuinsOfAlphOutside_Text_RuinsOfAlphOutsideFisherText1:
@@ -244,6 +297,6 @@ RuinsOfAlphOutside_RuinsOfAlphSignText:
 	.string "RUINS OF ALPH VISITORS WELCOME$"
 
 RuinsOfAlphOutside_RuinsOfAlphResearchCenterSignText:
-	.string "RUINS OF ALPH RESEARCH CENTER THE\n"
-	.string "AUTHORITY ON THE RUINS OF ALPH$"
+	.string "RUINS OF ALPH RESEARCH CENTER\n"
+	.string "THE AUTHORITY ON THE RUINS OF ALPH$"
 @ END ditto:import_crystal_events

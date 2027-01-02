@@ -22,14 +22,15 @@ test(function()
     expect(not go(13, 30), "the shrine's shore cannot be reached before the whirlpool is cleared")
     expect(go(10, 19), "surfed to the whirlpool (" .. where() .. ")")
     face(KEY.DOWN)
-    expect(metatile(10, 20) == 9, "the whirlpool is at (10,20)")
+    local POOL, SEA = metatile(10, 20), 0x12B -- the whirlpool's own number changes with the retiling tool
+    expect(POOL >= 640, "the whirlpool is at (10,20) (metatile " .. POOL .. ")")
     interact()
     for _ = 1, 10 do
-        if metatile(10, 20) ~= 9 then break end
+        if metatile(10, 20) ~= POOL then break end
         hold(KEY.A, 4); wait(50)
     end
     wait(60); dismiss()
-    expect(metatile(10, 20) ~= 9, "Whirlpool clears it")
+    expect(metatile(10, 20) == SEA, "Whirlpool clears it to plain water (metatile " .. metatile(10, 20) .. ")")
     expect(go(13, 30), "surfed to the shrine island (" .. where() .. ")")
     step(KEY.RIGHT)
     expect(not surfing() and at(C.MAP_DRAGONS_DEN_B1F, 14, 30), "landed on the island (" .. where() .. ")")

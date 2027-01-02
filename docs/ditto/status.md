@@ -1,6 +1,6 @@
 # Project Ditto — status and roadmap
 
-Last updated: 2027-01-01.
+Last updated: 2027-01-02.
 
 This is the first file to read in a new session. It says where the project stands, what is in flight, and what to do next. Keep it current: update it in the same commit as any work that changes what is true here. Nothing important should live only in a chat.
 
@@ -70,6 +70,8 @@ Sasha's usage was running out, so the running work was closed out. How to go on:
 
 23. **Sasha's SD card has the build of `cb3f9bed6`** (2027-01-01), with the save kept: play time 27:46, five Hoenn badges, saved inside a Kanto mart. The player's build's own tests pass and it loads that save; Sasha chose not to wait for the full suite; it finished afterwards, 623 of 637. The other 14 were not faults in the game: 13 chapters of the Kanto playthrough fell over when Vermilion Gym's sailor turned and battled mid-check (test fixed, all 13 pass), and `kleg_hb_mossdeep` depends on the autopilot's luck (3 wins in 6 replays; not fixed). The old game, save and save state are in `~/Documents/Project Ditto save backups/2027-01-01 before update`.
 
+24. **The Johto pass** (Sasha, 2027-01-02, after reaching Johto) is built on `johto-overhaul`, **not yet in `main` or on the SD card: ask Sasha.** Brief and decisions in [johto_pass.md](johto_pass.md), the read-through in [johto_read.md](johto_read.md). All 166 layouts are in FireRed's tiles ([johto_retiling.md](johto_retiling.md)) and Crystal's tiles are out of the game; every scene and line was gone through against Crystal and for a veteran arriving from Kanto; Sevii is optional; the Route 27 ledges are closed and the "you need this" guards gone; gifts fit the level; SILVER, ELM, the leaders and others have battle pictures and map sprites of their own, and eleven Pokémon have map pictures. Full suite: 674 of 675 (11 failed at first: old expectations or luck in the tests, fixed); the one left is `kleg_hb_mossdeep`, which depends on the fight's luck. The player's build passes its own tests and loads Sasha's save of 2027-01-01 (27:46) unchanged. Saves carry over, also one made inside Johto (the tiles around the player are redrawn on loading). Questions 110 to 115 in [questions.md](questions.md). Weakest pictures: the Battle Tower hallway, Goldenrod's switch room, the department store's lift.
+
 ## Where we are
 
 The whole story can be played from Littleroot to Red: Hoenn to the storm, Kanto, Sevii, Johto, back through Kanto to Indigo, the end of Hoenn's story and its league, then Mt. Silver. All 386 Pokémon can be obtained (`check_dex.py`, 2026-12-22). How each part came about is in [history.md](history.md).
@@ -81,7 +83,7 @@ Nothing stands between here and Sasha's first real playthrough.
 - The sea link has no items to find.
 - Kanto and Johto trainers without hand-made moves still use the moves from before Legacy's level-up changes: re-running `import_frlg_trainers.py` changes 164 teams, many to much stronger moves (Sludge Bomb, Volt Tackle). Found 2026-12-26 and left alone, because it makes both regions harder: Sasha's call.
 - Real cartridges and a real link cable have never been tried.
-- Cosmetic: many Johto people and all Johto trainer pictures are stand-ins; no door animations in Kanto; the player does not spin on spinner tiles.
+- Cosmetic: Johto's named people have battle pictures and map sprites of their own (2027-01-02, not yet seen by Sasha); ordinary Johto trainers and townspeople still borrow Emerald's and FireRed's, Pryce, Bugsy and the rest have no cane or net on the map; no door animations in Kanto; the player does not spin on spinner tiles.
 - FireRed's Vs. Seeker and Fame Checker, and the link minigames, are left out on purpose.
 - Levels in all three regions, and most boss teams, are first drafts to be judged by playing. `check_level_curve.py` only estimates.
 - Elm's first starter is lost if the party and all 16 boxes are full (left alone: practically unreachable).

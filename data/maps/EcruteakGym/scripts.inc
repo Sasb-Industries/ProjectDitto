@@ -28,6 +28,7 @@ EcruteakGym_ForcedToLeave::
 	msgbox EcruteakGym_Text_Closed, MSGBOX_DEFAULT
 	closemessage
 	applymovement LOCALID_PLAYER, EcruteakGym_Movement_PlayerStepsDownSlowly
+	waitmovement 0
 	applymovement LOCALID_ECRUTEAK_GYM_GRAMPS, EcruteakGym_Movement_GrampsStepsDownSlowly
 	waitmovement 0
 	fadescreen FADE_TO_WHITE
@@ -160,13 +161,13 @@ EcruteakGym_Text_MortyWin:
 
 @ Project Ditto: NEW LINE for Sasha's review
 EcruteakGym_Text_MortyBadge:
-	.string "By having FOG-BADGE, POKéMON up to L76\n"
+	.string "By having FOGBADGE, POKéMON up to L81\n"
 	.string "will obey you.\p"
 	.string "I want you to have this too.$"
 
 EcruteakGym_Text_MortyTM:
 	.string "It's SHADOW BALL. It causes damage and\n"
-	.string "may reduce SPCL.DEF.\p"
+	.string "may reduce SP. DEF.\p"
 	.string "Use it if it appeals to you.$"
 
 EcruteakGym_Text_MortyAfter:
@@ -191,6 +192,11 @@ EcruteakGym_Text_GuideAfter:
 	.string "Whew, {PLAYER}. You did great!\p"
 	.string "I was cowering in the corner out of pure\n"
 	.string "terror!$"
+
+@ Project Ditto: NEW LINE for Sasha's review
+EcruteakGym_SagePingAfterBattleText:
+	.string "Our spirits slip in and out of sight,\n"
+	.string "but your POKéMON followed every one.$"
 
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for EcruteakGym, translated by tools/ditto/import_crystal_events.py.
@@ -235,10 +241,6 @@ EcruteakGym_SagePingSeenText:
 
 EcruteakGym_SagePingBeatenText:
 	.string "Ah! Well done!$"
-
-EcruteakGym_SagePingAfterBattleText:
-	.string "We use only ghosttype POKéMON.\p"
-	.string "No normal-type attack can harm them!$"
 
 EcruteakGym_MediumMarthaSeenText:
 	.string "I shall win!$"

@@ -1,0 +1,6 @@
+# Goldenrod's Game Corner, as Celadon's.
+set GameCorner
+primary Building
+include rooms
+include modern_corner
+rules corner game

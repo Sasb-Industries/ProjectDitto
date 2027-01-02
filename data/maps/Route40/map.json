@@ -206,7 +206,7 @@
       "x": 7,
       "y": 8,
       "elevation": 0,
-      "item": "ITEM_HYPER_POTION",
+      "item": "ITEM_BIG_PEARL",
       "flag": "FLAG_JOHTO_HIDDEN_ITEM_ROUTE_40_HYPER_POTION"
     }
   ]

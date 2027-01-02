@@ -1,29 +1,74 @@
-@ Project Ditto: Route 27 (johto_scripting.md, area 1). Arriving from Kanto (over Route 26, or by surf from
-@ Kanto's side) sets the New Bark house as the respawn once; the fisher's "first step" speech
-@ (Crystal: first step into Kanto) is the first step into JOHTO here.
+@ Project Ditto: Route 27 (johto_scripting.md, area 1). The only way here from KANTO is through TOHJO
+@ FALLS, out of its west door at (26,5): the fisher by the door greets the player there, once
+@ (Crystal: "your first step into KANTO"; JOHTO here). The three triggers around the door's landing tile
+@ (26,6) are all the ways on from it.
 Route27_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, Route27_OnTransition
 	.byte 0
 
+@ The New Bark house becomes the blackout respawn only west of the falls: a player still on the KANTO side
+@ of them (no WATERFALL yet) must not wake up past them.
 Route27_OnTransition:
-	call_if_unset FLAG_JOHTO_A1_ARRIVED, Route26_EventScript_SetHomeRespawn
 	setflag FLAG_JOHTO_A1_ARRIVED
+	goto_if_set FLAG_JOHTO_VISITED_NEW_BARK_TOWN, Route27_EventScript_TransitionDone
+	getplayerxy VAR_0x8004, VAR_0x8005
+	goto_if_ge VAR_0x8004, 31, Route27_EventScript_TransitionDone
+	setrespawn HEAL_LOCATION_JOHTO_PLAYERS_HOUSE
+Route27_EventScript_TransitionDone:
 	end
 
-Route27_FirstStepIntoJohtoLeft::
+@ Stepped south from the door's landing tile.
+Route27_FirstStepSouth::
 	lockall
 	goto_if_set FLAG_JOHTO_A1_SEEN_ROUTE27_FISHER, Route27_EventScript_FirstStepDone
-	applymovement LOCALID_ROUTE27_FISHER, Common_Movement_FaceLeft
+	@ A game that has seen NEW BARK came another way once (the old one-way ledge): say nothing.
+	goto_if_set FLAG_JOHTO_VISITED_NEW_BARK_TOWN, Route27_EventScript_FirstStepMissed
+	call Route27_EventScript_FisherCalls
+	applymovement LOCALID_ROUTE27_FISHER, Route27_Movement_FisherToSouth
 	waitmovement 0
-	goto Route27_EventScript_FirstStep
+	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkInPlaceFasterRight
+	waitmovement 0
+	call Route27_EventScript_FirstStepSpeech
+	applymovement LOCALID_ROUTE27_FISHER, Route27_Movement_FisherBackFromSouth
+	waitmovement 0
+	releaseall
 	end
 
-Route27_FirstStepIntoJohtoRight::
+@ Stepped east.
+Route27_FirstStepEast::
 	lockall
 	goto_if_set FLAG_JOHTO_A1_SEEN_ROUTE27_FISHER, Route27_EventScript_FirstStepDone
-	applymovement LOCALID_ROUTE27_FISHER, Common_Movement_FaceLeft
+	goto_if_set FLAG_JOHTO_VISITED_NEW_BARK_TOWN, Route27_EventScript_FirstStepMissed
+	call Route27_EventScript_FisherCalls
+	applymovement LOCALID_ROUTE27_FISHER, Route27_Movement_FisherToEast
 	waitmovement 0
-	goto Route27_EventScript_FirstStep
+	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkInPlaceFasterDown
+	waitmovement 0
+	call Route27_EventScript_FirstStepSpeech
+	applymovement LOCALID_ROUTE27_FISHER, Route27_Movement_FisherBackFromEast
+	waitmovement 0
+	releaseall
+	end
+
+@ Stepped west.
+Route27_FirstStepWest::
+	lockall
+	goto_if_set FLAG_JOHTO_A1_SEEN_ROUTE27_FISHER, Route27_EventScript_FirstStepDone
+	goto_if_set FLAG_JOHTO_VISITED_NEW_BARK_TOWN, Route27_EventScript_FirstStepMissed
+	call Route27_EventScript_FisherCalls
+	applymovement LOCALID_ROUTE27_FISHER, Route27_Movement_FisherToWest
+	waitmovement 0
+	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkInPlaceFasterRight
+	waitmovement 0
+	call Route27_EventScript_FirstStepSpeech
+	applymovement LOCALID_ROUTE27_FISHER, Route27_Movement_FisherBackFromWest
+	waitmovement 0
+	releaseall
+	end
+
+Route27_EventScript_FirstStepMissed::
+	setflag FLAG_JOHTO_A1_SEEN_ROUTE27_FISHER
+	goto Route27_EventScript_FirstStepDone
 	end
 
 Route27_EventScript_FirstStepDone::
@@ -31,40 +76,96 @@ Route27_EventScript_FirstStepDone::
 	releaseall
 	end
 
-Route27_EventScript_FirstStep::
+Route27_EventScript_FisherCalls::
 	setvar VAR_TEMP_F, 1
 	setflag FLAG_JOHTO_A1_SEEN_ROUTE27_FISHER
 	playse SE_PIN
 	applymovement LOCALID_ROUTE27_FISHER, Common_Movement_ExclamationMark
 	waitmovement 0
-	applymovement LOCALID_PLAYER, Common_Movement_FaceRight
-	waitmovement 0
-	msgbox Route27_FisherHey, MSGBOX_DEFAULT
-@ Project Ditto: NEW LINE for Sasha's review (Crystal says "first step into KANTO ... check your POKeGEAR MAP")
-	msgbox Route27_Text_FirstStepIntoJohto, MSGBOX_DEFAULT
-	releaseall
-	end
+	msgbox Route27_FisherHey
+	closemessage
+	return
 
+Route27_EventScript_FirstStepSpeech::
+	msgbox Route27_Text_FirstStepIntoJohto
+	closemessage
+	return
+
+@ He watches the door from (27,8).
+Route27_Movement_FisherToSouth:
+	walk_up
+	walk_in_place_faster_left
+	step_end
+
+Route27_Movement_FisherBackFromSouth:
+	walk_down
+	walk_in_place_faster_up
+	step_end
+
+Route27_Movement_FisherToEast:
+	walk_up
+	walk_in_place_faster_up
+	step_end
+
+Route27_Movement_FisherBackFromEast:
+	walk_down
+	walk_in_place_faster_up
+	step_end
+
+Route27_Movement_FisherToWest:
+	walk_up
+	walk_up
+	walk_left
+	walk_in_place_faster_left
+	step_end
+
+Route27_Movement_FisherBackFromWest:
+	walk_right
+	walk_down
+	walk_down
+	walk_in_place_faster_up
+	step_end
+
+@ Project Ditto: NEW LINE for Sasha's review (Crystal says "first step into KANTO ... check your POKeGEAR MAP")
 Route27_Text_FirstStepIntoJohto:
 	.string "Do you know what you just did?\p"
-	.string "You've taken your first step into\n"
-	.string "JOHTO.\p"
-	.string "Check the TOWN MAP and see.$"
+	.string "Coming out of TOHJO FALLS there,\n"
+	.string "you took your first step into JOHTO!\p"
+	.string "Check a map if you don't believe me.$"
 
 Route27_FisherHey:
 	.string "Hey!$"
 
-@ Project Ditto: hand-written so the line fits this game.
+@ Talked to afterwards (he cannot be reached before a trigger has fired).
 Route27_FisherScript::
-	msgbox Route27_Text_FisherKanto, MSGBOX_NPC
+	msgbox Route27_Text_FisherAfter, MSGBOX_NPC
 	end
 
 @ Project Ditto: NEW LINE for Sasha's review
-Route27_Text_FisherKanto:
-	.string "Do you know what you just did?\p"
-	.string "You've taken your first step into\n"
-	.string "KANTO.\p"
-	.string "Check a map and see.$"
+Route27_Text_FisherAfter:
+	.string "Going back to KANTO? Then it's up\n"
+	.string "TOHJO FALLS again.\p"
+	.string "The fish here swim up that waterfall\n"
+	.string "like it's nothing.$"
+
+@ Project Ditto: NEW LINE for Sasha's review
+Route27_TrainerCooltrainerfMegan::
+	trainerbattle_single TRAINER_JOHTO_COOLTRAINERF_MEGAN, Route27_CooltrainerfMeganSeenText, Route27_CooltrainerfMeganBeatenText
+	msgbox Route27_Text_MeganAfter, MSGBOX_AUTOCLOSE
+	end
+
+Route27_Text_MeganAfter:
+	.string "I'm checking out pre- and\n"
+	.string "postevolution POKéMON.\p"
+	.string "Some of them won't change until the sun\n"
+	.string "goes down. I stay up late for those!$"
+
+Route27_CooltrainerfMeganSeenText:
+	.string "It's rare to see anyone come here.\p"
+	.string "Are you training on your own?$"
+
+Route27_CooltrainerfMeganBeatenText:
+	.string "Oh! You're really strong!$"
 
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for Route27, translated by tools/ditto/import_crystal_events.py.
@@ -86,11 +187,6 @@ Route27_TrainerCooltrainermBrian::
 Route27_TrainerCooltrainerfReena::
 	trainerbattle_single TRAINER_JOHTO_COOLTRAINERF_REENA1, Route27_CooltrainerfReenaSeenText, Route27_CooltrainerfReenaBeatenText
 	msgbox Route27_CooltrainerfReenaAfterBattleText, MSGBOX_AUTOCLOSE
-	end
-
-Route27_TrainerCooltrainerfMegan::
-	trainerbattle_single TRAINER_JOHTO_COOLTRAINERF_MEGAN, Route27_CooltrainerfMeganSeenText, Route27_CooltrainerfMeganBeatenText
-	msgbox Route27_CooltrainerfMeganAfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
 Route27_TrainerPsychicGilbert::
@@ -145,21 +241,6 @@ Route27_CooltrainerfReenaAfterBattleText:
 	.string "You're just a kid, but you're not to be\n"
 	.string "underestimated either.$"
 
-Route27_CooltrainerfMeganSeenText:
-	.string "It's rare to see anyone come here.\p"
-	.string "Are you training on your own?$"
-
-Route27_CooltrainerfMeganBeatenText:
-	.string "Oh! You're really strong!$"
-
-Route27_CooltrainerfMeganAfterBattleText:
-	.string "I'm checking out pre- and\n"
-	.string "postevolution POKéMON.\p"
-	.string "Evolution really does make POKéMON\n"
-	.string "stronger.\p"
-	.string "But evolved forms also learn moves\n"
-	.string "later on.$"
-
 Route27_PsychicGilbertSeenText:
 	.string "Don't say a thing!\p"
 	.string "Let me guess what you're thinking.\p"
@@ -186,6 +267,6 @@ Route27_BirdKeeperJose2AfterBattleText:
 	.string "to command POKéMON.$"
 
 Route27_TohjoFallsSignText:
-	.string "TOHJO FALLS THE LINK BETWEEN KANTO\n"
-	.string "AND JOHTO$"
+	.string "TOHJO FALLS\n"
+	.string "THE LINK BETWEEN KANTO AND JOHTO$"
 @ END ditto:import_crystal_events

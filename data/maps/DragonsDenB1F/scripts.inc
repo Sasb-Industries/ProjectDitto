@@ -200,8 +200,8 @@ DragonsDenB1F_EggNoRoom::
 
 @ Project Ditto: NEW LINE for Sasha's review
 DragonsDenB1F_Text_EggOffer:
-	.string "SILVER: Wait. That POKéMON you let me\n"
-	.string "walk off with…\p"
+	.string "SILVER: Wait. The POKéMON I took from\n"
+	.string "that lab…\p"
 	.string "It had an EGG. I've no time for it.\n"
 	.string "You want it?$"
 
@@ -230,17 +230,17 @@ DragonsDenB1F_Movement_Down:
 	step_end
 
 DragonsDenB1F_Movement_ClairComes:
-	walk_right
-	walk_right
-	walk_right
-	walk_right
+	walk_slow_right
+	walk_slow_right
+	walk_slow_right
+	walk_slow_right
 	step_end
 
 DragonsDenB1F_Movement_ClairGoes:
-	walk_left
-	walk_left
-	walk_left
-	walk_left
+	walk_slow_left
+	walk_slow_left
+	walk_slow_left
+	walk_slow_left
 	step_end
 
 DragonsDenB1F_Text_Wait:
@@ -266,9 +266,8 @@ DragonsDenB1F_Text_NoRoom:
 DragonsDenB1F_Text_League:
 	.string "CLAIR: What's the matter? Aren't you\n"
 	.string "going on to the POKéMON LEAGUE?\p"
-	.string "Do you know how to get there?\p"
-	.string "From here, go to NEW BARK TOWN, and SURF\n"
-	.string "east to KANTO.\p"
+	.string "You came from KANTO, so you know the\n"
+	.string "road: over TOHJO FALLS, and on east.\p"
 	.string "The route there is very tough.\p"
 	.string "The LEAGUE wants all eight of KANTO's\n"
 	.string "BADGES, too.\p"
@@ -388,7 +387,7 @@ DragonsDenB1F_TwinsLeaandpia2AfterBattleText:
 	.string "MASTER will be angry with you.$"
 
 DragonsDenB1F_DragonShrineSignpostText:
-	.string "DRAGON SHRINE A shrine honoring the\n"
-	.string "dragon POKéMON said to have lived in\l"
-	.string "DRAGON'S DEN.$"
+	.string "DRAGON SHRINE\p"
+	.string "A shrine honoring the dragon POKéMON\n"
+	.string "said to have lived in DRAGON'S DEN.$"
 @ END ditto:import_crystal_events

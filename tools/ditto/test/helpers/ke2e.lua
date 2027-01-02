@@ -157,6 +157,12 @@ function ke2eAdvance(limit)
         if ke2eVerbose and n % 10 == 0 then log("msg: " .. keMessage():sub(1, 100)) end
         -- only A is pressed, so a disabled first move would be picked for ever
         if ktrInBattle() then emu:write16(sym("gDisableStructs") + 4, 0); ktrNoTorment() end
+        -- a double battle: keep the second Pokemon up (A alone cannot send in another for it)
+        if ktrInBattle() and emu:read8(sym("gBattlersCount")) == 4 then
+            local m = sym("gBattleMons") + 2 * 0x58
+            if emu:read16(m + 0x28) > 0 then emu:write16(m + 0x28, emu:read16(m + 0x2C)) end
+            emu:write16(m + 4, 5000) -- Defense: two Cross Chops a turn beat BLISSEY otherwise
+        end
         if not (ke2eHook and ke2eHook()) then hold(KEY.A, 4); wait(16) end
         n = n + 1
         if n % 100 == 0 then shot("ke2e_progress") end

@@ -15,10 +15,10 @@ MahoganyMart1F_OnLoadStairs::
 	end
 
 MahoganyMart1F_ShowStairs::
-	setmetatile 6, 2, 36, FALSE
-	setmetatile 7, 2, 9, TRUE
-	setmetatile 6, 3, 9, FALSE
-	setmetatile 7, 3, 37, FALSE
+	setmetatile 6, 2, METATILE_Johto_TradShops_STAIR_SIDE, FALSE
+	setmetatile 7, 2, METATILE_Johto_TradShops_STAIRWELL, TRUE
+	setmetatile 6, 3, METATILE_Johto_TradShops_TATAMI_RIGHT, FALSE
+	setmetatile 7, 3, METATILE_Johto_TradShops_STAIRS, FALSE
 	return
 
 MahoganyMart1F_OnFrame:
@@ -69,9 +69,11 @@ MahoganyMart1F_LanceUncoversStairsScene::
 	lockall
 	delay 15
 	msgbox MahoganyMart1F_Text_LanceDragoniteHyperBeamText, MSGBOX_DEFAULT
+	closemessage
 	delay 15
 	playse SE_M_STRENGTH
 	applymovement 4, MahoganyMart1F_Movement_DragoniteTackle
+	waitmovement 0
 	applymovement 2, MahoganyMart1F_Movement_BlackBeltKnockedBack
 	waitmovement 0
 	delay 15
@@ -80,12 +82,18 @@ MahoganyMart1F_LanceUncoversStairsScene::
 	applymovement 3, MahoganyMart1F_Movement_LanceApproachPlayer
 	waitmovement 3
 	msgbox MahoganyMart1F_Text_LanceRadioText, MSGBOX_DEFAULT
+	closemessage
+	@ Crystal's follow: the player walks behind him, a frame later so each tile is free
 	applymovement 3, MahoganyMart1F_Movement_LanceApproachPharmacist
+	applymovement OBJ_EVENT_ID_PLAYER, MahoganyMart1F_Movement_PlayerFollowsToPharmacist
+	waitmovement 0
 	applymovement 1, MahoganyMart1F_Movement_PharmacistShovedAside
 	waitmovement 0
 	applymovement 3, MahoganyMart1F_Movement_LanceApproachHiddenStairs
-	waitmovement 3
+	applymovement OBJ_EVENT_ID_PLAYER, MahoganyMart1F_Movement_PlayerFollowsToStairs
+	waitmovement 0
 	msgbox MahoganyMart1F_Text_LanceStairsText, MSGBOX_DEFAULT
+	closemessage
 	applymovement 1, Common_Movement_ExclamationMark
 	playse SE_PIN
 	call MahoganyMart1F_ShowStairs
@@ -95,6 +103,7 @@ MahoganyMart1F_LanceUncoversStairsScene::
 	applymovement 3, Common_Movement_FaceLeft
 	waitmovement 3
 	msgbox MahoganyMart1F_Text_LanceSplitUpText, MSGBOX_DEFAULT
+	closemessage
 	applymovement 3, MahoganyMart1F_Movement_LanceGoDownStairs
 	waitmovement 3
 	playse SE_EXIT
@@ -105,12 +114,16 @@ MahoganyMart1F_LanceUncoversStairsScene::
 	end
 
 MahoganyMart1F_Movement_DragoniteTackle:
+	lock_facing_direction
 	walk_fast_left
 	walk_fast_right
+	unlock_facing_direction
 	step_end
 
 MahoganyMart1F_Movement_BlackBeltKnockedBack:
+	lock_facing_direction
 	walk_fast_left
+	unlock_facing_direction
 	face_down
 	face_left
 	face_up
@@ -118,8 +131,9 @@ MahoganyMart1F_Movement_BlackBeltKnockedBack:
 	step_end
 
 MahoganyMart1F_Movement_PharmacistShovedAside:
+	lock_facing_direction
 	walk_fast_left
-	face_down
+	unlock_facing_direction
 	step_end
 
 MahoganyMart1F_Movement_LanceApproachPlayer:
@@ -136,6 +150,20 @@ MahoganyMart1F_Movement_LanceApproachPharmacist:
 MahoganyMart1F_Movement_LanceApproachHiddenStairs:
 	walk_slow_up
 	walk_slow_right
+	walk_slow_right
+	step_end
+
+MahoganyMart1F_Movement_PlayerFollowsToPharmacist:
+	delay_1
+	walk_slow_up
+	walk_slow_right
+	walk_slow_up
+	step_end
+
+MahoganyMart1F_Movement_PlayerFollowsToStairs:
+	delay_1
+	walk_slow_up
+	walk_slow_up
 	walk_slow_right
 	step_end
 

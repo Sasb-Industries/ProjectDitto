@@ -470,7 +470,7 @@
 // END ditto:import_frlg_trainers:constants
 // BEGIN ditto:import_crystal_trainers:constants (generated, do not edit by hand)
 // Johto trainer classes with no Emerald or Kanto equivalent (names and prize money only; the
-// pictures are stand-ins, see tools/ditto/import_crystal_trainers.py).
+// pictures: see tools/ditto/import_crystal_trainers.py).
 #define TRAINER_CLASS_JOHTO_SKIER                0x55
 #define TRAINER_CLASS_JOHTO_TEACHER              0x56
 #define TRAINER_CLASS_JOHTO_EXECUTIVE            0x57
@@ -482,4 +482,22 @@
 #define TRAINER_CLASS_JOHTO_OFFICER              0x5d
 #define TRAINER_CLASS_JOHTO_MYSTICALMAN          0x5e
 // END ditto:import_crystal_trainers:constants
+// BEGIN ditto:johto_trainer_pics:constants (make_johto_trainer_pics.py)
+#define TRAINER_PIC_JOHTO_RIVAL1                      154
+#define TRAINER_PIC_JOHTO_RIVAL2                      155
+#define TRAINER_PIC_JOHTO_FALKNER                     156
+#define TRAINER_PIC_JOHTO_BUGSY                       157
+#define TRAINER_PIC_JOHTO_WHITNEY                     158
+#define TRAINER_PIC_JOHTO_MORTY                       159
+#define TRAINER_PIC_JOHTO_CHUCK                       160
+#define TRAINER_PIC_JOHTO_JASMINE                     161
+#define TRAINER_PIC_JOHTO_PRYCE                       162
+#define TRAINER_PIC_JOHTO_CLAIR                       163
+#define TRAINER_PIC_JOHTO_EXECUTIVE_M                 164
+#define TRAINER_PIC_JOHTO_EXECUTIVE_F                 165
+#define TRAINER_PIC_JOHTO_KIMONO_GIRL                 166
+#define TRAINER_PIC_JOHTO_SAGE                        167
+#define TRAINER_PIC_JOHTO_MEDIUM                      168
+#define TRAINER_PIC_JOHTO_MYSTICALMAN                 169
+// END ditto:johto_trainer_pics:constants
 #endif  // GUARD_TRAINERS_H

@@ -26,8 +26,10 @@ EcruteakPokecenter1F_BillScene:
 	clearflag FLAG_JOHTO_HIDE_ECRUTEAK_POKE_CENTER_BILL
 	addobject LOCALID_ECRUTEAK_POKECENTER_1F_BILL
 	applymovement LOCALID_ECRUTEAK_POKECENTER_1F_BILL, EcruteakPokecenter1F_Movement_BillIn
+	waitmovement 0
 	applymovement LOCALID_PLAYER, EcruteakPokecenter1F_Movement_PlayerIn
 	waitmovement 0
+	call EcruteakPokecenter1F_NurseLooks
 	getplayerxy VAR_0x8004, VAR_0x8005
 	call_if_eq VAR_0x8004, 4, EcruteakPokecenter1F_BillStepsRight
 	msgbox EcruteakPokecenter1F_Text_Bill1, MSGBOX_DEFAULT
@@ -44,6 +46,18 @@ EcruteakPokecenter1F_BillScene:
 	setflag FLAG_JOHTO_STORY_BILL_SCENE_DONE
 	releaseall
 	end
+
+@ the nurse looks round twice at the stranger, as in Crystal
+EcruteakPokecenter1F_NurseLooks:
+	turnobject LOCALID_ECRUTEAK_POKECENTER_1F_NURSE, DIR_NORTH
+	delay 10
+	turnobject LOCALID_ECRUTEAK_POKECENTER_1F_NURSE, DIR_SOUTH
+	delay 30
+	turnobject LOCALID_ECRUTEAK_POKECENTER_1F_NURSE, DIR_NORTH
+	delay 10
+	turnobject LOCALID_ECRUTEAK_POKECENTER_1F_NURSE, DIR_SOUTH
+	delay 20
+	return
 
 EcruteakPokecenter1F_BillStepsRight:
 	applymovement LOCALID_ECRUTEAK_POKECENTER_1F_BILL, EcruteakPokecenter1F_Movement_BillRight
@@ -112,33 +126,49 @@ EcruteakPokecenter1F_Text_Pokefan:
 	.string "marvelous. Just like the way they use\l"
 	.string "their POKéMON.$"
 
+@ Project Ditto: NEW LINE for Sasha's review
 EcruteakPokecenter1F_Text_Bill1:
-	.string "Hi, I'm BILL. And who are you?\p"
-	.string "Hmm, {PLAYER}, huh? You've come at the\n"
-	.string "right time.$"
+	.string "BILL: {PLAYER}! Of all the people to\n"
+	.string "run into way out here!\p"
+	.string "You've come a long way since KANTO.$"
 
+@ Project Ditto: NEW LINE for Sasha's review
 EcruteakPokecenter1F_Text_Bill2:
-	.string "I just finished adjustments on my TIME\n"
-	.string "CAPSULE.\p"
-	.string "You know that POKéMON can be traded,\n"
-	.string "right?\p"
-	.string "My TIME CAPSULE was developed to\n"
-	.string "enable trades with the past.\p"
-	.string "But you can't send anything that\n"
-	.string "didn't exist in the past.\p"
-	.string "If you did, the PC in the past would\n"
-	.string "have a breakdown.\p"
-	.string "So you have to remove anything that\n"
-	.string "wasn't around in the past.\p"
-	.string "Put simply, no sending new moves or\n"
-	.string "new POKéMON in the TIME CAPSULE.\p"
-	.string "Don't you worry. I'm done with the\n"
-	.string "adjustments.\p"
-	.string "Tomorrow, TIME CAPSULES will be running\n"
-	.string "at all POKéMON CENTERS.\p"
-	.string "I have to hurry on back to GOLDENROD\n"
+	.string "I came out to check over the link\n"
+	.string "counter in this POKéMON CENTER.\p"
+	.string "It's all shipshape now, so trading\n"
+	.string "with friends should go off fine.\p"
+	.string "I've got to hurry back to GOLDENROD\n"
 	.string "and see my folks.\p"
+	.string "Drop by our house there. I might need\n"
+	.string "your help with something.\p"
 	.string "Buh-bye!$"
+
+@ Project Ditto: stale once the Mahogany base is cleared
+EcruteakPokecenter1F_GymGuideScript::
+	lock
+	faceplayer
+	goto_if_set FLAG_JOHTO_STORY_ROCKET_BASE_CLEARED, EcruteakPokecenter1F_GymGuideScript_Cleared
+	msgbox EcruteakPokecenter1F_GymGuideText, MSGBOX_DEFAULT
+	release
+	end
+
+EcruteakPokecenter1F_GymGuideScript_Cleared::
+	msgbox EcruteakPokecenter1F_GymGuideText_Cleared, MSGBOX_DEFAULT
+	release
+	end
+
+EcruteakPokecenter1F_GymGuideText:
+	.string "LAKE OF RAGE…\n"
+	.string "The appearance of a GYARADOS swarm…\p"
+	.string "I smell a conspiracy. I know it!$"
+
+@ Project Ditto: NEW LINE for Sasha's review
+EcruteakPokecenter1F_GymGuideText_Cleared:
+	.string "The GYARADOS swarm at the LAKE OF RAGE\n"
+	.string "is over.\p"
+	.string "A conspiracy, just like I said.\n"
+	.string "I knew it!$"
 
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for EcruteakPokecenter1F, translated by tools/ditto/import_crystal_events.py.
@@ -157,16 +187,7 @@ EcruteakPokecenter1F_CooltrainerFScript::
 	msgbox EcruteakPokecenter1F_CooltrainerFText, MSGBOX_NPC
 	end
 
-EcruteakPokecenter1F_GymGuideScript::
-	msgbox EcruteakPokecenter1F_GymGuideText, MSGBOX_NPC
-	end
-
 EcruteakPokecenter1F_CooltrainerFText:
 	.string "MORTY, the GYM LEADER, is soooo cool.\p"
 	.string "His POKéMON are really tough too.$"
-
-EcruteakPokecenter1F_GymGuideText:
-	.string "LAKE OF RAGE…\p"
-	.string "The appearance of a GYARADOS swarm…\p"
-	.string "I smell a conspiracy. I know it!$"
 @ END ditto:import_crystal_events

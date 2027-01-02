@@ -28,7 +28,7 @@
       "flag": "FLAG_JOHTO_HIDE_DRAGONS_DEN_B1F_DRAGON_FANG"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_GIRL_2",
+      "graphics_id": "OBJ_EVENT_GFX_JOHTO_CLAIR",
       "x": 14,
       "y": 30,
       "elevation": 3,
@@ -42,7 +42,7 @@
       "local_id": "LOCALID_JOHTO_DEN_CLAIR"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_BOY_3",
+      "graphics_id": "OBJ_EVENT_GFX_JOHTO_SILVER",
       "x": 20,
       "y": 23,
       "elevation": 3,

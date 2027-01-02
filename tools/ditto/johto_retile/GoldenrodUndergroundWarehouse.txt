@@ -1,0 +1,59 @@
+# The warehouse under GOLDENROD: the hideout's walls and FireRed's Rocket Warehouse crates.
+set Hideout
+primary Building
+include rooms
+include under
+rules under style=hide
+alias f = SilphCo:281
+alias g = SilphCo:282
+# the way down from the switch room, and the stairs up to the store's basement
+at 2 12
+f+matl/u f+matr/u
+
+at 17 2
+f+stairup
+
+at 2 2
+SilphCo:3F0 SilphCo:3F1
+SilphCo:3F8 SilphCo:3F9
+
+at 2 4
+SilphCo:3F0 SilphCo:3F1
+SilphCo:3F8 SilphCo:3F9
+
+at 10 2
+SilphCo:3F0 SilphCo:3F1
+SilphCo:3F8 SilphCo:3F9
+
+at 12 2
+SilphCo:3F0 SilphCo:3F1
+SilphCo:3F8 SilphCo:3F9
+
+at 10 6
+SilphCo:3F0 SilphCo:3F1
+SilphCo:3F8 SilphCo:3F9
+
+at 12 6
+SilphCo:3F0 SilphCo:3F1
+SilphCo:3F8 SilphCo:3F9
+
+at 10 8
+SilphCo:3F0 SilphCo:3F1
+SilphCo:3F8 SilphCo:3F9
+
+at 6 14
+SilphCo:3F0 SilphCo:3F1
+SilphCo:3F8 SilphCo:3F9
+
+at 12 14
+SilphCo:3F0 SilphCo:3F1
+SilphCo:3F8 SilphCo:3F9
+
+at 14 14
+SilphCo:3F0 SilphCo:3F1
+SilphCo:3F8 SilphCo:3F9
+
+at 16 14
+SilphCo:3F0 SilphCo:3F1
+SilphCo:3F8 SilphCo:3F9
+

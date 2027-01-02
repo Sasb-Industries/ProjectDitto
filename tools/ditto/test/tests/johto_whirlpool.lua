@@ -10,8 +10,10 @@ test(function()
     setvar(C.VAR_JOHTO_A6_B2F_SCENE, 2)
     setflag(C.FLAG_JOHTO_HIDE_TEAM_ROCKET_BASE_B2F_ELECTRODE_1)
     setflag(C.FLAG_JOHTO_HIDE_TEAM_ROCKET_BASE_B2F_ELECTRODE_2)
-    warp(C.MAP_TEAM_ROCKET_BASE_B2F, 6, 9)
-    face(KEY.RIGHT)
+    setflag(C.FLAG_JOHTO_HIDE_TEAM_ROCKET_BASE_B2F_LANCE)
+    setflag(C.FLAG_JOHTO_A6_TRANSMITTER_DOOR_OPEN)
+    warp(C.MAP_TEAM_ROCKET_BASE_B2F, 8, 9) -- the Electrodes are only reached from their east side
+    face(KEY.LEFT)
     hold(KEY.A, 4); wait(60)
     ja6Mash(260)
     shot("johto_whirlpool_giver")
@@ -29,31 +31,32 @@ test(function()
     expect(startsurf(KEY.RIGHT), "surfing on Route 27 (" .. where() .. ")")
     expect(go(66, 15), "surfed up to the whirlpool from the south (" .. where() .. ")")
     face(KEY.UP)
-    expect(metatile(66, 14) == 9, "the whirlpool is at (66,14) (metatile " .. metatile(66, 14) .. ")")
+    local POOL, SEA = metatile(66, 14), 0x12B  -- the whirlpool's own number changes with the retiling tool
+    expect(POOL >= 640, "the whirlpool is at (66,14) (metatile " .. metatile(66, 14) .. ")")
     expect(not step(KEY.UP), "it blocks the way north")
 
     -- No badge: only the hint.
     interact()
     shot("johto_whirlpool_hint")
     expect(dismiss() > 0, "without the GLACIERBADGE the whirlpool shows a hint")
-    expect(metatile(66, 14) == 9, "and stays")
+    expect(metatile(66, 14) == POOL, "and stays")
 
     -- Badge and HM09 (the Gyarados can learn Whirlpool without knowing it).
     setflag(C.FLAG_BADGE_JOHTO_7_GET)
     interact()
     shot("johto_whirlpool_prompt")
     for _ = 1, 10 do
-        if metatile(66, 14) ~= 9 then break end
+        if metatile(66, 14) ~= POOL then break end
         hold(KEY.A, 4); wait(50)
     end
     wait(60); dismiss()
     shot("johto_whirlpool_cleared")
-    expect(metatile(66, 14) == 11, "Whirlpool clears it to plain water (metatile " .. metatile(66, 14) .. ")")
+    expect(metatile(66, 14) == SEA, "Whirlpool clears it to plain water (metatile " .. metatile(66, 14) .. ")")
     expect(step(KEY.UP) and at(C.MAP_ROUTE_27, 66, 14), "and the player surfs onto it (" .. where() .. ")")
     expect(step(KEY.UP) and at(C.MAP_ROUTE_27, 66, 13), "and through it (" .. where() .. ")")
 
     -- Leave and come back: the whirlpool is back, as in Crystal.
     warp(C.MAP_NEW_BARK_TOWN, 10, 9)
     warp(C.MAP_ROUTE_27, 61, 12)
-    expect(metatile(66, 14) == 9, "after reloading the map the whirlpool is back (metatile " .. metatile(66, 14) .. ")")
+    expect(metatile(66, 14) == POOL, "after reloading the map the whirlpool is back (metatile " .. metatile(66, 14) .. ")")
 end)

@@ -45,7 +45,7 @@ GoldenrodUndergroundWarehouse_Text_DirectorAfterText:
 	.string "POKéMON using a special signal!\p"
 	.string "You're the only one I can call on.\p"
 	.string "Please save the RADIO TOWER…\p"
-	.string "And all the POKé MON nationwide!$"
+	.string "And all the POKéMON nationwide!$"
 
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for GoldenrodUndergroundWarehouse, translated by tools/ditto/import_crystal_events.py.

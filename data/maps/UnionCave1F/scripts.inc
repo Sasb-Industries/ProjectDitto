@@ -1,3 +1,8 @@
+@ Project Ditto: NEW LINE for Sasha's review (Larry's Friday is right; weekends contradicted him)
+UnionCave1F_FirebreatherBillAfterBattleText:
+	.string "I came on a weekend to hear the roars.\n"
+	.string "Not a peep!$"
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for UnionCave1F, translated by tools/ditto/import_crystal_events.py.
 
@@ -30,19 +35,19 @@ UnionCave1F_TrainerFirebreatherBill::
 	end
 
 UnionCave1F_GreatBall::
-	finditem ITEM_GREAT_BALL
+	finditem ITEM_ULTRA_BALL, 3
 	end
 
 UnionCave1F_XAttack::
-	finditem ITEM_X_ATTACK
+	finditem ITEM_PROTEIN
 	end
 
 UnionCave1F_Potion::
-	finditem ITEM_POTION
+	finditem ITEM_NUGGET
 	end
 
 UnionCave1F_Awakening::
-	finditem ITEM_AWAKENING
+	finditem ITEM_MAX_REVIVE
 	end
 
 UnionCave1F_HikerDanielSeenText:
@@ -54,7 +59,7 @@ UnionCave1F_HikerDanielBeatenText:
 
 UnionCave1F_HikerDanielAfterBattleText:
 	.string "I was conned into buying a\n"
-	.string "SLOWPOKE-TAIL.\p"
+	.string "SLOWPOKETAIL.\p"
 	.string "I feel sorry for the poor POKéMON.$"
 
 UnionCave1F_PokemaniacLarrySeenText:
@@ -64,7 +69,7 @@ UnionCave1F_PokemaniacLarrySeenText:
 	.string "Then you're my collecting rival!$"
 
 UnionCave1F_PokemaniacLarryBeatenText:
-	.string "Ugh. My poor POKé MON…$"
+	.string "Ugh. My poor POKéMON…$"
 
 UnionCave1F_PokemaniacLarryAfterBattleText:
 	.string "Every Friday, you can hear POKéMON\n"
@@ -101,8 +106,4 @@ UnionCave1F_FirebreatherBillSeenText:
 
 UnionCave1F_FirebreatherBillBeatenText:
 	.string "I flamed out!$"
-
-UnionCave1F_FirebreatherBillAfterBattleText:
-	.string "On weekends, you can hear strange\n"
-	.string "roars from deep in the cave.$"
 @ END ditto:import_crystal_events

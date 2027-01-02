@@ -15,7 +15,7 @@
   "connections": null,
   "object_events": [
     {
-      "graphics_id": "OBJ_EVENT_GFX_KANTO_PIDGEY",
+      "graphics_id": "OBJ_EVENT_GFX_JOHTO_FARFETCHD",
       "x": 14,
       "y": 31,
       "elevation": 3,
@@ -80,7 +80,7 @@
       "flag": "FLAG_JOHTO_ITEM_ILEX_FOREST_REVIVE"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_KANTO_OLD_MAN_2",
+      "graphics_id": "OBJ_EVENT_GFX_JOHTO_KURT",
       "x": 8,
       "y": 29,
       "elevation": 3,
@@ -236,7 +236,7 @@
       "x": 11,
       "y": 7,
       "elevation": 0,
-      "item": "ITEM_ETHER",
+      "item": "ITEM_MAX_ELIXIR",
       "flag": "FLAG_JOHTO_HIDDEN_ITEM_ILEX_FOREST_ETHER"
     },
     {
@@ -244,7 +244,7 @@
       "x": 22,
       "y": 14,
       "elevation": 0,
-      "item": "ITEM_SUPER_POTION",
+      "item": "ITEM_MAX_POTION",
       "flag": "FLAG_JOHTO_HIDDEN_ITEM_ILEX_FOREST_SUPER_POTION"
     },
     {

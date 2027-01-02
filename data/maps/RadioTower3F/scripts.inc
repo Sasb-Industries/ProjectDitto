@@ -16,14 +16,14 @@ RadioTower3F_OnLoad::
 
 @ Crystal blocks $2a (14,2) and $01 (14,4).
 RadioTower3F_EventScript_OpenShutter::
-	setmetatile 14, 2, 46, TRUE
-	setmetatile 15, 2, 2, TRUE
-	setmetatile 14, 3, 48, FALSE
-	setmetatile 15, 3, 1, FALSE
-	setmetatile 14, 4, 1, FALSE
-	setmetatile 15, 4, 1, FALSE
-	setmetatile 14, 5, 1, FALSE
-	setmetatile 15, 5, 1, FALSE
+	setmetatile 14, 2, METATILE_Johto_RadioTower_SHUTTER_SLOT, TRUE
+	setmetatile 15, 2, METATILE_Johto_RadioTower_SHUTTER_WALL, TRUE
+	setmetatile 14, 3, METATILE_Johto_RadioTower_SHUTTER_SLOTFOOT, FALSE
+	setmetatile 15, 3, METATILE_Johto_RadioTower_FLOOR_SHADE, FALSE
+	setmetatile 14, 4, METATILE_Johto_RadioTower_FLOOR, FALSE
+	setmetatile 15, 4, METATILE_Johto_RadioTower_FLOOR, FALSE
+	setmetatile 14, 5, METATILE_Johto_RadioTower_FLOOR, FALSE
+	setmetatile 15, 5, METATILE_Johto_RadioTower_FLOOR, FALSE
 	return
 
 RadioTower3F_CardKeySlotScript::
@@ -73,7 +73,8 @@ RadioTower3F_EventScript_IsDirectorSafe::
 
 RadioTower3F_EventScript_GiveSunnyDay::
 	msgbox RadioTower3F_Text_RadioTower3FCooltrainerFYoureMyHeroText, MSGBOX_DEFAULT
-	giveitem ITEM_TM11
+	@ Project Ditto: a SUN STONE, not Crystal's TM (SUNNY DAY lies free in KANTO's SAFARI ZONE).
+	giveitem ITEM_SUN_STONE
 	goto_if_eq VAR_RESULT, FALSE, RadioTower3F_EventScript_SunnyDayNoRoom
 	setflag FLAG_JOHTO_A7_GOT_SUNNY_DAY
 	msgbox RadioTower3F_Text_RadioTower3FCooltrainerFItsSunnyDayText, MSGBOX_DEFAULT
@@ -93,7 +94,7 @@ RadioTower3F_Text_InsertedTheCardKeyText:
 	.string "{PLAYER} inserted the CARD KEY.$"
 
 RadioTower3F_Text_RadioTower3FGymGuideText_Rockets:
-	.string "To trainers, POKé MON are their beloved\n"
+	.string "To trainers, POKéMON are their beloved\n"
 	.string "partners.\p"
 	.string "It's terrible how TEAM ROCKET is trying\n"
 	.string "to control POKéMON.$"
@@ -118,12 +119,19 @@ RadioTower3F_Text_RadioTower3FCooltrainerFYoureMyHeroText:
 	.string "Thank you! You're my hero!\p"
 	.string "This is a token of my appreciation.$"
 
+@ Project Ditto: NEW LINE for Sasha's review
 RadioTower3F_Text_RadioTower3FCooltrainerFItsSunnyDayText:
-	.string "It's SUNNY DAY. It powers up firetype\n"
-	.string "moves for a while.$"
+	.string "It's a SUN STONE. I held it tight while\n"
+	.string "the ROCKETS were here. It's yours now.$"
 
 RadioTower3F_Text_RadioTower3FCooltrainerFYouWereMarvelousText:
 	.string "You were simply marvelous!$"
+
+@ Project Ditto: NEW LINE for Sasha's review (386 species, not 200)
+RadioTower3F_SuperNerdText:
+	.string "We have recordings of the cries of all\n"
+	.string "POKéMON that have been found.\p"
+	.string "We must have hundreds of kinds.$"
 
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for RadioTower3F, translated by tools/ditto/import_crystal_events.py.
@@ -160,11 +168,6 @@ RadioTower3F_PersonnelSign::
 RadioTower3F_PokemonMusicSign::
 	msgbox RadioTower3F_PokemonMusicSignText, MSGBOX_SIGN
 	end
-
-RadioTower3F_SuperNerdText:
-	.string "We have recordings of the cries of all\n"
-	.string "POKéMON that have been found.\p"
-	.string "We must have about 200 kinds.$"
 
 RadioTower3F_GruntM7SeenText:
 	.string "I've been given strict orders.\p"

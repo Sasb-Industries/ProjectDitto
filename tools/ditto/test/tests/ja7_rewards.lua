@@ -1,4 +1,4 @@
--- After clearing: SUNNY DAY, DJ MARY's SILK SCARF, the gym guide and BUENA's plain lines.
+-- After clearing: the SUN STONE, DJ MARY's SILK SCARF, the gym guide and BUENA's plain lines.
 test(function()
     ja3Ready()
     setflag(C.FLAG_JOHTO_STORY_RADIO_TOWER_CLEARED)
@@ -10,7 +10,7 @@ test(function()
         if not flag(C.FLAG_JOHTO_A7_GOT_SUNNY_DAY) then talkTo(C.MAP_RADIO_TOWER_3F, p[1], p[2], p[3]) end
     end
     shot("ja7_sunny")
-    expect(flag(C.FLAG_JOHTO_A7_GOT_SUNNY_DAY) and hmcount(C.ITEM_TM11) == 1, "SUNNY DAY")
+    expect(flag(C.FLAG_JOHTO_A7_GOT_SUNNY_DAY) and ka1BagCount(C.ITEM_SUN_STONE) == 1, "SUN STONE")
     talkTo(C.MAP_RADIO_TOWER_4F, 14, 7, KEY.UP)
     shot("ja7_mary")
     expect(flag(C.FLAG_JOHTO_A7_GOT_PINK_BOW) and ka1BagCount(C.ITEM_SILK_SCARF) == 1, "SILK SCARF")

@@ -153,17 +153,15 @@ DittoJohto_EventScript_TrashCan::
 	end
 
 DittoJohto_Text_TrashCanText:
-	.string "There's nothing in here… A POKéMON may\n"
-	.string "be able to move this. Maybe a POKéMON\l"
-	.string "can break this.$"
+	.string "There's nothing in here…$"
 
 DittoJohto_EventScript_TeamRocketOath::
 	msgbox DittoJohto_Text_TeamRocketOathText, MSGBOX_SIGN
 	end
 
 DittoJohto_Text_TeamRocketOathText:
-	.string "TEAM ROCKET OATH Steal POKéMON for\n"
-	.string "profit!\p"
+	.string "TEAM ROCKET OATH\n"
+	.string "Steal POKéMON for profit!\p"
 	.string "Exploit POKéMON for profit!\p"
 	.string "All POKéMON exist for the glory of TEAM\n"
 	.string "ROCKET!$"

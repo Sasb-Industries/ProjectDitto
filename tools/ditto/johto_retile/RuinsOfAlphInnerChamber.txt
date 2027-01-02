@@ -1,0 +1,12 @@
+# The inner chamber of the RUINS OF ALPH, where the UNOWN live: Tanoby's floors and FireRed's replicas.
+set Ruins
+primary Building
+include under
+rules under style=ruin
+alias f = TanobyRuins:288
+each 001 = f+idol1
+each 003 = f+idol2
+each 01C = f+stonestair
+# the southern wall (elsewhere these two are the top of a doorway)
+each 023 = TanobyRuins:2B5
+each 024 = TanobyRuins:2B5

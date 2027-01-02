@@ -1,8 +1,8 @@
 @ Project Ditto: the player's old house in New Bark Town (johto_scripting.md, area 1). Crystal's
 @ Mom is the player's GRANDMA, who looks after the house (no Bank of Mom, no Pokegear). Like Pallet's aunt,
 @ she heals the party, and a blackout in Johto before any Johto POKéMON CENTER wakes the player
-@ here: HEAL_LOCATION_JOHTO_PLAYERS_HOUSE (7, 5), set as the respawn on first arrival in Johto
-@ (Route 26 and Route 27, FLAG_JOHTO_A1_ARRIVED). Every Johto center sets its own on entry.
+@ here: HEAL_LOCATION_JOHTO_PLAYERS_HOUSE (7, 5), set as the respawn on Route 27 west of Tohjo Falls
+@ until New Bark has been visited. Every Johto center sets its own on entry.
 @ She is the player's grandmother (decided by Sasha, 2026-12-21). Her lines are new.
 
 PlayersHouse1F_MapScripts::
@@ -37,6 +37,8 @@ PlayersHouse1F_MomScript::
 	setflag FLAG_JOHTO_A1_MET_RELATIVE
 @ Project Ditto: NEW LINE for Sasha's review (the relative's welcome)
 	msgbox PlayersHouse1F_Text_Welcome, MSGBOX_DEFAULT
+	goto_if_ne VAR_JOHTO_A1_PROGRESS, 0, PlayersHouse1F_EventScript_RelativeHeal
+	msgbox PlayersHouse1F_Text_ElmWasLooking, MSGBOX_DEFAULT
 	goto PlayersHouse1F_EventScript_RelativeHeal
 	end
 
@@ -107,7 +109,10 @@ PlayersHouse1F_Text_Welcome:
 	.string "GRANDMA: {PLAYER}! You came all the\n"
 	.string "way from KANTO!\p"
 	.string "Welcome back to NEW BARK TOWN. I keep\n"
-	.string "this house ready for you.\p"
+	.string "this house ready for you.$"
+
+@ Only before PROF.ELM has been met: a player who skips the house first hears this later.
+PlayersHouse1F_Text_ElmWasLooking:
 	.string "PROF.ELM was looking for you.$"
 
 PlayersHouse1F_Text_YouShouldTakeQuickRest:

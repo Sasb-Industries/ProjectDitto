@@ -36,6 +36,7 @@ LakeOfRage_RedGyarados::
 	removeobject 9
 	giveitem ITEM_RED_SCALE
 	msgbox LakeOfRage_Text_GotRedScaleText, MSGBOX_DEFAULT
+	closemessage
 	clearflag FLAG_JOHTO_HIDE_LAKE_OF_RAGE_LANCE
 	addobject 1
 	release
@@ -58,7 +59,11 @@ LakeOfRage_LanceAskAgain::
 
 LakeOfRage_LanceAgreed::
 	msgbox LakeOfRage_Text_LanceRadioSignalText, MSGBOX_DEFAULT
+	closemessage
+	@ Crystal's teleport_from: he spins and rises away
 	playse SE_WARP_IN
+	applymovement 1, LakeOfRage_Movement_LanceTeleports
+	waitmovement 0
 	removeobject 1
 	setflag FLAG_JOHTO_HIDE_LAKE_OF_RAGE_LANCE
 	clearflag FLAG_JOHTO_HIDE_MAHOGANY_MART_LANCE_AND_DRAGONITE
@@ -72,6 +77,26 @@ LakeOfRage_LanceRefused::
 	setflag FLAG_JOHTO_A6_LANCE_REFUSED
 	release
 	end
+
+LakeOfRage_Movement_LanceTeleports:
+	face_down
+	delay_4
+	face_left
+	delay_4
+	face_up
+	delay_4
+	face_right
+	delay_4
+	face_down
+	delay_2
+	face_left
+	delay_2
+	face_up
+	delay_2
+	face_right
+	delay_2
+	fly_up
+	step_end
 
 LakeOfRage_GrampsScript::
 	lock
@@ -136,11 +161,14 @@ LakeOfRage_Text_LanceForcedToEvolveText:
 	.string "So the MAGIKARP are being forced to\n"
 	.string "evolve…$"
 
+@ Project Ditto: NEW LINE for Sasha's review (the SILPH CO. page)
 LakeOfRage_Text_LanceIntroText:
 	.string "Did you come here because of the\n"
 	.string "rumors?\p"
 	.string "You're {PLAYER}? I'm LANCE, a trainer\n"
 	.string "like you.\p"
+	.string "I heard what happened at SILPH CO. in\n"
+	.string "KANTO. That was you, wasn't it?\p"
 	.string "I heard some rumors, so I came to\n"
 	.string "investigate…\p"
 	.string "I saw the way you battled earlier,\n"
@@ -176,7 +204,7 @@ LakeOfRage_Text_GrampsText:
 	.string "It's a bad omen!$"
 
 LakeOfRage_Text_GrampsTextClearedRocketHideout:
-	.string "Hahah! The MAGI-KARP are biting!$"
+	.string "Hahah! The MAGIKARP are biting!$"
 
 LakeOfRage_Text_MeetWesleyText:
 	.string "WESLEY: Well, how do you do?\p"
@@ -188,7 +216,7 @@ LakeOfRage_Text_WesleyGivesGiftText:
 	.string "souvenir.$"
 
 LakeOfRage_Text_WesleyGaveGiftText:
-	.string "WESLEY: BLACKBELT beefs up the power\n"
+	.string "WESLEY: BLACK BELT beefs up the power\n"
 	.string "of fighting moves.$"
 
 LakeOfRage_Text_WesleyWednesdayText:
@@ -219,16 +247,39 @@ LakeOfRage_EventScript_MewGlimpse::
 	goto DittoMew_EventScript_NoGlimpse
 	end
 
+@ Project Ditto: stale once the Mahogany base is cleared
+LakeOfRage_SuperNerdScript::
+	lock
+	faceplayer
+	goto_if_set FLAG_JOHTO_STORY_ROCKET_BASE_CLEARED, LakeOfRage_SuperNerdScript_Cleared
+	msgbox LakeOfRage_SuperNerdText, MSGBOX_DEFAULT
+	release
+	end
+
+LakeOfRage_SuperNerdScript_Cleared::
+	msgbox LakeOfRage_SuperNerdText_Cleared, MSGBOX_DEFAULT
+	release
+	end
+
+LakeOfRage_SuperNerdText:
+	.string "I heard this lake was made by rampaging\n"
+	.string "GYARADOS.\p"
+	.string "I wonder if there is any connection to\n"
+	.string "their mass outbreak now?$"
+
+@ Project Ditto: NEW LINE for Sasha's review
+LakeOfRage_SuperNerdText_Cleared:
+	.string "I heard this lake was made by rampaging\n"
+	.string "GYARADOS.\p"
+	.string "Now that the outbreak is over, I can\n"
+	.string "study it in peace.$"
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for LakeOfRage, translated by tools/ditto/import_crystal_events.py.
 @ Crystal scene script not ported (story state): LakeOfRageNoop1Scene
 @ Crystal scene script not ported (story state): LakeOfRageNoop2Scene
 @ Crystal map callback not ported: MAPCALLBACK_NEWMAP, LakeOfRageFlypointCallback
 @ Crystal map callback not ported: MAPCALLBACK_OBJECTS, LakeOfRageWesleyCallback
-
-LakeOfRage_SuperNerdScript::
-	msgbox LakeOfRage_SuperNerdText, MSGBOX_NPC
-	end
 
 LakeOfRage_CooltrainerFScript::
 	msgbox LakeOfRage_CooltrainerFText, MSGBOX_NPC
@@ -266,12 +317,6 @@ LakeOfRage_Sign::
 	msgbox LakeOfRage_SignText, MSGBOX_SIGN
 	end
 
-LakeOfRage_SuperNerdText:
-	.string "I heard this lake was made by rampaging\n"
-	.string "GYARADOS.\p"
-	.string "I wonder if there is any connection to\n"
-	.string "their mass outbreak now?$"
-
 LakeOfRage_CooltrainerFText:
 	.string "Did my eyes deceive me? I saw a red\n"
 	.string "GYARADOS in the LAKE…\p"
@@ -284,7 +329,7 @@ LakeOfRage_FisherAndreSeenText:
 
 LakeOfRage_FisherAndreBeatenText:
 	.string "I might be an expert angler, but I stink\n"
-	.string "as a POKé MON trainer…$"
+	.string "as a POKéMON trainer…$"
 
 LakeOfRage_FisherAndreAfterBattleText:
 	.string "I won't lose as an angler! I catch\n"
@@ -292,7 +337,7 @@ LakeOfRage_FisherAndreAfterBattleText:
 
 LakeOfRage_FisherRaymondSeenText:
 	.string "No matter what I do, all I catch are the\n"
-	.string "same POKé MON…$"
+	.string "same POKéMON…$"
 
 LakeOfRage_FisherRaymondBeatenText:
 	.string "My line's all tangled up…$"

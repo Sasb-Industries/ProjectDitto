@@ -24,6 +24,13 @@ EcruteakMart_DittoItems:
 	.2byte ITEM_TM62
 	pokemartlistend
 
+@ Project Ditto: NEW LINE for Sasha's review
+EcruteakMart_GrannyText:
+	.string "You look like a traveler. Buy an\n"
+	.string "ULTRA REPEL in this shop.\p"
+	.string "It keeps the wild ones off for a good\n"
+	.string "long walk.$"
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for EcruteakMart, translated by tools/ditto/import_crystal_events.py.
 
@@ -44,8 +51,4 @@ EcruteakMart_SuperNerdText:
 	.string "UMBREON.\p"
 	.string "I wonder why? We both were raising our\n"
 	.string "EEVEE in the same way…$"
-
-EcruteakMart_GrannyText:
-	.string "If you use REVIVE, a POKéMON that's\n"
-	.string "fainted will wake right up.$"
 @ END ditto:import_crystal_events

@@ -74,7 +74,7 @@ GoldenrodUnderground_OnLoad::
 	end
 
 GoldenrodUnderground_EventScript_LockDoor::
-	setmetatile 18, 6, 49, TRUE
+	setmetatile 18, 6, METATILE_Johto_Tunnel_DOOR_SHUT, TRUE
 	return
 
 GoldenrodUnderground_BasementDoorScript::
@@ -86,7 +86,7 @@ GoldenrodUnderground_BasementDoorScript::
 	playse SE_USE_ITEM
 	msgbox GoldenrodUnderground_Text_GoldenrodUndergroundBasementKeyOpenedDoorText, MSGBOX_DEFAULT
 	setflag FLAG_JOHTO_A7_USED_BASEMENT_KEY
-	setmetatile 18, 6, 5, FALSE
+	setmetatile 18, 6, METATILE_Johto_Tunnel_DOOR_OPEN, FALSE
 	special DrawWholeMapView
 	releaseall
 	end
@@ -433,6 +433,34 @@ GoldenrodUnderground_PokemaniacDonaldSeenText:
 GoldenrodUnderground_PokemaniacDonaldBeatenText:
 	.string "Gaah! I lost! That makes me mad!$"
 
+GoldenrodUnderground_TrainerSupernerdTeru::
+	trainerbattle_single TRAINER_JOHTO_SUPER_NERD_TERU, GoldenrodUnderground_SupernerdTeruSeenText, GoldenrodUnderground_SupernerdTeruBeatenText
+	msgbox GoldenrodUnderground_SupernerdTeruAfterBattleText, MSGBOX_AUTOCLOSE
+	end
+
+@ Project Ditto: NEW LINE for Sasha's review
+GoldenrodUnderground_SupernerdTeruSeenText:
+	.string "I've studied type matchups for years.\p"
+	.string "Let me find a hole in your team!$"
+
+GoldenrodUnderground_SupernerdTeruBeatenText:
+	.string "Ow, ow, ow!$"
+
+GoldenrodUnderground_SupernerdTeruAfterBattleText:
+	.string "I know my POKéMON type alignments.\p"
+	.string "But I only use one type of POKéMON.$"
+
+@ Project Ditto: most players bring a COIN CASE from HOENN or KANTO; for them the ball holds a RARE CANDY.
+GoldenrodUnderground_CoinCase::
+	checkitem ITEM_COIN_CASE
+	goto_if_eq VAR_RESULT, TRUE, GoldenrodUnderground_CoinCase_Owned
+	finditem ITEM_COIN_CASE
+	end
+
+GoldenrodUnderground_CoinCase_Owned::
+	finditem ITEM_RARE_CANDY
+	end
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for GoldenrodUnderground, translated by tools/ditto/import_crystal_events.py.
 @ Crystal map callback not ported: MAPCALLBACK_NEWMAP, GoldenrodUndergroundResetSwitchesCallback
@@ -444,18 +472,9 @@ GoldenrodUnderground_TrainerSupernerdEric::
 	msgbox GoldenrodUnderground_SupernerdEricAfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
-GoldenrodUnderground_TrainerSupernerdTeru::
-	trainerbattle_single TRAINER_JOHTO_SUPER_NERD_TERU, GoldenrodUnderground_SupernerdTeruSeenText, GoldenrodUnderground_SupernerdTeruBeatenText
-	msgbox GoldenrodUnderground_SupernerdTeruAfterBattleText, MSGBOX_AUTOCLOSE
-	end
-
 GoldenrodUnderground_TrainerPokemaniacIssac::
 	trainerbattle_single TRAINER_JOHTO_POKEMANIAC_ISSAC, GoldenrodUnderground_PokemaniacIssacSeenText, GoldenrodUnderground_PokemaniacIssacBeatenText
 	msgbox GoldenrodUnderground_PokemaniacIssacAfterBattleText, MSGBOX_AUTOCLOSE
-	end
-
-GoldenrodUnderground_CoinCase::
-	finditem ITEM_COIN_CASE
 	end
 
 GoldenrodUnderground_NoEntrySign::
@@ -463,7 +482,7 @@ GoldenrodUnderground_NoEntrySign::
 	end
 
 GoldenrodUnderground_SupernerdEricSeenText:
-	.string "I got booted out of the GAME COR-NER.\p"
+	.string "I got booted out of the GAME CORNER.\p"
 	.string "I was trying to cheat using my POKéMON…$"
 
 GoldenrodUnderground_SupernerdEricBeatenText:
@@ -472,19 +491,6 @@ GoldenrodUnderground_SupernerdEricBeatenText:
 GoldenrodUnderground_SupernerdEricAfterBattleText:
 	.string "I guess I have to do things fair and\n"
 	.string "square…$"
-
-GoldenrodUnderground_SupernerdTeruSeenText:
-	.string "Do you consider type alignments in\n"
-	.string "battle?\p"
-	.string "If you know your type advantages,\n"
-	.string "you'll do better in battle.$"
-
-GoldenrodUnderground_SupernerdTeruBeatenText:
-	.string "Ow, ow, ow!$"
-
-GoldenrodUnderground_SupernerdTeruAfterBattleText:
-	.string "I know my POKéMON type alignments.\p"
-	.string "But I only use one type of POKéMON.$"
 
 GoldenrodUnderground_PokemaniacIssacSeenText:
 	.string "My POKéMON just got a haircut!\p"

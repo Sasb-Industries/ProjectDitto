@@ -1,0 +1,7 @@
+# The admin floor of Goldenrod's Communication Center.
+set AdminOffice
+primary Building
+include rooms
+include modern_ship
+include modern_office
+rules office

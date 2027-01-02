@@ -1,0 +1,5 @@
+# The Olivine Lighthouse, 1F: white and blue, its shaft dark, a window in the outer wall.
+set Lighthouse
+primary Building
+include modern_light
+rules thickwall look=light

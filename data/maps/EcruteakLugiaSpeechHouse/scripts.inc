@@ -24,7 +24,7 @@ EcruteakLugiaSpeechHouse_YoungsterScript::
 EcruteakLugiaSpeechHouse_GrampsText:
 	.string "This happened when I was young.\p"
 	.string "The sky suddenly turned black. A giant\n"
-	.string "flying POKé MON was blocking out the\l"
+	.string "flying POKéMON was blocking out the\l"
 	.string "sun.\p"
 	.string "I wonder what that POKéMON was?\p"
 	.string "It was like a bird and a dragon.$"

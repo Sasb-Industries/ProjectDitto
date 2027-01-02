@@ -69,7 +69,8 @@ OneIsland_PokemonCenter_1F_EventScript_MeetCelio::
 	applymovement LOCALID_ONE_ISLAND_POKEMON_CENTER_BILL, Common_Movement_WalkInPlaceFasterRight
 	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkInPlaceFasterRight
 	waitmovement 0
-	msgbox OneIsland_PokemonCenter_1F_Text_PlayerIsRisingPokemonChamp
+	call_if_unset FLAG_DITTO_INDIGO_CLEARED, OneIsland_PokemonCenter_1F_EventScript_DittoIntroRising
+	call_if_set FLAG_DITTO_INDIGO_CLEARED, OneIsland_PokemonCenter_1F_EventScript_DittoIntroChampion
 	applymovement LOCALID_CELIO, Common_Movement_WalkInPlaceFasterDown
 	waitmovement 0
 	msgbox OneIsland_PokemonCenter_1F_Text_CelioThatsReallyImpressive
@@ -318,6 +319,15 @@ OneIsland_PokemonCenter_1F_EventScript_NetworkLinked::
 	releaseall
 	end
 
+@ BILL's introduction, by whether INDIGO is already beaten (the quest can wait until long after).
+OneIsland_PokemonCenter_1F_EventScript_DittoIntroRising::
+	msgbox OneIsland_PokemonCenter_1F_Text_PlayerIsRisingPokemonChamp
+	return
+
+OneIsland_PokemonCenter_1F_EventScript_DittoIntroChampion::
+	msgbox OneIsland_PokemonCenter_1F_Text_DittoPlayerIsChampion
+	return
+
 @ Coordinate triggers at x 12, y 6..9 (VAR_KANTO_SEVII 8): the machine works and it is time to go home.
 OneIsland_PokemonCenter_1F_EventScript_LeaveTop::
 	lockall
@@ -373,10 +383,13 @@ OneIsland_PokemonCenter_1F_EventScript_Leave::
 	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkInPlaceFasterDown
 	waitmovement 0
 	msgbox OneIsland_PokemonCenter_1F_Text_CelioPromiseIllShowYouAroundSometime
-	@ Project Ditto: NEW LINE for Sasha's review (the Team Rocket beat and HM07, the quest's reward)
-	msgbox OneIsland_PokemonCenter_1F_Text_DittoRocketBeat
-	msgbox OneIsland_PokemonCenter_1F_Text_DittoTakeHM07
-	giveitem ITEM_HM_WATERFALL
+	@ Project Ditto: BILL hands over HM07 and CELIO's TEAM ROCKET message at CINNABAR; only a game saved
+	@ mid-quest before that gets them here. The quest's reward is a CHOICE BAND.
+	checkitem ITEM_HM_WATERFALL
+	call_if_eq VAR_RESULT, FALSE, OneIsland_PokemonCenter_1F_EventScript_DittoLeaveNews
+	call_if_eq VAR_RESULT, TRUE, OneIsland_PokemonCenter_1F_EventScript_DittoLeaveRocket
+	msgbox OneIsland_PokemonCenter_1F_Text_DittoTakeThis
+	giveitem ITEM_CHOICE_BAND
 	closemessage
 	delay 25
 	applymovement OBJ_EVENT_ID_PLAYER, OneIsland_PokemonCenter_1F_Movement_PlayerExit
@@ -388,6 +401,24 @@ OneIsland_PokemonCenter_1F_EventScript_Leave::
 	setvar VAR_0x8006, DITTO_SEA_CINNABAR
 	goto DittoSeagallop_Sail
 	end
+
+@ Leaves VAR_RESULT neither TRUE nor FALSE, so that only one of the two calls above runs.
+OneIsland_PokemonCenter_1F_EventScript_DittoLeaveNews::
+	msgbox OneIsland_PokemonCenter_1F_Text_DittoRocketBeat
+	msgbox OneIsland_PokemonCenter_1F_Text_DittoTakeHM07
+	giveitem ITEM_HM_WATERFALL
+	closemessage
+	setvar VAR_RESULT, 2
+	return
+
+OneIsland_PokemonCenter_1F_EventScript_DittoLeaveRocket::
+	goto_if_set FLAG_JOHTO_STORY_RADIO_TOWER_CLEARED, OneIsland_PokemonCenter_1F_EventScript_DittoRocketGone
+	msgbox OneIsland_PokemonCenter_1F_Text_DittoRocketQuiet
+	return
+
+OneIsland_PokemonCenter_1F_EventScript_DittoRocketGone::
+	msgbox OneIsland_PokemonCenter_1F_Text_DittoRocketGone
+	return
 
 OneIsland_PokemonCenter_1F_EventScript_WalkTop::
 	applymovement OBJ_EVENT_ID_PLAYER, OneIsland_PokemonCenter_1F_Movement_WalkTop
@@ -464,6 +495,26 @@ OneIsland_PokemonCenter_1F_Text_DittoRocketBeat:
 	.string "Take ROUTE 22 west, by the lower path,\n"
 	.string "to the big gate.$"
 
+@ Project Ditto: NEW LINE for Sasha's review
+OneIsland_PokemonCenter_1F_Text_DittoRocketQuiet:
+	.string "CELIO: Not another word from TEAM\n"
+	.string "ROCKET on my machine.\p"
+	.string "Whatever they're up to in JOHTO,\n"
+	.string "I'm glad it's you going after them.$"
+
+@ Project Ditto: NEW LINE for Sasha's review
+OneIsland_PokemonCenter_1F_Text_DittoRocketGone:
+	.string "CELIO: TEAM ROCKET's channel has gone\n"
+	.string "dead on my machine.\p"
+	.string "I have a feeling you had something\n"
+	.string "to do with that!$"
+
+@ Project Ditto: NEW LINE for Sasha's review
+OneIsland_PokemonCenter_1F_Text_DittoTakeThis:
+	.string "Please take this, for all your help.\p"
+	.string "A TRAINER gave it to me, but battling\n"
+	.string "has never been my strong point.$"
+
 OneIsland_PokemonCenter_1F_Text_DittoTakeHM07:
 	.string "Please take this, for all your help.\n"
 	.string "You may need it where you're going.$"
@@ -488,6 +539,11 @@ OneIsland_PokemonCenter_1F_Text_ThisIsMyBuddyCelio:
 OneIsland_PokemonCenter_1F_Text_PlayerIsRisingPokemonChamp:
 	.string "CELIO, this is {PLAYER}, a rising\n"
 	.string "contender as the POKéMON CHAMP!$"
+
+@ Project Ditto: NEW LINE for Sasha's review
+OneIsland_PokemonCenter_1F_Text_DittoPlayerIsChampion:
+	.string "CELIO, this is {PLAYER}.\n"
+	.string "Can you believe it? The CHAMPION!$"
 
 OneIsland_PokemonCenter_1F_Text_CelioThatsReallyImpressive:
 	.string "CELIO: That's really impressive.\p"

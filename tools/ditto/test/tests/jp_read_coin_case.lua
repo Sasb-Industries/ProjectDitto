@@ -1,0 +1,11 @@
+-- The Underground's COIN CASE ball: the COIN CASE for a player without one, a RARE CANDY for the others.
+test(function()
+    ja5Ready(4, 12)
+    warp(C.MAP_GOLDENROD_UNDERGROUND, 7, 26); wait(30); face(KEY.UP); interact(); advance(60)
+    expect(ja5Count(C.ITEM_COIN_CASE) == 1, "a COIN CASE for a player without one")
+    expect(flag(C.FLAG_JOHTO_ITEM_GOLDENROD_UNDERGROUND_COIN_CASE), "the ball is gone")
+    clearflag(C.FLAG_JOHTO_ITEM_GOLDENROD_UNDERGROUND_COIN_CASE)
+    local before = ja5Count(C.ITEM_RARE_CANDY)
+    warp(C.MAP_GOLDENROD_UNDERGROUND, 7, 26); wait(30); face(KEY.UP); interact(); shot("jp_read_coin_case"); advance(60)
+    expect(ja5Count(C.ITEM_RARE_CANDY) == before + 1, "a RARE CANDY for a player with one")
+end)

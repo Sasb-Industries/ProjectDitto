@@ -118,16 +118,13 @@ OlivineLighthouse6F_Movement_FacePlayer:
 	face_player
 	step_end
 
+@ AMPHY is drawn with its party picture, which does not turn: it hops instead
 OlivineLighthouse6F_Movement_AmphyHappy:
-	face_right
+	jump_in_place_down
 	delay_8
-	face_left
+	jump_in_place_down
 	delay_8
-	face_right
-	delay_8
-	face_left
-	delay_8
-	face_player
+	jump_in_place_down
 	step_end
 
 OlivineLighthouse6F_Movement_JasmineLeavesUp:
@@ -217,6 +214,6 @@ OlivineLighthouse6F_MapScripts::
 	.byte 0
 
 OlivineLighthouse6F_SuperPotion::
-	finditem ITEM_SUPER_POTION
+	finditem ITEM_FULL_RESTORE
 	end
 @ END ditto:import_crystal_events

@@ -1,0 +1,5 @@
+# The passage under Olivine's harbour.
+set Basement
+primary Building
+include modern_cellar
+rules thickwall look=cellar north=exit

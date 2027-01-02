@@ -27,23 +27,18 @@
 #include "script.h"
 #include "script_pokemon_util.h"
 #include "task.h"
+#include "tilesets.h"
 #include "constants/ditto_field_moves.h"
 #include "constants/event_object_movement.h"
 #include "constants/field_effects.h"
 #include "constants/flags.h"
 #include "constants/items.h"
 #include "constants/maps.h"
+#include "constants/metatile_labels.h"
 #include "constants/moves.h"
 #include "constants/species.h"
 #include "sprite.h"
 #include "constants/songs.h"
-
-struct FieldMoveReplacement
-{
-    const struct Tileset *tileset; // the map's primary tileset
-    u16 from;
-    u16 to;
-};
 
 struct TreeMon
 {
@@ -226,21 +221,11 @@ void DittoStartFieldMoveShowMon(void)
 void DittoClearWhirlpool(void)
 {
     s16 x, y;
-    u32 i, metatile;
 
     GetXYCoordsOneStepInFrontOfPlayer(&x, &y);
-    metatile = MapGridGetMetatileIdAt(x, y);
-    for (i = 0; i < ARRAY_COUNT(sWhirlpoolReplacements); i++)
-    {
-        if (sWhirlpoolReplacements[i].tileset == gMapHeader.mapLayout->primaryTileset
-         && sWhirlpoolReplacements[i].from == metatile)
-        {
-            // The whirlpool comes back when the map reloads, as in Crystal.
-            MapGridSetMetatileIdAt(x, y, sWhirlpoolReplacements[i].to);
-            CurrentMapDrawMetatileAt(x, y);
-            return;
-        }
-    }
+    // Every whirlpool lies in FireRed's plain sea. It comes back when the map reloads, as in Crystal.
+    MapGridSetMetatileIdAt(x, y, METATILE_KantoGeneral_Sea);
+    CurrentMapDrawMetatileAt(x, y);
 }
 
 enum { TREE_SCORE_BAD, TREE_SCORE_GOOD, TREE_SCORE_RARE };
