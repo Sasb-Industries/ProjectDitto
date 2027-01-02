@@ -240,6 +240,10 @@ d.rectangle([2, 0, 13, 15], fill=(165, 173, 189, 255))
 for y in range(1, 16, 4):
     d.line([3, y, 12, y], fill=rgba(PANEL))
     d.line([3, y + 1, 12, y + 1], fill=rgba(GREY))
+d.rectangle([9, 0, 12, 15], fill=(231, 206, 99, 255))  # the same warning stripes, down its side
+for y in range(0, 16, 4):
+    d.line([9, y + 3, 12, y], fill=rgba(INK))
+d.line([8, 0, 8, 15], fill=rgba(INK))
 d.line([2, 0, 2, 15], fill=rgba(INK))
 d.line([13, 0, 13, 15], fill=rgba(INK))
 d.line([14, 0, 14, 15], fill=rgba(GREY))
