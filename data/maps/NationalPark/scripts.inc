@@ -100,7 +100,7 @@ NationalPark_TrainerLassKrise::
 	end
 
 NationalPark_ParlyzHeal::
-	finditem ITEM_PARALYZE_HEAL
+	finditem ITEM_ZINC
 	end
 
 NationalPark_RelaxationSquareSign::

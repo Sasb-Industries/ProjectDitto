@@ -108,6 +108,36 @@ Route31_Text_Nightmare:
 	.string "Ooooh… That's scary…\p"
 	.string "I don't want to have bad dreams.$"
 
+@ Project Ditto: NEW LINE for Sasha's review
+Route31_CooltrainerMScript::
+	msgbox Route31_Text_Larvitar, MSGBOX_NPC
+	end
+
+Route31_Text_Larvitar:
+	.string "DARK CAVE…\p"
+	.string "They say LARVITAR live somewhere in\n"
+	.string "all that black.\p"
+	.string "I'd want a POKéMON that knows FLASH\n"
+	.string "before I went looking!$"
+
+@ Project Ditto: NEW LINE for Sasha's review (Crystal explains the BOX)
+Route31_TrainerBugCatcherWade1::
+	trainerbattle_single TRAINER_JOHTO_BUG_CATCHER_WADE1, Route31_BugCatcherWade1SeenText, Route31_BugCatcherWade1BeatenText
+	msgbox Route31_Text_WadeAfter, MSGBOX_AUTOCLOSE
+	end
+
+Route31_BugCatcherWade1SeenText:
+	.string "I caught a bunch of POKéMON. Let me\n"
+	.string "battle with you!$"
+
+Route31_BugCatcherWade1BeatenText:
+	.string "Awwwww…$"
+
+Route31_Text_WadeAfter:
+	.string "I caught so many bugs today that my\n"
+	.string "BOX is crawling with them.\p"
+	.string "Don't you dare tell my mom!$"
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for Route31, translated by tools/ditto/import_crystal_events.py.
 @ Crystal map callback not ported: MAPCALLBACK_NEWMAP, Route31CheckMomCallCallback
@@ -117,15 +147,6 @@ Route31_MapScripts::
 
 Route31_YoungsterScript::
 	msgbox Route31_YoungsterText, MSGBOX_NPC
-	end
-
-Route31_TrainerBugCatcherWade1::
-	trainerbattle_single TRAINER_JOHTO_BUG_CATCHER_WADE1, Route31_BugCatcherWade1SeenText, Route31_BugCatcherWade1BeatenText
-	msgbox Route31_BugCatcherWade1AfterText, MSGBOX_AUTOCLOSE
-	end
-
-Route31_CooltrainerMScript::
-	msgbox Route31_CooltrainerMText, MSGBOX_NPC
 	end
 
 Route31_FruitTree::
@@ -148,11 +169,11 @@ Route31_FruitTree_PickedToday::
 	return
 
 Route31_Potion::
-	finditem ITEM_POTION
+	finditem ITEM_HP_UP
 	end
 
 Route31_PokeBall::
-	finditem ITEM_POKE_BALL
+	finditem ITEM_ULTRA_BALL, 5
 	end
 
 Route31_Sign::
@@ -168,24 +189,6 @@ Route31_YoungsterText:
 	.string "I'm going to raise it to take on\n"
 	.string "FALKNER.\p"
 	.string "He's the leader of VIOLET CITY's GYM.$"
-
-Route31_BugCatcherWade1SeenText:
-	.string "I caught a bunch of POKéMON. Let me\n"
-	.string "battle with you!$"
-
-Route31_BugCatcherWade1BeatenText:
-	.string "Awwwww…$"
-
-Route31_BugCatcherWade1AfterText:
-	.string "You can catch POKéMON even if you have\n"
-	.string "six with you.\p"
-	.string "If you catch one, it'll go to your BOX\n"
-	.string "automatically.$"
-
-Route31_CooltrainerMText:
-	.string "DARK CAVE…\p"
-	.string "If POKéMON could light it up, I'd explore\n"
-	.string "it.$"
 
 Route31_SignText:
 	.string "ROUTE 31 VIOLET CITY - CHERRYGROVE\n"

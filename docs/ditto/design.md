@@ -63,14 +63,14 @@ One Game Boy Advance game on the Emerald engine covering Hoenn, Kanto, the Sevii
 | Weather and battle tweaks | In, following Emerald Legacy (e.g. hail and sandstorm boosts). Weather is added to the other regions where it fits. |
 | Levels | Fixed per area, set along the story route. Early areas stay easy when revisited; late areas are hard if reached early, which acts as a soft wall. No runtime scaling. |
 | Plots | Keep each region's storyline. Change them only where needed for one region to lead into the next, and keep those changes small, but a game that flows well comes first. |
-| Sevii Islands | In 1.0, all seven, working as in FireRed: islands 1–3 after Cinnabar, 4–7 after Indigo. Extra Pokémon can be hidden there. |
-| Art | Each region keeps its own look: Hoenn in Emerald's tiles, Kanto and Sevii in FireRed and LeafGreen's, Johto in Crystal's Game Boy Color tiles. Nothing is converted (decided 2026-12-21; after seeing trial pictures Sasha keeps Johto as it is for now and decides after playing it; a later conversion changes only pictures, never the maps); this replaces the earlier plan of everything in Emerald's tiles. Sasha will judge Johto's look again after playing it. |
+| Sevii Islands | Never forced (Sasha, 2027-01-02): as in FireRed, the game can be finished without them. In 1.0, all seven, working as in FireRed: islands 1–3 after Cinnabar, 4–7 after Indigo. Extra Pokémon can be hidden there. |
+| Art | Hoenn is in Emerald's tiles; Kanto, Sevii **and Johto** in FireRed's (Sasha, 2027-01-02, after playing Johto: Crystal's tiles do not work beside the rest). Johto's maps stay faithful: same size, paths and collisions ([johto_pass.md](johto_pass.md)). Before that (decided 2026-12-21; after seeing trial pictures Sasha keeps Johto as it is for now and decides after playing it; a later conversion changes only pictures, never the maps); this replaces the earlier plan of everything in Emerald's tiles. Sasha will judge Johto's look again after playing it. |
 | Kanto and Sevii maps | Ported 1:1 from `pret/pokefirered`. They keep FireRed's tilesets. The player character keeps the Emerald look. |
-| Johto maps | Converted 1:1 from `pret/pokecrystal` by `tools/ditto/import_crystal.py`. They keep Crystal's own tiles. |
+| Johto maps | Converted 1:1 from `pret/pokecrystal` by `tools/ditto/import_crystal.py`, then drawn in FireRed's tiles (2027-01-02). |
 | Completeness | All 386 obtainable in one solo playthrough. Trade evolutions become item or level evolutions. All nine starters, both fossils of each pair and the event-only mythicals are obtainable in-game. |
 | Old Emerald features | Battle Frontier, contests and the rest stay for now. The one cut (2026-12-19): Mystery Gift and e-Reader storage, removed to free save space for the new regions' flags. Every mythical has an in-game route instead. |
 | Kanto trainers and wild Pokémon | FireRed's, re-levelled to the route (first visit about 30–55). Route trainers keep FireRed's species, evolved to suit their level. Gym leaders and Rocket bosses keep their signature Pokémon but get fuller teams of their type from Gen 1–3, with real movesets. Wild tables merge FireRed and LeafGreen; extra Gen 2–3 placement is a later pass. Encounter rates are FireRed's scaled ×1.8, so a step has the same chance as in FireRed (the two engines roll differently); confirmed 2026-12-19. |
-| Route 27's one-way ledge | Kept as in Crystal (decided 2026-12-19). A Kanto player can reach New Bark Town with Surf alone, skipping Tohjo Falls in that direction; the gate guard's seven Kanto badges is the real gate. Johto to Kanto still needs Waterfall. |
+| Route 27's one-way ledge | Closed (Sasha, 2027-01-02). It let a player coming from Kanto hop past Tohjo Falls; now Waterfall is needed both ways. |
 | Kanto starter | Given at level 30 in its middle form (Ivysaur, Charmeleon or Wartortle), decided 2026-12-19. The rival's starter is in its middle form from the lab fight on, as his teams already had it. |
 | Kanto battle music | FireRed's own songs (`MUS_RG_*`) for Kanto's battles: rival, Team Rocket and Giovanni, gym leaders, trainers, and wild battles on Kanto maps. Decided 2026-12-19. |
 | Kanto hand-built teams | The teams in `tools/ditto/kanto_trainer_teams.py` are accepted for now (2026-12-19); tune by playing. |
@@ -129,7 +129,9 @@ One Game Boy Advance game on the Emerald engine covering Hoenn, Kanto, the Sevii
 | New Bark house | The relative there is the player's grandmother. (decided 2026-12-21) |
 | Celebi's scene | The drafted words are approved (decided 2026-12-21). |
 | Kurt and the GS Ball | He still makes balls on the day he checks it. (decided 2026-12-21) |
-| Way into Johto | The League gate's guard also asks for Waterfall, so nobody gets stuck in Johto. (decided 2026-12-21) |
+| Way into Johto | No guard (Sasha, 2027-01-02, replacing the seven-badge guard of 2026-12-21). Tohjo Falls is the gate: a dead end without Waterfall, in both directions, as in Gold and Silver. |
+| No "you need X" guards | Sasha does not like people who bar the way only to name a requirement; a gate should be the land itself. (2027-01-02) |
+| Johto's words and items | Written for a player who has been through Hoenn and Kanto: no beginner's lessons, no items a level 50 team has no use for. (Sasha, 2027-01-02; [johto_pass.md](johto_pass.md)) |
 | Hall of Fame | Only at the Hoenn League; Indigo has no recording or ribbons. (decided 2026-12-21) |
 | Pokédex area screen | Hides a region until the player has been there. (decided 2026-12-21) |
 | Late levels | Articuno 75, Mewtwo 85, Steven 95 after the credits, Deoxys 80. Routes 123 and 134 get late wild levels. Late Hoenn's draft levels and the 5% Deep Sea Scale are accepted. (decided 2026-12-21) |

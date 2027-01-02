@@ -1,0 +1,16 @@
+set Lab
+primary Building
+include rooms
+include low
+include lab
+alias f = B:081
+alias s = B:079
+at 0 0
+Lab:318 Lab:319 Lab:31A Lab:313 l.low l.pic l.post l.pc
+Lab:320 Lab:321 Lab:322 Lab:31B s s s B:062
+Lab:328 Lab:329 Lab:32A Lab:323 f f f Lab:30B
+f f f+pcl1/u f+pcr1/u f+deskl1/u f+deskr1/u f f
+f f f+pcl2/u f+pcr2/u f+deskl2/u f+deskr2/u Lab:2FB Lab:2FC
+f f f f f f B:073 B:074
+B:08B f f f f f B:07B B:08B
+B:093 f f+matl/u f+matr/u f f f B:093

@@ -1,0 +1,4 @@
+# Slowpoke Well: the same brown rock as Union Cave.
+set CaveBrown
+primary General
+rules cave look=brown

@@ -1,0 +1,21 @@
+# Elm's laboratory: Oak's, in Crystal's arrangement.
+set Lab
+primary Building
+include rooms
+include low
+include lab
+alias f = Lab:289
+alias s = Lab:281
+at 0 0
+Lab:2B8 Lab:2B9 B:06D B:06E l.win l.win B:06B B:06C B:06B B:06C
+Lab:2C0 Lab:2C1 B:075 B:076 s s B:073 B:074 B:073 B:074
+Lab:2B3 Lab:2B4 Lab:285 Lab:286 f f Lab:283 Lab:284 Lab:283 Lab:284
+f f f f f f Lab:2A8 Lab:2A9 Lab:2AA f+bin2/u
+f f f+pcl1/u f+pcr1/u f f Lab:2B0 Lab:2B1 Lab:2B2 f
+f f f+pcl2/u f+pcr2/u f f f f f f
+Lab:28B Lab:28C Lab:28B Lab:28C f f Lab:28B Lab:28C Lab:28B Lab:28C
+B:073 B:074 B:073 B:074 f f B:073 B:074 B:073 B:074
+Lab:283 Lab:284 Lab:283 Lab:284 f f Lab:283 Lab:284 Lab:283 Lab:284
+f f f f f f f f f f
+f f f f f f f f f f
+f f f f f+matl/u f+matr/u f f f f

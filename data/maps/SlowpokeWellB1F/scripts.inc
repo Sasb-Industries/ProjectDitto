@@ -156,7 +156,7 @@ SlowpokeWellB1F_KurtScript::
 	end
 
 SlowpokeWellB1F_SuperPotion::
-	finditem ITEM_SUPER_POTION
+	finditem ITEM_BIG_PEARL
 	end
 
 SlowpokeWellB1F_GruntM29SeenText:

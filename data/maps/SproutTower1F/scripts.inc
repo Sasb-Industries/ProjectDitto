@@ -1,12 +1,17 @@
+@ Project Ditto: NEW LINE for Sasha's review (there is no HM to win here)
+SproutTower1F_Sage1Script::
+	msgbox SproutTower1F_Text_Elder, MSGBOX_NPC
+	end
+
+SproutTower1F_Text_Elder:
+	.string "Only if you reach the top will the\n"
+	.string "ELDER reward you.$"
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for SproutTower1F, translated by tools/ditto/import_crystal_events.py.
 
 SproutTower1F_MapScripts::
 	.byte 0
-
-SproutTower1F_Sage1Script::
-	msgbox SproutTower1F_Sage1Text, MSGBOX_NPC
-	end
 
 SproutTower1F_Sage2Script::
 	msgbox SproutTower1F_Sage2Text, MSGBOX_NPC
@@ -26,16 +31,12 @@ SproutTower1F_TrainerSageChow::
 	end
 
 SproutTower1F_ParlyzHeal::
-	finditem ITEM_PARALYZE_HEAL
+	finditem ITEM_FULL_RESTORE
 	end
 
 SproutTower1F_Statue::
 	msgbox SproutTower1F_StatueText, MSGBOX_SIGN
 	end
-
-SproutTower1F_Sage1Text:
-	.string "Only if you reach the top will you\n"
-	.string "obtain an HM.$"
 
 SproutTower1F_Sage2Text:
 	.string "SPROUT TOWER was built long ago as a\n"

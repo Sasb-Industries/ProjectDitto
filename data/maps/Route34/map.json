@@ -272,7 +272,7 @@
       "x": 17,
       "y": 19,
       "elevation": 0,
-      "item": "ITEM_SUPER_POTION",
+      "item": "ITEM_MAX_ELIXIR",
       "flag": "FLAG_JOHTO_HIDDEN_ITEM_ROUTE_34_SUPER_POTION"
     }
   ]

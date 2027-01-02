@@ -1,0 +1,10 @@
+set Route34
+primary General
+rules outdoor path=sand
+include common
+include houses
+include trad
+include city
+put gate 2 2
+put gate_back 8 34
+put lip 9 33

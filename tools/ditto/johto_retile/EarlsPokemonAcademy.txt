@@ -1,0 +1,25 @@
+# Earl's academy: Viridian's school with Crystal's rows of desks.
+set Houses
+primary Building
+include rooms
+include low
+include lab
+alias f = School:29E
+alias s = School:296
+at 0 0
+B:02B B:02C o.low o.low+board_a2/u o.low+board_b2/u o.low+board_c2/u o.low o.win
+B:033 B:034 s s s s s s
+f+shelfl2/u f+shelfr2/u f f+podium2/u f f f f
+f f f f f f f f
+f f School:2AA School:2AB School:2AA School:2AB f f
+f f f+seat2/u f+seat2/u f+seat2/u f+seat2/u f f
+f f School:2AA School:2AB School:2AA School:2AB f f
+f f f+seat2/u f+seat2/u f+seat2/u f+seat2/u f f
+f f School:2AA School:2AB School:2AA School:2AB f f
+f f f+seat2/u f+seat2/u f+seat2/u f+seat2/u f f
+f f School:2AA School:2AB School:2AA School:2AB f f
+f f f+seat2/u f+seat2/u f+seat2/u f+seat2/u f f
+f f f f f f f f
+f f f f f f f f
+f f f f f f f f
+f f f f+matl/u f+matr/u f f f

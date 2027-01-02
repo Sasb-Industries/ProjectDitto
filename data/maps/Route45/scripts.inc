@@ -83,11 +83,11 @@ Route45_Nugget::
 	end
 
 Route45_Revive::
-	finditem ITEM_REVIVE
+	finditem ITEM_MAX_REVIVE
 	end
 
 Route45_Elixer::
-	finditem ITEM_ELIXIR
+	finditem ITEM_MAX_ELIXIR
 	end
 
 Route45_MaxPotion::

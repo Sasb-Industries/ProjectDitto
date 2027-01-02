@@ -5,19 +5,19 @@ RuinsOfAlphKabutoItemRoom_MapScripts::
 	.byte 0
 
 RuinsOfAlphKabutoItemRoom_Berry::
-	finditem ITEM_ORAN_BERRY
+	finditem ITEM_LUM_BERRY, 2
 	end
 
 RuinsOfAlphKabutoItemRoom_Psncureberry::
-	finditem ITEM_PECHA_BERRY
+	finditem ITEM_LEPPA_BERRY, 3
 	end
 
 RuinsOfAlphKabutoItemRoom_HealPowder::
-	finditem ITEM_HEAL_POWDER
+	finditem ITEM_REVIVAL_HERB, 2
 	end
 
 RuinsOfAlphKabutoItemRoom_Energypowder::
-	finditem ITEM_ENERGY_POWDER
+	finditem ITEM_ENERGY_ROOT, 2
 	end
 
 RuinsOfAlphKabutoItemRoom_AncientReplica::

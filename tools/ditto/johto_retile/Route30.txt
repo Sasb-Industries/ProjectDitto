@@ -1,0 +1,9 @@
+set Violet
+primary General
+rules outdoor path=sand
+include common
+include houses
+include trad
+include city
+put house_purple_low 16 3
+put house_purple_low 6 37

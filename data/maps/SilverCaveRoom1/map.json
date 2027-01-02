@@ -90,7 +90,7 @@
       "x": 16,
       "y": 23,
       "elevation": 0,
-      "item": "ITEM_DIRE_HIT",
+      "item": "ITEM_PP_MAX",
       "flag": "FLAG_JOHTO_HIDDEN_ITEM_SILVER_CAVE_ROOM_1_DIRE_HIT"
     },
     {

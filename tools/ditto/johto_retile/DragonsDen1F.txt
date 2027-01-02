@@ -1,0 +1,4 @@
+# The mouth of the Dragon's Den: Cerulean Cave's green rock.
+set CaveDen
+primary General
+rules cave look=den

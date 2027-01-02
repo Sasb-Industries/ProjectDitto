@@ -42,6 +42,6 @@ DarkCaveBlackthornEntrance_MapScripts::
 	.byte 0
 
 DarkCaveBlackthornEntrance_Revive::
-	finditem ITEM_REVIVE
+	finditem ITEM_MAX_REVIVE
 	end
 @ END ditto:import_crystal_events

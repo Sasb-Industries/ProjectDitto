@@ -136,7 +136,7 @@ NationalParkBugContest_BugCatchingContestant10AScript::
 	end
 
 NationalParkBugContest_ParlyzHeal::
-	finditem ITEM_PARALYZE_HEAL
+	finditem ITEM_ZINC
 	end
 
 NationalParkBugContest_RelaxationSquareSign::
