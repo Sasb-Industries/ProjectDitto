@@ -113,6 +113,12 @@ RIVAL_NAME = "SILVER"     # Crystal's <RIVAL>: the Johto rival's name is fixed (
 
 # Crystal script label -> {"label": our hand-written label} for hand-made objects that stand in
 # for a Crystal one (the object keeps Crystal's place, sprite and movement). Per map.
+# Compounds that keep their hyphen when Crystal breaks a line after it (the other line-end hyphens
+# are only Crystal's word splitting).
+KEEP_HYPHEN = {"type", "looking", "trained", "colored", "black", "rate", "bearing", "pack", "arm", "strong",
+               "ing-type", "great-grandpa"}
+KEEP_PAIRS = {("super", "effective"), ("fire", "breather"), ("fire", "breathing")}
+
 HAND_OVERRIDES = {
     "AzaleaGym": {"AzaleaGymBugsyScript": {"label": "AzaleaGym_EventScript_Bugsy", "keep": True}},
     "VioletGym": {"VioletGymFalknerScript": {"label": "VioletGym_EventScript_Falkner", "keep": True}},
@@ -132,6 +138,8 @@ HAND_OVERRIDES = {
 # sprite it will show. AzaleaTown's "ObjectEvent" is the rival, drawn as a Rocket until the Well is cleared.
 GFX_OVERRIDES = {
     "AzaleaTown": {"ObjectEvent": "OBJ_EVENT_GFX_BOY_3"},
+    # the password MURKROW: a small bird, not the flaming MOLTRES sprite
+    "TeamRocketBaseB3F": {"RocketBaseMurkrow": "OBJ_EVENT_GFX_KANTO_SPEAROW"},
     # Crystal's Mom is the player's grandmother here (Sasha, 2026-12-21).
     "PlayersHouse1F": {"MomScript": "OBJ_EVENT_GFX_OLD_WOMAN"},
 }
@@ -435,27 +443,44 @@ class Text:
                 self.problems[f"character {ch!r}"] += 1
         return s
 
+    def join(self, words, ws, glued):
+        """Appends a line's words to the ones before it, mending a word split at the line end:
+        "#-" + "MON" is POKéMON, "be-" + "lieve" and "CHAM-" + "PION" lose the hyphen, "fire-" + "type"
+        keeps it."""
+        if glued and words and ws:
+            words[-1] += ws[0]
+            ws = ws[1:]
+        elif (words and ws and len(words[-1]) > 1 and words[-1].endswith("-") and not words[-1].endswith("--")
+              and ws[0] not in ("and", "or")):
+            prev, nxt = words[-1][:-1], ws[0]
+            if nxt.rstrip(".,!?…'s") in KEEP_HYPHEN or (prev, nxt.rstrip(".,!?…")) in KEEP_PAIRS:
+                words[-1] += nxt
+                ws = ws[1:]
+            elif (prev[-1:].islower() and nxt[:1].islower()) or (prev[-1:].isupper() and nxt[:1].isupper()):
+                words[-1] = prev + nxt
+                ws = ws[1:]
+            elif not nxt[:1].islower():
+                words[-1] += nxt
+                ws = ws[1:]
+        words += ws
+
     def merged(self):
         """Paragraphs as lists of converted words. Crystal's \"para\" is a page break of its two-line
-        box, often in mid-sentence; a break after a line that does not end a sentence is joined."""
+        box, often in mid-sentence; a break after a line that does not end a sentence is joined. A
+        page in capitals only is a sign's heading and keeps its page."""
         paras = []
+        glued = False                      # the last line ended in "#-"
         for lines in self.paragraphs:
-            words = []
+            words, before = [], glued
             for i, ln in enumerate(lines):
-                ws = self.convert(ln).split()
-                if words and words[-1].endswith("-") and ws and len(words[-1]) > 1:
-                    prev = words[-1][:-1]
-                    if prev[-1:].islower() and ws[0][:1].islower():
-                        words[-1] = prev + ws[0]       # "be-" "lieve": a word hyphenated at the line end
-                        ws = ws[1:]
-                    elif not ws[0][:1].islower():
-                        words[-1] += ws[0]
-                        ws = ws[1:]
-                words += ws
+                self.join(words, self.convert(ln).split(), glued and i > 0)
+                glued = ln.rstrip().rstrip("@").endswith("#-")
             if not words:
                 continue
-            if paras and not re.search(r"[.!?…:)\"'\u201d]$", paras[-1][-1]) and not paras[-1][-1].endswith("$"):
-                paras[-1] += words
+            last = paras[-1] if paras else None
+            heading = last and len(last) > 1 and not re.search(r"[a-z]", re.sub(r"\{[^}]*\}|é", "", " ".join(last)))
+            if last and not heading and not re.search(r"[.!?…:)\"'\u201d]$", last[-1]) and not last[-1].endswith("$"):
+                self.join(last, words, before)
             else:
                 paras.append(words)
         return paras

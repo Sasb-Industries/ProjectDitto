@@ -36,6 +36,7 @@ LakeOfRage_RedGyarados::
 	removeobject 9
 	giveitem ITEM_RED_SCALE
 	msgbox LakeOfRage_Text_GotRedScaleText, MSGBOX_DEFAULT
+	closemessage
 	clearflag FLAG_JOHTO_HIDE_LAKE_OF_RAGE_LANCE
 	addobject 1
 	release
@@ -58,7 +59,11 @@ LakeOfRage_LanceAskAgain::
 
 LakeOfRage_LanceAgreed::
 	msgbox LakeOfRage_Text_LanceRadioSignalText, MSGBOX_DEFAULT
+	closemessage
+	@ Crystal's teleport_from: he spins and rises away
 	playse SE_WARP_IN
+	applymovement 1, LakeOfRage_Movement_LanceTeleports
+	waitmovement 0
 	removeobject 1
 	setflag FLAG_JOHTO_HIDE_LAKE_OF_RAGE_LANCE
 	clearflag FLAG_JOHTO_HIDE_MAHOGANY_MART_LANCE_AND_DRAGONITE
@@ -72,6 +77,26 @@ LakeOfRage_LanceRefused::
 	setflag FLAG_JOHTO_A6_LANCE_REFUSED
 	release
 	end
+
+LakeOfRage_Movement_LanceTeleports:
+	face_down
+	delay_4
+	face_left
+	delay_4
+	face_up
+	delay_4
+	face_right
+	delay_4
+	face_down
+	delay_2
+	face_left
+	delay_2
+	face_up
+	delay_2
+	face_right
+	delay_2
+	fly_up
+	step_end
 
 LakeOfRage_GrampsScript::
 	lock
@@ -136,11 +161,14 @@ LakeOfRage_Text_LanceForcedToEvolveText:
 	.string "So the MAGIKARP are being forced to\n"
 	.string "evolve…$"
 
+@ Project Ditto: NEW LINE for Sasha's review (the SILPH CO. page)
 LakeOfRage_Text_LanceIntroText:
 	.string "Did you come here because of the\n"
 	.string "rumors?\p"
 	.string "You're {PLAYER}? I'm LANCE, a trainer\n"
 	.string "like you.\p"
+	.string "I heard what happened at SILPH CO. in\n"
+	.string "KANTO. That was you, wasn't it?\p"
 	.string "I heard some rumors, so I came to\n"
 	.string "investigate…\p"
 	.string "I saw the way you battled earlier,\n"
@@ -188,7 +216,7 @@ LakeOfRage_Text_WesleyGivesGiftText:
 	.string "souvenir.$"
 
 LakeOfRage_Text_WesleyGaveGiftText:
-	.string "WESLEY: BLACKBELT beefs up the power\n"
+	.string "WESLEY: BLACK BELT beefs up the power\n"
 	.string "of fighting moves.$"
 
 LakeOfRage_Text_WesleyWednesdayText:
@@ -284,7 +312,7 @@ LakeOfRage_FisherAndreSeenText:
 
 LakeOfRage_FisherAndreBeatenText:
 	.string "I might be an expert angler, but I stink\n"
-	.string "as a POKé MON trainer…$"
+	.string "as a POKéMON trainer…$"
 
 LakeOfRage_FisherAndreAfterBattleText:
 	.string "I won't lose as an angler! I catch\n"
@@ -292,7 +320,7 @@ LakeOfRage_FisherAndreAfterBattleText:
 
 LakeOfRage_FisherRaymondSeenText:
 	.string "No matter what I do, all I catch are the\n"
-	.string "same POKé MON…$"
+	.string "same POKéMON…$"
 
 LakeOfRage_FisherRaymondBeatenText:
 	.string "My line's all tangled up…$"

@@ -29,8 +29,8 @@ test(function()
     expect(not flag(C.FLAG_DITTO_RECEIVED_HM09), "no HM09 yet")
     -- the Electrodes
     for i, y in ipairs({5, 7, 9}) do
-        warp(C.MAP_TEAM_ROCKET_BASE_B2F, 6, y)
-        face(KEY.RIGHT)
+        warp(C.MAP_TEAM_ROCKET_BASE_B2F, 8, y)
+        face(KEY.LEFT)
         hold(KEY.A, 4); wait(60)
         local bb = ja6Mash(i == 3 and 260 or 30)
         local sp, lvl = ktrEnemy(1)

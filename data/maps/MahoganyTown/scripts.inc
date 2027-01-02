@@ -8,11 +8,15 @@ MahoganyTown_TryARageCandyBarScript::
 	applymovement 1, Common_Movement_ExclamationMark
 	waitmovement 1
 	applymovement 1, MahoganyTown_Movement_MerchantBlocksYou
+	waitmovement 0
+	@ Crystal's follow: the merchant steps after the player, who backs off one tile
 	applymovement OBJ_EVENT_ID_PLAYER, MahoganyTown_Movement_PlayerStepsLeft
+	applymovement 1, MahoganyTown_Movement_MerchantFollows
 	waitmovement 0
 	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_FaceRight
 	waitmovement 0
 	call MahoganyTown_RageCandyBarMerchantScript
+	closemessage
 	applymovement 1, MahoganyTown_Movement_MerchantReturns
 	waitmovement 1
 	releaseall
@@ -75,6 +79,11 @@ MahoganyTown_Movement_MerchantBlocksYou:
 	step_end
 
 MahoganyTown_Movement_PlayerStepsLeft:
+	walk_left
+	step_end
+
+MahoganyTown_Movement_MerchantFollows:
+	delay_1
 	walk_left
 	step_end
 
@@ -162,8 +171,8 @@ MahoganyTown_LassText:
 	.string "that nobody else has.$"
 
 MahoganyTown_SignText:
-	.string "MAHOGANY TOWN Welcome to the Home of\n"
-	.string "the Ninja$"
+	.string "MAHOGANY TOWN\p"
+	.string "Welcome to the Home of the Ninja$"
 
 MahoganyTown_RagecandybarSignText:
 	.string "While visiting MAHOGANY TOWN, try a\n"
@@ -171,6 +180,6 @@ MahoganyTown_RagecandybarSignText:
 
 MahoganyTown_MahoganyGymSignText:
 	.string "MAHOGANY TOWN POKéMON GYM LEADER:\n"
-	.string "PRYCE The Teacher of Winter's\l"
-	.string "Harshness$"
+	.string "PRYCE\p"
+	.string "The Teacher of Winter's Harshness$"
 @ END ditto:import_crystal_events

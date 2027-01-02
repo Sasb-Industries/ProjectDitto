@@ -28,13 +28,14 @@ Route42_SuicuneNotYet::
 	releaseall
 	end
 
+@ Crystal's jump_steps are two tiles each: it bounds off the top of the screen, not out of sight on the road
 Route42_Movement_SuicuneRuns:
-	walk_faster_up
-	walk_faster_up
-	walk_faster_up
-	walk_faster_right
-	walk_faster_right
-	walk_faster_right
+	jump_2_up
+	jump_2_up
+	jump_2_up
+	jump_2_right
+	jump_2_right
+	jump_2_right
 	step_end
 
 @ Crystal assigns this object's script at run time: it is shown only during cutscenes, when nothing can
@@ -189,8 +190,8 @@ Route42_PokemaniacShaneAfterBattleText:
 	.string "May I please see it. Please?$"
 
 Route42_Sign1Text:
-	.string "ROUTE 42 ECRUTEAK CITY - MAHOGANY\n"
-	.string "TOWN$"
+	.string "ROUTE 42\p"
+	.string "ECRUTEAK CITY - MAHOGANY TOWN$"
 
 Route42_MtMortarSign1Text:
 	.string "MT.MORTAR WATERFALL CAVE INSIDE$"
@@ -199,6 +200,6 @@ Route42_MtMortarSign2Text:
 	.string "MT.MORTAR WATERFALL CAVE INSIDE$"
 
 Route42_Sign2Text:
-	.string "ROUTE 42 ECRUTEAK CITY - MAHOGANY\n"
-	.string "TOWN$"
+	.string "ROUTE 42\p"
+	.string "ECRUTEAK CITY - MAHOGANY TOWN$"
 @ END ditto:import_crystal_events
