@@ -1,0 +1,34 @@
+# TEAM ROCKET's hideout, B2F: the transmitter and the electrodes that feed it.
+set Hideout
+primary Building
+include rooms
+include under
+rules under style=hide
+alias f = SilphCo:281
+alias g = SilphCo:282
+each 006 = f+stairup
+each 007 = g+stairdown
+each 005 = f+cable
+# the locked door
+at 14 12
+f+door_l f+door_r
+# scripts open it
+extra DOOR_OPEN 002 = SilphCo:281
+# the transmitter: two generators over their coils and consoles
+at 12 4
+f+gen_l1 f+gen_m1 f+gen_r1 f+gen_l1 f+gen_m1 f+gen_r1
+f+gen_l2 f+gen_m2 f+gen_r2 f+gen_l2 f+gen_m2 f+gen_r2
+f+coil f+coil f+coil f+coil f+coil f+coil
+f+con1a f+con2a f+con3a f+con1a f+con2a f+con3a
+f+con1b f+con2b f+con3b f+con1b f+con2b f+con3b
+f+coil f+coil f+coil f+coil f+coil f+coil
+
+# the computers that drive the electrodes
+at 24 6
+f+con2a f+con1a f+con3a f+con2a
+g+con2b g+con1b g+con3b g+con2b
+
+# a desk with a computer
+at 24 8
+SilphCo:2BB SilphCo:2C4
+SilphCo:2C0 SilphCo:2C2

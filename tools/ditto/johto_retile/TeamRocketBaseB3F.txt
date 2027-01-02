@@ -1,0 +1,70 @@
+# TEAM ROCKET's hideout, B3F: the executives' rooms.
+set Hideout
+primary Building
+include rooms
+include under
+rules under style=hide
+alias f = SilphCo:281
+alias g = SilphCo:282
+alias tl = SilphCo:2BB
+alias tr = SilphCo:2C4
+alias ll = SilphCo:2C0
+alias lr = SilphCo:2C2
+alias pl = SilphCo:2B8
+alias pr = SilphCo:2BA
+each 006 = f+stairup
+each 017 = f+stool
+at 10 9
+f+door_l f+door_r
+
+extra DOOR_OPEN 002 = SilphCo:281
+# radio equipment
+at 8 0
+g+con1a g+con3a
+g+con1b g+con3b
+
+# bookshelves
+at 10 0
+B:06B B:06C B:06B B:06C
+B:073 B:074 B:073 B:074
+
+at 4 12
+B:06B B:06C B:06B B:06C
+B:073 B:074 B:073 B:074
+
+# computer desks
+at 8 2
+tl tr
+ll lr
+
+at 20 6
+tl tr pl pr tl tr
+ll lr ll lr ll lr
+
+at 20 10
+tl tr tl tr pl pr
+ll lr ll lr ll lr
+
+# the meeting tables
+at 11 3
+SilphCo:313 SilphCo:314 SilphCo:315
+SilphCo:323 SilphCo:324 SilphCo:325
+
+at 9 13
+SilphCo:313 SilphCo:314 SilphCo:315
+SilphCo:323 SilphCo:324 SilphCo:325
+
+# potted plants
+at 8 6
+g+plant1
+g+plant2
+
+at 13 6
+g+plant1
+g+plant2
+
+at 2 12
+g+plant1
+g+plant2
+g+plant1
+g+plant2

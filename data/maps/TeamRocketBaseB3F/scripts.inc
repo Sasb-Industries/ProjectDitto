@@ -41,10 +41,10 @@ TeamRocketBaseB3F_OnLoad::
 	end
 
 TeamRocketBaseB3F_OpenOfficeDoor::
-	setmetatile 10, 8, 2, FALSE
-	setmetatile 11, 8, 2, FALSE
-	setmetatile 10, 9, 2, FALSE
-	setmetatile 11, 9, 2, FALSE
+	setmetatile 10, 8, METATILE_Johto_Hideout_DOOR_OPEN, FALSE
+	setmetatile 11, 8, METATILE_Johto_Hideout_DOOR_OPEN, FALSE
+	setmetatile 10, 9, METATILE_Johto_Hideout_DOOR_OPEN, FALSE
+	setmetatile 11, 9, METATILE_Johto_Hideout_DOOR_OPEN, FALSE
 	end
 
 TeamRocketBaseB3F_ObjectEvent::
@@ -180,10 +180,10 @@ TeamRocketBaseB3F_LockedDoor::
 	goto_if_unset FLAG_JOHTO_A6_LEARNED_RATICATE_TAIL, TeamRocketBaseB3F_NeedsPassword
 	msgbox TeamRocketBaseB3F_Text_LockedDoorOpenSesame, MSGBOX_DEFAULT
 	playse SE_DOOR
-	setmetatile 10, 8, 2, FALSE
-	setmetatile 11, 8, 2, FALSE
-	setmetatile 10, 9, 2, FALSE
-	setmetatile 11, 9, 2, FALSE
+	setmetatile 10, 8, METATILE_Johto_Hideout_DOOR_OPEN, FALSE
+	setmetatile 11, 8, METATILE_Johto_Hideout_DOOR_OPEN, FALSE
+	setmetatile 10, 9, METATILE_Johto_Hideout_DOOR_OPEN, FALSE
+	setmetatile 11, 9, METATILE_Johto_Hideout_DOOR_OPEN, FALSE
 	special DrawWholeMapView
 	setflag FLAG_JOHTO_A6_OFFICE_DOOR_OPEN
 	waitse

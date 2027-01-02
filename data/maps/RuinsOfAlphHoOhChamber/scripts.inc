@@ -23,16 +23,16 @@ RuinsOfAlphHoOhChamber_OnLoad::
 	end
 
 RuinsOfAlphHoOhChamber_CloseFloor::
-	setmetatile 3, 3, 4, FALSE
-	setmetatile 4, 3, 6, FALSE
+	setmetatile 3, 3, METATILE_Johto_Ruins_FLOOR_L, FALSE
+	setmetatile 4, 3, METATILE_Johto_Ruins_FLOOR_R, FALSE
 	return
 
 RuinsOfAlphHoOhChamber_CloseWall::
-	setmetatile 4, 0, 39, TRUE
+	setmetatile 4, 0, METATILE_Johto_Ruins_WALL_SHUT, TRUE
 	return
 
 RuinsOfAlphHoOhChamber_OpenWall::
-	setmetatile 4, 0, 40, FALSE
+	setmetatile 4, 0, METATILE_Johto_Ruins_WALL_HOLE, FALSE
 	special DrawWholeMapView
 	return
 
@@ -76,8 +76,8 @@ RuinsOfAlphHoOhChamber_Puzzle::
 	waitmovement 0
 	delay 20
 	playse SE_M_ROCK_THROW
-	setmetatile 3, 3, 27, FALSE
-	setmetatile 4, 3, 27, FALSE
+	setmetatile 3, 3, METATILE_Johto_Ruins_PIT, FALSE
+	setmetatile 4, 3, METATILE_Johto_Ruins_PIT, FALSE
 	special DrawWholeMapView
 	setvar VAR_0x8004, 0
 	setvar VAR_0x8005, 2

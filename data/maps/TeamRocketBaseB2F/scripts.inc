@@ -15,10 +15,10 @@ TeamRocketBaseB2F_OnLoad::
 	end
 
 TeamRocketBaseB2F_OpenDoorTiles::
-	setmetatile 14, 12, 2, FALSE
-	setmetatile 15, 12, 2, FALSE
-	setmetatile 14, 13, 2, FALSE
-	setmetatile 15, 13, 2, FALSE
+	setmetatile 14, 12, METATILE_Johto_Hideout_DOOR_OPEN, FALSE
+	setmetatile 15, 12, METATILE_Johto_Hideout_DOOR_OPEN, FALSE
+	setmetatile 14, 13, METATILE_Johto_Hideout_DOOR_OPEN, FALSE
+	setmetatile 15, 13, METATILE_Johto_Hideout_DOOR_OPEN, FALSE
 	end
 
 TeamRocketBaseB2F_ObjectEvent::
@@ -367,10 +367,10 @@ TeamRocketBaseB2F_LockedDoor::
 TeamRocketBaseB2F_KnowsPassword::
 	msgbox TeamRocketBaseB2F_Text_DoorKnowPassword, MSGBOX_DEFAULT
 	playse SE_DOOR
-	setmetatile 14, 12, 2, FALSE
-	setmetatile 15, 12, 2, FALSE
-	setmetatile 14, 13, 2, FALSE
-	setmetatile 15, 13, 2, FALSE
+	setmetatile 14, 12, METATILE_Johto_Hideout_DOOR_OPEN, FALSE
+	setmetatile 15, 12, METATILE_Johto_Hideout_DOOR_OPEN, FALSE
+	setmetatile 14, 13, METATILE_Johto_Hideout_DOOR_OPEN, FALSE
+	setmetatile 15, 13, METATILE_Johto_Hideout_DOOR_OPEN, FALSE
 	special DrawWholeMapView
 	setflag FLAG_JOHTO_A6_TRANSMITTER_DOOR_OPEN
 	waitse

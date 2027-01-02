@@ -74,7 +74,7 @@ GoldenrodUnderground_OnLoad::
 	end
 
 GoldenrodUnderground_EventScript_LockDoor::
-	setmetatile 18, 6, 49, TRUE
+	setmetatile 18, 6, METATILE_Johto_Tunnel_DOOR_SHUT, TRUE
 	return
 
 GoldenrodUnderground_BasementDoorScript::
@@ -86,7 +86,7 @@ GoldenrodUnderground_BasementDoorScript::
 	playse SE_USE_ITEM
 	msgbox GoldenrodUnderground_Text_GoldenrodUndergroundBasementKeyOpenedDoorText, MSGBOX_DEFAULT
 	setflag FLAG_JOHTO_A7_USED_BASEMENT_KEY
-	setmetatile 18, 6, 5, FALSE
+	setmetatile 18, 6, METATILE_Johto_Tunnel_DOOR_OPEN, FALSE
 	special DrawWholeMapView
 	releaseall
 	end
