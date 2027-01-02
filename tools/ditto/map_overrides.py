@@ -52,6 +52,14 @@ LAYOUT_PATCHES = {
     ],
 }
 
+# Route 27 (Sasha, 2027-01-02: Kanto to Johto is a dead end without WATERFALL, both ways). Crystal's one-way
+# ledges at (30,8), west, and (31..35,9), south, let a player from Kanto land east of Tohjo Falls, hop down
+# and walk to New Bark. They become solid cliff (a plateau edge), so Tohjo Falls is the only way through.
+LAYOUT_PATCHES["Route27"] = [
+    ("tiles", 30, 8, [[0x0471]]),
+    ("tiles", 30, 9, [[0x0477, 0x0478, 0x0478, 0x0478, 0x0478, 0x047A]]),
+]
+
 # Navel Rock's top room: a ridge of rock shuts off the way east, to the stairs down to the Base. It is
 # climbed with ROCK CLIMB (src/data/ditto_rock_climb_spots.h). Three Strength boulders shut off the way
 # west, to the summit (objects in the map, not tiles).
@@ -159,4 +167,8 @@ def patch_warps(name, warps):
                 raise SystemExit(f"map_overrides: {name} has no warp {i}")
             warps[i]["dest_map"], warps[i]["dest_warp_id"] = dest_map, dest_id
     warps.extend(dict(w) for w in EXTRA_WARPS.get(name, []))
+    # Crystal's Pokémon Centers have stairs to a cable club floor that does not exist here (the attendant
+    # is on the ground floor): a warp onto itself, always the last one. The stairs are drawn as floor.
+    if name.endswith("Pokecenter1F") and len(warps) > 2 and warps[-1]["dest_warp_id"] == str(len(warps) - 1):
+        warps.pop()
     return warps

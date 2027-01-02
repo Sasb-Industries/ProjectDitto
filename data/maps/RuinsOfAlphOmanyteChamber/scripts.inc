@@ -51,6 +51,10 @@ RuinsOfAlphOmanyteChamber_WallOpens::
 	setvar VAR_0x8007, 3
 	special ShakeCamera
 	waitstate
+	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_ExclamationMark
+	waitmovement 0
+	delay 20
+	playse SE_M_ROCK_THROW
 	call RuinsOfAlphOmanyteChamber_OpenWall
 	releaseall
 	end
@@ -68,6 +72,8 @@ RuinsOfAlphOmanyteChamber_Puzzle::
 	setflag FLAG_JOHTO_A2_SOLVED_OMANYTE_PUZZLE
 	call RuinsOfAlph_CheckAllPuzzles
 	setflag FLAG_JOHTO_HIDE_RUINS_OF_ALPH_INNER_CHAMBER_TOURISTS
+	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_ExclamationMark
+	waitmovement 0
 	delay 20
 	playse SE_M_ROCK_THROW
 	setmetatile 3, 3, METATILE_Johto_Ruins_PIT, FALSE
@@ -141,7 +147,7 @@ RuinsOfAlphOmanyteChamber_DescriptionSign::
 	end
 
 RuinsOfAlphOmanyteChamber_AncientReplicaText:
-	.string "It's a replica of an ancient POKé MON.$"
+	.string "It's a replica of an ancient POKéMON.$"
 
 RuinsOfAlphOmanyteChamber_DescriptionText:
 	.string "This POKéMON drifted in the sea by\n"

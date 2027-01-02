@@ -27,29 +27,30 @@ BlackthornMart_DittoItems:
 	.2byte ITEM_TM01
 	pokemartlistend
 
-@ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
-@ Crystal's events for BlackthornMart, translated by tools/ditto/import_crystal_events.py.
-
-BlackthornMart_MapScripts::
-	.byte 0
-
 BlackthornMart_CooltrainerMScript::
 	msgbox BlackthornMart_CooltrainerMText, MSGBOX_NPC
 	end
+
+@ Project Ditto: NEW LINE for Sasha's review
+BlackthornMart_CooltrainerMText:
+	.string "I found a MAX REVIVE in the ICE PATH\n"
+	.string "once.\p"
+	.string "I've walked it looking at my feet ever\n"
+	.string "since.$"
 
 BlackthornMart_BlackBeltScript::
 	msgbox BlackthornMart_BlackBeltText, MSGBOX_NPC
 	end
 
-BlackthornMart_CooltrainerMText:
-	.string "You can't buy MAX REVIVE, but it fully\n"
-	.string "restores a fainted POKéMON.\p"
-	.string "Beware--it won't restore PP, the POWER\n"
-	.string "POINTS needed for moves.$"
-
+@ Project Ditto: NEW LINE for Sasha's review
 BlackthornMart_BlackBeltText:
-	.string "MAX REPEL keeps weak POKéMON away\n"
-	.string "from you.\p"
-	.string "It's the longest lasting of the REPEL\n"
-	.string "sprays.$"
+	.string "ULTRA REPEL lasts five hundred steps.\p"
+	.string "I cross ROUTE 45 without meeting a\n"
+	.string "thing.$"
+
+@ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
+@ Crystal's events for BlackthornMart, translated by tools/ditto/import_crystal_events.py.
+
+BlackthornMart_MapScripts::
+	.byte 0
 @ END ditto:import_crystal_events

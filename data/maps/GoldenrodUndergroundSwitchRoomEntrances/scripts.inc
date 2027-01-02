@@ -524,6 +524,7 @@ GoldenrodUndergroundSwitchRoomEntrances_EventScript_Rival2::
 
 GoldenrodUndergroundSwitchRoomEntrances_EventScript_RivalEnters::
 	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_FaceRight
+	waitmovement 0
 	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_ExclamationMark
 	waitmovement 0
 	fadeoutbgm 1
@@ -717,7 +718,7 @@ GoldenrodUndergroundSwitchRoomEntrances_BurglarEddieBeatenText:
 	.string "Over the top!$"
 
 GoldenrodUndergroundSwitchRoomEntrances_BurglarEddieAfterBattleText:
-	.string "UNDERGROUND WARE-HOUSE?\p"
+	.string "UNDERGROUND WAREHOUSE?\n"
 	.string "What do you want to go there for?\p"
 	.string "There's nothing down there.$"
 

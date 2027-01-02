@@ -1,0 +1,8 @@
+# Mahogany's souvenir shop. scripts.inc opens the hidden stair at (6,2)-(7,3).
+set TradShops
+primary Building
+rules tradroom
+extra STAIR_SIDE 024 = art:tradroom@0,0
+extra STAIRWELL 009 = art:tradroom@1,0
+extra STAIRS 025 = art:tradroom@2,0
+extra TATAMI_RIGHT 009 = art:tradroom@3,0

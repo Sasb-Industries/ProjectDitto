@@ -27,6 +27,7 @@ Route35NationalParkGate_LeavingContestEarly::
 	setvar VAR_TEMP_1, 0
 	applymovement OBJ_EVENT_ID_PLAYER, Route35NationalParkGate_Movement_ApproachOfficer
 	waitmovement 0
+	turnobject 1, DIR_EAST
 	call DittoBugContest_AskToFinish
 	goto_if_eq VAR_RESULT, NO, Route35NationalParkGate_GoBackToContest
 	msgbox Route35NationalParkGate_Text_WaitAtNorthGate, MSGBOX_DEFAULT
@@ -102,6 +103,16 @@ Route35NationalParkGate_Text_WeHoldContests:
 	.string "We hold Contests regularly in the PARK.\n"
 	.string "You should give it a shot.$"
 
+Route35NationalParkGate_YoungsterScript::
+	msgbox Route35NationalParkGate_Text_Youngster, MSGBOX_NPC
+	end
+
+@ Project Ditto: NEW LINE for Sasha's review
+Route35NationalParkGate_Text_Youngster:
+	.string "I come to every Bug-Catching Contest.\p"
+	.string "They're on every day, so I'm always\n"
+	.string "here.$"
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for Route35NationalParkGate, translated by tools/ditto/import_crystal_events.py.
 @ Crystal scene script not ported (story state): Route35NationalParkGateNoop1Scene, SCENE_ROUTE35NATIONALPARKGATE_NOOP
@@ -109,12 +120,4 @@ Route35NationalParkGate_Text_WeHoldContests:
 @ Crystal scene script not ported (story state): Route35NationalParkGateLeaveContestEarlyScene, SCENE_ROUTE35NATIONALPARKGATE_LEAVE_CONTEST_EARLY
 @ Crystal map callback not ported: MAPCALLBACK_NEWMAP, Route35NationalParkGateCheckIfContestRunningCallback
 @ Crystal map callback not ported: MAPCALLBACK_OBJECTS, Route35NationalParkGateCheckIfContestAvailableCallback
-
-Route35NationalParkGate_YoungsterScript::
-	msgbox Route35NationalParkGate_YoungsterText, MSGBOX_NPC
-	end
-
-Route35NationalParkGate_YoungsterText:
-	.string "When is the next Bug-Catching Contest\n"
-	.string "going to be?$"
 @ END ditto:import_crystal_events

@@ -846,7 +846,7 @@ def build(names, all_names):
             drawn = lift_near_water([tok.pic(t) for t in d.tokens], c)
             cells = [(p, c.attr(v & 0x3FF), v & 0xFC00) for p, v in zip(drawn, c.cells)]
             border = [(tok.pic(t), c.attr(v & 0x3FF), v & 0xFC00)
-                      for t, v in zip(d.border or ["G:000"] * 4, c.border)]
+                      for t, v in zip(d.border or ["B:008" if d.primary == "Building" else "G:000"] * 4, c.border)]
             extra = [(k, tok.pic(t), c.attr(ident)) for k, (ident, t) in d.extras.items()]
             grids[d.name] = (cells, border, extra)
             for p, b, _ in cells + border:

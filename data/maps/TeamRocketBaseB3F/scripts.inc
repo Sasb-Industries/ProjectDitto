@@ -4,6 +4,7 @@
 @ 5 the Raticate Tail grunt, 6-7 scientists, 8 a Rocket, 9 the rival. VAR_JOHTO_A6_B3F_SCENE:
 @ 0 Lance gets the passwords, 1 the rival, 2 the executive, 3 done.
 TeamRocketBaseB3F_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, TeamRocketBaseB3F_OnTransition
 	map_script MAP_SCRIPT_ON_LOAD, TeamRocketBaseB3F_OnLoad
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, TeamRocketBaseB3F_OnFrame
 	.byte 0
@@ -11,6 +12,29 @@ TeamRocketBaseB3F_MapScripts::
 TeamRocketBaseB3F_OnFrame:
 	map_script_2 VAR_JOHTO_A6_B3F_SCENE, 0, TeamRocketBaseB3F_LanceGetPasswordScript
 	.2byte 0
+
+@ Four stairs lead down here. Crystal's LANCE waits by the bottom right one (27,14) whichever is
+@ taken; by another he would talk from off screen, so he waits beside the stairs that were used.
+TeamRocketBaseB3F_OnTransition:
+	call_if_eq VAR_JOHTO_A6_B3F_SCENE, 0, TeamRocketBaseB3F_PlaceLance
+	end
+
+TeamRocketBaseB3F_PlaceLance:
+	getplayerxy VAR_0x8004, VAR_0x8005
+	goto_if_ge VAR_0x8005, 10, TeamRocketBaseB3F_PlaceLanceDone @ bottom right: where he stands
+	goto_if_ge VAR_0x8004, 10, TeamRocketBaseB3F_PlaceLanceTopRight
+	goto_if_ge VAR_0x8005, 4, TeamRocketBaseB3F_PlaceLanceLowerLeft
+	setobjectxyperm 1, 1, 2
+	return
+
+TeamRocketBaseB3F_PlaceLanceLowerLeft:
+	setobjectxyperm 1, 1, 6
+	return
+
+TeamRocketBaseB3F_PlaceLanceTopRight:
+	setobjectxyperm 1, 25, 2
+TeamRocketBaseB3F_PlaceLanceDone:
+	return
 
 TeamRocketBaseB3F_OnLoad::
 	goto_if_set FLAG_JOHTO_A6_OFFICE_DOOR_OPEN, TeamRocketBaseB3F_OpenOfficeDoor
@@ -36,10 +60,22 @@ TeamRocketBaseB3F_LanceGetPasswordScript::
 	delay 20
 	applymovement 1, TeamRocketBaseB3F_Movement_LanceApproachesPlayer
 	waitmovement 0
+	getplayerxy VAR_0x8004, VAR_0x8005
+	goto_if_lt VAR_0x8005, 10, TeamRocketBaseB3F_LanceOtherStairs
 	msgbox TeamRocketBaseB3F_Text_LanceGetPassword, MSGBOX_DEFAULT
+	closemessage
 	applymovement 1, TeamRocketBaseB3F_Movement_LanceLeaves
 	waitmovement 0
 	removeobject 1
+	goto TeamRocketBaseB3F_LanceGone
+
+TeamRocketBaseB3F_LanceOtherStairs::
+	msgbox TeamRocketBaseB3F_Text_LanceGetPasswordElsewhere, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	removeobject 1
+	fadescreen FADE_FROM_BLACK
+TeamRocketBaseB3F_LanceGone::
 	setflag FLAG_JOHTO_HIDE_TEAM_ROCKET_BASE_B3F_LANCE_PASSWORDS
 	setvar VAR_JOHTO_A6_B3F_SCENE, 1
 	releaseall
@@ -49,6 +85,7 @@ TeamRocketBaseB3F_LanceGetPasswordScript::
 TeamRocketBaseB3F_RivalScript::
 	lockall
 	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_FaceLeft
+	waitmovement 0
 	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_ExclamationMark
 	waitmovement 0
 	fadeoutbgm 0
@@ -60,8 +97,10 @@ TeamRocketBaseB3F_RivalScript::
 	waitmovement 0
 	playbgm MUS_GSC_RIVAL_ENCOUNTER, FALSE
 	msgbox TeamRocketBaseB3F_Text_RivalText, MSGBOX_DEFAULT
+	closemessage
 	playse SE_M_COMET_PUNCH
 	applymovement OBJ_EVENT_ID_PLAYER, TeamRocketBaseB3F_Movement_RivalShovesPlayer
+	waitmovement 0
 	applymovement 9, TeamRocketBaseB3F_Movement_RivalLeaves
 	waitmovement 0
 	removeobject 9
@@ -91,11 +130,13 @@ TeamRocketBaseB3F_Boss::
 	applymovement 2, Common_Movement_FaceDown
 	waitmovement 0
 	msgbox TeamRocketBaseB3F_Text_ExecutiveM4Before, MSGBOX_DEFAULT
+	closemessage
 	applymovement 2, TeamRocketBaseB3F_Movement_BossApproachesPlayer
 	waitmovement 0
 	setvar VAR_LAST_TALKED, 2
 	trainerbattle_no_intro TRAINER_JOHTO_EXECUTIVEM_4, TeamRocketBaseB3F_Text_ExecutiveM4Beaten
 	msgbox TeamRocketBaseB3F_Text_ExecutiveM4After, MSGBOX_DEFAULT
+	closemessage
 	applymovement 2, TeamRocketBaseB3F_Movement_BossHitsTable
 	waitmovement 0
 	playse SE_M_COMET_PUNCH
@@ -162,8 +203,11 @@ TeamRocketBaseB3F_Movement_LanceApproachesPlayer:
 	walk_right
 	step_end
 
+@ two steps more than Crystal's five: off this screen, not only off a Game Boy's
 TeamRocketBaseB3F_Movement_LanceLeaves:
 	walk_down
+	walk_left
+	walk_left
 	walk_left
 	walk_left
 	walk_left
@@ -199,9 +243,10 @@ TeamRocketBaseB3F_Movement_BossHitsTable:
 	walk_fast_right
 	step_end
 
+@ Crystal's fast_jump_step is two tiles; with one his way out runs through a wall
 TeamRocketBaseB3F_Movement_BossLeaves:
 	lock_facing_direction
-	jump_left
+	jump_2_left
 	unlock_facing_direction
 	delay_8
 	delay_8
@@ -249,6 +294,7 @@ TeamRocketBaseB3F_Movement_RivalLeaves:
 	walk_up
 	walk_up
 	walk_up
+	walk_up
 	step_end
 
 TeamRocketBaseB3F_Movement_RivalShovesPlayer:
@@ -264,6 +310,16 @@ TeamRocketBaseB3F_Text_LanceGetPassword:
 	.string "few ROCKETS.\p"
 	.string "That ROCKET there very graciously told\n"
 	.string "me so.\p"
+	.string "{PLAYER}, let's go get the passwords.$"
+
+@ Project Ditto: NEW LINE for Sasha's review
+TeamRocketBaseB3F_Text_LanceGetPasswordElsewhere:
+	.string "LANCE: It takes two passwords to get\n"
+	.string "into the boss's quarters.\p"
+	.string "Those passwords are known only to a\n"
+	.string "few ROCKETS.\p"
+	.string "A ROCKET downstairs very graciously\n"
+	.string "told me so.\p"
 	.string "{PLAYER}, let's go get the passwords.$"
 
 TeamRocketBaseB3F_Text_RivalText:
@@ -283,11 +339,12 @@ TeamRocketBaseB3F_Text_RivalText:
 	.string "…Humph! I don't have the time for the\n"
 	.string "likes of you!$"
 
+@ Project Ditto: NEW LINE for Sasha's review (third and fourth lines: GIOVANNI fell at SILPH CO.)
 TeamRocketBaseB3F_Text_ExecutiveM4Before:
 	.string "What? Who are you? This is the office\n"
 	.string "of our leader, GIOVANNI.\p"
-	.string "Since disbanding TEAM ROCKET three\n"
-	.string "years ago, he has been in training.\p"
+	.string "He has been away since SILPH CO. fell\n"
+	.string "in KANTO.\p"
 	.string "But we're certain he will be back some\n"
 	.string "day to assume command again.\p"
 	.string "That's why we're standing guard.\p"
@@ -402,8 +459,7 @@ TeamRocketBaseB3F_ScientistRossBeatenText:
 	.string "A mere tactical error cost me…$"
 
 TeamRocketBaseB3F_ScientistRossAfterBattleText:
-	.string "A radio signal that drives POKé MON\n"
-	.string "mad…\p"
+	.string "A radio signal that drives POKéMON mad…\p"
 	.string "My experiment is a complete success.\p"
 	.string "My promotion is assured. This loss\n"
 	.string "means absolutely nothing.$"

@@ -1,0 +1,4 @@
+# Tin Tower 9F.
+set TinTower
+primary Building
+rules tower

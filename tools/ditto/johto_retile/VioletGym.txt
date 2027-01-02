@@ -1,0 +1,25 @@
+# Made by make_gyms.py from Crystal's plan. A hall with pits under a wooden roof.
+set GymBird
+primary Building
+include rooms
+include gyms
+alias f = PokemonLeague:2A8
+alias w0 = q(PokemonLeague:284,PokemonLeague:284,PokemonLeague:285,PokemonLeague:285)
+alias w1 = q(PokemonLeague:286,PokemonLeague:286,PokemonLeague:287,PokemonLeague:287)
+at 0 0
+w0 w1 w0 w1 w0 w1 w0 w1 w0 w1
+PokemonLeague:2A9 PokemonLeague:2A9 PokemonLeague:2A9 PokemonLeague:2A9 PokemonLeague:2A9 PokemonLeague:2A9 PokemonLeague:2A9 PokemonLeague:2A9 PokemonLeague:2A9 PokemonLeague:2A9
+f f f+perch/u f+perch/u f f f+perch/u f+perch/u f f
+f f f f f f f f f f
+f f f f f f f f f f
+pit pit pit pit f f pit pit pit pit
+B:008 B:008 f f f f f f B:008 B:008
+B:008 B:008 f f pit pit pit pit B:008 B:008
+B:008 B:008 f f f f f f B:008 B:008
+B:008 B:008 pit pit pit pit f f B:008 B:008
+B:008 B:008 f f f f f f B:008 B:008
+B:008 B:008 pit pit f f pit pit B:008 B:008
+f+perch/u f+perch/u f f+statue/u f f f+statue/u f f+perch/u f+perch/u
+f f f f+statue_/u f f f+statue_/u f f f
+f+perch/u f+perch/u f f f f f f f+perch/u f+perch/u
+f f f f f+matl/u f+matr/u f f f f

@@ -1,8 +1,8 @@
 @ Project Ditto: the player's old house in New Bark Town (johto_scripting.md, area 1). Crystal's
 @ Mom is the player's GRANDMA, who looks after the house (no Bank of Mom, no Pokegear). Like Pallet's aunt,
 @ she heals the party, and a blackout in Johto before any Johto POKéMON CENTER wakes the player
-@ here: HEAL_LOCATION_JOHTO_PLAYERS_HOUSE (7, 5), set as the respawn on first arrival in Johto
-@ (Route 26 and Route 27, FLAG_JOHTO_A1_ARRIVED). Every Johto center sets its own on entry.
+@ here: HEAL_LOCATION_JOHTO_PLAYERS_HOUSE (7, 5), set as the respawn on Route 27 west of Tohjo Falls
+@ until New Bark has been visited. Every Johto center sets its own on entry.
 @ She is the player's grandmother (decided by Sasha, 2026-12-21). Her lines are new.
 
 PlayersHouse1F_MapScripts::

@@ -60,11 +60,12 @@ BillsFamilysHouse_BillsHouseRadio::
 BillsFamilysHouse_Text_Radio:
 	.string "It's a radio. It's only playing static.$"
 
+@ Project Ditto: NEW LINE for Sasha's review
 BillsFamilysHouse_Text_TakeEevee:
 	.string "BILL: Hi, {PLAYER}!\n"
 	.string "Do us a favor and take this EEVEE.\p"
-	.string "It came over when I was adjusting the\n"
-	.string "TIME CAPSULE.\p"
+	.string "It came through while I was testing\n"
+	.string "a link counter.\p"
 	.string "Someone has to take care of it, but I\n"
 	.string "don't like being outside.\p"
 	.string "Can I count on you to play with it,\n"
@@ -79,9 +80,13 @@ BillsFamilysHouse_Text_CountingOnYou:
 BillsFamilysHouse_Text_ReceivedEevee:
 	.string "{PLAYER} received EEVEE!$"
 
+@ Project Ditto: NEW LINE for Sasha's review (day: ESPEON, night: UMBREON from Lv 30)
 BillsFamilysHouse_Text_MayEvolve:
-	.string "BILL: PROF.ELM claims EEVEE may evolve\n"
-	.string "in new and unknown ways.$"
+	.string "BILL: That EEVEE is ready to change.\p"
+	.string "One more level, by day or by night,\n"
+	.string "and you'll see which way it goes.\p"
+	.string "Unless you hand it a stone first, of\n"
+	.string "course.$"
 
 BillsFamilysHouse_Text_PartyFull:
 	.string "Whoa, wait. You can't carry any more\n"
@@ -95,9 +100,10 @@ BillsFamilysHouse_Text_PopWontWork:
 	.string "does is goof off all day long.\p"
 	.string "He's getting to be a real headache…$"
 
+@ Project Ditto: NEW LINE for Sasha's review
 BillsFamilysHouse_Text_MomBefore:
-	.string "Oh, you collect POKéMON? My son BILL\n"
-	.string "is an expert.\p"
+	.string "Oh! You must be {PLAYER}. BILL says\n"
+	.string "you got him out of a real fix once.\p"
 	.string "He just got called to the POKéMON\n"
 	.string "CENTER in ECRUTEAK CITY.\p"
 	.string "My husband went off to the GAME CORNER\n"
@@ -108,9 +114,12 @@ BillsFamilysHouse_Text_MomAfter:
 	.string "POKéMANIAC.\p"
 	.string "BILL must have taken after his father.$"
 
+@ Project Ditto: NEW LINE for Sasha's review
 BillsFamilysHouse_Text_Sister:
-	.string "My big brother BILL made the PC\n"
-	.string "POKéMON storage system.$"
+	.string "My brother says EEVEE can become five\n"
+	.string "different kinds of POKéMON.\p"
+	.string "I want an UMBREON, but I always get\n"
+	.string "sleepy before dark.$"
 
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for BillsFamilysHouse, translated by tools/ditto/import_crystal_events.py.

@@ -4,7 +4,11 @@ test(function()
     ksstStart(7)
     warp(C.MAP_CINNABAR_ISLAND, 20, 5)
     wait(100)
-    dismiss() -- B answers NO
+    -- BILL's news and HM07 come first; B moves the text on and answers NO to the holiday
+    for i = 1, 150 do
+        if i > 10 and hascontrol() then break end
+        hold(KEY.B, 4); wait(30)
+    end
     wait(100)
     expect(ksstSevii() == 1 and hascontrol(), "turned Bill down (" .. ksstSevii() .. ")")
     expect(enterdoor(C.MAP_CINNABAR_ISLAND, 14, 11, C.MAP_CINNABAR_ISLAND_POKEMON_CENTER_1F), "into the Center")

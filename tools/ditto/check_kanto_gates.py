@@ -398,15 +398,15 @@ STATES = [
     ("sabrina", "Marsh Badge.", dict(add_flags=["FLAG_BADGE_KANTO_6_GET"])),
     ("secret_key", "The SECRET KEY taken from the Pokemon Mansion's B1F (Cinnabar Gym's door opens).", dict(
         add_flags=["FLAG_KANTO_ITEM_POKEMON_MANSION_B1F_SECRET_KEY"], add_items=["ITEM_SECRET_KEY"])),
-    ("blaine", "Volcano Badge (Waterfall's badge). Waterfall itself now comes from the Sevii 1-3 quest.", dict(
-        add_flags=["FLAG_BADGE_KANTO_7_GET"])),
+    ("blaine", "Volcano Badge (Waterfall's badge); BILL hands over HM07 outside the gym.", dict(
+        add_flags=["FLAG_BADGE_KANTO_7_GET"], add_hms=["WATERFALL"])),
     ("sevii_trip", "Bill takes the player to One Island: Tri-Pass and Meteorite (VAR_KANTO_SEVII 4), so the Seagallop runs.", dict(
         add_vars={"VAR_KANTO_SEVII": 4}, add_items=["ITEM_TRI_PASS", "ITEM_METEORITE"])),
-    ("sevii_quest", "Sevii 1-3 quest done: the biker gang beaten, Lostelle found, the Meteorite delivered; HM07 Waterfall.", dict(
+    ("sevii_quest", "Sevii 1-3 quest done: the biker gang beaten, Lostelle found, the Meteorite delivered (optional).", dict(
         add_flags=["FLAG_KANTO_HIDE_THREE_ISLAND_BIKERS", "FLAG_KANTO_HIDE_THREE_ISLAND_LONE_BIKER",
                    "FLAG_KANTO_HIDE_THREE_ISLAND_ANTIBIKERS", "FLAG_KANTO_STORY_SEVII_QUEST_DONE",
                    "FLAG_KANTO_HIDE_LOSTELLE_IN_BERRY_FOREST"],
-        add_vars={"VAR_KANTO_SEVII": 10, "VAR_KANTO_SEVII_BIKERS": 4}, add_hms=["WATERFALL"])),
+        add_vars={"VAR_KANTO_SEVII": 10, "VAR_KANTO_SEVII_BIKERS": 4})),
     ("johto", "Johto finished: eight Johto badges, Whirlpool, Rock Climb (Dragon's Den). Back in Kanto.", dict(
         add_flags=[f"FLAG_BADGE_JOHTO_{i}_GET" for i in range(1, 9)] + ["FLAG_JOHTO_STORY_FOUGHT_SUICUNE"], add_hms=["WHIRLPOOL", "ROCK_CLIMB"])),
     ("viridian", "Earth Badge (Viridian Gym, Kanto badge 8).", dict(add_flags=["FLAG_BADGE_KANTO_8_GET"])),
@@ -426,7 +426,7 @@ STATE_NAMES = [s[0] for s in STATES]
 # FireRed's own schedule for the HMs this game hands out early. Used by the "early ability" analysis:
 # the same story state, but the player only has an HM from the state FireRed gives it.
 FR_HM_STATE = {"CUT": "surge", "SURF": "koga", "ROCK_SMASH": "blaine", "FLASH": "brock", "FLY": "tower_flute",
-               "STRENGTH": "koga", "WATERFALL": "sevii_quest", "WHIRLPOOL": "johto", "ROCK_CLIMB": "johto", "DIG_SPOT": "indigo"}
+               "STRENGTH": "koga", "WATERFALL": "blaine", "WHIRLPOOL": "johto", "ROCK_CLIMB": "johto", "DIG_SPOT": "indigo"}
 
 
 def story_at(name, fr_order=False):

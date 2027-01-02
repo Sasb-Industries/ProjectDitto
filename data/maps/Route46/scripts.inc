@@ -77,7 +77,7 @@ Route46_HikerBaileyAfterBattleText:
 	.string "like that.$"
 
 Route46_CamperTedSeenText:
-	.string "I'm raising POKé MON too!\p"
+	.string "I'm raising POKéMON too!\p"
 	.string "Will you battle with me?$"
 
 Route46_CamperTedBeatenText:

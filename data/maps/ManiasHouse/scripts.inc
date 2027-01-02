@@ -97,7 +97,7 @@ ManiasHouse_Text_IfHeComesBack:
 	.string "Oh, no… What'll I do if he comes back?$"
 
 ManiasHouse_Text_CanIHaveBack:
-	.string "Hi! How's my POKé MON?\p"
+	.string "Hi! How's my POKéMON?\p"
 	.string "I think I'm safe now, so may I have it\n"
 	.string "back?$"
 

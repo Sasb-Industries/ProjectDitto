@@ -288,6 +288,17 @@ AzaleaTown_Text_KurtNoRoom:
 	.string "KURT: Your BAG is full.\n"
 	.string "Make some room, and I'll hand it over.$"
 
+AzaleaTown_YoungsterScript::
+	msgbox AzaleaTown_Text_Youngster, MSGBOX_NPC
+	end
+
+@ Project Ditto: NEW LINE for Sasha's review
+AzaleaTown_Text_Youngster:
+	.string "The CHARCOAL MAN's FARFETCH'D knows how\n"
+	.string "to CUT.\p"
+	.string "It's always running off into ILEX\n"
+	.string "FOREST, though.$"
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for AzaleaTown, translated by tools/ditto/import_crystal_events.py.
 @ Crystal scene script not ported (story state): AzaleaTownNoop1Scene, SCENE_AZALEATOWN_NOOP
@@ -304,10 +315,6 @@ AzaleaTown_Rocket1Script::
 
 AzaleaTown_TeacherScript::
 	msgbox AzaleaTown_TeacherText, MSGBOX_NPC
-	end
-
-AzaleaTown_YoungsterScript::
-	msgbox AzaleaTown_YoungsterText, MSGBOX_NPC
 	end
 
 AzaleaTown_WhiteApricornTree::
@@ -373,14 +380,6 @@ AzaleaTown_TeacherText:
 	.string "BALLS?\p"
 	.string "A lot of people do just that.$"
 
-AzaleaTown_YoungsterText:
-	.string "Cut through AZALEA and you'll be in\n"
-	.string "ILEX FOREST.\p"
-	.string "But these skinny trees make it\n"
-	.string "impossible to get through.\p"
-	.string "The CHARCOAL MAN's POKéMON can CUT\n"
-	.string "down trees.$"
-
 AzaleaTown_Rocket2Text:
 	.string "Do you know about SLOWPOKETAIL? I\n"
 	.string "heard it's tasty!\p"
@@ -398,8 +397,8 @@ AzaleaTown_AzaleaGymSignText:
 	.string "The Walking Bug POKéMON Encyclopedia$"
 
 AzaleaTown_SlowpokeWellSignText:
-	.string "SLOWPOKE WELL Also known as the\n"
-	.string "RAINMAKER WELL.\p"
+	.string "SLOWPOKE WELL\n"
+	.string "Also known as the RAINMAKER WELL.\p"
 	.string "Locals believe that a SLOWPOKE's yawn\n"
 	.string "summons rain.\p"
 	.string "Records show that a SLOWPOKE's yawn\n"
@@ -409,5 +408,6 @@ AzaleaTown_CharcoalKilnSignText:
 	.string "CHARCOAL KILN$"
 
 AzaleaTown_IlexForestSignText:
-	.string "ILEX FOREST Enter through the gate.$"
+	.string "ILEX FOREST\n"
+	.string "Enter through the gate.$"
 @ END ditto:import_crystal_events

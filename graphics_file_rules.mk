@@ -350,3 +350,8 @@ $(PKNAVOPTIONSGFXDIR)/options.4bpp: $(PKNAVOPTIONSGFXDIR)/hoenn_map.4bpp \
                                     $(PKNAVOPTIONSGFXDIR)/tough.4bpp \
                                     $(PKNAVOPTIONSGFXDIR)/cancel.4bpp
 	@cat $^ >$@
+
+### Project Ditto: the SEAGALLOP at sea (FireRed's graphics) ###
+
+graphics/ditto_seagallop/water.4bpp: %.4bpp: %.png
+	$(GFX) $< $@ -num_tiles 41 -Wnum_tiles

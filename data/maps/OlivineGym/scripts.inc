@@ -90,6 +90,7 @@ OlivineGym_Text_StatueWon:
 	.string "WINNING TRAINERS:\n"
 	.string "{PLAYER}$"
 
+@ Project Ditto: NEW LINE for Sasha's review
 OlivineGym_Text_JasmineIntro:
 	.string "…Thank you for your help at the\n"
 	.string "LIGHTHOUSE…\p"
@@ -97,9 +98,8 @@ OlivineGym_Text_JasmineIntro:
 	.string "to introduce myself.\p"
 	.string "I am JASMINE, a GYM LEADER. I use the\n"
 	.string "steel-type.\p"
-	.string "…Do you know about the steel-type?\p"
-	.string "It's a type that was only recently\n"
-	.string "discovered.\p"
+	.string "…Steel does not bend easily.\n"
+	.string "Neither do I, when I battle.\p"
 	.string "…Um… May I begin?$"
 
 OlivineGym_Text_JasmineDefeat:
@@ -121,16 +121,17 @@ OlivineGym_Text_GoodLuck:
 	.string "Um… I don't know how to say this, but\n"
 	.string "good luck…$"
 
+@ Project Ditto: NEW LINE for Sasha's review
 OlivineGym_Text_GuideText:
-	.string "JASMINE uses the newly discovered\n"
-	.string "steel-type.\p"
-	.string "I don't know very much about it.$"
+	.string "JASMINE uses the steel-type.\p"
+	.string "Every POKéMON on her team hates fire.\n"
+	.string "Turn up the heat!$"
 
+@ Project Ditto: NEW LINE for Sasha's review
 OlivineGym_Text_GuideWinText:
 	.string "That was awesome.\p"
-	.string "The steel-type, huh?\p"
-	.string "That was a close encounter of an\n"
-	.string "unknown kind!$"
+	.string "You broke right through that wall of\n"
+	.string "steel!$"
 
 OlivineGym_Text_GuidePreText:
 	.string "JASMINE, the GYM LEADER, is at the\n"

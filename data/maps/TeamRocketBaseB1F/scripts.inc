@@ -317,7 +317,7 @@ TeamRocketBaseB1F_Movement_Camera3:
 
 @ Crystal: he jumps over a trap
 TeamRocketBaseB1F_Movement_Camera4:
-	jump_up
+	jump_2_up
 	walk_fast_right
 	walk_fast_up
 	walk_fast_up

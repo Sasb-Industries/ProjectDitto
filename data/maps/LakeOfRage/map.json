@@ -125,7 +125,7 @@
       "flag": "FLAG_JOHTO_HIDE_LAKE_OF_RAGE_CIVILIANS"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_KANTO_PSYDUCK",
+      "graphics_id": "OBJ_EVENT_GFX_JOHTO_RED_GYARADOS",
       "x": 18,
       "y": 22,
       "elevation": 3,

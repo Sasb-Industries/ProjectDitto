@@ -493,6 +493,12 @@ const u8 gInitialMovementTypeFacingDirections[] = {
 #define OBJ_EVENT_PAL_TAG_KANTO_NPC_GREEN_REFLECTION  0x114A
 // ditto:kanto_pal_tags end
 #define OBJ_EVENT_PAL_TAG_DITTO_JIRACHI           0x1150
+// ditto:johto_mons_tags begin (make_johto_pokemon_objects.py)
+#define OBJ_EVENT_PAL_TAG_JOHTO_MON_0 0x1151
+#define OBJ_EVENT_PAL_TAG_JOHTO_MON_1 0x1152
+#define OBJ_EVENT_PAL_TAG_JOHTO_MON_2 0x1153
+#define OBJ_EVENT_PAL_TAG_JOHTO_MON_RED 0x1154
+// ditto:johto_mons_tags end
 #define OBJ_EVENT_PAL_TAG_NONE                    0x11FF
 
 #include "data/object_events/object_event_graphics_info_pointers.h"
@@ -548,6 +554,12 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_KantoSeagallop,          OBJ_EVENT_PAL_TAG_KANTO_SEAGALLOP},
     {gObjectEventPal_KantoSSAnne,             OBJ_EVENT_PAL_TAG_KANTO_SS_ANNE},
     {gObjectEventPal_DittoJirachi,            OBJ_EVENT_PAL_TAG_DITTO_JIRACHI},
+// ditto:johto_mons_palettes begin (make_johto_pokemon_objects.py)
+    {gObjectEventPal_JohtoMon0, OBJ_EVENT_PAL_TAG_JOHTO_MON_0},
+    {gObjectEventPal_JohtoMon1, OBJ_EVENT_PAL_TAG_JOHTO_MON_1},
+    {gObjectEventPal_JohtoMon2, OBJ_EVENT_PAL_TAG_JOHTO_MON_2},
+    {gObjectEventPal_JohtoMonRed, OBJ_EVENT_PAL_TAG_JOHTO_MON_RED},
+// ditto:johto_mons_palettes end
     {gObjectEventPal_KantoNpcWhiteReflection, OBJ_EVENT_PAL_TAG_KANTO_NPC_WHITE_REFLECTION},
     {gObjectEventPal_KantoNpcPinkReflection,  OBJ_EVENT_PAL_TAG_KANTO_NPC_PINK_REFLECTION},
     {gObjectEventPal_KantoNpcBlueReflection,  OBJ_EVENT_PAL_TAG_KANTO_NPC_BLUE_REFLECTION},

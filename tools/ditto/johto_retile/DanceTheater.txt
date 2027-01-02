@@ -1,0 +1,4 @@
+# The Dance Theater: paper screens, the stage, tatami and cushions.
+set TradRooms
+primary Building
+rules tradroom

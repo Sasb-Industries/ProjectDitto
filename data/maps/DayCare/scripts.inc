@@ -50,13 +50,13 @@ DayCare_LadyScript::
 
 DayCare_Text_GotOddEgg:
 	.string "{PLAYER} received the ODD EGG!$"
+@ Project Ditto: NEW LINE for Sasha's review
 DayCare_Text_GiveOddEgg:
 	.string "I'm the DAY-CARE MAN.\p"
-	.string "Do you know about EGGS?\p"
-	.string "I was raising POKéMON with my wife, you\n"
-	.string "see.\p"
-	.string "We were shocked to find an EGG!\p"
-	.string "How incredible is that?\p"
+	.string "You look like you've hatched an EGG or\n"
+	.string "two.\p"
+	.string "My wife and I found one we can't\n"
+	.string "explain.\p"
 	.string "Well, wouldn't you like this EGG?\p"
 	.string "Then fine, this is yours to keep!$"
 

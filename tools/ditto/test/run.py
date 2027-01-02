@@ -30,7 +30,8 @@ MGBA = Path(os.environ.get("DITTO_MGBA", REPO.parent / ".ditto-tools/mgba/build/
 SYMBOLS = ["gDittoTest", "gSaveBlock1Ptr", "gSaveBlock2Ptr", "gMain", "gPlayerPartyCount", "gBackupMapLayout", "gPlayerAvatar", "gObjectEvents", "gPlayerParty", "gStringVar4", "gDittoBadSteps", "gDittoBadStepCount"]
 HEADERS = ["constants/flags.h", "constants/vars.h", "constants/items.h", "constants/moves.h",
            "constants/species.h", "constants/map_groups.h", "constants/maps.h", "constants/songs.h",
-           "constants/opponents.h", "constants/abilities.h"]
+           "constants/opponents.h", "constants/abilities.h",
+           "constants/ditto_johto_metatiles.h"]
 
 
 CHAINS = ("ke2e_", "je2e_", "he2e_")  # files with these prefixes run one after another, in name order
@@ -94,7 +95,7 @@ def emulate(cmd):
 def run(test, outdir, rom):
     text = test.read_text()
     helper_text = "".join(h.read_text() for h in (HERE / "helpers").glob("*.lua"))
-    consts = constants(set(re.findall(r"\bC\.([A-Z][A-Z0-9_]+)", text + helper_text)))
+    consts = constants(set(re.findall(r"\bC\.([A-Z][A-Za-z0-9_]+)", text + helper_text)))
     pre = "SYM = {" + ", ".join(f"{k}={v:#x}" for k, v in symbols().items()) + "}\n"
     pre += "C = {" + ", ".join(f"{k}={v}" for k, v in consts.items()) + "}\n"
     pre += f'OUT = "{outdir}"\n'

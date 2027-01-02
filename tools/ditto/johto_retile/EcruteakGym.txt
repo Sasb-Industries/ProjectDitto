@@ -1,0 +1,4 @@
+# Ecruteak's gym: the path through the dark cannot be seen, as in Crystal.
+set TowerHall
+primary Building
+rules tower

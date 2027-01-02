@@ -108,13 +108,6 @@
       "elevation": 0,
       "dest_map": "MAP_MAHOGANY_TOWN",
       "dest_warp_id": "3"
-    },
-    {
-      "x": 0,
-      "y": 7,
-      "elevation": 0,
-      "dest_map": "MAP_MAHOGANY_POKECENTER_1F",
-      "dest_warp_id": "2"
     }
   ],
   "coord_events": [],

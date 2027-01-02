@@ -113,6 +113,11 @@ RIVAL_NAME = "SILVER"     # Crystal's <RIVAL>: the Johto rival's name is fixed (
 
 # Crystal script label -> {"label": our hand-written label} for hand-made objects that stand in
 # for a Crystal one (the object keeps Crystal's place, sprite and movement). Per map.
+# Compounds that keep their hyphen when Crystal breaks a line after it (the other line-end hyphens
+# are only Crystal's word splitting).
+# A page that ends in one of these has not ended its sentence.
+ABBREVIATIONS = {"MT.", "PROF.", "DEPT.", "CAPT.", "MR.", "MRS."}
+
 HAND_OVERRIDES = {
     "AzaleaGym": {"AzaleaGymBugsyScript": {"label": "AzaleaGym_EventScript_Bugsy", "keep": True}},
     "VioletGym": {"VioletGymFalknerScript": {"label": "VioletGym_EventScript_Falkner", "keep": True}},
@@ -125,6 +130,8 @@ HAND_OVERRIDES = {
         "label": "DittoRailway_EventScript_GoldenrodAttendant", "keep": True}},
     "DragonShrine": {"DragonShrineElder1Script": {"label": "DragonShrine_EventScript_Elder", "keep": True}},
     "BlackthornGym1F": {"BlackthornGymClairScript": {"label": "BlackthornGym1F_EventScript_Clair", "keep": True}},
+    # The first-step fisher stands by Tohjo Falls' west door, where a player from Kanto comes out.
+    "Route27": {"Route27FisherScript": {"label": "Route27_FisherScript", "keep": True}},
 }
 
 # Crystal script label -> graphics id, per map, where Crystal draws one object with a sprite that
@@ -132,6 +139,21 @@ HAND_OVERRIDES = {
 # sprite it will show. AzaleaTown's "ObjectEvent" is the rival, drawn as a Rocket until the Well is cleared.
 GFX_OVERRIDES = {
     "AzaleaTown": {"ObjectEvent": "OBJ_EVENT_GFX_BOY_3"},
+    # the rival again: Crystal only makes this sprite a swimmer once he has gone
+    "OlivineCity": {"ObjectEvent": "OBJ_EVENT_GFX_BOY_3"},
+    "Route37": {"TrainerTwinsAnnandanne1": "OBJ_EVENT_GFX_TWIN", "TrainerTwinsAnnandanne2": "OBJ_EVENT_GFX_TWIN"},
+    # MILTANK and AMPHY in their own party pictures (tools/ditto/make_johto_pokemon_objects.py)
+    "Route39": {"Route39Miltank": "OBJ_EVENT_GFX_JOHTO_MILTANK"},
+    "Route39Barn": {"MoomooScript": "OBJ_EVENT_GFX_JOHTO_MILTANK"},
+    "OlivineLighthouse6F": {"OlivineLighthouseAmphy": "OBJ_EVENT_GFX_JOHTO_AMPHAROS"},
+    "TeamRocketBaseB3F": {"RocketBaseMurkrow": "OBJ_EVENT_GFX_JOHTO_MURKROW"},
+    "IlexForest": {"IlexForestFarfetchdScript": "OBJ_EVENT_GFX_JOHTO_FARFETCHD"},
+    "CharcoalKiln": {"CharcoalKilnFarfetchd": "OBJ_EVENT_GFX_JOHTO_FARFETCHD"},
+    "Route30": {"ObjectEvent": "OBJ_EVENT_GFX_JOHTO_RATTATA"},
+    "BlackthornDragonSpeechHouse": {"BlackthornDragonSpeechHouseDratiniScript": "OBJ_EVENT_GFX_JOHTO_DRATINI"},
+    "NationalPark": {"NationalParkPersian": "OBJ_EVENT_GFX_JOHTO_PERSIAN"},
+    "RadioTower4F": {"RadioTowerMeowth": "OBJ_EVENT_GFX_KANTO_MEOWTH"},
+    "Route28SteelWingHouse": {"CelebritysFearow": "OBJ_EVENT_GFX_KANTO_FEAROW"},
     # Crystal's Mom is the player's grandmother here (Sasha, 2026-12-21).
     "PlayersHouse1F": {"MomScript": "OBJ_EVENT_GFX_OLD_WOMAN"},
 }
@@ -308,9 +330,9 @@ class CrystalFile:
             line = self.strip_comment(raw)
             if not line.strip():
                 continue
-            m = re.match(r"^(\.?\w+):{1,2}\s*$", line)
+            m = re.match(r"^(\.?\w+):{1,2}\s*$|^(\.\w+)\s*$", line)   # a local label may lack its colon
             if m:
-                name = m.group(1)
+                name = m.group(1) or m.group(2)
                 if name.startswith("."):
                     name = (parent or "") + name
                 else:
@@ -390,6 +412,29 @@ class Charmap:
         return sum(self.widths.get(ch, 6) for ch in line)
 
 
+# Crystal breaks a long word over two lines with a hyphen ("be-" "lieve", "#-" "MON", "SLOWPOKE-" "TAIL").
+# The two halves are joined without it, except for these words, whose hyphen is part of them.
+KEEP_HYPHEN = {
+    "grass-type", "fire-type", "ghost-type", "normal-type", "rock-type", "dark-type", "dragon-type", "pitch-black",
+    "rainbow-colored", "silver-colored", "serious-looking", "mean-looking", "well-trained", "scary-strong",
+    "six-pack", "nine-tier", "straight-arm", "far-off", "post-evolution", "first-rate", "higher-level", "hot-shot",
+    "great-great", "DAY-CARE",
+}
+
+
+def join_split(head, tail):
+    """The word Crystal split into `head`- and `tail`, or None if the two stay as they are."""
+    if head.endswith("POKé"):
+        return head + tail
+    a = re.search(r"[A-Za-zé]*$", head)[0]
+    b = re.match(r"[A-Za-zé]*", tail)[0]
+    if (head[-1:].islower() and tail[:1].islower()) or (head[-1:].isupper() and tail[:1].isupper() and len(b) > 1):
+        return f"{head}-{tail}" if f"{a}-{b}" in KEEP_HYPHEN else head + tail
+    if not tail[:1].islower():
+        return f"{head}-{tail}"
+    return None
+
+
 class Text:
     """A Crystal text label converted to paragraphs of plain words."""
 
@@ -423,8 +468,9 @@ class Text:
 
     def convert(self, s):
         s = s.replace("<……>", "……").replace("<PLAYER>", "{PLAYER}").replace("<PLAY_G>", "{PLAYER}")
+        split = s.replace("@", "").endswith("#-")      # "#-" "MON": keep the hyphen for join_split
         s = s.replace("<RIVAL>", RIVAL_NAME).replace("#-", "#").replace("#", "POKé")
-        s = s.replace("‥", "..").replace("@", "")
+        s = s.replace("‥", "..").replace("@", "") + ("-" if split else "")
         left = re.findall(r"<[^>]*>", s)
         for t in left:
             self.problems[f"text code {t} (stripped)"] += 1
@@ -437,28 +483,40 @@ class Text:
 
     def merged(self):
         """Paragraphs as lists of converted words. Crystal's \"para\" is a page break of its two-line
-        box, often in mid-sentence; a break after a line that does not end a sentence is joined."""
+        box, often in mid-sentence; a break after a line that does not end a sentence is joined. A
+        page in capitals only is a sign's heading and keeps its page."""
         paras = []
         for lines in self.paragraphs:
             words = []
             for i, ln in enumerate(lines):
                 ws = self.convert(ln).split()
                 if words and words[-1].endswith("-") and ws and len(words[-1]) > 1:
-                    prev = words[-1][:-1]
-                    if prev[-1:].islower() and ws[0][:1].islower():
-                        words[-1] = prev + ws[0]       # "be-" "lieve": a word hyphenated at the line end
-                        ws = ws[1:]
-                    elif not ws[0][:1].islower():
-                        words[-1] += ws[0]
+                    joined = join_split(words[-1][:-1], ws[0])     # a word hyphenated at the line end
+                    if joined:
+                        words[-1] = joined
                         ws = ws[1:]
                 words += ws
             if not words:
                 continue
-            if paras and not re.search(r"[.!?…:)\"'\u201d]$", paras[-1][-1]) and not paras[-1][-1].endswith("$"):
+            if paras and (paras[-1][-1] in ABBREVIATIONS or not re.search(r"[.!?…:)\"'\u201d]$", paras[-1][-1])
+                    and not paras[-1][-1].endswith("$")
+                    and not (self.is_title(paras[-1]) and not words[0][:1].islower())):
+                joined = None
+                if paras[-1][-1].endswith("-") and len(paras[-1][-1]) > 1:
+                    joined = join_split(paras[-1][-1][:-1], words[0])      # split over a page break
+                if joined:
+                    paras[-1][-1] = joined
+                    words = words[1:]
                 paras[-1] += words
             else:
                 paras.append(words)
         return paras
+
+    @staticmethod
+    def is_title(words):
+        """A sign's or notice's heading ("ROUTE 32"): capitals only, not a sentence running over the page."""
+        text = " ".join(words)
+        return len(text) <= 30 and bool(re.search(r"[A-Z]", text)) and not re.search(r"[a-z,{]", text.replace("é", ""))
 
     def flowed(self, first_only=False):
         """The .string lines: paragraphs re-flowed to TEXT_WIDTH, \\n \\l between lines, \\p between paragraphs."""
@@ -480,8 +538,13 @@ class Text:
             for ri, row in enumerate(rows):
                 last_row = ri == len(rows) - 1
                 last_para = pi == len(paras) - 1
+                # a one-line heading shares its box with a one-line second paragraph
+                heading = pi == 0 and len(paras) > 1 and len(rows) == 1 and self.is_title(words) \
+                    and self.charmap.width(" ".join(paras[1])) <= TEXT_WIDTH
                 if last_row and last_para:
                     sep = "$"
+                elif last_row and heading:
+                    sep = "\\n"
                 elif last_row:
                     sep = "\\p"
                 else:
@@ -674,6 +737,9 @@ class Importer:
     # -------------------------------------------------------------- emission
 
     def emit(self, label, owner, kind, lines):
+        # a text defined by hand outside the blocks replaces Crystal's words under the same name
+        if kind == "text" and label in self.hand_labels:
+            return
         if label not in self.emitted:
             self.emitted[label] = (owner, kind, lines)
 
@@ -849,7 +915,8 @@ class Importer:
         if seen_l is None or win_l is None:
             return None, f"trainer text {seen if seen_l is None else win} not found"
         after_l = None
-        for cmd, args in self.closure(cf, after):
+        # The script's own lines only: its branches are the phone's rematches and gifts.
+        for cmd, args in (cf.labels[after].cmds if after in cf.labels else []):
             if cmd == "writetext" and args and cf.is_text(args[0]):
                 after_l = self.trainer_text(cf, mapname, args[0])
                 break

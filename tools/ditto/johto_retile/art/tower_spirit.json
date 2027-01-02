@@ -1,0 +1,134 @@
+{
+"backwall:wp": [
+0,
+0
+],
+"backwall:": [
+1,
+0
+],
+"backwall:p": [
+2,
+0
+],
+"statuetop:bird:W": [
+3,
+0
+],
+"backwall:ep": [
+4,
+0
+],
+"rail:NS": [
+5,
+0
+],
+"floor:TL": [
+6,
+0
+],
+"floor:T": [
+7,
+0
+],
+"statuebase:bird": [
+8,
+0
+],
+"floor:L": [
+9,
+0
+],
+"floor:": [
+10,
+0
+],
+"rail:NE": [
+11,
+0
+],
+"rail:SW": [
+12,
+0
+],
+"dark:NW": [
+13,
+0
+],
+"dark:N": [
+14,
+0
+],
+"dark:NE": [
+15,
+0
+],
+"rail:ES": [
+0,
+1
+],
+"rail:NW": [
+1,
+1
+],
+"dark:W": [
+2,
+1
+],
+"dark:": [
+3,
+1
+],
+"dark:E": [
+4,
+1
+],
+"floor:k": [
+5,
+1
+],
+"rail:E": [
+6,
+1
+],
+"dark:SW": [
+7,
+1
+],
+"dark:S": [
+8,
+1
+],
+"dark:ES": [
+9,
+1
+],
+"rail:W": [
+10,
+1
+],
+"gymstatue:0": [
+11,
+1
+],
+"gymstatue:1": [
+12,
+1
+],
+"floor:j": [
+13,
+1
+],
+"mat:0": [
+14,
+1
+],
+"mat:1": [
+15,
+1
+],
+"void": [
+0,
+2
+]
+}

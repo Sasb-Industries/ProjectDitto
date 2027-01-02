@@ -1,0 +1,4 @@
+# The barn of Route 39's farm.
+set TradShops
+primary Building
+rules tradroom

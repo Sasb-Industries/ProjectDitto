@@ -1,0 +1,4 @@
+# Cianwood's fighting hall.
+set TowerHall
+primary Building
+rules tower

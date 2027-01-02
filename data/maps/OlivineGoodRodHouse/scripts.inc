@@ -7,13 +7,13 @@ OlivineGoodRodHouse_GoodRodGuru::
 	goto_if_set FLAG_JOHTO_STORY_GOT_GOOD_ROD_GIFT, OlivineGoodRodHouse_AlreadyGot
 	msgbox OlivineGoodRodHouse_Text_Offer, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, OlivineGoodRodHouse_DontWant
-	msgbox OlivineGoodRodHouse_Text_Give, MSGBOX_DEFAULT
 	checkitem ITEM_GOOD_ROD
 	goto_if_eq VAR_RESULT, TRUE, OlivineGoodRodHouse_Substitute
 	checkitem ITEM_SUPER_ROD
 	goto_if_eq VAR_RESULT, TRUE, OlivineGoodRodHouse_Substitute
 	checkitemspace ITEM_GOOD_ROD
 	goto_if_eq VAR_RESULT, FALSE, OlivineGoodRodHouse_NoRoom
+	msgbox OlivineGoodRodHouse_Text_Give, MSGBOX_DEFAULT
 	giveitem ITEM_GOOD_ROD
 	setflag FLAG_JOHTO_STORY_GOT_GOOD_ROD_GIFT
 	msgbox OlivineGoodRodHouse_Text_Gave, MSGBOX_DEFAULT

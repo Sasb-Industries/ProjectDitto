@@ -1,0 +1,4 @@
+# The Wise Trio's room.
+set TradShops
+primary Building
+rules tradroom
