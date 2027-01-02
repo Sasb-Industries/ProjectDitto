@@ -1,0 +1,6 @@
+# Burned Tower 1F. Scripts hide and show the hole at (10,9) and the ladder at (7,15).
+set BurnedTower
+primary Building
+rules tower
+extra FLOOR 001 = art:tower_burned@0,0
+extra HOLE 020 = art:tower_burned@1,0

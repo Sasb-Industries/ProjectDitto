@@ -1,0 +1,4 @@
+# The roof of Tin Tower.
+set TinTower
+primary Building
+rules tower

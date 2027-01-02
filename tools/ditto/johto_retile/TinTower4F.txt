@@ -1,0 +1,4 @@
+# Tin Tower 4F.
+set TinTower
+primary Building
+rules tower

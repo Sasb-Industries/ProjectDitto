@@ -15,10 +15,10 @@ MahoganyMart1F_OnLoadStairs::
 	end
 
 MahoganyMart1F_ShowStairs::
-	setmetatile 6, 2, 36, FALSE
-	setmetatile 7, 2, 9, TRUE
-	setmetatile 6, 3, 9, FALSE
-	setmetatile 7, 3, 37, FALSE
+	setmetatile 6, 2, METATILE_Johto_TradShops_STAIR_SIDE, FALSE
+	setmetatile 7, 2, METATILE_Johto_TradShops_STAIRWELL, TRUE
+	setmetatile 6, 3, METATILE_Johto_TradShops_TATAMI_RIGHT, FALSE
+	setmetatile 7, 3, METATILE_Johto_TradShops_STAIRS, FALSE
 	return
 
 MahoganyMart1F_OnFrame:

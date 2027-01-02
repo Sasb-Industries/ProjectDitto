@@ -20,7 +20,7 @@ test(function()
     wait(300); shot("ja6_mart_stairs")
     dismiss(200)
     expect(var(C.VAR_JOHTO_A6_MART_SCENE) == 0, "Lance's scene ran")
-    expect(metatile(6, 2) == 36, "the secret stairs are drawn at (6,2) (metatile " .. metatile(6, 2) .. ")")
+    expect(metatile(7, 3) == C.METATILE_Johto_TradShops_STAIRS, "the secret stairs are drawn at (7,3) (metatile " .. metatile(7, 3) .. ")")
     -- the speech house
     warp(C.MAP_MAHOGANY_RED_GYARADOS_SPEECH_HOUSE, 6, 6)
     face(KEY.UP)

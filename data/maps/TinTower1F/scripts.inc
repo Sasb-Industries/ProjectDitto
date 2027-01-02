@@ -61,7 +61,7 @@ TinTower1F_EventScript_FaceSuicune::
 
 TinTower1F_OnLoad::
 	goto_if_set FLAG_JOHTO_STORY_GOT_RAINBOW_WING, TinTower1F_EventScript_OnLoadDone
-	setmetatile 10, 2, 1, FALSE  @ plain floor over the stairs
+	setmetatile 10, 2, METATILE_Johto_TinTower_FLOOR, FALSE  @ plain floor over the stairs
 TinTower1F_EventScript_OnLoadDone::
 	end
 
@@ -165,7 +165,7 @@ TinTower1F_Sage5Script::
 	special ShakeCamera
 	waitstate
 	playse SE_M_STRENGTH
-	setmetatile 10, 2, 3, FALSE  @ the stairs
+	setmetatile 10, 2, METATILE_Johto_TinTower_STAIRS, FALSE  @ the stairs
 	special DrawWholeMapView
 	delay 30
 TinTower1F_EventScript_Sage5Go::

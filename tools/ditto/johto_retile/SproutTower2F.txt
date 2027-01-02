@@ -1,0 +1,4 @@
+# Sprout Tower 2F.
+set SproutTower
+primary Building
+rules tower

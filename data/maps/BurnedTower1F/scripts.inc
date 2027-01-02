@@ -13,10 +13,10 @@ BurnedTower1F_MapScripts::
 
 BurnedTower1F_OnTransition:
 	goto_if_set FLAG_JOHTO_STORY_BURNED_TOWER_HOLE, BurnedTower1F_HoleIsOpen
-	setmetatile 10, 9, 0x001, FALSE
+	setmetatile 10, 9, METATILE_Johto_BurnedTower_FLOOR, FALSE
 BurnedTower1F_HoleIsOpen::
 	goto_if_set FLAG_JOHTO_STORY_BEASTS_RELEASED, BurnedTower1F_LadderIsShown
-	setmetatile 7, 15, 0x001, FALSE
+	setmetatile 7, 15, METATILE_Johto_BurnedTower_FLOOR, FALSE
 BurnedTower1F_LadderIsShown::
 	end
 
@@ -85,7 +85,7 @@ BurnedTower1F_RivalBeaten::
 	waitmovement 0
 	playse SE_DOOR
 	waitse
-	setmetatile 10, 9, 0x020, FALSE
+	setmetatile 10, 9, METATILE_Johto_BurnedTower_HOLE, FALSE
 	special DrawWholeMapView
 	delay 15
 	playse SE_FALL

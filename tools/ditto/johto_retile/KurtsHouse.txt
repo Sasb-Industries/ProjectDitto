@@ -1,0 +1,7 @@
+# Kurt's house and workshop. At (4,0)-(4,1) stands the statue of the forest's protector (its sign says so).
+set TradRooms
+primary Building
+rules tradroom
+at 4 0
+art:tradroom@4,0
+art:tradroom@5,0
