@@ -4962,6 +4962,28 @@ const u16 gTilesetPalettes_JohtoFrBlackthorn[][16] =
 	INCGFX_U16("data/tilesets/secondary/johto_fr_blackthorn/palettes/15.pal", ".gbapal"),
 };
 
+const u32 gTilesetTiles_JohtoFrBurnedTower[] = INCGFX_U32("data/tilesets/secondary/johto_fr_burned_tower/tiles.png", ".4bpp.lz");
+
+const u16 gTilesetPalettes_JohtoFrBurnedTower[][16] =
+{
+	INCGFX_U16("data/tilesets/secondary/johto_fr_burned_tower/palettes/00.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/johto_fr_burned_tower/palettes/01.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/johto_fr_burned_tower/palettes/02.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/johto_fr_burned_tower/palettes/03.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/johto_fr_burned_tower/palettes/04.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/johto_fr_burned_tower/palettes/05.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/johto_fr_burned_tower/palettes/06.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/johto_fr_burned_tower/palettes/07.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/johto_fr_burned_tower/palettes/08.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/johto_fr_burned_tower/palettes/09.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/johto_fr_burned_tower/palettes/10.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/johto_fr_burned_tower/palettes/11.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/johto_fr_burned_tower/palettes/12.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/johto_fr_burned_tower/palettes/13.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/johto_fr_burned_tower/palettes/14.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/johto_fr_burned_tower/palettes/15.pal", ".gbapal"),
+};
+
 const u32 gTilesetTiles_JohtoFrCaveBrown[] = INCGFX_U32("data/tilesets/secondary/johto_fr_cave_brown/tiles.png", ".4bpp.lz");
 
 const u16 gTilesetPalettes_JohtoFrCaveBrown[][16] =
@@ -5620,6 +5642,116 @@ const u16 gTilesetPalettes_JohtoFrSilver[][16] =
 	INCGFX_U16("data/tilesets/secondary/johto_fr_silver/palettes/13.pal", ".gbapal"),
 	INCGFX_U16("data/tilesets/secondary/johto_fr_silver/palettes/14.pal", ".gbapal"),
 	INCGFX_U16("data/tilesets/secondary/johto_fr_silver/palettes/15.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_JohtoFrSproutTower[] = INCGFX_U32("data/tilesets/secondary/johto_fr_sprout_tower/tiles.png", ".4bpp.lz");
+
+const u16 gTilesetPalettes_JohtoFrSproutTower[][16] =
+{
+	INCGFX_U16("data/tilesets/secondary/johto_fr_sprout_tower/palettes/00.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/johto_fr_sprout_tower/palettes/01.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/johto_fr_sprout_tower/palettes/02.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/johto_fr_sprout_tower/palettes/03.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/johto_fr_sprout_tower/palettes/04.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/johto_fr_sprout_tower/palettes/05.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/johto_fr_sprout_tower/palettes/06.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/johto_fr_sprout_tower/palettes/07.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/johto_fr_sprout_tower/palettes/08.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/johto_fr_sprout_tower/palettes/09.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/johto_fr_sprout_tower/palettes/10.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/johto_fr_sprout_tower/palettes/11.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/johto_fr_sprout_tower/palettes/12.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/johto_fr_sprout_tower/palettes/13.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/johto_fr_sprout_tower/palettes/14.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/johto_fr_sprout_tower/palettes/15.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_JohtoFrTinTower[] = INCGFX_U32("data/tilesets/secondary/johto_fr_tin_tower/tiles.png", ".4bpp.lz");
+
+const u16 gTilesetPalettes_JohtoFrTinTower[][16] =
+{
+	INCGFX_U16("data/tilesets/secondary/johto_fr_tin_tower/palettes/00.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/johto_fr_tin_tower/palettes/01.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/johto_fr_tin_tower/palettes/02.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/johto_fr_tin_tower/palettes/03.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/johto_fr_tin_tower/palettes/04.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/johto_fr_tin_tower/palettes/05.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/johto_fr_tin_tower/palettes/06.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/johto_fr_tin_tower/palettes/07.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/johto_fr_tin_tower/palettes/08.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/johto_fr_tin_tower/palettes/09.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/johto_fr_tin_tower/palettes/10.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/johto_fr_tin_tower/palettes/11.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/johto_fr_tin_tower/palettes/12.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/johto_fr_tin_tower/palettes/13.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/johto_fr_tin_tower/palettes/14.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/johto_fr_tin_tower/palettes/15.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_JohtoFrTowerHall[] = INCGFX_U32("data/tilesets/secondary/johto_fr_tower_hall/tiles.png", ".4bpp.lz");
+
+const u16 gTilesetPalettes_JohtoFrTowerHall[][16] =
+{
+	INCGFX_U16("data/tilesets/secondary/johto_fr_tower_hall/palettes/00.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/johto_fr_tower_hall/palettes/01.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/johto_fr_tower_hall/palettes/02.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/johto_fr_tower_hall/palettes/03.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/johto_fr_tower_hall/palettes/04.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/johto_fr_tower_hall/palettes/05.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/johto_fr_tower_hall/palettes/06.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/johto_fr_tower_hall/palettes/07.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/johto_fr_tower_hall/palettes/08.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/johto_fr_tower_hall/palettes/09.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/johto_fr_tower_hall/palettes/10.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/johto_fr_tower_hall/palettes/11.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/johto_fr_tower_hall/palettes/12.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/johto_fr_tower_hall/palettes/13.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/johto_fr_tower_hall/palettes/14.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/johto_fr_tower_hall/palettes/15.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_JohtoFrTradRooms[] = INCGFX_U32("data/tilesets/secondary/johto_fr_trad_rooms/tiles.png", ".4bpp.lz");
+
+const u16 gTilesetPalettes_JohtoFrTradRooms[][16] =
+{
+	INCGFX_U16("data/tilesets/secondary/johto_fr_trad_rooms/palettes/00.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/johto_fr_trad_rooms/palettes/01.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/johto_fr_trad_rooms/palettes/02.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/johto_fr_trad_rooms/palettes/03.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/johto_fr_trad_rooms/palettes/04.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/johto_fr_trad_rooms/palettes/05.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/johto_fr_trad_rooms/palettes/06.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/johto_fr_trad_rooms/palettes/07.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/johto_fr_trad_rooms/palettes/08.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/johto_fr_trad_rooms/palettes/09.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/johto_fr_trad_rooms/palettes/10.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/johto_fr_trad_rooms/palettes/11.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/johto_fr_trad_rooms/palettes/12.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/johto_fr_trad_rooms/palettes/13.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/johto_fr_trad_rooms/palettes/14.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/johto_fr_trad_rooms/palettes/15.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_JohtoFrTradShops[] = INCGFX_U32("data/tilesets/secondary/johto_fr_trad_shops/tiles.png", ".4bpp.lz");
+
+const u16 gTilesetPalettes_JohtoFrTradShops[][16] =
+{
+	INCGFX_U16("data/tilesets/secondary/johto_fr_trad_shops/palettes/00.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/johto_fr_trad_shops/palettes/01.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/johto_fr_trad_shops/palettes/02.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/johto_fr_trad_shops/palettes/03.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/johto_fr_trad_shops/palettes/04.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/johto_fr_trad_shops/palettes/05.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/johto_fr_trad_shops/palettes/06.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/johto_fr_trad_shops/palettes/07.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/johto_fr_trad_shops/palettes/08.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/johto_fr_trad_shops/palettes/09.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/johto_fr_trad_shops/palettes/10.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/johto_fr_trad_shops/palettes/11.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/johto_fr_trad_shops/palettes/12.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/johto_fr_trad_shops/palettes/13.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/johto_fr_trad_shops/palettes/14.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/johto_fr_trad_shops/palettes/15.pal", ".gbapal"),
 };
 
 const u32 gTilesetTiles_JohtoFrViolet[] = INCGFX_U32("data/tilesets/secondary/johto_fr_violet/tiles.png", ".4bpp.lz");
