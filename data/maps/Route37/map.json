@@ -133,7 +133,7 @@
       "x": 4,
       "y": 2,
       "elevation": 0,
-      "item": "ITEM_ETHER",
+      "item": "ITEM_MAX_ETHER",
       "flag": "FLAG_JOHTO_HIDDEN_ITEM_ROUTE_37_ETHER"
     }
   ]

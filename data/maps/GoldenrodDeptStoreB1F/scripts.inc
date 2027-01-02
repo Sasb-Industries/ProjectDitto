@@ -21,7 +21,7 @@ GoldenrodDeptStoreB1F_OnLoadEnd::
 @ Crystal map callback not ported: MAPCALLBACK_NEWMAP, GoldenRodDeptStoreUnblockCallback
 
 GoldenrodDeptStoreB1F_Ether::
-	finditem ITEM_ETHER
+	finditem ITEM_MAX_ETHER
 	end
 
 GoldenrodDeptStoreB1F_AmuletCoin::
@@ -29,7 +29,7 @@ GoldenrodDeptStoreB1F_AmuletCoin::
 	end
 
 GoldenrodDeptStoreB1F_BurnHeal::
-	finditem ITEM_BURN_HEAL
+	finditem ITEM_FULL_RESTORE
 	end
 
 GoldenrodDeptStoreB1F_UltraBall::

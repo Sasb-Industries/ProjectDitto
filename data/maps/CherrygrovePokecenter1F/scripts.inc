@@ -11,14 +11,16 @@ CherrygrovePokecenter1F_EventScript_TeacherOpen::
 	release
 	end
 
+@ Project Ditto: NEW LINE for Sasha's review (there is no upstairs here: the trade counter is downstairs)
 CherrygrovePokecenter1F_TeacherBuilding:
-	.string "The COMMUNICATION CENTER upstairs was\n"
-	.string "just built.\p"
-	.string "But they're still finishing it up.$"
+	.string "They've put in a counter for trading\n"
+	.string "POKéMON over a cable.\p"
+	.string "I haven't worked up the nerve to try\n"
+	.string "it yet.$"
 
 CherrygrovePokecenter1F_TeacherOpen:
-	.string "The COMMUNICATION CENTER upstairs was\n"
-	.string "just built.\p"
+	.string "They've put in a counter for trading\n"
+	.string "POKéMON over a cable.\p"
 	.string "I traded POKéMON there already!$"
 
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)

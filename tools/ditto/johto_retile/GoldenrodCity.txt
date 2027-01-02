@@ -1,0 +1,78 @@
+set Goldenrod
+primary General
+rules outdoor path=pave brick=cobble
+include common
+include houses
+include city
+at 22 3
+G:1C1
+
+at 17 3
+G:1C1
+
+at 35 7
+G:001
+
+fill 36 23 2 1 = G:16E
+fill 28 6 1 2 = G:16E+G:005
+put city_low2 8 -1
+put city_low4 10 -1
+put city_low4 28 -1
+put city_low2 32 -1
+put gate2 18 0
+put city_low2 8 1
+put city_low4 12 1
+put city_low4 34 1
+put city_low2 6 3
+put city_door4 8 3
+put city_low2 12 3
+put city_door4 28 3
+put city_radio 4 4
+put gym 22 3
+put city_tall_door 14 3
+put city_door4 32 7
+put station 8 9
+put city_tall 24 11
+put city_low4 28 13
+put city_tall 34 13
+put city_low4 24 17
+put city_low2 32 17
+put city_low2 34 17
+put city_corner 12 17
+put city_low4 6 19
+put city_low2 10 19
+put city_door4 30 19
+put city_low2 36 19
+put city_dept 22 20
+put city_low2 6 21
+put city_low4 34 21
+put city_door4 4 23
+put city_low4 10 23
+put city_low2 28 23
+put city_low2 30 23
+put city_low3 35 23
+put center 14 23
+put city_low2 34 25
+put city_bike 28 26
+put city_low2 2 27
+put city_low4 4 27
+put city_door4 10 27
+put city_low3 35 27
+put city_low2 4 29
+put city_low4 14 29
+put city_low2 26 29
+put city_low3 33 29
+put city_low2 36 29
+put city_low4 6 31
+put city_low2 10 31
+put city_low2 12 31
+put city_low2 16 31
+put city_low4 22 31
+put city_low3 27 31
+put city_low2 30 31
+put city_low4 32 31
+put city_low2 4 33
+put city_low3 9 33
+put city_low2 28 33
+put city_low3 31 33
+put city_low2 36 33

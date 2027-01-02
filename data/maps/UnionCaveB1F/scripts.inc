@@ -25,7 +25,7 @@ UnionCaveB1F_TrainerPokemaniacCalvin::
 	end
 
 UnionCaveB1F_XDefend::
-	finditem ITEM_X_DEFEND
+	finditem ITEM_IRON
 	end
 
 UnionCaveB1F_HikerPhillipSeenText:

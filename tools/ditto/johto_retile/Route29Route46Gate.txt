@@ -1,0 +1,21 @@
+# The gatehouses walked through from south to north.
+set Gate
+primary Building
+include rooms
+include low
+alias f = GenericBuilding2:281
+alias v = GenericBuilding2:28D
+alias h = GenericBuilding2:2A5
+alias cbl = q(GenericBuilding2:28D,GenericBuilding2:28D,GenericBuilding2:2A5,GenericBuilding2:2A5)
+alias cbr = q(GenericBuilding2:28D,GenericBuilding2:28D,GenericBuilding2:2A5,GenericBuilding2:2A5)
+alias ctr = q(GenericBuilding2:2A5,GenericBuilding2:2A6,GenericBuilding2:28D,GenericBuilding2:28D)
+alias ctl = q(GenericBuilding2:2A4,GenericBuilding2:2A5,GenericBuilding2:28D,GenericBuilding2:28D)
+at 0 0
+p.low p.win p.low p.low p.dl p.dr p.low p.low p.win p.low
+GenericBuilding2:282 GenericBuilding2:282 GenericBuilding2:282 GenericBuilding2:282 GenericBuilding2:282 GenericBuilding2:282 GenericBuilding2:282 GenericBuilding2:282 GenericBuilding2:282 GenericBuilding2:282
+h ctr f f f f f f ctl h
+GenericBuilding2:284 v f f f f f f v GenericBuilding2:284
+f v f f f f f f v f
+h cbr f f f f f f cbl h
+GenericBuilding2:284 GenericBuilding2:284 f f f f f f GenericBuilding2:284 GenericBuilding2:284
+f f f f f+matl/u f+matr/u f f f f

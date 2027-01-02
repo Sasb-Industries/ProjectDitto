@@ -13,7 +13,7 @@ MountMortar1FInside_MaxRevive::
 	end
 
 MountMortar1FInside_HyperPotion::
-	finditem ITEM_HYPER_POTION
+	finditem ITEM_FULL_RESTORE
 	end
 
 MountMortar1FInside_MaxPotion::

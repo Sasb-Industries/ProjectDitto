@@ -27,12 +27,14 @@
 #include "script.h"
 #include "script_pokemon_util.h"
 #include "task.h"
+#include "tilesets.h"
 #include "constants/ditto_field_moves.h"
 #include "constants/event_object_movement.h"
 #include "constants/field_effects.h"
 #include "constants/flags.h"
 #include "constants/items.h"
 #include "constants/maps.h"
+#include "constants/metatile_labels.h"
 #include "constants/moves.h"
 #include "constants/species.h"
 #include "sprite.h"
@@ -229,6 +231,13 @@ void DittoClearWhirlpool(void)
     u32 i, metatile;
 
     GetXYCoordsOneStepInFrontOfPlayer(&x, &y);
+    if (gMapHeader.mapLayout->primaryTileset == &gTileset_KantoGeneral)
+    {
+        // Johto's seas are drawn in FireRed's tiles; they all have its plain sea. It comes back on reload, too.
+        MapGridSetMetatileIdAt(x, y, METATILE_KantoGeneral_Sea);
+        CurrentMapDrawMetatileAt(x, y);
+        return;
+    }
     metatile = MapGridGetMetatileIdAt(x, y);
     for (i = 0; i < ARRAY_COUNT(sWhirlpoolReplacements); i++)
     {

@@ -10,6 +10,7 @@
 #include "mirage_tower.h"
 #include "overworld.h"
 #include "palette.h"
+#include "pokemon.h" // IsOnJohtoMap
 #include "pokenav.h"
 #include "script.h"
 #include "secret_base.h"
@@ -441,6 +442,14 @@ static void LoadSavedMapView(void)
     mapView = gSaveBlock1Ptr->mapView;
     if (SavedMapViewIsEmpty())
         return;
+    // Johto's maps were redrawn in FireRed's tiles (2027-01) while playthroughs were running: the
+    // tiles around the player in an older save are pictures that no longer exist. Every tile a
+    // Johto script changes is put back by that map's own scripts, so nothing is lost.
+    if (IsOnJohtoMap())
+    {
+        ClearSavedMapView();
+        return;
+    }
 
     width = gBackupMapLayout.width;
     x = gSaveBlock1Ptr->pos.x;

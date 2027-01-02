@@ -1,0 +1,9 @@
+set Silver
+primary General
+rules outdoor path=tan
+include common
+include houses
+include city
+include park
+put house_slate_low 6 1
+put gate 32 2

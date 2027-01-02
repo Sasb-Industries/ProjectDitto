@@ -374,7 +374,7 @@ TeamRocketBaseB3F_Protein::
 	end
 
 TeamRocketBaseB3F_XSpecial::
-	finditem ITEM_X_SPECIAL
+	finditem ITEM_CALCIUM
 	end
 
 TeamRocketBaseB3F_FullHeal::
@@ -382,7 +382,7 @@ TeamRocketBaseB3F_FullHeal::
 	end
 
 TeamRocketBaseB3F_IceHeal::
-	finditem ITEM_ICE_HEAL
+	finditem ITEM_FULL_RESTORE
 	end
 
 TeamRocketBaseB3F_UltraBall::

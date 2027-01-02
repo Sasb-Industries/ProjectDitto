@@ -217,6 +217,6 @@ OlivineLighthouse6F_MapScripts::
 	.byte 0
 
 OlivineLighthouse6F_SuperPotion::
-	finditem ITEM_SUPER_POTION
+	finditem ITEM_FULL_RESTORE
 	end
 @ END ditto:import_crystal_events

@@ -286,11 +286,11 @@ Route32_TrainerBirdKeeperPeter::
 	end
 
 Route32_GreatBall::
-	finditem ITEM_GREAT_BALL
+	finditem ITEM_ULTRA_BALL, 5
 	end
 
 Route32_Repel::
-	finditem ITEM_REPEL
+	finditem ITEM_ULTRA_REPEL, 2
 	end
 
 Route32_Sign::

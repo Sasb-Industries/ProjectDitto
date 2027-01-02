@@ -90,13 +90,15 @@ Route29_MeetTuscany:
 	.string "Please allow me to introduce myself.\p"
 	.string "I am TUSCANY of Tuesday.$"
 
+@ Project Ditto: NEW LINE for Sasha's review (names the SILK SCARF that is given)
 Route29_TuscanyGives:
 	.string "By way of introduction, please accept\n"
-	.string "this gift, a PINK BOW.$"
+	.string "this gift, a SILK SCARF.$"
 
+@ Project Ditto: NEW LINE for Sasha's review
 Route29_TuscanyGave:
 	.string "TUSCANY: Wouldn't you agree that it is\n"
-	.string "most adorable?\p"
+	.string "most elegant?\p"
 	.string "It strengthens normal-type moves.\p"
 	.string "I am certain it will be of use.$"
 
@@ -118,6 +120,38 @@ Route29_CooltrainerMorning:
 	.string "I'm waiting for POKéMON that appear\n"
 	.string "only in the morning.$"
 
+@ Project Ditto: NEW LINE for Sasha's review
+Route29_YoungsterScript::
+	msgbox Route29_Text_LookStrong, MSGBOX_NPC
+	end
+
+Route29_Text_LookStrong:
+	.string "Yo. How are your POKéMON?\p"
+	.string "Whoa, don't even answer. They look\n"
+	.string "seriously strong!$"
+
+@ Project Ditto: NEW LINE for Sasha's review
+Route29_TeacherScript::
+	msgbox Route29_Text_Ledges, MSGBOX_NPC
+	end
+
+Route29_Text_Ledges:
+	.string "See those ledges? I shut my eyes every\n"
+	.string "time I jump off one.\p"
+	.string "Still beats walking to NEW BARK through\n"
+	.string "all that grass!$"
+
+@ Project Ditto: NEW LINE for Sasha's review
+Route29_FisherScript::
+	msgbox Route29_Text_Rustling, MSGBOX_NPC
+	end
+
+Route29_Text_Rustling:
+	.string "I came out here to catch my breath.\p"
+	.string "Something's rustling in those trees.\p"
+	.string "A POKéMON that knows HEADBUTT could\n"
+	.string "shake it down.$"
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for Route29, translated by tools/ditto/import_crystal_events.py.
 @ Crystal scene script not ported (story state): Route29Noop1Scene, SCENE_ROUTE29_NOOP
@@ -125,14 +159,6 @@ Route29_CooltrainerMorning:
 @ Crystal map callback not ported: MAPCALLBACK_OBJECTS, Route29TuscanyCallback
 @ Crystal trigger not placed: (53, 8) SCENE_ROUTE29_CATCH_TUTORIAL -> Route29Tutorial1
 @ Crystal trigger not placed: (53, 9) SCENE_ROUTE29_CATCH_TUTORIAL -> Route29Tutorial2
-
-Route29_YoungsterScript::
-	msgbox Route29_YoungsterText, MSGBOX_NPC
-	end
-
-Route29_TeacherScript::
-	msgbox Route29_TeacherText, MSGBOX_NPC
-	end
 
 Route29_FruitTree::
 	setvar VAR_0x8008, ITEM_ORAN_BERRY
@@ -153,12 +179,8 @@ Route29_FruitTree_PickedToday::
 	setvar VAR_0x8009, TRUE
 	return
 
-Route29_FisherScript::
-	msgbox Route29_FisherText, MSGBOX_NPC
-	end
-
 Route29_Potion::
-	finditem ITEM_POTION
+	finditem ITEM_NUGGET
 	end
 
 Route29_Sign1::
@@ -168,21 +190,6 @@ Route29_Sign1::
 Route29_Sign2::
 	msgbox Route29_Sign2Text, MSGBOX_SIGN
 	end
-
-Route29_YoungsterText:
-	.string "Yo. How are your POKéMON?\p"
-	.string "If they're weak and not ready for\n"
-	.string "battle, keep out of the grass.$"
-
-Route29_TeacherText:
-	.string "See those ledges? It's scary to jump\n"
-	.string "off them.\p"
-	.string "But you can go to NEW BARK without\n"
-	.string "walking through the grass.$"
-
-Route29_FisherText:
-	.string "I wanted to take a break, so I saved to\n"
-	.string "record my progress.$"
 
 Route29_Sign1Text:
 	.string "ROUTE 29 CHERRYGROVE CITY - NEW BARK\n"
