@@ -42,3 +42,7 @@ Read Crystal's own script of the map (`maps/<Name>.asm`) beside ours, line by li
 - Object positions, movement types and ranges come from Crystal through the importer; its docstring, `HAND_OVERRIDES` and `DROP_OBJECTS` say how to depart from it.
 - Save compatibility (docs/ditto/save_compat.md): a real playthrough is in Johto right now. Never renumber or reuse a flag, var, item or trainer id; never change what an existing flag means. A player who is already past a scene must not be stuck or get it twice.
 - Do not touch `map.bin`, `border.bin`, layouts or tilesets: the retiling owns them.
+
+## The read-through
+
+[johto_read.md](johto_read.md) (2027-01-02) lists every map read in order of play, and every gift and pickup with the level there.
