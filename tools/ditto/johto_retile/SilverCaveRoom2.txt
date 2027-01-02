@@ -1,0 +1,4 @@
+# Silver Cave: the white rock of a high mountain, as Navel Rock's.
+set CaveSilver
+primary General
+rules cave look=silver
