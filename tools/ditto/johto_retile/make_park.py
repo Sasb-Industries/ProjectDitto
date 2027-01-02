@@ -90,6 +90,8 @@ p.box(2, 27, 13, 29, (148, 156, 189))
 p.box(2, 27, 13, 27, (206, 214, 231))
 save(p, "shrine")
 
+WATER = [(206, 222, 239), (82, 156, 231), (74, 123, 222), (49, 115, 198)]  # from the sea's own palette
+
 # the fountain: Celadon's, off its lawn, over the middle of Crystal's four cells
 f = r.paint([r.source("CeladonCity").pic(0x2CD + n) for n in range(12)], 3, 4).convert("RGBA")
 lawn = {r.c24(c) for m in (1, 8, 9, 0x10, 0x11) for q in r.source("G").pic(m).flat() for c in q.px if c}
@@ -105,6 +107,19 @@ f = f.crop(f.getbbox())
 out = Image.new("RGBA", (64, 64))
 out.paste(f, (32 - f.width // 2, 32 - f.height // 2))
 save(out, "fountain")
+
+# a whirlpool, in the sea's own colours: a spiral of foam round a dark eye
+import math  # noqa: E402
+p = Pic(16, 16)
+for y in range(16):
+    for x in range(16):
+        dx, dy = x - 7.5, (y - 7.5) * 1.25
+        d = math.hypot(dx, dy)
+        if d > 7.9:
+            continue
+        turn = (math.atan2(dy, dx) / (2 * math.pi) * 2 + d / 3.1) % 1
+        p.dot(x, y, WATER[3] if d < 1.7 else WATER[0] if turn < .28 else WATER[1] if turn < .5 else WATER[2])
+save(p, "whirl")
 
 # the Battle Tower
 W, H = 11, 9                          # the part of Seven Island's map around it, from column 53

@@ -21,6 +21,9 @@ stamp park_fountain
 +art:park_fountain@0,2 +art:park_fountain@1,2 +art:park_fountain@2,2 +art:park_fountain@3,2
 +art:park_fountain@0,3 +art:park_fountain@1,3 +art:park_fountain@2,3 +art:park_fountain@3,3
 
+stamp park_whirl
++art:park_whirl@0,0
+
 stamp park_tower
 +art:park_tower@0,0 +art:park_tower@1,0 +art:park_tower@2,0 +art:park_tower@3,0 +art:park_tower@4,0 +art:park_tower@5,0 +art:park_tower@6,0 +art:park_tower@7,0 +art:park_tower@8,0 +art:park_tower@9,0
 +art:park_tower@0,1 +art:park_tower@1,1 +art:park_tower@2,1 +art:park_tower@3,1 +art:park_tower@4,1 +art:park_tower@5,1 +art:park_tower@6,1 +art:park_tower@7,1 +art:park_tower@8,1 +art:park_tower@9,1
