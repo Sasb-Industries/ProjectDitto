@@ -46,13 +46,14 @@ Route36_SuicuneScript::
 	releaseall
 	end
 
+@ Crystal's fast_jump_step covers two tiles: walked one tile at a time it went through the rocks.
 Route36_Movement_SuicuneRuns:
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	walk_fast_right
-	walk_fast_right
-	walk_fast_right
+	jump_2_down
+	jump_2_down
+	jump_2_down
+	jump_2_right
+	jump_2_right
+	jump_2_right
 	step_end
 
 Route36_SudowoodoScript::
@@ -284,7 +285,7 @@ Route36_Text_FloriaText2:
 Route36_Text_RockSmashGuyText1:
 	.string "Wa-hey!\p"
 	.string "I was going to snap that tree with my\n"
-	.string "straightarm punch.\p"
+	.string "straight-arm punch.\p"
 	.string "But I couldn't! I'm a failure!$"
 
 Route36_Text_RockSmashGuyText2:
