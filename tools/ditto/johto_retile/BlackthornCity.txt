@@ -1,0 +1,13 @@
+set Blackthorn
+primary General
+rules outdoor path=tan
+include common
+include houses
+include trad
+include city
+put gym 16 7
+put house_slate_low 12 19
+put house_slate_low 28 21
+put mart 14 26
+put center 20 25
+put house_slate_low 8 29

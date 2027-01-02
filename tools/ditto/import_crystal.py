@@ -57,6 +57,7 @@ PREFIX = "Johto"
 BEGIN = "// BEGIN ditto:import_crystal (generated, do not edit by hand)"
 END = "// END ditto:import_crystal"
 MANIFEST = REPO / "tools/ditto/import_crystal.manifest.json"
+RETILE = REPO / "tools/ditto/johto_retile"  # the drawings in FireRed's tiles, and crystal/, the grids they start from
 
 NUM_PRIMARY = 512  # tiles and metatiles in an Emerald primary tileset
 ROOF_FIRST, ROOF_LEN = 0x0A, 9  # Crystal swaps these tiles per town
@@ -975,6 +976,13 @@ def load_em_behaviors():
     return em
 
 
+def write_crystal_index(index, made):
+    """Which Crystal tilesets each grid in johto_retile/crystal uses, and where those are."""
+    index = dict(sorted(index.items()))
+    index["_tilesets"] = {f"gTileset_{sym}": str(path) for sym, path, _ in sorted(made)}
+    (RETILE / "crystal/index.json").write_text(json.dumps(index, indent=1) + "\n")
+
+
 def main():
     if len(sys.argv) != 2:
         raise SystemExit(__doc__)
@@ -1031,6 +1039,7 @@ def main():
 
     # 4. layouts: one per (block file, tileset, variant)
     layout_of, new_layouts, seen, cut_trees = {}, [], {}, {}
+    crystal_index = {}
     ledges, unconverted_hops = 0, []
     for m in sorted(chosen, key=lambda m: m["const"]):
         key = layout_key[m["const"]]
@@ -1082,17 +1091,26 @@ def main():
             cells[t] = b.with_behavior(cells[t] & 0x3FF, beh) | (cells[t] & 0xFC00)
         ledges += len(jumps)
         map_overrides.patch_layout(name, cells, 2 * w)
+        # The Crystal grid is retile_johto.py's input, which draws the map in FireRed's tiles. A layout
+        # with no drawing yet is used as it is, in Crystal's look.
         d = REPO / "data/layouts" / name
         d.mkdir(parents=True, exist_ok=True)
-        (d / "map.bin").write_bytes(struct.pack(f"<{len(cells)}H", *cells))
+        drawn = (RETILE / f"{name}.txt").exists()
         border = cr.connections.get(m["const"], {}).get("border", 0)
         border = border if border < len(b.quad) else 0
-        (d / "border.bin").write_bytes(struct.pack("<4H", *[b.quad[border][q] | (1 << 10) for q in range(4)]))
+        grid = struct.pack(f"<{len(cells)}H", *cells)
+        edge = struct.pack("<4H", *[b.quad[border][q] | (1 << 10) for q in range(4)])
+        for folder, file, data in ((RETILE / "crystal", f"{name}.bin", grid), (RETILE / "crystal", f"{name}.border.bin", edge),
+                                   (None if drawn else d, "map.bin", grid), (None if drawn else d, "border.bin", edge)):
+            if folder:
+                folder.mkdir(parents=True, exist_ok=True)
+                (folder / file).write_bytes(data)
+        crystal_index[name] = [f"gTileset_{b.sym}", f"gTileset_{key[2]}"]
         if 2 * w * 2 * h > 0 and (2 * w + 15) * (2 * h + 14) > 10240:
             raise SystemExit(f"{name} is too large for Emerald's map buffer")
         new_layouts.append({
             "id": lid, "name": f"{name}_Layout", "width": 2 * w, "height": 2 * h,
-            "primary_tileset": f"gTileset_{b.sym}", "secondary_tileset": f"gTileset_{key[2]}",
+            "primary_tileset": f"gTileset_{b.sym}", "secondary_tileset": f"gTileset_{key[2]}",  # retile_johto.py sets its own
             "border_filepath": f"data/layouts/{name}/border.bin",
             "blockdata_filepath": f"data/layouts/{name}/map.bin",
         })
@@ -1210,6 +1228,7 @@ def main():
             (d / "scripts.inc").write_text(f"{map_name[c]}_MapScripts::\n\t.byte 0\n")
 
     field_moves_c(cr, builders, chosen, map_id, map_name)
+    write_crystal_index(crystal_index, made)
 
     # 7. map groups and script includes
     # Our groups and maps go back where they were in each list, so a re-run does not
@@ -1256,6 +1275,12 @@ def main():
         print(f"no converted song for {sorted(missing_music)}; using placeholders")
     renamed = sorted(v for k, v in map_name.items() if v != cr.maps[k]["name"])
     print(f"renamed to avoid clashes: {renamed}")
+
+
+    import retile_johto  # noqa: E402  (reads the files written above)
+    drawn = sorted(n for n in retile_johto.johto_layouts() if (RETILE / f"{n}.txt").exists())
+    if drawn:
+        retile_johto.build(drawn, drawn)
 
 
 if __name__ == "__main__":
