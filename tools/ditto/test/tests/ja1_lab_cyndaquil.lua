@@ -4,7 +4,7 @@
 test(function()
     ja1Start()
     expect(var(C.VAR_JOHTO_A1_PROGRESS) == 0 and var(C.VAR_JOHTO_STARTER) == 0, "nothing done yet")
-    warp(C.MAP_ELMS_LAB, 4, 10)
+    warp(C.MAP_ELMS_LAB, 4, 11)
     local n = ja1Mash("ja1_lab_cyn_meet", 120, 5)
     expect(var(C.VAR_JOHTO_A1_PROGRESS) == 1, "Elm met: progress 1 (is " .. var(C.VAR_JOHTO_A1_PROGRESS) .. ", " .. n .. " presses)")
     shot("ja1_lab_cyn_after_meet")
