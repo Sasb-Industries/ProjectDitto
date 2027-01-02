@@ -95,13 +95,6 @@
       "elevation": 0,
       "dest_map": "MAP_ROUTE_32",
       "dest_warp_id": "0"
-    },
-    {
-      "x": 0,
-      "y": 7,
-      "elevation": 0,
-      "dest_map": "MAP_ROUTE_32_POKECENTER_1F",
-      "dest_warp_id": "2"
     }
   ],
   "coord_events": [],

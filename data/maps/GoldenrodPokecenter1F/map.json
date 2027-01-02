@@ -129,13 +129,6 @@
       "elevation": 0,
       "dest_map": "MAP_POKECOM_CENTER_ADMIN_OFFICE_MOBILE",
       "dest_warp_id": "0"
-    },
-    {
-      "x": 0,
-      "y": 7,
-      "elevation": 0,
-      "dest_map": "MAP_GOLDENROD_POKECENTER_1F",
-      "dest_warp_id": "3"
     }
   ],
   "coord_events": [
