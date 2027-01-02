@@ -237,7 +237,7 @@ EcruteakGym_SagePingBeatenText:
 	.string "Ah! Well done!$"
 
 EcruteakGym_SagePingAfterBattleText:
-	.string "We use only ghosttype POKéMON.\p"
+	.string "We use only ghost-type POKéMON.\p"
 	.string "No normal-type attack can harm them!$"
 
 EcruteakGym_MediumMarthaSeenText:

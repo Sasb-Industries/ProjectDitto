@@ -213,11 +213,12 @@ RadioTower1F_GruntM3AfterBattleText:
 	.string "the others…$"
 
 RadioTower1F_DirectoryText:
-	.string "1F RECEPTION 2F SALES 3F PERSONNEL 4F\n"
-	.string "PRODUCTION 5F DIRECTOR'S OFFICE$"
+	.string "1F RECEPTION 2F SALES\n"
+	.string "3F PERSONNEL 4F PRODUCTION\p"
+	.string "5F DIRECTOR'S OFFICE$"
 
 RadioTower1F_LuckyChannelSignText:
-	.string "LUCKY CHANNEL!\p"
+	.string "LUCKY CHANNEL!\n"
 	.string "Win with POKéMON ID numbers!\p"
 	.string "Trade your POKéMON to collect\n"
 	.string "different ID numbers!$"

@@ -194,7 +194,7 @@ WiseTriosRoom_SageMasaAfterBattleText:
 	.string "where POKéMON were said to rest.\p"
 	.string "The view from the tops of the TOWERS\n"
 	.string "must have been magnificent.\p"
-	.string "At the time, an immense, silver- colored\n"
+	.string "At the time, an immense, silver-colored\n"
 	.string "POKéMON was said to make its roost atop\l"
 	.string "the BRASS TOWER.\p"
 	.string "However…\p"

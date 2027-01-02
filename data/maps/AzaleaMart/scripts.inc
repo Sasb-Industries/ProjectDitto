@@ -24,28 +24,31 @@ AzaleaMart_DittoItems:
 	.2byte ITEM_TM36
 	pokemartlistend
 
+AzaleaMart_CooltrainerMScript::
+	msgbox AzaleaMart_Text_Cooltrainer, MSGBOX_NPC
+	end
+
+@ Project Ditto: NEW LINE for Sasha's review
+AzaleaMart_Text_Cooltrainer:
+	.string "There's no plain POKé BALL on these\n"
+	.string "shelves. Just GREAT and ULTRA BALLS.\p"
+	.string "I still wish KURT would make me some of\n"
+	.string "his custom BALLS.$"
+
+AzaleaMart_BugCatcherScript::
+	msgbox AzaleaMart_Text_BugCatcher, MSGBOX_NPC
+	end
+
+@ Project Ditto: NEW LINE for Sasha's review
+AzaleaMart_Text_BugCatcher:
+	.string "KURT's BALLS can beat anything here, if\n"
+	.string "you pick the right one.\p"
+	.string "A FAST BALL is great on a quick\n"
+	.string "POKéMON.$"
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for AzaleaMart, translated by tools/ditto/import_crystal_events.py.
 
 AzaleaMart_MapScripts::
 	.byte 0
-
-AzaleaMart_CooltrainerMScript::
-	msgbox AzaleaMart_CooltrainerMText, MSGBOX_NPC
-	end
-
-AzaleaMart_BugCatcherScript::
-	msgbox AzaleaMart_BugCatcherText, MSGBOX_NPC
-	end
-
-AzaleaMart_CooltrainerMText:
-	.string "There's no GREAT BALL here. POKé BALLS\n"
-	.string "will have to do.\p"
-	.string "I wish KURT would make me some of his\n"
-	.string "custom BALLS.$"
-
-AzaleaMart_BugCatcherText:
-	.string "A GREAT BALL is better for catching\n"
-	.string "POKéMON than a POKé BALL.\p"
-	.string "But KURT's might be better sometimes.$"
 @ END ditto:import_crystal_events

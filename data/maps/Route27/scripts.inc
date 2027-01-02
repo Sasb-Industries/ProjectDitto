@@ -185,6 +185,6 @@ Route27_BirdKeeperJose2AfterBattleText:
 	.string "to command POKéMON.$"
 
 Route27_TohjoFallsSignText:
-	.string "TOHJO FALLS THE LINK BETWEEN KANTO\n"
-	.string "AND JOHTO$"
+	.string "TOHJO FALLS\n"
+	.string "THE LINK BETWEEN KANTO AND JOHTO$"
 @ END ditto:import_crystal_events

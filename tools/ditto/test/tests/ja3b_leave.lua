@@ -63,7 +63,7 @@ test(function()
     ja3bPress(function() return at(C.MAP_ROUTE_36_NATIONAL_PARK_GATE) and hascontrol() end, 70)
     expect(at(C.MAP_ROUTE_36_NATIONAL_PARK_GATE), "judged at the Route 36 gate (" .. where() .. ")")
     expect(var(C.VAR_JOHTO_BUG_CONTEST_PHASE) == 0 and ja3bBalls() == 0, "contest cleared")
-    expect(keBagCount(C.ITEM_ORAN_BERRY) == 1, "consolation ORAN BERRY with no catch")
+    expect(keBagCount(C.ITEM_SITRUS_BERRY) == 1, "consolation SITRUS BERRY with no catch")
     expect(ja3bPartyCount() == 2, "party as before")
 
     -- outside a contest a wild battle has the whole party and the start menu has SAVE

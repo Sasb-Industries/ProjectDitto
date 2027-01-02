@@ -46,13 +46,14 @@ Route36_SuicuneScript::
 	releaseall
 	end
 
+@ Crystal's fast_jump_step covers two tiles: walked one tile at a time it went through the rocks.
 Route36_Movement_SuicuneRuns:
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	walk_fast_right
-	walk_fast_right
-	walk_fast_right
+	jump_2_down
+	jump_2_down
+	jump_2_down
+	jump_2_right
+	jump_2_right
+	jump_2_right
 	step_end
 
 Route36_SudowoodoScript::
@@ -284,7 +285,7 @@ Route36_Text_FloriaText2:
 Route36_Text_RockSmashGuyText1:
 	.string "Wa-hey!\p"
 	.string "I was going to snap that tree with my\n"
-	.string "straightarm punch.\p"
+	.string "straight-arm punch.\p"
 	.string "But I couldn't! I'm a failure!$"
 
 Route36_Text_RockSmashGuyText2:
@@ -398,8 +399,9 @@ Route36_SchoolboyAlanBooksText:
 	.string "reading books.$"
 
 Route36_TrainerTips2Text:
-	.string "TRAINER TIPS Use DIG to return to the\n"
-	.string "entrance of any place.\p"
+	.string "TRAINER TIPS\p"
+	.string "Use DIG to return to the entrance of\n"
+	.string "any place.\p"
 	.string "It is convenient for exploring caves\n"
 	.string "and other landmarks.$"
 
@@ -410,8 +412,9 @@ Route36_SignText:
 	.string "ROUTE 36$"
 
 Route36_TrainerTips1Text:
-	.string "TRAINER TIPS POKéMON stats\n"
-	.string "vary--even within the same species.\p"
+	.string "TRAINER TIPS\p"
+	.string "POKéMON stats vary--even within the\n"
+	.string "same species.\p"
 	.string "Their stats may be similar at first.\p"
 	.string "However, differences will become\n"
 	.string "pronounced as the POKéMON grow.$"

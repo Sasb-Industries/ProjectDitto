@@ -104,11 +104,13 @@ Route38_BeautyOliviaBeatenText:
 	.string "We drink MOOMOO MILK every day.$"
 
 Route38_SignText:
-	.string "ROUTE 38 OLIVINE CITY - ECRUTEAK CITY$"
+	.string "ROUTE 38\n"
+	.string "OLIVINE CITY - ECRUTEAK CITY$"
 
 Route38_TrainerTipsText:
-	.string "TRAINER TIPS If a POKéMON is trying to\n"
-	.string "evolve, you can stop it.\p"
+	.string "TRAINER TIPS\p"
+	.string "If a POKéMON is trying to evolve, you\n"
+	.string "can stop it.\p"
 	.string "Press the B Button during evolution.\p"
 	.string "That startles the POKéMON and stops\n"
 	.string "its evolution.$"

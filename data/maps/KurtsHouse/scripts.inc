@@ -25,12 +25,14 @@ KurtsHouse_Kurt1::
 
 KurtsHouse_Kurt1_RunStraight::
 	applymovement OBJ_EVENT_ID_PLAYER, KurtsHouse_Movement_PlayerFaceDown
+	playse SE_M_FLY
 	applymovement KurtsHouse_Obj_Kurt1, KurtsHouse_Movement_KurtExit
 	waitmovement 0
 	return
 
 KurtsHouse_Kurt1_RunAround::
 	applymovement OBJ_EVENT_ID_PLAYER, KurtsHouse_Movement_PlayerFaceDown
+	playse SE_M_FLY
 	applymovement KurtsHouse_Obj_Kurt1, KurtsHouse_Movement_KurtGoAroundAndExit
 	waitmovement 0
 	return
@@ -232,19 +234,20 @@ KurtsHouse_Text_KurtNoRoom:
 	.string "KURT: Your BAG is full.\n"
 	.string "Make some room and come back.$"
 
+@ Project Ditto: NEW LINE for Sasha's review
 KurtsHouse_Text_KurtsHouseKurtMakingBallsMustWaitText:
 	.string "Hm? Who are you?\p"
 	.string "{PLAYER}, eh? You want me to make some\n"
 	.string "BALLS?\p"
 	.string "Sorry, but that'll have to wait.\p"
-	.string "Do you know TEAM ROCKET? Ah, don't\n"
-	.string "worry. I'll tell you anyhow.\p"
-	.string "TEAM ROCKET's an evil gang that uses\n"
+	.string "Do you know TEAM ROCKET? By your face,\n"
+	.string "you've met them.\p"
+	.string "Then you know: an evil gang that uses\n"
 	.string "POKéMON for their dirty work.\p"
-	.string "They're supposed to have disbanded\n"
-	.string "three years ago.\p"
-	.string "Anyway, they're at the WELL, cutting\n"
-	.string "off SLOWPOKETAILS for sale!\p"
+	.string "I heard somebody ran them out of SILPH\n"
+	.string "CO. in KANTO. Now they're down here!\p"
+	.string "They're at the WELL, cutting off\n"
+	.string "SLOWPOKETAILS for sale!\p"
 	.string "So I'm going to go give them a lesson in\n"
 	.string "pain!\p"
 	.string "Hang on, SLOWPOKE! Old KURT is on his\n"

@@ -7,9 +7,9 @@ GoldenrodBikeShop_ClerkScript::
 	faceplayer
 	goto_if_set FLAG_JOHTO_STORY_GOT_BIKE_FROM_SHOP, GoldenrodBikeShop_Clerk_GotBicycle
 	checkitem ITEM_MACH_BIKE
-	goto_if_eq VAR_RESULT, TRUE, GoldenrodBikeShop_Clerk_GotBicycle
+	goto_if_eq VAR_RESULT, TRUE, GoldenrodBikeShop_Clerk_HasBike
 	checkitem ITEM_ACRO_BIKE
-	goto_if_eq VAR_RESULT, TRUE, GoldenrodBikeShop_Clerk_GotBicycle
+	goto_if_eq VAR_RESULT, TRUE, GoldenrodBikeShop_Clerk_HasBike
 	msgbox GoldenrodBikeShop_Text_ClerkIntro, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, GoldenrodBikeShop_Clerk_Refused
 	msgbox GoldenrodBikeShop_Text_ClerkAgreed, MSGBOX_DEFAULT
@@ -19,6 +19,11 @@ GoldenrodBikeShop_ClerkScript::
 	setflag FLAG_JOHTO_STORY_GOT_BIKE_FROM_SHOP
 GoldenrodBikeShop_Clerk_GotBicycle::
 	msgbox GoldenrodBikeShop_Text_ClerkFirstRate, MSGBOX_DEFAULT
+	release
+	end
+
+GoldenrodBikeShop_Clerk_HasBike::
+	msgbox GoldenrodBikeShop_Text_ClerkHasBike, MSGBOX_DEFAULT
 	release
 	end
 
@@ -41,6 +46,15 @@ GoldenrodBikeShop_Text_ClerkAgreed:
 GoldenrodBikeShop_Text_ClerkFirstRate:
 	.string "My BICYCLES are first-rate! You can\n"
 	.string "ride them anywhere.$"
+
+@ Project Ditto: NEW LINE for Sasha's review
+GoldenrodBikeShop_Text_ClerkHasBike:
+	.string "Oh! That's a nice BIKE you've got. Is it\n"
+	.string "from HOENN?\p"
+	.string "…sigh… No wonder I can't sell a thing\n"
+	.string "to someone like you.\p"
+	.string "My BICYCLES are first-rate, too, you\n"
+	.string "know.$"
 
 GoldenrodBikeShop_Text_ClerkRefused:
 	.string "…sigh… Oh, for the kindness of people…$"

@@ -463,7 +463,7 @@ GoldenrodUnderground_NoEntrySign::
 	end
 
 GoldenrodUnderground_SupernerdEricSeenText:
-	.string "I got booted out of the GAME COR-NER.\p"
+	.string "I got booted out of the GAME CORNER.\p"
 	.string "I was trying to cheat using my POKéMON…$"
 
 GoldenrodUnderground_SupernerdEricBeatenText:

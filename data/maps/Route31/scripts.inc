@@ -191,8 +191,8 @@ Route31_YoungsterText:
 	.string "He's the leader of VIOLET CITY's GYM.$"
 
 Route31_SignText:
-	.string "ROUTE 31 VIOLET CITY - CHERRYGROVE\n"
-	.string "CITY$"
+	.string "ROUTE 31\n"
+	.string "VIOLET CITY - CHERRYGROVE CITY$"
 
 Route31_DarkCaveSignText:
 	.string "DARK CAVE$"
