@@ -8,8 +8,15 @@ Written by `tools/ditto/lead/agent_cost.py`; re-run it after every batch, do not
 | 2026-12-20 | $49.62 | $189.74 | 21% |
 | 2026-12-21 | $37.42 | $84.76 | 31% |
 | 2026-12-22 | $67.13 | $218.60 | 23% |
-| 2026-12-23 | $16.98 | $19.03 | 47% |
-| **All** | $192.96 | $585.78 | 25% |
+| 2026-12-23 | $21.22 | $19.66 | 52% |
+| 2026-12-24 | $45.05 | $0.00 | 100% |
+| 2026-12-26 | $29.44 | $0.00 | 100% |
+| 2026-12-29 | $14.68 | $0.00 | 100% |
+| 2026-12-30 | $4.79 | $0.00 | 100% |
+| 2026-12-31 | $11.22 | $0.00 | 100% |
+| 2027-01-01 | $3.92 | $0.00 | 100% |
+| 2027-01-02 | $40.80 | $96.23 | 30% |
+| **All** | $347.10 | $682.64 | 34% |
 
 | Who | Model | Calls | Cost |
 |---|---|---|---|
@@ -17,10 +24,10 @@ Written by `tools/ditto/lead/agent_cost.py`; re-run it after every batch, do not
 | Agents | haiku-5-5 | 5 | $0.01 |
 | Agents | opus-5-5 | 2112 | $143.95 |
 | Agents | sonnet-5-5 | 4824 | $187.54 |
-| Agents | sonnet-5-6 | 4846 | $237.62 |
+| Agents | sonnet-5-6 | 6838 | $334.48 |
 | Lead | fable-5-2 | 538 | $101.53 |
 | Lead | opus-5-5 | 167 | $13.61 |
-| Lead | opus-5-6 | 623 | $77.82 |
+| Lead | opus-5-6 | 1752 | $231.96 |
 
 | Started | Agent | Model | Calls | Cost | Id |
 |---|---|---|---|---|---|
@@ -159,3 +166,17 @@ Written by `tools/ditto/lead/agent_cost.py`; re-run it after every batch, do not
 | 2026-12-23 03:53 | Late Hoenn boss teams | sonnet-5-6 | 34 | $1.58 | ae2dfa542 |
 | 2026-12-23 03:53 | Johto boss teams | sonnet-5-6 | 41 | $2.14 | a4f3a977b |
 | 2026-12-23 04:34 | Raikou and Entei on Navel Rock | sonnet-5-6 | 98 | $4.64 | a75424dbd |
+| 2026-12-23 21:28 | TrimUI ports and GBA setup | sonnet-5-6 | 3 | $0.44 | a85788cbb |
+| 2026-12-23 21:37 | TrimUI N64 folder and saves | sonnet-5-6 | 3 | $0.19 | a0187065b |
+| 2027-01-02 17:06 | Comb Johto areas 4 and 5 | sonnet-5-6 | 239 | $11.14 | a0f497cfd |
+| 2027-01-02 17:06 | Comb Johto area 1: arrival to Violet | sonnet-5-6 | 147 | $8.50 | a74801b8e |
+| 2027-01-02 17:06 | Sevii optional, Waterfall, Kanto-Johto crossing | sonnet-5-6 | 248 | $11.51 | a74b05f2b |
+| 2027-01-02 17:06 | Comb Johto areas 2, 3, 3b | sonnet-5-6 | 220 | $10.71 | afd4fc11a |
+| 2027-01-02 17:06 | Comb Johto areas 6 to 9 | sonnet-5-6 | 275 | $13.26 | ad862c56e |
+| 2027-01-02 17:22 | Retile Johto's caves | sonnet-5-6 | 148 | $6.33 | a31f7155e |
+| 2027-01-02 17:56 | Retile Johto's towers and wooden houses | sonnet-5-6 | 72 | $4.14 | a919b1476 |
+| 2027-01-02 17:58 | Retile Johto's big modern buildings | sonnet-5-6 | 200 | $9.01 | ac30b6431 |
+| 2027-01-02 18:01 | Retile Rocket hideouts, underground and Ruins | sonnet-5-6 | 146 | $6.89 | ad7190c16 |
+| 2027-01-02 18:28 | Read all of Johto in story order | sonnet-5-6 | 101 | $5.59 | a9b37a8a0 |
+| 2027-01-02 18:28 | Fix Johto's movement and step bugs | sonnet-5-6 | 53 | $2.60 | a39f3c29f |
+| 2027-01-02 18:29 | Draw Johto's leaders and SILVER | sonnet-5-6 | 137 | $6.55 | a2c90d0e6 |

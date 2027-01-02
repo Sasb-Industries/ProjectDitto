@@ -145,6 +145,18 @@ One row per task. "First pass" means merged without the lead changing the worker
 | LH | Sonnet, low | S3 | Late Hoenn boss teams | 34 | $1.58 | yes | none; the lead changed one Pokémon of Drake's | merged |
 | LJ | Sonnet, low | S3 | Johto boss teams, swaps for one-species trainers | 41 | $2.14 | yes | reported that two teams contradict the gyms' own words; the lead changed them in the spec | merged; 590 of 590 |
 | RN | Sonnet, low | S4 | Raikou and Entei on Navel Rock | 98 | $4.64 | yes | the rumour could send the player to a ferry that would not go; the lead changed when it is told | merged; 597 of 597 |
+| JP1 | Sonnet, high | S4 | Johto pass, arrival to Violet: scenes and lines against Crystal | 147 | $8.50 | yes | none | merged |
+| JP2 | Sonnet, high | S4 | Johto pass, areas 2, 3, 3b | 220 | $10.71 | yes | conflicts only in generated blocks | merged |
+| JP4 | Sonnet, high | S4 | Johto pass, areas 4 and 5 | 239 | $11.14 | yes | none | merged |
+| JP6 | Sonnet, high | S4 | Johto pass, areas 6 to 9 | 275 | $13.26 | yes | one test looked for the stairs at their old place | merged |
+| JPX | Sonnet, high | S4 | Sevii optional, Waterfall, the Kanto-Johto crossing | 248 | $11.51 | yes | none | merged |
+| RT1 | Sonnet, high | S4 | Retiling: caves | 148 | $6.33 | yes | none | merged |
+| RT2 | Sonnet, high | S4 | Retiling: towers and wooden houses | 72 | $4.14 | yes | lead made the pillars sway; the roof's sky repeated a scrap of cloud | merged |
+| RT3 | Sonnet, high | S4 | Retiling: department store, Radio Tower, ships, station | 200 | $9.01 | yes | a yellow lattice past the walls, found by RT4 | merged |
+| RT4 | Sonnet, high | S4 | Retiling: Rocket base, underground, Ruins, Den | 146 | $6.89 | yes | none | merged; reported RT3's border fault unasked |
+| JRD | Sonnet, high | S3 | All of Johto read in story order | 101 | $5.59 | yes | lead changed three of the weak items it listed | merged; its one fresh read found contradictions four area agents had missed |
+| JST | Sonnet, medium | S3 | Movement checker, 11 scene faults fixed | 53 | $2.60 | yes | one old test left open and named | merged |
+| JFC | Sonnet, high | S4 | 16 battle pictures and 14 map sprites for Johto's people | 137 | $6.55 | yes | none | merged; found that a sprite tool would drop palettes |
 
 Costs from 2026-12-21 on were filled in on 2026-12-22 from the transcripts with `tools/ditto/lead/agent_cost.py`, which reproduces the first night's figures exactly; for those rows Calls counts model calls, for the earlier ones tool calls. Every agent, the lead and the totals per day are in [agent_costs.md](agent_costs.md). The lead stopped measuring on 2026-12-20 and wrote "n/m", later token counts, without saying so to Sasha; nothing had prevented it.
 
@@ -189,3 +201,4 @@ Sonnet did 5 of the 7 areas plus every engine follow-up. The two Opus areas cost
 - **A search-only finding was wrong, and the emulator walk caught it (D1 → J3).** D1's "Dark Cave back door, 188 of 230 maps" came from a search that started the player on a door tile. D1 had marked it unconfirmed, and the lead scheduled the walk before anyone acted on it. Kanto's checker had 16 self-checks tied to in-game tests when it made its claims; the Johto search had none. Rule: a reachability claim counts only once a self-check ties the model to an in-game walk on that map set.
 - **Three parallel areas each took "the next free" trade id and two wrote the same importer rule (JA1, JA3, JA5).** The briefs said "append" but not which number. Shared append-only tables need the number assigned in the brief, as the story flag slices were; later briefs do.
 - **The Sonnet weekly limit ended wave 2 mid-flight (2026-12-21).** Five agents stopped at once; two had uncommitted work. "Commit after each set piece" in the brief is what saved the other three. Add: commit work in progress before any long suite run.
+- **The Johto pass (2027-01-02): twelve Sonnet agents, all first pass, $96.** Medium and high effort instead of low, because Sasha asked for quality alone. Drawing went better than expected: with Crystal's picture beside FireRed's pieces and a tool that proves nothing but the picture changed, Sonnet drew 166 layouts and sixteen portraits. Two lessons: say in the brief what lies *outside* the thing being made (the border past a room's walls was wrong in twenty maps, and no picture of the room shows it); and let one agent read everything in order after the areas are done.
