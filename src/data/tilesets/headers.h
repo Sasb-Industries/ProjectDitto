@@ -2446,3 +2446,27 @@ const struct Tileset gTileset_JohtoPlayersRoom_Indoor =
     .callback = NULL,
 };
 // END ditto:import_crystal
+
+// BEGIN ditto:retile_johto (generated, do not edit by hand)
+const struct Tileset gTileset_JohtoFrHouse =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_JohtoFrHouse,
+    .palettes = gTilesetPalettes_JohtoFrHouse,
+    .metatiles = gMetatiles_JohtoFrHouse,
+    .metatileAttributes = gMetatileAttributes_JohtoFrHouse,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_JohtoFrNewBark =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_JohtoFrNewBark,
+    .palettes = gTilesetPalettes_JohtoFrNewBark,
+    .metatiles = gMetatiles_JohtoFrNewBark,
+    .metatileAttributes = gMetatileAttributes_JohtoFrNewBark,
+    .callback = NULL,
+};
+// END ditto:retile_johto

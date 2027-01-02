@@ -652,3 +652,11 @@ const u16 gMetatileAttributes_JohtoPlayersRoom[] = INCBIN_U16("data/tilesets/pri
 const u16 gMetatiles_JohtoPlayersRoom_Indoor[] = INCBIN_U16("data/tilesets/secondary/johto_players_room_indoor/metatiles.bin");
 const u16 gMetatileAttributes_JohtoPlayersRoom_Indoor[] = INCBIN_U16("data/tilesets/secondary/johto_players_room_indoor/metatile_attributes.bin");
 // END ditto:import_crystal
+
+// BEGIN ditto:retile_johto (generated, do not edit by hand)
+const u16 gMetatiles_JohtoFrHouse[] = INCBIN_U16("data/tilesets/secondary/johto_fr_house/metatiles.bin");
+const u16 gMetatileAttributes_JohtoFrHouse[] = INCBIN_U16("data/tilesets/secondary/johto_fr_house/metatile_attributes.bin");
+
+const u16 gMetatiles_JohtoFrNewBark[] = INCBIN_U16("data/tilesets/secondary/johto_fr_new_bark/metatiles.bin");
+const u16 gMetatileAttributes_JohtoFrNewBark[] = INCBIN_U16("data/tilesets/secondary/johto_fr_new_bark/metatile_attributes.bin");
+// END ditto:retile_johto

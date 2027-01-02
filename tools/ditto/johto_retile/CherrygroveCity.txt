@@ -1,0 +1,10 @@
+set NewBark
+primary General
+rules outdoor path=sand 
+include common
+include pallet
+put center 28 -1
+put mart 22 0
+put house3 16 5
+put house3 24 7
+put house3 30 9

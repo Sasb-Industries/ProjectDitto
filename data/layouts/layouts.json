@@ -6386,8 +6386,8 @@
       "name": "CherrygroveCity_Layout",
       "width": 40,
       "height": 18,
-      "primary_tileset": "gTileset_JohtoOutdoor",
-      "secondary_tileset": "gTileset_JohtoOutdoor_OutdoorCherrygrove",
+      "primary_tileset": "gTileset_KantoGeneral",
+      "secondary_tileset": "gTileset_JohtoFrNewBark",
       "border_filepath": "data/layouts/CherrygroveCity/border.bin",
       "blockdata_filepath": "data/layouts/CherrygroveCity/map.bin"
     },
@@ -6966,8 +6966,8 @@
       "name": "NewBarkTown_Layout",
       "width": 20,
       "height": 18,
-      "primary_tileset": "gTileset_JohtoOutdoor",
-      "secondary_tileset": "gTileset_JohtoOutdoor_OutdoorNewBark",
+      "primary_tileset": "gTileset_KantoGeneral",
+      "secondary_tileset": "gTileset_JohtoFrNewBark",
       "border_filepath": "data/layouts/NewBarkTown/border.bin",
       "blockdata_filepath": "data/layouts/NewBarkTown/map.bin"
     },
@@ -7086,8 +7086,8 @@
       "name": "PlayersHouse1F_Layout",
       "width": 10,
       "height": 8,
-      "primary_tileset": "gTileset_JohtoPlayersHouse",
-      "secondary_tileset": "gTileset_JohtoPlayersHouse_Indoor",
+      "primary_tileset": "gTileset_KantoBuilding",
+      "secondary_tileset": "gTileset_JohtoFrHouse",
       "border_filepath": "data/layouts/PlayersHouse1F/border.bin",
       "blockdata_filepath": "data/layouts/PlayersHouse1F/map.bin"
     },
@@ -7196,8 +7196,8 @@
       "name": "Route29_Layout",
       "width": 60,
       "height": 18,
-      "primary_tileset": "gTileset_JohtoOutdoor",
-      "secondary_tileset": "gTileset_JohtoOutdoor_OutdoorNewBark",
+      "primary_tileset": "gTileset_KantoGeneral",
+      "secondary_tileset": "gTileset_JohtoFrNewBark",
       "border_filepath": "data/layouts/Route29/border.bin",
       "blockdata_filepath": "data/layouts/Route29/map.bin"
     },
