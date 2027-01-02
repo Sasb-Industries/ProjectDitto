@@ -1,5 +1,5 @@
 -- AREA 1: the player's New Bark house is the respawn point until a Johto POKéMON CENTER is used.
--- Arriving on Route 26 (the League gate's south side) sets it; a blackout then wakes the player in
+-- Reaching Route 27 west of Tohjo Falls sets it (Route 26, on the KANTO side, does not); a blackout then wakes the player in
 -- the house in front of the relative, who speaks her blackout line and heals; using the Violet
 -- POKéMON CENTER replaces it.
 test(function()
@@ -7,6 +7,8 @@ test(function()
     warp(C.MAP_ROUTE_26, 7, 6)
     wait(40)
     expect(flag(C.FLAG_JOHTO_A1_ARRIVED), "arrival flag set on Route 26")
+    warp(C.MAP_ROUTE_27, 20, 8)
+    wait(40)
     local money0 = ktrMoney()
     kphBlackout(300)
     shot("ja1_home_1_wake")

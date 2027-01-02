@@ -49,8 +49,8 @@ Route22_NorthEntrance_EventScript_BoulderBadgeGuardTrigger::
 	playse SE_BOO
 	msgbox Route22_NorthEntrance_Text_CantLetYouPass
 	closemessage
-	applymovement LOCALID_PLAYER, Route22_NorthEntrance_Movement_WalkDown
 	applymovement 1, Common_Movement_WalkInPlaceFasterDown
+	applymovement LOCALID_PLAYER, Route22_NorthEntrance_Movement_WalkDown
 	waitmovement 0
 	releaseall
 	end
