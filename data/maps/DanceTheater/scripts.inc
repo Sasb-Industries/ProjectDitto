@@ -148,7 +148,7 @@ DanceTheater_KimonoGirlSayoBeatenText:
 
 DanceTheater_KimonoGirlSayoAfterBattleText:
 	.string "Rhythm is important for both dancing\n"
-	.string "and POKé MON.$"
+	.string "and POKéMON.$"
 
 DanceTheater_KimonoGirlZukiSeenText:
 	.string "Isn't my barrette pretty?\p"

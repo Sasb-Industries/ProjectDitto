@@ -208,6 +208,16 @@ FastShipCaptain_Text_SSAquaHasArrivedVermilionText:
 	.string "FAST SHIP S.S.AQUA has arrived in\n"
 	.string "VERMILION CITY.$"
 
+@ Project Ditto: NEW LINE for Sasha's review (no radio in this game)
+FastShipCabins_SE_SSE_CaptainsCabin_PsychicRodneySeenText:
+	.string "Ssh! My brain is picking up strange\n"
+	.string "signals!$"
+
+@ Project Ditto: NEW LINE for Sasha's review (no radio in this game)
+FastShipCabins_SE_SSE_CaptainsCabin_PsychicRodneyAfterBattleText:
+	.string "I get it. You can feel land getting\n"
+	.string "closer on the FAST SHIP.$"
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for FastShipCabins_SE_SSE_CaptainsCabin, translated by tools/ditto/import_crystal_events.py.
 
@@ -282,16 +292,8 @@ FastShipCabins_SE_SSE_CaptainsCabin_TwinsMegandpeg2AfterBattleText:
 	.string "Sometimes, kids are smarter than\n"
 	.string "grown-ups!$"
 
-FastShipCabins_SE_SSE_CaptainsCabin_PsychicRodneySeenText:
-	.string "Ssh! My brain is picking up radio\n"
-	.string "signals!$"
-
 FastShipCabins_SE_SSE_CaptainsCabin_PsychicRodneyBeatenText:
 	.string "…I hear something!$"
-
-FastShipCabins_SE_SSE_CaptainsCabin_PsychicRodneyAfterBattleText:
-	.string "I get it. You can hear JOHTO's radio on\n"
-	.string "the FAST SHIP.$"
 
 FastShipCabins_SE_SSE_CaptainsCabin_PokefanmJeremySeenText:
 	.string "What do you think? My POKéMON are\n"

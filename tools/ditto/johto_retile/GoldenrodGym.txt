@@ -1,0 +1,25 @@
+# Made by make_gyms.py from Crystal's plan. Whitney's planters, on Fuchsia's pink tiles.
+set GymNormal
+primary Building
+include rooms
+include gyms
+alias f = FuchsiaGym:281
+at 0 0
+gwall gwall gwall gwall gwall gwall gwall gwall gwall gwall gwall gwall gwall gwall gwall gwall gwall gwall gwall gwall
+f+boxf/u f+boxf/u FuchsiaGym:289 FuchsiaGym:289 FuchsiaGym:289 FuchsiaGym:289 FuchsiaGym:289 FuchsiaGym:289 FuchsiaGym:289 FuchsiaGym:289 FuchsiaGym:289 FuchsiaGym:289 FuchsiaGym:289 FuchsiaGym:289 FuchsiaGym:289 FuchsiaGym:289 FuchsiaGym:289 FuchsiaGym:289 f+boxf/u f+boxf/u
+f f f f f f f f+box/u f+box/u f+boxf/u f+box/u f+boxf/u f f f f f f f f
+f f f+boxf/u f+box/u f+boxf/u f+box/u f+box/u f+boxf/u f f f f f+boxf/u f+box/u f+boxf/u f+box/u f+boxf/u f+box/u f f
+f f f f+box/u f+boxf/u f+box/u f f+box/u f f f+boxf/u f+box/u f+box/u f f+box/u f+boxf/u f+box/u f f f+box/u
+f f+box/u f f f+box/u f f f f f+box/u f+box/u f f f f f+box/u f f f f
+f f+box/u f f f+boxf/u f f f f f f f f f f+boxf/u f f f f f
+f f f f f+boxf/u f f f+box/u f f f+box/u f f f f+boxf/u f f+boxf/u f+box/u f f
+f f+box/u f+boxf/u f+box/u f+box/u f f f+box/u f f f+box/u f f f f+box/u f f f+box/u f+boxf/u f
+f f f+box/u f f f f f f f f f f f f+boxf/u f+box/u f f f+boxf/u f
+f f f f+box/u f+boxf/u f f+box/u f f+box/u f+boxf/u f f f+box/u f f f f+boxf/u f f+boxf/u f
+f f+box/u f f f+boxf/u f f f f f f f f f f f+box/u f+boxf/u f f+boxf/u f
+f f f+box/u f f+box/u f+boxf/u f f f f f f f f f+box/u f f f f+box/u f
+f+box/u f f f f f+box/u f f f f f f f f f f f+boxf/u f+box/u f f
+f f+statue/u f f f+statue/u f f+box/u f f+boxf/u f+box/u f+box/u f+boxf/u f f f+boxf/u f+box/u f+box/u f f+box/u f
+f f+statue_/u f f f+statue_/u f f+boxf/u f+box/u f+box/u f f f+box/u f+box/u f f+box/u f f f f f
+f+box/u f f f f f f f+box/u f+box/u f f f f f+box/u f+box/u f f+box/u f f f
+f f f+matl/u f+matr/u f f f f f f f+boxf/u f+box/u f f f f f f f+boxf/u f+box/u

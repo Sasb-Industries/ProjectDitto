@@ -11,9 +11,9 @@ One authored route, starting in Littleroot Town. The regions nest: each return t
 | Leg | Content | New field moves | Levels (starting estimate) |
 |---|---|---|---|
 | 1. Hoenn | Badges 1–5, through Norman | Cut, Rock Smash, Surf | 5–30 |
-| 2. Kanto | Badges 1–7, through Cinnabar; Sevii Islands 1–3 | Flash, Fly, Strength, Waterfall | 30–55 |
+| 2. Kanto | Badges 1–7, through Cinnabar (Sevii Islands 1–3 optional) | Flash, Fly, Strength, Waterfall | 30–55 |
 | 3. Johto | All 8 badges, ending at Blackthorn | Headbutt, Whirlpool, Rock Climb | 55–72 |
-| 4. Kanto return | Viridian Gym, Victory Road, Indigo Plateau; Sevii Islands 4–7 | Dig | 72–82 |
+| 4. Kanto return | Viridian Gym, Victory Road, Indigo Plateau (Sevii Islands 4–7 optional) | Dig | 72–82 |
 | 5. Hoenn return | Badges 6–8, the weather crisis, the Hoenn league | Dive | 82–90 |
 
 - All 24 gyms stay.
@@ -28,10 +28,10 @@ The regions do not have to sit in a straight line.
 | Link | What it is | Gate | Stays open? |
 |---|---|---|---|
 | Hoenn ↔ Kanto | A new sea route west of Dewford into a sea-cave dungeon with its own Pokémon, coming out on the water south of Pallet Town (Route 21) | Surf and Norman's badge | Yes |
-| Kanto ↔ Johto | The original join: Route 22, Routes 26–27 and Tohjo Falls, unchanged, to New Bark Town | Waterfall and Kanto's seventh badge | Yes |
+| Kanto ↔ Johto | The original join: Route 22, Routes 26–27 and Tohjo Falls, unchanged, to New Bark Town | Waterfall (HM07 and Kanto's seventh badge), in both directions | Yes |
 | Railway | A loop: Goldenrod, Saffron, Mauville | Opens when the player walks back into Hoenn on leg 5, after the Indigo league | Yes |
 
-- Kanto to Johto also works with Surf alone, by Crystal's one-way ledge on Route 27, which skips Tohjo Falls in that direction. Kept (decided 2026-12-19): the gate guard's seven Kanto badges is the real gate, and Johto to Kanto still needs Waterfall.
+- Nobody guards the way into Johto, and Crystal's one-way ledge on Route 27 is closed (2027-01-02): without Waterfall, Tohjo Falls is a dead end from either side, and the way back is always open. An attendant in the League gate says where the road ends.
 - Links are real, walkable routes. Each should feel different from the others. No boat or cutscene travel between regions.
 - Whether a link stays open is decided link by link. Nothing is removed from Tohjo Falls.
 - The railway must never shorten the story. Fly still works only within a region.
@@ -79,7 +79,7 @@ The HM rules in design.md apply to all of these.
 | Flash | Kanto | Rock Tunnel |
 | Fly | Kanto, FireRed's spot; Vermilion badge | — |
 | Strength | Kanto, Fuchsia: the Warden, for his Gold Teeth, which are the Secret House's prize; Koga's badge | Not a gate on the first visit |
-| Waterfall | Reward at the end of the Sevii 1–3 quest | Tohjo Falls |
+| Waterfall | Bill, outside Cinnabar Gym after Blaine; he hands it over at Cinnabar's Pokémon Center to anyone who has the badge without it | Tohjo Falls |
 | Headbutt | Johto | Not a gate |
 | Whirlpool (HM09) | Johto | Whirl Islands |
 | Rock Climb (HM10, new) | Dragon's Den, with the eighth Johto badge | A cliff path into Victory Road |
@@ -100,7 +100,7 @@ The HM rules in design.md apply to all of these.
 One thread on top of the three regional plots. Each plot keeps its original beats so returning players recognise it; a good story comes first. This is the working outline, and the group is welcome to add to it.
 
 1. **Leaving Hoenn.** The player's family moved to Littleroot from Johto, as in the originals. After Norman is beaten, storms shut the way to eastern Hoenn. Stolen Devon research has been traced to a buyer in Kanto, and Norman sends the player to Professor Oak.
-2. **Kanto.** The Team Rocket plot runs as in FireRed. Giovanni is beaten at Silph Co. and vanishes; Viridian Gym stays locked. On Sevii 1–3 the player finds that Rocket is funding both Aqua and Magma and regrouping in Johto.
+2. **Kanto.** The Team Rocket plot runs as in FireRed. Giovanni is beaten at Silph Co. and vanishes; Viridian Gym stays locked. Bill, outside Cinnabar Gym after Blaine, passes on what Celio's machine picked up: Rocket is funding both Aqua and Magma and regrouping in Johto. Sevii 1–3, where he then invites the player, is a holiday they may skip or take at any later time.
 3. **Johto.** A homecoming. The Rocket revival plays out as in the originals, but Giovanni answers the radio call and the player faces him.
 4. **Kanto return.** Giovanni's last stand at Viridian Gym, then Indigo.
 5. **Hoenn return.** Aqua and Magma, equipped by Rocket, wake Groudon and Kyogre; the storms were the first sign. Emerald's finale follows.
@@ -118,7 +118,7 @@ Rule: where the original games had a real in-game way to earn one, keep it. Tick
 | Pokémon | How | Leg |
 |---|---|---|
 | Zapdos | Power Plant, open from the Thunder Badge; level 50 | 2 |
-| Moltres | Mt. Ember, as in FireRed | 2 (Sevii 1–3) |
+| Moltres | Mt. Ember, as in FireRed | 2 or later (Sevii 1–3, optional) |
 | Articuno | Seafoam Islands, on an ice ledge visible on the first visit and reached with Rock Climb | 4 |
 | Mewtwo | Cerulean Cave, after Indigo and Celio's Ruby and Sapphire, as in FireRed (decided 2026-12-22) | 4 |
 | Raikou, Entei | They flee the Burned Tower and do not roam. Raikou is then on Navel Rock's summit and Entei at its bottom, by the Sevii ferry after Indigo and Suicune, before the return to Hoenn (decided 2026-12-22) | 4 |
@@ -146,4 +146,4 @@ Pokémon above the level the player's badges allow sometimes disobey, as traded 
 
 ## Build order
 
-Skeleton first: make the whole route walkable from Littleroot to the credits, with every link, gate and new HM working and the regions otherwise empty. Then fill content region by region. This forces the save-space problem early. There is no tile converter: each region keeps its own tiles (decided 2026-12-21). Formerly planned to run alongside, because it touches different files.
+Skeleton first: make the whole route walkable from Littleroot to the credits, with every link, gate and new HM working and the regions otherwise empty. Then fill content region by region. This forces the save-space problem early. Johto is redrawn in FireRed's tiles (2027-01-02, design.md). Formerly planned to run alongside, because it touches different files.

@@ -33,8 +33,8 @@ Usage:
   --arrive          the start tile is a warp's destination (e.g. --start Route26,7,5 --arrive, the League gate's south
                     door): apply the arrival rule, so a door tile puts the player one step south of it
   --flag FLAG       an extra flag treated as set (repeatable). Nothing is assumed: only the new-game hide flags are set.
-                    E.g. FLAG_JOHTO_HIDE_ROUTE_36_SUDOWOODO shows what lies beyond Sudowoodo, FLAG_DITTO_JOHTO_GATE_OPEN
-                    the League gate guard gone, FLAG_SYS_GAME_CLEAR the Mt. Silver guard gone
+                    E.g. FLAG_JOHTO_HIDE_ROUTE_36_SUDOWOODO shows what lies beyond Sudowoodo, FLAG_SYS_GAME_CLEAR
+                    the Mt. Silver guard gone
   --old-arrival     the Kanto rule (the player stays ON a door tile): reproduces the error this tool used to make
   --trapped         enter-but-never-leave sets (see check_kanto_gates.find_trapped), for the start and field moves given;
                     safe = the start tile, any Pokemon Center 1F, or leaving Johto (--strict: the start tile and leaving only).
@@ -217,14 +217,12 @@ def johto_rules():
         C.R("battle_tower_doors", "Battle Tower (8,10) and (9,10): the doors are closed until the Hoenn league is beaten.",
             "BattleTowerOutside scripts (DoorsClosed)", unless("FLAG_SYS_GAME_CLEAR"),
             block=coord_tiles("BattleTowerOutside", "DoorsClosed"), targets=["BattleTower1F"]),
-        C.R("league_gate", "Victory Road Gate (10,11): the guard to Route 26 needs seven Kanto badges and HM07 Waterfall in the bag.",
-            "VictoryRoadGate map.json object", unless("FLAG_DITTO_JOHTO_GATE_OPEN"), targets=["Route26"]),
     ]
 
 
 # (name, abilities added, flags set (cumulative))
 JOHTO_STATES = [
-    ("arrival", [], ["FLAG_DITTO_JOHTO_GATE_OPEN"]),
+    ("arrival", [], []),
     ("falkner", [], ["FLAG_JOHTO_HIDE_ROUTE_30_BATTLE", "FLAG_JOHTO_A2_READS_A1_GOT_TOGEPI_EGG"]),
     ("bugsy", [], ["FLAG_JOHTO_HIDE_SLOWPOKE_WELL_ROCKETS", "FLAG_JOHTO_HIDE_SLOWPOKE_WELL_SLOWPOKES",
                    "FLAG_JOHTO_A2_HERDED_FARFETCHD"]),
@@ -239,7 +237,7 @@ JOHTO_STATES = [
 ]
 STATE_EXPECT = {"route32_egg": "falkner", "route30_battle": "falkner", "ilex_woodcutter": "bugsy", "sudowoodo": "whitney",
                 "ecruteak_gym": "morty", "mahogany_candy": "radio_tower", "mahogany_gym": "pryce", "blackthorn_gym": "radio_tower",
-                "dragons_den": "clair", "mt_silver": "hoenn_league", "league_gate": "arrival"}
+                "dragons_den": "clair", "mt_silver": "hoenn_league", "battle_tower_doors": "hoenn_league"}
 NAMES = [n for n, _, _ in JOHTO_STATES]
 
 
@@ -570,8 +568,10 @@ def self_check(w):
     sp = stepper(w, A)
     check("johto_ledges: Route 29 (24,8) hops south to (24,10); (24,10) cannot climb back",
           press_from(sp, "Route29", 24, 8, C.S) == [(w.by_name["Route29"].id, 24, 10)] and not press_from(sp, "Route29", 24, 10, C.N))
-    check("johto_ledges: Route 27 (31,8) hops west to (29,8) and not back east",
-          press_from(sp, "Route27", 31, 8, C.W) == [(w.by_name["Route27"].id, 29, 8)] and not press_from(sp, "Route27", 29, 8, C.E))
+    r27 = w.by_name["Route27"].id
+    check("johto_ledges: Route 27's ledges are gone: no way west off (31,8), south off (31..35,8) or east off (29,8)",
+          not press_from(sp, "Route27", 31, 8, C.W) and not press_from(sp, "Route27", 29, 8, C.E)
+          and not any(press_from(sp, "Route27", x, 8, C.S) for x in range(31, 36)))
     nocut = stepper(w, [a for a in A if a != "CUT"])
     check("johto_cut_headbutt: the Ilex Forest cut tree (8,25) blocks without Cut and opens with it",
           not press_from(nocut, "IlexForest", 8, 26, C.N) and press_from(sp, "IlexForest", 8, 26, C.N) == [(w.by_name["IlexForest"].id, 8, 25)])
@@ -589,29 +589,27 @@ def self_check(w):
     tf_without = reach(("TohjoFalls", 20, 10), [a for a in A if a != "WATERFALL"], confine=True)
     check("kjlink_waterfall_badge: at the foot of the east falls (20,10) the top (20,5) is reached with Waterfall and not without",
           has(tf_with, "TohjoFalls", 20, 5) and not has(tf_without, "TohjoFalls", 20, 5))
-    tw = reach(("Route26", 7, 5), [a for a in A if a != "WATERFALL"], arrive=True)
-    nw = reach(("NewBarkTown", 12, 10), [a for a in A if a != "WATERFALL"])
-    check("kjlink_tohjo (search; CLAUDE.md): Route 27's ledge (30,8) lets Surf alone go from Kanto to New Bark Town, but going back needs Waterfall",
-          "NewBarkTown" in maps(tw) and "Route26" not in maps(nw))
+    dry = [a for a in A if a != "WATERFALL"]
+    tw = reach(("Route26", 7, 5), dry, arrive=True)
+    nw = reach(("NewBarkTown", 12, 10), dry)
+    check("kopt_falls (search): without Waterfall Tohjo Falls is a dead end both ways: Route 26 does not reach New Bark, New Bark not Route 26",
+          "NewBarkTown" not in maps(tw) and "Route26" not in maps(nw))
+    check("kopt_falls (search): without Waterfall no tile of Route 27 or Tohjo Falls is reached from both sides",
+          not (set(tw.tiles("Route27")) & set(nw.tiles("Route27"))) and not (set(tw.tiles("TohjoFalls")) & set(nw.tiles("TohjoFalls"))))
+    more = dry + ["WHIRLPOOL", "ROCK_CLIMB", "DIG"]
+    tm = reach(("Route26", 7, 5), more, arrive=True)
+    nm = reach(("NewBarkTown", 12, 10), more)
+    check("kopt_falls (search): nor with Whirlpool, Rock Climb and Dig",
+          "NewBarkTown" not in maps(tm) and "Route26" not in maps(nm))
     nb = reach(("NewBarkTown", 12, 10), A)
     check("kjlink_tohjo: from New Bark Town the walk back east reaches Route 26 and the League gate", {"Route26", "VictoryRoadGate"} <= maps(nb))
     gt = reach(("VictoryRoadGate", 17, 7), A, arrive=True)
-    gto = reach(("VictoryRoadGate", 17, 7), A, ["FLAG_DITTO_JOHTO_GATE_OPEN"], arrive=True)
-    check("kjlink_gate: from the Route 22 side the Johto guard (10,11) shuts the corridor south; Route 26 is not reached, Route 28 neither",
-          "Route26" not in maps(gt) and "Route28" not in maps(gt))
-    check("kjlink_gate: with FLAG_DITTO_JOHTO_GATE_OPEN (seven badges) the corridor south is open: Route 26 is reached, Route 28 still not",
-          "Route26" in maps(gto) and "Route28" not in maps(gto))
-    gc = reach(("VictoryRoadGate", 17, 7), A, ["FLAG_DITTO_JOHTO_GATE_OPEN", "FLAG_SYS_GAME_CLEAR"], arrive=True)
-    check("kjlink_gate (search only): with the Hoenn league beaten as well, Route 28 opens", "Route28" in maps(gc))
+    check("kjlink_gate: from the Route 22 side nobody bars the corridor: Route 26 is reached, Route 28 not (its guard)",
+          "Route26" in maps(gt) and "Route28" not in maps(gt))
+    gc = reach(("VictoryRoadGate", 17, 7), A, ["FLAG_SYS_GAME_CLEAR"], arrive=True)
+    check("kjlink_gate (search only): with the Hoenn league beaten, Route 28 opens", "Route28" in maps(gc))
     r26 = reach(("Route26", 7, 5), A, arrive=True)
     check("kjlink_gate: Route 26's arrival tile is the step below the door, (7,6)", has(r26, "Route26", 7, 6) and not has(r26, "Route26", 7, 5))
-    # -- the guard also asks for HM07, so no one enters Johto without Waterfall --------------------------
-    guard = (REPO / "data/maps/VictoryRoadGate/scripts.inc").read_text()
-    body = guard.split("VictoryRoadGate_EventScript_JohtoGuard::")[1].split("VictoryRoadGate_EventScript_JohtoGuardNeedBadges::")[0]
-    check("kjlink_gate: the guard's script checks ITEM_HM07 before FLAG_DITTO_JOHTO_GATE_OPEN is set",
-          0 < body.find("checkitem ITEM_HM07") < body.find("setflag FLAG_DITTO_JOHTO_GATE_OPEN"))
-    check("kjlink_gate: so a player without Waterfall (gate shut) reaches no Johto map past the gate",
-          maps(reach(("VictoryRoadGate", 17, 7), [a for a in A if a != "WATERFALL"], arrive=True)) == {"VictoryRoadGate"})
     # -- the numbers the doc quotes (docs/ditto/johto_scripting.md) --------------------------------------
     def count(start, abil, flags=(), arrive=False):
         return len(maps(reach(start, abil, flags, arrive)))
@@ -629,9 +627,9 @@ def self_check(w):
             s = run_johto(w, n, wf, start=("NewBarkTown", 12, 10), arrive=False)
             back = "MAP_ROUTE22" in kanto_exits(s)
             check(f"states: {'with' if wf else 'WITHOUT'} Waterfall at {n}, from New Bark Town Kanto is "
-                  f"{'reachable' if wf else 'not reachable'} on foot (only with the guard's flag forced; see kgat_johto_stuck)", back == wf)
-        check(f"states: {'with' if wf else 'WITHOUT'} Waterfall, {'no' if wf else 'some'} tile reached from the League gate is stuck",
-              bool(stuck_states(w, run_johto(w, "arrival", wf))) != wf)
+                  f"{'reachable' if wf else 'not reachable'} on foot (see kopt_falls_dead_end)", back == wf)
+        check(f"states: {'with' if wf else 'WITHOUT'} Waterfall, no tile reached from the League gate is stuck",
+              not stuck_states(w, run_johto(w, "arrival", wf)))
     # -- the Fast Ship (kship_*) --------------------------------------------------------------------------
     ship_maps = {m.name for m in w.maps.values() if m.name.startswith("FastShip")}
     early = [run_johto(w, n) for n in NAMES if n != "hoenn_league"]

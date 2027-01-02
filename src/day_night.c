@@ -228,6 +228,14 @@ void DayNight_TintBgPalettes(u16 offset, u16 numColors)
         TintLoadedColors(offset, numColors);
 }
 
+// For a scene drawn outside the field (the SEAGALLOP at sea): tints colours just loaded, for the time of
+// day the map it was entered from shows.
+void DayNight_TintSceneColors(u16 offset, u16 numColors)
+{
+    if (GetPeriod() != TIME_OF_DAY_DAY)
+        TintLoadedColors(offset, numColors);
+}
+
 void DayNight_OnPrimaryTilesetPaletteLoaded(const struct MapLayout *mapLayout)
 {
     sPrimaryLoadedTileset = mapLayout->primaryTileset;

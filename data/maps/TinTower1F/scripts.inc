@@ -61,7 +61,7 @@ TinTower1F_EventScript_FaceSuicune::
 
 TinTower1F_OnLoad::
 	goto_if_set FLAG_JOHTO_STORY_GOT_RAINBOW_WING, TinTower1F_EventScript_OnLoadDone
-	setmetatile 10, 2, 1, FALSE  @ plain floor over the stairs
+	setmetatile 10, 2, METATILE_Johto_TinTower_FLOOR, FALSE  @ plain floor over the stairs
 TinTower1F_EventScript_OnLoadDone::
 	end
 
@@ -78,6 +78,7 @@ TinTower1F_EventScript_Suicune::
 	waitmovement 0
 	delay 15
 	applymovement LOCALID_PLAYER, TinTower1F_Movement_PlayerBacksUp
+	waitmovement 0
 	applymovement LOCALID_TIN_TOWER_1F_SUICUNE, TinTower1F_Movement_SuicuneApproaches
 	waitmovement 0
 	playmoncry SPECIES_SUICUNE, CRY_MODE_ENCOUNTER
@@ -110,16 +111,19 @@ TinTower1F_EventScript_Suicune::
 	addobject LOCALID_TIN_TOWER_1F_SAGE1
 	applymovement LOCALID_TIN_TOWER_1F_SAGE1, TinTower1F_Movement_Sage1Enters
 	waitmovement 0
+	setobjectxyperm LOCALID_TIN_TOWER_1F_SAGE1, 7, 13  @ Crystal's moveobject: they stay here
 	playse SE_EXIT
 	setobjectxyperm LOCALID_TIN_TOWER_1F_SAGE2, 9, 15
 	addobject LOCALID_TIN_TOWER_1F_SAGE2
 	applymovement LOCALID_TIN_TOWER_1F_SAGE2, TinTower1F_Movement_Sage2Enters
 	waitmovement 0
+	setobjectxyperm LOCALID_TIN_TOWER_1F_SAGE2, 9, 13  @ Crystal's moveobject: they stay here
 	playse SE_EXIT
 	setobjectxyperm LOCALID_TIN_TOWER_1F_SAGE3, 9, 15
 	addobject LOCALID_TIN_TOWER_1F_SAGE3
 	applymovement LOCALID_TIN_TOWER_1F_SAGE3, TinTower1F_Movement_Sage3Enters
 	waitmovement 0
+	setobjectxyperm LOCALID_TIN_TOWER_1F_SAGE3, 11, 13  @ Crystal's moveobject: they stay here
 	turnobject LOCALID_PLAYER, DIR_EAST
 	msgbox TinTower1F_Text_EusineSuicune, MSGBOX_DEFAULT
 	msgbox TinTower1F_Text_DittoEusineOtherTwo, MSGBOX_DEFAULT
@@ -165,7 +169,7 @@ TinTower1F_Sage5Script::
 	special ShakeCamera
 	waitstate
 	playse SE_M_STRENGTH
-	setmetatile 10, 2, 3, FALSE  @ the stairs
+	setmetatile 10, 2, METATILE_Johto_TinTower_STAIRS, FALSE  @ the stairs
 	special DrawWholeMapView
 	delay 30
 TinTower1F_EventScript_Sage5Go::
@@ -384,7 +388,7 @@ TinTower1F_Sage2Text:
 TinTower1F_Sage3Text:
 	.string "The two TOWERS are said to have been\n"
 	.string "built to foster friendship and hope\l"
-	.string "between POKé MON and people.\p"
+	.string "between POKéMON and people.\p"
 	.string "That was 700 years ago, but the ideal\n"
 	.string "still remains important today.$"
 @ END ditto:import_crystal_events

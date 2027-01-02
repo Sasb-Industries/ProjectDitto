@@ -2,7 +2,19 @@
 #ifndef GUARD_CONSTANTS_DITTO_JOHTO_METATILES_H
 #define GUARD_CONSTANTS_DITTO_JOHTO_METATILES_H
 
+#define METATILE_Johto_BurnedTower_FLOOR 0x28A
+#define METATILE_Johto_BurnedTower_HOLE 0x29A
 #define METATILE_Johto_CaveBrown_FLOOR 0x287
 #define METATILE_Johto_CaveBrown_LADDER 0x2B2
+#define METATILE_Johto_GymDragon_BOULDER 0x28C
+#define METATILE_Johto_GymDragon_FLOOR 0x285
+#define METATILE_Johto_GymDragon_LAVA 0x284
+#define METATILE_Johto_GymDragon_LAVA_EDGE 0x282
+#define METATILE_Johto_TinTower_FLOOR 0x28B
+#define METATILE_Johto_TinTower_STAIRS 0x28E
+#define METATILE_Johto_TradShops_STAIRS 0x29C
+#define METATILE_Johto_TradShops_STAIRWELL 0x29B
+#define METATILE_Johto_TradShops_STAIR_SIDE 0x288
+#define METATILE_Johto_TradShops_TATAMI_RIGHT 0x28B
 
 #endif // GUARD_CONSTANTS_DITTO_JOHTO_METATILES_H

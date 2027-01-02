@@ -2,4 +2,4 @@
 set Lighthouse
 primary Building
 include modern_light
-rules tower look=light
+rules thickwall look=light

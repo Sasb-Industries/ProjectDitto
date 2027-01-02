@@ -53,6 +53,17 @@ FastShipLazySailor_Text_SailorStanlyAfterBattleText:
 	.string "Being a sailor, I have to do physical\n"
 	.string "labor. It's exhausting!$"
 
+@ Project Ditto: NEW LINE for Sasha's review (there are no radio shows to hear)
+FastShipCabins_NNW_NNE_NE_PokemaniacEthanSeenText:
+	.string "Do you know MARY? She's a big star in\n"
+	.string "GOLDENROD.$"
+
+@ Project Ditto: NEW LINE for Sasha's review (there are no radio shows to hear)
+FastShipCabins_NNW_NNE_NE_PokemaniacEthanAfterBattleText:
+	.string "MARY's the best!\p"
+	.string "I want to visit GOLDENROD's RADIO\n"
+	.string "TOWER and see her!$"
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for FastShipCabins_NNW_NNE_NE, translated by tools/ditto/import_crystal_events.py.
 
@@ -111,17 +122,8 @@ FastShipCabins_NNW_NNE_NE_CooltrainerfCarolBeatenText:
 FastShipCabins_NNW_NNE_NE_CooltrainerfCarolAfterBattleText:
 	.string "I'm going to beat you someday!$"
 
-FastShipCabins_NNW_NNE_NE_PokemaniacEthanSeenText:
-	.string "Do you know LILY? She's a hot DJ in\n"
-	.string "KANTO.$"
-
 FastShipCabins_NNW_NNE_NE_PokemaniacEthanBeatenText:
 	.string "Gyaaaah!$"
-
-FastShipCabins_NNW_NNE_NE_PokemaniacEthanAfterBattleText:
-	.string "LILY's nice, but MARY's the best!\p"
-	.string "I want to check out JOHTO's radio\n"
-	.string "programs!$"
 
 FastShipCabins_NNW_NNE_NE_HikerNolandSeenText:
 	.string "Are you alone? Then let's battle!$"

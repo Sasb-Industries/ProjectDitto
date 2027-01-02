@@ -2,6 +2,6 @@
 set Basement
 primary Building
 include modern_cellar
-rules tower look=cellar north=lift
+rules thickwall look=cellar north=lift
 # The floor left where the script takes a stack of crates away (GoldenrodDeptStoreB1F's OnLoad).
 extra FLOOR 001 = IslandHarbor:281

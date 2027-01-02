@@ -1,4 +1,4 @@
--- End-to-end playthrough, part 9: Blaine's badge to HM07. Bill's invitation on the way out of
+-- End-to-end playthrough, part 9: Blaine's badge to the quest's end. Bill's news, HM07 and invitation on the way out of
 -- Cinnabar's gym, Celio, Two and Three Island (bikers, Lostelle, Hypno), the delivery, the sail home
 -- and the flight back to Pallet. Loads state 8, saves state 9. All walking is real.
 test(function()
@@ -19,7 +19,7 @@ test(function()
     expect(at(C.MAP_ONE_ISLAND_POKEMON_CENTER_1F), "Bill took us to One Island's Center (" .. where() .. ")")
     expect(ksstSevii() == 4, "Celio met (" .. ksstSevii() .. ")")
     expect(ksstKey(C.ITEM_METEORITE) == 1 and ksstKey(C.ITEM_TRI_PASS) == 1, "Meteorite and Tri-Pass")
-    expect(hmcount(C.ITEM_HM07) == 0, "still no Waterfall")
+    expect(hmcount(C.ITEM_HM07) == 1, "BILL gave HM07 outside the gym")
 
     -- One Island -> Two Island -> the Game Corner
     ke2e2Sail("OneIsland_Harbor", 1, "TwoIsland_Harbor", "9_one_menu")
@@ -72,7 +72,7 @@ test(function()
     ke2eShot("9_07_home")
     expect(at(C.MAP_CINNABAR_ISLAND), "sailed home (" .. where() .. ")")
     expect(ksstSevii() == 10 and flag(C.FLAG_KANTO_STORY_SEVII_QUEST_DONE), "quest done (" .. ksstSevii() .. ")")
-    expect(hmcount(C.ITEM_HM07) == 1, "HM07 Waterfall")
+    expect(hmcount(C.ITEM_HM07) == 1 and keBagCount(C.ITEM_CHOICE_BAND) >= 1, "no second HM07; CELIO's CHOICE BAND")
     expect(flag(C.FLAG_BADGE_KANTO_7_GET) and not flag(C.FLAG_BADGE_KANTO_8_GET), "seven Kanto badges")
     expect(objat(20, 7) == nil and objat(21, 8) == nil, "Bill is gone")
 

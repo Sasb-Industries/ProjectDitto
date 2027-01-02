@@ -1,0 +1,21 @@
+# Made by make_gyms.py. Cerulean's Bike Shop, with Goldenrod's floor plan.
+set BikeShop
+primary Building
+include rooms
+include gyms
+alias f = BikeShop:29E
+alias desk = q(BikeShop:299,BikeShop:29A,BikeShop:299,BikeShop:29A)
+ok 0 2
+ok 0 3
+ok 0 5
+ok 0 6
+ok 6 6
+at 0 0
+BikeShop:2A0 BikeShop:2A1 bwall bwall bwall bwall BikeShop:290 bwall
+BikeShop:2A8 BikeShop:2A9 BikeShop:284 BikeShop:29E BikeShop:284 BikeShop:284 BikeShop:298 BikeShop:29D
+BikeShop:2A2 BikeShop:282 BikeShop:28C BikeShop:28B f f counter f
+BikeShop:2A2 BikeShop:282 f f f f counter f
+f f f f f f BikeShop:293 desk
+BikeShop:2A2 BikeShop:282 f f f f f f
+BikeShop:2A2 BikeShop:282 f f f f BikeShop:2A2 BikeShop:282
+f f f+matl/u f+matr/u f f BikeShop:28C BikeShop:28B

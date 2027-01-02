@@ -1,12 +1,13 @@
-@ Project Ditto: Crystal's Celebrity, once (TM47 is Steel Wing here too).
+@ Project Ditto: Crystal's Celebrity, once. A PP MAX, not her TM (STEEL WING is sold in GOLDENROD
+@ and lies free in KANTO's SAFARI ZONE).
 Route28SteelWingHouse_Celebrity::
 	lock
 	faceplayer
 	goto_if_set FLAG_JOHTO_LEFTOVER_GOT_STEEL_WING, Route28SteelWingHouse_CelebrityDone
 	msgbox Route28SteelWingHouse_Text_Celebrity1, MSGBOX_DEFAULT
-	checkitemspace ITEM_TM47
+	checkitemspace ITEM_PP_MAX
 	goto_if_eq VAR_RESULT, FALSE, Route28SteelWingHouse_CelebrityNoRoom
-	giveitem ITEM_TM47
+	giveitem ITEM_PP_MAX
 	setflag FLAG_JOHTO_LEFTOVER_GOT_STEEL_WING
 	release
 	end

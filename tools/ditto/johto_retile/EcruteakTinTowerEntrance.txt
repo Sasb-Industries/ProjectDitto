@@ -1,0 +1,4 @@
+# The way to Tin Tower.
+set TinTower
+primary Building
+rules tower

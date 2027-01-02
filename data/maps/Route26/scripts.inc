@@ -1,17 +1,13 @@
-@ Project Ditto: Route 26 (johto_scripting.md, area 1). The first arrival in Johto, over the League gate,
-@ makes the New Bark house the blackout respawn. Johto's Pokemon Centers replace it on entry.
+@ Project Ditto: Route 26 (johto_scripting.md, area 1). Arriving here marks JOHTO as visited for the
+@ region map. It does not move the blackout respawn: the player is still on the KANTO side of TOHJO FALLS
+@ (Route 27 does that, west of the falls).
 Route26_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, Route26_OnTransition
 	.byte 0
 
 Route26_OnTransition:
-	call_if_unset FLAG_JOHTO_A1_ARRIVED, Route26_EventScript_SetHomeRespawn
 	setflag FLAG_JOHTO_A1_ARRIVED
 	end
-
-Route26_EventScript_SetHomeRespawn::
-	setrespawn HEAL_LOCATION_JOHTO_PLAYERS_HOUSE
-	return
 
 @ Project Ditto: NEW LINE for Sasha's review (Crystal has her lose to SILVER before he has a POKéMON in this story)
 Route26_TrainerCooltrainerfBeth1::
@@ -156,6 +152,6 @@ Route26_FisherScottAfterBattleText:
 	.string "POKéMON if you give up.$"
 
 Route26_SignText:
-	.string "ROUTE 26 POKéMON LEAGUE RECEPTION\n"
-	.string "GATE$"
+	.string "ROUTE 26\n"
+	.string "POKéMON LEAGUE RECEPTION GATE$"
 @ END ditto:import_crystal_events

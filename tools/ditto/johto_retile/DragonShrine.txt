@@ -1,0 +1,19 @@
+# The Dragon Shrine, in the timber and teal of Lance's hall.
+set Shrine
+primary Building
+include rooms
+alias f = PokemonLeague:310
+alias s = PokemonLeague:311
+alias w0 = q(PokemonLeague:284,PokemonLeague:284,PokemonLeague:285,PokemonLeague:285)
+alias w1 = q(PokemonLeague:286,PokemonLeague:286,PokemonLeague:287,PokemonLeague:287)
+at 0 0
+w0 w1 PokemonLeague:240 PokemonLeague:240 w0 w1 PokemonLeague:240 PokemonLeague:240 w0 w1
+PokemonLeague:2FA PokemonLeague:370 PokemonLeague:249 PokemonLeague:249 s s PokemonLeague:249 PokemonLeague:249 PokemonLeague:371 PokemonLeague:2F9
+PokemonLeague:2FA PokemonLeague:378 f f f+art:shrine@2,0/u f+art:shrine@3,0/u f f PokemonLeague:379 PokemonLeague:2F9
+PokemonLeague:2FA PokemonLeague:370 f f f+art:shrine@2,1/u f+art:shrine@3,1/u f f PokemonLeague:371 PokemonLeague:2F9
+PokemonLeague:2FA PokemonLeague:378 f f f f f f PokemonLeague:379 PokemonLeague:2F9
+PokemonLeague:2FA PokemonLeague:370 f f f f f f PokemonLeague:371 PokemonLeague:2F9
+PokemonLeague:2FA PokemonLeague:378 f+art:shrine@0,0/u f+art:shrine@1,0/u f f f+art:shrine@0,0/u f+art:shrine@1,0/u PokemonLeague:379 PokemonLeague:2F9
+PokemonLeague:2FA PokemonLeague:370 f+art:shrine@0,1/u f+art:shrine@1,1/u f f f+art:shrine@0,1/u f+art:shrine@1,1/u PokemonLeague:371 PokemonLeague:2F9
+PokemonLeague:2FA PokemonLeague:378 f f f f f f PokemonLeague:379 PokemonLeague:2F9
+f f f f f+matl/u f+matr/u f f f f

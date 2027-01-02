@@ -1,3 +1,9 @@
+@ Project Ditto: NEW LINE for Sasha's review (Crystal says ECRUTEAK, but the pharmacy is in CIANWOOD)
+OlivineHouseBeta_TeacherText:
+	.string "When my POKéMON got sick, the\n"
+	.string "PHARMACIST in CIANWOOD made some\l"
+	.string "medicine for me.$"
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for OlivineHouseBeta, translated by tools/ditto/import_crystal_events.py.
 
@@ -21,11 +27,6 @@ OlivineHouseBeta_Bookshelf1::
 
 OlivineHouseBeta_Bookshelf2::
 	goto DittoJohto_EventScript_MagazineBookshelf
-
-OlivineHouseBeta_TeacherText:
-	.string "When my POKéMON got sick, the\n"
-	.string "PHARMACIST in ECRUTEAK made some\l"
-	.string "medicine for me.$"
 
 OlivineHouseBeta_RhydonText:
 	.string "RHYDON: Gugooh!$"

@@ -57,6 +57,10 @@ TICKET_MAPS = {**{m: "MysticTicket" for m in EMERALD_NAVEL_ROCK}, "MAP_BIRTH_ISL
 # HAND: ways C code moves the player that no map or script records.
 C_WARPS = {"MAP_ROUTE105": ["MAP_UNDERWATER_MARINE_CAVE"],  # abnormal weather (src/field_specials.c)
            "MAP_ROUTE114": ["MAP_METEOR_SUMMIT"]}  # Rock Climb (Task_RockClimb, src/ditto_field_moves.c)
+# The Sevii ferry warps from C: a script with this special reaches its harbors (not Birth Island's,
+# which no sailor offers).
+FERRY_SPECIAL = "special DittoSeagallopScene"
+FERRY_MAPS = [m for stop, m in re.findall(r"\[SEA_(\w+)\]\s*=\s*\{(MAP_\w+)", read("src/ditto_seagallop.c")) if stop != "BIRTH"]
 # HAND: exclusive one-of-several choices. Each option is one (map folder, species) or item.
 # The Hoenn, Kanto and Johto starter options are read from the data below.
 ITEM_CHOICES = {"Mt. Moon fossil": ["ITEM_DOME_FOSSIL", "ITEM_HELIX_FOSSIL"]}
@@ -201,6 +205,8 @@ class Maps:
             labels[mid] = self.scripts.closure(self.roots(mid))
             for l in labels[mid]:
                 for line in self.scripts.blocks[l]:
+                    if line == FERRY_SPECIAL:
+                        todo += FERRY_MAPS
                     m = re.match(r"(?:warp\w*|setwarp|setdynamicwarp|setescapewarp|setholewarp|setdivewarp)\s+(.*)", line)
                     if m:
                         todo += re.findall(r"MAP_\w+", m.group(1))

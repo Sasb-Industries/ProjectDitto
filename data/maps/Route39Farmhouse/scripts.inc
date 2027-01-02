@@ -65,12 +65,16 @@ Route39Farmhouse_PokefanF_SnoreFarmer::
 
 Route39Farmhouse_GiveSnore:
 	msgbox Route39Farmhouse_Text_HealedMiltank, MSGBOX_DEFAULT
-	checkitemspace ITEM_TM44
+	checkitemspace ITEM_LEFTOVERS
 	goto_if_eq VAR_RESULT, FALSE, Route39Farmhouse_NoRoomForSnore
-	giveitem ITEM_TM44
+	giveitem ITEM_LEFTOVERS
 	setflag FLAG_JOHTO_STORY_GOT_SNORE_SUBSTITUTE
-Route39Farmhouse_GotSnore:
 	msgbox Route39Farmhouse_Text_SnoreSpeech, MSGBOX_DEFAULT
+	release
+	end
+
+Route39Farmhouse_GotSnore:
+	msgbox Route39Farmhouse_Text_AfterGift, MSGBOX_DEFAULT
 	release
 	end
 
@@ -79,12 +83,18 @@ Route39Farmhouse_NoRoomForSnore:
 	release
 	end
 
-@ Project Ditto: NEW LINE for Sasha's review (replaces Crystal's SNORE speech; the reward is TM44 REST)
+@ Project Ditto: NEW LINE for Sasha's review (replaces Crystal's SNORE speech; the reward is
+@ LEFTOVERS: the TM REST it was before is free in HOENN and on the S.S. ANNE)
 Route39Farmhouse_Text_SnoreSpeech:
-	.string "That there's REST.\p"
-	.string "The POKéMON sleeps and gets all its\n"
-	.string "health back.\p"
-	.string "Best think how you ought to use it, hon.$"
+	.string "That there's LEFTOVERS, from my own\n"
+	.string "kitchen.\p"
+	.string "A POKéMON that holds it nibbles its\n"
+	.string "health back, bit by bit.$"
+
+@ Project Ditto: NEW LINE for Sasha's review
+Route39Farmhouse_Text_AfterGift:
+	.string "Our MILTANK's givin' milk like a champ\n"
+	.string "now, thanks to you, hon.$"
 
 Route39Farmhouse_Text_SickCow:
 	.string "My MILTANK ain't givin' me milk n'more.\p"

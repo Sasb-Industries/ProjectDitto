@@ -37,7 +37,7 @@ OlivineLighthouse3F_SailorTerrellAfterBattleText:
 	.string "changed without me noticing.$"
 
 OlivineLighthouse3F_GentlemanPrestonSeenText:
-	.string "I travel the world to train my POKé MON.\n"
+	.string "I travel the world to train my POKéMON.\n"
 	.string "I wish to battle with you.$"
 
 OlivineLighthouse3F_GentlemanPrestonBeatenText:

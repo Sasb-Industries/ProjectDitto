@@ -1,0 +1,6 @@
+# Tin Tower 1F. The stairs at (10,2) are floor until the WING is given (scripts.inc).
+set TinTower
+primary Building
+rules tower
+extra FLOOR 001 = art:tower_tin@0,0
+extra STAIRS 003 = art:tower_tin@1,0

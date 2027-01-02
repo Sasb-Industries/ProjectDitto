@@ -48,7 +48,7 @@ RadioTower4F_Text_RadioTower4FDJMaryText_ClearedRockets:
 
 RadioTower4F_Text_RadioTower4FDJMaryText_GivePinkBow:
 	.string "MARY: It's just right for POKéMON that\n"
-	.string "know normaltype moves.$"
+	.string "know normal-type moves.$"
 
 RadioTower4F_Text_RadioTower4FDJMaryText_After:
 	.string "MARY: Please tune into me on PROF.\p"

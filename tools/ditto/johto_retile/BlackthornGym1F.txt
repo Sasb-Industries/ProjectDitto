@@ -1,0 +1,31 @@
+# Made by make_gyms.py from Crystal's plan. Lance's teal hall, over lava.
+set GymDragon
+primary Building
+include rooms
+include gyms
+alias f = PokemonLeague:310
+alias w0 = q(PokemonLeague:284,PokemonLeague:284,PokemonLeague:285,PokemonLeague:285)
+alias w1 = q(PokemonLeague:286,PokemonLeague:286,PokemonLeague:287,PokemonLeague:287)
+extra FLOOR 007 = PokemonLeague:310
+extra LAVA 02E = lava
+extra LAVA_EDGE 014 = lavatop
+extra BOULDER 036 = sunk
+at 0 0
+w0 w1 w0 w1 w0 w1 w0 w1 w0 w1
+lavatop lavatop lavatop lavatop lavatop+horn/u lavatop lavatop+horn/u lavatop lavatop lavatop
+lava lava lava f f+horn_/u f f+horn_/u f lava f
+lava lava lava f f f f f lava f
+lava lava lava f f f f f lava f
+lava lava lava lavatop lavatop lavatop lavatop lavatop lava f
+f f f f lava lava f f lava f
+f f+steps/u f f lava lava f f lava f
+f f f f lava f f f lava f
+f f lavatop lavatop lava f f f+steps/u lava lavatop
+f f lava lava lava f f f lava lava
+f f lava lava lava lavatop lavatop lavatop lava lava
+f f lava lava f f f f f f
+f f lava lava f f f f f f
+f f f f+statue/u f f f+statue/u f f f
+f f f f+statue_/u f f f+statue_/u f f f
+f f f f f f f f f f
+f f f f f+matl/u f+matr/u f f f f

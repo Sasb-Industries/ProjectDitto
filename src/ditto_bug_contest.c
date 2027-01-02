@@ -644,8 +644,8 @@ void DittoBugContestPrize(void)
     {
     case 1: item = ITEM_SUN_STONE; break;
     case 2: item = ITEM_EVERSTONE; break;
-    case 3: item = ITEM_SITRUS_BERRY; break;
-    default: item = ITEM_ORAN_BERRY; break;
+    case 3: item = ITEM_LUM_BERRY; break;
+    default: item = ITEM_SITRUS_BERRY; break;
     }
     CopyItemName(item, gStringVar2);
     gSpecialVar_Result = item;

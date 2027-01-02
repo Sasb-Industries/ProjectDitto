@@ -92,7 +92,7 @@
       "flag": "0"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_ZIGZAGOON_1",
+      "graphics_id": "OBJ_EVENT_GFX_JOHTO_RATTATA",
       "x": 5,
       "y": 24,
       "elevation": 3,
@@ -106,7 +106,7 @@
       "local_id": "LOCALID_ROUTE30_MIKEY_RATTATA"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_ZIGZAGOON_1",
+      "graphics_id": "OBJ_EVENT_GFX_JOHTO_RATTATA",
       "x": 5,
       "y": 25,
       "elevation": 3,

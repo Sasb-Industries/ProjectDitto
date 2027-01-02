@@ -1,0 +1,4 @@
+# Tin Tower 2F.
+set TinTower
+primary Building
+rules tower

@@ -34,6 +34,13 @@ OlivinePokecenter1F_Text_Happy3:
 	.string "Wow! You and your POKéMON are really\n"
 	.string "close!$"
 
+@ Project Ditto: NEW LINE for Sasha's review
+OlivinePokecenter1F_FisherText:
+	.string "The SAILOR in the OLIVINE CAFE next\n"
+	.string "door is really generous.\p"
+	.string "He gave my POKéMON a BLACK BELT.\p"
+	.string "Its punches are something else now.$"
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for OlivinePokecenter1F, translated by tools/ditto/import_crystal_events.py.
 
@@ -60,12 +67,6 @@ OlivinePokecenter1F_FisherScript::
 OlivinePokecenter1F_TeacherScript::
 	msgbox OlivinePokecenter1F_TeacherText, MSGBOX_NPC
 	end
-
-OlivinePokecenter1F_FisherText:
-	.string "The SAILOR in the OLIVINE CAFE next\n"
-	.string "door is really generous.\p"
-	.string "He taught my POKéMON STRENGTH.\p"
-	.string "Now it can move big boulders.$"
 
 OlivinePokecenter1F_TeacherText:
 	.string "There's a person in CIANWOOD CITY\n"

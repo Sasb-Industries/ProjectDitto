@@ -22,12 +22,10 @@ OlivineCafe_SailorNoRoom::
 
 @ Project Ditto: NEW LINE for Sasha's review (Crystal's line offers HM Strength)
 OlivineCafe_Text_StrengthSailor:
-	.string "Hah! Your POKéMON sure look like\n"
-	.string "lightweights!\p"
-	.string "They don't have the power to move\n"
-	.string "boulders aside.\p"
-	.string "Here, take this. It's no STRENGTH, but\n"
-	.string "it'll toughen you up!$"
+	.string "Hah! Your POKéMON look tough. Want\n"
+	.string "to know the secret of my buff bod?\p"
+	.string "It's all in the belt!\n"
+	.string "Here, take this.$"
 
 OlivineCafe_Text_SailorGotStrength:
 	.string "On the sea, the only thing you can\n"

@@ -32,12 +32,13 @@ WiseTriosRoom_CannotEnterTinTower::
 	waitmovement 0
 	applymovement LOCALID_WISE_TRIOS_ROOM_SAGE3, Common_Movement_ExclamationMark
 	waitmovement 0
+	applymovement LOCALID_WISE_TRIOS_ROOM_SAGE3, WiseTriosRoom_Movement_SageFollows
 	applymovement LOCALID_PLAYER, WiseTriosRoom_Movement_SageBlocksPlayer
 	waitmovement 0
 	applymovement LOCALID_PLAYER, Common_Movement_FaceRight
 	waitmovement 0
 	msgbox WiseTriosRoom_Text_BlocksExit, MSGBOX_DEFAULT
-	applymovement LOCALID_WISE_TRIOS_ROOM_SAGE3, Common_Movement_FaceLeft
+	applymovement LOCALID_WISE_TRIOS_ROOM_SAGE3, WiseTriosRoom_Movement_SageReturns
 	waitmovement 0
 	releaseall
 WiseTriosRoom_CannotEnterTinTowerEnd:
@@ -46,22 +47,34 @@ WiseTriosRoom_CannotEnterTinTowerEnd:
 	end
 
 WiseTriosRoom_TrainerSageKoji::
-	trainerbattle_single TRAINER_JOHTO_SAGE_KOJI, WiseTriosRoom_SageKojiSeenText, WiseTriosRoom_SageKojiBeatenText
+	trainerbattle_single TRAINER_JOHTO_SAGE_KOJI, WiseTriosRoom_SageKojiSeenText, WiseTriosRoom_SageKojiBeatenText, WiseTriosRoom_KojiBeaten
 	goto_if_set FLAG_JOHTO_STORY_KOJI_ALLOWS_PASSAGE, WiseTriosRoom_KojiAllowsPassage
+WiseTriosRoom_KojiBeaten::
 	lockall
 	delay 10
 	applymovement LOCALID_WISE_TRIOS_ROOM_KOJI, Common_Movement_ExclamationMark
 	waitmovement 0
 	msgbox WiseTriosRoom_SageKojiAfterBattleQuestionText, MSGBOX_DEFAULT
 	msgbox WiseTriosRoom_Text_KojiSpeech, MSGBOX_DEFAULT
-	applymovement LOCALID_WISE_TRIOS_ROOM_KOJI, WiseTriosRoom_Movement_KojiAllowsPassage
-	waitmovement 0
-	applymovement LOCALID_WISE_TRIOS_ROOM_KOJI, Common_Movement_FaceUp
-	waitmovement 0
+	getplayerxy VAR_0x8004, VAR_0x8005
+	call_if_eq VAR_0x8004, 7, WiseTriosRoom_KojiStepsDown
+	call_if_ne VAR_0x8004, 7, WiseTriosRoom_KojiStepsAside
 	setflag FLAG_JOHTO_STORY_KOJI_ALLOWS_PASSAGE
 	setvar VAR_JOHTO_WISE_TRIO_SCENE, 1
 	releaseall
 	end
+
+WiseTriosRoom_KojiStepsAside:
+	applymovement LOCALID_WISE_TRIOS_ROOM_KOJI, WiseTriosRoom_Movement_KojiAllowsPassage
+	waitmovement 0
+	applymovement LOCALID_WISE_TRIOS_ROOM_KOJI, Common_Movement_FaceUp
+	waitmovement 0
+	return
+
+WiseTriosRoom_KojiStepsDown:
+	applymovement LOCALID_WISE_TRIOS_ROOM_KOJI, WiseTriosRoom_Movement_KojiStepsDown
+	waitmovement 0
+	return
 
 WiseTriosRoom_KojiAllowsPassage:
 	msgbox WiseTriosRoom_Text_KojiFinal, MSGBOX_AUTOCLOSE
@@ -72,6 +85,25 @@ WiseTriosRoom_Movement_SageBlocksPlayer:
 	walk_left
 	walk_left
 	unlock_facing_direction
+	step_end
+
+@ a frame behind the player, into the tile the player has just left
+WiseTriosRoom_Movement_SageFollows:
+	delay_1
+	walk_up
+	walk_left
+	step_end
+
+WiseTriosRoom_Movement_SageReturns:
+	walk_right
+	walk_down
+	walk_in_place_faster_left
+	step_end
+
+@ KOJI steps aside by the right; with the player standing there, only down
+WiseTriosRoom_Movement_KojiStepsDown:
+	walk_down
+	walk_in_place_faster_up
 	step_end
 
 WiseTriosRoom_Movement_KojiAllowsPassage:
@@ -194,7 +226,7 @@ WiseTriosRoom_SageMasaAfterBattleText:
 	.string "where POKéMON were said to rest.\p"
 	.string "The view from the tops of the TOWERS\n"
 	.string "must have been magnificent.\p"
-	.string "At the time, an immense, silver- colored\n"
+	.string "At the time, an immense, silver-colored\n"
 	.string "POKéMON was said to make its roost atop\l"
 	.string "the BRASS TOWER.\p"
 	.string "However…\p"

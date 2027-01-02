@@ -6,7 +6,7 @@ Re-run it after any change to Kanto maps, objects, roadblock scripts or the fiel
 
 ## Story states
 
-Cumulative; each adds to the one before. After `blaine` (which no longer gives Waterfall) come `sevii_trip` (Tri-Pass), `sevii_quest` (HM07 Waterfall, bikers gone), `johto` (eight Johto badges, Whirlpool, Rock Climb), `viridian` (Earth Badge), `indigo` (league beaten; Dig), `ruby` (CELIO's errand: the Ruby Path, Mt. Ember's Rockets gone, Islands 4-7), `sevii_late` (Lorelei helped, Articuno met) and `cerulean_cave`. Two states were added when areas 6 and 7 landed: `card_key` (after `koga`: the CARD KEY is in the bag) and `secret_key` (after `sabrina`: the SECRET KEY is in the bag). `hideout_tea` now also holds the LIFT KEY and the Game Corner poster flag, and `tower_flute` the rescue of Mr. Fuji. "arrival" is five Hoenn badges, Cut, Surf and Rock Smash, no Kanto badges. After that the Kanto badges come in FireRed's order. Abilities need both the HM and its badge (`include/constants/ditto_field_moves.h`). `tools/ditto/check_kanto_gates.py --list` prints the full definitions.
+Cumulative; each adds to the one before. `blaine` brings the Volcano Badge and HM07 Waterfall (BILL hands it over outside Cinnabar Gym, 2027-01-02). After it come `sevii_trip` (Tri-Pass) and `sevii_quest` (bikers gone), both optional, `johto` (eight Johto badges, Whirlpool, Rock Climb), `viridian` (Earth Badge), `indigo` (league beaten; Dig), `ruby` (CELIO's errand: the Ruby Path, Mt. Ember's Rockets gone, Islands 4-7), `sevii_late` (Lorelei helped, Articuno met) and `cerulean_cave`. Two states were added when areas 6 and 7 landed: `card_key` (after `koga`: the CARD KEY is in the bag) and `secret_key` (after `sabrina`: the SECRET KEY is in the bag). `hideout_tea` now also holds the LIFT KEY and the Game Corner poster flag, and `tower_flute` the rescue of Mr. Fuji. "arrival" is five Hoenn badges, Cut, Surf and Rock Smash, no Kanto badges. After that the Kanto badges come in FireRed's order. Abilities need both the HM and its badge (`include/constants/ditto_field_moves.h`). `tools/ditto/check_kanto_gates.py --list` prints the full definitions.
 
 Each state is run twice: with this game's HMs (Cut, Surf, Rock Smash held on arrival) and with FireRed's HM schedule (Cut from Surge, Surf and Strength from Koga, Rock Smash and Waterfall from Blaine, Flash from Brock, Fly from the Flute). The difference is what the early HMs skip.
 
@@ -18,12 +18,12 @@ Each state is run twice: with this game's HMs (Cut, Surf, Rock Smash held on arr
 | brock | 43 | 35 | 8 |
 | mt_moon | 56 | 48 | 8 |
 | misty_bill | 108 | 100 | 8 |
-| surge | 166 | 158 | 8 |
-| erika | 166 | 158 | 8 |
-| hideout_tea | 166 | 158 | 8 |
-| tower_flute | 167 | 159 | 8 |
-| saffron_open | 186 | 178 | 8 |
-| snorlax | 217 | 210 | 7 |
+| surge | 167 | 158 | 9 |
+| erika | 167 | 158 | 9 |
+| hideout_tea | 167 | 158 | 9 |
+| tower_flute | 168 | 159 | 9 |
+| saffron_open | 187 | 178 | 9 |
+| snorlax | 218 | 210 | 8 |
 | koga | 218 | 218 | 0 |
 | card_key | 218 | 218 | 0 |
 | silph | 241 | 241 | 0 |
@@ -34,9 +34,10 @@ Each state is run twice: with this game's HMs (Cut, Surf, Rock Smash held on arr
 | sevii_quest | 277 | 277 | 0 |
 | johto | 278 | 278 | 0 |
 | viridian | 285 | 285 | 0 |
-| indigo | 366 | 366 | 0 |
-| sevii_late | 373 | 373 | 0 |
-| cerulean_cave | 376 | 376 | 0 |
+| indigo | 306 | 306 | 0 |
+| ruby | 396 | 396 | 0 |
+| sevii_late | 403 | 403 | 0 |
+| cerulean_cave | 406 | 406 | 0 |
 
 ### Gates
 | Gate | Opens at | First reached (FireRed HMs) | First reached (this game) | Verdict |
@@ -73,7 +74,7 @@ Each state is run twice: with this game's HMs (Cut, Surf, Rock Smash held on arr
 | indigo_league_guard | viridian | PokemonLeague_LoreleisRoom viridian | PokemonLeague_LoreleisRoom viridian | holds |
 | cerulean_cave_guard | cerulean_cave | CeruleanCave_1F cerulean_cave | CeruleanCave_1F cerulean_cave | holds |
 | three_island_bikers | sevii_quest | ThreeIsland_BondBridge sevii_quest<br>ThreeIsland_BerryForest sevii_quest | ThreeIsland_BondBridge sevii_quest<br>ThreeIsland_BerryForest sevii_quest | holds |
-| seagallop_islands_4567 | indigo | FourIsland indigo<br>FiveIsland indigo<br>SixIsland indigo<br>SevenIsland indigo | FourIsland indigo<br>FiveIsland indigo<br>SixIsland indigo<br>SevenIsland indigo | holds |
+| seagallop_islands_4567 | ruby | FourIsland ruby<br>FiveIsland ruby<br>SixIsland ruby<br>SevenIsland ruby | FourIsland ruby<br>FiveIsland ruby<br>SixIsland ruby<br>SevenIsland ruby | holds |
 | silph_card_doors | saffron_open | SilphCo_11F saffron_open<br>SilphCo_10F saffron_open | SilphCo_11F saffron_open<br>SilphCo_10F saffron_open | holds |
 | hideout_b1f_barrier | hideout_tea |  |  | holds |
 | hideout_b4f_barrier | hideout_tea |  |  | holds |
@@ -91,6 +92,7 @@ Each state is run twice: with this game's HMs (Cut, Surf, Rock Smash held on arr
 | vr_2f_b_barrier | never |  |  | holds |
 | vr_3f_barrier | never |  |  | holds |
 | sevii_dotted_hole | sevii_late | SixIsland_DottedHole_1F sevii_late<br>SixIsland_DottedHole_SapphireRoom sevii_late | SixIsland_DottedHole_1F sevii_late<br>SixIsland_DottedHole_SapphireRoom sevii_late | holds |
+| ruby_path | ruby | MtEmber_RubyPath_1F ruby | MtEmber_RubyPath_1F ruby | holds |
 | sevii_warehouse | sevii_late | FiveIsland_RocketWarehouse sevii_late | FiveIsland_RocketWarehouse sevii_late | holds |
 
 "Opens at" for a gate is the state FireRed's order intends. A gate "holds" when the map behind it is first reached at that state (or later) in this game's run; a BYPASS is an earlier state.
@@ -262,4 +264,5 @@ Not modelled on Sevii: Icefall Cave's cracking ice, the Rocket Warehouse's arrow
 
 The Johto checker now has a table of the scripted gates and ten story states. Every Johto gate it names opens at its story state; no bypass among them and no trapped set when a Pokémon Center counts as safe.
 
-**Softlock, confirmed in game (`kgat_johto_stuck`): no way back to Kanto without Waterfall.** The League gate lets a player with seven Kanto badges into Johto with or without HM07 (the Sevii 1-3 reward). Surf alone crosses Crystal's ledge on Route 27 (31,8 → 29,8, or the row above it, (31..35,8) → (31..35,10)) to New Bark Town. From beyond it there is no walking way back: the ledge does not climb, both of Tohjo Falls' waterfalls need HM07, Johto has no other source of it, Fly stays in the region, the ship and the railway are not built or wait for Indigo, and a blackout or Teleport returns to a Johto heal location (Route 26 sets the home respawn). From the League gate 2,404 of 3,684 states (20 maps) are stuck at the start of Johto, and 32,550 (197 maps) once Johto is open. Choices for Sasha: require the quest's flag or HM07 at the Johto guard, hand out a second HM07 in Johto, or wall the ledge until HM07.
+**TOHJO FALLS is the gate (2027-01-02).** Nobody stands in the League gate's way any more: its guard is gone, and Crystal's one-way ledge on Route 27, which let Surf alone cross from Kanto to New Bark Town, is solid cliff (`tools/ditto/map_overrides.py`). Without Waterfall the falls are a dead end from both sides (with Whirlpool, Rock Climb and Dig too), the side reached from the League gate is 7 maps from which Kanto is always walkable, and no state is stuck or trapped. The Johto checker's self-check (`kopt_falls` lines) and the walks `kopt_falls_dead_end`, `kjlink_tohjo` and `kjlink_waterfall_badge` prove it. The blackout respawn moves to New Bark's house only on Route 27 west of the falls. The old softlock this section recorded, and its test `kgat_johto_stuck`, are gone with the ledge.
+

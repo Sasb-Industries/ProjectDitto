@@ -12,24 +12,24 @@ BlackthornGym1F_OnLoad:
 	end
 
 BlackthornGym1F_Fill1::
-	setmetatile 8, 2, 46, TRUE
-	setmetatile 9, 2, 7, FALSE
-	setmetatile 8, 3, 54, FALSE
-	setmetatile 9, 3, 7, FALSE
+	setmetatile 8, 2, METATILE_Johto_GymDragon_LAVA, TRUE
+	setmetatile 9, 2, METATILE_Johto_GymDragon_FLOOR, FALSE
+	setmetatile 8, 3, METATILE_Johto_GymDragon_BOULDER, FALSE
+	setmetatile 9, 3, METATILE_Johto_GymDragon_FLOOR, FALSE
 	return
 
 BlackthornGym1F_Fill2::
-	setmetatile 2, 4, 22, TRUE
-	setmetatile 3, 4, 7, FALSE
-	setmetatile 2, 5, 54, FALSE
-	setmetatile 3, 5, 20, TRUE
+	setmetatile 2, 4, METATILE_Johto_GymDragon_LAVA, TRUE
+	setmetatile 3, 4, METATILE_Johto_GymDragon_FLOOR, FALSE
+	setmetatile 2, 5, METATILE_Johto_GymDragon_BOULDER, FALSE
+	setmetatile 3, 5, METATILE_Johto_GymDragon_LAVA_EDGE, TRUE
 	return
 
 BlackthornGym1F_Fill3::
-	setmetatile 8, 6, 46, TRUE
-	setmetatile 9, 6, 7, FALSE
-	setmetatile 8, 7, 54, FALSE
-	setmetatile 9, 7, 7, FALSE
+	setmetatile 8, 6, METATILE_Johto_GymDragon_LAVA, TRUE
+	setmetatile 9, 6, METATILE_Johto_GymDragon_FLOOR, FALSE
+	setmetatile 8, 7, METATILE_Johto_GymDragon_BOULDER, FALSE
+	setmetatile 9, 7, METATILE_Johto_GymDragon_FLOOR, FALSE
 	return
 
 BlackthornGym1F_EventScript_Clair::
@@ -104,9 +104,12 @@ BlackthornGym1F_StatueWon::
 	releaseall
 	end
 
+@ Project Ditto: NEW LINE for Sasha's review (her third page)
 BlackthornGym1F_Text_ClairIntro:
 	.string "I am CLAIR.\p"
 	.string "The world's best dragon master.\p"
+	.string "So you're the one who routed TEAM\n"
+	.string "ROCKET. Do you think that impresses me?\p"
 	.string "I can hold my own against even the\n"
 	.string "POKéMON LEAGUE's ELITE FOUR.\p"
 	.string "Do you still want to take me on?\p"
@@ -156,9 +159,8 @@ BlackthornGym1F_Text_League:
 	.string "What's the matter?\p"
 	.string "Aren't you headed to the POKéMON\n"
 	.string "LEAGUE?\p"
-	.string "Don't you know where it is?\p"
-	.string "From here, go to NEW BARK TOWN, and SURF\n"
-	.string "east to KANTO.\p"
+	.string "You came from KANTO, so you know the\n"
+	.string "road: over TOHJO FALLS, and on east.\p"
 	.string "The route there is very tough.\p"
 	.string "The LEAGUE wants all eight of KANTO's\n"
 	.string "BADGES, too.\p"
@@ -170,15 +172,15 @@ BlackthornGym1F_Text_League:
 	.string "having lost to you!\p"
 	.string "Give it everything you've got.$"
 
+@ Project Ditto: NEW LINE for Sasha's review (from "You've beaten")
 BlackthornGym1F_Text_Guide:
 	.string "Yo! CHAMP in making!\p"
 	.string "It's been a long journey, but we are\n"
 	.string "almost done! Count on me!\p"
-	.string "CLAIR uses the mythical and sacred\n"
-	.string "dragon-type POKéMON.\p"
-	.string "You can't damage them very easily.\p"
-	.string "But you know, they're supposed to be\n"
-	.string "weak against ice-type moves.$"
+	.string "You've beaten DRAGON trainers before,\n"
+	.string "I bet.\p"
+	.string "But CLAIR raised hers in the DRAGON'S\n"
+	.string "DEN itself. They fight like it!$"
 
 BlackthornGym1F_Text_GuideWin:
 	.string "You were great to beat CLAIR!\p"
@@ -203,9 +205,8 @@ BlackthornGym1F_Text_LeagueAfterViridian:
 	.string "What's the matter?\p"
 	.string "Aren't you headed to the POKéMON\n"
 	.string "LEAGUE?\p"
-	.string "Don't you know where it is?\p"
-	.string "From here, go to NEW BARK TOWN, and SURF\n"
-	.string "east to KANTO.\p"
+	.string "You came from KANTO, so you know the\n"
+	.string "road: over TOHJO FALLS, and on east.\p"
 	.string "The route there is very tough.\p"
 	.string "The LEAGUE wants all eight of KANTO's\n"
 	.string "BADGES, too.\p"
@@ -215,6 +216,43 @@ BlackthornGym1F_Text_LeagueAfterViridian:
 	.string "having lost to you!\p"
 	.string "Give it everything you've got.$"
 
+BlackthornGym1F_TrainerCooltrainermPaul::
+	trainerbattle_single TRAINER_JOHTO_COOLTRAINERM_PAUL, BlackthornGym1F_CooltrainermPaulSeenText, BlackthornGym1F_CooltrainermPaulBeatenText
+	msgbox BlackthornGym1F_CooltrainermPaulAfterBattleText, MSGBOX_AUTOCLOSE
+	end
+
+@ Project Ditto: NEW LINE for Sasha's review
+BlackthornGym1F_CooltrainermPaulSeenText:
+	.string "You've seen dragons before?\p"
+	.string "Not dragons raised like ours!$"
+
+BlackthornGym1F_CooltrainermPaulBeatenText:
+	.string "My dragon POKéMON lost?$"
+
+BlackthornGym1F_CooltrainermPaulAfterBattleText:
+	.string "LANCE told you that he'd like to see you\n"
+	.string "again? Not a chance!$"
+
+BlackthornGym1F_TrainerCooltrainerfLola::
+	trainerbattle_single TRAINER_JOHTO_COOLTRAINERF_LOLA, BlackthornGym1F_CooltrainerfLolaSeenText, BlackthornGym1F_CooltrainerfLolaBeatenText
+	msgbox BlackthornGym1F_CooltrainerfLolaAfterBattleText, MSGBOX_AUTOCLOSE
+	end
+
+BlackthornGym1F_CooltrainerfLolaSeenText:
+	.string "Dragons are sacred POKéMON.\p"
+	.string "They are full of life energy.\p"
+	.string "If you're not serious, you won't be able\n"
+	.string "to beat them.$"
+
+BlackthornGym1F_CooltrainerfLolaBeatenText:
+	.string "Way to go!$"
+
+@ Project Ditto: NEW LINE for Sasha's review
+BlackthornGym1F_CooltrainerfLolaAfterBattleText:
+	.string "I train my DRATINI against my sister's\n"
+	.string "DRAGONAIR.\p"
+	.string "Only a dragon can teach a dragon.$"
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for BlackthornGym1F, translated by tools/ditto/import_crystal_events.py.
 @ Crystal map callback not ported: MAPCALLBACK_TILES, BlackthornGym1FBouldersCallback
@@ -222,16 +260,6 @@ BlackthornGym1F_Text_LeagueAfterViridian:
 BlackthornGym1F_TrainerCooltrainermMike::
 	trainerbattle_single TRAINER_JOHTO_COOLTRAINERM_MIKE, BlackthornGym1F_CooltrainermMikeSeenText, BlackthornGym1F_CooltrainermMikeBeatenText
 	msgbox BlackthornGym1F_CooltrainermMikeAfterBattleText, MSGBOX_AUTOCLOSE
-	end
-
-BlackthornGym1F_TrainerCooltrainermPaul::
-	trainerbattle_single TRAINER_JOHTO_COOLTRAINERM_PAUL, BlackthornGym1F_CooltrainermPaulSeenText, BlackthornGym1F_CooltrainermPaulBeatenText
-	msgbox BlackthornGym1F_CooltrainermPaulAfterBattleText, MSGBOX_AUTOCLOSE
-	end
-
-BlackthornGym1F_TrainerCooltrainerfLola::
-	trainerbattle_single TRAINER_JOHTO_COOLTRAINERF_LOLA, BlackthornGym1F_CooltrainerfLolaSeenText, BlackthornGym1F_CooltrainerfLolaBeatenText
-	msgbox BlackthornGym1F_CooltrainerfLolaAfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
 BlackthornGym1F_CooltrainermMikeSeenText:
@@ -244,28 +272,4 @@ BlackthornGym1F_CooltrainermMikeBeatenText:
 BlackthornGym1F_CooltrainermMikeAfterBattleText:
 	.string "I know my shortcomings now.\p"
 	.string "Thanks for showing me!$"
-
-BlackthornGym1F_CooltrainermPaulSeenText:
-	.string "Your first battle against dragons?\p"
-	.string "I'll show you how tough they are!$"
-
-BlackthornGym1F_CooltrainermPaulBeatenText:
-	.string "My dragon POKéMON lost?$"
-
-BlackthornGym1F_CooltrainermPaulAfterBattleText:
-	.string "LANCE told you that he'd like to see you\n"
-	.string "again? Not a chance!$"
-
-BlackthornGym1F_CooltrainerfLolaSeenText:
-	.string "Dragons are sacred POKéMON.\p"
-	.string "They are full of life energy.\p"
-	.string "If you're not serious, you won't be able\n"
-	.string "to beat them.$"
-
-BlackthornGym1F_CooltrainerfLolaBeatenText:
-	.string "Way to go!$"
-
-BlackthornGym1F_CooltrainerfLolaAfterBattleText:
-	.string "Dragons are weak against dragontype\n"
-	.string "moves.$"
 @ END ditto:import_crystal_events
