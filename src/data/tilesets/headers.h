@@ -2448,6 +2448,17 @@ const struct Tileset gTileset_JohtoPlayersRoom_Indoor =
 // END ditto:import_crystal
 
 // BEGIN ditto:retile_johto (generated, do not edit by hand)
+const struct Tileset gTileset_JohtoFrAdminOffice =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_JohtoFrAdminOffice,
+    .palettes = gTilesetPalettes_JohtoFrAdminOffice,
+    .metatiles = gMetatiles_JohtoFrAdminOffice,
+    .metatileAttributes = gMetatileAttributes_JohtoFrAdminOffice,
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_JohtoFrAzalea =
 {
     .isCompressed = TRUE,
@@ -2456,6 +2467,17 @@ const struct Tileset gTileset_JohtoFrAzalea =
     .palettes = gTilesetPalettes_JohtoFrAzalea,
     .metatiles = gMetatiles_JohtoFrAzalea,
     .metatileAttributes = gMetatileAttributes_JohtoFrAzalea,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_JohtoFrBasement =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_JohtoFrBasement,
+    .palettes = gTilesetPalettes_JohtoFrBasement,
+    .metatiles = gMetatiles_JohtoFrBasement,
+    .metatileAttributes = gMetatileAttributes_JohtoFrBasement,
     .callback = NULL,
 };
 
@@ -2591,6 +2613,17 @@ const struct Tileset gTileset_JohtoFrCianwood =
     .callback = NULL,
 };
 
+const struct Tileset gTileset_JohtoFrDeptStore =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_JohtoFrDeptStore,
+    .palettes = gTilesetPalettes_JohtoFrDeptStore,
+    .metatiles = gMetatiles_JohtoFrDeptStore,
+    .metatileAttributes = gMetatileAttributes_JohtoFrDeptStore,
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_JohtoFrEcruteak =
 {
     .isCompressed = TRUE,
@@ -2602,6 +2635,17 @@ const struct Tileset gTileset_JohtoFrEcruteak =
     .callback = NULL,
 };
 
+const struct Tileset gTileset_JohtoFrFastShip =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_JohtoFrFastShip,
+    .palettes = gTilesetPalettes_JohtoFrFastShip,
+    .metatiles = gMetatiles_JohtoFrFastShip,
+    .metatileAttributes = gMetatileAttributes_JohtoFrFastShip,
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_JohtoFrForest =
 {
     .isCompressed = TRUE,
@@ -2610,6 +2654,17 @@ const struct Tileset gTileset_JohtoFrForest =
     .palettes = gTilesetPalettes_JohtoFrForest,
     .metatiles = gMetatiles_JohtoFrForest,
     .metatileAttributes = gMetatileAttributes_JohtoFrForest,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_JohtoFrGameCorner =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_JohtoFrGameCorner,
+    .palettes = gTilesetPalettes_JohtoFrGameCorner,
+    .metatiles = gMetatiles_JohtoFrGameCorner,
+    .metatileAttributes = gMetatileAttributes_JohtoFrGameCorner,
     .callback = NULL,
 };
 
@@ -2734,6 +2789,17 @@ const struct Tileset gTileset_JohtoFrLab =
     .callback = NULL,
 };
 
+const struct Tileset gTileset_JohtoFrLighthouse =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_JohtoFrLighthouse,
+    .palettes = gTilesetPalettes_JohtoFrLighthouse,
+    .metatiles = gMetatiles_JohtoFrLighthouse,
+    .metatileAttributes = gMetatileAttributes_JohtoFrLighthouse,
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_JohtoFrMahogany =
 {
     .isCompressed = TRUE,
@@ -2786,6 +2852,28 @@ const struct Tileset gTileset_JohtoFrPark =
     .palettes = gTilesetPalettes_JohtoFrPark,
     .metatiles = gMetatiles_JohtoFrPark,
     .metatileAttributes = gMetatileAttributes_JohtoFrPark,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_JohtoFrPort =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_JohtoFrPort,
+    .palettes = gTilesetPalettes_JohtoFrPort,
+    .metatiles = gMetatiles_JohtoFrPort,
+    .metatileAttributes = gMetatileAttributes_JohtoFrPort,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_JohtoFrRadioTower =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_JohtoFrRadioTower,
+    .palettes = gTilesetPalettes_JohtoFrRadioTower,
+    .metatiles = gMetatiles_JohtoFrRadioTower,
+    .metatileAttributes = gMetatileAttributes_JohtoFrRadioTower,
     .callback = NULL,
 };
 
@@ -2844,6 +2932,17 @@ const struct Tileset gTileset_JohtoFrSproutTower =
     .callback = NULL,
 };
 
+const struct Tileset gTileset_JohtoFrStation =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_JohtoFrStation,
+    .palettes = gTilesetPalettes_JohtoFrStation,
+    .metatiles = gMetatiles_JohtoFrStation,
+    .metatileAttributes = gMetatileAttributes_JohtoFrStation,
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_JohtoFrTinTower =
 {
     .isCompressed = TRUE,
@@ -2863,6 +2962,17 @@ const struct Tileset gTileset_JohtoFrTowerHall =
     .palettes = gTilesetPalettes_JohtoFrTowerHall,
     .metatiles = gMetatiles_JohtoFrTowerHall,
     .metatileAttributes = gMetatileAttributes_JohtoFrTowerHall,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_JohtoFrTowerRooms =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_JohtoFrTowerRooms,
+    .palettes = gTilesetPalettes_JohtoFrTowerRooms,
+    .metatiles = gMetatiles_JohtoFrTowerRooms,
+    .metatileAttributes = gMetatileAttributes_JohtoFrTowerRooms,
     .callback = NULL,
 };
 

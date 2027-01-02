@@ -654,8 +654,14 @@ const u16 gMetatileAttributes_JohtoPlayersRoom_Indoor[] = INCBIN_U16("data/tiles
 // END ditto:import_crystal
 
 // BEGIN ditto:retile_johto (generated, do not edit by hand)
+const u16 gMetatiles_JohtoFrAdminOffice[] = INCBIN_U16("data/tilesets/secondary/johto_fr_admin_office/metatiles.bin");
+const u16 gMetatileAttributes_JohtoFrAdminOffice[] = INCBIN_U16("data/tilesets/secondary/johto_fr_admin_office/metatile_attributes.bin");
+
 const u16 gMetatiles_JohtoFrAzalea[] = INCBIN_U16("data/tilesets/secondary/johto_fr_azalea/metatiles.bin");
 const u16 gMetatileAttributes_JohtoFrAzalea[] = INCBIN_U16("data/tilesets/secondary/johto_fr_azalea/metatile_attributes.bin");
+
+const u16 gMetatiles_JohtoFrBasement[] = INCBIN_U16("data/tilesets/secondary/johto_fr_basement/metatiles.bin");
+const u16 gMetatileAttributes_JohtoFrBasement[] = INCBIN_U16("data/tilesets/secondary/johto_fr_basement/metatile_attributes.bin");
 
 const u16 gMetatiles_JohtoFrBattleTower[] = INCBIN_U16("data/tilesets/secondary/johto_fr_battle_tower/metatiles.bin");
 const u16 gMetatileAttributes_JohtoFrBattleTower[] = INCBIN_U16("data/tilesets/secondary/johto_fr_battle_tower/metatile_attributes.bin");
@@ -693,11 +699,20 @@ const u16 gMetatileAttributes_JohtoFrCenter[] = INCBIN_U16("data/tilesets/second
 const u16 gMetatiles_JohtoFrCianwood[] = INCBIN_U16("data/tilesets/secondary/johto_fr_cianwood/metatiles.bin");
 const u16 gMetatileAttributes_JohtoFrCianwood[] = INCBIN_U16("data/tilesets/secondary/johto_fr_cianwood/metatile_attributes.bin");
 
+const u16 gMetatiles_JohtoFrDeptStore[] = INCBIN_U16("data/tilesets/secondary/johto_fr_dept_store/metatiles.bin");
+const u16 gMetatileAttributes_JohtoFrDeptStore[] = INCBIN_U16("data/tilesets/secondary/johto_fr_dept_store/metatile_attributes.bin");
+
 const u16 gMetatiles_JohtoFrEcruteak[] = INCBIN_U16("data/tilesets/secondary/johto_fr_ecruteak/metatiles.bin");
 const u16 gMetatileAttributes_JohtoFrEcruteak[] = INCBIN_U16("data/tilesets/secondary/johto_fr_ecruteak/metatile_attributes.bin");
 
+const u16 gMetatiles_JohtoFrFastShip[] = INCBIN_U16("data/tilesets/secondary/johto_fr_fast_ship/metatiles.bin");
+const u16 gMetatileAttributes_JohtoFrFastShip[] = INCBIN_U16("data/tilesets/secondary/johto_fr_fast_ship/metatile_attributes.bin");
+
 const u16 gMetatiles_JohtoFrForest[] = INCBIN_U16("data/tilesets/secondary/johto_fr_forest/metatiles.bin");
 const u16 gMetatileAttributes_JohtoFrForest[] = INCBIN_U16("data/tilesets/secondary/johto_fr_forest/metatile_attributes.bin");
+
+const u16 gMetatiles_JohtoFrGameCorner[] = INCBIN_U16("data/tilesets/secondary/johto_fr_game_corner/metatiles.bin");
+const u16 gMetatileAttributes_JohtoFrGameCorner[] = INCBIN_U16("data/tilesets/secondary/johto_fr_game_corner/metatile_attributes.bin");
 
 const u16 gMetatiles_JohtoFrGate[] = INCBIN_U16("data/tilesets/secondary/johto_fr_gate/metatiles.bin");
 const u16 gMetatileAttributes_JohtoFrGate[] = INCBIN_U16("data/tilesets/secondary/johto_fr_gate/metatile_attributes.bin");
@@ -732,6 +747,9 @@ const u16 gMetatileAttributes_JohtoFrHouses[] = INCBIN_U16("data/tilesets/second
 const u16 gMetatiles_JohtoFrLab[] = INCBIN_U16("data/tilesets/secondary/johto_fr_lab/metatiles.bin");
 const u16 gMetatileAttributes_JohtoFrLab[] = INCBIN_U16("data/tilesets/secondary/johto_fr_lab/metatile_attributes.bin");
 
+const u16 gMetatiles_JohtoFrLighthouse[] = INCBIN_U16("data/tilesets/secondary/johto_fr_lighthouse/metatiles.bin");
+const u16 gMetatileAttributes_JohtoFrLighthouse[] = INCBIN_U16("data/tilesets/secondary/johto_fr_lighthouse/metatile_attributes.bin");
+
 const u16 gMetatiles_JohtoFrMahogany[] = INCBIN_U16("data/tilesets/secondary/johto_fr_mahogany/metatiles.bin");
 const u16 gMetatileAttributes_JohtoFrMahogany[] = INCBIN_U16("data/tilesets/secondary/johto_fr_mahogany/metatile_attributes.bin");
 
@@ -746,6 +764,12 @@ const u16 gMetatileAttributes_JohtoFrOlivine[] = INCBIN_U16("data/tilesets/secon
 
 const u16 gMetatiles_JohtoFrPark[] = INCBIN_U16("data/tilesets/secondary/johto_fr_park/metatiles.bin");
 const u16 gMetatileAttributes_JohtoFrPark[] = INCBIN_U16("data/tilesets/secondary/johto_fr_park/metatile_attributes.bin");
+
+const u16 gMetatiles_JohtoFrPort[] = INCBIN_U16("data/tilesets/secondary/johto_fr_port/metatiles.bin");
+const u16 gMetatileAttributes_JohtoFrPort[] = INCBIN_U16("data/tilesets/secondary/johto_fr_port/metatile_attributes.bin");
+
+const u16 gMetatiles_JohtoFrRadioTower[] = INCBIN_U16("data/tilesets/secondary/johto_fr_radio_tower/metatiles.bin");
+const u16 gMetatileAttributes_JohtoFrRadioTower[] = INCBIN_U16("data/tilesets/secondary/johto_fr_radio_tower/metatile_attributes.bin");
 
 const u16 gMetatiles_JohtoFrRoute34[] = INCBIN_U16("data/tilesets/secondary/johto_fr_route34/metatiles.bin");
 const u16 gMetatileAttributes_JohtoFrRoute34[] = INCBIN_U16("data/tilesets/secondary/johto_fr_route34/metatile_attributes.bin");
@@ -762,11 +786,17 @@ const u16 gMetatileAttributes_JohtoFrSilver[] = INCBIN_U16("data/tilesets/second
 const u16 gMetatiles_JohtoFrSproutTower[] = INCBIN_U16("data/tilesets/secondary/johto_fr_sprout_tower/metatiles.bin");
 const u16 gMetatileAttributes_JohtoFrSproutTower[] = INCBIN_U16("data/tilesets/secondary/johto_fr_sprout_tower/metatile_attributes.bin");
 
+const u16 gMetatiles_JohtoFrStation[] = INCBIN_U16("data/tilesets/secondary/johto_fr_station/metatiles.bin");
+const u16 gMetatileAttributes_JohtoFrStation[] = INCBIN_U16("data/tilesets/secondary/johto_fr_station/metatile_attributes.bin");
+
 const u16 gMetatiles_JohtoFrTinTower[] = INCBIN_U16("data/tilesets/secondary/johto_fr_tin_tower/metatiles.bin");
 const u16 gMetatileAttributes_JohtoFrTinTower[] = INCBIN_U16("data/tilesets/secondary/johto_fr_tin_tower/metatile_attributes.bin");
 
 const u16 gMetatiles_JohtoFrTowerHall[] = INCBIN_U16("data/tilesets/secondary/johto_fr_tower_hall/metatiles.bin");
 const u16 gMetatileAttributes_JohtoFrTowerHall[] = INCBIN_U16("data/tilesets/secondary/johto_fr_tower_hall/metatile_attributes.bin");
+
+const u16 gMetatiles_JohtoFrTowerRooms[] = INCBIN_U16("data/tilesets/secondary/johto_fr_tower_rooms/metatiles.bin");
+const u16 gMetatileAttributes_JohtoFrTowerRooms[] = INCBIN_U16("data/tilesets/secondary/johto_fr_tower_rooms/metatile_attributes.bin");
 
 const u16 gMetatiles_JohtoFrTradRooms[] = INCBIN_U16("data/tilesets/secondary/johto_fr_trad_rooms/metatiles.bin");
 const u16 gMetatileAttributes_JohtoFrTradRooms[] = INCBIN_U16("data/tilesets/secondary/johto_fr_trad_rooms/metatile_attributes.bin");
