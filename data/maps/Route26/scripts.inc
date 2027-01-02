@@ -9,6 +9,44 @@ Route26_OnTransition:
 	setflag FLAG_JOHTO_A1_ARRIVED
 	end
 
+@ Project Ditto: NEW LINE for Sasha's review (Crystal has her lose to SILVER before he has a POKéMON in this story)
+Route26_TrainerCooltrainerfBeth1::
+	trainerbattle_single TRAINER_JOHTO_COOLTRAINERF_BETH1, Route26_Text_BethSeen, Route26_CooltrainerfBeth1BeatenText
+	msgbox Route26_CooltrainerfBethAfterText, MSGBOX_AUTOCLOSE
+	end
+
+Route26_Text_BethSeen:
+	.string "Some trainers would do anything to win.\n"
+	.string "Anything at all.\p"
+	.string "I won't battle like that. Watch how my\n"
+	.string "POKéMON and I do it!$"
+
+Route26_CooltrainerfBeth1BeatenText:
+	.string "POKéMON aren't tools of war.$"
+
+Route26_CooltrainerfBethAfterText:
+	.string "POKéMON are invaluable, lifelong\n"
+	.string "partners.$"
+
+@ Project Ditto: NEW LINE for Sasha's review (the gate here has no way into VICTORY ROAD)
+Route26_TrainerCooltrainermGaven3::
+	trainerbattle_single TRAINER_JOHTO_COOLTRAINERM_GAVEN3, Route26_CooltrainermGaven3SeenText, Route26_CooltrainermGaven3BeatenText
+	msgbox Route26_Text_VictoryRoad, MSGBOX_AUTOCLOSE
+	end
+
+Route26_Text_VictoryRoad:
+	.string "The road to the POKéMON LEAGUE runs\n"
+	.string "through VICTORY ROAD, over in KANTO.\p"
+	.string "It wants all eight of the BADGES there.\p"
+	.string "Practically nobody gets that far!$"
+
+Route26_CooltrainermGaven3SeenText:
+	.string "By experiencing tough battles, you gain\n"
+	.string "power.$"
+
+Route26_CooltrainermGaven3BeatenText:
+	.string "Gaah! Life is even tougher!$"
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for Route26, translated by tools/ditto/import_crystal_events.py.
 
@@ -17,19 +55,9 @@ Route26_TrainerCooltrainermJake::
 	msgbox Route26_CooltrainermJakeAfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
-Route26_TrainerCooltrainermGaven3::
-	trainerbattle_single TRAINER_JOHTO_COOLTRAINERM_GAVEN3, Route26_CooltrainermGaven3SeenText, Route26_CooltrainermGaven3BeatenText
-	msgbox Route26_CooltrainermGavenAfterText, MSGBOX_AUTOCLOSE
-	end
-
 Route26_TrainerCooltrainerfJoyce::
 	trainerbattle_single TRAINER_JOHTO_COOLTRAINERF_JOYCE, Route26_CooltrainerfJoyceSeenText, Route26_CooltrainerfJoyceBeatenText
 	msgbox Route26_CooltrainerfJoyceAfterBattleText, MSGBOX_AUTOCLOSE
-	end
-
-Route26_TrainerCooltrainerfBeth1::
-	trainerbattle_single TRAINER_JOHTO_COOLTRAINERF_BETH1, Route26_CooltrainerfBeth1SeenText, Route26_CooltrainerfBeth1BeatenText
-	msgbox Route26_CooltrainerfBethAfterText, MSGBOX_AUTOCLOSE
 	end
 
 Route26_TrainerPsychicRichard::
@@ -83,19 +111,6 @@ Route26_CooltrainermJakeAfterBattleText:
 	.string "I hear that the LEAGUE's ELITE FOUR are\n"
 	.string "tougher than GYM LEADERS.$"
 
-Route26_CooltrainermGaven3SeenText:
-	.string "By experiencing tough battles, you gain\n"
-	.string "power.$"
-
-Route26_CooltrainermGaven3BeatenText:
-	.string "Gaah! Life is even tougher!$"
-
-Route26_CooltrainermGavenAfterText:
-	.string "To get to POKéMON LEAGUE, you have to\n"
-	.string "get through VICTORY ROAD.\p"
-	.string "But VICTORY ROAD is tough.\p"
-	.string "Practically nobody goes there!$"
-
 Route26_CooltrainerfJoyceSeenText:
 	.string "Since you've come this far, you must be\n"
 	.string "good.\p"
@@ -109,20 +124,6 @@ Route26_CooltrainerfJoyceAfterBattleText:
 	.string "I've defeated eight GYM LEADERS, so I\n"
 	.string "was feeling confident.\p"
 	.string "I'll have to try harder next time.$"
-
-Route26_CooltrainerfBeth1SeenText:
-	.string "I lost to a trainer named SILVER.\p"
-	.string "He was really strong, but…\p"
-	.string "It was as if he absolutely had to win at\n"
-	.string "any cost.\p"
-	.string "I felt sorry for his POKéMON.$"
-
-Route26_CooltrainerfBeth1BeatenText:
-	.string "POKéMON aren't tools of war.$"
-
-Route26_CooltrainerfBethAfterText:
-	.string "POKéMON are invaluable, lifelong\n"
-	.string "partners.$"
 
 Route26_PsychicRichardSeenText:
 	.string "Wow, look at all those BADGES! I'm\n"
@@ -151,6 +152,6 @@ Route26_FisherScottAfterBattleText:
 	.string "POKéMON if you give up.$"
 
 Route26_SignText:
-	.string "ROUTE 26 POKéMON LEAGUE RECEPTION\n"
-	.string "GATE$"
+	.string "ROUTE 26\n"
+	.string "POKéMON LEAGUE RECEPTION GATE$"
 @ END ditto:import_crystal_events

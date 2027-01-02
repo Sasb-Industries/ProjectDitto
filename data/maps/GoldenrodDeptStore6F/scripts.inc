@@ -8,15 +8,22 @@ GoldenrodDeptStore6F_GoldenrodVendingMachine::
 	goto LilycoveCity_DepartmentStoreRooftop_EventScript_VendingMachine
 	end
 
+GoldenrodDeptStore6F_LassScript::
+	msgbox GoldenrodDeptStore6F_Text_Lass, MSGBOX_NPC
+	end
+
+@ Project Ditto: NEW LINE for Sasha's review
+GoldenrodDeptStore6F_Text_Lass:
+	.string "Have you tried the LUCKY NUMBER SHOW at\n"
+	.string "the RADIO TOWER?\p"
+	.string "The more different ID numbers your\n"
+	.string "POKéMON have, the better your chances.$"
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for GoldenrodDeptStore6F, translated by tools/ditto/import_crystal_events.py.
 
 GoldenrodDeptStore6F_MapScripts::
 	.byte 0
-
-GoldenrodDeptStore6F_LassScript::
-	msgbox GoldenrodDeptStore6F_LassText, MSGBOX_NPC
-	end
 
 GoldenrodDeptStore6F_SuperNerdScript::
 	msgbox GoldenrodDeptStore6F_SuperNerdText, MSGBOX_NPC
@@ -25,12 +32,6 @@ GoldenrodDeptStore6F_SuperNerdScript::
 GoldenrodDeptStore6F_Directory::
 	msgbox GoldenrodDeptStore6F_DirectoryText, MSGBOX_SIGN
 	end
-
-GoldenrodDeptStore6F_LassText:
-	.string "Do you listen to LUCKY CHANNEL?\p"
-	.string "If you want to win, trade POKéMON with\n"
-	.string "as many people as possible to get\l"
-	.string "different ID numbers.$"
 
 GoldenrodDeptStore6F_SuperNerdText:
 	.string "If you're tired, try the vending\n"

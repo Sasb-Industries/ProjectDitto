@@ -1,0 +1,14 @@
+# The player's room upstairs: Pallet's, in Crystal's arrangement.
+set Houses
+primary Building
+include rooms
+include low
+alias bed1 = art:bits@4,0
+alias bed2 = art:bits@4,1
+at 0 0
+o.low o.pic GenericBuilding1:287 B:020 o.tv B:020 o.low o.low+stairdown
+B:009 B:009 GenericBuilding1:28F B:086 B:035 B:030 B:009 B:009
+B:001 B:001 B:05A B:05A B:03D B:038 B:001 B:001
+B:001 B:001 B:001 B:001 B:001 B:001 B:001 B:001
+B:001+bed1/u B:001 B:001 B:001 B:010 B:011 B:001 B:001
+B:001+bed2/u B:001 B:001 B:001 B:018 B:019 B:001 B:001

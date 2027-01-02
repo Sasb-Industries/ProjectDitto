@@ -1,8 +1,8 @@
 @ Project Ditto: Cherrygrove City (johto_scripting.md, area 1). SILVER waits at the east end once the
 @ MYSTERY EGG is in hand (VAR_JOHTO_A1_PROGRESS 4), as Crystal's SCENE_CHERRYGROVECITY_MEET_RIVAL.
 @ He names himself in this scene, so the cop scene in the lab needs no naming screen.
-@ The Guide Gent's tour is shortened: he talks in place instead of walking the player round (Crystal
-@ moves both with `follow`, which this engine lacks); the MAP CARD gift becomes 3 SUPER POTIONs.
+@ The Guide Gent walks the player round town as in Crystal (its `follow` is done by moving both at
+@ once, the player one step behind); the MAP CARD gift becomes a MAX REVIVE.
 
 CherrygroveCity_EventScript_RivalSceneNorth::
 	lockall
@@ -17,6 +17,11 @@ CherrygroveCity_EventScript_RivalSceneSouth::
 	setvar VAR_0x8004, 1
 	goto CherrygroveCity_EventScript_RivalScene
 	end
+
+CherrygroveCity_EventScript_GentStepsBack::
+	applymovement LOCALID_CHERRYGROVE_CITY_GUIDE_GENT, CherrygroveCity_Movement_GentStepsBack
+	waitmovement 0
+	return
 
 CherrygroveCity_EventScript_RivalNothing::
 	releaseall
@@ -47,8 +52,21 @@ CherrygroveCity_EventScript_RivalScene::
 	playse SE_M_STRENGTH
 	applymovement LOCALID_PLAYER, CherrygroveCity_Movement_RivalPushesYou
 	waitmovement 0
+	@ Row 6 runs through the Guide Gent's spot, if the player never took his tour: he gets out of
+	@ SILVER's way
+	setvar VAR_0x8005, 0
+	goto_if_ne VAR_0x8004, 0, CherrygroveCity_EventScript_RivalLeaves
+	goto_if_set FLAG_JOHTO_HIDE_GUIDE_GENT_IN_HIS_HOUSE, CherrygroveCity_EventScript_RivalLeaves
+	setvar VAR_0x8005, 1
+	applymovement LOCALID_CHERRYGROVE_CITY_GUIDE_GENT, CherrygroveCity_Movement_GentStandsAside
+	waitmovement 0
+	goto CherrygroveCity_EventScript_RivalLeaves
+	end
+
+CherrygroveCity_EventScript_RivalLeaves::
 	applymovement LOCALID_CHERRYGROVE_CITY_RIVAL, CherrygroveCity_Movement_RivalExits
 	waitmovement 0
+	call_if_eq VAR_0x8005, 1, CherrygroveCity_EventScript_GentStepsBack
 	removeobject LOCALID_CHERRYGROVE_CITY_RIVAL
 	setflag FLAG_JOHTO_HIDE_RIVAL_CHERRYGROVE_CITY
 	special HealPlayerParty
@@ -93,8 +111,10 @@ CherrygroveCity_Movement_RivalWalksToYou:
 	step_end
 
 CherrygroveCity_Movement_RivalPushesYou:
+	lock_facing_direction
 	walk_fast_down
-	face_up
+	unlock_facing_direction
+	face_left
 	step_end
 
 CherrygroveCity_Movement_RivalExits:
@@ -106,6 +126,18 @@ CherrygroveCity_Movement_RivalExits:
 	walk_fast_up
 	walk_fast_left
 	walk_fast_left
+	step_end
+
+CherrygroveCity_Movement_GentStandsAside:
+	lock_facing_direction
+	walk_fast_down
+	unlock_facing_direction
+	face_up
+	step_end
+
+CherrygroveCity_Movement_GentStepsBack:
+	walk_up
+	face_down
 	step_end
 
 @ Crystal's "My name's ???" is "My name's SILVER" here: the name is fixed.
@@ -122,22 +154,68 @@ CherrygroveCity_GuideGent::
 @ Project Ditto: NEW LINE for Sasha's review (Crystal calls the player a rookie)
 	msgbox CherrygroveCity_Text_GGIntro, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, CherrygroveCity_EventScript_GGNo
-	msgbox CherrygroveCity_GGTour1, MSGBOX_DEFAULT
-	msgbox CherrygroveCity_GGCenter, MSGBOX_DEFAULT
-	msgbox CherrygroveCity_GGMart, MSGBOX_DEFAULT
-	msgbox CherrygroveCity_GGRoute30, MSGBOX_DEFAULT
-	msgbox CherrygroveCity_GGSea, MSGBOX_DEFAULT
+	msgbox CherrygroveCity_Text_GGTour1, MSGBOX_DEFAULT
+	closemessage
+	playbgm MUS_GSC_SHOW_ME_AROUND, FALSE
+	@ He starts at (32, 6). The player takes his place and keeps one step behind; VAR_FACING is the
+	@ side they talked from (there is a wall north of him).
+	call_if_eq VAR_FACING, DIR_EAST, CherrygroveCity_EventScript_GGStartFromWest
+	call_if_eq VAR_FACING, DIR_WEST, CherrygroveCity_EventScript_GGStartFromEast
+	call_if_eq VAR_FACING, DIR_NORTH, CherrygroveCity_EventScript_GGStartFromSouth
+	msgbox CherrygroveCity_Text_GGCenter, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_CHERRYGROVE_CITY_GUIDE_GENT, CherrygroveCity_Movement_GG2
+	applymovement LOCALID_PLAYER, CherrygroveCity_Movement_GG2Player
+	waitmovement 0
+	msgbox CherrygroveCity_Text_GGMart, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_CHERRYGROVE_CITY_GUIDE_GENT, CherrygroveCity_Movement_GG3
+	applymovement LOCALID_PLAYER, CherrygroveCity_Movement_GG3Player
+	waitmovement 0
+	msgbox CherrygroveCity_Text_GGRoute30, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_CHERRYGROVE_CITY_GUIDE_GENT, CherrygroveCity_Movement_GG4
+	applymovement LOCALID_PLAYER, CherrygroveCity_Movement_GG4Player
+	waitmovement 0
+	msgbox CherrygroveCity_Text_GGSea, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_CHERRYGROVE_CITY_GUIDE_GENT, CherrygroveCity_Movement_GG5
+	applymovement LOCALID_PLAYER, CherrygroveCity_Movement_GG5Player
+	waitmovement 0
+	delay 30
+	applymovement LOCALID_CHERRYGROVE_CITY_GUIDE_GENT, Common_Movement_FaceLeft
+	applymovement LOCALID_PLAYER, Common_Movement_FaceRight
+	waitmovement 0
 	msgbox CherrygroveCity_Text_GGGift, MSGBOX_DEFAULT
-	giveitem ITEM_SUPER_POTION, 3
-	goto_if_eq VAR_RESULT, FALSE, CherrygroveCity_EventScript_GGNoRoom
+	giveitem ITEM_MAX_REVIVE
+	goto_if_eq VAR_RESULT, FALSE, CherrygroveCity_EventScript_GGGiftNoRoom
 	setflag FLAG_JOHTO_A1_GOT_MAP_CARD
 @ Project Ditto: NEW LINE for Sasha's review (Crystal's POKeGEAR/MAP CARD gift and farewell)
 	msgbox CherrygroveCity_Text_GGFarewell, MSGBOX_DEFAULT
 	closemessage
-	playse SE_EXIT
-	removeobject LOCALID_CHERRYGROVE_CITY_GUIDE_GENT
+	fadedefaultbgm
+	call CherrygroveCity_EventScript_GGGoesIn
 	setflag FLAG_JOHTO_HIDE_GUIDE_GENT_IN_HIS_HOUSE
 	clearflag FLAG_JOHTO_HIDE_GUIDE_GENT_VISIBLE_IN_CHERRYGROVE
+	release
+	end
+
+@ He walks to his door, as in Crystal.
+CherrygroveCity_EventScript_GGGoesIn::
+	applymovement LOCALID_PLAYER, Common_Movement_FaceUp
+	applymovement LOCALID_CHERRYGROVE_CITY_GUIDE_GENT, CherrygroveCity_Movement_GG6
+	waitmovement 0
+	playse SE_EXIT
+	removeobject LOCALID_CHERRYGROVE_CITY_GUIDE_GENT
+	return
+
+@ Bag and item PC both full: he goes in, and is back on the street to try again next time.
+CherrygroveCity_EventScript_GGGiftNoRoom::
+	msgbox gText_TooBadBagIsFull, MSGBOX_DEFAULT
+	closemessage
+	fadedefaultbgm
+	call CherrygroveCity_EventScript_GGGoesIn
+	clearflag FLAG_JOHTO_HIDE_GUIDE_GENT_IN_HIS_HOUSE
 	release
 	end
 
@@ -150,6 +228,193 @@ CherrygroveCity_EventScript_GGNoRoom::
 	msgbox gText_TooBadBagIsFull, MSGBOX_DEFAULT
 	release
 	end
+
+CherrygroveCity_EventScript_GGStartFromWest::
+	@ the player is where Crystal's path goes first: he steps round below them
+	applymovement LOCALID_CHERRYGROVE_CITY_GUIDE_GENT, CherrygroveCity_Movement_GG1Over
+	applymovement LOCALID_PLAYER, CherrygroveCity_Movement_GG1PlayerWest
+	waitmovement 0
+	return
+
+CherrygroveCity_EventScript_GGStartFromEast::
+	applymovement LOCALID_CHERRYGROVE_CITY_GUIDE_GENT, CherrygroveCity_Movement_GG1
+	applymovement LOCALID_PLAYER, CherrygroveCity_Movement_GG1PlayerEast
+	waitmovement 0
+	return
+
+CherrygroveCity_EventScript_GGStartFromSouth::
+	applymovement LOCALID_CHERRYGROVE_CITY_GUIDE_GENT, CherrygroveCity_Movement_GG1
+	applymovement LOCALID_PLAYER, CherrygroveCity_Movement_GG1PlayerSouth
+	waitmovement 0
+	return
+
+CherrygroveCity_Movement_GG1:
+	walk_left
+	walk_left
+	walk_up
+	walk_left
+	face_up
+	step_end
+
+CherrygroveCity_Movement_GG1Over:
+	walk_down
+	walk_left
+	walk_left
+	walk_up
+	walk_up
+	walk_left
+	face_up
+	step_end
+
+CherrygroveCity_Movement_GG1PlayerWest:
+	delay_1
+	walk_right
+	walk_down
+	walk_left
+	walk_left
+	walk_up
+	walk_up
+	face_up
+	step_end
+
+CherrygroveCity_Movement_GG1PlayerEast:
+	delay_1
+	walk_left
+	walk_left
+	walk_left
+	walk_up
+	face_up
+	step_end
+
+CherrygroveCity_Movement_GG1PlayerSouth:
+	delay_1
+	walk_up
+	walk_left
+	walk_left
+	walk_up
+	face_up
+	step_end
+
+CherrygroveCity_Movement_GG2:
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	face_up
+	step_end
+
+CherrygroveCity_Movement_GG2Player:
+	delay_1
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	face_up
+	step_end
+
+CherrygroveCity_Movement_GG3:
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	face_up
+	step_end
+
+CherrygroveCity_Movement_GG3Player:
+	delay_1
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	face_up
+	step_end
+
+CherrygroveCity_Movement_GG4:
+	walk_left
+	walk_left
+	walk_left
+	walk_down
+	walk_left
+	walk_left
+	walk_left
+	walk_down
+	face_left
+	step_end
+
+CherrygroveCity_Movement_GG4Player:
+	delay_1
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_down
+	walk_left
+	walk_left
+	walk_left
+	face_left
+	step_end
+
+CherrygroveCity_Movement_GG5:
+	walk_down
+	walk_down
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_down
+	walk_down
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	face_up
+	step_end
+
+CherrygroveCity_Movement_GG5Player:
+	delay_1
+	walk_down
+	walk_down
+	walk_down
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_down
+	walk_down
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	face_up
+	step_end
+
+CherrygroveCity_Movement_GG6:
+	walk_up
+	walk_up
+	step_end
 
 CherrygroveCity_CherrygroveTeacherScript::
 	lock
@@ -247,28 +512,30 @@ CherrygroveCity_MysticBefore:
 CherrygroveCity_MysticAfter:
 	.string "Back to fishing for me, then.$"
 
-CherrygroveCity_GGTour1:
+@ Project Ditto: NEW LINE for Sasha's review (Crystal's tour explains the basics to a beginner)
+CherrygroveCity_Text_GGTour1:
 	.string "OK, then! Follow me!$"
 
-CherrygroveCity_GGCenter:
-	.string "This is a POKéMON CENTER. They heal\n"
-	.string "your POKéMON in no time at all.\p"
-	.string "You'll be relying on them a lot, so you\n"
-	.string "better learn about them.$"
+CherrygroveCity_Text_GGCenter:
+	.string "This is our POKéMON CENTER. You've\n"
+	.string "seen your share of these, I bet!\p"
+	.string "There's a machine in there that keeps\n"
+	.string "EGGS warm, too.$"
 
-CherrygroveCity_GGMart:
-	.string "This is a POKéMON MART.\p"
-	.string "They sell BALLS for catching wild\n"
-	.string "POKéMON and other useful items.$"
+CherrygroveCity_Text_GGMart:
+	.string "And that's the MART.\p"
+	.string "ULTRA BALLS, REVIVES…\n"
+	.string "They carry the good stuff.$"
 
-CherrygroveCity_GGRoute30:
+CherrygroveCity_Text_GGRoute30:
 	.string "ROUTE 30 is out this way.\p"
-	.string "Trainers will be battling their prized\n"
-	.string "POKéMON there.$"
+	.string "The youngsters there love a battle.\n"
+	.string "Try not to be too hard on them!$"
 
-CherrygroveCity_GGSea:
+CherrygroveCity_Text_GGSea:
 	.string "This is the sea, as you can see.\p"
-	.string "Some POKéMON are found only in water.$"
+	.string "With a SUPER ROD, you might even hook\n"
+	.string "a CORSOLA here by day.$"
 
 CherrygroveCity_GGNo:
 	.string "Oh… It's something I enjoy doing…\p"
@@ -305,8 +572,8 @@ CherrygroveCity_PokecenterSign::
 	goto DittoJohto_EventScript_PokecenterSign
 
 CherrygroveCity_SignText:
-	.string "CHERRYGROVE CITY The City of Cute,\n"
-	.string "Fragrant Flowers$"
+	.string "CHERRYGROVE CITY\n"
+	.string "The City of Cute, Fragrant Flowers$"
 
 CherrygroveCity_GuideGentsHouseSignText:
 	.string "GUIDE GENT'S HOUSE$"

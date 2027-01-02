@@ -124,7 +124,7 @@ Route41_SwimmerfKayleeBeatenText:
 	.string "Is that how you do it?$"
 
 Route41_SwimmerfKayleeAfterBattleText:
-	.string "There's supposed to be a big POKé MON\n"
+	.string "There's supposed to be a big POKéMON\n"
 	.string "deep beneath WHIRL ISLANDS.\p"
 	.string "I wonder what it could be?$"
 

@@ -1,7 +1,7 @@
 -- AREA 1: the errand. With the starter taken (progress 2->3), MR.POKEMON's house gives the MYSTERY
 -- EGG (key item) and Oak's gift, mail from Elm follows, the rival hides in New Bark; in the lab walking
 -- up to Elm triggers the cop scene, Elm takes the EGG back (removed from the bag), the Route 30
--- hide flag is set (the road opens) and the aide's POKé BALLS follow on the way out.
+-- hide flag is set (the road opens) and the aide's ULTRA BALLs follow on the way out.
 test(function()
     ja1Start()
     -- as after taking the starter and the aide's POTION
@@ -10,7 +10,7 @@ test(function()
     setflag(C.FLAG_JOHTO_STORY_GOT_STARTER)
     expect(not flag(C.FLAG_JOHTO_HIDE_ROUTE_30_BATTLE), "Route 30 still shut")
     local candies = ja1Count(C.ITEM_RARE_CANDY)
-    warp(C.MAP_MR_POKEMONS_HOUSE, 4, 7)
+    warp(C.MAP_MR_POKEMONS_HOUSE, 2, 7)
     wait(30)
     ja1Mash("ja1_errand_1_mrpokemon", 160, 6)
     expect(ja1Count(C.ITEM_MYSTERY_EGG) == 1, "the MYSTERY EGG is in the bag")
@@ -38,12 +38,12 @@ test(function()
     expect(not flag(C.FLAG_JOHTO_HIDE_ROUTE_30_YOUNGSTER_JOEY), "Joey stands on Route 30 now")
     expect(var(C.VAR_JOHTO_A1_PROGRESS) == 6, "progress 6 (is " .. var(C.VAR_JOHTO_A1_PROGRESS) .. ")")
     shot("ja1_errand_4_after_cop")
-    -- the aide's POKé BALLS on the way out
-    local balls = ja1Count(C.ITEM_POKE_BALL)
+    -- the aide's ULTRA BALLs on the way out
+    local balls = ja1Count(C.ITEM_ULTRA_BALL)
     expect(go(4, 7, {replans = 10}), "walked to (4,7)")
     for _ = 1, 3 do step(KEY.DOWN); if not hascontrol() then break end end
     wait(30)
     ja1Mash("ja1_errand_5_aide", 60, 4)
-    expect(ja1Count(C.ITEM_POKE_BALL) == balls + 5, "five POKé BALLS (is +" .. (ja1Count(C.ITEM_POKE_BALL) - balls) .. ")")
+    expect(ja1Count(C.ITEM_ULTRA_BALL) == balls + 10, "ten ULTRA BALLs (is +" .. (ja1Count(C.ITEM_ULTRA_BALL) - balls) .. ")")
     expect(var(C.VAR_JOHTO_A1_PROGRESS) == 7, "progress 7")
 end)

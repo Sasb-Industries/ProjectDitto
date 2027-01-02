@@ -392,6 +392,29 @@ class Charmap:
         return sum(self.widths.get(ch, 6) for ch in line)
 
 
+# Crystal breaks a long word over two lines with a hyphen ("be-" "lieve", "#-" "MON", "SLOWPOKE-" "TAIL").
+# The two halves are joined without it, except for these words, whose hyphen is part of them.
+KEEP_HYPHEN = {
+    "grass-type", "fire-type", "ghost-type", "normal-type", "rock-type", "dark-type", "dragon-type", "pitch-black",
+    "rainbow-colored", "silver-colored", "serious-looking", "mean-looking", "well-trained", "scary-strong",
+    "six-pack", "nine-tier", "straight-arm", "far-off", "post-evolution", "first-rate", "higher-level", "hot-shot",
+    "great-great", "DAY-CARE",
+}
+
+
+def join_split(head, tail):
+    """The word Crystal split into `head`- and `tail`, or None if the two stay as they are."""
+    if head.endswith("POKé"):
+        return head + tail
+    a = re.search(r"[A-Za-zé]*$", head)[0]
+    b = re.match(r"[A-Za-zé]*", tail)[0]
+    if (head[-1:].islower() and tail[:1].islower()) or (head[-1:].isupper() and tail[:1].isupper() and len(b) > 1):
+        return f"{head}-{tail}" if f"{a}-{b}" in KEEP_HYPHEN else head + tail
+    if not tail[:1].islower():
+        return f"{head}-{tail}"
+    return None
+
+
 class Text:
     """A Crystal text label converted to paragraphs of plain words."""
 
@@ -425,8 +448,9 @@ class Text:
 
     def convert(self, s):
         s = s.replace("<……>", "……").replace("<PLAYER>", "{PLAYER}").replace("<PLAY_G>", "{PLAYER}")
+        split = s.replace("@", "").endswith("#-")      # "#-" "MON": keep the hyphen for join_split
         s = s.replace("<RIVAL>", RIVAL_NAME).replace("#-", "#").replace("#", "POKé")
-        s = s.replace("‥", "..").replace("@", "")
+        s = s.replace("‥", "..").replace("@", "") + ("-" if split else "")
         left = re.findall(r"<[^>]*>", s)
         for t in left:
             self.problems[f"text code {t} (stripped)"] += 1
@@ -446,21 +470,31 @@ class Text:
             for i, ln in enumerate(lines):
                 ws = self.convert(ln).split()
                 if words and words[-1].endswith("-") and ws and len(words[-1]) > 1:
-                    prev = words[-1][:-1]
-                    if prev[-1:].islower() and ws[0][:1].islower():
-                        words[-1] = prev + ws[0]       # "be-" "lieve": a word hyphenated at the line end
-                        ws = ws[1:]
-                    elif not ws[0][:1].islower():
-                        words[-1] += ws[0]
+                    joined = join_split(words[-1][:-1], ws[0])     # a word hyphenated at the line end
+                    if joined:
+                        words[-1] = joined
                         ws = ws[1:]
                 words += ws
             if not words:
                 continue
-            if paras and not re.search(r"[.!?…:)\"'\u201d]$", paras[-1][-1]) and not paras[-1][-1].endswith("$"):
+            if paras and not re.search(r"[.!?…:)\"'\u201d]$", paras[-1][-1]) and not paras[-1][-1].endswith("$") \
+                    and not (self.is_title(paras[-1]) and not words[0][:1].islower()):
+                joined = None
+                if paras[-1][-1].endswith("-") and len(paras[-1][-1]) > 1:
+                    joined = join_split(paras[-1][-1][:-1], words[0])      # split over a page break
+                if joined:
+                    paras[-1][-1] = joined
+                    words = words[1:]
                 paras[-1] += words
             else:
                 paras.append(words)
         return paras
+
+    @staticmethod
+    def is_title(words):
+        """A sign's or notice's heading ("ROUTE 32"): capitals only, not a sentence running over the page."""
+        text = " ".join(words)
+        return len(text) <= 30 and bool(re.search(r"[A-Z]", text)) and not re.search(r"[a-z,{]", text.replace("é", ""))
 
     def flowed(self, first_only=False):
         """The .string lines: paragraphs re-flowed to TEXT_WIDTH, \\n \\l between lines, \\p between paragraphs."""
@@ -482,8 +516,13 @@ class Text:
             for ri, row in enumerate(rows):
                 last_row = ri == len(rows) - 1
                 last_para = pi == len(paras) - 1
+                # a one-line heading shares its box with a one-line second paragraph
+                heading = pi == 0 and len(paras) > 1 and len(rows) == 1 and self.is_title(words) \
+                    and self.charmap.width(" ".join(paras[1])) <= TEXT_WIDTH
                 if last_row and last_para:
                     sep = "$"
+                elif last_row and heading:
+                    sep = "\\n"
                 elif last_row:
                     sep = "\\p"
                 else:

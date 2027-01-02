@@ -382,6 +382,11 @@ def johto_layouts():
     return {n: dict(l, crystal=index[n]) for l in all_layouts().values() for n in [folder(l)] if n in index}
 
 
+# The open sea: no reflections there, as in Hoenn's and Kanto's. Crystal's maps have one kind of water for all.
+SEAS = {"NewBarkTown", "CherrygroveCity", "OlivineCity", "CianwoodCity", "GoldenrodCity", "Route26", "Route27", "Route32",
+        "Route34", "Route40", "Route41"}
+
+
 class Crystal:
     """A layout as import_crystal.py made it."""
 
@@ -401,8 +406,13 @@ class Crystal:
         return bool(self.cells[y * self.w + x] & 0xC00)
 
     def attr(self, ident):
-        ts = self.ts[ident >= 512]
-        return struct.unpack_from("<H", ts.attrs, (ident % 512) * 2)[0]
+        ts, b = self.ts[ident >= 512], behaviours()
+        a = struct.unpack_from("<H", ts.attrs, (ident % 512) * 2)[0]
+        if a & 0xFF == b["MB_LONG_GRASS"]:  # only National Park's: Emerald hides people in it behind its own bright grass
+            a = a & ~0xFF | b["MB_TALL_GRASS"]
+        if a & 0xFF == b["MB_POND_WATER"] and self.name in SEAS:
+            a = a & ~0xFF | b["MB_OCEAN_WATER"]
+        return a
 
 
 @functools.lru_cache(maxsize=None)
@@ -836,7 +846,7 @@ def build(names, all_names):
             drawn = lift_near_water([tok.pic(t) for t in d.tokens], c)
             cells = [(p, c.attr(v & 0x3FF), v & 0xFC00) for p, v in zip(drawn, c.cells)]
             border = [(tok.pic(t), c.attr(v & 0x3FF), v & 0xFC00)
-                      for t, v in zip(d.border or ["G:000"] * 4, c.border)]
+                      for t, v in zip(d.border or ["B:008" if d.primary == "Building" else "G:000"] * 4, c.border)]
             extra = [(k, tok.pic(t), c.attr(ident)) for k, (ident, t) in d.extras.items()]
             grids[d.name] = (cells, border, extra)
             for p, b, _ in cells + border:

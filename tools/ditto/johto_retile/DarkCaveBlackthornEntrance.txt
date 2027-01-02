@@ -1,0 +1,4 @@
+# Dark Cave: brown rock.
+set CaveBrown
+primary General
+rules cave look=brown

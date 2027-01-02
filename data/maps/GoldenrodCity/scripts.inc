@@ -378,8 +378,8 @@ GoldenrodCity_GoldenrodGymSignText:
 	.string "WHITNEY The Incredibly Pretty Girl!$"
 
 GoldenrodCity_SignText:
-	.string "GOLDENROD CITY The Festive City of\n"
-	.string "Opulent Charm$"
+	.string "GOLDENROD CITY\n"
+	.string "The Festive City of Opulent Charm$"
 
 GoldenrodCity_BikeShopSignText:
 	.string "The World is a Cycle Path! BIKE SHOP$"
@@ -389,8 +389,8 @@ GoldenrodCity_GameCornerSignText:
 	.string "GOLDENROD CITY GAME CORNER$"
 
 GoldenrodCity_NameRaterSignText:
-	.string "NAME RATER Get Your POKéMON Nicknames\n"
-	.string "Rated$"
+	.string "NAME RATER\n"
+	.string "Get Your POKéMON Nicknames Rated$"
 
 GoldenrodCity_UndergroundSignNorthText:
 	.string "UNDERGROUND ENTRANCE$"

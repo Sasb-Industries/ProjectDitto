@@ -1,0 +1,26 @@
+# Made by make_gyms.py from Crystal's plan. Seafoam's ice in Lorelei's hall.
+set GymIce
+primary Building
+include rooms
+include gyms
+alias f = SeafoamIslands:281
+alias i = SeafoamIslands:34B
+at 0 0
+PokemonLeague:284 PokemonLeague:286 PokemonLeague:284 PokemonLeague:286 PokemonLeague:284 PokemonLeague:286 PokemonLeague:284 PokemonLeague:286 PokemonLeague:284 PokemonLeague:286
+PokemonLeague:285 PokemonLeague:287 PokemonLeague:285 PokemonLeague:287 PokemonLeague:285 PokemonLeague:287 PokemonLeague:285 PokemonLeague:287 PokemonLeague:285 PokemonLeague:287
+f i i i i i f i i+art:cave_rocks@0,3/u i
+i i i i i i i i i+art:cave_rocks@2,3/u i
+i i+art:cave_rocks@0,3/u i f i f i i i i
+i i+art:cave_rocks@2,3/u i i i i f i i i
+i i+art:cave_rocks@1,3/u i i i i i i i i
+i i+art:cave_rocks@0,3/u i i f i i i i f
+f i i i i i i i i+art:cave_rocks@0,3/u i
+i i i i i i i i i+art:cave_rocks@2,3/u i
+i i+art:cave_rocks@0,3/u f i i f i i i f
+i i+art:cave_rocks@2,3/u i i i i i f i i
+i i+art:cave_rocks@1,3/u i i i i i i i+art:cave_rocks@2,3/u i
+i i+art:cave_rocks@0,3/u i f i i f i i+art:cave_rocks@1,3/u i
+i i+art:cave_rocks@2,3/u f f+statue/u f f f+statue/u f i+art:cave_rocks@0,3/u i
+i i+art:cave_rocks@1,3/u f f+statue_/u f f f+statue_/u f i+art:cave_rocks@2,3/u i
+f i f f f f f f i f
+i i f f f+matl/u f+matr/u f f i i

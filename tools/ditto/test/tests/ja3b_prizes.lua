@@ -18,7 +18,7 @@ test(function()
     ja3bCatchOne()
     ja3bContestants({3, 4}); setvar(C.VAR_JOHTO_BUG_CONTEST_SCORE, 315)
     ja3bRetire("ja3b_p3")
-    expect(keBagCount(C.ITEM_SITRUS_BERRY) == 1, "3rd: SITRUS BERRY")
+    expect(keBagCount(C.ITEM_LUM_BERRY) == 1, "3rd: LUM BERRY")
 
     -- 1st with a full PACK and room in the PC: sent there
     kclkAdvance(24)

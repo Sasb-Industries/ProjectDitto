@@ -1,0 +1,43 @@
+# Dark Cave: brown rock.
+set CaveBrown
+primary General
+rules cave look=brown
+# the ground round the cave: walkable in Crystal's data but nobody gets there
+ok 17 10 no way there
+ok 18 10 no way there
+ok 25 10 no way there
+ok 26 10 no way there
+ok 1 16 no way there
+ok 2 16 no way there
+ok 4 16 no way there
+ok 5 16 no way there
+ok 6 16 no way there
+ok 7 16 no way there
+ok 8 16 no way there
+ok 9 16 no way there
+ok 10 16 no way there
+ok 11 16 no way there
+ok 12 16 no way there
+ok 13 16 no way there
+ok 14 16 no way there
+ok 15 16 no way there
+ok 16 16 no way there
+ok 17 16 no way there
+ok 18 16 no way there
+ok 19 16 no way there
+ok 20 16 no way there
+ok 21 16 no way there
+ok 22 16 no way there
+ok 23 16 no way there
+ok 24 16 no way there
+ok 27 16 no way there
+ok 28 16 no way there
+ok 29 34 no way there
+ok 30 34 no way there
+ok 31 34 no way there
+ok 32 34 no way there
+ok 33 34 no way there
+ok 34 34 no way there
+ok 36 34 no way there
+ok 37 34 no way there
+ok 38 34 no way there

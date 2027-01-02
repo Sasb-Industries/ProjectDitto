@@ -657,8 +657,35 @@ const u16 gMetatileAttributes_JohtoPlayersRoom_Indoor[] = INCBIN_U16("data/tiles
 const u16 gMetatiles_JohtoFrAzalea[] = INCBIN_U16("data/tilesets/secondary/johto_fr_azalea/metatiles.bin");
 const u16 gMetatileAttributes_JohtoFrAzalea[] = INCBIN_U16("data/tilesets/secondary/johto_fr_azalea/metatile_attributes.bin");
 
+const u16 gMetatiles_JohtoFrBattleTower[] = INCBIN_U16("data/tilesets/secondary/johto_fr_battle_tower/metatiles.bin");
+const u16 gMetatileAttributes_JohtoFrBattleTower[] = INCBIN_U16("data/tilesets/secondary/johto_fr_battle_tower/metatile_attributes.bin");
+
+const u16 gMetatiles_JohtoFrBikeShop[] = INCBIN_U16("data/tilesets/secondary/johto_fr_bike_shop/metatiles.bin");
+const u16 gMetatileAttributes_JohtoFrBikeShop[] = INCBIN_U16("data/tilesets/secondary/johto_fr_bike_shop/metatile_attributes.bin");
+
 const u16 gMetatiles_JohtoFrBlackthorn[] = INCBIN_U16("data/tilesets/secondary/johto_fr_blackthorn/metatiles.bin");
 const u16 gMetatileAttributes_JohtoFrBlackthorn[] = INCBIN_U16("data/tilesets/secondary/johto_fr_blackthorn/metatile_attributes.bin");
+
+const u16 gMetatiles_JohtoFrCaveBrown[] = INCBIN_U16("data/tilesets/secondary/johto_fr_cave_brown/metatiles.bin");
+const u16 gMetatileAttributes_JohtoFrCaveBrown[] = INCBIN_U16("data/tilesets/secondary/johto_fr_cave_brown/metatile_attributes.bin");
+
+const u16 gMetatiles_JohtoFrCaveDen[] = INCBIN_U16("data/tilesets/secondary/johto_fr_cave_den/metatiles.bin");
+const u16 gMetatileAttributes_JohtoFrCaveDen[] = INCBIN_U16("data/tilesets/secondary/johto_fr_cave_den/metatile_attributes.bin");
+
+const u16 gMetatiles_JohtoFrCaveIce[] = INCBIN_U16("data/tilesets/secondary/johto_fr_cave_ice/metatiles.bin");
+const u16 gMetatileAttributes_JohtoFrCaveIce[] = INCBIN_U16("data/tilesets/secondary/johto_fr_cave_ice/metatile_attributes.bin");
+
+const u16 gMetatiles_JohtoFrCaveMortar[] = INCBIN_U16("data/tilesets/secondary/johto_fr_cave_mortar/metatiles.bin");
+const u16 gMetatileAttributes_JohtoFrCaveMortar[] = INCBIN_U16("data/tilesets/secondary/johto_fr_cave_mortar/metatile_attributes.bin");
+
+const u16 gMetatiles_JohtoFrCaveSea[] = INCBIN_U16("data/tilesets/secondary/johto_fr_cave_sea/metatiles.bin");
+const u16 gMetatileAttributes_JohtoFrCaveSea[] = INCBIN_U16("data/tilesets/secondary/johto_fr_cave_sea/metatile_attributes.bin");
+
+const u16 gMetatiles_JohtoFrCaveSilver[] = INCBIN_U16("data/tilesets/secondary/johto_fr_cave_silver/metatiles.bin");
+const u16 gMetatileAttributes_JohtoFrCaveSilver[] = INCBIN_U16("data/tilesets/secondary/johto_fr_cave_silver/metatile_attributes.bin");
+
+const u16 gMetatiles_JohtoFrCenter[] = INCBIN_U16("data/tilesets/secondary/johto_fr_center/metatiles.bin");
+const u16 gMetatileAttributes_JohtoFrCenter[] = INCBIN_U16("data/tilesets/secondary/johto_fr_center/metatile_attributes.bin");
 
 const u16 gMetatiles_JohtoFrCianwood[] = INCBIN_U16("data/tilesets/secondary/johto_fr_cianwood/metatiles.bin");
 const u16 gMetatileAttributes_JohtoFrCianwood[] = INCBIN_U16("data/tilesets/secondary/johto_fr_cianwood/metatile_attributes.bin");
@@ -666,14 +693,47 @@ const u16 gMetatileAttributes_JohtoFrCianwood[] = INCBIN_U16("data/tilesets/seco
 const u16 gMetatiles_JohtoFrEcruteak[] = INCBIN_U16("data/tilesets/secondary/johto_fr_ecruteak/metatiles.bin");
 const u16 gMetatileAttributes_JohtoFrEcruteak[] = INCBIN_U16("data/tilesets/secondary/johto_fr_ecruteak/metatile_attributes.bin");
 
+const u16 gMetatiles_JohtoFrForest[] = INCBIN_U16("data/tilesets/secondary/johto_fr_forest/metatiles.bin");
+const u16 gMetatileAttributes_JohtoFrForest[] = INCBIN_U16("data/tilesets/secondary/johto_fr_forest/metatile_attributes.bin");
+
+const u16 gMetatiles_JohtoFrGate[] = INCBIN_U16("data/tilesets/secondary/johto_fr_gate/metatiles.bin");
+const u16 gMetatileAttributes_JohtoFrGate[] = INCBIN_U16("data/tilesets/secondary/johto_fr_gate/metatile_attributes.bin");
+
 const u16 gMetatiles_JohtoFrGoldenrod[] = INCBIN_U16("data/tilesets/secondary/johto_fr_goldenrod/metatiles.bin");
 const u16 gMetatileAttributes_JohtoFrGoldenrod[] = INCBIN_U16("data/tilesets/secondary/johto_fr_goldenrod/metatile_attributes.bin");
+
+const u16 gMetatiles_JohtoFrGymBird[] = INCBIN_U16("data/tilesets/secondary/johto_fr_gym_bird/metatiles.bin");
+const u16 gMetatileAttributes_JohtoFrGymBird[] = INCBIN_U16("data/tilesets/secondary/johto_fr_gym_bird/metatile_attributes.bin");
+
+const u16 gMetatiles_JohtoFrGymBug[] = INCBIN_U16("data/tilesets/secondary/johto_fr_gym_bug/metatiles.bin");
+const u16 gMetatileAttributes_JohtoFrGymBug[] = INCBIN_U16("data/tilesets/secondary/johto_fr_gym_bug/metatile_attributes.bin");
+
+const u16 gMetatiles_JohtoFrGymDragon[] = INCBIN_U16("data/tilesets/secondary/johto_fr_gym_dragon/metatiles.bin");
+const u16 gMetatileAttributes_JohtoFrGymDragon[] = INCBIN_U16("data/tilesets/secondary/johto_fr_gym_dragon/metatile_attributes.bin");
+
+const u16 gMetatiles_JohtoFrGymIce[] = INCBIN_U16("data/tilesets/secondary/johto_fr_gym_ice/metatiles.bin");
+const u16 gMetatileAttributes_JohtoFrGymIce[] = INCBIN_U16("data/tilesets/secondary/johto_fr_gym_ice/metatile_attributes.bin");
+
+const u16 gMetatiles_JohtoFrGymNormal[] = INCBIN_U16("data/tilesets/secondary/johto_fr_gym_normal/metatiles.bin");
+const u16 gMetatileAttributes_JohtoFrGymNormal[] = INCBIN_U16("data/tilesets/secondary/johto_fr_gym_normal/metatile_attributes.bin");
+
+const u16 gMetatiles_JohtoFrGymSteel[] = INCBIN_U16("data/tilesets/secondary/johto_fr_gym_steel/metatiles.bin");
+const u16 gMetatileAttributes_JohtoFrGymSteel[] = INCBIN_U16("data/tilesets/secondary/johto_fr_gym_steel/metatile_attributes.bin");
 
 const u16 gMetatiles_JohtoFrHouse[] = INCBIN_U16("data/tilesets/secondary/johto_fr_house/metatiles.bin");
 const u16 gMetatileAttributes_JohtoFrHouse[] = INCBIN_U16("data/tilesets/secondary/johto_fr_house/metatile_attributes.bin");
 
+const u16 gMetatiles_JohtoFrHouses[] = INCBIN_U16("data/tilesets/secondary/johto_fr_houses/metatiles.bin");
+const u16 gMetatileAttributes_JohtoFrHouses[] = INCBIN_U16("data/tilesets/secondary/johto_fr_houses/metatile_attributes.bin");
+
+const u16 gMetatiles_JohtoFrLab[] = INCBIN_U16("data/tilesets/secondary/johto_fr_lab/metatiles.bin");
+const u16 gMetatileAttributes_JohtoFrLab[] = INCBIN_U16("data/tilesets/secondary/johto_fr_lab/metatile_attributes.bin");
+
 const u16 gMetatiles_JohtoFrMahogany[] = INCBIN_U16("data/tilesets/secondary/johto_fr_mahogany/metatiles.bin");
 const u16 gMetatileAttributes_JohtoFrMahogany[] = INCBIN_U16("data/tilesets/secondary/johto_fr_mahogany/metatile_attributes.bin");
+
+const u16 gMetatiles_JohtoFrMart[] = INCBIN_U16("data/tilesets/secondary/johto_fr_mart/metatiles.bin");
+const u16 gMetatileAttributes_JohtoFrMart[] = INCBIN_U16("data/tilesets/secondary/johto_fr_mart/metatile_attributes.bin");
 
 const u16 gMetatiles_JohtoFrNewBark[] = INCBIN_U16("data/tilesets/secondary/johto_fr_new_bark/metatiles.bin");
 const u16 gMetatileAttributes_JohtoFrNewBark[] = INCBIN_U16("data/tilesets/secondary/johto_fr_new_bark/metatile_attributes.bin");
@@ -681,11 +741,20 @@ const u16 gMetatileAttributes_JohtoFrNewBark[] = INCBIN_U16("data/tilesets/secon
 const u16 gMetatiles_JohtoFrOlivine[] = INCBIN_U16("data/tilesets/secondary/johto_fr_olivine/metatiles.bin");
 const u16 gMetatileAttributes_JohtoFrOlivine[] = INCBIN_U16("data/tilesets/secondary/johto_fr_olivine/metatile_attributes.bin");
 
+const u16 gMetatiles_JohtoFrPark[] = INCBIN_U16("data/tilesets/secondary/johto_fr_park/metatiles.bin");
+const u16 gMetatileAttributes_JohtoFrPark[] = INCBIN_U16("data/tilesets/secondary/johto_fr_park/metatile_attributes.bin");
+
 const u16 gMetatiles_JohtoFrRoute34[] = INCBIN_U16("data/tilesets/secondary/johto_fr_route34/metatiles.bin");
 const u16 gMetatileAttributes_JohtoFrRoute34[] = INCBIN_U16("data/tilesets/secondary/johto_fr_route34/metatile_attributes.bin");
 
 const u16 gMetatiles_JohtoFrRoute39[] = INCBIN_U16("data/tilesets/secondary/johto_fr_route39/metatiles.bin");
 const u16 gMetatileAttributes_JohtoFrRoute39[] = INCBIN_U16("data/tilesets/secondary/johto_fr_route39/metatile_attributes.bin");
+
+const u16 gMetatiles_JohtoFrShrine[] = INCBIN_U16("data/tilesets/secondary/johto_fr_shrine/metatiles.bin");
+const u16 gMetatileAttributes_JohtoFrShrine[] = INCBIN_U16("data/tilesets/secondary/johto_fr_shrine/metatile_attributes.bin");
+
+const u16 gMetatiles_JohtoFrSilver[] = INCBIN_U16("data/tilesets/secondary/johto_fr_silver/metatiles.bin");
+const u16 gMetatileAttributes_JohtoFrSilver[] = INCBIN_U16("data/tilesets/secondary/johto_fr_silver/metatile_attributes.bin");
 
 const u16 gMetatiles_JohtoFrViolet[] = INCBIN_U16("data/tilesets/secondary/johto_fr_violet/metatiles.bin");
 const u16 gMetatileAttributes_JohtoFrViolet[] = INCBIN_U16("data/tilesets/secondary/johto_fr_violet/metatile_attributes.bin");

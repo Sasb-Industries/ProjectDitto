@@ -13,6 +13,8 @@ import functools
 
 N, E, S, W = (0, -1), (1, 0), (0, 1), (-1, 0)
 OUTDOOR, MODERN = "gTileset_JohtoOutdoor", "gTileset_JohtoOutdoorModern"
+KANTO, PARK = "gTileset_JohtoKanto", "gTileset_JohtoPark"
+FOREST, TOWER = "gTileset_JohtoForest", "gTileset_JohtoBattleTowerOutside"
 
 
 def ids(text):
@@ -37,8 +39,30 @@ KINDS = {
         "r_in_w": "07B", "cave": "081", "ledge_s": "086 087", "ledge_w": "088", "stub_sw": "061 079",
         "rail": "084 085",
     },
+    KANTO: {  # Route 28, Silver Cave; its trees are one cell each
+        "path": "011", "grass": "00F", "tall": "015", "tree1": "01C", "sign": "012", "water": "02A 02B 02C 02D 02E 025 043",
+        "rock": "00C 04F", "r_w": "03A", "r_e": "03C", "r_s": "00E", "r_sw": "03B", "r_se": "03D", "r_in_e": "041",
+        "r_in_w": "042", "r_ne": "050", "r_nw": "057", "cave": "00D", "ledge_s": "046 066", "stub_s": "085 087 088",
+        "stub_w": "086", "stub_e": "089", "stub_sw": "064", "stub_se": "065",
+    },
+    PARK: {
+        "path": "004 018 019", "brick": "011 012", "grass": "007 030 035 03A 041", "tall": "006 020", "tree": "000 001 002 003",
+        "sign": "022", "fence": "01B 01C 01D 01E 01F 021 023 024 025 026 027",
+        "water": "00B 00C 00D 00E 00F 010 013 014 015 04D 04E 04F 050 051 052 053 054 055 056 057 058 059",
+    },
+    FOREST: {
+        "grass": "004 01D", "flower": "007 008", "tree": "000 001 002 003", "bush": "00C", "brick": "009", "sign": "010",
+        "water": "005 006 00A 00B 00D 00E", "stub_s": "02C", "stub_w": "02D", "stub_e": "02E", "stub_sw": "012", "stub_se": "015",
+    },
+    TOWER: {
+        "path": "000 001 009 015", "grass": "002", "tree": "006 007", "bush": "041", "brick": "008", "fence": "016",
+        "sign": "042", "boulder": "00F 010 011 012", "rock": "03B 045", "r_ne": "03A", "r_e": "03C",
+    },
 }
-FENCE_V = {OUTDOOR: {0x5C: "w", 0x5E: "e", 0x5B: "sw", 0x5D: "se"}, MODERN: {0x54: "w", 0x56: "e", 0x53: "sw", 0x55: "se"}}
+FENCE_V = {OUTDOOR: {0x5C: "w", 0x5E: "e", 0x5B: "sw", 0x5D: "se"}, MODERN: {0x54: "w", 0x56: "e", 0x53: "sw", 0x55: "se"},
+           PARK: {0x23: "w", 0x1F: "w", 0x21: "e", 0x1D: "e"}}
+BOULDER = {OUTDOOR: 0x12, MODERN: 0x11, TOWER: 0x0F}         # the first of its four cells
+ON_PATH = {OUTDOOR: (0x8A, 0x8B, 0x8E, 0x66, 0x67, 0x68), MODERN: (0x87,), KANTO: (0x66, 0x88)}  # ledges there
 GRASSY = {"grass", "tall", "flower", "tree", "bush"}
 ROCKY = {"rock", "r_w", "r_e", "r_nw", "r_ne", "r_sw", "r_s", "r_se", "r_in_e", "r_in_w", "cave", "boulder"}
 
@@ -73,7 +97,15 @@ class Map:
         k = self.of.get(self.c.id(x, y), "building")
         if k == "brick" and self.auto:
             return "brick" if (x, y) in self.bridges else "path"
+        if k == "tree1":  # four together make one of FireRed's trees
+            x0, y0 = x & ~1, y & ~1
+            raw = [self.of.get(self.c.id(i, j)) for j in (y0, y0 + 1) for i in (x0, x0 + 1) if i < self.c.w and j < self.c.h]
+            return "tree" if set(raw) == {"tree1"} else "bush"
         return k
+
+    def shift(self, y):
+        """Trees stand on even columns; 'odd=20' says that from row 20 on they stand on odd ones."""
+        return int(y >= int(self.opts.get("odd", 1 << 20)))
 
     @functools.cached_property
     def bridges(self):
@@ -103,8 +135,7 @@ class Map:
             return "path"
         i = self.c.id(min(max(x, 0), self.c.w - 1), min(max(y, 0), self.c.h - 1))
         if k.startswith(("ledge", "stub")):
-            pale = (0x8A, 0x8B, 0x8E, 0x66, 0x67, 0x68) if self.c.primary == OUTDOOR else (0x87,)
-            return "path" if i in pale else "grass"
+            return "path" if i in ON_PATH.get(self.c.primary, ()) else "grass"
         if k in ROCKY and k != "boulder":
             return "rock"
         # a fence, sign, boulder or building: what most cells around are
@@ -170,11 +201,14 @@ class Map:
         return self.area(x, y, pieces, lambda i, j: j > y or wet(i, j))
 
     def tree(self, x, y):
-        x0, y0, right = x & ~1, y & ~1, x & 1
+        odd = self.shift(y)
+        x0, y0, right = (x + odd & ~1) - odd, y & ~1, x + odd & 1
         tree = lambda i, j: self.kind(i, j) == "tree"
         beside = tree(x0 + 2, y) if right else tree(x0 - 1, y)
         if y == y0:
             return "G:" + (("01D" if beside else "01F") if right else ("01C" if beside else "01E"))
+        if tree(x, y0 + 2) and self.shift(y0 + 2) != odd:  # the tip of a tree half a tree further on
+            return "G:" + (("025" if beside else "027") if right else ("024" if beside else "026")) + ("+G:00E" if right else "+G:00F")
         if tree(x, y0 + 2):
             return "G:" + (("015" if beside else "017") if right else ("014" if beside else "016"))
         return "G:" + (("025" if beside else "027") if right else ("024" if beside else "026"))
@@ -215,7 +249,7 @@ class Map:
         return "G:071"
 
     def fence(self, x, y):
-        v = FENCE_V[self.c.primary].get(self.c.id(x, y))
+        v = FENCE_V.get(self.c.primary, {}).get(self.c.id(x, y))
         west, east = self.kind(x - 1, y) == "fence", self.kind(x + 1, y) == "fence"
         if v == "w":
             return "G:0F4"
@@ -234,6 +268,12 @@ class Map:
 
     def cell(self, x, y):
         k, ground = self.kind(x, y), self.land(x, y)
+        if self.c.primary == KANTO and k.startswith("stub"):
+            # Crystal's banks there can only be hopped at the gaps: a fence, so that the gaps stand out
+            stub = lambda i, j: self.kind(i, j).startswith("stub")
+            if k in ("stub_w", "stub_e"):
+                return "G:0F4" if k == "stub_w" else "G:0F5"
+            return "G:0E7" if stub(x - 1, y) and stub(x + 1, y) else "G:0EF" if stub(x - 1, y) else "G:0EE"
         if k == "tree":
             return self.tree(x, y)
         if k in ("water", "path", "brick"):
@@ -251,7 +291,7 @@ class Map:
         elif k == "searock":
             out = self.searock(x, y)
         elif k == "whirl":
-            out = ground
+            out = "G:12B+art:park_whirl@0,0"
         elif k == "fence":
             f = self.fence(x, y)
             loose = {"G:0E7": 2, "G:0EE": 3, "G:0EF": 4, "G:0F4": 5, "G:0F5": 6}[f]
@@ -261,10 +301,13 @@ class Map:
         elif k == "ledge_s" or k == "stub_s":
             left, right = (self.kind(x + d, y) not in ("path", "grass", "tall", "flower") for d in (-1, 1))
             g = self.ground(x, y - 1) if k == "ledge_s" else self.ground(x, y)
+            if self.c.primary == KANTO:
+                left = right = True
             out = self.edge("097" if left and right else None, g,
                             "087" if left and right else "0B0" if right else "0B1")
-        elif k in ("ledge_w", "ledge_e", "stub_sw", "stub_se"):
+        elif k in ("ledge_w", "ledge_e", "stub_w", "stub_e", "stub_sw", "stub_se"):
             sand, plain = {"ledge_w": ("0AB", "085"), "ledge_e": ("0AC", "086"),
+                           "stub_w": ("0AB", "085"), "stub_e": ("0AC", "086"),
                            "stub_sw": ("0AD", "08D"), "stub_se": ("0AE", "08E")}[k]
             out = self.edge(sand, self.ground(x, y), plain)
         elif k == "cave":
@@ -276,19 +319,20 @@ class Map:
         else:
             out = self.rock(x, y, k)
         # the tip of a tree that stands in the cell below
+        left = (x + self.shift(y + 1)) % 2 == 0
         if self.kind(x, y + 1) == "tree" and y + 1 < self.c.h and (y + 1) % 2 == 0 and k not in ("tree", "building"):
             if k == "tall":
-                out = "G:00B" if x % 2 == 0 else "G:00C"
+                out = "G:00B" if left else "G:00C"
             elif out == "G:001":
-                out = "G:00E" if x % 2 == 0 else "G:00F"
+                out = "G:00E" if left else "G:00F"
             elif k == "water" and out == "G:12B":
-                out = "G:10A" if x % 2 == 0 else "G:10B"
+                out = "G:10A" if left else "G:10B"
             elif k == "fence" and ground != "G:001":
                 pass  # three pictures on one cell: the tree's tip gives way
             elif k == "bush":
-                out = "G:00E+G:005" if x % 2 == 0 else "G:00F+G:005"
+                out = "G:00E+G:005" if left else "G:00F+G:005"
             else:
-                out = f"{out}+G:{'00E' if x % 2 == 0 else '00F'}"
+                out = f"{out}+G:{'00E' if left else '00F'}"
         if y and k in ("grass", "tall", "flower", "bush", "path", "sign") and self.ground(x, y - 1) == "water" \
                 and self.kind(x, y - 1) not in ("building", "fence"):  # the lip of a south bank
             lip = "134" if self.ground(x + 1, y - 1) != "water" else "133"
@@ -301,7 +345,7 @@ class Map:
 
     def boulder(self, x, y, ground):
         """Crystal's 2x2 block of rock, standing in water or on land."""
-        part = self.c.id(x, y) - (0x12 if self.c.primary == OUTDOOR else 0x11)  # 0 1 / 2 3
+        part = self.c.id(x, y) - BOULDER[self.c.primary]  # 0 1 / 2 3
         top, left = part < 2, part % 2 == 0
         piece = ("068" if left else "06A") if top else ("078" if left else "07A")
         if ground == "G:001":
@@ -310,7 +354,7 @@ class Map:
 
     def border(self):
         ks = [self.of.get(v & 0x3FF, "building") for v in self.c.border]
-        if ks[0] == "tree":
+        if ks[0] in ("tree", "tree1"):
             return ["G:01C", "G:01D", "G:014", "G:015"]
         if ks[0] in ("water", "searock"):
             return ["G:12B"] * 4

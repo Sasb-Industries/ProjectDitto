@@ -33,7 +33,7 @@ OlivineLighthouse2F_GentlemanAlfredBeatenText:
 	.string "Ah! I can see that you're serious.$"
 
 OlivineLighthouse2F_GentlemanAlfredAfterBattleText:
-	.string "Up top is a POKé MON that keeps the\n"
+	.string "Up top is a POKéMON that keeps the\n"
 	.string "LIGHTHOUSE lit.\p"
 	.string "But I hear that it's sick now and can't\n"
 	.string "be cured by ordinary medicine.$"
