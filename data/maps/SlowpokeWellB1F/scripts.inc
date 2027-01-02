@@ -178,7 +178,7 @@ SlowpokeWellB1F_GruntM29AfterBattleText:
 	.string "we'll do anything for money!$"
 
 SlowpokeWellB1F_GruntM2SeenText:
-	.string "Quit taking SLOW-POKETAILS?\p"
+	.string "Quit taking SLOWPOKETAILS?\p"
 	.string "If we obeyed you, TEAM ROCKET's rep\n"
 	.string "would be ruined!$"
 
@@ -187,7 +187,7 @@ SlowpokeWellB1F_GruntM2BeatenText:
 
 SlowpokeWellB1F_GruntM2AfterBattleText:
 	.string "We need the money, but selling\n"
-	.string "SLOW-POKETAILS?\p"
+	.string "SLOWPOKETAILS?\p"
 	.string "It's tough being a ROCKET GRUNT!$"
 
 SlowpokeWellB1F_GruntF1SeenText:

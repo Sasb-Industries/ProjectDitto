@@ -176,5 +176,6 @@ Route40_StandingYoungsterText:
 	.string "shouldn't do badly at all.$"
 
 Route40_SignText:
-	.string "ROUTE 40 CIANWOOD CITY - OLIVINE CITY$"
+	.string "ROUTE 40\p"
+	.string "CIANWOOD CITY - OLIVINE CITY$"
 @ END ditto:import_crystal_events

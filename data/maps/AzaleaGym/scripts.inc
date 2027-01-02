@@ -221,6 +221,6 @@ AzaleaGym_TwinsAmyandmay2BeatenText:
 	.string "AMY & MAY: Oh, double goodness!$"
 
 AzaleaGym_TwinsAmyandmay2AfterBattleText:
-	.string "MAY: Our bug POKé MON lost! Oh, what a\n"
+	.string "MAY: Our bug POKéMON lost! Oh, what a\n"
 	.string "shame.$"
 @ END ditto:import_crystal_events

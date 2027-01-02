@@ -244,6 +244,6 @@ RuinsOfAlphOutside_RuinsOfAlphSignText:
 	.string "RUINS OF ALPH VISITORS WELCOME$"
 
 RuinsOfAlphOutside_RuinsOfAlphResearchCenterSignText:
-	.string "RUINS OF ALPH RESEARCH CENTER THE\n"
-	.string "AUTHORITY ON THE RUINS OF ALPH$"
+	.string "RUINS OF ALPH RESEARCH CENTER\p"
+	.string "THE AUTHORITY ON THE RUINS OF ALPH$"
 @ END ditto:import_crystal_events

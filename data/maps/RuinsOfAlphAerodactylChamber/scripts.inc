@@ -157,9 +157,9 @@ RuinsOfAlphAerodactylChamber_DescriptionSign::
 	end
 
 RuinsOfAlphAerodactylChamber_AncientReplicaText:
-	.string "It's a replica of an ancient POKé MON.$"
+	.string "It's a replica of an ancient POKéMON.$"
 
 RuinsOfAlphAerodactylChamber_DescriptionText:
-	.string "This flying POKé MON attacked its prey\n"
+	.string "This flying POKéMON attacked its prey\n"
 	.string "with saw-like fangs.$"
 @ END ditto:import_crystal_events

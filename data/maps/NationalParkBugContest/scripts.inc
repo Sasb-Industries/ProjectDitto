@@ -202,6 +202,7 @@ NationalParkBugContest_BattleNoticeText:
 	.string "NATIONAL PARK WARDEN'S OFFICE$"
 
 NationalParkBugContest_TrainerTipsText:
-	.string "TRAINER TIPS Print out MAIL by opening\n"
-	.string "it then pressing START.$"
+	.string "TRAINER TIPS\p"
+	.string "Print out MAIL by opening it then\n"
+	.string "pressing START.$"
 @ END ditto:import_crystal_events

@@ -69,7 +69,7 @@ BlackthornPokecenter1F_GentlemanText:
 
 BlackthornPokecenter1F_TwinText:
 	.string "There was this move I just had to teach\n"
-	.string "my POKé MON.\p"
+	.string "my POKéMON.\p"
 	.string "So I got the MOVE DELETER to make it\n"
 	.string "forget an HM move.$"
 @ END ditto:import_crystal_events

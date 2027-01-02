@@ -394,12 +394,12 @@ AzaleaTown_KurtsHouseSignText:
 	.string "KURT'S HOUSE$"
 
 AzaleaTown_AzaleaGymSignText:
-	.string "AZALEA TOWN POKéMON GYM LEADER: BUGSY\n"
+	.string "AZALEA TOWN POKéMON GYM LEADER: BUGSY\p"
 	.string "The Walking Bug POKéMON Encyclopedia$"
 
 AzaleaTown_SlowpokeWellSignText:
-	.string "SLOWPOKE WELL Also known as the\n"
-	.string "RAINMAKER WELL.\p"
+	.string "SLOWPOKE WELL\p"
+	.string "Also known as the RAINMAKER WELL.\p"
 	.string "Locals believe that a SLOWPOKE's yawn\n"
 	.string "summons rain.\p"
 	.string "Records show that a SLOWPOKE's yawn\n"
@@ -409,5 +409,6 @@ AzaleaTown_CharcoalKilnSignText:
 	.string "CHARCOAL KILN$"
 
 AzaleaTown_IlexForestSignText:
-	.string "ILEX FOREST Enter through the gate.$"
+	.string "ILEX FOREST\p"
+	.string "Enter through the gate.$"
 @ END ditto:import_crystal_events

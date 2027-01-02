@@ -207,7 +207,7 @@ SproutTower3F_SageTroyAfterBattleText:
 	.string "It is not far to the ELDER.$"
 
 SproutTower3F_SageNealSeenText:
-	.string "The ELDER's HM lights even pitchblack\n"
+	.string "The ELDER's HM lights even pitch-black\n"
 	.string "darkness.$"
 
 SproutTower3F_SageNealBeatenText:
