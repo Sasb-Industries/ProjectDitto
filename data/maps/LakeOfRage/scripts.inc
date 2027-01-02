@@ -204,7 +204,7 @@ LakeOfRage_Text_GrampsText:
 	.string "It's a bad omen!$"
 
 LakeOfRage_Text_GrampsTextClearedRocketHideout:
-	.string "Hahah! The MAGI-KARP are biting!$"
+	.string "Hahah! The MAGIKARP are biting!$"
 
 LakeOfRage_Text_MeetWesleyText:
 	.string "WESLEY: Well, how do you do?\p"
