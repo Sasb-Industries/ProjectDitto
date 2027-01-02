@@ -143,6 +143,7 @@ GFX_OVERRIDES = {
     "AzaleaTown": {"ObjectEvent": "OBJ_EVENT_GFX_BOY_3"},
     # the password MURKROW: a small bird, not the flaming MOLTRES sprite
     "TeamRocketBaseB3F": {"RocketBaseMurkrow": "OBJ_EVENT_GFX_KANTO_SPEAROW"},
+    "Route28SteelWingHouse": {"CelebritysFearow": "OBJ_EVENT_GFX_KANTO_FEAROW"},
     # Crystal's Mom is the player's grandmother here (Sasha, 2026-12-21).
     "PlayersHouse1F": {"MomScript": "OBJ_EVENT_GFX_OLD_WOMAN"},
 }
