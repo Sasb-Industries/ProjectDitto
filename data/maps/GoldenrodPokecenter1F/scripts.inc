@@ -142,8 +142,8 @@ GoldenrodPokecenter1F_PokefanF::
 @ Project Ditto: NEW LINE for Sasha's review
 GoldenrodPokecenter1F_Text_PokefanF:
 	.string "Oh my, your BAG looks so heavy!\p"
-	.string "My daughter wanted some EON MAIL, but\n"
-	.string "it can't be found anywhere these days.$"
+	.string "My daughter keeps all the MAIL she\n"
+	.string "gets. Hers weighs more than yours!$"
 
 @ Crystal assigns this object's script at run time (cutscene only); nothing to talk to.
 GoldenrodPokecenter1F_ObjectEvent::
@@ -159,6 +159,13 @@ GoldenrodPokecenter1F_Text_GameboyKid:
 	.string "battles by Game Link cable.\p"
 	.string "I've been practicing for weeks. I can't\n"
 	.string "afford to lose!$"
+
+@ Project Ditto: NEW LINE for Sasha's review (no type lesson)
+GoldenrodPokecenter1F_LassText:
+	.string "I ask every trainer which POKéMON is\n"
+	.string "the toughest.\p"
+	.string "No two of them ever give me the same\n"
+	.string "answer!$"
 
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for GoldenrodPokecenter1F, translated by tools/ditto/import_crystal_events.py.
@@ -176,12 +183,4 @@ GoldenrodPokecenter1F_NurseScript::
 GoldenrodPokecenter1F_LassScript::
 	msgbox GoldenrodPokecenter1F_LassText, MSGBOX_NPC
 	end
-
-GoldenrodPokecenter1F_LassText:
-	.string "A higher level POKéMON doesn't always\n"
-	.string "win.\p"
-	.string "After all, it may have a type\n"
-	.string "disadvantage.\p"
-	.string "I don't think there is a single POKéMON\n"
-	.string "that is the toughest.$"
 @ END ditto:import_crystal_events

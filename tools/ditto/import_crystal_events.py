@@ -456,7 +456,9 @@ class Text:
             elif cmd in ("text_ram", "text_decimal", "text_bcd", "text_asm", "text_far", "text_move", "text_box"):
                 self.buffered = True
                 cur.append("…")
-            elif cmd in ("if", "else", "endc", "done", "prompt", "text_end", "text_start", "text_promptbutton", "text_waitbutton",
+            elif cmd == "done":
+                break                 # what follows in the label is unused text (std_text's TrashCanText)
+            elif cmd in ("if", "else", "endc", "prompt", "text_end", "text_start", "text_promptbutton", "text_waitbutton",
                          "sound_item", "sound_fanfare", "text_dots", "text_pause", "text_low", "text_scroll",
                          "sound_caught_mon", "text_buffer"):
                 continue

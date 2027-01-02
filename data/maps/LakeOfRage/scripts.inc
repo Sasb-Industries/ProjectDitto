@@ -247,16 +247,39 @@ LakeOfRage_EventScript_MewGlimpse::
 	goto DittoMew_EventScript_NoGlimpse
 	end
 
+@ Project Ditto: stale once the Mahogany base is cleared
+LakeOfRage_SuperNerdScript::
+	lock
+	faceplayer
+	goto_if_set FLAG_JOHTO_STORY_ROCKET_BASE_CLEARED, LakeOfRage_SuperNerdScript_Cleared
+	msgbox LakeOfRage_SuperNerdText, MSGBOX_DEFAULT
+	release
+	end
+
+LakeOfRage_SuperNerdScript_Cleared::
+	msgbox LakeOfRage_SuperNerdText_Cleared, MSGBOX_DEFAULT
+	release
+	end
+
+LakeOfRage_SuperNerdText:
+	.string "I heard this lake was made by rampaging\n"
+	.string "GYARADOS.\p"
+	.string "I wonder if there is any connection to\n"
+	.string "their mass outbreak now?$"
+
+@ Project Ditto: NEW LINE for Sasha's review
+LakeOfRage_SuperNerdText_Cleared:
+	.string "I heard this lake was made by rampaging\n"
+	.string "GYARADOS.\p"
+	.string "Now that the outbreak is over, I can\n"
+	.string "study it in peace.$"
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for LakeOfRage, translated by tools/ditto/import_crystal_events.py.
 @ Crystal scene script not ported (story state): LakeOfRageNoop1Scene
 @ Crystal scene script not ported (story state): LakeOfRageNoop2Scene
 @ Crystal map callback not ported: MAPCALLBACK_NEWMAP, LakeOfRageFlypointCallback
 @ Crystal map callback not ported: MAPCALLBACK_OBJECTS, LakeOfRageWesleyCallback
-
-LakeOfRage_SuperNerdScript::
-	msgbox LakeOfRage_SuperNerdText, MSGBOX_NPC
-	end
 
 LakeOfRage_CooltrainerFScript::
 	msgbox LakeOfRage_CooltrainerFText, MSGBOX_NPC
@@ -293,12 +316,6 @@ LakeOfRage_TMDetect::
 LakeOfRage_Sign::
 	msgbox LakeOfRage_SignText, MSGBOX_SIGN
 	end
-
-LakeOfRage_SuperNerdText:
-	.string "I heard this lake was made by rampaging\n"
-	.string "GYARADOS.\p"
-	.string "I wonder if there is any connection to\n"
-	.string "their mass outbreak now?$"
 
 LakeOfRage_CooltrainerFText:
 	.string "Did my eyes deceive me? I saw a red\n"

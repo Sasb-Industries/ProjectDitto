@@ -153,9 +153,7 @@ DittoJohto_EventScript_TrashCan::
 	end
 
 DittoJohto_Text_TrashCanText:
-	.string "There's nothing in here… A POKéMON may\n"
-	.string "be able to move this. Maybe a POKéMON\l"
-	.string "can break this.$"
+	.string "There's nothing in here…$"
 
 DittoJohto_EventScript_TeamRocketOath::
 	msgbox DittoJohto_Text_TeamRocketOathText, MSGBOX_SIGN

@@ -125,8 +125,8 @@ AzaleaGym_Text_AzaleaGymGuideText:
 	.string "Yo, challenger!\p"
 	.string "BUGSY's young, but his knowledge of bug\n"
 	.string "POKéMON is for real.\p"
-	.string "With all those BADGES you know your\n"
-	.string "types. FIRE hurts every bug he has.\p"
+	.string "I bet you know FIRE hurts every bug he\n"
+	.string "has. Well, so does he.\p"
 	.string "So he taught some of them ROCK SLIDE.\n"
 	.string "Mind your FIRE POKéMON!$"
 

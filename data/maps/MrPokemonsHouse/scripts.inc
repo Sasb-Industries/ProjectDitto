@@ -146,10 +146,11 @@ MrPokemonsHouse_ObjectEvent::
 	msgbox MrPokemonsHouse_Text_OakWaiting, MSGBOX_NPC
 	end
 
+@ Project Ditto: NEW LINE for Sasha's review
 MrPokemonsHouse_Text_OakSpeech:
-	.string "OAK: Aha! So you're {PLAYER}!\p"
-	.string "I'm OAK! A POKéMON researcher. We met\n"
-	.string "in KANTO, remember?\p"
+	.string "OAK: Aha! {PLAYER}! It's me, OAK!\p"
+	.string "Fancy meeting you all the way out\n"
+	.string "here!\p"
 	.string "I was just visiting my old friend\n"
 	.string "MR.POKéMON.\p"
 	.string "I heard you were running an errand for\n"

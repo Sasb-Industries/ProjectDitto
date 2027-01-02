@@ -67,10 +67,11 @@ VioletKylesHouse_PokefanMScript::
 	msgbox VioletKylesHouse_Text_MyBoy, MSGBOX_NPC
 	end
 
+@ Project Ditto: NEW LINE for Sasha's review (no trading lesson)
 VioletKylesHouse_Text_MyBoy:
-	.string "A POKéMON you get in a trade grows\n"
-	.string "quickly.\p"
-	.string "My boy trades every chance he gets!$"
+	.string "My boy would swap his own shoes for a\n"
+	.string "POKéMON if anybody asked.\p"
+	.string "So watch your feet while he's around!$"
 
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for VioletKylesHouse, translated by tools/ditto/import_crystal_events.py.

@@ -66,7 +66,7 @@ EarlsPokemonAcademy_EventScript_NotebookDone::
 EarlsPokemonAcademy_EarlIntro:
 	.string "EARL, I am!\p"
 	.string "Wonderful are POKéMON, yes!\p"
-	.string "A visitor with many BADGES! Honored my\n"
+	.string "A visitor from far away! Honored my\n"
 	.string "academy is!\p"
 	.string "Of winning, my lesson today is. Hear\n"
 	.string "it, would you?$"

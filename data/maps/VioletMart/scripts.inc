@@ -41,10 +41,11 @@ VioletMart_CooltrainerMScript::
 	msgbox VioletMart_Text_FruitTrees, MSGBOX_NPC
 	end
 
+@ Project Ditto: NEW LINE for Sasha's review (the fruit tree news was said four times)
 VioletMart_Text_FruitTrees:
-	.string "The fruit trees around here bear again\n"
-	.string "every day.\p"
-	.string "I never pass one without looking!$"
+	.string "I came in to buy one REVIVE.\n"
+	.string "I'm leaving with a BAG full of things.\p"
+	.string "How do they do it?$"
 
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for VioletMart, translated by tools/ditto/import_crystal_events.py.

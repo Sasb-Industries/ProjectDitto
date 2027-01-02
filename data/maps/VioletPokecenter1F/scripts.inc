@@ -96,13 +96,14 @@ VioletPokecenter1F_EventScript_AidePartyFull::
 VioletPokecenter1F_Text_ReceivedEgg:
 	.string "{PLAYER} received the EGG!$"
 
+@ Project Ditto: NEW LINE for Sasha's review
 VioletPokecenter1F_Text_AideGiveEgg:
 	.string "You've raised EGGS before, I'm sure.\n"
 	.string "Keep it with lively POKéMON.\p"
 	.string "{PLAYER}, you're the only person we can\n"
 	.string "rely on.\p"
-	.string "Please bring that EGG to PROF. ELM\n"
-	.string "once it hatches!$"
+	.string "Please show PROF.ELM what hatches\n"
+	.string "from it!$"
 
 VioletPokecenter1F_AideFavor:
 	.string "{PLAYER}, long time, no see.\p"
@@ -144,6 +145,13 @@ VioletPokecenter1F_Text_Silph:
 	.string "at SILPH CO.\p"
 	.string "…Say, you're about that age.$"
 
+@ Project Ditto: NEW LINE for Sasha's review (no obedience lesson for a trainer with twelve badges)
+VioletPokecenter1F_YoungsterText:
+	.string "I traded for a really strong POKéMON.\n"
+	.string "It naps when I tell it to fight!\p"
+	.string "I suppose it wants to see more BADGES\n"
+	.string "than I have.$"
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for VioletPokecenter1F, translated by tools/ditto/import_crystal_events.py.
 
@@ -158,10 +166,4 @@ VioletPokecenter1F_VioletPokecenterNurse::
 VioletPokecenter1F_YoungsterScript::
 	msgbox VioletPokecenter1F_YoungsterText, MSGBOX_NPC
 	end
-
-VioletPokecenter1F_YoungsterText:
-	.string "POKéMON are smart. They won't obey a\n"
-	.string "trainer they don't respect.\p"
-	.string "Without the right GYM BADGES, they will\n"
-	.string "just do as they please.$"
 @ END ditto:import_crystal_events

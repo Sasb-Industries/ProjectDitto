@@ -41,7 +41,7 @@ DittoJohto_Text_HeyItsFruit:
 	.string "{STR_VAR_1}!$"
 
 DittoJohto_Text_FruitPackIsFull:
-	.string "But the PACK is\n"
+	.string "But the BAG is\n"
 	.string "full…$"
 
 DittoJohto_Text_NothingHere:

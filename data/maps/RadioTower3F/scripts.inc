@@ -127,6 +127,12 @@ RadioTower3F_Text_RadioTower3FCooltrainerFItsSunnyDayText:
 RadioTower3F_Text_RadioTower3FCooltrainerFYouWereMarvelousText:
 	.string "You were simply marvelous!$"
 
+@ Project Ditto: NEW LINE for Sasha's review (386 species, not 200)
+RadioTower3F_SuperNerdText:
+	.string "We have recordings of the cries of all\n"
+	.string "POKéMON that have been found.\p"
+	.string "We must have hundreds of kinds.$"
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for RadioTower3F, translated by tools/ditto/import_crystal_events.py.
 @ Crystal map callback not ported: MAPCALLBACK_TILES, RadioTower3FCardKeyShutterCallback
@@ -162,11 +168,6 @@ RadioTower3F_PersonnelSign::
 RadioTower3F_PokemonMusicSign::
 	msgbox RadioTower3F_PokemonMusicSignText, MSGBOX_SIGN
 	end
-
-RadioTower3F_SuperNerdText:
-	.string "We have recordings of the cries of all\n"
-	.string "POKéMON that have been found.\p"
-	.string "We must have about 200 kinds.$"
 
 RadioTower3F_GruntM7SeenText:
 	.string "I've been given strict orders.\p"
