@@ -64,16 +64,29 @@ RadioTower2F_Text_RadioTower2FBuenaPasswordIsHelpText:
 	.string "BUENA: Huh? Today's password?\p"
 	.string "HELP, of course!$"
 
+RadioTower2F_TrainerGruntM4::
+	trainerbattle_single TRAINER_JOHTO_GRUNTM_4, RadioTower2F_GruntM4SeenText, RadioTower2F_GruntM4BeatenText
+	msgbox RadioTower2F_GruntM4AfterBattleText, MSGBOX_AUTOCLOSE
+	end
+
+@ Project Ditto: NEW LINE for Sasha's review (TEAM ROCKET has only just lost at SILPH CO.)
+RadioTower2F_GruntM4SeenText:
+	.string "They say TEAM ROCKET was finished at\n"
+	.string "SILPH CO.\p"
+	.string "But we're making a comeback here!$"
+
+RadioTower2F_GruntM4BeatenText:
+	.string "Gwah! Don't get cute!$"
+
+RadioTower2F_GruntM4AfterBattleText:
+	.string "We won't let you ruin our plans for our\n"
+	.string "comeback!$"
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for RadioTower2F, translated by tools/ditto/import_crystal_events.py.
 
 RadioTower2F_SuperNerdScript::
 	msgbox RadioTower2F_SuperNerdText, MSGBOX_NPC
-	end
-
-RadioTower2F_TrainerGruntM4::
-	trainerbattle_single TRAINER_JOHTO_GRUNTM_4, RadioTower2F_GruntM4SeenText, RadioTower2F_GruntM4BeatenText
-	msgbox RadioTower2F_GruntM4AfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
 RadioTower2F_TrainerGruntM5::
@@ -125,18 +138,6 @@ RadioTower2F_PokemonRadioSign::
 RadioTower2F_SuperNerdText:
 	.string "You can listen to the radio anywhere.\n"
 	.string "Tune in!$"
-
-RadioTower2F_GruntM4SeenText:
-	.string "Three years ago, TEAM ROCKET was\n"
-	.string "forced to disband.\p"
-	.string "But we're making a comeback here!$"
-
-RadioTower2F_GruntM4BeatenText:
-	.string "Gwah! Don't get cute!$"
-
-RadioTower2F_GruntM4AfterBattleText:
-	.string "We won't let you ruin our plans for our\n"
-	.string "comeback!$"
 
 RadioTower2F_GruntM5SeenText:
 	.string "We're TEAM ROCKET, the exploiters of\n"
@@ -193,8 +194,8 @@ RadioTower2F_SalesSignText:
 	.string "2F SALES$"
 
 RadioTower2F_OaksPKMNTalkSignText:
-	.string "PROF.OAK'S POKéMON TALK The Hottest\n"
-	.string "Show on the Air!$"
+	.string "PROF.OAK'S POKéMON TALK\p"
+	.string "The Hottest Show on the Air!$"
 
 RadioTower2F_PokemonRadioSignText:
 	.string "Anywhere, Anytime POKéMON Radio$"

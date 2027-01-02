@@ -73,7 +73,8 @@ RadioTower3F_EventScript_IsDirectorSafe::
 
 RadioTower3F_EventScript_GiveSunnyDay::
 	msgbox RadioTower3F_Text_RadioTower3FCooltrainerFYoureMyHeroText, MSGBOX_DEFAULT
-	giveitem ITEM_TM11
+	@ Project Ditto: a SUN STONE, not Crystal's TM (SUNNY DAY lies free in KANTO's SAFARI ZONE).
+	giveitem ITEM_SUN_STONE
 	goto_if_eq VAR_RESULT, FALSE, RadioTower3F_EventScript_SunnyDayNoRoom
 	setflag FLAG_JOHTO_A7_GOT_SUNNY_DAY
 	msgbox RadioTower3F_Text_RadioTower3FCooltrainerFItsSunnyDayText, MSGBOX_DEFAULT
@@ -93,7 +94,7 @@ RadioTower3F_Text_InsertedTheCardKeyText:
 	.string "{PLAYER} inserted the CARD KEY.$"
 
 RadioTower3F_Text_RadioTower3FGymGuideText_Rockets:
-	.string "To trainers, POKé MON are their beloved\n"
+	.string "To trainers, POKéMON are their beloved\n"
 	.string "partners.\p"
 	.string "It's terrible how TEAM ROCKET is trying\n"
 	.string "to control POKéMON.$"
@@ -118,9 +119,10 @@ RadioTower3F_Text_RadioTower3FCooltrainerFYoureMyHeroText:
 	.string "Thank you! You're my hero!\p"
 	.string "This is a token of my appreciation.$"
 
+@ Project Ditto: NEW LINE for Sasha's review
 RadioTower3F_Text_RadioTower3FCooltrainerFItsSunnyDayText:
-	.string "It's SUNNY DAY. It powers up firetype\n"
-	.string "moves for a while.$"
+	.string "It's a SUN STONE. I held it tight while\n"
+	.string "the ROCKETS were here. It's yours now.$"
 
 RadioTower3F_Text_RadioTower3FCooltrainerFYouWereMarvelousText:
 	.string "You were simply marvelous!$"
