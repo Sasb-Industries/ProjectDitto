@@ -1,7 +1,7 @@
 # The Burned Tower's basement: a cave under the tower.
 set CaveBrown
 primary General
-rules cave look=brown
+rules cave look=brown tiers=18
 # the script hides the ladder up until the beasts have gone
 extra FLOOR 001 = Cave:281
 extra LADDER 016 = Cave:296
