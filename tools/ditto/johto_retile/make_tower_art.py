@@ -13,6 +13,7 @@ Themes, one family:
   dojo    Cianwood's fighting hall: the Dojo's planks, red-brown timber and boulders
   spirit  Ecruteak's gym: dark violet planks round a pit of darkness
 """
+import math
 import json
 import zlib
 from pathlib import Path
@@ -482,8 +483,9 @@ def painting(T, half):
     return p
 
 
-def pillar(T, col, row):
-    """The great pillar in the middle of a tower: 32 by 48, from the ceiling to its stone foot."""
+def pillar(T, col, row, bend=0):
+    """The great pillar in the middle of a tower: 32 by 48, from the ceiling to its stone foot.
+    `bend`: how far its middle leans as it sways (-2 to 2); the collar and the foot stay."""
     big = Image.new("RGBA", (32, 48), (0, 0, 0, 0))
     for y in range(3):
         for x in range(2):
@@ -510,6 +512,14 @@ def pillar(T, col, row):
     box(25, 0, 28, 41, deep)
     for x, y0, y1 in ((13, 7, 19), (17, 20, 33), (12, 27, 36), (18, 7, 12), (22, 22, 30), (7, 14, 18)):
         box(x, y0, x, y1, dark)     # grain
+    if bend:
+        straight = big.copy().load()
+        for y in range(7, 37):
+            by = round(bend * math.sin(math.pi * (y - 6) / 31))
+            for x in range(2, 30):  # the floor it leaves on one side, as its own row has it at the edge
+                q[x, y] = straight[0 if x < 16 else 31, y]
+            for x in range(2, 30):
+                q[x + by, y] = straight[x, y]
     box(0, 0, 31, 6, OUT)           # the collar under the ceiling
     box(1, 0, 30, 1, deep)
     box(1, 2, 30, 4, light)
@@ -903,7 +913,7 @@ def draw(theme, name):
     if kind == "painting":
         return painting(T, int(rest))
     if kind == "pillar":
-        return pillar(T, int(rest[0]), int(rest[1]))
+        return pillar(T, int(rest[0]), int(rest[1]), int(rest[2:] or 0))
     if kind in ("ladderup", "ladderdown"):
         return ladder(T, kind == "ladderup", rest)
     if kind == "burntladder":
@@ -952,6 +962,7 @@ def main():
     for theme, names in keys.items():
         if "void" not in names:     # every map's border
             names.append("void")
+        names += [f"{n}{bend:+d}" for n in names if n.startswith("pillar:") for bend in (-2, -1, 1, 2)]
         sheet = Image.new("RGBA", (16 * 16, 16 * ((len(names) + 15) // 16)), (0, 0, 0, 0))
         places = {}
         for n, name in enumerate(names):

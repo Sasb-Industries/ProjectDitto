@@ -46,3 +46,9 @@ void InitTilesetAnim_KantoCeladonGym(void);
 void InitTilesetAnim_KantoSilphCo(void);
 void InitTilesetAnim_KantoMtEmber(void);
 // END ditto:import_frlg
+
+// BEGIN ditto:retile_johto (generated, do not edit by hand)
+void InitTilesetAnim_JohtoFrSproutTower(void);
+
+void InitTilesetAnim_JohtoFrTinTower(void);
+// END ditto:retile_johto

@@ -2007,7 +2007,7 @@ const struct Tileset gTileset_JohtoFrSproutTower =
     .palettes = gTilesetPalettes_JohtoFrSproutTower,
     .metatiles = gMetatiles_JohtoFrSproutTower,
     .metatileAttributes = gMetatileAttributes_JohtoFrSproutTower,
-    .callback = NULL,
+    .callback = InitTilesetAnim_JohtoFrSproutTower,
 };
 
 const struct Tileset gTileset_JohtoFrStation =
@@ -2029,7 +2029,7 @@ const struct Tileset gTileset_JohtoFrTinTower =
     .palettes = gTilesetPalettes_JohtoFrTinTower,
     .metatiles = gMetatiles_JohtoFrTinTower,
     .metatileAttributes = gMetatileAttributes_JohtoFrTinTower,
-    .callback = NULL,
+    .callback = InitTilesetAnim_JohtoFrTinTower,
 };
 
 const struct Tileset gTileset_JohtoFrTowerHall =

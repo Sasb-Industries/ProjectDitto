@@ -57,6 +57,13 @@ that makes counter corners (`IlexForestAzaleaGate.txt`). Look at these drawings 
 After a `git checkout` of built files, run the tool without `--only` once: `--only` rewrites `layouts.json` for every
 map but builds only the sets you name.
 
+## Tiles that move
+
+A rules module may have `frames(c)`: for a token, the eight or so tokens it shows in turn, sixteen game frames each
+(`rules_tower.py`: the swaying pillar of Sprout Tower and Tin Tower). Only the 8x8 tiles that differ move, they are
+never shared with still ones, and the tool writes the C (`anim.h` in the set's folder, `src/data/tilesets/johto_fr_anims.h`).
+All frames of a tile must fit one palette. Test: `jp_tower_sway`.
+
 ## Limits
 
 A set holds 384 new metatiles, 384 tiles and six palettes of 15 colours; the tool stops if a set is too full. Maps that
