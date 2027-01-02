@@ -126,6 +126,15 @@ MahoganyTown_Text_GrampsTextClearedRocketHideout:
 	.string "That should be good news for the\n"
 	.string "anglers there.$"
 
+MahoganyTown_RagecandybarSign::
+	msgbox MahoganyTown_RagecandybarSignText, MSGBOX_SIGN
+	end
+
+@ Project Ditto: NEW LINE for Sasha's review (the merchant sells SODA POP here)
+MahoganyTown_RagecandybarSignText:
+	.string "While visiting MAHOGANY TOWN, try a\n"
+	.string "cold SODA POP!$"
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for MahoganyTown, translated by tools/ditto/import_crystal_events.py.
 @ Crystal scene script not ported (story state): MahoganyTownNoop1Scene, SCENE_MAHOGANYTOWN_TRY_RAGECANDYBAR
@@ -149,10 +158,6 @@ MahoganyTown_Sign::
 	msgbox MahoganyTown_SignText, MSGBOX_SIGN
 	end
 
-MahoganyTown_RagecandybarSign::
-	msgbox MahoganyTown_RagecandybarSignText, MSGBOX_SIGN
-	end
-
 MahoganyTown_MahoganyGymSign::
 	msgbox MahoganyTown_MahoganyGymSignText, MSGBOX_SIGN
 	end
@@ -173,10 +178,6 @@ MahoganyTown_LassText:
 MahoganyTown_SignText:
 	.string "MAHOGANY TOWN\p"
 	.string "Welcome to the Home of the Ninja$"
-
-MahoganyTown_RagecandybarSignText:
-	.string "While visiting MAHOGANY TOWN, try a\n"
-	.string "RAGECANDYBAR!$"
 
 MahoganyTown_MahoganyGymSignText:
 	.string "MAHOGANY TOWN POKéMON GYM LEADER:\n"
