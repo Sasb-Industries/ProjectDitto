@@ -7,6 +7,7 @@ test(function()
     for _, c in ipairs({{12, 15, KEY.LEFT, "east"}, {11, 16, KEY.UP, "below"}}) do
         clearflag(C.FLAG_JOHTO_A2_GOT_UNOWN_DEX)
         clearflag(C.FLAG_JOHTO_HIDE_RUINS_OF_ALPH_OUTSIDE_SCIENTIST)
+        setflag(C.FLAG_JOHTO_HIDE_RUINS_OF_ALPH_RESEARCH_CENTER_SCIENTIST) -- he is away until the lab scene
         warp(C.MAP_RUINS_OF_ALPH_OUTSIDE, c[1], c[2])
         wait(30)
         expect(keObjectAt(11, 15) ~= nil, c[4] .. ": the scientist waits")
@@ -23,5 +24,6 @@ test(function()
         wait(120)
         ja2ReadAll(24)
         expect(hascontrol() and flag(C.FLAG_JOHTO_A2_GOT_UNOWN_DEX), c[4] .. ": the lab scene finished")
+        expect(emu:read16(SYM.gDittoBadStepCount) == bad, c[4] .. ": no bad step in the lab either (" .. jp2Bad(bad) .. ")")
     end
 end)
