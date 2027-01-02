@@ -1,0 +1,4 @@
+# Mt. Mortar: Rock Tunnel's grey-green rock.
+set CaveMortar
+primary General
+rules cave look=mortar
