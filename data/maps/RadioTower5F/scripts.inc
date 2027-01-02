@@ -14,6 +14,7 @@ RadioTower5F_OnTransition::
 RadioTower5F_EventScript_FakeDirector::
 	lockall
 	applymovement LOCALID_RADIO_TOWER_5F_DIRECTOR, Common_Movement_FaceUp
+	waitmovement 0
 	applymovement LOCALID_RADIO_TOWER_5F_DIRECTOR, Common_Movement_ExclamationMark
 	waitmovement 0
 	msgbox RadioTower5F_Text_FakeDirectorTextBefore1, MSGBOX_DEFAULT
@@ -222,16 +223,17 @@ RadioTower5F_Text_FakeDirectorTextAfter:
 	.string "We stashed the real DIRECTOR in the\n"
 	.string "UNDERGROUND WAREHOUSE.\p"
 	.string "It's at the far end of the\n"
-	.string "UNDER-GROUND.\p"
+	.string "UNDERGROUND.\p"
 	.string "But I doubt you'll get that far.$"
 
+@ Project Ditto: NEW LINE for Sasha's review ("back to lead us")
 RadioTower5F_Text_RadioTower5FRocketBossBeforeText:
 	.string "Oh? You managed to get this far?\p"
 	.string "You must be quite the trainer.\p"
 	.string "We intend to take over this RADIO\n"
 	.string "STATION and announce our comeback.\p"
 	.string "That should bring our boss GIOVANNI\n"
-	.string "back from his solo training.\p"
+	.string "back to lead us.\p"
 	.string "We are going to regain our former glory.\p"
 	.string "I won't allow you to interfere with our\n"
 	.string "plans.$"
@@ -239,8 +241,11 @@ RadioTower5F_Text_RadioTower5FRocketBossBeforeText:
 RadioTower5F_Text_RadioTower5FRocketBossWinText:
 	.string "No! Forgive me, GIOVANNI!$"
 
+@ Project Ditto: NEW LINE for Sasha's review (second page)
 RadioTower5F_Text_RadioTower5FDirectorThankYouText:
 	.string "DIRECTOR: {PLAYER}, thank you!\p"
+	.string "SILPH CO. in KANTO, and now my tower.\n"
+	.string "You make a habit of this!\p"
 	.string "Your courageous actions have saved\n"
 	.string "POKéMON nationwide.\p"
 	.string "I know it's not much, but please take\n"

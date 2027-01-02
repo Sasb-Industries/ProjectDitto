@@ -524,6 +524,7 @@ GoldenrodUndergroundSwitchRoomEntrances_EventScript_Rival2::
 
 GoldenrodUndergroundSwitchRoomEntrances_EventScript_RivalEnters::
 	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_FaceRight
+	waitmovement 0
 	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_ExclamationMark
 	waitmovement 0
 	fadeoutbgm 1

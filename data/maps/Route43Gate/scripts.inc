@@ -15,56 +15,133 @@ Route43Gate_RocketTollScene::
 	setvar VAR_JOHTO_A6_ROUTE43_TOLL, 1
 	goto_if_set FLAG_JOHTO_STORY_ROCKET_BASE_CLEARED, Route43Gate_TollSceneEnd
 	playbgm MUS_GSC_ROCKET_ENCOUNTER, FALSE
+	@ Crystal's two shakedowns: heading south the ROCKETS close in from below, heading north from above
+	getplayerxy VAR_0x8004, VAR_0x8005
+	goto_if_ge VAR_0x8005, 4, Route43Gate_Northbound
+	@ Crystal steps the player in from the doorway; the door's own step has usually done it already
+	call_if_eq VAR_0x8005, 0, Route43Gate_StepIn
 	applymovement 3, Common_Movement_ExclamationMark
+	waitmovement 0
+	applymovement 3, Route43Gate_Movement_Rocket2BlocksSouth
+	waitmovement 0
+	applymovement 2, Common_Movement_FaceUp
+	waitmovement 0
 	applymovement 2, Common_Movement_ExclamationMark
 	waitmovement 0
-	applymovement 2, Route43Gate_Movement_Rocket1Blocks
-	applymovement 3, Route43Gate_Movement_Rocket2Blocks
+	applymovement 2, Route43Gate_Movement_Rocket1BlocksSouth
 	waitmovement 0
-	msgbox Route43Gate_Text_RocketTextTollFee, MSGBOX_DEFAULT
-	checkmoney 1000
-	goto_if_eq VAR_RESULT, FALSE, Route43Gate_TollBroke
-	removemoney 1000
-	msgbox Route43Gate_Text_RocketTextThankYou, MSGBOX_DEFAULT
+	call Route43Gate_TakeToll
+	closemessage
+	applymovement 2, Route43Gate_Movement_Rocket1PassSouth
+	applymovement 3, Route43Gate_Movement_Rocket2PassSouth
+	waitmovement 0
 	goto Route43Gate_TollTaken
 
-@ Crystal takes everything the player has when they cannot pay in full.
-Route43Gate_TollBroke::
-	special DittoTakeAllMoney
-	msgbox Route43Gate_Text_RocketTextAllYouGot, MSGBOX_DEFAULT
-	goto Route43Gate_TollTaken
+Route43Gate_StepIn::
+	applymovement OBJ_EVENT_ID_PLAYER, Route43Gate_Movement_PlayerStepsIn
+	waitmovement 0
+	return
 
+Route43Gate_Northbound::
+	applymovement 2, Common_Movement_ExclamationMark
+	waitmovement 0
+	applymovement 2, Route43Gate_Movement_Rocket1BlocksNorth
+	waitmovement 0
+	applymovement 3, Common_Movement_FaceDown
+	waitmovement 0
+	applymovement 3, Common_Movement_ExclamationMark
+	waitmovement 0
+	applymovement 3, Route43Gate_Movement_Rocket2BlocksNorth
+	waitmovement 0
+	call Route43Gate_TakeToll
+	closemessage
+	applymovement 3, Route43Gate_Movement_Rocket2PassNorth
+	applymovement 2, Route43Gate_Movement_Rocket1PassNorth
+	waitmovement 0
 Route43Gate_TollTaken::
-	applymovement 2, Route43Gate_Movement_Rocket1Leaves
-	applymovement 3, Route43Gate_Movement_Rocket2Leaves
-	waitmovement 0
 	fadedefaultbgm
 Route43Gate_TollSceneEnd::
 	releaseall
 	end
 
-Route43Gate_Movement_Rocket1Blocks:
-	walk_fast_right
-	walk_fast_right
-	face_down
+Route43Gate_TakeToll::
+	msgbox Route43Gate_Text_RocketTextTollFee, MSGBOX_DEFAULT
+	checkmoney 1000
+	goto_if_eq VAR_RESULT, FALSE, Route43Gate_TollBroke
+	removemoney 1000
+	msgbox Route43Gate_Text_RocketTextThankYou, MSGBOX_DEFAULT
+	return
+
+@ Crystal takes everything the player has when they cannot pay in full.
+Route43Gate_TollBroke::
+	special DittoTakeAllMoney
+	msgbox Route43Gate_Text_RocketTextAllYouGot, MSGBOX_DEFAULT
+	return
+
+Route43Gate_Movement_PlayerStepsIn:
+	walk_down
 	step_end
 
-Route43Gate_Movement_Rocket2Blocks:
-	walk_fast_left
-	walk_fast_left
-	face_down
-	step_end
-
-Route43Gate_Movement_Rocket1Leaves:
-	walk_fast_left
-	walk_fast_left
-	face_down
-	step_end
-
-Route43Gate_Movement_Rocket2Leaves:
+Route43Gate_Movement_Rocket1BlocksSouth:
+	walk_fast_up
+	walk_fast_up
 	walk_fast_right
 	walk_fast_right
 	face_up
+	step_end
+
+Route43Gate_Movement_Rocket1PassSouth:
+	walk_fast_left
+	walk_fast_left
+	walk_fast_down
+	walk_fast_down
+	step_end
+
+Route43Gate_Movement_Rocket2BlocksSouth:
+	walk_fast_up
+	walk_fast_up
+	walk_fast_left
+	walk_fast_left
+	face_up
+	step_end
+
+Route43Gate_Movement_Rocket2PassSouth:
+	walk_fast_right
+	walk_fast_right
+	walk_fast_down
+	walk_fast_down
+	face_up
+	step_end
+
+Route43Gate_Movement_Rocket1BlocksNorth:
+	walk_fast_down
+	walk_fast_down
+	walk_fast_right
+	walk_fast_right
+	face_down
+	step_end
+
+Route43Gate_Movement_Rocket1PassNorth:
+	walk_fast_left
+	walk_fast_left
+	walk_fast_up
+	walk_fast_up
+	face_down
+	step_end
+
+Route43Gate_Movement_Rocket2BlocksNorth:
+	walk_fast_down
+	walk_fast_down
+	walk_fast_left
+	walk_fast_left
+	face_down
+	step_end
+
+Route43Gate_Movement_Rocket2PassNorth:
+	walk_fast_right
+	walk_fast_right
+	walk_fast_up
+	walk_fast_up
 	step_end
 
 Route43Gate_OfficerScript_GuardWithSludgeBomb::

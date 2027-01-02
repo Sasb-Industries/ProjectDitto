@@ -113,6 +113,11 @@ RIVAL_NAME = "SILVER"     # Crystal's <RIVAL>: the Johto rival's name is fixed (
 
 # Crystal script label -> {"label": our hand-written label} for hand-made objects that stand in
 # for a Crystal one (the object keeps Crystal's place, sprite and movement). Per map.
+# Compounds that keep their hyphen when Crystal breaks a line after it (the other line-end hyphens
+# are only Crystal's word splitting).
+# A page that ends in one of these has not ended its sentence.
+ABBREVIATIONS = {"MT.", "PROF.", "DEPT.", "CAPT.", "MR.", "MRS."}
+
 HAND_OVERRIDES = {
     "AzaleaGym": {"AzaleaGymBugsyScript": {"label": "AzaleaGym_EventScript_Bugsy", "keep": True}},
     "VioletGym": {"VioletGymFalknerScript": {"label": "VioletGym_EventScript_Falkner", "keep": True}},
@@ -141,6 +146,14 @@ GFX_OVERRIDES = {
     "Route39": {"Route39Miltank": "OBJ_EVENT_GFX_JOHTO_MILTANK"},
     "Route39Barn": {"MoomooScript": "OBJ_EVENT_GFX_JOHTO_MILTANK"},
     "OlivineLighthouse6F": {"OlivineLighthouseAmphy": "OBJ_EVENT_GFX_JOHTO_AMPHAROS"},
+    "TeamRocketBaseB3F": {"RocketBaseMurkrow": "OBJ_EVENT_GFX_JOHTO_MURKROW"},
+    "IlexForest": {"IlexForestFarfetchdScript": "OBJ_EVENT_GFX_JOHTO_FARFETCHD"},
+    "CharcoalKiln": {"CharcoalKilnFarfetchd": "OBJ_EVENT_GFX_JOHTO_FARFETCHD"},
+    "Route30": {"ObjectEvent": "OBJ_EVENT_GFX_JOHTO_RATTATA"},
+    "BlackthornDragonSpeechHouse": {"BlackthornDragonSpeechHouseDratiniScript": "OBJ_EVENT_GFX_JOHTO_DRATINI"},
+    "NationalPark": {"NationalParkPersian": "OBJ_EVENT_GFX_JOHTO_PERSIAN"},
+    "RadioTower4F": {"RadioTowerMeowth": "OBJ_EVENT_GFX_KANTO_MEOWTH"},
+    "Route28SteelWingHouse": {"CelebritysFearow": "OBJ_EVENT_GFX_KANTO_FEAROW"},
     # Crystal's Mom is the player's grandmother here (Sasha, 2026-12-21).
     "PlayersHouse1F": {"MomScript": "OBJ_EVENT_GFX_OLD_WOMAN"},
 }
@@ -470,7 +483,8 @@ class Text:
 
     def merged(self):
         """Paragraphs as lists of converted words. Crystal's \"para\" is a page break of its two-line
-        box, often in mid-sentence; a break after a line that does not end a sentence is joined."""
+        box, often in mid-sentence; a break after a line that does not end a sentence is joined. A
+        page in capitals only is a sign's heading and keeps its page."""
         paras = []
         for lines in self.paragraphs:
             words = []
@@ -484,8 +498,9 @@ class Text:
                 words += ws
             if not words:
                 continue
-            if paras and not re.search(r"[.!?…:)\"'\u201d]$", paras[-1][-1]) and not paras[-1][-1].endswith("$") \
-                    and not (self.is_title(paras[-1]) and not words[0][:1].islower()):
+            if paras and (paras[-1][-1] in ABBREVIATIONS or not re.search(r"[.!?…:)\"'\u201d]$", paras[-1][-1])
+                    and not paras[-1][-1].endswith("$")
+                    and not (self.is_title(paras[-1]) and not words[0][:1].islower())):
                 joined = None
                 if paras[-1][-1].endswith("-") and len(paras[-1][-1]) > 1:
                     joined = join_split(paras[-1][-1][:-1], words[0])      # split over a page break

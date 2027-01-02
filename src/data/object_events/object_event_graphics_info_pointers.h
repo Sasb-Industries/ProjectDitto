@@ -61,8 +61,19 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_ItemBall;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_JohtoFruitTree;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_DittoIncubator;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_DittoJirachi;
+// ditto:johto_mons_extern begin (make_johto_pokemon_objects.py)
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_JohtoMiltank;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_JohtoAmpharos;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_JohtoRedGyarados;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_JohtoDragonite;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_JohtoFarfetchd;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_JohtoMurkrow;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_JohtoElectrode;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_JohtoDratini;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_JohtoPersian;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_JohtoButterfree;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_JohtoRattata;
+// ditto:johto_mons_extern end
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_DittoSkyRock;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BerryTree;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BerryTreeEarlyStages;
@@ -450,8 +461,19 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_DITTO_INCUBATOR] =          &gObjectEventGraphicsInfo_DittoIncubator,
     [OBJ_EVENT_GFX_DITTO_JIRACHI] =            &gObjectEventGraphicsInfo_DittoJirachi,
     [OBJ_EVENT_GFX_DITTO_SKY_ROCK] =           &gObjectEventGraphicsInfo_DittoSkyRock,
-    [OBJ_EVENT_GFX_JOHTO_MILTANK] =            &gObjectEventGraphicsInfo_JohtoMiltank,
-    [OBJ_EVENT_GFX_JOHTO_AMPHAROS] =           &gObjectEventGraphicsInfo_JohtoAmpharos,
+// ditto:johto_mons begin (make_johto_pokemon_objects.py)
+    [OBJ_EVENT_GFX_JOHTO_MILTANK] = &gObjectEventGraphicsInfo_JohtoMiltank,
+    [OBJ_EVENT_GFX_JOHTO_AMPHAROS] = &gObjectEventGraphicsInfo_JohtoAmpharos,
+    [OBJ_EVENT_GFX_JOHTO_RED_GYARADOS] = &gObjectEventGraphicsInfo_JohtoRedGyarados,
+    [OBJ_EVENT_GFX_JOHTO_DRAGONITE] = &gObjectEventGraphicsInfo_JohtoDragonite,
+    [OBJ_EVENT_GFX_JOHTO_FARFETCHD] = &gObjectEventGraphicsInfo_JohtoFarfetchd,
+    [OBJ_EVENT_GFX_JOHTO_MURKROW] = &gObjectEventGraphicsInfo_JohtoMurkrow,
+    [OBJ_EVENT_GFX_JOHTO_ELECTRODE] = &gObjectEventGraphicsInfo_JohtoElectrode,
+    [OBJ_EVENT_GFX_JOHTO_DRATINI] = &gObjectEventGraphicsInfo_JohtoDratini,
+    [OBJ_EVENT_GFX_JOHTO_PERSIAN] = &gObjectEventGraphicsInfo_JohtoPersian,
+    [OBJ_EVENT_GFX_JOHTO_BUTTERFREE] = &gObjectEventGraphicsInfo_JohtoButterfree,
+    [OBJ_EVENT_GFX_JOHTO_RATTATA] = &gObjectEventGraphicsInfo_JohtoRattata,
+// ditto:johto_mons end
     [OBJ_EVENT_GFX_ITEM_BALL] =                &gObjectEventGraphicsInfo_ItemBall,
     [OBJ_EVENT_GFX_BERRY_TREE] =               &gObjectEventGraphicsInfo_BerryTree,
     [OBJ_EVENT_GFX_BERRY_TREE_EARLY_STAGES] =  &gObjectEventGraphicsInfo_BerryTreeEarlyStages,

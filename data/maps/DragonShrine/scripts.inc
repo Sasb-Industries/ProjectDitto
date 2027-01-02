@@ -141,6 +141,9 @@ DragonShrine_Passed::
 	applymovement LOCALID_JOHTO_DRAGON_CLAIR, DragonShrine_Movement_ClairStepBack
 	waitmovement 0
 	msgbox DragonShrine_Text_ClairCantBe, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_JOHTO_DRAGON_CLAIR, DragonShrine_Movement_ClairStepBackAgain
+	waitmovement 0
 	msgbox DragonShrine_Text_ClairLying, MSGBOX_DEFAULT
 	closemessage
 	applymovement LOCALID_JOHTO_DRAGON_ELDER, DragonShrine_Movement_ElderToClair
@@ -148,7 +151,13 @@ DragonShrine_Passed::
 	applymovement LOCALID_JOHTO_DRAGON_CLAIR, Common_Movement_FaceUp
 	waitmovement 0
 	msgbox DragonShrine_Text_Lance, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_JOHTO_DRAGON_CLAIR, Common_Movement_ExclamationMark
+	waitmovement 0
 	msgbox DragonShrine_Text_Understand, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_JOHTO_DRAGON_CLAIR, DragonShrine_Movement_ClairBack
+	waitmovement 0
 	msgbox DragonShrine_Text_HereBadge, MSGBOX_DEFAULT
 	setflag FLAG_BADGE_JOHTO_8_GET
 	setvar VAR_JOHTO_A8_DEN_SCENE, 1
@@ -159,9 +168,12 @@ DragonShrine_Passed::
 	@ Project Ditto: NEW LINE for Sasha's review (the RISINGBADGE means ROCK CLIMB here, not WATERFALL)
 	msgbox DragonShrine_Text_BadgeExplanation, MSGBOX_DEFAULT
 	closemessage
-	applymovement LOCALID_JOHTO_DRAGON_ELDER, DragonShrine_Movement_ElderAway
+	applymovement LOCALID_JOHTO_DRAGON_ELDER, DragonShrine_Movement_ElderAway1
 	waitmovement 0
 	applymovement LOCALID_JOHTO_DRAGON_CLAIR, Common_Movement_FaceUp
+	waitmovement 0
+	applymovement LOCALID_JOHTO_DRAGON_ELDER, DragonShrine_Movement_ElderAway2
+	waitmovement 0
 	applymovement LOCALID_PLAYER, Common_Movement_FaceUp
 	waitmovement 0
 	msgbox DragonShrine_Text_Scolds, MSGBOX_DEFAULT
@@ -296,26 +308,36 @@ DragonShrine_Movement_ClairIn:
 DragonShrine_Movement_ClairStepBack:
 	lock_facing_direction
 	walk_fast_left
+	step_end
+
+DragonShrine_Movement_ClairStepBackAgain:
+	walk_slow_left
 	unlock_facing_direction
 	step_end
 
 DragonShrine_Movement_ElderToClair:
-	walk_left
-	walk_left
-	walk_left
+	walk_slow_left
+	walk_slow_left
+	walk_slow_left
 	face_down
 	step_end
 
-DragonShrine_Movement_ElderAway:
-	walk_right
-	walk_right
-	walk_right
+DragonShrine_Movement_ClairBack:
+	walk_slow_right
+	walk_slow_right
+	step_end
+
+DragonShrine_Movement_ElderAway1:
+	walk_slow_right
+	walk_slow_right
+	step_end
+
+DragonShrine_Movement_ElderAway2:
+	walk_slow_right
 	face_down
 	step_end
 
 DragonShrine_Movement_ClairOut:
-	walk_right
-	walk_right
 	walk_down
 	walk_down
 	walk_down
@@ -366,7 +388,7 @@ DragonShrine_Text_Lance:
 	.string "This child is impeccable, in skill and\n"
 	.string "spirit!\p"
 	.string "Admit defeat and confer the\n"
-	.string "RISING-BADGE!\p"
+	.string "RISINGBADGE!\p"
 	.string "…Or must I inform LANCE of this?$"
 
 DragonShrine_Text_Scolds:

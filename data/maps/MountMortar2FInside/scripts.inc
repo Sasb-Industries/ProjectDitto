@@ -1,3 +1,21 @@
+MountMortar2FInside_TrainerSupernerdHugh::
+	trainerbattle_single TRAINER_JOHTO_SUPER_NERD_HUGH, MountMortar2FInside_SupernerdHughSeenText, MountMortar2FInside_SupernerdHughBeatenText
+	msgbox MountMortar2FInside_SupernerdHughAfterBattleText, MSGBOX_AUTOCLOSE
+	end
+
+MountMortar2FInside_SupernerdHughSeenText:
+	.string "Yo! MARKUS!$"
+
+MountMortar2FInside_SupernerdHughBeatenText:
+	.string "Sorry, my mistake.$"
+
+@ Project Ditto: NEW LINE for Sasha's review (his pal's team has SLOWBRO)
+MountMortar2FInside_SupernerdHughAfterBattleText:
+	.string "I'm investigating MT.MORTAR, but my\n"
+	.string "pal's gone AWOL.\p"
+	.string "Have you seen a trainer who has a\n"
+	.string "SLOWBRO that can use STRENGTH?$"
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for MountMortar2FInside, translated by tools/ditto/import_crystal_events.py.
 
@@ -23,21 +41,4 @@ MountMortar2FInside_Elixer::
 MountMortar2FInside_EscapeRope::
 	finditem ITEM_ESCAPE_ROPE
 	end
-
-MountMortar2FInside_TrainerSupernerdHugh::
-	trainerbattle_single TRAINER_JOHTO_SUPER_NERD_HUGH, MountMortar2FInside_SupernerdHughSeenText, MountMortar2FInside_SupernerdHughBeatenText
-	msgbox MountMortar2FInside_SupernerdHughAfterBattleText, MSGBOX_AUTOCLOSE
-	end
-
-MountMortar2FInside_SupernerdHughSeenText:
-	.string "Yo! MARKUS!$"
-
-MountMortar2FInside_SupernerdHughBeatenText:
-	.string "Sorry, my mistake.$"
-
-MountMortar2FInside_SupernerdHughAfterBattleText:
-	.string "I'm investigating MT.MORTAR, but my\n"
-	.string "pal's gone AWOL.\p"
-	.string "Have you seen a trainer who has a\n"
-	.string "SLOWPOKE that can use STRENGTH?$"
 @ END ditto:import_crystal_events

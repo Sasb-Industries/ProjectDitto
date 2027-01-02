@@ -41,7 +41,7 @@
       "flag": "FLAG_JOHTO_HIDE_CHARCOAL_KILN_APPRENTICE"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_KANTO_MOLTRES",
+      "graphics_id": "OBJ_EVENT_GFX_JOHTO_FARFETCHD",
       "x": 5,
       "y": 6,
       "elevation": 3,

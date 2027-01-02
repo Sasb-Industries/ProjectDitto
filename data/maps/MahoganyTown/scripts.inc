@@ -8,11 +8,15 @@ MahoganyTown_TryARageCandyBarScript::
 	applymovement 1, Common_Movement_ExclamationMark
 	waitmovement 1
 	applymovement 1, MahoganyTown_Movement_MerchantBlocksYou
+	waitmovement 0
+	@ Crystal's follow: the merchant steps after the player, who backs off one tile
 	applymovement OBJ_EVENT_ID_PLAYER, MahoganyTown_Movement_PlayerStepsLeft
+	applymovement 1, MahoganyTown_Movement_MerchantFollows
 	waitmovement 0
 	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_FaceRight
 	waitmovement 0
 	call MahoganyTown_RageCandyBarMerchantScript
+	closemessage
 	applymovement 1, MahoganyTown_Movement_MerchantReturns
 	waitmovement 1
 	releaseall
@@ -78,6 +82,11 @@ MahoganyTown_Movement_PlayerStepsLeft:
 	walk_left
 	step_end
 
+MahoganyTown_Movement_MerchantFollows:
+	delay_1
+	walk_left
+	step_end
+
 MahoganyTown_Movement_MerchantReturns:
 	walk_up
 	face_down
@@ -117,6 +126,15 @@ MahoganyTown_Text_GrampsTextClearedRocketHideout:
 	.string "That should be good news for the\n"
 	.string "anglers there.$"
 
+MahoganyTown_RagecandybarSign::
+	msgbox MahoganyTown_RagecandybarSignText, MSGBOX_SIGN
+	end
+
+@ Project Ditto: NEW LINE for Sasha's review (the merchant sells SODA POP here)
+MahoganyTown_RagecandybarSignText:
+	.string "While visiting MAHOGANY TOWN, try a\n"
+	.string "cold SODA POP!$"
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for MahoganyTown, translated by tools/ditto/import_crystal_events.py.
 @ Crystal scene script not ported (story state): MahoganyTownNoop1Scene, SCENE_MAHOGANYTOWN_TRY_RAGECANDYBAR
@@ -140,10 +158,6 @@ MahoganyTown_Sign::
 	msgbox MahoganyTown_SignText, MSGBOX_SIGN
 	end
 
-MahoganyTown_RagecandybarSign::
-	msgbox MahoganyTown_RagecandybarSignText, MSGBOX_SIGN
-	end
-
 MahoganyTown_MahoganyGymSign::
 	msgbox MahoganyTown_MahoganyGymSignText, MSGBOX_SIGN
 	end
@@ -164,10 +178,6 @@ MahoganyTown_LassText:
 MahoganyTown_SignText:
 	.string "MAHOGANY TOWN\n"
 	.string "Welcome to the Home of the Ninja$"
-
-MahoganyTown_RagecandybarSignText:
-	.string "While visiting MAHOGANY TOWN, try a\n"
-	.string "RAGECANDYBAR!$"
 
 MahoganyTown_MahoganyGymSignText:
 	.string "MAHOGANY TOWN POKéMON GYM LEADER:\n"

@@ -845,6 +845,36 @@ static const union AnimCmd *const sAnimTable_Standard[] = {
     [ANIM_STD_GO_FASTEST_EAST] = sAnim_GoFastestEast,
 };
 
+// ditto:johto_mons begin (make_johto_pokemon_objects.py)
+static const union AnimCmd sAnim_JohtoMonStandLeft[] = { ANIMCMD_FRAME(0, 16), ANIMCMD_JUMP(0) };
+static const union AnimCmd sAnim_JohtoMonGoLeft[] = { ANIMCMD_FRAME(1, 8), ANIMCMD_FRAME(0, 8), ANIMCMD_JUMP(0) };
+static const union AnimCmd sAnim_JohtoMonGoFastLeft[] = { ANIMCMD_FRAME(1, 4), ANIMCMD_FRAME(0, 4), ANIMCMD_JUMP(0) };
+static const union AnimCmd sAnim_JohtoMonStandRight[] = { ANIMCMD_FRAME(0, 16, .hFlip = TRUE), ANIMCMD_JUMP(0) };
+static const union AnimCmd sAnim_JohtoMonGoRight[] = { ANIMCMD_FRAME(1, 8, .hFlip = TRUE), ANIMCMD_FRAME(0, 8, .hFlip = TRUE), ANIMCMD_JUMP(0) };
+static const union AnimCmd sAnim_JohtoMonGoFastRight[] = { ANIMCMD_FRAME(1, 4, .hFlip = TRUE), ANIMCMD_FRAME(0, 4, .hFlip = TRUE), ANIMCMD_JUMP(0) };
+static const union AnimCmd *const sAnimTable_JohtoMon[] = {
+    [ANIM_STD_FACE_SOUTH] = sAnim_JohtoMonStandLeft,
+    [ANIM_STD_GO_SOUTH] = sAnim_JohtoMonGoLeft,
+    [ANIM_STD_GO_FAST_SOUTH] = sAnim_JohtoMonGoFastLeft,
+    [ANIM_STD_GO_FASTER_SOUTH] = sAnim_JohtoMonGoFastLeft,
+    [ANIM_STD_GO_FASTEST_SOUTH] = sAnim_JohtoMonGoFastLeft,
+    [ANIM_STD_FACE_NORTH] = sAnim_JohtoMonStandLeft,
+    [ANIM_STD_GO_NORTH] = sAnim_JohtoMonGoLeft,
+    [ANIM_STD_GO_FAST_NORTH] = sAnim_JohtoMonGoFastLeft,
+    [ANIM_STD_GO_FASTER_NORTH] = sAnim_JohtoMonGoFastLeft,
+    [ANIM_STD_GO_FASTEST_NORTH] = sAnim_JohtoMonGoFastLeft,
+    [ANIM_STD_FACE_WEST] = sAnim_JohtoMonStandLeft,
+    [ANIM_STD_GO_WEST] = sAnim_JohtoMonGoLeft,
+    [ANIM_STD_GO_FAST_WEST] = sAnim_JohtoMonGoFastLeft,
+    [ANIM_STD_GO_FASTER_WEST] = sAnim_JohtoMonGoFastLeft,
+    [ANIM_STD_GO_FASTEST_WEST] = sAnim_JohtoMonGoFastLeft,
+    [ANIM_STD_FACE_EAST] = sAnim_JohtoMonStandRight,
+    [ANIM_STD_GO_EAST] = sAnim_JohtoMonGoRight,
+    [ANIM_STD_GO_FAST_EAST] = sAnim_JohtoMonGoFastRight,
+    [ANIM_STD_GO_FASTER_EAST] = sAnim_JohtoMonGoFastRight,
+    [ANIM_STD_GO_FASTEST_EAST] = sAnim_JohtoMonGoFastRight,
+};
+// ditto:johto_mons end
 static const union AnimCmd *const sAnimTable_HoOh[] = {
     [ANIM_STD_FACE_SOUTH] = sAnim_FaceSouth,
     [ANIM_STD_FACE_NORTH] = sAnim_FaceNorth,

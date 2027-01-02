@@ -66,14 +66,40 @@ RadioTower1F_LuckyNumberManScript::
 	special DittoLuckyNumber
 	goto_if_eq VAR_JOHTO_A7_LUCKY_WEEK, VAR_0x8004, RadioTower1F_EventScript_LuckyComeAgain
 	msgbox RadioTower1F_Text_LuckyNumber, MSGBOX_DEFAULT
+	closemessage
+	@ Crystal: he steps over to the PC to look the numbers up (not if the player stands there).
+	getplayerxy VAR_TEMP_1, VAR_TEMP_2
+	call_if_ne VAR_TEMP_1, 9, RadioTower1F_EventScript_LuckyToPC
 	msgbox RadioTower1F_Text_RadioTower1FLuckyNumberManCheckIfMatchText, MSGBOX_DEFAULT
 	msgbox RadioTower1F_Text_RadioTower1FLuckyNumberManDotDotDotText, MSGBOX_DEFAULT
+	closemessage
+	call_if_ne VAR_TEMP_1, 9, RadioTower1F_EventScript_LuckyFromPC
 	goto_if_eq VAR_RESULT, 1, RadioTower1F_EventScript_LuckyFirst
 	goto_if_eq VAR_RESULT, 2, RadioTower1F_EventScript_LuckySecond
 	goto_if_eq VAR_RESULT, 3, RadioTower1F_EventScript_LuckyThird
 	msgbox RadioTower1F_Text_RadioTower1FLuckyNumberManNoneOfYourIDNumbersMatchText, MSGBOX_DEFAULT
 	release
 	end
+
+RadioTower1F_EventScript_LuckyToPC::
+	applymovement 5, RadioTower1F_Movement_LuckyToPC
+	waitmovement 0
+	return
+
+RadioTower1F_EventScript_LuckyFromPC::
+	applymovement 5, RadioTower1F_Movement_LuckyFromPC
+	waitmovement 0
+	return
+
+RadioTower1F_Movement_LuckyToPC:
+	walk_right
+	face_up
+	step_end
+
+RadioTower1F_Movement_LuckyFromPC:
+	walk_left
+	face_up
+	step_end
 
 RadioTower1F_EventScript_LuckyFirst::
 	msgbox RadioTower1F_Text_RadioTower1FLuckyNumberManPerfectMatchText, MSGBOX_DEFAULT
@@ -114,8 +140,9 @@ RadioTower1F_Text_LuckyNumber:
 
 @ Project Ditto: NEW LINE for Sasha's review
 RadioTower1F_Text_RadioCardWoman:
-	.string "We've stopped giving out RADIO CARDS.\p"
-	.string "But please listen to our shows!$"
+	.string "Sorry, our radio quiz is over.\p"
+	.string "DJ MARY broadcasts from the fourth\n"
+	.string "floor. She's the voice of JOHTO!$"
 
 RadioTower1F_Text_RadioTower1FReceptionistWelcomeText:
 	.string "Welcome!$"
@@ -125,7 +152,7 @@ RadioTower1F_Text_RadioTower1FReceptionistNoToursText:
 	.string "any tours today.$"
 
 RadioTower1F_Text_RadioTower1FLuckyNumberManAskToPlayText:
-	.string "Hi, are you here for the LUCKY NUM-BER\n"
+	.string "Hi, are you here for the LUCKY NUMBER\n"
 	.string "SHOW?\p"
 	.string "Want me to check the ID numbers of your\n"
 	.string "POKéMON?\p"

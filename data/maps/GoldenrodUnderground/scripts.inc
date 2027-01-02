@@ -433,6 +433,23 @@ GoldenrodUnderground_PokemaniacDonaldSeenText:
 GoldenrodUnderground_PokemaniacDonaldBeatenText:
 	.string "Gaah! I lost! That makes me mad!$"
 
+GoldenrodUnderground_TrainerSupernerdTeru::
+	trainerbattle_single TRAINER_JOHTO_SUPER_NERD_TERU, GoldenrodUnderground_SupernerdTeruSeenText, GoldenrodUnderground_SupernerdTeruBeatenText
+	msgbox GoldenrodUnderground_SupernerdTeruAfterBattleText, MSGBOX_AUTOCLOSE
+	end
+
+@ Project Ditto: NEW LINE for Sasha's review
+GoldenrodUnderground_SupernerdTeruSeenText:
+	.string "I've studied type matchups for years.\p"
+	.string "Let me find a hole in your team!$"
+
+GoldenrodUnderground_SupernerdTeruBeatenText:
+	.string "Ow, ow, ow!$"
+
+GoldenrodUnderground_SupernerdTeruAfterBattleText:
+	.string "I know my POKéMON type alignments.\p"
+	.string "But I only use one type of POKéMON.$"
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for GoldenrodUnderground, translated by tools/ditto/import_crystal_events.py.
 @ Crystal map callback not ported: MAPCALLBACK_NEWMAP, GoldenrodUndergroundResetSwitchesCallback
@@ -442,11 +459,6 @@ GoldenrodUnderground_PokemaniacDonaldBeatenText:
 GoldenrodUnderground_TrainerSupernerdEric::
 	trainerbattle_single TRAINER_JOHTO_SUPER_NERD_ERIC, GoldenrodUnderground_SupernerdEricSeenText, GoldenrodUnderground_SupernerdEricBeatenText
 	msgbox GoldenrodUnderground_SupernerdEricAfterBattleText, MSGBOX_AUTOCLOSE
-	end
-
-GoldenrodUnderground_TrainerSupernerdTeru::
-	trainerbattle_single TRAINER_JOHTO_SUPER_NERD_TERU, GoldenrodUnderground_SupernerdTeruSeenText, GoldenrodUnderground_SupernerdTeruBeatenText
-	msgbox GoldenrodUnderground_SupernerdTeruAfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
 GoldenrodUnderground_TrainerPokemaniacIssac::
@@ -472,19 +484,6 @@ GoldenrodUnderground_SupernerdEricBeatenText:
 GoldenrodUnderground_SupernerdEricAfterBattleText:
 	.string "I guess I have to do things fair and\n"
 	.string "square…$"
-
-GoldenrodUnderground_SupernerdTeruSeenText:
-	.string "Do you consider type alignments in\n"
-	.string "battle?\p"
-	.string "If you know your type advantages,\n"
-	.string "you'll do better in battle.$"
-
-GoldenrodUnderground_SupernerdTeruBeatenText:
-	.string "Ow, ow, ow!$"
-
-GoldenrodUnderground_SupernerdTeruAfterBattleText:
-	.string "I know my POKéMON type alignments.\p"
-	.string "But I only use one type of POKéMON.$"
 
 GoldenrodUnderground_PokemaniacIssacSeenText:
 	.string "My POKéMON just got a haircut!\p"

@@ -751,14 +751,52 @@ static const struct SpriteFrameImage sPicTable_DittoSkyRock[] = {
     obj_frame_tiles(gObjectEventPic_DittoSkyRock),
 };
 
+// ditto:johto_mons begin (make_johto_pokemon_objects.py)
 static const struct SpriteFrameImage sPicTable_JohtoMiltank[] = {
-    obj_frame_tiles(gObjectEventPic_JohtoMiltank),
+    overworld_frame(gObjectEventPic_JohtoMiltank, 4, 4, 0),
+    overworld_frame(gObjectEventPic_JohtoMiltank, 4, 4, 1),
 };
-
 static const struct SpriteFrameImage sPicTable_JohtoAmpharos[] = {
-    obj_frame_tiles(gObjectEventPic_JohtoAmpharos),
+    overworld_frame(gObjectEventPic_JohtoAmpharos, 4, 4, 0),
+    overworld_frame(gObjectEventPic_JohtoAmpharos, 4, 4, 1),
 };
-
+static const struct SpriteFrameImage sPicTable_JohtoRedGyarados[] = {
+    overworld_frame(gObjectEventPic_JohtoRedGyarados, 4, 4, 0),
+    overworld_frame(gObjectEventPic_JohtoRedGyarados, 4, 4, 1),
+};
+static const struct SpriteFrameImage sPicTable_JohtoDragonite[] = {
+    overworld_frame(gObjectEventPic_JohtoDragonite, 4, 4, 0),
+    overworld_frame(gObjectEventPic_JohtoDragonite, 4, 4, 1),
+};
+static const struct SpriteFrameImage sPicTable_JohtoFarfetchd[] = {
+    overworld_frame(gObjectEventPic_JohtoFarfetchd, 4, 4, 0),
+    overworld_frame(gObjectEventPic_JohtoFarfetchd, 4, 4, 1),
+};
+static const struct SpriteFrameImage sPicTable_JohtoMurkrow[] = {
+    overworld_frame(gObjectEventPic_JohtoMurkrow, 4, 4, 0),
+    overworld_frame(gObjectEventPic_JohtoMurkrow, 4, 4, 1),
+};
+static const struct SpriteFrameImage sPicTable_JohtoElectrode[] = {
+    overworld_frame(gObjectEventPic_JohtoElectrode, 4, 4, 0),
+    overworld_frame(gObjectEventPic_JohtoElectrode, 4, 4, 1),
+};
+static const struct SpriteFrameImage sPicTable_JohtoDratini[] = {
+    overworld_frame(gObjectEventPic_JohtoDratini, 4, 4, 0),
+    overworld_frame(gObjectEventPic_JohtoDratini, 4, 4, 1),
+};
+static const struct SpriteFrameImage sPicTable_JohtoPersian[] = {
+    overworld_frame(gObjectEventPic_JohtoPersian, 4, 4, 0),
+    overworld_frame(gObjectEventPic_JohtoPersian, 4, 4, 1),
+};
+static const struct SpriteFrameImage sPicTable_JohtoButterfree[] = {
+    overworld_frame(gObjectEventPic_JohtoButterfree, 4, 4, 0),
+    overworld_frame(gObjectEventPic_JohtoButterfree, 4, 4, 1),
+};
+static const struct SpriteFrameImage sPicTable_JohtoRattata[] = {
+    overworld_frame(gObjectEventPic_JohtoRattata, 4, 4, 0),
+    overworld_frame(gObjectEventPic_JohtoRattata, 4, 4, 1),
+};
+// ditto:johto_mons end
 static const struct SpriteFrameImage sPicTable_DittoJirachi[] = {
     obj_frame_tiles(gObjectEventPic_DittoJirachi),
 };
