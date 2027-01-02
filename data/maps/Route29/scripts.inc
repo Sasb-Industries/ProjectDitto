@@ -148,7 +148,7 @@ Route29_FisherScript::
 
 Route29_Text_Rustling:
 	.string "I came out here to catch my breath.\p"
-	.string "Something keeps rustling in those trees.\p"
+	.string "Something's rustling in those trees.\p"
 	.string "A POKéMON that knows HEADBUTT could\n"
 	.string "shake it down.$"
 
