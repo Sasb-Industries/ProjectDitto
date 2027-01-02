@@ -123,7 +123,8 @@ IlexForest_Farfetchd_Position1::
 	waitmoncry
 	waitbuttonpress
 	closemessage
-	applymovement IlexForest_Obj_Farfetchd, IlexForest_Movement_Farfetchd_Pos1_Pos2
+	call_if_eq VAR_FACING, DIR_SOUTH, IlexForest_Farfetchd_Position1_Around
+	call_if_ne VAR_FACING, DIR_SOUTH, IlexForest_Farfetchd_Position1_Straight
 	waitmovement 0
 	removeobject IlexForest_Obj_Farfetchd
 	setobjectxyperm IlexForest_Obj_Farfetchd, 15, 25
@@ -132,6 +133,14 @@ IlexForest_Farfetchd_Position1::
 	setvar VAR_JOHTO_A2_FARFETCHD_POS, 2
 	release
 	end
+
+IlexForest_Farfetchd_Position1_Straight::
+	applymovement IlexForest_Obj_Farfetchd, IlexForest_Movement_Farfetchd_Pos1_Pos2
+	return
+
+IlexForest_Farfetchd_Position1_Around::
+	applymovement IlexForest_Obj_Farfetchd, IlexForest_Movement_Farfetchd_Pos1_Pos2_Around
+	return
 
 IlexForest_Farfetchd_Position2::
 	call IlexForest_Farfetchd_CryAndCheckFacing
@@ -476,6 +485,18 @@ IlexForest_Movement_Farfetchd_Pos1_Pos2:
 	walk_fast_up
 	walk_fast_up
 	walk_fast_up
+	walk_fast_right
+	walk_fast_up
+	step_end
+
+IlexForest_Movement_Farfetchd_Pos1_Pos2_Around:
+	walk_fast_right
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
 	step_end
 
 IlexForest_Movement_Farfetchd_Pos2_Pos3:
@@ -494,7 +515,6 @@ IlexForest_Movement_Farfetchd_Pos2_Pos8:
 	walk_fast_down
 	walk_fast_down
 	walk_fast_down
-	walk_fast_down
 	step_end
 
 IlexForest_Movement_Farfetchd_Pos3_Pos2:
@@ -503,6 +523,9 @@ IlexForest_Movement_Farfetchd_Pos3_Pos2:
 	walk_fast_left
 	walk_fast_left
 	walk_fast_left
+	walk_fast_left
+	walk_fast_down
+	walk_fast_down
 	step_end
 
 IlexForest_Movement_Farfetchd_Pos3_Pos4:
@@ -516,7 +539,7 @@ IlexForest_Movement_Farfetchd_Pos3_Pos4:
 
 IlexForest_Movement_Farfetchd_Pos4_Pos3:
 	walk_fast_left
-	jump_left
+	jump_2_left
 	walk_fast_left
 	walk_fast_left
 	step_end
@@ -535,7 +558,6 @@ IlexForest_Movement_Farfetchd_Pos5_Pos6:
 	walk_fast_down
 	walk_fast_down
 	walk_fast_down
-	walk_fast_down
 	walk_fast_left
 	walk_fast_left
 	walk_fast_left
@@ -543,6 +565,8 @@ IlexForest_Movement_Farfetchd_Pos5_Pos6:
 	step_end
 
 IlexForest_Movement_Farfetchd_Pos5_Pos7:
+	walk_fast_left
+	walk_fast_left
 	walk_fast_left
 	walk_fast_left
 	walk_fast_left
@@ -560,7 +584,7 @@ IlexForest_Movement_Farfetched_Pos5_Pos4_Right:
 	walk_fast_down
 	walk_fast_down
 	lock_facing_direction
-	jump_up
+	jump_2_up
 	delay_8
 	delay_8
 	unlock_facing_direction
@@ -629,6 +653,8 @@ IlexForest_Movement_Farfetched_Pos7_Pos8:
 	walk_fast_left
 	walk_fast_left
 	walk_fast_left
+	walk_fast_left
+	walk_fast_left
 	step_end
 
 IlexForest_Movement_Farfetched_Pos8_Pos2:
@@ -660,7 +686,7 @@ IlexForest_Movement_Farfetched_Pos9_Pos10:
 	walk_fast_left
 	walk_fast_left
 	lock_facing_direction
-	jump_right
+	jump_2_right
 	delay_8
 	delay_8
 	unlock_facing_direction
@@ -671,6 +697,9 @@ IlexForest_Movement_Farfetched_Pos9_Pos10:
 	walk_fast_up
 	walk_fast_up
 	walk_fast_up
+	walk_fast_up
+	walk_fast_left
+	walk_fast_left
 	walk_fast_up
 	step_end
 
@@ -678,7 +707,7 @@ IlexForest_Movement_Farfetched_Pos9_Pos8_Down:
 	walk_fast_left
 	walk_fast_left
 	lock_facing_direction
-	jump_right
+	jump_2_right
 	delay_8
 	delay_8
 	unlock_facing_direction
@@ -691,6 +720,8 @@ IlexForest_Movement_Farfetched_Pos9_Pos8_Down:
 	walk_fast_up
 	walk_fast_up
 	walk_fast_up
+	walk_fast_up
+	walk_fast_right
 	step_end
 
 IlexForest_Movement_Farfetched_Pos9_Pos8_Right:
@@ -703,6 +734,8 @@ IlexForest_Movement_Farfetched_Pos9_Pos8_Right:
 	walk_fast_up
 	walk_fast_up
 	walk_fast_up
+	walk_fast_up
+	walk_fast_right
 	step_end
 
 IlexForest_Text_IlexForestApprenticeIntroText:
@@ -737,7 +770,7 @@ IlexForest_Text_Text_CharcoalMasterIntro:
 IlexForest_Text_Text_CharcoalMasterTalkAfter:
 	.string "Do you want to apprentice as a charcoal\n"
 	.string "maker with me?\p"
-	.string "You'll be firstrate in ten years!$"
+	.string "You'll be first-rate in ten years!$"
 
 IlexForest_Text_Text_HeadbuttIntro:
 	.string "What am I doing?\p"
