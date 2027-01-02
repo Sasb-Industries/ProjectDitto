@@ -54,7 +54,7 @@ UnionCave1F_HikerDanielBeatenText:
 
 UnionCave1F_HikerDanielAfterBattleText:
 	.string "I was conned into buying a\n"
-	.string "SLOWPOKE-TAIL.\p"
+	.string "SLOWPOKETAIL.\p"
 	.string "I feel sorry for the poor POKéMON.$"
 
 UnionCave1F_PokemaniacLarrySeenText:
@@ -64,7 +64,7 @@ UnionCave1F_PokemaniacLarrySeenText:
 	.string "Then you're my collecting rival!$"
 
 UnionCave1F_PokemaniacLarryBeatenText:
-	.string "Ugh. My poor POKé MON…$"
+	.string "Ugh. My poor POKéMON…$"
 
 UnionCave1F_PokemaniacLarryAfterBattleText:
 	.string "Every Friday, you can hear POKéMON\n"

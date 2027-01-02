@@ -13,4 +13,4 @@ PokemonCenter:2B7 PokemonCenter:2B7 PokemonCenter:2B7 PokemonCenter:2B7 PokemonC
 f f f f f f f f f f
 f f f f f f f PokemonCenter:2F5 PokemonCenter:2FD f
 f f f f f f f f f f
-f+stairdown f f f+matl/u f+matr/u f f PokemonCenter:2FD PokemonCenter:2F5 f
+f f f f+matl/u f+matr/u f f PokemonCenter:2FD PokemonCenter:2F5 f

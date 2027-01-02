@@ -1,0 +1,16 @@
+set Houses
+primary Building
+include rooms
+include low
+include lab
+alias f = B:109
+alias s = B:111
+at 0 0
+B:13D B:13E s.low s.pic s.win s.low s.pc s.pc
+B:145 B:146 s+sofal2/u s+sofar2/u s s B:062 B:062
+B:14D B:14E f f f f f+pcfoot2/u f+pcfoot2/u
+f f f f f f f+pcl1/u f+pcr1/u
+f f f B:167 B:165 B:166 f+pcl2/u f+pcr2/u
+f f f B:167 B:16D B:16E f f
+f+plant1/u f f f f f f f
+f+plant2/u f f+matl/u f+matr/u f f f f

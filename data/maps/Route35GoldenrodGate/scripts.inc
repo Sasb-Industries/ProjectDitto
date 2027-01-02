@@ -21,7 +21,13 @@ Route35GoldenrodGate_RandyScript::
 	waitbuttonpress
 	setflag FLAG_JOHTO_STORY_GOT_KENYA
 Route35GoldenrodGate_Randy_AlreadyHaveKenya::
+	goto_if_set FLAG_JOHTO_STORY_FOUGHT_SUDOWOODO, Route35GoldenrodGate_Randy_TreeGone
 	msgbox Route35GoldenrodGate_Text_RandyWeirdTree, MSGBOX_DEFAULT
+	release
+	end
+
+Route35GoldenrodGate_Randy_TreeGone::
+	msgbox Route35GoldenrodGate_Text_RandyTreeGone, MSGBOX_DEFAULT
 	release
 	end
 
@@ -47,7 +53,7 @@ Route35GoldenrodGate_Randy_GotHPUp::
 	end
 
 Route35GoldenrodGate_Randy_BagFull::
-	release
+	goto Common_EventScript_ShowBagIsFull
 	end
 
 Route35GoldenrodGate_PokefanFScript::
@@ -66,11 +72,11 @@ Route35GoldenrodGate_PokefanF_FoughtSudowoodo::
 Route35GoldenrodGate_Text_RandyReceived:
 	.string "{PLAYER} received a POKéMON.$"
 
+@ Project Ditto: NEW LINE for Sasha's review
 Route35GoldenrodGate_Text_RandyAsk:
 	.string "Excuse me, kid! Can you do a guy a\n"
 	.string "favor?\p"
-	.string "Can you take this POKéMON with MAIL to\n"
-	.string "my friend?\p"
+	.string "Can you take this POKéMON to my friend?\p"
 	.string "He's on ROUTE 31.$"
 
 Route35GoldenrodGate_Text_RandyThanks:
@@ -84,6 +90,12 @@ Route35GoldenrodGate_Text_RandyWeirdTree:
 	.string "Oh, yeah. There was a weird tree\n"
 	.string "blocking the road.\p"
 	.string "I wonder if it's been cleared?$"
+
+@ Project Ditto: NEW LINE for Sasha's review
+Route35GoldenrodGate_Text_RandyTreeGone:
+	.string "Oh, yeah. That weird tree is gone from\n"
+	.string "the road now.\p"
+	.string "So you've got a clear walk!$"
 
 Route35GoldenrodGate_Text_RandyCantCarry:
 	.string "You can't carry another POKéMON…$"
@@ -106,23 +118,25 @@ Route35GoldenrodGate_Text_PokefanFTree:
 	.string "I heard it became wild when someone\n"
 	.string "watered it with a SQUIRTBOTTLE.$"
 
+@ Project Ditto: NEW LINE for Sasha's review
 Route35GoldenrodGate_Text_PokefanFLullaby:
-	.string "I like the POKéMON Lullaby they play on\n"
-	.string "the radio.$"
+	.string "I like the POKéMON Lullaby. My mother\n"
+	.string "used to hum it to me.$"
+
+Route35GoldenrodGate_FisherScript::
+	msgbox Route35GoldenrodGate_Text_Fisher, MSGBOX_NPC
+	end
+
+@ Project Ditto: NEW LINE for Sasha's review
+Route35GoldenrodGate_Text_Fisher:
+	.string "I wonder how many kinds of POKéMON there\n"
+	.string "are in the world.\p"
+	.string "PROF.OAK used to say 150. Then he\n"
+	.string "started counting again.$"
 
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for Route35GoldenrodGate, translated by tools/ditto/import_crystal_events.py.
 
 Route35GoldenrodGate_MapScripts::
 	.byte 0
-
-Route35GoldenrodGate_FisherScript::
-	msgbox Route35GoldenrodGate_FisherText, MSGBOX_NPC
-	end
-
-Route35GoldenrodGate_FisherText:
-	.string "I wonder how many kinds of POKéMON\n"
-	.string "there are in the world.\p"
-	.string "Three years ago, PROF.OAK said that\n"
-	.string "there were 150 different kinds.$"
 @ END ditto:import_crystal_events

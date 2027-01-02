@@ -58,7 +58,7 @@ GoldenrodDeptStore4F_Items_Goldenrod4F:
 
 GoldenrodDeptStore4F_CooltrainerMText:
 	.string "Hey. I love strong POKéMON.\p"
-	.string "I feed them PRO-TEIN to crank up their\n"
+	.string "I feed them PROTEIN to crank up their\n"
 	.string "ATTACK.$"
 
 GoldenrodDeptStore4F_BugCatcherText:

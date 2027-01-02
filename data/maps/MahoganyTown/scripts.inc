@@ -162,8 +162,8 @@ MahoganyTown_LassText:
 	.string "that nobody else has.$"
 
 MahoganyTown_SignText:
-	.string "MAHOGANY TOWN Welcome to the Home of\n"
-	.string "the Ninja$"
+	.string "MAHOGANY TOWN\n"
+	.string "Welcome to the Home of the Ninja$"
 
 MahoganyTown_RagecandybarSignText:
 	.string "While visiting MAHOGANY TOWN, try a\n"

@@ -150,6 +150,97 @@ Route34_Text_OfficerKeithDaytime:
 	.string "I'm on patrol for suspicious\n"
 	.string "individuals.$"
 
+@ Crystal's KATE gives SOFT SAND when spoken to after the battle, and from then on the three sisters chat.
+Route34_TrainerCooltrainerfKate::
+	trainerbattle_single TRAINER_JOHTO_COOLTRAINERF_KATE, Route34_CooltrainerfKateSeenText, Route34_CooltrainerfKateBeatenText
+	lock
+	faceplayer
+	goto_if_set FLAG_JOHTO_STORY_GOT_SOFT_SAND_FROM_KATE, Route34_Kate_After
+	msgbox Route34_CooltrainerfKateOfferSoftSandText, MSGBOX_DEFAULT
+	checkitemspace ITEM_SOFT_SAND
+	goto_if_eq VAR_RESULT, FALSE, Route34_Kate_NoRoom
+	giveitem ITEM_SOFT_SAND
+	setflag FLAG_JOHTO_STORY_GOT_SOFT_SAND_FROM_KATE
+Route34_Kate_After::
+	msgbox Route34_Text_KateAfter, MSGBOX_DEFAULT
+Route34_Kate_NoRoom::
+	release
+	end
+
+Route34_TrainerCooltrainerfIrene::
+	trainerbattle_single TRAINER_JOHTO_COOLTRAINERF_IRENE, Route34_CooltrainerfIreneSeenText, Route34_CooltrainerfIreneBeatenText
+	lock
+	faceplayer
+	goto_if_set FLAG_JOHTO_STORY_GOT_SOFT_SAND_FROM_KATE, Route34_Irene_After
+	msgbox Route34_CooltrainerfIreneAfterText1, MSGBOX_DEFAULT
+	release
+	end
+
+Route34_Irene_After::
+	msgbox Route34_Text_IreneAfter2, MSGBOX_DEFAULT
+	release
+	end
+
+Route34_TrainerCooltrainerfJenn::
+	trainerbattle_single TRAINER_JOHTO_COOLTRAINERF_JENN, Route34_CooltrainerfJennSeenText, Route34_CooltrainerfJennBeatenText
+	lock
+	faceplayer
+	goto_if_set FLAG_JOHTO_STORY_GOT_SOFT_SAND_FROM_KATE, Route34_Jenn_After
+	msgbox Route34_CooltrainerfJennAfterText1, MSGBOX_DEFAULT
+	release
+	end
+
+Route34_Jenn_After::
+	msgbox Route34_Text_JennAfter2, MSGBOX_DEFAULT
+	release
+	end
+
+Route34_CooltrainerfKateSeenText:
+	.string "KATE: You sure were mean to my little\n"
+	.string "sisters!$"
+
+Route34_CooltrainerfKateBeatenText:
+	.string "KATE: No! I can't believe I lost.$"
+
+Route34_CooltrainerfKateOfferSoftSandText:
+	.string "KATE: You're too strong. I didn't stand\n"
+	.string "a chance.\p"
+	.string "Here. You deserve this.$"
+
+Route34_CooltrainerfIreneSeenText:
+	.string "IRENE: Kyaaah! Someone found us!$"
+
+Route34_CooltrainerfIreneBeatenText:
+	.string "IRENE: Ohhh! Too strong!$"
+
+Route34_CooltrainerfIreneAfterText1:
+	.string "IRENE: My sister KATE will get you for\n"
+	.string "this!$"
+
+Route34_CooltrainerfJennSeenText:
+	.string "JENN: You can't beat IRENE and go\n"
+	.string "unpunished!$"
+
+Route34_CooltrainerfJennBeatenText:
+	.string "JENN: So sorry, IRENE! Sis!$"
+
+Route34_CooltrainerfJennAfterText1:
+	.string "JENN: Don't get cocky! My sister KATE is\n"
+	.string "tough!$"
+
+Route34_Text_KateAfter:
+	.string "KATE: I'm sorry we jumped you.\p"
+	.string "We never expected anyone to find us\n"
+	.string "here. You sure startled us.$"
+
+Route34_Text_IreneAfter2:
+	.string "IRENE: Isn't this beach great?\p"
+	.string "It's our secret little getaway!$"
+
+Route34_Text_JennAfter2:
+	.string "JENN: Sunlight makes your body\n"
+	.string "stronger.$"
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for Route34, translated by tools/ditto/import_crystal_events.py.
 @ Crystal map callback not ported: MAPCALLBACK_OBJECTS, Route34EggCheckCallback
@@ -179,21 +270,6 @@ Route34_TrainerPokefanmBrandon::
 	msgbox Route34_PokefanmBrandonAfterText, MSGBOX_AUTOCLOSE
 	end
 
-Route34_TrainerCooltrainerfIrene::
-	trainerbattle_single TRAINER_JOHTO_COOLTRAINERF_IRENE, Route34_CooltrainerfIreneSeenText, Route34_CooltrainerfIreneBeatenText
-	msgbox Route34_CooltrainerfIreneAfterText1, MSGBOX_AUTOCLOSE
-	end
-
-Route34_TrainerCooltrainerfJenn::
-	trainerbattle_single TRAINER_JOHTO_COOLTRAINERF_JENN, Route34_CooltrainerfJennSeenText, Route34_CooltrainerfJennBeatenText
-	msgbox Route34_CooltrainerfJennAfterText1, MSGBOX_AUTOCLOSE
-	end
-
-Route34_TrainerCooltrainerfKate::
-	trainerbattle_single TRAINER_JOHTO_COOLTRAINERF_KATE, Route34_CooltrainerfKateSeenText, Route34_CooltrainerfKateBeatenText
-	msgbox Route34_CooltrainerfKateOfferSoftSandText, MSGBOX_AUTOCLOSE
-	end
-
 Route34_Nugget::
 	finditem ITEM_NUGGET
 	end
@@ -219,7 +295,7 @@ Route34_CamperTodd1BeatenText:
 	.string "Did I screw up my training?$"
 
 Route34_CamperTodd1AfterText:
-	.string "Maybe I should take one to a DAY- CARE.\n"
+	.string "Maybe I should take one to a DAY-CARE.\n"
 	.string "Or maybe use some items…$"
 
 Route34_YoungsterSamuelSeenText:
@@ -267,50 +343,19 @@ Route34_PokefanmBrandonAfterText:
 	.string "had.\p"
 	.string "That confounded me to no end!$"
 
-Route34_CooltrainerfIreneSeenText:
-	.string "IRENE: Kyaaah! Someone found us!$"
-
-Route34_CooltrainerfIreneBeatenText:
-	.string "IRENE: Ohhh! Too strong!$"
-
-Route34_CooltrainerfIreneAfterText1:
-	.string "IRENE: My sister KATE will get you for\n"
-	.string "this!$"
-
-Route34_CooltrainerfJennSeenText:
-	.string "JENN: You can't beat IRENE and go\n"
-	.string "unpunished!$"
-
-Route34_CooltrainerfJennBeatenText:
-	.string "JENN: So sorry, IRENE! Sis!$"
-
-Route34_CooltrainerfJennAfterText1:
-	.string "JENN: Don't get cocky! My sister KATE is\n"
-	.string "tough!$"
-
-Route34_CooltrainerfKateSeenText:
-	.string "KATE: You sure were mean to my little\n"
-	.string "sisters!$"
-
-Route34_CooltrainerfKateBeatenText:
-	.string "KATE: No! I can't believe I lost.$"
-
-Route34_CooltrainerfKateOfferSoftSandText:
-	.string "KATE: You're too strong. I didn't stand\n"
-	.string "a chance.\p"
-	.string "Here. You deserve this.$"
-
 Route34_SignText:
-	.string "ROUTE 34 GOLDENROD CITY - AZALEA TOWN\n"
+	.string "ROUTE 34\n"
+	.string "GOLDENROD CITY - AZALEA TOWN\p"
 	.string "ILEX FOREST SOMEWHERE BETWEEN$"
 
 Route34_TrainerTipsText:
-	.string "TRAINER TIPS BERRY trees grow new\n"
-	.string "BERRIES every day.\p"
+	.string "TRAINER TIPS\p"
+	.string "BERRY trees grow new BERRIES every\n"
+	.string "day.\p"
 	.string "Make a note of which trees bear which\n"
 	.string "BERRIES.$"
 
 Route34_DayCareSignText:
-	.string "DAY-CARE LET US RAISE YOUR POKéMON\n"
-	.string "FOR YOU!$"
+	.string "DAY-CARE\n"
+	.string "LET US RAISE YOUR POKéMON FOR YOU!$"
 @ END ditto:import_crystal_events

@@ -183,7 +183,7 @@ OlivineCity_MartSign::
 
 OlivineCity_Sailor1Text:
 	.string "Dark roads are dangerous at night.\p"
-	.string "But in the pitchblack of night, the sea\n"
+	.string "But in the pitch-black of night, the sea\n"
 	.string "is even more treacherous!\p"
 	.string "Without the beacon of the LIGHTHOUSE\n"
 	.string "to guide it, no ship can sail.$"
@@ -194,8 +194,8 @@ OlivineCity_Sailor2Text:
 	.string "Sing with me! Yo-ho! Blow the man down!…$"
 
 OlivineCity_SignText:
-	.string "OLIVINE CITY The Port Closest to\n"
-	.string "Foreign Lands$"
+	.string "OLIVINE CITY\n"
+	.string "The Port Closest to Foreign Lands$"
 
 OlivineCity_PortSignText:
 	.string "OLIVINE PORT FAST SHIP PIER$"

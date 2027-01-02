@@ -100,6 +100,7 @@
 #define FLAG_JOHTO_A2_OPENED_OMANYTE_WALL       JOHTO_STORY_FLAG(81)
 #define FLAG_JOHTO_A2_OPENED_AERODACTYL_WALL    JOHTO_STORY_FLAG(82)
 #define FLAG_JOHTO_A2_GOT_SWEET_SCENT_GIFT      JOHTO_STORY_FLAG(83)  // Route 34 gate teacher (TM60 Sweet Scent)
+#define FLAG_JOHTO_A2_SAW_KABUTO_WALL_OPEN      JOHTO_STORY_FLAG(84)  // Kabuto chamber: the wall's opening has been shown
 // Reads area 1's Togepi-egg flag (FLAG_JOHTO_A1_GOT_TOGEPI_EGG, JOHTO_STORY_FLAG(20)) by value, so this area builds before area 1 merges.
 #define FLAG_JOHTO_A2_READS_A1_GOT_TOGEPI_EGG   JOHTO_STORY_FLAG(20)
 // A daily flag (Emerald's DAILY_FLAGS block, cleared when the in-game day changes; costs no save space):
@@ -127,6 +128,7 @@
 #define FLAG_JOHTO_STORY_GOT_TM27_RETURN         JOHTO_STORY_FLAG(108)  // today's Return/Frustration TM from the 5F lady (cleared on any non-Sunday visit)
 #define FLAG_JOHTO_STORY_GOT_BIKE_FROM_SHOP      JOHTO_STORY_FLAG(109)
 #define FLAG_JOHTO_STORY_GOT_ODD_EGG             JOHTO_STORY_FLAG(103)  // the Day-Care man's ODD EGG given
+#define FLAG_JOHTO_STORY_GOT_SOFT_SAND_FROM_KATE JOHTO_STORY_FLAG(110) // Route 34: KATE's SOFT SAND
 // Suicune on Route 36: VAR_JOHTO_SUICUNE_CHASE steps. Crystal's order is Route 42, Route 36, Cianwood, Tin Tower.
 // Agreed steps: 1 = beasts released (area 4), 2 = seen at Cianwood (area 5), 3 = seen on Route 42 (area 6, which
 // then clears FLAG_JOHTO_HIDE_SAW_SUICUNE_ON_ROUTE_36), 4 = seen on Route 36 (area 3).

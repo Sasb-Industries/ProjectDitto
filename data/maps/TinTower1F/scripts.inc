@@ -384,7 +384,7 @@ TinTower1F_Sage2Text:
 TinTower1F_Sage3Text:
 	.string "The two TOWERS are said to have been\n"
 	.string "built to foster friendship and hope\l"
-	.string "between POKé MON and people.\p"
+	.string "between POKéMON and people.\p"
 	.string "That was 700 years ago, but the ideal\n"
 	.string "still remains important today.$"
 @ END ditto:import_crystal_events

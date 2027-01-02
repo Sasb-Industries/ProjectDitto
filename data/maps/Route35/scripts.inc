@@ -31,16 +31,47 @@ Route35_Text_OfficerDirkPrettyTough:
 	.string "Your POKéMON look pretty tough.\p"
 	.string "You could go anywhere safely.$"
 
+@ Hand-written only for the lines: there is no radio to play music to wild POKéMON.
+Route35_TrainerCamperIvan::
+	trainerbattle_single TRAINER_JOHTO_CAMPER_IVAN, Route35_Text_IvanSeen, Route35_CamperIvanBeatenText
+	msgbox Route35_Text_IvanAfter, MSGBOX_AUTOCLOSE
+	end
+
+Route35_TrainerFirebreatherWalt::
+	trainerbattle_single TRAINER_JOHTO_FIREBREATHER_WALT, Route35_FirebreatherWaltSeenText, Route35_FirebreatherWaltBeatenText
+	msgbox Route35_Text_WaltAfter, MSGBOX_AUTOCLOSE
+	end
+
+Route35_CamperIvanBeatenText:
+	.string "I give!$"
+
+Route35_FirebreatherWaltSeenText:
+	.string "I'm practicing my fire breathing.$"
+
+Route35_FirebreatherWaltBeatenText:
+	.string "Ow! I scorched the tip of my nose!$"
+
+@ Project Ditto: NEW LINE for Sasha's review
+Route35_Text_IvanSeen:
+	.string "I've been cramming POKéMON data all\n"
+	.string "week. I think I'm good.$"
+
+@ Project Ditto: NEW LINE for Sasha's review
+Route35_Text_IvanAfter:
+	.string "Music changes the moods of POKéMON. Mine\n"
+	.string "calm right down when I sing.\p"
+	.string "Nobody else's seem to.$"
+
+@ Project Ditto: NEW LINE for Sasha's review
+Route35_Text_WaltAfter:
+	.string "I breathe fire to lure wild POKéMON.\p"
+	.string "Or was it to scare them off?$"
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for Route35, translated by tools/ditto/import_crystal_events.py.
 
 Route35_MapScripts::
 	.byte 0
-
-Route35_TrainerCamperIvan::
-	trainerbattle_single TRAINER_JOHTO_CAMPER_IVAN, Route35_CamperIvanSeenText, Route35_CamperIvanBeatenText
-	msgbox Route35_CamperIvanAfterBattleText, MSGBOX_AUTOCLOSE
-	end
 
 Route35_TrainerCamperElliot::
 	trainerbattle_single TRAINER_JOHTO_CAMPER_ELLIOT, Route35_CamperElliotSeenText, Route35_CamperElliotBeatenText
@@ -60,11 +91,6 @@ Route35_TrainerPicnickerKim::
 Route35_TrainerBirdKeeperBryan::
 	trainerbattle_single TRAINER_JOHTO_BIRD_KEEPER_BRYAN, Route35_BirdKeeperBryanSeenText, Route35_BirdKeeperBryanBeatenText
 	msgbox Route35_BirdKeeperBryanAfterBattleText, MSGBOX_AUTOCLOSE
-	end
-
-Route35_TrainerFirebreatherWalt::
-	trainerbattle_single TRAINER_JOHTO_FIREBREATHER_WALT, Route35_FirebreatherWaltSeenText, Route35_FirebreatherWaltBeatenText
-	msgbox Route35_FirebreatherWaltAfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
 Route35_TrainerBugCatcherArnie::
@@ -99,17 +125,6 @@ Route35_FruitTree_PickedToday::
 Route35_Sign::
 	msgbox Route35_SignText, MSGBOX_SIGN
 	end
-
-Route35_CamperIvanSeenText:
-	.string "I've been getting POKéMON data off my\n"
-	.string "radio. I think I'm good.$"
-
-Route35_CamperIvanBeatenText:
-	.string "I give!$"
-
-Route35_CamperIvanAfterBattleText:
-	.string "Music on the radio changes the moods of\n"
-	.string "wild POKéMON.$"
 
 Route35_CamperElliotSeenText:
 	.string "I'm gonna show my girlfriend I'm hot\n"
@@ -156,16 +171,6 @@ Route35_BirdKeeperBryanAfterBattleText:
 	.string "Whenever I find a WHT APRICORN, I take\n"
 	.string "it to KURT.\p"
 	.string "He turns it into a custom BALL.$"
-
-Route35_FirebreatherWaltSeenText:
-	.string "I'm practicing my fire breathing.$"
-
-Route35_FirebreatherWaltBeatenText:
-	.string "Ow! I scorched the tip of my nose!$"
-
-Route35_FirebreatherWaltAfterBattleText:
-	.string "The POKéMON March on the radio lures\n"
-	.string "wild POKéMON.$"
 
 Route35_BugCatcherArnieSeenText:
 	.string "I'll go anywhere if bug POKéMON appear\n"
