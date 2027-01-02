@@ -382,6 +382,11 @@ def johto_layouts():
     return {n: dict(l, crystal=index[n]) for l in all_layouts().values() for n in [folder(l)] if n in index}
 
 
+# The open sea: no reflections there, as in Hoenn's and Kanto's. Crystal's maps have one kind of water for all.
+SEAS = {"NewBarkTown", "CherrygroveCity", "OlivineCity", "CianwoodCity", "GoldenrodCity", "Route26", "Route27", "Route32",
+        "Route34", "Route40", "Route41"}
+
+
 class Crystal:
     """A layout as import_crystal.py made it."""
 
@@ -405,6 +410,8 @@ class Crystal:
         a = struct.unpack_from("<H", ts.attrs, (ident % 512) * 2)[0]
         if a & 0xFF == b["MB_LONG_GRASS"]:  # only National Park's: Emerald hides people in it behind its own bright grass
             a = a & ~0xFF | b["MB_TALL_GRASS"]
+        if a & 0xFF == b["MB_POND_WATER"] and self.name in SEAS:
+            a = a & ~0xFF | b["MB_OCEAN_WATER"]
         return a
 
 
