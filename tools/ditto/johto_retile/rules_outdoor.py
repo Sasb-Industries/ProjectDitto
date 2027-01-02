@@ -3,7 +3,7 @@
 In a drawing:  rules outdoor path=sand rock=sand ...
   path   what Crystal's pale ground becomes: sand (yellow, with a grass border), tan (rocky ground, for
          mountains), pave (grey slabs, for cities), light (Pallet's pale grass)
-  brick  what its pink brick becomes: pave, cobble, planks
+  brick  what its pink brick becomes: pave, cobble, planks (default: planks where it bridges water, else path)
   water  sea or pond
 Buildings are not drawn here: 'put' them. Every cell they stand on is first drawn as ground.
 
@@ -61,7 +61,8 @@ POND = {"": "1A9", "N": "1A6", "W": "1AD", "E": "1AF", "NW": "1A5", "NE": "1A7",
 
 class Map:
     def __init__(self, c, opts):
-        self.c, self.opts = c, {"path": "sand", "brick": "pave", "water": "sea", **opts}
+        self.auto = "brick" not in opts
+        self.c, self.opts = c, {"path": "sand", "brick": "planks", "water": "sea", **opts}
         table = KINDS[c.primary]
         self.of = {i: k for k, t in table.items() for i in ids(t)}
 
@@ -69,7 +70,24 @@ class Map:
     def kind(self, x, y):
         """Off the map counts as more of the nearest cell."""
         x, y = min(max(x, 0), self.c.w - 1), min(max(y, 0), self.c.h - 1)
-        return self.of.get(self.c.id(x, y), "building")
+        k = self.of.get(self.c.id(x, y), "building")
+        if k == "brick" and self.auto:
+            return "brick" if (x, y) in self.bridges else "path"
+        return k
+
+    @functools.cached_property
+    def bridges(self):
+        """Brick that has water beside it, and all brick joined to it. Any other is a doormat."""
+        raw = lambda x, y: self.of.get(self.c.id(x, y)) if 0 <= x < self.c.w and 0 <= y < self.c.h else None
+        cells = {(x, y) for y in range(self.c.h) for x in range(self.c.w) if raw(x, y) == "brick"}
+        stack = [(x, y) for x, y in cells if any(raw(x + dx, y + dy) == "water" for dx, dy in (N, E, S, W))]
+        out = set()
+        while stack:
+            p = stack.pop()
+            if p in cells and p not in out:
+                out.add(p)
+                stack += [(p[0] + dx, p[1] + dy) for dx, dy in (N, E, S, W)]
+        return out
 
     @functools.lru_cache(maxsize=None)
     def ground(self, x, y):
@@ -97,10 +115,13 @@ class Map:
                 g = "water"
             else:
                 g = o if o in ("path", "brick") else "grass" if o in GRASSY else \
+                    "rock" if k == "building" and o in ROCKY - {"boulder"} else \
                     self.ground(x + dx, y + dy) if o.startswith(("ledge", "stub")) else None
             if g:
                 votes[g] = votes.get(g, 0) + (2 if abs(dx) + abs(dy) == 1 else 1)
-        return max(sorted(votes), key=votes.get) if votes else "rock" if k == "boulder" else "grass"
+        if len(votes) > 1:  # rock only where a building stands in nothing else
+            votes.pop("rock", None)
+        return max(sorted(votes), key=votes.get) if votes else "grass"
 
     def area(self, x, y, pieces, same):
         """One cell of a ground with edges. Sides first; a corner FireRed has no whole piece for is put
@@ -125,6 +146,8 @@ class Map:
             look = self.opts[g]
             if look == "planks":
                 return self.planks(x, y)
+            if self.kind(x, y) == "building":  # hardly seen: one picture for all
+                return "G:" + AREA[self.opts["path"]][""]
             grass = {"grass"}
             return self.area(x, y, AREA[look], lambda i, j: self.ground(i, j) not in grass)
         if g == "water":
@@ -200,6 +223,15 @@ class Map:
             return "G:0F5"
         return "G:0E7" if west and east else "G:0EF" if west else "G:0EE" if east else "G:0E7"
 
+    def edge(self, sand, ground, plain):
+        """A low wall: FireRed has it on grass and on sand; on other ground it is laid over that."""
+        if ground != "path":
+            return f"G:{plain}"
+        look = self.opts["path"]
+        if look == "sand" and sand:
+            return f"G:{sand}"
+        return f"G:{AREA[look]['']}+G:{plain}"
+
     def cell(self, x, y):
         k, ground = self.kind(x, y), self.land(x, y)
         if k == "tree":
@@ -221,29 +253,26 @@ class Map:
         elif k == "whirl":
             out = ground
         elif k == "fence":
-            out = f"{ground}+{self.fence(x, y)}/u"
+            f = self.fence(x, y)
+            loose = {"G:0E7": 2, "G:0EE": 3, "G:0EF": 4, "G:0F4": 5, "G:0F5": 6}[f]
+            out = f if ground == "G:001" else f"{ground}+art:city_loose@{loose},0/u"
         elif k == "boulder":
             out = self.boulder(x, y, ground)
         elif k == "ledge_s" or k == "stub_s":
             left, right = (self.kind(x + d, y) not in ("path", "grass", "tall", "flower") for d in (-1, 1))
             g = self.ground(x, y - 1) if k == "ledge_s" else self.ground(x, y)
-            row = {"path": {"sand": ("097", "0C8", "0C9"), "tan": ("08F", "0B8", "0B9")}.get(
-                self.opts["path"], ("087", "0B0", "0B1"))}.get(g, ("087", "0B0", "0B1"))
-            out = "G:" + (row[0] if left and right else row[1] if right else row[2])
-        elif k in ("ledge_w", "ledge_e"):
-            sand = self.ground(x, y) == "path" and self.opts["path"]
-            out = "G:" + {"ledge_w": {"sand": "0AB", "tan": "09B"}.get(sand, "085"),
-                          "ledge_e": {"sand": "0AC", "tan": "09C"}.get(sand, "086")}[k]
-        elif k in ("stub_sw", "stub_se"):
-            sand = self.ground(x, y) == "path" and self.opts["path"]
-            out = "G:" + {"stub_sw": {"sand": "0AD", "tan": "09D"}.get(sand, "08D"),
-                          "stub_se": {"sand": "0AE", "tan": "09E"}.get(sand, "08E")}[k]
+            out = self.edge("097" if left and right else None, g,
+                            "087" if left and right else "0B0" if right else "0B1")
+        elif k in ("ledge_w", "ledge_e", "stub_sw", "stub_se"):
+            sand, plain = {"ledge_w": ("0AB", "085"), "ledge_e": ("0AC", "086"),
+                           "stub_sw": ("0AD", "08D"), "stub_se": ("0AE", "08E")}[k]
+            out = self.edge(sand, self.ground(x, y), plain)
         elif k == "cave":
             out = "G:0A9"
         elif k == "rail":
-            out = ground
+            out = f"{ground}+art:city_rails@0,{int(self.kind(x, y - 1) == 'rail')}"
         elif k == "building":
-            out = ground
+            out = "G:071" if self.ground(x, y) == "rock" else ground
         else:
             out = self.rock(x, y, k)
         # the tip of a tree that stands in the cell below
@@ -254,6 +283,8 @@ class Map:
                 out = "G:00E" if x % 2 == 0 else "G:00F"
             elif k == "water" and out == "G:12B":
                 out = "G:10A" if x % 2 == 0 else "G:10B"
+            elif k == "fence" and ground != "G:001":
+                pass  # three pictures on one cell: the tree's tip gives way
             elif k == "bush":
                 out = "G:00E+G:005" if x % 2 == 0 else "G:00F+G:005"
             else:
@@ -273,7 +304,9 @@ class Map:
         part = self.c.id(x, y) - (0x12 if self.c.primary == OUTDOOR else 0x11)  # 0 1 / 2 3
         top, left = part < 2, part % 2 == 0
         piece = ("068" if left else "06A") if top else ("078" if left else "07A")
-        return f"{ground}+G:{piece}/u"
+        if ground == "G:001":
+            return f"G:{piece}"
+        return f"{ground}+art:city_loose@{int(not left)},{int(not top)}/u"
 
     def border(self):
         ks = [self.of.get(v & 0x3FF, "building") for v in self.c.border]

@@ -1,0 +1,9 @@
+set Route39
+primary General
+rules outdoor path=sand
+include common
+include houses
+include trad
+include city
+put house_red 0 0
+put house_brown_low 4 1

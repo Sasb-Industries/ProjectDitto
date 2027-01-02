@@ -1,0 +1,14 @@
+set Violet
+primary General
+rules outdoor path=sand
+include common
+include houses
+include trad
+include city
+put mart 8 14
+put gym 16 13
+put center 30 21
+put trad_sprout 22 0
+put trad_hall 28 14
+put trad_house 2 12
+put trad_house 20 26

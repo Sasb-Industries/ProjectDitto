@@ -1,10 +1,12 @@
 set NewBark
 primary General
-rules outdoor path=sand 
+rules outdoor path=sand
 include common
-include pallet
-put center 28 -1
+include houses
+include trad
+include city
 put mart 22 0
-put house3 16 5
-put house3 24 7
-put house3 30 9
+put center 28 -1
+put house_orange_low 16 5
+put house_orange_low 24 7
+put house_orange_low 30 9

@@ -60,6 +60,7 @@ import collections
 import functools
 import importlib
 import json
+import random
 import re
 import struct
 import sys
@@ -82,7 +83,7 @@ LAYOUTS = REPO / "data/layouts/layouts.json"
 PRIMARY = 640            # tiles and metatiles that come with the primary (512 + 128 of overflow)
 ROOM = 1024 - PRIMARY    # what a set may add
 OWN_PALS = range(7, 13)
-SIGHT = 8                # cells across a connection that are drawn with the neighbour's tileset
+SIGHT, SIGHT_Y = 8, 5    # cells across a connection that are drawn with the neighbour's tileset
 NORMAL, COVERED, SPLIT = 0, 1, 2   # layer types: 1 = everything under people
 
 
@@ -252,6 +253,13 @@ def without_ground(px):
     return tuple(out)
 
 
+@functools.lru_cache(maxsize=None)
+def native_colours(base, colours):
+    """Whether one of the primary's own palettes has them all."""
+    g = source("G" if base == "General" else "B")
+    return any(colours <= {c15(c) for c in (g.prim if n < 6 else g.sec).pals[n][1:]} for n in range(7))
+
+
 class Tokens:
     """Turns token text into pictures."""
 
@@ -286,9 +294,25 @@ class Tokens:
         for n, q in enumerate(lower):  # a quad of something else's floor says nothing about this one
             if q.empty and b.hi[n].empty:
                 lower[n] = BLANK
-        base = a.flat()
-        top = [merge(x, y) for x, y in zip(lower, b.hi)]
+        # Up to four pictures on one another, two layers to hold them: join them where that needs no new colours.
+        # What lies over people must stay in the upper layer on its own.
+        base, top = [], []
+        for n in range(4):
+            four = (a.lo[n], a.hi[n], lower[n], b.hi[n])
+            best = None
+            for cut in (2, 3, 1) if b.layer == COVERED else (2, 3):
+                down, up = functools.reduce(merge, four[:cut]), functools.reduce(merge, four[cut:])
+                cost = self.cost(down) + self.cost(up)
+                if best is None or cost < best[0]:
+                    best = (cost, down, up)
+            base.append(best[1])
+            top.append(best[2])
         return Pic(base, top, b.layer if b.layer != SPLIT else NORMAL)
+
+    def cost(self, q):
+        """Colours a quad needs that no palette of the primary has."""
+        colours = frozenset(c for c in q.px if c is not None)
+        return 0 if q.empty or q.ref or native_colours(self.base, colours) else len(colours)
 
     def single(self, text):
         bits = self.split(text, "/")
@@ -568,7 +592,12 @@ def lift_near_water(pics, c):
             continue
         if any(0 <= x + dx < c.w and 0 <= y + dy < c.h and wet[(y + dy) * c.w + x + dx]
                for dy in (-2, -1, 0, 1, 2) for dx in (-1, 0, 1)):
-            out[i] = lifted(p)
+            up = lifted(p)
+            # a boulder or fence, where nobody stands, is not worth new colours for the sliver beside it
+            if up is not p and c.solid(x, y) and any(
+                    q.ref is None and not native_colours("General", frozenset(v for v in q.px if v)) for q in up.lo):
+                continue
+            out[i] = up
     return out
 
 
@@ -582,8 +611,8 @@ class Set:
         self.pals = [set() for _ in OWN_PALS]
         self.base_pals = [{c15(c): i for i, c in reversed(list(enumerate((g.prim if n < 6 else g.sec).pals[n]))) if i}
                           for n in range(7)]
-        self.tiles, self.tile_ids = [], {}
-        self.metatiles, self.ids, self.common = [], {}, 0
+        self.tiles, self.tile_ids = {}, {}   # place -> pixels
+        self.metatiles, self.ids, self.common = {}, {}, 0   # place -> (entries, attribute)
         self.known = primary_tiles(self.primary)
         self.native = {}
         for m in range(PRIMARY):
@@ -599,21 +628,40 @@ class Set:
             if q.ref is None and not q.empty:
                 self.users[frozenset(c for c in q.px if c is not None)].add(user)
 
-    def pack(self, pics):
+    def pack(self, pics, wholes=()):
         """Share the colours the pictures need out over the six own palettes."""
         needs = {frozenset(c for c in q.px if c is not None) for p in pics for q in p.lo + p.hi
                  if q.ref is None and not q.empty and q.px not in self.known}
         needs = [n for n in needs if not any(n <= set(b) for b in self.base_pals)]
-        for n in sorted(needs, key=lambda s: (-len(s), sorted(s))):
+        needs = [n for n in needs if not any(n < o for o in needs)]
+        for n in needs:
             if len(n) > 15:
                 die(f"set {self.name}: an 8x8 tile with {len(n)} colours, used by {sorted(self.users[n])}")
-            if any(n <= p for p in self.pals):
-                continue
-            fits = [(len(p | n) - len(p), -len(p), i) for i, p in enumerate(self.pals) if len(p | n) <= 15]
-            if not fits:
-                die(f"set {self.name}: more colours than six palettes hold; {len(n)} left over, used by "
-                    f"{sorted(self.users[n])}. Take pictures from fewer tilesets, or split the set.")
-            self.pals[min(fits)[2]] |= n
+        rng = random.Random(1)
+        order = sorted(needs, key=lambda s: (-len(s), sorted(s)))
+        best = None
+        wholes = sorted({w for w in wholes if len(w) <= 15 and not any(w < o for o in wholes)}, key=lambda s: (-len(s), sorted(s)))
+        for attempt in range(400):  # first fit in many orders: the fewest colours placed wins
+            pals, left = [set(p) for p in self.pals], []
+            # every other time, pictures of our own get a palette as a whole before anything else is placed
+            for n in (wholes if attempt % 2 else []) + order:
+                if any(n <= p for p in pals):
+                    continue
+                fits = [(len(p | n) - len(p), -len(p), i) for i, p in enumerate(pals) if len(p | n) <= 15]
+                if fits:
+                    pals[min(fits)[2]] |= n
+                elif n in needs:
+                    left.append(n)
+            score = (len(left), sum(bool(p) for p in pals), sum(map(len, pals)))
+            if best is None or score < best[0]:
+                best = (score, pals, left)
+            order = sorted(needs, key=lambda s: (-len(s) + rng.random() * 8, sorted(s)))
+        _, self.pals, left = best
+        if left:
+            print("palettes", [len(p) for p in self.pals], "shared", getattr(self, "common_pals", []))
+            users = collections.Counter(u.split("(")[0] for n in left for u in self.users[n])
+            die(f"set {self.name}: more colours than six palettes hold; {len(left)} left over, used by {dict(users)}: "
+                f"{[[c24(c) for c in sorted(n)] for n in left][:3]}. Take pictures from fewer tilesets, or split the set.")
 
     def entry(self, q):
         if q.empty:
@@ -636,8 +684,8 @@ class Set:
                 f = tuple(px[(7 - y if v else y) * 8 + (7 - x if h else x)] for y in range(8) for x in range(8))
                 if f in self.tile_ids:
                     return self.tile_ids[f] | h << 10 | v << 11 | slot << 12
-        self.tile_ids[px] = PRIMARY + len(self.tiles)
-        self.tiles.append(px)
+        self.tile_ids[px] = PRIMARY + self.free(self.tiles)
+        self.tiles[self.tile_ids[px] - PRIMARY] = px
         return self.tile_ids[px] | slot << 12
 
     def freeze(self, pics):
@@ -645,13 +693,38 @@ class Set:
         old = getattr(self, "order", [[] for _ in OWN_PALS])
         self.order = [o + sorted(p - set(o)) for o, p in zip(old, self.pals)]
 
+    @staticmethod
+    def free(places):
+        n = len(places)
+        return next(i for i in range(n + 1) if i not in places)
+
+    def borrow(self, master, pics):
+        """Take over, in the same places, what the neighbours' sets also show."""
+        used = set()
+        for p, b, _ in pics:
+            m = master.add(p, b)
+            if m < PRIMARY:
+                continue
+            key = master.metatiles[m - PRIMARY]
+            self.metatiles[m - PRIMARY], self.ids[key] = key, m
+            for e in key[0]:
+                if e & 0x3FF >= PRIMARY:
+                    px = master.tiles[(e & 0x3FF) - PRIMARY]
+                    self.tiles[(e & 0x3FF) - PRIMARY], self.tile_ids[px] = px, e & 0x3FF
+                if e >> 12 in OWN_PALS:
+                    used.add(e >> 12)
+        self.pals = [set(c) if s in used else set() for s, c in zip(OWN_PALS, master.pals)]
+        self.order = [list(o) if s in used else [] for s, o in zip(OWN_PALS, master.order)]
+        self.common = len(self.metatiles)
+        self.common_pals = [len(p) for p in self.pals if p]
+
     def add(self, pic, behaviour):
         key = (tuple(self.entry(q) for q in pic.lo + pic.hi), behaviour & 0xFFF | pic.layer << 12)
         if key in self.native:
             return self.native[key]
         if key not in self.ids:
-            self.ids[key] = PRIMARY + len(self.metatiles)
-            self.metatiles.append(key)
+            self.ids[key] = PRIMARY + self.free(self.metatiles)
+            self.metatiles[self.ids[key] - PRIMARY] = key
         return self.ids[key]
 
     def write(self):
@@ -660,8 +733,9 @@ class Set:
         (d / "palettes").mkdir(parents=True, exist_ok=True)
         g = self.source
         over_t = [g.sec.tile(n) for n in range(128)]
-        tiles = [tuple(c for row in t for c in row) for t in over_t] + self.tiles
-        if len(self.tiles) > ROOM or len(self.metatiles) > ROOM:
+        fill = lambda places, blank: [places.get(i, blank) for i in range(max(places, default=-1) + 1)]
+        tiles = [tuple(c for row in t for c in row) for t in over_t] + fill(self.tiles, (0,) * 64)
+        if max(self.tiles, default=0) >= ROOM or max(self.metatiles, default=0) >= ROOM:
             die(f"set {self.name}: {len(self.tiles)} tiles and {len(self.metatiles)} metatiles, {ROOM} fit")
         im = Image.new("P", (128, -(-len(tiles) // 16) * 8))
         im.putpalette([v for n in range(16) for v in (n * 17,) * 3])
@@ -670,8 +744,8 @@ class Set:
             for i, c in enumerate(t):
                 px[n % 16 * 8 + i % 8, n // 16 * 8 + i // 8] = c
         im.save(d / "tiles.png", bits=4)
-        meta = g.sec.metatiles[:128 * 16] + b"".join(struct.pack("<8H", *k) for k, _ in self.metatiles)
-        attr = g.sec.attrs[:128 * 2] + b"".join(struct.pack("<H", a) for _, a in self.metatiles)
+        meta = g.sec.metatiles[:128 * 16] + b"".join(struct.pack("<8H", *k) for k, _ in fill(self.metatiles, ((0,) * 8, 0)))
+        attr = g.sec.attrs[:128 * 2] + b"".join(struct.pack("<H", a) for _, a in fill(self.metatiles, ((0,) * 8, 0)))
         (d / "metatiles.bin").write_bytes(meta)
         (d / "metatile_attributes.bin").write_bytes(attr)
         for n in range(16):
@@ -687,26 +761,27 @@ class Set:
         return d
 
 
-def connected(names):
-    """Layout folder -> set of cells within sight of a neighbour, for maps with connections."""
-    groups = json.loads((REPO / "data/maps/map_groups.json").read_text())
-    layouts = all_layouts()
-    strips = collections.defaultdict(set)
+def connected(sets):
+    """Layout folder -> cells that can be seen while a neighbour that uses another set is loaded -> those sets."""
+    strips, maps, where = collections.defaultdict(lambda: collections.defaultdict(set)), johto_maps(), {}
     size = {n: (l["width"], l["height"]) for n, l in johto_layouts().items()}
-    for group in groups["group_order"]:
-        for m in groups[group] if "Johto" in group else []:
-            j = json.loads((REPO / "data/maps" / m / "map.json").read_text())
-            f = folder(layouts[j["layout"]])
-            if f not in size:
-                continue
-            w, h = size[f]
+    for f, js in maps.items():
+        for j in js:
+            where[j["id"]] = f
+    for f, js in maps.items():
+        for j in js:
             for c in j.get("connections") or []:
-                d = c["direction"]
-                for y in range(h):
-                    for x in range(w):
-                        if (d == "up" and y < SIGHT) or (d == "down" and y >= h - SIGHT) \
-                                or (d == "left" and x < SIGHT) or (d == "right" and x >= w - SIGHT):
-                            strips[f].add((x, y))
+                o = where.get(c["map"])
+                if f not in sets or o not in sets or sets[f] == sets[o]:
+                    continue
+                w, h, d, off = *size[f], c["direction"], c["offset"]
+                ow, oh = size[o]
+                # the neighbour's own ground, and what is seen from it on either side
+                x0, x1 = (off - SIGHT, off + ow + SIGHT) if d in ("up", "down") else (0, SIGHT) if d == "left" else (w - SIGHT, w)
+                y0, y1 = (off - SIGHT_Y, off + oh + SIGHT_Y) if d in ("left", "right") else (0, SIGHT_Y) if d == "up" else (h - SIGHT_Y, h)
+                for y in range(max(0, y0), min(h, y1)):
+                    for x in range(max(0, x0), min(w, x1)):
+                        strips[f][x, y].add(sets[o])
     return strips
 
 
@@ -720,35 +795,37 @@ def build(names, all_names):
         s.append(d)
         if d.primary != s[0].primary:
             die(f"{n}: set {d.set} has primary {s[0].primary}")
-    strips = connected(all_names)
-    # The part every outdoor set shares: what can be seen from the map next door.
-    common, seen = [], set()
+    strips = connected({n: d.set for n, d in drawings.items()})
+    # What can be seen from a map with another tileset has the same place in both.
+    common, seen = [], {}
     for n in sorted(drawings):
         d = drawings[n]
-        if d.primary != "General" or not strips.get(n):
+        if d.primary != "General" or not strips.get(n) or None in d.tokens:
             continue
         tok = Tokens(d.primary, d.aliases)
-        drawn = lift_near_water([tok.pic(t) if t else None for t in d.tokens], d.crystal) if None not in d.tokens else None
-        for (x, y) in sorted(strips[n], key=lambda p: (p[1], p[0])) if drawn else []:
+        drawn = lift_near_water([tok.pic(t) for t in d.tokens], d.crystal)
+        for (x, y), others in sorted(strips[n].items(), key=lambda p: (p[0][1], p[0][0])):
             b = d.crystal.attr(d.crystal.id(x, y)) & 0xFFF
             p = drawn[y * d.crystal.w + x]
             key = (tuple((q.px, q.ref) for q in p.lo + p.hi), p.layer, b)
             if key not in seen:
-                seen.add(key)
-                common.append((p, b, f"{n}({x},{y})"))
+                seen[key] = {d.set}
+                common.append((p, b, seen[key]))
+            seen[key] |= others
+    master = Set("the borders", "General")
+    for p, b, who in common:
+        master.want(p, b, "/".join(sorted(who)))
+    master.pack([p for p, _, _ in common])
+    master.freeze(None)
+    for p, b, _ in common:
+        master.add(p, b)
     wanted_sets = {drawings[n].set for n in names}
     done = {}
     for name in sorted(wanted_sets):
         ds = sets[name]
         s = done[name] = Set(name, ds[0].primary)
-        if s.primary == "General" and any(strips.get(d.name) for d in ds):
-            for p, b, u in common:
-                s.want(p, b, u)
-            s.pack([p for p, _, _ in common])
-            s.freeze(None)
-            for p, b, _ in common:
-                s.add(p, b)
-            s.common = len(s.metatiles)
+        if s.primary == "General":
+            s.borrow(master, [c for c in common if name in c[2]])
         pics, grids = [], {}
         for d in ds:
             tok, c = Tokens(d.primary, d.aliases), d.crystal
@@ -767,7 +844,9 @@ def build(names, all_names):
             for k, p, b in extra:
                 s.want(p, b, f"{d.name} extra {k}")
             pics += [p for p, _, _ in cells + border] + [p for _, p, _ in extra]
-        s.pack(pics)
+        names = {m for d in ds for t in d.tokens for m in re.findall(r"art:(\w+)@", d.aliases.get(t, t) or "")}
+        wholes = [frozenset(c15(c) for c in art(m).get_flattened_data() if c[3] > 127) for m in sorted(names)]
+        s.pack(pics, [w for w in wholes if not any(w <= set(b) for b in s.base_pals)])
         s.freeze(None)
         s.extras = {}
         for d in ds:
@@ -779,7 +858,7 @@ def build(names, all_names):
                 s.extras[k] = s.add(p, b)
         s.write()
         print(f"{name}: {len(ds)} maps, {len(s.metatiles)} metatiles ({s.common} shared), {len(s.tiles)} tiles, "
-              f"{sum(bool(p) for p in s.pals)} palettes")
+              f"palettes {[len(p) for p in s.pals if p]} (shared {getattr(s, 'common_pals', [])})")
     write_layouts(drawings)
     write_header(sorted(sets), {n: sets[n][0].primary for n in sets})
     write_constants(done)
