@@ -27,8 +27,9 @@ SlowpokeWellB1F_EventScript_RocketsLeave::
 	addobject SlowpokeWellB1F_Obj_Kurt
 	delay 15
 	fadescreen FADE_FROM_BLACK
-	applymovement SlowpokeWellB1F_Obj_Kurt, SlowpokeWellB1F_Movement_KurtVictory
+	@ Kurt's walk goes second: `waitmovement 0` waits for the last one started, and his is the long one.
 	applymovement OBJ_EVENT_ID_PLAYER, SlowpokeWellB1F_Movement_PlayerFaceRight
+	applymovement SlowpokeWellB1F_Obj_Kurt, SlowpokeWellB1F_Movement_KurtVictory
 	waitmovement 0
 	@ Spoken to from the west, the player stands a tile short of where Crystal has him: Kurt comes round to him.
 	call_if_eq VAR_FACING, DIR_EAST, SlowpokeWellB1F_EventScript_KurtComesRound
