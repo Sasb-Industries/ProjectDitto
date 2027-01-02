@@ -663,6 +663,24 @@ const u16 gMetatileAttributes_JohtoFrBattleTower[] = INCBIN_U16("data/tilesets/s
 const u16 gMetatiles_JohtoFrBlackthorn[] = INCBIN_U16("data/tilesets/secondary/johto_fr_blackthorn/metatiles.bin");
 const u16 gMetatileAttributes_JohtoFrBlackthorn[] = INCBIN_U16("data/tilesets/secondary/johto_fr_blackthorn/metatile_attributes.bin");
 
+const u16 gMetatiles_JohtoFrCaveBrown[] = INCBIN_U16("data/tilesets/secondary/johto_fr_cave_brown/metatiles.bin");
+const u16 gMetatileAttributes_JohtoFrCaveBrown[] = INCBIN_U16("data/tilesets/secondary/johto_fr_cave_brown/metatile_attributes.bin");
+
+const u16 gMetatiles_JohtoFrCaveDen[] = INCBIN_U16("data/tilesets/secondary/johto_fr_cave_den/metatiles.bin");
+const u16 gMetatileAttributes_JohtoFrCaveDen[] = INCBIN_U16("data/tilesets/secondary/johto_fr_cave_den/metatile_attributes.bin");
+
+const u16 gMetatiles_JohtoFrCaveIce[] = INCBIN_U16("data/tilesets/secondary/johto_fr_cave_ice/metatiles.bin");
+const u16 gMetatileAttributes_JohtoFrCaveIce[] = INCBIN_U16("data/tilesets/secondary/johto_fr_cave_ice/metatile_attributes.bin");
+
+const u16 gMetatiles_JohtoFrCaveMortar[] = INCBIN_U16("data/tilesets/secondary/johto_fr_cave_mortar/metatiles.bin");
+const u16 gMetatileAttributes_JohtoFrCaveMortar[] = INCBIN_U16("data/tilesets/secondary/johto_fr_cave_mortar/metatile_attributes.bin");
+
+const u16 gMetatiles_JohtoFrCaveSea[] = INCBIN_U16("data/tilesets/secondary/johto_fr_cave_sea/metatiles.bin");
+const u16 gMetatileAttributes_JohtoFrCaveSea[] = INCBIN_U16("data/tilesets/secondary/johto_fr_cave_sea/metatile_attributes.bin");
+
+const u16 gMetatiles_JohtoFrCaveSilver[] = INCBIN_U16("data/tilesets/secondary/johto_fr_cave_silver/metatiles.bin");
+const u16 gMetatileAttributes_JohtoFrCaveSilver[] = INCBIN_U16("data/tilesets/secondary/johto_fr_cave_silver/metatile_attributes.bin");
+
 const u16 gMetatiles_JohtoFrCenter[] = INCBIN_U16("data/tilesets/secondary/johto_fr_center/metatiles.bin");
 const u16 gMetatileAttributes_JohtoFrCenter[] = INCBIN_U16("data/tilesets/secondary/johto_fr_center/metatile_attributes.bin");
 

@@ -2481,6 +2481,72 @@ const struct Tileset gTileset_JohtoFrBlackthorn =
     .callback = NULL,
 };
 
+const struct Tileset gTileset_JohtoFrCaveBrown =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_JohtoFrCaveBrown,
+    .palettes = gTilesetPalettes_JohtoFrCaveBrown,
+    .metatiles = gMetatiles_JohtoFrCaveBrown,
+    .metatileAttributes = gMetatileAttributes_JohtoFrCaveBrown,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_JohtoFrCaveDen =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_JohtoFrCaveDen,
+    .palettes = gTilesetPalettes_JohtoFrCaveDen,
+    .metatiles = gMetatiles_JohtoFrCaveDen,
+    .metatileAttributes = gMetatileAttributes_JohtoFrCaveDen,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_JohtoFrCaveIce =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_JohtoFrCaveIce,
+    .palettes = gTilesetPalettes_JohtoFrCaveIce,
+    .metatiles = gMetatiles_JohtoFrCaveIce,
+    .metatileAttributes = gMetatileAttributes_JohtoFrCaveIce,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_JohtoFrCaveMortar =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_JohtoFrCaveMortar,
+    .palettes = gTilesetPalettes_JohtoFrCaveMortar,
+    .metatiles = gMetatiles_JohtoFrCaveMortar,
+    .metatileAttributes = gMetatileAttributes_JohtoFrCaveMortar,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_JohtoFrCaveSea =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_JohtoFrCaveSea,
+    .palettes = gTilesetPalettes_JohtoFrCaveSea,
+    .metatiles = gMetatiles_JohtoFrCaveSea,
+    .metatileAttributes = gMetatileAttributes_JohtoFrCaveSea,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_JohtoFrCaveSilver =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_JohtoFrCaveSilver,
+    .palettes = gTilesetPalettes_JohtoFrCaveSilver,
+    .metatiles = gMetatiles_JohtoFrCaveSilver,
+    .metatileAttributes = gMetatileAttributes_JohtoFrCaveSilver,
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_JohtoFrCenter =
 {
     .isCompressed = TRUE,
