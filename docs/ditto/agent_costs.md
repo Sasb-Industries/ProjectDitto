@@ -15,8 +15,8 @@ Written by `tools/ditto/lead/agent_cost.py`; re-run it after every batch, do not
 | 2026-12-30 | $4.79 | $0.00 | 100% |
 | 2026-12-31 | $11.22 | $0.00 | 100% |
 | 2027-01-01 | $3.92 | $0.00 | 100% |
-| 2027-01-02 | $40.80 | $96.23 | 30% |
-| **All** | $347.10 | $682.64 | 34% |
+| 2027-01-02 | $43.81 | $96.23 | 31% |
+| **All** | $350.11 | $682.64 | 34% |
 
 | Who | Model | Calls | Cost |
 |---|---|---|---|
@@ -27,7 +27,7 @@ Written by `tools/ditto/lead/agent_cost.py`; re-run it after every batch, do not
 | Agents | sonnet-5-6 | 6838 | $334.48 |
 | Lead | fable-5-2 | 538 | $101.53 |
 | Lead | opus-5-5 | 167 | $13.61 |
-| Lead | opus-5-6 | 1752 | $231.96 |
+| Lead | opus-5-6 | 1779 | $234.97 |
 
 | Started | Agent | Model | Calls | Cost | Id |
 |---|---|---|---|---|---|

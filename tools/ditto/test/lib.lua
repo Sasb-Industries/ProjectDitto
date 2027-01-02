@@ -212,6 +212,7 @@ function face(dir) hold(dir, 2); wait(10) end
 
 -- Prints the scripted steps that ended in a wall, on water or on somebody (src/event_object_movement.c).
 function badsteps()
+    if not SYM.gDittoBadStepCount then return end -- the player's build has no detector
     local n = emu:read16(SYM.gDittoBadStepCount)
     local kinds = {"in a wall", "onto water", "onto somebody"}
     for i = 0, math.min(n, 32) - 1 do

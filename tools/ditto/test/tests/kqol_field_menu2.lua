@@ -51,7 +51,7 @@ test(function()
     partymove(0, 2) -- after SURF and WATERFALL
     wait(200); dismiss()
     shot("kqol_menu_whirlpool_done")
-    expect(metatile(66, 14) == 11, "Whirlpool from the menu clears it")
+    expect(metatile(66, 14) == 0x12B, "Whirlpool from the menu clears it")
 
     -- A Pokemon that knows four field moves: the list stays within the window.
     clearparty(); givemon(C.SPECIES_GYARADOS, 50, C.MOVE_SURF, C.MOVE_WATERFALL, C.MOVE_DIVE, C.MOVE_STRENGTH)

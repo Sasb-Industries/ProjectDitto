@@ -19,6 +19,7 @@ test(function()
     wait(60)
     kridSaveContinue("krid_return_route26")
     kridLoseWild("krid_return_johto_blackout")
-    expect(map() == C.MAP_PLAYERS_HOUSE_1F, "woke in New Bark (" .. where() .. ")")
+    -- Route 26 is still on the KANTO side of Tohjo Falls: home stays where it was
+    expect(map() == C.MAP_PALLET_TOWN_PLAYERS_HOUSE_1F or map() == C.MAP_PALLET_TOWN, "woke in Pallet (" .. where() .. ")")
     kclkRelease()
 end)
