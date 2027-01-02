@@ -1,3 +1,9 @@
+@ Project Ditto: NEW LINE for Sasha's review
+Route38_BirdKeeperTobyAfterBattleText:
+	.string "I plan to train by the sea in\n"
+	.string "CIANWOOD CITY. The wind there is\l"
+	.string "great for my bird POKéMON.$"
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for Route38, translated by tools/ditto/import_crystal_events.py.
 
@@ -92,10 +98,6 @@ Route38_BirdKeeperTobySeenText:
 
 Route38_BirdKeeperTobyBeatenText:
 	.string "I feel like just flying away now.$"
-
-Route38_BirdKeeperTobyAfterBattleText:
-	.string "I plan to train in CIANWOOD CITY to\n"
-	.string "teach my POKéMON how to FLY.$"
 
 Route38_BeautyValerieSeenText:
 	.string "Hi! Aren't you a cute trainer!\p"
