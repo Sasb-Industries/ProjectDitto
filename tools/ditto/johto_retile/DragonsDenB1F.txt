@@ -1,0 +1,30 @@
+# The lake under BLACKTHORN and the Dragon Shrine on its island: the same green rock as the floor above.
+set CaveDen
+primary General
+include under
+rules den
+alias f = CeruleanCave:281
+alias across = art:city_loose@2,0/u
+alias westrail = art:city_loose@5,0/u
+alias eastrail = art:city_loose@6,0/u
+# railings round the bridge and the island
+each 05C = f+westrail
+each 05E = f+eastrail
+each 017 = f+across
+each 05B = f+westrail+across
+each 05D = f+eastrail+across
+each 04F = f+shrub
+at 16 29
+f+westrail+across
+
+at 23 29
+f+eastrail+across
+
+at 18 24
+f+G:002/u
+
+# the whirlpool (HM09 turns it into the cave's water)
+at 10 20
++art:park_whirl@0,0
+
+put dragon_shrine 18 27

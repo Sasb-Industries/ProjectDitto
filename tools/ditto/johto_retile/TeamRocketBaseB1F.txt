@@ -1,0 +1,60 @@
+# TEAM ROCKET's hideout, B1F: FireRed's Rocket Hideout (SilphCo), walls one cell thick.
+set Hideout
+primary Building
+include rooms
+include under
+include lab
+rules under style=hide
+alias f = SilphCo:281
+alias g = SilphCo:282
+each 007 = trapfloor
+# the PERSIAN statues: their heads stand before the wall, their plinths on the floor
+at 6 0
++statue1
+g+statue2
+
+at 24 0
++statue1
+g+statue2
+
+at 24 4
++statue1
+g+statue2
+
+at 8 14
++statue1
+g+statue2
+
+at 22 14
++statue1
+g+statue2
+
+at 27 2
+g+stairup
+
+at 3 14
+f+stairdown
+
+at 5 15
+SilphCo:390
+# crates, as in FireRed's warehouse
+at 8 6
+SilphCo:3F0 SilphCo:3F1 SilphCo:3F0 SilphCo:3F1 SilphCo:3F0 SilphCo:3F1
+SilphCo:3F8 SilphCo:3F9 SilphCo:3F8 SilphCo:3F9 SilphCo:3F8 SilphCo:3F9
+
+at 26 10
+SilphCo:3F0 SilphCo:3F1
+SilphCo:3F8 SilphCo:3F9
+
+# the computer with the secret switch, and the bookshelf with the oath
+at 18 10
+g+pcl1 g+pcr1 B:06B B:06C
+g+pcl2 g+pcr2 B:073 B:074
+
+# potted plants
+at 13 12
+g+plant1 g+plant1
+f+plant2 f+plant2
+
+at 18 12
+f+stool

@@ -1,0 +1,24 @@
+# The word room of the KABUTO chamber: Crystal's words, each letter where Crystal has it, carved into
+# Tanoby's floor. Written over by nothing: the ids are this room's own.
+set Ruins
+primary Building
+include under
+rules under style=ruin
+alias f = TanobyRuins:288
+each 01C = f+pit
+each 001 = f+art:under_unown@1,2
+each 002 = f+art:under_unown@2,2
+each 004 = f+art:under_unown@4,2
+each 005 = f+art:under_unown@5,2
+each 006 = f+art:under_unown@6,2
+each 007 = f+art:under_unown@7,2
+each 008 = f+art:under_unown@8,2
+each 009 = f+art:under_unown@9,2
+each 00A = f+art:under_unown@10,2
+each 00B = f+art:under_unown@11,2
+each 00C = f+art:under_unown@12,2
+each 00D = f+art:under_unown@13,2
+each 00E = f+art:under_unown@14,2
+each 00F = f+art:under_unown@15,2
+each 010 = f+art:under_unown@16,2
+each 018 = f+art:under_unown@24,2

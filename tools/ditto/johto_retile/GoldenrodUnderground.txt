@@ -1,0 +1,139 @@
+# GOLDENROD's tunnel: FireRed's Underground Path, with the stalls of the merchants and barbers.
+set Tunnel
+primary Building
+include rooms
+include under
+rules under style=tun
+alias f = UndergroundPath:289
+alias g = UndergroundPath:295
+alias l = UndergroundPath:288
+alias g2 = UndergroundPath:28A
+each 006 = f+counter1
+each 008 = f+counter2
+each 00E = f+counter3
+each 00C = f
+
+# the stairs down to the switch room
+at 3 2
+g+stairdown
+
+at 3 34
+f+stairdown
+
+at 22 27
+f+stairdown
+
+# the basement door (locked until the KEY is used) and the sign beside it
+at 18 6
+basement_open plate
+
+extra DOOR_OPEN 005 = basement_open
+extra DOOR_SHUT 031 = basement
+
+# the doormat out of the stairwell
+at 21 31
+f+matl/u f+matr/u
+
+# what stands in the tunnel, over the floor of the place it stands in
+at 5 2
+g2+plant1
+
+at 5 3
+g2+plant2
+
+at 7 8
+g2+plant1
+
+at 7 9
+g2+plant2
+
+at 2 10
+l+plant1
+
+at 5 10
+f+stool
+
+at 2 11
+l+plant2
+
+at 5 11
+f+stool
+
+at 7 11
+g2+stool
+
+at 2 12
+l+plant1
+
+at 2 13
+l+plant2
+
+at 7 13
+g2+smallplant
+
+at 2 14
+l+plant1
+
+at 5 14
+f+stool
+
+at 2 15
+l+plant2
+
+at 5 15
+f+stool
+
+at 7 15
+g2+stool
+
+at 7 17
+g2+smallplant
+
+at 7 18
+g2+plant1
+
+at 7 19
+g2+plant2
+
+at 2 20
+l+plant1
+
+at 5 20
+f+stool
+
+at 2 21
+l+plant2
+
+at 5 21
+f+stool
+
+at 7 21
+g2+stool
+
+at 2 22
+l+plant1
+
+at 2 23
+l+plant2
+
+at 7 23
+g2+smallplant
+
+at 2 24
+l+plant1
+
+at 2 25
+l+plant2
+
+at 5 28
+f+stool
+
+at 5 29
+f+stool
+
+at 5 30
+f+stool
+
+at 5 31
+f+stool
+

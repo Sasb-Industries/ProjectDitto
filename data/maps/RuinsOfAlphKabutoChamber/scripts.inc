@@ -22,16 +22,16 @@ RuinsOfAlphKabutoChamber_OnLoad::
 	end
 
 RuinsOfAlphKabutoChamber_CloseFloor::
-	setmetatile 3, 3, 4, FALSE
-	setmetatile 4, 3, 6, FALSE
+	setmetatile 3, 3, METATILE_Johto_Ruins_FLOOR_L, FALSE
+	setmetatile 4, 3, METATILE_Johto_Ruins_FLOOR_R, FALSE
 	return
 
 RuinsOfAlphKabutoChamber_CloseWall::
-	setmetatile 4, 0, 39, TRUE
+	setmetatile 4, 0, METATILE_Johto_Ruins_WALL_SHUT, TRUE
 	return
 
 RuinsOfAlphKabutoChamber_OpenWall::
-	setmetatile 4, 0, 40, FALSE
+	setmetatile 4, 0, METATILE_Johto_Ruins_WALL_HOLE, FALSE
 	special DrawWholeMapView
 	return
 
@@ -70,8 +70,8 @@ RuinsOfAlphKabutoChamber_Puzzle::
 	setflag FLAG_JOHTO_HIDE_RUINS_OF_ALPH_KABUTO_CHAMBER_RECEPTIONIST
 	delay 20
 	playse SE_M_ROCK_THROW
-	setmetatile 3, 3, 27, FALSE
-	setmetatile 4, 3, 27, FALSE
+	setmetatile 3, 3, METATILE_Johto_Ruins_PIT, FALSE
+	setmetatile 4, 3, METATILE_Johto_Ruins_PIT, FALSE
 	special DrawWholeMapView
 	setvar VAR_0x8004, 0
 	setvar VAR_0x8005, 2

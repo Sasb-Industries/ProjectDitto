@@ -1,0 +1,84 @@
+# The switch room under GOLDENROD and the two stairwells that lead into it: the hideout's walls, with
+# FireRed's 3/4 walls and metal shutters for the ones the switches move.
+set Hideout
+primary Building
+include rooms
+include low
+include under
+rules under style=hide
+alias f = SilphCo:281
+alias g = SilphCo:282
+alias t = SilphCo:334
+alias ts = SilphCo:335
+each 039 = shutter
+each 038 = f+vshutter
+each 028 = t+stairdown
+
+# the pictures the switches put back
+extra SW_FLOOR 007 = SilphCo:281
+extra SW_CAP_W 00F = art:under_hide@6,1
+extra SW_CAP_E 00E = art:under_hide@12,1
+extra SW_FACE 010 = art:under_hide@10,2
+extra SW_SHUTTER 039 = shutter
+extra SW_VSHUTTER 038 = SilphCo:281+vshutter
+
+at 23 3
+g+stairup
+
+# the switches on the walls
+at 2 1
+switch
+
+at 10 1
+switch
+
+at 16 1
+switch
+
+at 20 11
+switch
+
+# the way into the warehouse
+at 22 10
+g+gap_l g+gap_r
+g+gap_l g+gap_r
+
+# the stairwells' floor
+each 003 = SilphCo:334
+at 0 22
+ts ts ts ts ts ts ts ts ts ts
+
+at 16 22
+ts ts ts ts ts ts ts ts ts ts
+
+# planters, plants, and stacked boxes
+at 0 22
+ts+pot
+
+at 9 22
+ts+pot
+
+at 0 29
+t+pot
+
+at 9 29
+t+pot
+
+at 3 23
+t+pot t+trough1 t+pot t+pot
+t+trough2 . . t+trough2
+t+trough1 . . t+trough1
+t+pot . . t+pot
+
+at 18 23
+t+trough1 t+pot t+trough2 t+pot t+trough1 t+pot
+t+art:under_hide@4,0 . . . . t+art:under_hide@4,0
+t+art:under_hide@5,0 . . . . t+art:under_hide@5,0
+t+art:under_hide@5,0 . . . . t+art:under_hide@5,0
+t+art:under_hide@1,0 . . . . t+art:under_hide@1,0
+
+at 4 29
+t+matl/u t+matr/u
+
+at 20 29
+t+matl/u t+matr/u

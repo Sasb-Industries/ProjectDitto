@@ -1,0 +1,25 @@
+# The word room of the OMANYTE chamber: Crystal's words, each letter where Crystal has it, carved into
+# Tanoby's floor. Written over by nothing: the ids are this room's own.
+set Ruins
+primary Building
+include under
+rules under style=ruin
+alias f = TanobyRuins:288
+each 019 = f+pit
+each 001 = f+art:under_unown@1,3
+each 002 = f+art:under_unown@2,3
+each 004 = f+art:under_unown@4,3
+each 005 = f+art:under_unown@5,3
+each 006 = f+art:under_unown@6,3
+each 007 = f+art:under_unown@7,3
+each 008 = f+art:under_unown@8,3
+each 009 = f+art:under_unown@9,3
+each 00A = f+art:under_unown@10,3
+each 00B = f+art:under_unown@11,3
+each 00C = f+art:under_unown@12,3
+each 00D = f+art:under_unown@13,3
+each 00E = f+art:under_unown@14,3
+each 020 = f+art:under_unown@32,3
+each 021 = f+art:under_unown@33,3
+each 022 = f+art:under_unown@34,3
+each 023 = f+art:under_unown@35,3
