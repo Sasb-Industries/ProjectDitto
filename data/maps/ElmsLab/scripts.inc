@@ -152,7 +152,7 @@ ElmsLab_EventScript_TakeStarter::
 	message ElmsLab_Text_ReceivedStarter
 	waitmessage
 	waitfanfare
-	givemon VAR_0x8005, 40, ITEM_ORAN_BERRY
+	givemon VAR_0x8005, 40, ITEM_SITRUS_BERRY
 	goto_if_ne VAR_RESULT, MON_GIVEN_TO_PARTY, ElmsLab_EventScript_StarterSentToPC
 	goto ElmsLab_EventScript_StarterTaken
 	end
@@ -249,7 +249,7 @@ ElmsLab_EventScript_GiveThird::
 @ Project Ditto: NEW LINE for Sasha's review
 	msgbox ElmsLab_Text_ThirdStarterOffer, MSGBOX_DEFAULT
 	bufferspeciesname STR_VAR_1, VAR_0x8005
-	givemon VAR_0x8005, 40, ITEM_ORAN_BERRY
+	givemon VAR_0x8005, 40, ITEM_SITRUS_BERRY
 	goto_if_eq VAR_RESULT, MON_CANT_GIVE, ElmsLab_EventScript_ThirdNoRoom
 	setflag FLAG_JOHTO_A8_GOT_THIRD_STARTER
 	call_if_eq VAR_JOHTO_STARTER, SPECIES_CHIKORITA, ElmsLab_EventScript_TakeTotodileBall

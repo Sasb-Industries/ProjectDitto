@@ -197,13 +197,13 @@ Route32_Text_Route32CooltrainerMText_AideIsWaiting:
 Route32_Text_Route32CooltrainerMText_VioletGym:
 	.string "Have you been to the GYM in VIOLET\n"
 	.string "CITY?\p"
-	.string "FALKNER would love to test someone with\n"
-	.string "all those BADGES of yours.$"
+	.string "FALKNER would love to test someone\n"
+	.string "like you.$"
 
 @ Project Ditto: NEW LINE for Sasha's review
 Route32_Text_Route32CooltrainerMText_HaveThisSeed:
-	.string "Those POKéMON of yours have come a\n"
-	.string "long way, haven't they?\p"
+	.string "Those POKéMON of yours fight well,\n"
+	.string "don't they?\p"
 	.string "FALKNER must have felt it at the GYM.\p"
 	.string "As a souvenir of VIOLET CITY, take this.\p"
 	.string "It increases the power of GRASS-type\n"

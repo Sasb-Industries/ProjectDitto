@@ -144,6 +144,32 @@ EcruteakPokecenter1F_Text_Bill2:
 	.string "your help with something.\p"
 	.string "Buh-bye!$"
 
+@ Project Ditto: stale once the Mahogany base is cleared
+EcruteakPokecenter1F_GymGuideScript::
+	lock
+	faceplayer
+	goto_if_set FLAG_JOHTO_STORY_ROCKET_BASE_CLEARED, EcruteakPokecenter1F_GymGuideScript_Cleared
+	msgbox EcruteakPokecenter1F_GymGuideText, MSGBOX_DEFAULT
+	release
+	end
+
+EcruteakPokecenter1F_GymGuideScript_Cleared::
+	msgbox EcruteakPokecenter1F_GymGuideText_Cleared, MSGBOX_DEFAULT
+	release
+	end
+
+EcruteakPokecenter1F_GymGuideText:
+	.string "LAKE OF RAGE…\n"
+	.string "The appearance of a GYARADOS swarm…\p"
+	.string "I smell a conspiracy. I know it!$"
+
+@ Project Ditto: NEW LINE for Sasha's review
+EcruteakPokecenter1F_GymGuideText_Cleared:
+	.string "The GYARADOS swarm at the LAKE OF RAGE\n"
+	.string "is over.\p"
+	.string "A conspiracy, just like I said.\n"
+	.string "I knew it!$"
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for EcruteakPokecenter1F, translated by tools/ditto/import_crystal_events.py.
 @ Crystal scene script not ported (story state): EcruteakPokecenter1FMeetBillScene, SCENE_ECRUTEAKPOKECENTER1F_MEET_BILL
@@ -161,16 +187,7 @@ EcruteakPokecenter1F_CooltrainerFScript::
 	msgbox EcruteakPokecenter1F_CooltrainerFText, MSGBOX_NPC
 	end
 
-EcruteakPokecenter1F_GymGuideScript::
-	msgbox EcruteakPokecenter1F_GymGuideText, MSGBOX_NPC
-	end
-
 EcruteakPokecenter1F_CooltrainerFText:
 	.string "MORTY, the GYM LEADER, is soooo cool.\p"
 	.string "His POKéMON are really tough too.$"
-
-EcruteakPokecenter1F_GymGuideText:
-	.string "LAKE OF RAGE…\n"
-	.string "The appearance of a GYARADOS swarm…\p"
-	.string "I smell a conspiracy. I know it!$"
 @ END ditto:import_crystal_events

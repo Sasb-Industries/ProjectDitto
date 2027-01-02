@@ -7,6 +7,18 @@ GoldenrodPPSpeechHouse_Radio::
 GoldenrodPPSpeechHouse_Text_Radio:
 	.string "It's a radio. It's only playing static.$"
 
+@ Project Ditto: NEW LINE for Sasha's review (no PP lesson)
+GoldenrodPPSpeechHouse_FisherText:
+	.string "I once battled so long that my POKéMON\n"
+	.string "ran clean out of PP.\p"
+	.string "We both just stood there, staring.$"
+
+@ Project Ditto: NEW LINE for Sasha's review (no PP lesson)
+GoldenrodPPSpeechHouse_LassText:
+	.string "His stories get longer every time.\p"
+	.string "Yesterday that battle lasted three\n"
+	.string "days!$"
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for GoldenrodPPSpeechHouse, translated by tools/ditto/import_crystal_events.py.
 
@@ -26,16 +38,4 @@ GoldenrodPPSpeechHouse_Bookshelf1::
 
 GoldenrodPPSpeechHouse_Bookshelf2::
 	goto DittoJohto_EventScript_DifficultBookshelf
-
-GoldenrodPPSpeechHouse_FisherText:
-	.string "Once while I was battling, my POKéMON\n"
-	.string "couldn't make any moves.\p"
-	.string "The POWER POINTS, or PP, of its moves\n"
-	.string "were all gone.$"
-
-GoldenrodPPSpeechHouse_LassText:
-	.string "Sometimes, a healthy POKéMON may be\n"
-	.string "unable to use its moves.\p"
-	.string "If that happens, heal it at a POKéMON\n"
-	.string "CENTER or use an item.$"
 @ END ditto:import_crystal_events

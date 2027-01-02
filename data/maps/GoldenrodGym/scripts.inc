@@ -159,8 +159,8 @@ GoldenrodGym_Text_BridgetWhitneyCries:
 @ Project Ditto: NEW LINE for Sasha's review
 GoldenrodGym_Text_GuideAdvice:
 	.string "Yo! CHAMP in making!\p"
-	.string "With all those BADGES, you don't need me\n"
-	.string "to say FIGHTING beats NORMAL.\p"
+	.string "I won't tell you that FIGHTING beats\n"
+	.string "NORMAL. You know it.\p"
 	.string "Here's news instead: her CLEFABLE is a\n"
 	.string "FAIRY type, so don't punch that one!$"
 

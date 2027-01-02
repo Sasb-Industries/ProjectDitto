@@ -265,9 +265,10 @@ VioletCity_SuperNerdScript::
 	msgbox VioletCity_Text_Badges, MSGBOX_NPC
 	end
 
+@ Project Ditto: NEW LINE for Sasha's review
 VioletCity_Text_Badges:
-	.string "Hey, you're a POKéMON trainer? With\n"
-	.string "all those BADGES?\p"
+	.string "Hey, you're a POKéMON trainer? A\n"
+	.string "strong one, by the look of you.\p"
 	.string "Our GYM LEADER is going to love you!$"
 
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)

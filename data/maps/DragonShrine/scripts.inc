@@ -471,11 +471,12 @@ DragonShrine_Text_ReceivedBadge:
 DragonShrine_Text_Speechless:
 	.string "………………………………$"
 
+@ Project Ditto: NEW LINE for Sasha's review (the level cap after this badge is 89)
 DragonShrine_Text_BadgeExplanation:
 	.string "RISINGBADGE will enable your POKéMON\n"
 	.string "to use ROCK CLIMB.\p"
-	.string "Also, all POKéMON will recognize you\n"
-	.string "as a trainer and obey your every\l"
+	.string "Also, POKéMON up to L89 will see you\n"
+	.string "as their trainer and obey your every\l"
 	.string "command without question.$"
 
 DragonShrine_Text_EarnBadgeFirst:

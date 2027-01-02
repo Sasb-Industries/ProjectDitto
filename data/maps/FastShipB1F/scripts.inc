@@ -101,9 +101,9 @@ FastShipB1F_Text_FastShipB1FOnDutySailorDirectionsText:
 
 @ Project Ditto: NEW LINE for Sasha's review
 FastShipB1F_SailorKennethAfterBattleText:
-	.string "So many BADGES! You must have beaten\n"
-	.string "a lot of GYM LEADERS.\p"
-	.string "No wonder you're so good!$"
+	.string "I've ferried many a trainer across this\n"
+	.string "sea.\p"
+	.string "Not one of them hit like you do!$"
 
 @ Project Ditto: NEW LINE for Sasha's review
 FastShipB1F_SchoolboyNateAfterBattleText:

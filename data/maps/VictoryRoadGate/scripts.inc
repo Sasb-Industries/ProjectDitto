@@ -93,11 +93,12 @@ VictoryRoadGate_EventScript_SealedPassage::
 	msgbox VictoryRoadGate_Text_SealedPassage, MSGBOX_SIGN
 	end
 
+@ Project Ditto: NEW LINE for Sasha's review (the guard opens on the Hoenn league, not on Indigo)
 VictoryRoadGate_Text_MtSilverClosed:
 	.string "The road beyond leads to\n"
 	.string "ROUTE 28 and MT. SILVER.\p"
-	.string "It is closed to all but\n"
-	.string "CHAMPIONS. Sorry!$"
+	.string "It is closed until you have\n"
+	.string "beaten HOENN's LEAGUE. Sorry!$"
 
 VictoryRoadGate_Text_SealedPassage:
 	.string "The old passage beyond has\n"

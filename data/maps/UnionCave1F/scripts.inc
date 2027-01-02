@@ -1,3 +1,8 @@
+@ Project Ditto: NEW LINE for Sasha's review (Larry's Friday is right; weekends contradicted him)
+UnionCave1F_FirebreatherBillAfterBattleText:
+	.string "I came on a weekend to hear the roars.\n"
+	.string "Not a peep!$"
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for UnionCave1F, translated by tools/ditto/import_crystal_events.py.
 
@@ -101,8 +106,4 @@ UnionCave1F_FirebreatherBillSeenText:
 
 UnionCave1F_FirebreatherBillBeatenText:
 	.string "I flamed out!$"
-
-UnionCave1F_FirebreatherBillAfterBattleText:
-	.string "On weekends, you can hear strange\n"
-	.string "roars from deep in the cave.$"
 @ END ditto:import_crystal_events

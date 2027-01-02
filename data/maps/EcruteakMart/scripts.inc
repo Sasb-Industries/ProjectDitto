@@ -26,7 +26,7 @@ EcruteakMart_DittoItems:
 
 @ Project Ditto: NEW LINE for Sasha's review
 EcruteakMart_GrannyText:
-	.string "Come a long way, have you? Buy an\n"
+	.string "You look like a traveler. Buy an\n"
 	.string "ULTRA REPEL in this shop.\p"
 	.string "It keeps the wild ones off for a good\n"
 	.string "long walk.$"

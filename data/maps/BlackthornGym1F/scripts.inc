@@ -182,10 +182,11 @@ BlackthornGym1F_Text_Guide:
 	.string "But CLAIR raised hers in the DRAGON'S\n"
 	.string "DEN itself. They fight like it!$"
 
+@ Project Ditto: NEW LINE for Sasha's review (VIRIDIAN's badge is still to come)
 BlackthornGym1F_Text_GuideWin:
 	.string "You were great to beat CLAIR!\p"
-	.string "All that's left is the POKéMON LEAGUE\n"
-	.string "challenge.\p"
+	.string "The POKéMON LEAGUE can't be far off\n"
+	.string "for you now.\p"
 	.string "You're on the way to becoming the\n"
 	.string "POKéMON CHAMPION!$"
 

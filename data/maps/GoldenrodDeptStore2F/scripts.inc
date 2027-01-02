@@ -9,10 +9,9 @@ GoldenrodDeptStore2F_YoungsterScript::
 
 @ Project Ditto: NEW LINE for Sasha's review
 GoldenrodDeptStore2F_Text_Numbers:
-	.string "My POKéNAV keeps the numbers of\n"
-	.string "TRAINERS I meet.\p"
-	.string "It's hard to decide which ones to\n"
-	.string "call.$"
+	.string "I ride the elevator up and down all\n"
+	.string "day.\p"
+	.string "The clerks are starting to stare.$"
 
 @ Project Ditto: stock fits the levels here, not the original game's (design.md, "Marts").
 GoldenrodDeptStore2F_Clerk1Script::

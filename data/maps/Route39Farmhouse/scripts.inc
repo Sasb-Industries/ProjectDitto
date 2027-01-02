@@ -115,8 +115,9 @@ Route39Farmhouse_Text_GotMilk:
 Route39Farmhouse_Text_NoMoney:
 	.string "Sorry, there. No cash, no sale!$"
 
+@ Project Ditto: NEW LINE for Sasha's review (BAG, not PACK)
 Route39Farmhouse_Text_NoRoom:
-	.string "I reckon yer PACK's full.$"
+	.string "I reckon yer BAG's full.$"
 
 Route39Farmhouse_Text_NoSale:
 	.string "You don't want it? Come again, hear?$"
