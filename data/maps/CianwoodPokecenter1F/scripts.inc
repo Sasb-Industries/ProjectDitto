@@ -12,19 +12,14 @@ CianwoodPokecenter1F_GymGuideWon::
 	release
 	end
 
+@ Project Ditto: NEW LINE for Sasha's review
 CianwoodPokecenter1F_Text_GymGuide:
 	.string "The POKéMON GYM trainers here are\n"
 	.string "macho bullies.\p"
 	.string "If I stick around, they might come\n"
 	.string "after me.\p"
-	.string "Here's some advice: the GYM LEADER uses\n"
-	.string "the fighting-type.\p"
-	.string "So you should confound him with psychic\n"
-	.string "POKéMON.\p"
-	.string "Wipe out his POKé MON before they can\n"
-	.string "use their physical strength.\p"
-	.string "And those boulders in the middle of the\n"
-	.string "GYM?\p"
+	.string "So I'll be quick: see those boulders\n"
+	.string "in the middle of the GYM?\p"
 	.string "If you don't move them correctly, you\n"
 	.string "won't reach the GYM LEADER.\p"
 	.string "If you get stuck, go outside.$"

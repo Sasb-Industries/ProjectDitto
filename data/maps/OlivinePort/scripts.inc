@@ -250,10 +250,11 @@ OlivinePort_Text_FishingGuru1:
 	.string "SHELLDER are easy to catch here.\p"
 	.string "They're kind of rare elsewhere.$"
 
+@ Project Ditto: NEW LINE for Sasha's review
 OlivinePort_Text_FishingGuru2:
-	.string "How many RODS do you have?\p"
-	.string "Different RODS catch different\n"
-	.string "POKéMON.$"
+	.string "Got a SUPER ROD?\p"
+	.string "Off OLIVINE, CORSOLA bite by day\n"
+	.string "and STARYU at night.$"
 
 OlivinePort_Text_Youngster:
 	.string "S.S.AQUA uses jets to skim over the\n"

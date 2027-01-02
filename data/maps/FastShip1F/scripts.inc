@@ -1,8 +1,20 @@
 @ Project Ditto: the S.S. AQUA, hand-scripted from Crystal. It sails once the HOENN LEAGUE is beaten
 @ (FLAG_SYS_GAME_CLEAR, checked at both ports). Trainers, bed and state: ditto_johto_story.h.
 FastShip1F_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, FastShip1F_OnTransition
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, FastShip1F_OnFrame
 	.byte 0
+
+@ Coming aboard, the door walks the player a step in before any script runs: the sailor stands aside
+@ already (he was drawn under the player for a moment otherwise).
+FastShip1F_OnTransition:
+	call_if_eq VAR_JOHTO_SHIP_SCENE, 1, FastShip1F_EventScript_SailorAside
+	end
+
+FastShip1F_EventScript_SailorAside:
+	setobjectxyperm LOCALID_SHIP_DOOR_SAILOR, 24, 2
+	setobjectmovementtype LOCALID_SHIP_DOOR_SAILOR, MOVEMENT_TYPE_FACE_RIGHT
+	return
 
 FastShip1F_OnFrame:
 	map_script_2 VAR_JOHTO_SHIP_SCENE, 1, FastShip1F_EventScript_EnterShip
@@ -10,8 +22,6 @@ FastShip1F_OnFrame:
 
 FastShip1F_EventScript_EnterShip::
 	lockall
-	applymovement LOCALID_SHIP_DOOR_SAILOR, FastShip1F_Movement_SailorStepsAside
-	waitmovement 0
 	applymovement OBJ_EVENT_ID_PLAYER, FastShip1F_Movement_PlayerEnters
 	waitmovement 0
 	applymovement LOCALID_SHIP_DOOR_SAILOR, FastShip1F_Movement_SailorBlocksDoor
