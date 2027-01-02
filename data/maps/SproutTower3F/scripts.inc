@@ -20,6 +20,7 @@ SproutTower3F_RivalScene::
 	waitstate
 	delay 15
 	applymovement LOCALID_PLAYER, SproutTower3F_Movement_PlayerApproaches
+	waitmovement 0
 	applymovement LOCALID_SPROUT_TOWER_3F_RIVAL, Common_Movement_WalkUp
 	waitmovement 0
 	msgbox SproutTower3F_ElderLectures, MSGBOX_DEFAULT

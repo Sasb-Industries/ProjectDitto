@@ -43,6 +43,7 @@ NewBarkTown_RivalScript::
 	delay 10
 	playse SE_M_STRENGTH
 	applymovement LOCALID_PLAYER, NewBarkTown_Movement_ShovedOut
+	waitmovement 0
 	applymovement LOCALID_NEW_BARK_TOWN_RIVAL, NewBarkTown_Movement_RivalBackToShadows
 	waitmovement 0
 	releaseall

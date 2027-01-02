@@ -59,6 +59,7 @@ AzaleaTown_EventScript_Rival::
 	addobject AzaleaTown_Obj_Rival
 	playbgm MUS_GSC_RIVAL_ENCOUNTER, FALSE
 	applymovement AzaleaTown_Obj_Rival, AzaleaTown_Movement_RivalApproach
+	waitmovement 0
 	call_if_eq VAR_TEMP_1, 0, AzaleaTown_EventScript_RivalFaceUp
 	call_if_eq VAR_TEMP_1, 1, AzaleaTown_EventScript_RivalFaceDown
 	waitmovement 0

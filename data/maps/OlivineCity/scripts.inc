@@ -17,6 +17,7 @@ OlivineCity_RivalSceneBottom::
 
 OlivineCity_RivalScene::
 	applymovement LOCALID_PLAYER, OlivineCity_Movement_PlayerFaceLeft
+	waitmovement 0
 	applymovement LOCALID_PLAYER, Common_Movement_ExclamationMark
 	waitmovement 0
 	fadeoutbgm 0
