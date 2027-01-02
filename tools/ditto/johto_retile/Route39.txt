@@ -6,4 +6,4 @@ include houses
 include trad
 include city
 put house_red 0 0
-put house_brown_low 4 1
+put house_brown 4 0

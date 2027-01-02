@@ -14,6 +14,7 @@ at 35 7
 G:001
 
 fill 36 23 2 1 = G:16E
+fill 28 6 1 2 = G:16E+G:005
 put city_low2 8 -1
 put city_low4 10 -1
 put city_low4 28 -1
