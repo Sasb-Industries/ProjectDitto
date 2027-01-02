@@ -78,6 +78,7 @@ CRYSTAL = HERE / "crystal"
 OUT = REPO / "data/tilesets/secondary"
 BEGIN = "// BEGIN ditto:retile_johto (generated, do not edit by hand)"
 END = "// END ditto:retile_johto"
+ANIM_STEP = 16  # game frames each picture of an animated tile stays, as in Crystal
 CONSTANTS = REPO / "include/constants/ditto_johto_metatiles.h"
 LAYOUTS = REPO / "data/layouts/layouts.json"
 PRIMARY = 640            # tiles and metatiles that come with the primary (512 + 128 of overflow)
@@ -103,10 +104,10 @@ def c24(c):
 
 class Quad:
     """8x8 pixels (15-bit colour or None) and, if it is a tile of the primary, its metatile entry."""
-    __slots__ = ("px", "ref", "empty", "full")
+    __slots__ = ("px", "ref", "empty", "full", "looks")
 
-    def __init__(self, px, ref=None):
-        self.px, self.ref = px, ref
+    def __init__(self, px, ref=None, looks=None):
+        self.px, self.ref, self.looks = px, ref, looks  # looks: the pixels a moving tile shows in turn
         self.empty = all(p is None for p in px)
         self.full = all(p is not None for p in px)
 
@@ -134,6 +135,15 @@ class Pic:
     def flat(self):
         """Both layers in one."""
         return [merge(a, b) for a, b in zip(self.lo, self.hi)]
+
+
+def moving(pic, frames):
+    """`pic` with the tiles marked that differ in some of `frames`, pictures of the same cell."""
+    def mark(n, q):
+        looks = tuple((f.lo + f.hi)[n].px for f in frames)
+        return q if all(px == q.px for px in looks) else Quad(q.px, None, looks)
+    quads = [mark(n, q) for n, q in enumerate(pic.lo + pic.hi)]
+    return Pic(quads[:4], quads[4:], pic.layer)
 
 
 @functools.lru_cache(maxsize=None)
@@ -452,6 +462,7 @@ class Drawing:
         self.border = None
         self.each = {}
         self.stamps = {}
+        self.frames = {}  # token -> the tokens it shows in turn (a rules module's frames())
         self.read(name)
         for i, t in enumerate(self.tokens):
             if t is None and (c.cells[i] & 0x3FF) in self.each:
@@ -497,6 +508,7 @@ class Drawing:
                 self.tokens, self.border = list(other.tokens), other.border
                 self.aliases = {**other.aliases, **self.aliases}
                 self.extras, self.ok, self.stamps = dict(other.extras), dict(other.ok), dict(other.stamps)
+                self.frames = dict(other.frames)
             elif key == "rules":
                 module = importlib.import_module("rules_" + words[1])
                 tokens, border = module.draw(c, words[2:])
@@ -504,6 +516,8 @@ class Drawing:
                     if t is not None:
                         self.tokens[i] = t
                 self.border = border or self.border
+                if hasattr(module, "frames"):
+                    self.frames.update(module.frames(c))
                 self.aliases = {**getattr(module, "ALIASES", {}), **self.aliases}
             elif key == "alias":
                 n, _, v = line[5:].partition("=")
@@ -630,6 +644,7 @@ class Set:
             entries = struct.unpack_from("<8H", ts.metatiles, l * 16)
             self.native.setdefault((entries, g.attr(m)), m)
         self.wanted = []  # (pic, behaviour) in order
+        self.anims = {}  # place -> what the tile shows in turn
         self.users = collections.defaultdict(set)
 
     def want(self, pic, behaviour, user):
@@ -640,9 +655,10 @@ class Set:
 
     def pack(self, pics, wholes=()):
         """Share the colours the pictures need out over the six own palettes."""
-        needs = {frozenset(c for c in q.px if c is not None) for p in pics for q in p.lo + p.hi
-                 if q.ref is None and not q.empty and q.px not in self.known}
+        quads = [q for p in pics for q in p.lo + p.hi if q.ref is None and not q.empty]
+        needs = {frozenset(c for c in q.px if c is not None) for q in quads if not q.looks and q.px not in self.known}
         needs = [n for n in needs if not any(n <= set(b) for b in self.base_pals)]
+        needs += {frozenset(c for px in q.looks for c in px if c is not None) for q in quads if q.looks}
         needs = [n for n in needs if not any(n < o for o in needs)]
         for n in needs:
             if len(n) > 15:
@@ -678,17 +694,24 @@ class Set:
             return 0
         if q.ref is not None:
             return q.ref[0] | q.ref[1]
-        if q.px in self.known:
+        if q.px in self.known and not q.looks:
             return self.known[q.px]
-        colours = {c for c in q.px if c is not None}
+        colours = {c for px in q.looks or [q.px] for c in px if c is not None}
         for n, pal in enumerate(self.base_pals):
-            if all(c in pal for c in colours):
+            if not q.looks and all(c in pal for c in colours):
                 slot, index = n, pal
                 break
         else:
             i = next(i for i, p in enumerate(self.pals) if colours <= p)
             slot, index = OWN_PALS[i], {c: k + 1 for k, c in enumerate(self.order[i])}
         px = tuple(0 if c is None else index[c] for c in q.px)
+        if q.looks:  # never shared with a tile that stands still or moves otherwise
+            key = tuple(tuple(0 if c is None else index[c] for c in look) for look in q.looks)
+            if key not in self.tile_ids:
+                self.tile_ids[key] = PRIMARY + self.free(self.tiles)
+                self.tiles[self.tile_ids[key] - PRIMARY] = px
+                self.anims[self.tile_ids[key]] = key
+            return self.tile_ids[key] | slot << 12
         for h in (0, 1):
             for v in (0, 1):
                 f = tuple(px[(7 - y if v else y) * 8 + (7 - x if h else x)] for y in range(8) for x in range(8))
@@ -737,6 +760,39 @@ class Set:
             self.metatiles[self.ids[key] - PRIMARY] = key
         return self.ids[key]
 
+    def write_anim(self, d):
+        """The tileset's animation as C (johto_fr_anims.h includes it): all its tiles change together."""
+        runs = []
+        for t in sorted(self.anims):
+            if runs and runs[-1][-1] == t - 1:
+                runs[-1].append(t)
+            else:
+                runs.append([t])
+        sym, steps = f"JohtoFr{self.name}", len(next(iter(self.anims.values())))
+        out, calls = [], []
+        whole = [tuple(self.anims[t][k] for t in sorted(self.anims)) for k in range(steps)]
+        frames = list(dict.fromkeys(whole))
+        for n, run in enumerate(runs):
+            out.append(f"static const u16 s{sym}Anim{n}[][{16 * len(run)}] =\n{{")
+            for f in frames:
+                f = self.anims, whole.index(f)
+                out.append("    {")
+                for t in run:
+                    px = f[0][t][f[1]]
+                    out.append("        " + ", ".join("0x%X%X%X%X" % px[i:i + 4][::-1] for i in range(0, 64, 4)) + ",")
+                out.append("    },")
+            out.append("};\n")
+            calls.append(f"    AppendTilesetAnimToBuffer(s{sym}Anim{n}[frame], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP({run[0]})), "
+                         f"{len(run)} * TILE_SIZE_4BPP);")
+        seq = ", ".join(str(frames.index(f)) for f in whole)
+        out.append(f"static void TilesetAnim_{sym}(u16 timer)\n{{\n    static const u8 sequence[] = {{ {seq} }};\n    u32 frame;\n\n"
+                   f"    if (timer % {ANIM_STEP} != 0)\n        return;\n    frame = sequence[timer / {ANIM_STEP}];\n"
+                   + "\n".join(calls) + "\n}\n")
+        out.append(f"void InitTilesetAnim_{sym}(void)\n{{\n    sSecondaryTilesetAnimCounter = 0;\n"
+                   f"    sSecondaryTilesetAnimCounterMax = {steps * ANIM_STEP};\n"
+                   f"    sSecondaryTilesetAnimCallback = TilesetAnim_{sym};\n}}\n")
+        (d / "anim.h").write_text("// Generated by tools/ditto/retile_johto.py. Do not edit by hand.\n" + "\n".join(out))
+
     def write(self):
         snake = re.sub(r"(?<=[a-z0-9])(?=[A-Z])", "_", self.name).lower()
         d = OUT / f"johto_fr_{snake}"
@@ -768,6 +824,8 @@ class Set:
             cs = (list(cs) + [(0, 0, 0)] * 16)[:16]
             text = "JASC-PAL\r\n0100\r\n16\r\n" + "".join("%d %d %d\r\n" % tuple(c) for c in cs)
             (d / "palettes" / f"{n:02d}.pal").write_bytes(text.encode())
+        if self.anims:
+            self.write_anim(d)
         return d
 
 
@@ -844,6 +902,7 @@ def build(names, all_names):
                 die(f"{d.name}: {len(undrawn)} cells have no picture, first {undrawn[:8]} "
                     f"(Crystal {', '.join(f'{c.id(*p):03X}' for p in undrawn[:8])})")
             drawn = lift_near_water([tok.pic(t) for t in d.tokens], c)
+            drawn = [moving(p, [tok.pic(f) for f in d.frames[t]]) if t in d.frames else p for p, t in zip(drawn, d.tokens)]
             cells = [(p, c.attr(v & 0x3FF), v & 0xFC00) for p, v in zip(drawn, c.cells)]
             border = [(tok.pic(t), c.attr(v & 0x3FF), v & 0xFC00)
                       for t, v in zip(d.border or ["B:008" if d.primary == "Building" else "G:000"] * 4, c.border)]
@@ -870,7 +929,7 @@ def build(names, all_names):
         print(f"{name}: {len(ds)} maps, {len(s.metatiles)} metatiles ({s.common} shared), {len(s.tiles)} tiles, "
               f"palettes {[len(p) for p in s.pals if p]} (shared {getattr(s, 'common_pals', [])})")
     write_layouts(drawings)
-    write_header(sorted(sets), {n: sets[n][0].primary for n in sets})
+    write_header(sorted(sets), {n for n in sets if any(t in d.frames for d in sets[n] for t in d.tokens)})
     write_constants(done)
     return drawings
 
@@ -888,7 +947,7 @@ def write_layouts(drawings):
         getattr(f, "cache_clear", lambda: None)()
 
 
-def write_header(sets, primary):
+def write_header(sets, moving):
     """Declare the tilesets beside the game's others, where Porymap finds them."""
     graphics, metatiles, headers = [], [], []
     for name in sets:
@@ -902,9 +961,15 @@ def write_header(sets, primary):
         headers.append(f"const struct Tileset gTileset_{sym} =\n{{\n    .isCompressed = TRUE,\n    .isSecondary = TRUE,\n"
                        f"    .tiles = gTilesetTiles_{sym},\n    .palettes = gTilesetPalettes_{sym},\n"
                        f"    .metatiles = gMetatiles_{sym},\n    .metatileAttributes = gMetatileAttributes_{sym},\n"
-                       f"    .callback = NULL,\n}};\n")
-    for file, body in (("graphics.h", graphics), ("metatiles.h", metatiles), ("headers.h", headers)):
-        path = REPO / "src/data/tilesets" / file
+                       f"    .callback = {f'InitTilesetAnim_{sym}' if name in moving else 'NULL'},\n}};\n")
+    lines = ["// Generated by tools/ditto/retile_johto.py. Do not edit by hand."]
+    for name in sorted(moving):
+        snake = re.sub(r"(?<=[a-z0-9])(?=[A-Z])", "_", name).lower()
+        lines.append(f'#include "../../../data/tilesets/secondary/johto_fr_{snake}/anim.h"')
+    (REPO / "src/data/tilesets/johto_fr_anims.h").write_text("\n".join(lines) + "\n")
+    protos = [f"void InitTilesetAnim_JohtoFr{name}(void);\n" for name in sorted(moving)]
+    for file, body in (("graphics.h", graphics), ("metatiles.h", metatiles), ("headers.h", headers), (None, protos)):
+        path = REPO / "src/data/tilesets" / file if file else REPO / "include/tileset_anims.h"
         text = old = path.read_text()
         block = BEGIN + "\n" + "\n".join(body) + END + "\n"
         if BEGIN in text:

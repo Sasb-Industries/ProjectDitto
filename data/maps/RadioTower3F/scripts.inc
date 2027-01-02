@@ -16,14 +16,14 @@ RadioTower3F_OnLoad::
 
 @ Crystal blocks $2a (14,2) and $01 (14,4).
 RadioTower3F_EventScript_OpenShutter::
-	setmetatile 14, 2, 46, TRUE
-	setmetatile 15, 2, 2, TRUE
-	setmetatile 14, 3, 48, FALSE
-	setmetatile 15, 3, 1, FALSE
-	setmetatile 14, 4, 1, FALSE
-	setmetatile 15, 4, 1, FALSE
-	setmetatile 14, 5, 1, FALSE
-	setmetatile 15, 5, 1, FALSE
+	setmetatile 14, 2, METATILE_Johto_RadioTower_SHUTTER_SLOT, TRUE
+	setmetatile 15, 2, METATILE_Johto_RadioTower_SHUTTER_WALL, TRUE
+	setmetatile 14, 3, METATILE_Johto_RadioTower_SHUTTER_SLOTFOOT, FALSE
+	setmetatile 15, 3, METATILE_Johto_RadioTower_FLOOR_SHADE, FALSE
+	setmetatile 14, 4, METATILE_Johto_RadioTower_FLOOR, FALSE
+	setmetatile 15, 4, METATILE_Johto_RadioTower_FLOOR, FALSE
+	setmetatile 14, 5, METATILE_Johto_RadioTower_FLOOR, FALSE
+	setmetatile 15, 5, METATILE_Johto_RadioTower_FLOOR, FALSE
 	return
 
 RadioTower3F_CardKeySlotScript::

@@ -1,0 +1,7 @@
+# The Department Store's basement: a stone cellar full of crates.
+set Basement
+primary Building
+include modern_cellar
+rules thickwall look=cellar north=lift
+# The floor left where the script takes a stack of crates away (GoldenrodDeptStoreB1F's OnLoad).
+extra FLOOR 001 = IslandHarbor:281

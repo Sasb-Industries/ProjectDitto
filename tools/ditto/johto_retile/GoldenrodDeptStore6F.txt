@@ -1,0 +1,6 @@
+# Goldenrod Department Store, as Celadon's.
+set DeptStore
+primary Building
+include rooms
+include modern_dept
+rules dept floor=6

@@ -1,6 +1,6 @@
 # Project Ditto — status and roadmap
 
-Last updated: 2027-01-01.
+Last updated: 2027-01-02.
 
 This is the first file to read in a new session. It says where the project stands, what is in flight, and what to do next. Keep it current: update it in the same commit as any work that changes what is true here. Nothing important should live only in a chat.
 
@@ -69,6 +69,8 @@ Sasha's usage was running out, so the running work was closed out. How to go on:
 22. **Cheap Repels and the ULTRA REPEL** (Sasha, 2027-01-01), on `trainer-editor`: see design.md, "Repels". The icon is drawn by `tools/ditto/make_ultra_repel.py`. Test `kqol_ultra_repel`; the shop and bag tests pass, full suite: item 23. Saves carry over; the link fingerprint changes. Merged into `main` on 2027-01-01; on Sasha's SD card since 2027-01-01.
 
 23. **Sasha's SD card has the build of `cb3f9bed6`** (2027-01-01), with the save kept: play time 27:46, five Hoenn badges, saved inside a Kanto mart. The player's build's own tests pass and it loads that save; Sasha chose not to wait for the full suite; it finished afterwards, 623 of 637. The other 14 were not faults in the game: 13 chapters of the Kanto playthrough fell over when Vermilion Gym's sailor turned and battled mid-check (test fixed, all 13 pass), and `kleg_hb_mossdeep` depends on the autopilot's luck (3 wins in 6 replays; not fixed). The old game, save and save state are in `~/Documents/Project Ditto save backups/2027-01-01 before update`.
+
+24. **The Johto pass** (Sasha, 2027-01-02, after reaching Johto), in progress on `johto-overhaul`: brief and decisions in [johto_pass.md](johto_pass.md). Done: all 166 layouts redrawn in FireRed's tiles ([johto_retiling.md](johto_retiling.md)) and Crystal's tiles out of the game; every area's scenes and lines gone through against Crystal; Sevii optional; the Route 27 ledges closed and the "you need this" guards gone; gifts that fit the level; map pictures for eleven Pokémon. Running on branches of their own: `jp-read` (one read of all of Johto in story order), `jp-steps` (people walking where they should), `jp-faces` (SILVER and the leaders drawn for Johto). Then: the full suite, the player's build's tests, and Sasha's yes before `main` or the SD card. Saves carry over: `check_save_layout.py` reports nothing new.
 
 ## Where we are
 

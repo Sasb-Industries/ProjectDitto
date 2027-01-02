@@ -1,0 +1,5 @@
+# Johto's Battle Tower, in the pieces of Emerald's.
+set TowerRooms
+primary Building
+include modern_tower
+rules battletower lift

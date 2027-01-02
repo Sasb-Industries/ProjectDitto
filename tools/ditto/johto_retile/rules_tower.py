@@ -14,6 +14,15 @@ def places(theme):
     return json.loads((art.ART / f"tower_{theme}.json").read_text())
 
 
+def frames(c):
+    """The pillar sways as in Crystal: eight steps there and back, sixteen frames each."""
+    theme = art.MAPS[c.name]
+    where = places(theme)
+    token = lambda k: "art:tower_%s@%d,%d" % (theme, *where[k])
+    return {token(k): [token(k + (f"{b:+d}" if b else "")) for b in (-2, -1, 0, 1, 2, 1, 0, -1)]
+            for k in where if k.startswith("pillar:") and k[-2] not in "+-"}
+
+
 def draw(c, args):
     theme = art.MAPS[c.name]
     where = places(theme)

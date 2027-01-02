@@ -1,0 +1,6 @@
+# Goldenrod's Magnet Train station.
+set Station
+primary Building
+include rooms
+include modern_station
+rules station
