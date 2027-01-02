@@ -33,5 +33,5 @@ def draw(c, args):
             if k not in where:
                 raise SystemExit(f"rules_tower: {c.name} ({x},{y}) needs '{k}': run make_tower_art.py")
             tokens.append(f"art:tower_{theme}@{where[k][0]},{where[k][1]}")
-    edge = tokens[0] if c.name == "TinTowerRoof" else "art:tower_%s@%d,%d" % (theme, *where["void"])
+    edge = "art:tower_%s@%d,%d" % (theme, *where["sky:--" if c.name == "TinTowerRoof" else "void"])
     return tokens, [edge] * 4     # black beyond the walls (the roof: sky)

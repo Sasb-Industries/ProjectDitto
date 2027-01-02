@@ -72,4 +72,4 @@ def draw(c, words):
             return both if up and side else north if up else west if side else plain
         raise SystemExit(f"rules_thickwall: {c.name} ({x},{y}): Crystal {m:03X}")
 
-    return [cell(x, y) for y in range(c.h) for x in range(c.w)], ["B:000"] * 4
+    return [cell(x, y) for y in range(c.h) for x in range(c.w)], ["B:008"] * 4

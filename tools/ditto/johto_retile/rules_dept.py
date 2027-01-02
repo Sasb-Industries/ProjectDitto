@@ -156,5 +156,5 @@ def roof(c, x, y):
 
 def draw(c, words):
     level = dict(w.split("=") for w in words)["floor"]
-    border = [D + "357"] * 4 if level == "roof" else ["B:000"] * 4
+    border = [D + "357"] * 4 if level == "roof" else ["B:008"] * 4
     return [cell(c, x, y, level) for y in range(c.h) for x in range(c.w)], border

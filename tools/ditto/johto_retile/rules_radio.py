@@ -104,4 +104,4 @@ def cell(c, x, y):
 
 
 def draw(c, words):
-    return [cell(c, x, y) for y in range(c.h) for x in range(c.w)], ["B:000"] * 4
+    return [cell(c, x, y) for y in range(c.h) for x in range(c.w)], ["B:008"] * 4
