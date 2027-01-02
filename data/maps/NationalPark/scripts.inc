@@ -165,7 +165,7 @@ NationalPark_PokefanBeverlyCuteMonText:
 	.string "cute, too.$"
 
 NationalPark_PokefanmWilliamSeenText:
-	.string "We adore our POKé MON, even if they\n"
+	.string "We adore our POKéMON, even if they\n"
 	.string "dislike us.\p"
 	.string "That's what being a FAN is about.$"
 
@@ -188,7 +188,8 @@ NationalPark_LassKriseAfterBattleText:
 	.string "because I'm cute!$"
 
 NationalPark_RelaxationSquareText:
-	.string "RELAXATION SQUARE NATIONAL PARK$"
+	.string "RELAXATION SQUARE\n"
+	.string "NATIONAL PARK$"
 
 NationalPark_BattleNoticeText:
 	.string "What is this notice?\p"
@@ -196,6 +197,7 @@ NationalPark_BattleNoticeText:
 	.string "NATIONAL PARK WARDEN'S OFFICE$"
 
 NationalPark_TrainerTipsText:
-	.string "TRAINER TIPS Print out MAIL by opening\n"
-	.string "it then pressing START.$"
+	.string "TRAINER TIPS\p"
+	.string "Print out MAIL by opening it then\n"
+	.string "pressing START.$"
 @ END ditto:import_crystal_events

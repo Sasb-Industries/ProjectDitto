@@ -238,12 +238,15 @@ RuinsOfAlphOutside_Youngster1Text:
 	.string "use them for our secret codes.$"
 
 RuinsOfAlphOutside_MysteryChamberSignText:
-	.string "MYSTERY STONE PANEL CHAMBER$"
+	.string "MYSTERY STONE\n"
+	.string "PANEL CHAMBER$"
 
 RuinsOfAlphOutside_RuinsOfAlphSignText:
-	.string "RUINS OF ALPH VISITORS WELCOME$"
+	.string "RUINS OF ALPH\n"
+	.string "VISITORS WELCOME$"
 
 RuinsOfAlphOutside_RuinsOfAlphResearchCenterSignText:
-	.string "RUINS OF ALPH RESEARCH CENTER THE\n"
-	.string "AUTHORITY ON THE RUINS OF ALPH$"
+	.string "RUINS OF ALPH\n"
+	.string "RESEARCH CENTER\p"
+	.string "THE AUTHORITY ON THE RUINS OF ALPH$"
 @ END ditto:import_crystal_events

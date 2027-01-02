@@ -463,7 +463,7 @@ GoldenrodUnderground_NoEntrySign::
 	end
 
 GoldenrodUnderground_SupernerdEricSeenText:
-	.string "I got booted out of the GAME COR-NER.\p"
+	.string "I got booted out of the GAME CORNER.\p"
 	.string "I was trying to cheat using my POKéMON…$"
 
 GoldenrodUnderground_SupernerdEricBeatenText:
@@ -498,5 +498,6 @@ GoldenrodUnderground_PokemaniacIssacAfterBattleText:
 	.string "give them haircuts.$"
 
 GoldenrodUnderground_NoEntryText:
-	.string "NO ENTRY BEYOND THIS POINT$"
+	.string "NO ENTRY BEYOND\n"
+	.string "THIS POINT$"
 @ END ditto:import_crystal_events

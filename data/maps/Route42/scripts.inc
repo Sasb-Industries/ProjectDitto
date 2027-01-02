@@ -189,16 +189,18 @@ Route42_PokemaniacShaneAfterBattleText:
 	.string "May I please see it. Please?$"
 
 Route42_Sign1Text:
-	.string "ROUTE 42 ECRUTEAK CITY - MAHOGANY\n"
-	.string "TOWN$"
+	.string "ROUTE 42\p"
+	.string "ECRUTEAK CITY - MAHOGANY TOWN$"
 
 Route42_MtMortarSign1Text:
-	.string "MT.MORTAR WATERFALL CAVE INSIDE$"
+	.string "MT.MORTAR\p"
+	.string "WATERFALL CAVE INSIDE$"
 
 Route42_MtMortarSign2Text:
-	.string "MT.MORTAR WATERFALL CAVE INSIDE$"
+	.string "MT.MORTAR\p"
+	.string "WATERFALL CAVE INSIDE$"
 
 Route42_Sign2Text:
-	.string "ROUTE 42 ECRUTEAK CITY - MAHOGANY\n"
-	.string "TOWN$"
+	.string "ROUTE 42\p"
+	.string "ECRUTEAK CITY - MAHOGANY TOWN$"
 @ END ditto:import_crystal_events

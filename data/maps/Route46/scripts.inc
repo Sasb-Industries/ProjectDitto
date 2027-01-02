@@ -77,7 +77,7 @@ Route46_HikerBaileyAfterBattleText:
 	.string "like that.$"
 
 Route46_CamperTedSeenText:
-	.string "I'm raising POKé MON too!\p"
+	.string "I'm raising POKéMON too!\p"
 	.string "Will you battle with me?$"
 
 Route46_CamperTedBeatenText:
@@ -100,5 +100,6 @@ Route46_PicnickerErinAfterBattleText:
 	.string "It's filled with pretty flowers!$"
 
 Route46_SignText:
-	.string "ROUTE 46 MOUNTAIN RD. AHEAD$"
+	.string "ROUTE 46\n"
+	.string "MOUNTAIN RD. AHEAD$"
 @ END ditto:import_crystal_events

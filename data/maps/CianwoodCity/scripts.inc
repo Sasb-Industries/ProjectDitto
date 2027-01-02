@@ -248,15 +248,17 @@ CianwoodCity_PokefanMText:
 
 CianwoodCity_LassText:
 	.string "CHUCK, the GYM LEADER, spars with his\n"
-	.string "fighting POKé MON.$"
+	.string "fighting POKéMON.$"
 
 CianwoodCity_SignText:
-	.string "CIANWOOD CITY A Port Surrounded by\n"
-	.string "Rough Seas$"
+	.string "CIANWOOD CITY\p"
+	.string "A Port Surrounded by Rough Seas$"
 
 CianwoodCity_CianwoodGymSignText:
-	.string "CIANWOOD CITY POKéMON GYM LEADER:\n"
-	.string "CHUCK His Roaring Fists Do the Talking$"
+	.string "CIANWOOD CITY\n"
+	.string "POKéMON GYM\p"
+	.string "LEADER: CHUCK\p"
+	.string "His Roaring Fists Do the Talking$"
 
 CianwoodCity_CianwoodPharmacySignText:
 	.string "500 Years of Tradition CIANWOOD CITY\n"
@@ -264,9 +266,11 @@ CianwoodCity_CianwoodPharmacySignText:
 	.string "Queries$"
 
 CianwoodCity_CianwoodPhotoStudioSignText:
-	.string "CIANWOOD CITY PHOTO STUDIO Take a\n"
-	.string "Snapshot as a Keepsake!$"
+	.string "CIANWOOD CITY\n"
+	.string "PHOTO STUDIO\p"
+	.string "Take a Snapshot as a Keepsake!$"
 
 CianwoodCity_CianwoodPokeSeerSignText:
-	.string "THE POKé SEER AHEAD$"
+	.string "THE POKé SEER\n"
+	.string "AHEAD$"
 @ END ditto:import_crystal_events

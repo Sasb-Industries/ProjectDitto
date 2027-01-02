@@ -213,8 +213,10 @@ RadioTower1F_GruntM3AfterBattleText:
 	.string "the others…$"
 
 RadioTower1F_DirectoryText:
-	.string "1F RECEPTION 2F SALES 3F PERSONNEL 4F\n"
-	.string "PRODUCTION 5F DIRECTOR'S OFFICE$"
+	.string "1F RECEPTION\n"
+	.string "2F SALES\p"
+	.string "3F PERSONNEL 4F PRODUCTION\p"
+	.string "5F DIRECTOR'S OFFICE$"
 
 RadioTower1F_LuckyChannelSignText:
 	.string "LUCKY CHANNEL!\p"

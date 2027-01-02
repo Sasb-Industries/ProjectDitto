@@ -186,5 +186,6 @@ Route45_CooltrainerfKellyAfterBattleText:
 	.string "harm POKéMON.$"
 
 Route45_SignText:
-	.string "ROUTE 45 MOUNTAIN RD. AHEAD$"
+	.string "ROUTE 45\n"
+	.string "MOUNTAIN RD. AHEAD$"
 @ END ditto:import_crystal_events

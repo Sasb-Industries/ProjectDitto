@@ -214,7 +214,7 @@ GoldenrodGym_LassCarrieAfterBattleText:
 	.string "Do my POKéMON think I'm cute?$"
 
 GoldenrodGym_LassBridgetSeenText:
-	.string "I like cute POKé MON better than strong\n"
+	.string "I like cute POKéMON better than strong\n"
 	.string "POKéMON.\p"
 	.string "But I have strong and cute POKéMON!$"
 

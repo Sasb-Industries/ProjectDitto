@@ -145,8 +145,8 @@ VioletCity_MartSign::
 VioletCity_LassText:
 	.string "Ghosts are rumored to appear in SPROUT\n"
 	.string "TOWER.\p"
-	.string "They said normaltype POKéMON moves had\n"
-	.string "no effect on ghosts.$"
+	.string "They said normal-type POKéMON moves\n"
+	.string "had no effect on ghosts.$"
 
 VioletCity_SuperNerdText:
 	.string "Hey, you're a POKéMON trainer?\p"
@@ -165,18 +165,20 @@ VioletCity_YoungsterText:
 	.string "Cool!$"
 
 VioletCity_SignText:
-	.string "VIOLET CITY The City of Nostalgic\n"
-	.string "Scents$"
+	.string "VIOLET CITY\p"
+	.string "The City of Nostalgic Scents$"
 
 VioletCity_VioletGymSignText:
-	.string "VIOLET CITY POKéMON GYM LEADER:\n"
-	.string "FALKNER The Elegant Master of Flying\l"
-	.string "POKéMON$"
+	.string "VIOLET CITY\n"
+	.string "POKéMON GYM\l"
+	.string "LEADER: FALKNER\p"
+	.string "The Elegant Master of Flying POKéMON$"
 
 VioletCity_SproutTowerSignText:
-	.string "SPROUT TOWER Experience the Way of\n"
-	.string "POKéMON$"
+	.string "SPROUT TOWER\p"
+	.string "Experience the Way of POKéMON$"
 
 VioletCity_EarlsPokemonAcademySignText:
-	.string "EARL'S POKéMON ACADEMY$"
+	.string "EARL'S POKéMON\n"
+	.string "ACADEMY$"
 @ END ditto:import_crystal_events

@@ -189,18 +189,19 @@ Route30_CooltrainerFText:
 	.string "to battle.$"
 
 Route30_SignText:
-	.string "ROUTE 30 VIOLET CITY - CHERRYGROVE\n"
-	.string "CITY$"
+	.string "ROUTE 30\p"
+	.string "VIOLET CITY - CHERRYGROVE CITY$"
 
 Route30_MrPokemonsHouseDirectionsSignText:
-	.string "MR.POKéMON'S HOUSE STRAIGHT AHEAD!$"
+	.string "MR.POKéMON'S HOUSE\n"
+	.string "STRAIGHT AHEAD!$"
 
 Route30_MrPokemonsHouseSignText:
 	.string "MR.POKéMON'S HOUSE$"
 
 Route30_TrainerTipsText:
-	.string "TRAINER TIPS No stealing other\n"
-	.string "people's POKéMON!\p"
+	.string "TRAINER TIPS\p"
+	.string "No stealing other people's POKéMON!\p"
 	.string "POKé BALLS are to be thrown only at wild\n"
 	.string "POKéMON!$"
 @ END ditto:import_crystal_events

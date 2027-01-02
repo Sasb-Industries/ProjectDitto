@@ -219,7 +219,7 @@ Route34_CamperTodd1BeatenText:
 	.string "Did I screw up my training?$"
 
 Route34_CamperTodd1AfterText:
-	.string "Maybe I should take one to a DAY- CARE.\n"
+	.string "Maybe I should take one to a DAY-CARE.\n"
 	.string "Or maybe use some items…$"
 
 Route34_YoungsterSamuelSeenText:
@@ -301,16 +301,18 @@ Route34_CooltrainerfKateOfferSoftSandText:
 	.string "Here. You deserve this.$"
 
 Route34_SignText:
-	.string "ROUTE 34 GOLDENROD CITY - AZALEA TOWN\n"
+	.string "ROUTE 34\p"
+	.string "GOLDENROD CITY - AZALEA TOWN\p"
 	.string "ILEX FOREST SOMEWHERE BETWEEN$"
 
 Route34_TrainerTipsText:
-	.string "TRAINER TIPS BERRY trees grow new\n"
-	.string "BERRIES every day.\p"
+	.string "TRAINER TIPS\p"
+	.string "BERRY trees grow new BERRIES every\n"
+	.string "day.\p"
 	.string "Make a note of which trees bear which\n"
 	.string "BERRIES.$"
 
 Route34_DayCareSignText:
-	.string "DAY-CARE LET US RAISE YOUR POKéMON\n"
-	.string "FOR YOU!$"
+	.string "DAY-CARE\p"
+	.string "LET US RAISE YOUR POKéMON FOR YOU!$"
 @ END ditto:import_crystal_events

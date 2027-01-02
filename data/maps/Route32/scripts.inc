@@ -317,7 +317,7 @@ Route32_FisherJustinBeatenText:
 
 Route32_FisherJustinAfterText:
 	.string "Calm, collected… The essence of fishing\n"
-	.string "and POKé MON is the same.$"
+	.string "and POKéMON is the same.$"
 
 Route32_FisherRalph1SeenText:
 	.string "I'm really good at both fishing and\n"
@@ -397,11 +397,14 @@ Route32_BirdKeeperPeterAfterText:
 	.string "VIOLET CITY.$"
 
 Route32_SignText:
-	.string "ROUTE 32 VIOLET CITY - AZALEA TOWN$"
+	.string "ROUTE 32\p"
+	.string "VIOLET CITY - AZALEA TOWN$"
 
 Route32_RuinsSignText:
-	.string "RUINS OF ALPH EAST ENTRANCE$"
+	.string "RUINS OF ALPH\n"
+	.string "EAST ENTRANCE$"
 
 Route32_UnionCaveSignText:
-	.string "UNION CAVE AHEAD$"
+	.string "UNION CAVE\n"
+	.string "AHEAD$"
 @ END ditto:import_crystal_events

@@ -20,7 +20,7 @@ BlackthornGym2F_TrainerCooltrainerfFran::
 	end
 
 BlackthornGym2F_CooltrainermCodySeenText:
-	.string "It's not as if we all use dragontype\n"
+	.string "It's not as if we all use dragon-type\n"
 	.string "POKéMON.$"
 
 BlackthornGym2F_CooltrainermCodyBeatenText:

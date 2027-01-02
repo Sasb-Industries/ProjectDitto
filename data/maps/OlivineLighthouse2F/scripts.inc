@@ -6,7 +6,7 @@ OlivineLighthouse2F_MapScripts::
 
 OlivineLighthouse2F_TrainerSailorHuey::
 	trainerbattle_single TRAINER_JOHTO_SAILOR_HUEY1, OlivineLighthouse2F_SailorHueySeenText, OlivineLighthouse2F_SailorHueyBeatenText
-	msgbox OlivineLighthouse2F_SailorHueyGiveProteinText, MSGBOX_AUTOCLOSE
+	release
 	end
 
 OlivineLighthouse2F_TrainerGentlemanAlfred::
@@ -21,11 +21,6 @@ OlivineLighthouse2F_SailorHueySeenText:
 OlivineLighthouse2F_SailorHueyBeatenText:
 	.string "Urf! I lose!$"
 
-OlivineLighthouse2F_SailorHueyGiveProteinText:
-	.string "Man! You're as tough as ever!\p"
-	.string "Anyway, here's that medicine from\n"
-	.string "before.$"
-
 OlivineLighthouse2F_GentlemanAlfredSeenText:
 	.string "Hm? This is no place for playing.$"
 
@@ -33,7 +28,7 @@ OlivineLighthouse2F_GentlemanAlfredBeatenText:
 	.string "Ah! I can see that you're serious.$"
 
 OlivineLighthouse2F_GentlemanAlfredAfterBattleText:
-	.string "Up top is a POKé MON that keeps the\n"
+	.string "Up top is a POKéMON that keeps the\n"
 	.string "LIGHTHOUSE lit.\p"
 	.string "But I hear that it's sick now and can't\n"
 	.string "be cured by ordinary medicine.$"

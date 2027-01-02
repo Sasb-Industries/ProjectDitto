@@ -398,20 +398,23 @@ Route36_SchoolboyAlanBooksText:
 	.string "reading books.$"
 
 Route36_TrainerTips2Text:
-	.string "TRAINER TIPS Use DIG to return to the\n"
-	.string "entrance of any place.\p"
+	.string "TRAINER TIPS\p"
+	.string "Use DIG to return to the entrance of\n"
+	.string "any place.\p"
 	.string "It is convenient for exploring caves\n"
 	.string "and other landmarks.$"
 
 Route36_RuinsOfAlphNorthSignText:
-	.string "RUINS OF ALPH NORTH ENTRANCE$"
+	.string "RUINS OF ALPH\n"
+	.string "NORTH ENTRANCE$"
 
 Route36_SignText:
 	.string "ROUTE 36$"
 
 Route36_TrainerTips1Text:
-	.string "TRAINER TIPS POKéMON stats\n"
-	.string "vary--even within the same species.\p"
+	.string "TRAINER TIPS\p"
+	.string "POKéMON stats vary--even within the\n"
+	.string "same species.\p"
 	.string "Their stats may be similar at first.\p"
 	.string "However, differences will become\n"
 	.string "pronounced as the POKéMON grow.$"

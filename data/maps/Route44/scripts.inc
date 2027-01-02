@@ -140,7 +140,7 @@ Route44_BirdKeeperVanceLegendaryBirdsText:
 Route44_CooltrainermAllenSeenText:
 	.string "I can tell you're a good trainer by\n"
 	.string "looking at you.\p"
-	.string "I'm good at POKé MON, and I can see that\n"
+	.string "I'm good at POKéMON, and I can see that\n"
 	.string "you are too.$"
 
 Route44_CooltrainermAllenBeatenText:
@@ -168,9 +168,10 @@ Route44_CooltrainerfCybilAfterBattleText:
 	.string "today--an elite.$"
 
 Route44_Sign1Text:
-	.string "ROUTE 44 ICE PATH AHEAD$"
+	.string "ROUTE 44\n"
+	.string "ICE PATH AHEAD$"
 
 Route44_Sign2Text:
-	.string "ROUTE 44 MAHOGANY TOWN - BLACKTHORN\n"
-	.string "CITY$"
+	.string "ROUTE 44\p"
+	.string "MAHOGANY TOWN - BLACKTHORN CITY$"
 @ END ditto:import_crystal_events

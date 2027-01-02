@@ -162,15 +162,16 @@ MahoganyTown_LassText:
 	.string "that nobody else has.$"
 
 MahoganyTown_SignText:
-	.string "MAHOGANY TOWN Welcome to the Home of\n"
-	.string "the Ninja$"
+	.string "MAHOGANY TOWN\p"
+	.string "Welcome to the Home of the Ninja$"
 
 MahoganyTown_RagecandybarSignText:
 	.string "While visiting MAHOGANY TOWN, try a\n"
 	.string "RAGECANDYBAR!$"
 
 MahoganyTown_MahoganyGymSignText:
-	.string "MAHOGANY TOWN POKéMON GYM LEADER:\n"
-	.string "PRYCE The Teacher of Winter's\l"
-	.string "Harshness$"
+	.string "MAHOGANY TOWN\n"
+	.string "POKéMON GYM\l"
+	.string "LEADER: PRYCE\p"
+	.string "The Teacher of Winter's Harshness$"
 @ END ditto:import_crystal_events

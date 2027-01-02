@@ -194,7 +194,8 @@ NationalParkBugContest_BugCatchingContestant10AText:
 	.string "I'm going to win for sure.$"
 
 NationalParkBugContest_RelaxationSquareText:
-	.string "RELAXATION SQUARE NATIONAL PARK$"
+	.string "RELAXATION SQUARE\n"
+	.string "NATIONAL PARK$"
 
 NationalParkBugContest_BattleNoticeText:
 	.string "What is this notice?\p"
@@ -202,6 +203,7 @@ NationalParkBugContest_BattleNoticeText:
 	.string "NATIONAL PARK WARDEN'S OFFICE$"
 
 NationalParkBugContest_TrainerTipsText:
-	.string "TRAINER TIPS Print out MAIL by opening\n"
-	.string "it then pressing START.$"
+	.string "TRAINER TIPS\p"
+	.string "Print out MAIL by opening it then\n"
+	.string "pressing START.$"
 @ END ditto:import_crystal_events

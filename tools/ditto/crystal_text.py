@@ -21,6 +21,7 @@ def main():
     if len(sys.argv) < 3:
         sys.exit(__doc__)
     root, mapfile, *labels = sys.argv[1:]
+    ice.load_words(root)
     cf = ice.CrystalFile(Path(root) / "maps" / f"{mapfile}.asm")
     cm = ice.Charmap()
     problems = Counter()
@@ -31,7 +32,7 @@ def main():
         if lab is None or not cf.is_text(name):
             print(f"@ {name}: not a text label", file=sys.stderr)
             continue
-        t = ice.Text(lab, cm, problems)
+        t = ice.Text(lab, cm, problems, "Sign" in name)
         note = "  @ has a buffered value: write by hand" if t.buffered else ""
         print(f"{mapfile}_Text_{name}:{note}")
         print("\n".join(t.flowed()))
