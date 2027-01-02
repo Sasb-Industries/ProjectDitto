@@ -1,0 +1,27 @@
+set Park
+primary General
+rules outdoor path=pave brick=cobble water=pond
+include common
+include houses
+include city
+include park
+put gate6_side 34 14
+put porch_w 33 16
+put gate6_back 8 48
+put lip 10 47
+put park_bench 8 40
+put park_bench 10 40
+put park_bench 22 40
+put park_bench 26 40
+put park_bench 28 40
+put park_fountain 16 17
+fill 20 42 10 2 = G:004
+put park_bed 20 42
+at 12 40
+G:16E+art:park_bin@0,0
+
+at 30 40
+G:16E+art:park_bin@0,0
+
+at 20 40
+G:16E+art:park_bin@0,0 G:16E+art:park_bin@1,0

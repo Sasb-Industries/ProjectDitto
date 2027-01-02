@@ -2459,6 +2459,17 @@ const struct Tileset gTileset_JohtoFrAzalea =
     .callback = NULL,
 };
 
+const struct Tileset gTileset_JohtoFrBattleTower =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_JohtoFrBattleTower,
+    .palettes = gTilesetPalettes_JohtoFrBattleTower,
+    .metatiles = gMetatiles_JohtoFrBattleTower,
+    .metatileAttributes = gMetatileAttributes_JohtoFrBattleTower,
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_JohtoFrBlackthorn =
 {
     .isCompressed = TRUE,
@@ -2489,6 +2500,17 @@ const struct Tileset gTileset_JohtoFrEcruteak =
     .palettes = gTilesetPalettes_JohtoFrEcruteak,
     .metatiles = gMetatiles_JohtoFrEcruteak,
     .metatileAttributes = gMetatileAttributes_JohtoFrEcruteak,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_JohtoFrForest =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_JohtoFrForest,
+    .palettes = gTilesetPalettes_JohtoFrForest,
+    .metatiles = gMetatiles_JohtoFrForest,
+    .metatileAttributes = gMetatileAttributes_JohtoFrForest,
     .callback = NULL,
 };
 
@@ -2547,6 +2569,17 @@ const struct Tileset gTileset_JohtoFrOlivine =
     .callback = NULL,
 };
 
+const struct Tileset gTileset_JohtoFrPark =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_JohtoFrPark,
+    .palettes = gTilesetPalettes_JohtoFrPark,
+    .metatiles = gMetatiles_JohtoFrPark,
+    .metatileAttributes = gMetatileAttributes_JohtoFrPark,
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_JohtoFrRoute34 =
 {
     .isCompressed = TRUE,
@@ -2566,6 +2599,17 @@ const struct Tileset gTileset_JohtoFrRoute39 =
     .palettes = gTilesetPalettes_JohtoFrRoute39,
     .metatiles = gMetatiles_JohtoFrRoute39,
     .metatileAttributes = gMetatileAttributes_JohtoFrRoute39,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_JohtoFrSilver =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_JohtoFrSilver,
+    .palettes = gTilesetPalettes_JohtoFrSilver,
+    .metatiles = gMetatiles_JohtoFrSilver,
+    .metatileAttributes = gMetatileAttributes_JohtoFrSilver,
     .callback = NULL,
 };
 
