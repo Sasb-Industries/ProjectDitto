@@ -2481,6 +2481,17 @@ const struct Tileset gTileset_JohtoFrBlackthorn =
     .callback = NULL,
 };
 
+const struct Tileset gTileset_JohtoFrCenter =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_JohtoFrCenter,
+    .palettes = gTilesetPalettes_JohtoFrCenter,
+    .metatiles = gMetatiles_JohtoFrCenter,
+    .metatileAttributes = gMetatileAttributes_JohtoFrCenter,
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_JohtoFrCianwood =
 {
     .isCompressed = TRUE,
@@ -2514,6 +2525,17 @@ const struct Tileset gTileset_JohtoFrForest =
     .callback = NULL,
 };
 
+const struct Tileset gTileset_JohtoFrGate =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_JohtoFrGate,
+    .palettes = gTilesetPalettes_JohtoFrGate,
+    .metatiles = gMetatiles_JohtoFrGate,
+    .metatileAttributes = gMetatileAttributes_JohtoFrGate,
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_JohtoFrGoldenrod =
 {
     .isCompressed = TRUE,
@@ -2536,6 +2558,17 @@ const struct Tileset gTileset_JohtoFrHouse =
     .callback = NULL,
 };
 
+const struct Tileset gTileset_JohtoFrHouses =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_JohtoFrHouses,
+    .palettes = gTilesetPalettes_JohtoFrHouses,
+    .metatiles = gMetatiles_JohtoFrHouses,
+    .metatileAttributes = gMetatileAttributes_JohtoFrHouses,
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_JohtoFrMahogany =
 {
     .isCompressed = TRUE,
@@ -2544,6 +2577,17 @@ const struct Tileset gTileset_JohtoFrMahogany =
     .palettes = gTilesetPalettes_JohtoFrMahogany,
     .metatiles = gMetatiles_JohtoFrMahogany,
     .metatileAttributes = gMetatileAttributes_JohtoFrMahogany,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_JohtoFrMart =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_JohtoFrMart,
+    .palettes = gTilesetPalettes_JohtoFrMart,
+    .metatiles = gMetatiles_JohtoFrMart,
+    .metatileAttributes = gMetatileAttributes_JohtoFrMart,
     .callback = NULL,
 };
 
