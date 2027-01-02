@@ -25,6 +25,7 @@ Route27_FirstStepSouth::
 	goto_if_set FLAG_JOHTO_VISITED_NEW_BARK_TOWN, Route27_EventScript_FirstStepMissed
 	call Route27_EventScript_FisherCalls
 	applymovement LOCALID_ROUTE27_FISHER, Route27_Movement_FisherToSouth
+	waitmovement 0
 	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkInPlaceFasterRight
 	waitmovement 0
 	call Route27_EventScript_FirstStepSpeech
@@ -40,6 +41,7 @@ Route27_FirstStepEast::
 	goto_if_set FLAG_JOHTO_VISITED_NEW_BARK_TOWN, Route27_EventScript_FirstStepMissed
 	call Route27_EventScript_FisherCalls
 	applymovement LOCALID_ROUTE27_FISHER, Route27_Movement_FisherToEast
+	waitmovement 0
 	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkInPlaceFasterDown
 	waitmovement 0
 	call Route27_EventScript_FirstStepSpeech
@@ -55,6 +57,7 @@ Route27_FirstStepWest::
 	goto_if_set FLAG_JOHTO_VISITED_NEW_BARK_TOWN, Route27_EventScript_FirstStepMissed
 	call Route27_EventScript_FisherCalls
 	applymovement LOCALID_ROUTE27_FISHER, Route27_Movement_FisherToWest
+	waitmovement 0
 	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkInPlaceFasterRight
 	waitmovement 0
 	call Route27_EventScript_FirstStepSpeech

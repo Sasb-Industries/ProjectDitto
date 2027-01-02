@@ -27,6 +27,7 @@ BurnedTower1F_OnFrame:
 BurnedTower1F_MeetEusine::
 	lockall
 	applymovement LOCALID_BURNED_TOWER_1F_EUSINE, Common_Movement_FaceDown
+	waitmovement 0
 	applymovement LOCALID_BURNED_TOWER_1F_EUSINE, Common_Movement_ExclamationMark
 	waitmovement 0
 	applymovement LOCALID_BURNED_TOWER_1F_EUSINE, BurnedTower1F_Movement_EusineApproaches

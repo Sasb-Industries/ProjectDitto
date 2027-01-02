@@ -77,6 +77,7 @@ BurnedTowerB1F_ReleaseTheBeasts::
 	delay 30
 	playse SE_WARP_OUT
 	applymovement LOCALID_BURNED_TOWER_B1F_SUICUNE_1, BurnedTowerB1F_Movement_SuicuneFlees
+	waitmovement 0
 	applymovement LOCALID_PLAYER, Common_Movement_FaceDown
 	waitmovement 0
 	removeobject LOCALID_BURNED_TOWER_B1F_SUICUNE_1

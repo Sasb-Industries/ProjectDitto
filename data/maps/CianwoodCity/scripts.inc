@@ -22,6 +22,7 @@ CianwoodCity_OnTransitionDone::
 CianwoodCity_SuicuneAndEusine::
 	lockall
 	applymovement LOCALID_PLAYER, CianwoodCity_Movement_PlayerFaceUp
+	waitmovement 0
 	applymovement LOCALID_PLAYER, Common_Movement_ExclamationMark
 	waitmovement 0
 	delay 15
