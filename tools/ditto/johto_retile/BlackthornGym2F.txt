@@ -1,0 +1,27 @@
+# Made by make_gyms.py from Crystal's plan. Upstairs: blocks, holes and boulders.
+set GymDragon
+primary Building
+include rooms
+include gyms
+alias f = PokemonLeague:310
+alias w0 = q(PokemonLeague:284,PokemonLeague:284,PokemonLeague:285,PokemonLeague:285)
+alias w1 = q(PokemonLeague:286,PokemonLeague:286,PokemonLeague:287,PokemonLeague:287)
+at 0 0
+w0 w1 w0 w1 w0 w1 w0 w1 w0 w1
+PokemonLeague:311 PokemonLeague:311 PokemonLeague:311 PokemonLeague:311 PokemonLeague:311 PokemonLeague:311 PokemonLeague:311 PokemonLeague:311 PokemonLeague:311 PokemonLeague:311
+f+block/u f+block/u f f f+block/u f f+block/u f f f
+f f f f f+block/u f f+block/u f f+hole/u f
+f f f f f+block/u f f+block/u f+block/u f+block/u f+block/u
+f f f+hole/u f f+block/u f f f f f
+f f f f f+block/u f f+block/u f+block/u f f
+f f+stairdown/u f f f+block/u f f f f+hole/u f
+f f f+block/u f+block/u f+block/u f f f f+block/u f
+f f f f f+block/u f f f+stairdown/u f+block/u f
+f f f+block/u f f+block/u f+block/u f f+block/u f f
+f f f+block/u f f f f f+block/u f f
+f f f+block/u f f+block/u f+block/u f f f f+block/u
+f f f+block/u f f f f f f f+block/u
+f f f+block/u f f f f f+block/u f f+block/u
+f f f+block/u f f f f f+block/u f f+block/u
+f f f+block/u f f f+block/u f f f f+block/u
+f f f+block/u f f f+block/u f f f f+block/u

@@ -1,0 +1,23 @@
+# Made by make_gyms.py from Crystal's plan. Pewter's rocks around a floor of steel.
+set GymSteel
+primary Building
+include rooms
+include gyms
+alias f = PewterGym:294
+at 0 0
+post PewterGym:2A3 PewterGym:2A3 PewterGym:2A3 PewterGym:2A3 PewterGym:2A3 PewterGym:2A3 PewterGym:2A3 PewterGym:2A3 post
+post PewterGym:2A3 PewterGym:2A3 PewterGym:2A3 PewterGym:2A3 PewterGym:2A3 PewterGym:2A3 PewterGym:2A3 PewterGym:2A3 post
+post PewterGym:2A3 f+block/u PewterGym:2B3 PewterGym:2B3 PewterGym:2B3 PewterGym:2B3 f+block/u PewterGym:2A3 post
+post PewterGym:2A3 f+block/u PewterGym:2B3 PewterGym:2B3 PewterGym:2B3 PewterGym:2B3 f+block/u PewterGym:2A3 post
+post PewterGym:2A3 f+block/u PewterGym:2B3 PewterGym:2B3 PewterGym:2B3 PewterGym:2B3 f+block/u PewterGym:2A3 post
+post PewterGym:2A3 f+block/u f+block/u stepl stepr f+block/u f+block/u PewterGym:2A3 post
+post PewterGym:2A3 PewterGym:2A3 PewterGym:2A3 PewterGym:2B3 PewterGym:2B3 PewterGym:2A3 PewterGym:2A3 PewterGym:2A3 post
+post PewterGym:2A3 PewterGym:2A3 f PewterGym:2B3 PewterGym:2B3 f PewterGym:2A3 PewterGym:2A3 post
+post PewterGym:2A3 f f PewterGym:2B3 PewterGym:2B3 f f PewterGym:2A3 post
+post PewterGym:2A3 PewterGym:2A3 PewterGym:2A3 PewterGym:2B3 PewterGym:2B3 PewterGym:2A3 PewterGym:2A3 PewterGym:2A3 post
+post PewterGym:2A3 PewterGym:2A3 f PewterGym:2B3 PewterGym:2B3 f PewterGym:2A3 PewterGym:2A3 post
+post PewterGym:2A3 PewterGym:2A3 f PewterGym:2B3 PewterGym:2B3 f PewterGym:2A3 PewterGym:2A3 post
+post PewterGym:2A3 f f+statue/u PewterGym:2B3 PewterGym:2B3 f+statue/u f PewterGym:2A3 post
+post PewterGym:2A3 f f+statue_/u PewterGym:2B3 PewterGym:2B3 f+statue_/u f PewterGym:2A3 post
+post f f f f f f f f post
+post f f f f+matl/u f+matr/u f f f post
