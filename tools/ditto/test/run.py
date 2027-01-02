@@ -8,7 +8,8 @@
     python3 tools/ditto/test/run.py -j 4         # run 4 tests at a time (default 1)
 
 A BADSTEP line names a scripted step that put somebody in a wall, on water or on top of
-somebody else. It does not fail the test: some are meant (boarding a boat), most are not.
+somebody else. It does not fail the test. The meant ones are listed in ACCEPTED_BADSTEPS
+and not printed (-v shows them), so a BADSTEP line is something new.
 
 Every test runs on its own copy of the ROM, so in-game saves never meet. The chained
 playthroughs (CHAINS) load the state the part before them saved: each chain runs in order.
@@ -17,7 +18,7 @@ Needs pokeemerald_modern.gba built with DITTO_TEST_HOOKS (include/config.h) and 
 mgba-headless binary with Lua scripting; see README.md beside this file. The path to
 it comes from $DITTO_MGBA, else ../.ditto-tools/mgba/build/mgba-headless.
 """
-import argparse, functools, os, re, shutil, subprocess, sys, tempfile, threading
+import argparse, functools, json, os, re, shutil, subprocess, sys, tempfile, threading
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -32,6 +33,44 @@ HEADERS = ["constants/flags.h", "constants/vars.h", "constants/items.h", "consta
            "constants/species.h", "constants/map_groups.h", "constants/maps.h", "constants/songs.h",
            "constants/opponents.h", "constants/abilities.h",
            "constants/ditto_johto_metatiles.h"]
+
+
+# (map, object number or "player", kind) -> why the step is meant
+ACCEPTED_BADSTEPS = {
+    ("Route30", "object 6", "onto somebody"): "Mikey's RATTATA and the other tackle each other",
+    ("Route30", "object 7", "onto somebody"): "Mikey's RATTATA and the other tackle each other",
+    ("BurnedTowerB1F", "object 2", "in a wall"): "RAIKOU bounds out over the rocks",
+    ("BurnedTowerB1F", "object 3", "in a wall"): "ENTEI bounds out over the rocks",
+    ("BurnedTowerB1F", "object 4", "in a wall"): "SUICUNE bounds round the cellar and out",
+    ("CianwoodCity", "object 12", "in a wall"): "SUICUNE leaps down past the player",
+    ("CianwoodCity", "object 12", "onto water"): "SUICUNE leaps away over the sea",
+    ("Route36", "object 9", "in a wall"): "SUICUNE leaps away over the trees",
+    ("Route36", "object 3", "in a wall"): "SUDOWOODO, run from, bounds off through the trees (Crystal)",
+    ("Route42", "object 9", "in a wall"): "SUICUNE leaps away",
+    ("TinTower1F", "object 1", "in a wall"): "SUICUNE leaps over the ropes to the player",
+    ("IlexForest", "object 1", "in a wall"): "FARFETCH'D hops over a tree (Crystal's jump_step)",
+    ("LakeOfRage", "object 13", "onto water"): "MEW floats over the lake",
+    # a door tile is left by one step south; the test comes out of gyms that somebody still blocks
+    ("AzaleaTown", "player", "onto somebody"): "johto_doors leaves a gym that a Rocket still guards",
+    ("MahoganyTown", "player", "onto somebody"): "johto_doors leaves a gym that a man still blocks",
+    ("BlackthornCity", "player", "onto somebody"): "johto_doors leaves a gym that a man still blocks",
+    # the follower's step is seen before the leader's, in the same frame
+    ("OneIsland", "player", "onto somebody"): "the player walks right behind BILL",
+    ("OneIsland_PokemonCenter_1F", "player", "onto somebody"): "the player walks right behind BILL",
+    ("CinnabarIsland", "player", "onto somebody"): "the player walks right behind BILL",
+    ("CinnabarIsland_PokemonCenter_1F", "player", "onto somebody"): "the player walks right behind BILL",
+}
+
+
+@functools.lru_cache(maxsize=None)
+def map_names():
+    groups = json.loads((REPO / "data/maps/map_groups.json").read_text())
+    return {(g, n): name for g, group in enumerate(groups["group_order"]) for n, name in enumerate(groups[group])}
+
+
+def accepted(line):
+    m = re.match(r"BADSTEP map (\d+)\.(\d+): (?:the )?(player|object \d+) steps (.*) at ", line)
+    return bool(m) and (map_names().get((int(m[1]), int(m[2]))), m[3], m[4]) in ACCEPTED_BADSTEPS
 
 
 CHAINS = ("ke2e_", "je2e_", "he2e_")  # files with these prefixes run one after another, in name order
@@ -138,7 +177,7 @@ def main():
                 except BaseException as e:  # a broken test must count as a failure, not vanish
                     ok, lines = False, [f"FAIL the runner stopped: {e!r}"]
                 out = [("ok   " if ok else "FAIL ") + t.name]
-                out += ["       " + l for l in lines if args.verbose or not ok or l.startswith(("FAIL", "BADSTEP"))]
+                out += ["       " + l for l in lines if args.verbose or not ok or l.startswith("FAIL") or l.startswith("BADSTEP") and not accepted(l)]
                 print("\n".join(out) + "\n", end="", flush=True)
                 bad += not ok
         return bad

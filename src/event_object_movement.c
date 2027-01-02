@@ -2424,7 +2424,10 @@ static void DittoCheckScriptedStep(struct ObjectEvent *objectEvent, s16 x, s16 y
     if (MapGridGetCollisionAt(x, y) != 0 && !MetatileBehavior_IsDoor(behavior) && !MetatileBehavior_IsNonAnimDoor(behavior))
         kind = 1;
     else if (MetatileBehavior_IsSurfableWaterOrUnderwater(behavior)
-          && !MetatileBehavior_IsSurfableWaterOrUnderwater(MapGridGetMetatileBehaviorAt(objectEvent->currentCoords.x, objectEvent->currentCoords.y)))
+          && !MetatileBehavior_IsSurfableWaterOrUnderwater(MapGridGetMetatileBehaviorAt(objectEvent->currentCoords.x, objectEvent->currentCoords.y))
+          // the jump onto the surf blob is the field move itself
+          && (objectEvent->movementActionId < MOVEMENT_ACTION_JUMP_SPECIAL_DOWN
+           || objectEvent->movementActionId > MOVEMENT_ACTION_JUMP_SPECIAL_RIGHT))
         kind = 2;
     else
     {
