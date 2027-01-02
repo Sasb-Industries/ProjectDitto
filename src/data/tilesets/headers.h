@@ -2446,3 +2446,137 @@ const struct Tileset gTileset_JohtoPlayersRoom_Indoor =
     .callback = NULL,
 };
 // END ditto:import_crystal
+
+// BEGIN ditto:retile_johto (generated, do not edit by hand)
+const struct Tileset gTileset_JohtoFrAzalea =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_JohtoFrAzalea,
+    .palettes = gTilesetPalettes_JohtoFrAzalea,
+    .metatiles = gMetatiles_JohtoFrAzalea,
+    .metatileAttributes = gMetatileAttributes_JohtoFrAzalea,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_JohtoFrBlackthorn =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_JohtoFrBlackthorn,
+    .palettes = gTilesetPalettes_JohtoFrBlackthorn,
+    .metatiles = gMetatiles_JohtoFrBlackthorn,
+    .metatileAttributes = gMetatileAttributes_JohtoFrBlackthorn,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_JohtoFrCianwood =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_JohtoFrCianwood,
+    .palettes = gTilesetPalettes_JohtoFrCianwood,
+    .metatiles = gMetatiles_JohtoFrCianwood,
+    .metatileAttributes = gMetatileAttributes_JohtoFrCianwood,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_JohtoFrEcruteak =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_JohtoFrEcruteak,
+    .palettes = gTilesetPalettes_JohtoFrEcruteak,
+    .metatiles = gMetatiles_JohtoFrEcruteak,
+    .metatileAttributes = gMetatileAttributes_JohtoFrEcruteak,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_JohtoFrGoldenrod =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_JohtoFrGoldenrod,
+    .palettes = gTilesetPalettes_JohtoFrGoldenrod,
+    .metatiles = gMetatiles_JohtoFrGoldenrod,
+    .metatileAttributes = gMetatileAttributes_JohtoFrGoldenrod,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_JohtoFrHouse =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_JohtoFrHouse,
+    .palettes = gTilesetPalettes_JohtoFrHouse,
+    .metatiles = gMetatiles_JohtoFrHouse,
+    .metatileAttributes = gMetatileAttributes_JohtoFrHouse,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_JohtoFrMahogany =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_JohtoFrMahogany,
+    .palettes = gTilesetPalettes_JohtoFrMahogany,
+    .metatiles = gMetatiles_JohtoFrMahogany,
+    .metatileAttributes = gMetatileAttributes_JohtoFrMahogany,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_JohtoFrNewBark =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_JohtoFrNewBark,
+    .palettes = gTilesetPalettes_JohtoFrNewBark,
+    .metatiles = gMetatiles_JohtoFrNewBark,
+    .metatileAttributes = gMetatileAttributes_JohtoFrNewBark,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_JohtoFrOlivine =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_JohtoFrOlivine,
+    .palettes = gTilesetPalettes_JohtoFrOlivine,
+    .metatiles = gMetatiles_JohtoFrOlivine,
+    .metatileAttributes = gMetatileAttributes_JohtoFrOlivine,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_JohtoFrRoute34 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_JohtoFrRoute34,
+    .palettes = gTilesetPalettes_JohtoFrRoute34,
+    .metatiles = gMetatiles_JohtoFrRoute34,
+    .metatileAttributes = gMetatileAttributes_JohtoFrRoute34,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_JohtoFrRoute39 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_JohtoFrRoute39,
+    .palettes = gTilesetPalettes_JohtoFrRoute39,
+    .metatiles = gMetatiles_JohtoFrRoute39,
+    .metatileAttributes = gMetatileAttributes_JohtoFrRoute39,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_JohtoFrViolet =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_JohtoFrViolet,
+    .palettes = gTilesetPalettes_JohtoFrViolet,
+    .metatiles = gMetatiles_JohtoFrViolet,
+    .metatileAttributes = gMetatileAttributes_JohtoFrViolet,
+    .callback = NULL,
+};
+// END ditto:retile_johto

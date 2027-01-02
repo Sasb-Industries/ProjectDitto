@@ -1,0 +1,13 @@
+set NewBark
+primary General
+rules outdoor path=sand
+include common
+include houses
+include trad
+include city
+put house_orange_low 32 5
+
+# The old ledge east of TOHJO FALLS is solid now (map_overrides.py): draw it as a full cliff face, so
+# nobody tries to hop it.
+at 31 9
+G:079 G:079 G:079 G:079
