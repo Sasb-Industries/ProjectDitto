@@ -44,26 +44,52 @@ NationalPark_GameboyKidText:
 	.string "It's so small, and it fits right in my\n"
 	.string "pocket!$"
 
+NationalPark_TrainerTipsSign::
+	msgbox NationalPark_Text_Tips, MSGBOX_SIGN
+	end
+
+@ Project Ditto: NEW LINE for Sasha's review
+NationalPark_Text_Tips:
+	.string "TRAINER TIPS\p"
+	.string "In the Bug-Catching Contest, a catch\n"
+	.string "with lots of HP left scores higher.$"
+
+NationalPark_LassScript::
+	msgbox NationalPark_Text_Lass, MSGBOX_NPC
+	end
+
+@ Project Ditto: NEW LINE for Sasha's review
+NationalPark_Text_Lass:
+	.string "Look! Check out my bag!\p"
+	.string "I drew my favorites from my POKéDEX and\n"
+	.string "stuck them on it.$"
+
+NationalPark_Youngster1Script::
+	msgbox NationalPark_Text_Youngster1, MSGBOX_NPC
+	end
+
+@ Project Ditto: NEW LINE for Sasha's review
+NationalPark_Text_Youngster1:
+	.string "I'm playing with my bug stickers. I have\n"
+	.string "almost every one!$"
+
+NationalPark_Youngster2Script::
+	msgbox NationalPark_Text_Youngster2, MSGBOX_NPC
+	end
+
+@ Project Ditto: NEW LINE for Sasha's review
+NationalPark_Text_Youngster2:
+	.string "I get the other kid's best sticker if I\n"
+	.string "win.$"
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for NationalPark, translated by tools/ditto/import_crystal_events.py.
 
 NationalPark_MapScripts::
 	.byte 0
 
-NationalPark_LassScript::
-	msgbox NationalPark_LassText, MSGBOX_NPC
-	end
-
 NationalPark_PokefanFScript::
 	msgbox NationalPark_PokefanFText, MSGBOX_NPC
-	end
-
-NationalPark_Youngster1Script::
-	msgbox NationalPark_Youngster1Text, MSGBOX_NPC
-	end
-
-NationalPark_Youngster2Script::
-	msgbox NationalPark_Youngster2Text, MSGBOX_NPC
 	end
 
 NationalPark_Teacher2Script::
@@ -111,26 +137,9 @@ NationalPark_BattleNoticeSign::
 	msgbox NationalPark_BattleNoticeText, MSGBOX_SIGN
 	end
 
-NationalPark_TrainerTipsSign::
-	msgbox NationalPark_TrainerTipsText, MSGBOX_SIGN
-	end
-
-NationalPark_LassText:
-	.string "Look! Check out my bag!\p"
-	.string "I printed out my favorites from my\n"
-	.string "POKéDEX and stuck them on my bag.$"
-
 NationalPark_PokefanFText:
 	.string "This is MAIL I got from my daughter. It\n"
 	.string "cheers me up.$"
-
-NationalPark_Youngster1Text:
-	.string "I'm playing with stickers I printed from\n"
-	.string "my POKéDEX.$"
-
-NationalPark_Youngster2Text:
-	.string "I get the other guy's POKéDEX sticker\n"
-	.string "if I win.$"
 
 NationalPark_Teacher2Text:
 	.string "I take walks in the PARK, but I never go\n"
@@ -188,16 +197,10 @@ NationalPark_LassKriseAfterBattleText:
 	.string "because I'm cute!$"
 
 NationalPark_RelaxationSquareText:
-	.string "RELAXATION SQUARE\n"
-	.string "NATIONAL PARK$"
+	.string "RELAXATION SQUARE NATIONAL PARK$"
 
 NationalPark_BattleNoticeText:
 	.string "What is this notice?\p"
 	.string "Please battle only in the grass.\p"
 	.string "NATIONAL PARK WARDEN'S OFFICE$"
-
-NationalPark_TrainerTipsText:
-	.string "TRAINER TIPS\p"
-	.string "Print out MAIL by opening it then\n"
-	.string "pressing START.$"
 @ END ditto:import_crystal_events

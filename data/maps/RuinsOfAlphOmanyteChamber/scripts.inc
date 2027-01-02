@@ -51,6 +51,10 @@ RuinsOfAlphOmanyteChamber_WallOpens::
 	setvar VAR_0x8007, 3
 	special ShakeCamera
 	waitstate
+	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_ExclamationMark
+	waitmovement 0
+	delay 20
+	playse SE_M_ROCK_THROW
 	call RuinsOfAlphOmanyteChamber_OpenWall
 	releaseall
 	end
@@ -68,6 +72,8 @@ RuinsOfAlphOmanyteChamber_Puzzle::
 	setflag FLAG_JOHTO_A2_SOLVED_OMANYTE_PUZZLE
 	call RuinsOfAlph_CheckAllPuzzles
 	setflag FLAG_JOHTO_HIDE_RUINS_OF_ALPH_INNER_CHAMBER_TOURISTS
+	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_ExclamationMark
+	waitmovement 0
 	delay 20
 	playse SE_M_ROCK_THROW
 	setmetatile 3, 3, 27, FALSE

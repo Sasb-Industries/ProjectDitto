@@ -389,6 +389,6 @@ DragonsDenB1F_TwinsLeaandpia2AfterBattleText:
 
 DragonsDenB1F_DragonShrineSignpostText:
 	.string "DRAGON SHRINE\p"
-	.string "A shrine honoring the dragon POKéMON\p"
+	.string "A shrine honoring the dragon POKéMON\n"
 	.string "said to have lived in DRAGON'S DEN.$"
 @ END ditto:import_crystal_events

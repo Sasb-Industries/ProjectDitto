@@ -193,8 +193,7 @@ RadioTower2F_SalesSignText:
 	.string "2F SALES$"
 
 RadioTower2F_OaksPKMNTalkSignText:
-	.string "PROF.OAK'S POKéMON\n"
-	.string "TALK\p"
+	.string "PROF.OAK'S POKéMON TALK\n"
 	.string "The Hottest Show on the Air!$"
 
 RadioTower2F_PokemonRadioSignText:

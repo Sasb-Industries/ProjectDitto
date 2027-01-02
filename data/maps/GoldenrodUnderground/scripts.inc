@@ -498,6 +498,5 @@ GoldenrodUnderground_PokemaniacIssacAfterBattleText:
 	.string "give them haircuts.$"
 
 GoldenrodUnderground_NoEntryText:
-	.string "NO ENTRY BEYOND\n"
-	.string "THIS POINT$"
+	.string "NO ENTRY BEYOND THIS POINT$"
 @ END ditto:import_crystal_events

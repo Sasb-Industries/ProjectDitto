@@ -8,8 +8,10 @@ RuinsOfAlphKabutoChamber_MapScripts::
 
 RuinsOfAlphKabutoChamber_OnTransition::
 	setvar VAR_TEMP_1, 0
-	goto_if_set FLAG_JOHTO_A2_OPENED_KABUTO_WALL, RuinsOfAlphKabutoChamber_OnTransition_Done
+	@ The wall is opened by leaving with an ESCAPE ROPE or DIG (DittoUnownOnEscape); Crystal shows it move on the
+	@ next visit.
 	goto_if_unset FLAG_JOHTO_A2_OPENED_KABUTO_WALL, RuinsOfAlphKabutoChamber_OnTransition_Done
+	goto_if_set FLAG_JOHTO_A2_SAW_KABUTO_WALL_OPEN, RuinsOfAlphKabutoChamber_OnTransition_Done
 	setvar VAR_TEMP_1, 1
 RuinsOfAlphKabutoChamber_OnTransition_Done::
 	end
@@ -42,6 +44,7 @@ RuinsOfAlphKabutoChamber_OnFrame::
 RuinsOfAlphKabutoChamber_WallOpens::
 	lockall
 	setvar VAR_TEMP_1, 0
+	setflag FLAG_JOHTO_A2_SAW_KABUTO_WALL_OPEN
 	delay 30
 	playse SE_M_ROCK_THROW
 	setvar VAR_0x8004, 0
@@ -50,6 +53,10 @@ RuinsOfAlphKabutoChamber_WallOpens::
 	setvar VAR_0x8007, 3
 	special ShakeCamera
 	waitstate
+	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_ExclamationMark
+	waitmovement 0
+	delay 20
+	playse SE_M_ROCK_THROW
 	call RuinsOfAlphKabutoChamber_OpenWall
 	releaseall
 	end
@@ -68,6 +75,8 @@ RuinsOfAlphKabutoChamber_Puzzle::
 	call RuinsOfAlph_CheckAllPuzzles
 	setflag FLAG_JOHTO_HIDE_RUINS_OF_ALPH_INNER_CHAMBER_TOURISTS
 	setflag FLAG_JOHTO_HIDE_RUINS_OF_ALPH_KABUTO_CHAMBER_RECEPTIONIST
+	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_ExclamationMark
+	waitmovement 0
 	delay 20
 	playse SE_M_ROCK_THROW
 	setmetatile 3, 3, 27, FALSE
@@ -137,6 +146,8 @@ RuinsOfAlphKabutoChamber_ScientistScript::
 	msgbox RuinsOfAlphKabutoChamber_Text_Tremor, MSGBOX_DEFAULT
 RuinsOfAlphKabutoChamber_ScientistCryptic::
 	msgbox RuinsOfAlphKabutoChamber_Text_RuinsOfAlphKabutoChamberScientistCrypticText, MSGBOX_DEFAULT
+	closemessage
+	turnobject VAR_LAST_TALKED, DIR_NORTH
 	release
 	end
 

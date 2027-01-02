@@ -1,3 +1,23 @@
+AzaleaPokecenter1F_GentlemanScript::
+	msgbox AzaleaPokecenter1F_Text_Gentleman, MSGBOX_NPC
+	end
+
+@ Project Ditto: NEW LINE for Sasha's review
+AzaleaPokecenter1F_Text_Gentleman:
+	.string "Some HMs don't even have to be taught.\p"
+	.string "For WHIRLPOOL, a POKéMON that could\n"
+	.string "learn it is enough.$"
+
+AzaleaPokecenter1F_FishingGuruScript::
+	msgbox AzaleaPokecenter1F_Text_FishingGuru, MSGBOX_NPC
+	end
+
+@ Project Ditto: NEW LINE for Sasha's review
+AzaleaPokecenter1F_Text_FishingGuru:
+	.string "BILL's PC has 16 BOXES now, and each one\n"
+	.string "holds 30 POKéMON.\p"
+	.string "I've filled one with MAGIKARP.$"
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for AzaleaPokecenter1F, translated by tools/ditto/import_crystal_events.py.
 @ Crystal scene script not ported (story state): AzaleaPokecenter1FNoopScene
@@ -18,26 +38,9 @@ AzaleaPokecenter1F_NurseScript::
 	release
 	end
 
-AzaleaPokecenter1F_GentlemanScript::
-	msgbox AzaleaPokecenter1F_GentlemanText, MSGBOX_NPC
-	end
-
-AzaleaPokecenter1F_FishingGuruScript::
-	msgbox AzaleaPokecenter1F_FishingGuruText, MSGBOX_NPC
-	end
-
 AzaleaPokecenter1F_PokefanFScript::
 	msgbox AzaleaPokecenter1F_PokefanFText, MSGBOX_NPC
 	end
-
-AzaleaPokecenter1F_GentlemanText:
-	.string "Do your POKéMON know HM moves?\p"
-	.string "Those moves can be used even if your\n"
-	.string "POKéMON has fainted.$"
-
-AzaleaPokecenter1F_FishingGuruText:
-	.string "BILL's PC can store up to 20 POKéMON\n"
-	.string "per BOX.$"
 
 AzaleaPokecenter1F_PokefanFText:
 	.string "Do you know about APRICORNS?\p"

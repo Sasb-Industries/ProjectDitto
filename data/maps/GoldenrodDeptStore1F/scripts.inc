@@ -44,7 +44,7 @@ GoldenrodDeptStore1F_GentlemanText:
 	.string "GAME CORNER prizes.$"
 
 GoldenrodDeptStore1F_DirectoryText:
-	.string "1F SERVICE COUNTER\p"
+	.string "1F SERVICE COUNTER\n"
 	.string "2F TRAINER'S MARKET\p"
 	.string "3F BATTLE COLLECTION\p"
 	.string "4F MEDICINE BOX\p"

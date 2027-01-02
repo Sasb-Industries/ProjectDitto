@@ -19,9 +19,11 @@ Route32_OnTransition_Friday::
 	end
 
 @ Crystal's Route32CooltrainerMStopsYouScene: until the Egg has been fetched in Violet (Crystal ends the scene when
-@ Elm's aide gives it) he stops the player at (18,8) and walks them back toward VIOLET CITY.
+@ Elm's aide gives it) he stops the player at (18,8), walks them back toward VIOLET CITY (Crystal's `follow`: he
+@ takes the player's tiles and ends in front of them), talks, and goes back to his post.
+@ The trigger's var is only set once he has nothing left to do: setting it while he still blocks let the
+@ player walk straight past on the second try.
 Route32_CooltrainerMStopsYouScene::
-	setvar VAR_TEMP_0, 1
 	goto_if_set FLAG_JOHTO_A2_READS_A1_GOT_TOGEPI_EGG, Route32_CooltrainerMStopsYouScene_Done
 	lockall
 	applymovement Route32_Obj_Cooltrainer, Common_Movement_FaceLeft
@@ -29,26 +31,48 @@ Route32_CooltrainerMStopsYouScene::
 	waitmovement 0
 	msgbox Route32_Text_Route32CooltrainerMText_WhatsTheHurry, MSGBOX_DEFAULT
 	closemessage
+	applymovement Route32_Obj_Cooltrainer, Route32_Movement_CooltrainerFollows
 	applymovement OBJ_EVENT_ID_PLAYER, Route32_Movement_PushedBack
 	waitmovement 0
 	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_FaceDown
 	waitmovement 0
-	goto Route32_CooltrainerMContinue
+	@ Without the Egg only these two of his lines can be reached.
+	goto_if_unset FLAG_BADGE_JOHTO_1_GET, Route32_CooltrainerMStopsYouScene_NoBadge
+	msgbox Route32_Text_Route32CooltrainerMText_AideIsWaiting, MSGBOX_DEFAULT
+	goto Route32_CooltrainerMStopsYouScene_Return
+
+Route32_CooltrainerMStopsYouScene_NoBadge::
+	msgbox Route32_Text_Route32CooltrainerMText_VioletGym, MSGBOX_DEFAULT
+Route32_CooltrainerMStopsYouScene_Return::
+	closemessage
+	applymovement Route32_Obj_Cooltrainer, Route32_Movement_CooltrainerReturns
+	waitmovement 0
+	releaseall
+	end
 
 Route32_CooltrainerMStopsYouScene_Done::
+	setvar VAR_TEMP_0, 1
 	end
 
 Route32_Movement_PushedBack:
-	lock_facing_direction
 	walk_up
 	walk_up
-	unlock_facing_direction
+	step_end
+
+Route32_Movement_CooltrainerFollows:
+	walk_left
+	walk_up
+	step_end
+
+Route32_Movement_CooltrainerReturns:
+	walk_down
+	walk_right
+	face_left
 	step_end
 
 Route32_CooltrainerMScript::
 	lockall
 	faceplayer
-Route32_CooltrainerMContinue::
 	goto_if_set FLAG_JOHTO_A2_GOT_MIRACLE_SEED, Route32_CooltrainerM_GotSeed
 	goto_if_unset FLAG_BADGE_JOHTO_1_GET, Route32_CooltrainerM_NoBadge
 	goto_if_set FLAG_JOHTO_A2_READS_A1_GOT_TOGEPI_EGG, Route32_CooltrainerM_GiveSeed
@@ -79,7 +103,7 @@ Route32_NoRoom::
 
 @ Crystal's offer scene (7,71): once, after the Egg, the SLOWPOKETAIL salesman asks the player to buy one.
 Route32_WannaBuyASlowpokeTailScript::
-	setvar VAR_TEMP_0, 1
+	setvar VAR_TEMP_1, 1
 	goto_if_unset FLAG_JOHTO_A2_READS_A1_GOT_TOGEPI_EGG, Route32_WannaBuyASlowpokeTailScript_Done
 	goto_if_set FLAG_JOHTO_A2_SLOWPOKETAIL_OFFERED, Route32_WannaBuyASlowpokeTailScript_Done
 	lockall
@@ -169,20 +193,20 @@ Route32_Text_Route32CooltrainerMText_AideIsWaiting:
 	.string "See for yourself. He's waiting for you\n"
 	.string "at the POKéMON CENTER.$"
 
+@ Project Ditto: NEW LINE for Sasha's review
 Route32_Text_Route32CooltrainerMText_VioletGym:
-	.string "Have you gone to the POKéMON GYM?\p"
-	.string "You can test your POKéMON and yourself\n"
-	.string "there.\p"
-	.string "It's a rite of passage for all trainers!$"
+	.string "Have you been to the GYM in VIOLET\n"
+	.string "CITY?\p"
+	.string "FALKNER would love to test someone with\n"
+	.string "all those BADGES of yours.$"
 
+@ Project Ditto: NEW LINE for Sasha's review
 Route32_Text_Route32CooltrainerMText_HaveThisSeed:
-	.string "You have some good POKéMON there.\p"
-	.string "It must be from the training you gave\n"
-	.string "them around VIOLET CITY.\p"
-	.string "The training at the GYM must have been\n"
-	.string "especially helpful.\p"
+	.string "Those POKéMON of yours have come a\n"
+	.string "long way, haven't they?\p"
+	.string "FALKNER must have felt it at the GYM.\p"
 	.string "As a souvenir of VIOLET CITY, take this.\p"
-	.string "It increases the power of grasstype\n"
+	.string "It increases the power of GRASS-type\n"
 	.string "moves.$"
 
 Route32_Text_Route32CooltrainerMText_ExperiencesShouldBeUseful:
@@ -397,14 +421,12 @@ Route32_BirdKeeperPeterAfterText:
 	.string "VIOLET CITY.$"
 
 Route32_SignText:
-	.string "ROUTE 32\p"
+	.string "ROUTE 32\n"
 	.string "VIOLET CITY - AZALEA TOWN$"
 
 Route32_RuinsSignText:
-	.string "RUINS OF ALPH\n"
-	.string "EAST ENTRANCE$"
+	.string "RUINS OF ALPH EAST ENTRANCE$"
 
 Route32_UnionCaveSignText:
-	.string "UNION CAVE\n"
-	.string "AHEAD$"
+	.string "UNION CAVE AHEAD$"
 @ END ditto:import_crystal_events

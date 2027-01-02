@@ -66,6 +66,25 @@ Route27_Text_FisherKanto:
 	.string "KANTO.\p"
 	.string "Check a map and see.$"
 
+@ Project Ditto: NEW LINE for Sasha's review
+Route27_TrainerCooltrainerfMegan::
+	trainerbattle_single TRAINER_JOHTO_COOLTRAINERF_MEGAN, Route27_CooltrainerfMeganSeenText, Route27_CooltrainerfMeganBeatenText
+	msgbox Route27_Text_MeganAfter, MSGBOX_AUTOCLOSE
+	end
+
+Route27_Text_MeganAfter:
+	.string "I'm checking out pre- and\n"
+	.string "postevolution POKéMON.\p"
+	.string "Some of them won't change until the sun\n"
+	.string "goes down. I stay up late for those!$"
+
+Route27_CooltrainerfMeganSeenText:
+	.string "It's rare to see anyone come here.\p"
+	.string "Are you training on your own?$"
+
+Route27_CooltrainerfMeganBeatenText:
+	.string "Oh! You're really strong!$"
+
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for Route27, translated by tools/ditto/import_crystal_events.py.
 @ Crystal scene script not ported (story state): Route27Noop1Scene, SCENE_ROUTE27_FIRST_STEP_INTO_KANTO
@@ -86,11 +105,6 @@ Route27_TrainerCooltrainermBrian::
 Route27_TrainerCooltrainerfReena::
 	trainerbattle_single TRAINER_JOHTO_COOLTRAINERF_REENA1, Route27_CooltrainerfReenaSeenText, Route27_CooltrainerfReenaBeatenText
 	msgbox Route27_CooltrainerfReenaAfterBattleText, MSGBOX_AUTOCLOSE
-	end
-
-Route27_TrainerCooltrainerfMegan::
-	trainerbattle_single TRAINER_JOHTO_COOLTRAINERF_MEGAN, Route27_CooltrainerfMeganSeenText, Route27_CooltrainerfMeganBeatenText
-	msgbox Route27_CooltrainerfMeganAfterBattleText, MSGBOX_AUTOCLOSE
 	end
 
 Route27_TrainerPsychicGilbert::
@@ -145,21 +159,6 @@ Route27_CooltrainerfReenaAfterBattleText:
 	.string "You're just a kid, but you're not to be\n"
 	.string "underestimated either.$"
 
-Route27_CooltrainerfMeganSeenText:
-	.string "It's rare to see anyone come here.\p"
-	.string "Are you training on your own?$"
-
-Route27_CooltrainerfMeganBeatenText:
-	.string "Oh! You're really strong!$"
-
-Route27_CooltrainerfMeganAfterBattleText:
-	.string "I'm checking out pre- and\n"
-	.string "post-evolution POKéMON.\p"
-	.string "Evolution really does make POKéMON\n"
-	.string "stronger.\p"
-	.string "But evolved forms also learn moves\n"
-	.string "later on.$"
-
 Route27_PsychicGilbertSeenText:
 	.string "Don't say a thing!\p"
 	.string "Let me guess what you're thinking.\p"
@@ -186,6 +185,6 @@ Route27_BirdKeeperJose2AfterBattleText:
 	.string "to command POKéMON.$"
 
 Route27_TohjoFallsSignText:
-	.string "TOHJO FALLS\p"
+	.string "TOHJO FALLS\n"
 	.string "THE LINK BETWEEN KANTO AND JOHTO$"
 @ END ditto:import_crystal_events

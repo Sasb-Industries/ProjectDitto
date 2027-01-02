@@ -213,25 +213,22 @@ BlackthornCity_BlackthornCooltrainerF2Text:
 	.string "You must be a real hotshot trainer!$"
 
 BlackthornCity_SignText:
-	.string "BLACKTHORN CITY\p"
+	.string "BLACKTHORN CITY\n"
 	.string "A Quiet Mountain Retreat$"
 
 BlackthornCity_BlackthornGymSignText:
-	.string "BLACKTHORN CITY\n"
-	.string "POKéMON GYM\l"
-	.string "LEADER: CLAIR\p"
-	.string "The Blessed User of Dragon POKéMON$"
+	.string "BLACKTHORN CITY POKéMON GYM LEADER:\n"
+	.string "CLAIR The Blessed User of Dragon\l"
+	.string "POKéMON$"
 
 BlackthornCity_MoveDeletersHouseSignText:
-	.string "MOVE DELETER'S\n"
-	.string "HOUSE$"
+	.string "MOVE DELETER'S HOUSE$"
 
 BlackthornCity_DragonDensSignText:
-	.string "DRAGON'S DEN\n"
-	.string "AHEAD$"
+	.string "DRAGON'S DEN AHEAD$"
 
 BlackthornCity_TrainerTipsText:
 	.string "TRAINER TIPS\p"
-	.string "A POKéMON holding a MIRACLEBERRY\p"
-	.string "will cure itself of any status problem.$"
+	.string "A POKéMON holding a MIRACLEBERRY will\n"
+	.string "cure itself of any status problem.$"
 @ END ditto:import_crystal_events

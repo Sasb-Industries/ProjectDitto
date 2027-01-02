@@ -168,10 +168,9 @@ Route44_CooltrainerfCybilAfterBattleText:
 	.string "today--an elite.$"
 
 Route44_Sign1Text:
-	.string "ROUTE 44\n"
-	.string "ICE PATH AHEAD$"
+	.string "ROUTE 44 ICE PATH AHEAD$"
 
 Route44_Sign2Text:
-	.string "ROUTE 44\p"
+	.string "ROUTE 44\n"
 	.string "MAHOGANY TOWN - BLACKTHORN CITY$"
 @ END ditto:import_crystal_events

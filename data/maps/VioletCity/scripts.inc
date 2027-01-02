@@ -1,7 +1,5 @@
-@ Project Ditto: Earl (johto_scripting.md, area 1). Crystal's `follow` (Earl leads the player to the
-@ Academy) is not in this engine: Earl spins, says his line, then walks to his Academy by himself
-@ and appears inside (FLAG_JOHTO_HIDE_EARLS_ACADEMY_EARL cleared). Crystal's last line, spoken at the
-@ door, is dropped with it.
+@ Project Ditto: Earl (johto_scripting.md, area 1). He walks the player to his Academy as in Crystal
+@ (its `follow` is done by moving both at once, the player one step behind), spinning on the way.
 VioletCity_EarlScript::
 	lock
 	faceplayer
@@ -14,10 +12,79 @@ VioletCity_EarlScript::
 	release
 	end
 
+@ Earl starts at (13, 16). VAR_FACING is the side he was talked to from.
 VioletCity_EventScript_EarlFollow::
 	msgbox VioletCity_FollowEarl, MSGBOX_DEFAULT
 	closemessage
-	applymovement LOCALID_VIOLET_CITY_EARL, VioletCity_Movement_EarlToAcademy
+	playbgm MUS_GSC_SHOW_ME_AROUND, FALSE
+	@ a player below him is in his way: he steps round, and the player takes his old place
+	goto_if_eq VAR_FACING, DIR_NORTH, VioletCity_EventScript_EarlRound
+	call_if_eq VAR_FACING, DIR_SOUTH, VioletCity_EventScript_EarlStartFromAbove
+	call_if_eq VAR_FACING, DIR_EAST, VioletCity_EventScript_EarlStartFromWest
+	call_if_eq VAR_FACING, DIR_WEST, VioletCity_EventScript_EarlStartFromEast
+	call VioletCity_EventScript_EarlStops
+	applymovement LOCALID_VIOLET_CITY_EARL, VioletCity_Movement_Earl2
+	applymovement LOCALID_PLAYER, VioletCity_Movement_Player2
+	waitmovement 0
+	goto VioletCity_EventScript_EarlLastLeg
+	end
+
+VioletCity_EventScript_EarlRound::
+	applymovement LOCALID_VIOLET_CITY_EARL, VioletCity_Movement_Earl1Round
+	applymovement LOCALID_PLAYER, VioletCity_Movement_PlayerBelow1
+	waitmovement 0
+	call VioletCity_EventScript_EarlStops
+	applymovement LOCALID_VIOLET_CITY_EARL, VioletCity_Movement_Earl2Round
+	applymovement LOCALID_PLAYER, VioletCity_Movement_Player2Round
+	waitmovement 0
+	goto VioletCity_EventScript_EarlLastLeg
+	end
+
+VioletCity_EventScript_EarlStartFromAbove::
+	applymovement LOCALID_VIOLET_CITY_EARL, VioletCity_Movement_Earl1
+	applymovement LOCALID_PLAYER, VioletCity_Movement_PlayerAbove1
+	waitmovement 0
+	return
+
+VioletCity_EventScript_EarlStartFromWest::
+	applymovement LOCALID_VIOLET_CITY_EARL, VioletCity_Movement_Earl1
+	applymovement LOCALID_PLAYER, VioletCity_Movement_PlayerWest1
+	waitmovement 0
+	return
+
+VioletCity_EventScript_EarlStartFromEast::
+	applymovement LOCALID_VIOLET_CITY_EARL, VioletCity_Movement_Earl1
+	applymovement LOCALID_PLAYER, VioletCity_Movement_PlayerEast1
+	waitmovement 0
+	return
+
+VioletCity_EventScript_EarlStops::
+	applymovement LOCALID_VIOLET_CITY_EARL, VioletCity_Movement_EarlSpin
+	waitmovement 0
+	return
+
+VioletCity_EventScript_EarlLastLeg::
+	call VioletCity_EventScript_EarlStops
+	applymovement LOCALID_VIOLET_CITY_EARL, VioletCity_Movement_Earl3
+	applymovement LOCALID_PLAYER, VioletCity_Movement_Player3
+	waitmovement 0
+	call VioletCity_EventScript_EarlStops
+	applymovement LOCALID_VIOLET_CITY_EARL, VioletCity_Movement_Earl4
+	applymovement LOCALID_PLAYER, VioletCity_Movement_Player4
+	waitmovement 0
+	call VioletCity_EventScript_EarlStops
+	applymovement LOCALID_VIOLET_CITY_EARL, VioletCity_Movement_Earl5
+	applymovement LOCALID_PLAYER, VioletCity_Movement_Player5
+	waitmovement 0
+	applymovement LOCALID_VIOLET_CITY_EARL, VioletCity_Movement_EarlSpin
+	waitmovement 0
+	fadedefaultbgm
+@ Project Ditto: NEW LINE for Sasha's review (Crystal: "Good it is you study here!")
+	msgbox VioletCity_Text_HereTeacher, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_VIOLET_CITY_EARL, VioletCity_Movement_EarlSpin
+	waitmovement 0
+	applymovement LOCALID_VIOLET_CITY_EARL, VioletCity_Movement_Earl5
 	waitmovement 0
 	playse SE_EXIT
 	removeobject LOCALID_VIOLET_CITY_EARL
@@ -28,35 +95,141 @@ VioletCity_EventScript_EarlFollow::
 
 VioletCity_Movement_EarlSpin:
 	face_down
+	delay_4
 	face_left
+	delay_4
 	face_up
+	delay_4
 	face_right
+	delay_4
 	face_down
+	delay_4
 	step_end
 
-VioletCity_Movement_EarlToAcademy:
-	walk_fast_down
-	walk_fast_down
-	walk_fast_right
-	walk_fast_right
-	walk_fast_right
-	walk_fast_right
-	walk_fast_right
-	walk_fast_right
-	walk_fast_right
-	walk_fast_right
-	walk_fast_right
-	walk_fast_down
-	walk_fast_right
-	walk_fast_right
-	walk_fast_right
-	walk_fast_right
-	walk_fast_right
-	walk_fast_right
-	walk_fast_right
-	walk_fast_right
-	walk_fast_up
+VioletCity_Movement_Earl1:
+	walk_down
+	walk_down
+	step_end
+
+VioletCity_Movement_Earl1Round:
+	walk_right
+	walk_down
+	walk_down
+	step_end
+
+VioletCity_Movement_Earl2:
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	step_end
+
+VioletCity_Movement_Earl2Round:
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	step_end
+
+VioletCity_Movement_Earl3:
+	walk_down
+	step_end
+
+VioletCity_Movement_Earl4:
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	step_end
+
+VioletCity_Movement_Earl5:
 	walk_up
+	step_end
+
+VioletCity_Movement_PlayerAbove1:
+	delay_1
+	walk_down
+	walk_down
+	step_end
+
+VioletCity_Movement_PlayerWest1:
+	delay_1
+	walk_right
+	walk_down
+	step_end
+
+VioletCity_Movement_PlayerEast1:
+	delay_1
+	walk_left
+	walk_down
+	step_end
+
+VioletCity_Movement_PlayerBelow1:
+	delay_1
+	walk_up
+	walk_right
+	walk_down
+	step_end
+
+VioletCity_Movement_Player2:
+	delay_1
+	walk_down
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	step_end
+
+VioletCity_Movement_Player2Round:
+	delay_1
+	walk_down
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	step_end
+
+VioletCity_Movement_Player3:
+	delay_1
+	walk_right
+	step_end
+
+VioletCity_Movement_Player4:
+	delay_1
+	walk_down
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	step_end
+
+VioletCity_Movement_Player5:
+	delay_1
+	walk_right
+	face_up
 	step_end
 
 VioletCity_EarlAsks:
@@ -66,9 +239,36 @@ VioletCity_EarlAsks:
 VioletCity_VeryNice:
 	.string "Ooh, la la! Very indeed nice!$"
 
+@ Project Ditto: NEW LINE for Sasha's review (Crystal takes the player for a pupil)
 VioletCity_FollowEarl:
-	.string "Is that so? Then study shall you!\n"
-	.string "Follow me!$"
+	.string "Is that so? Then visit you must!\p"
+	.string "My students, a real trainer they should\n"
+	.string "meet! Follow me!$"
+
+VioletCity_Text_HereTeacher:
+	.string "Here, teacher I am. Good it is you\n"
+	.string "visit!\p"
+	.string "My students, much to ask they have!$"
+
+@ Project Ditto: NEW LINE for Sasha's review
+VioletCity_LassScript::
+	msgbox VioletCity_Text_Ghosts, MSGBOX_NPC
+	end
+
+VioletCity_Text_Ghosts:
+	.string "At night, GHOST POKéMON come out in\n"
+	.string "SPROUT TOWER.\p"
+	.string "I've never dared to go and look!$"
+
+@ Project Ditto: NEW LINE for Sasha's review
+VioletCity_SuperNerdScript::
+	msgbox VioletCity_Text_Badges, MSGBOX_NPC
+	end
+
+VioletCity_Text_Badges:
+	.string "Hey, you're a POKéMON trainer? With\n"
+	.string "all those BADGES?\p"
+	.string "Our GYM LEADER is going to love you!$"
 
 @ BEGIN ditto:import_crystal_events (generated, do not edit by hand)
 @ Crystal's events for VioletCity, translated by tools/ditto/import_crystal_events.py.
@@ -76,14 +276,6 @@ VioletCity_FollowEarl:
 
 VioletCity_MapScripts::
 	.byte 0
-
-VioletCity_LassScript::
-	msgbox VioletCity_LassText, MSGBOX_NPC
-	end
-
-VioletCity_SuperNerdScript::
-	msgbox VioletCity_SuperNerdText, MSGBOX_NPC
-	end
 
 VioletCity_GrampsScript::
 	msgbox VioletCity_GrampsText, MSGBOX_NPC
@@ -142,17 +334,6 @@ VioletCity_PokecenterSign::
 VioletCity_MartSign::
 	goto DittoJohto_EventScript_MartSign
 
-VioletCity_LassText:
-	.string "Ghosts are rumored to appear in SPROUT\n"
-	.string "TOWER.\p"
-	.string "They said normal-type POKéMON moves\n"
-	.string "had no effect on ghosts.$"
-
-VioletCity_SuperNerdText:
-	.string "Hey, you're a POKéMON trainer?\p"
-	.string "If you beat the GYM LEADER here, you'll\n"
-	.string "be ready for prime time!$"
-
 VioletCity_GrampsText:
 	.string "FALKNER, from the VIOLET POKéMON GYM,\n"
 	.string "is a fine trainer!\p"
@@ -165,20 +346,18 @@ VioletCity_YoungsterText:
 	.string "Cool!$"
 
 VioletCity_SignText:
-	.string "VIOLET CITY\p"
+	.string "VIOLET CITY\n"
 	.string "The City of Nostalgic Scents$"
 
 VioletCity_VioletGymSignText:
-	.string "VIOLET CITY\n"
-	.string "POKéMON GYM\l"
-	.string "LEADER: FALKNER\p"
-	.string "The Elegant Master of Flying POKéMON$"
+	.string "VIOLET CITY POKéMON GYM LEADER:\n"
+	.string "FALKNER The Elegant Master of Flying\l"
+	.string "POKéMON$"
 
 VioletCity_SproutTowerSignText:
-	.string "SPROUT TOWER\p"
+	.string "SPROUT TOWER\n"
 	.string "Experience the Way of POKéMON$"
 
 VioletCity_EarlsPokemonAcademySignText:
-	.string "EARL'S POKéMON\n"
-	.string "ACADEMY$"
+	.string "EARL'S POKéMON ACADEMY$"
 @ END ditto:import_crystal_events

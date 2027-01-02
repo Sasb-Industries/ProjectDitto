@@ -364,25 +364,21 @@ GoldenrodCity_Rocket6Text:
 	.string "ROCKET!$"
 
 GoldenrodCity_StationSignText:
-	.string "GOLDENROD CITY\n"
-	.string "STATION$"
+	.string "GOLDENROD CITY STATION$"
 
 GoldenrodCity_RadioTowerSignText:
-	.string "GOLDENROD CITY\n"
-	.string "RADIO TOWER$"
+	.string "GOLDENROD CITY RADIO TOWER$"
 
 GoldenrodCity_GoldenrodDeptStoreSignText:
 	.string "Full Selection of POKéMON Goods!\p"
 	.string "GOLDENROD CITY DEPT.STORE$"
 
 GoldenrodCity_GoldenrodGymSignText:
-	.string "GOLDENROD CITY\n"
-	.string "POKéMON GYM\l"
-	.string "LEADER: WHITNEY\p"
-	.string "The Incredibly Pretty Girl!$"
+	.string "GOLDENROD CITY POKéMON GYM LEADER:\n"
+	.string "WHITNEY The Incredibly Pretty Girl!$"
 
 GoldenrodCity_SignText:
-	.string "GOLDENROD CITY\p"
+	.string "GOLDENROD CITY\n"
 	.string "The Festive City of Opulent Charm$"
 
 GoldenrodCity_BikeShopSignText:
@@ -393,16 +389,14 @@ GoldenrodCity_GameCornerSignText:
 	.string "GOLDENROD CITY GAME CORNER$"
 
 GoldenrodCity_NameRaterSignText:
-	.string "NAME RATER\p"
+	.string "NAME RATER\n"
 	.string "Get Your POKéMON Nicknames Rated$"
 
 GoldenrodCity_UndergroundSignNorthText:
-	.string "UNDERGROUND\n"
-	.string "ENTRANCE$"
+	.string "UNDERGROUND ENTRANCE$"
 
 GoldenrodCity_UndergroundSignSouthText:
-	.string "UNDERGROUND\n"
-	.string "ENTRANCE$"
+	.string "UNDERGROUND ENTRANCE$"
 
 GoldenrodCity_FlowerShopSignText:
 	.string "Blooming Beautiful FLOWER SHOP$"

@@ -35,8 +35,21 @@ GoldenrodGameCorner_NoCoinCase::
 	releaseall
 	end
 
+@ Celadon's clerk, with her welcome to the "ROCKET GAME CORNER" left out.
 GoldenrodGameCorner_CoinVendorScript::
-	goto CeladonCity_GameCorner_EventScript_CoinsClerk
+	lock
+	faceplayer
+	showmoneybox 0, 0
+	showcoinsbox 0, 5
+	message GoldenrodGameCorner_Text_WelcomeCoins
+	waitmessage
+	multichoice 13, 0, MULTI_KANTO_GAME_CORNER_COINS, FALSE
+	copyvar VAR_0x8009, VAR_RESULT
+	switch VAR_RESULT
+	case 0, CeladonCity_GameCorner_EventScript_BuyCoins
+	case 1, CeladonCity_GameCorner_EventScript_BuyCoins
+	case 2, CeladonCity_GameCorner_EventScript_ClerkDeclineBuy
+	case 127, CeladonCity_GameCorner_EventScript_ClerkDeclineBuy
 	end
 
 GoldenrodGameCorner_TMVendorScript::
@@ -121,6 +134,7 @@ GoldenrodGameCorner_PrizeMonVendorScript::
 @ Offers the Pokémon in VAR_0x8004 for VAR_0x8006 coins (Lv 60: gift levels are multiples of 5).
 GoldenrodGameCorner_Prize_OfferMon::
 	bufferspeciesname STR_VAR_1, VAR_0x8004
+	buffernumberstring STR_VAR_2, VAR_0x8006
 	msgbox GoldenrodGameCorner_Text_PrizeOfferMon, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, GoldenrodGameCorner_Prize_OfferDeclined
 	checkcoins VAR_RESULT
@@ -135,6 +149,12 @@ GoldenrodGameCorner_Prize_OfferMon::
 	setvar VAR_RESULT, TRUE
 	return
 
+@ Project Ditto: NEW LINE for Sasha's review
+GoldenrodGameCorner_Text_WelcomeCoins:
+	.string "Welcome to GOLDENROD GAME CORNER!\p"
+	.string "Do you need some game COINS?\n"
+	.string "Would you like to buy some?$"
+
 GoldenrodGameCorner_Text_NoCoinCase:
 	.string "You don't have a COIN CASE.$"
 
@@ -143,9 +163,10 @@ GoldenrodGameCorner_Text_PrizeOfferTM:
 	.string "{STR_VAR_1}\n"
 	.string "for 5500 coins?$"
 
+@ Project Ditto: NEW LINE for Sasha's review
 GoldenrodGameCorner_Text_PrizeOfferMon:
-	.string "{STR_VAR_1}.\n"
-	.string "Take it for the coins?$"
+	.string "{STR_VAR_1}\n"
+	.string "for {STR_VAR_2} coins?$"
 
 GoldenrodGameCorner_Text_PrizeIntro:
 	.string "Welcome!\p"
@@ -266,16 +287,19 @@ GoldenrodGameCorner_Text_PokefanM1:
 	.string "It's more of a challenge than the ones\n"
 	.string "in CELADON.$"
 
+@ Project Ditto: NEW LINE for Sasha's review
 GoldenrodGameCorner_Text_CooltrainerM:
-	.string "Life is a gamble. I'm going to flip\n"
-	.string "cards till I drop!$"
+	.string "Life is a gamble. Once they fix CARD\n"
+	.string "FLIP, I'm going to flip till I drop!$"
 
+@ Project Ditto: NEW LINE for Sasha's review
 GoldenrodGameCorner_Text_PokefanF:
 	.string "Card flip…\p"
 	.string "Different from the other machines.\p"
 	.string "I prefer it over the slots because it's\n"
 	.string "easier to figure the odds.\p"
-	.string "But the payout is much lower.$"
+	.string "But the payout is much lower. And it's\n"
+	.string "broken again.$"
 
 GoldenrodGameCorner_Text_Gentleman:
 	.string "I taught BLIZZARD to my POKéMON.\p"

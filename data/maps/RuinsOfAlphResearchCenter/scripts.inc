@@ -107,21 +107,24 @@ RuinsOfAlphResearchCenter_Printer::
 	msgbox RuinsOfAlphResearchCenter_Text_RuinsOfAlphResearchCenterPrinterText_DoesntWork, MSGBOX_SIGN
 	end
 
+@ Project Ditto: NEW LINE for Sasha's review
 RuinsOfAlphResearchCenter_Text_RuinsOfAlphResearchCenterModifiedDexText:
 	.string "Done!\p"
-	.string "I modified your POKéDEX.\p"
-	.string "I added an optional POKéDEX to store\n"
-	.string "UNOWN data.\p"
-	.string "It records them in the sequence that\n"
-	.string "they were caught.$"
+	.string "I marked your POKéDEX, so what it learns\n"
+	.string "about UNOWN helps our research.\p"
+	.string "The drawings on the walls were only\n"
+	.string "the beginning!$"
 
+@ Project Ditto: NEW LINE for Sasha's review
 RuinsOfAlphResearchCenter_Text_RuinsOfAlphResearchCenterDexUpgradedText:
-	.string "{PLAYER}'s POKéDEX was upgraded.$"
+	.string "{PLAYER} joined the UNOWN research.$"
 
+@ Project Ditto: NEW LINE for Sasha's review
 RuinsOfAlphResearchCenter_Text_RuinsOfAlphResearchCenterScientist3Text:
-	.string "The UNOWN you catch will all be\n"
-	.string "recorded.\p"
-	.string "Check to see how many kinds exist.$"
+	.string "UNOWN come in many shapes, and we don't\n"
+	.string "think we've seen them all.\p"
+	.string "See how many different ones you can\n"
+	.string "find down there.$"
 
 RuinsOfAlphResearchCenter_Text_RuinsOfAlphResearchCenterScientist1Text:
 	.string "The RUINS are about 1500 years old.\p"
@@ -144,7 +147,7 @@ RuinsOfAlphResearchCenter_Text_RuinsOfAlphResearchCenterScientist2Text:
 	.string "the mystery of the RUINS.$"
 
 RuinsOfAlphResearchCenter_Text_RuinsOfAlphResearchCenterScientist2Text_UnownAppeared:
-	.string "The strange POKé MON you saw in the\n"
+	.string "The strange POKéMON you saw in the\n"
 	.string "RUINS?\p"
 	.string "They appear to be very much like the\n"
 	.string "drawings on the walls there.\p"

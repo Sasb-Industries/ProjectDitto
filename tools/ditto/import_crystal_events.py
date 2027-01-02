@@ -397,55 +397,33 @@ class Charmap:
         return sum(self.widths.get(ch, 6) for ch in line)
 
 
-# Every whole word Crystal writes, lower case: how a word split by a hyphen at a line's end is told apart
-# from a compound ("be-" "lieve" is "believe"; "ghost-" "type" stays "ghost-type"). Filled by load_words().
-WORDS = set()
-# Words Crystal only writes split, which would otherwise be kept as compounds, and endings that are
-# never words of their own.
-ONE_WORDS = {"dynamicpunch", "everyday", "nighttime", "outbreak", "protein", "unnerve", "upstanding"}
-ENDINGS = {"ed", "est", "ful", "ing", "less", "ment", "ness"}
-TEXT_LINE = re.compile(r'^\s*(?:text|line|cont|para|next|page)\s+"(.*)"')
+# Crystal breaks a long word over two lines with a hyphen ("be-" "lieve", "#-" "MON", "SLOWPOKE-" "TAIL").
+# The two halves are joined without it, except for these words, whose hyphen is part of them.
+KEEP_HYPHEN = {
+    "grass-type", "fire-type", "ghost-type", "normal-type", "rock-type", "dark-type", "dragon-type", "pitch-black",
+    "rainbow-colored", "silver-colored", "serious-looking", "mean-looking", "well-trained", "scary-strong",
+    "six-pack", "nine-tier", "straight-arm", "far-off", "post-evolution", "first-rate", "higher-level", "hot-shot",
+    "great-great", "DAY-CARE",
+}
 
 
-def load_words(crystal):
-    crystal = Path(crystal)
-    for path in sorted(list((crystal / "maps").glob("*.asm")) + list((crystal / "data").rglob("*.asm"))):
-        split = False          # the last line ended in a hyphen: this line's first word is only its tail
-        for line in path.read_text(encoding="utf-8").splitlines():
-            m = TEXT_LINE.match(line)
-            if not m:
-                continue
-            s = m.group(1).replace("#", "POKé")
-            words = re.findall(r"[A-Za-zé'-]+", s)
-            if split:
-                words = words[1:]
-            split = bool(re.search(r"[A-Za-zé]-@?$", s))
-            if split:
-                words = words[:-1]
-            WORDS.update(w.lower() for w in words)
-
-
-def join_hyphen(head, tail):
-    """The word that a line ending in `head` ("be-") and a line starting with `tail` ("lieve,") spell."""
-    stem = head[:-1]
-    if stem.endswith("POKé"):
-        return stem + tail
-    a, b = re.search(r"[A-Za-zé']+$", stem), re.match(r"[A-Za-zé']+", tail)
-    if not a or not b:
+def join_split(head, tail):
+    """The word Crystal split into `head`- and `tail`, or None if the two stay as they are."""
+    if head.endswith("POKé"):
         return head + tail
-    a, b = a.group(), b.group()
-    if (a + b).lower() in WORDS | ONE_WORDS or b.lower() in ENDINGS:
-        return stem + tail
-    if f"{a}-{b}".lower() in WORDS or (a.lower() in WORDS and b.lower() in WORDS):
-        return head + tail
-    return stem + tail if a[-1].islower() and b[0].islower() else head + tail
+    a = re.search(r"[A-Za-zé]*$", head)[0]
+    b = re.match(r"[A-Za-zé]*", tail)[0]
+    if (head[-1:].islower() and tail[:1].islower()) or (head[-1:].isupper() and tail[:1].isupper() and len(b) > 1):
+        return f"{head}-{tail}" if f"{a}-{b}" in KEEP_HYPHEN else head + tail
+    if not tail[:1].islower():
+        return f"{head}-{tail}"
+    return None
 
 
 class Text:
     """A Crystal text label converted to paragraphs of plain words."""
 
-    def __init__(self, lab, charmap, problems, sign=False):
-        self.sign = sign
+    def __init__(self, lab, charmap, problems):
         self.buffered = False
         self.paragraphs = []   # each: list of source lines
         cur = []
@@ -475,8 +453,9 @@ class Text:
 
     def convert(self, s):
         s = s.replace("<……>", "……").replace("<PLAYER>", "{PLAYER}").replace("<PLAY_G>", "{PLAYER}")
-        s = s.replace("<RIVAL>", RIVAL_NAME).replace("#", "POKé")
-        s = s.replace("‥", "..").replace("@", "")
+        split = s.replace("@", "").endswith("#-")      # "#-" "MON": keep the hyphen for join_split
+        s = s.replace("<RIVAL>", RIVAL_NAME).replace("#-", "#").replace("#", "POKé")
+        s = s.replace("‥", "..").replace("@", "") + ("-" if split else "")
         left = re.findall(r"<[^>]*>", s)
         for t in left:
             self.problems[f"text code {t} (stripped)"] += 1
@@ -487,81 +466,68 @@ class Text:
                 self.problems[f"character {ch!r}"] += 1
         return s
 
-    def words(self, lines, words=None):
-        """The words of some source lines, added to `words`, with words split by a hyphen joined."""
-        words = [] if words is None else words
-        for ln in lines:
-            ws = self.convert(ln).split()
-            if words and ws and words[-1].endswith("-") and len(words[-1]) > 1:
-                words[-1] = join_hyphen(words[-1], ws[0])
-                ws = ws[1:]
-            words += ws
-        return words
-
-    def heading(self):
-        """A sign: the text opens with a title in capitals ("ROUTE 38")."""
-        if not self.paragraphs:
-            return False
-        first = self.convert(self.paragraphs[0][0]).replace("POKé", "POKE").replace("{PLAYER}", "")
-        return bool(re.search(r"[A-Z]{2}", first)) and not re.search(r"[a-z]|[.!?…,]$", first)
-
-    def merged(self, sign=False):
+    def merged(self):
         """Paragraphs as lists of converted words. Crystal's \"para\" is a page break of its two-line
-        box, often in mid-sentence; a break after a line that does not end a sentence is joined.
-        On a sign only a break in mid-sentence (lower case on both sides) is joined."""
+        box, often in mid-sentence; a break after a line that does not end a sentence is joined."""
         paras = []
         for lines in self.paragraphs:
-            words = self.words(lines)
+            words = []
+            for i, ln in enumerate(lines):
+                ws = self.convert(ln).split()
+                if words and words[-1].endswith("-") and ws and len(words[-1]) > 1:
+                    joined = join_split(words[-1][:-1], ws[0])     # a word hyphenated at the line end
+                    if joined:
+                        words[-1] = joined
+                        ws = ws[1:]
+                words += ws
             if not words:
                 continue
-            if sign:
-                join = bool(paras) and bool(re.search(r"([a-z,]|[a-z]-)$", paras[-1][-1])) and words[0][:1].islower()
-            else:
-                join = bool(paras) and not re.search(r"[.!?…:)\"'\u201d$]$", paras[-1][-1])
-            if join:
-                self.words(lines, paras[-1])
+            if paras and not re.search(r"[.!?…:)\"'\u201d]$", paras[-1][-1]) and not paras[-1][-1].endswith("$") \
+                    and not (self.is_title(paras[-1]) and not words[0][:1].islower()):
+                joined = None
+                if paras[-1][-1].endswith("-") and len(paras[-1][-1]) > 1:
+                    joined = join_split(paras[-1][-1][:-1], words[0])      # split over a page break
+                if joined:
+                    paras[-1][-1] = joined
+                    words = words[1:]
+                paras[-1] += words
             else:
                 paras.append(words)
         return paras
 
-    def wrap(self, words):
-        rows, cur = [], ""
-        for w in words:
-            trial = (cur + " " + w) if cur else w
-            if cur and self.charmap.width(trial) > TEXT_WIDTH:
-                rows.append(cur)
-                cur = w
-            else:
-                cur = trial
-        if cur:
-            rows.append(cur)
-        return rows
+    @staticmethod
+    def is_title(words):
+        """A sign's or notice's heading ("ROUTE 32"): capitals only, not a sentence running over the page."""
+        text = " ".join(words)
+        return len(text) <= 30 and bool(re.search(r"[A-Z]", text)) and not re.search(r"[a-z,{]", text.replace("é", ""))
 
     def flowed(self, first_only=False):
-        """The .string lines: paragraphs re-flowed to TEXT_WIDTH, \\n \\l between lines, \\p between paragraphs.
-        A sign (a text opening with a title in capitals) keeps the line breaks of its first paragraph."""
+        """The .string lines: paragraphs re-flowed to TEXT_WIDTH, \\n \\l between lines, \\p between paragraphs."""
         out = []
-        sign = self.sign and self.heading()
-        merged = self.merged(sign)
-        paras = [self.wrap(words) for words in merged]
-        if sign and merged and merged[0] == self.words(self.paragraphs[0]):
-            rows = []
-            for ln in self.paragraphs[0]:
-                ws = self.convert(ln).split()
-                if rows and ws and rows[-1][-1].endswith("-") and len(rows[-1][-1]) > 1:
-                    rows[-1][-1] = join_hyphen(rows[-1][-1], ws[0])
-                    ws = ws[1:]
-                if ws:
-                    rows.append(ws)
-            paras[0] = [r for ws in rows for r in self.wrap(ws)]
+        paras = self.merged()
         if first_only:
             paras = paras[:1]
-        for pi, rows in enumerate(paras):
+        for pi, words in enumerate(paras):
+            rows, cur = [], ""
+            for w in words:
+                trial = (cur + " " + w) if cur else w
+                if cur and self.charmap.width(trial) > TEXT_WIDTH:
+                    rows.append(cur)
+                    cur = w
+                else:
+                    cur = trial
+            if cur:
+                rows.append(cur)
             for ri, row in enumerate(rows):
                 last_row = ri == len(rows) - 1
                 last_para = pi == len(paras) - 1
+                # a one-line heading shares its box with a one-line second paragraph
+                heading = pi == 0 and len(paras) > 1 and len(rows) == 1 and self.is_title(words) \
+                    and self.charmap.width(" ".join(paras[1])) <= TEXT_WIDTH
                 if last_row and last_para:
                     sep = "$"
+                elif last_row and heading:
+                    sep = "\\n"
                 elif last_row:
                     sep = "\\p"
                 else:
@@ -760,12 +726,12 @@ class Importer:
         if label not in self.emitted:
             self.emitted[label] = (owner, kind, lines)
 
-    def text_label(self, cf, mapname, crystal_label, first_only=False, sign=False):
+    def text_label(self, cf, mapname, crystal_label, first_only=False):
         """Emit a Crystal text as a string label; returns its label, or None if it is not translatable."""
         lab = cf.labels.get(crystal_label)
         if lab is None or not cf.is_text(crystal_label):
             return None
-        t = Text(lab, self.charmap, self.problems, sign)
+        t = Text(lab, self.charmap, self.problems)
         if t.buffered and not first_only:
             return None
         ours = self.our(mapname, crystal_label)
@@ -844,7 +810,7 @@ class Importer:
             return None
         if name not in self.std_used:
             ours = f"DittoJohto_EventScript_{name[:-len('Script')]}"
-            t = Text(self.std_text.labels[text], self.charmap, self.problems, name.endswith("SignScript"))
+            t = Text(self.std_text.labels[text], self.charmap, self.problems)
             tl = f"DittoJohto_Text_{text}"
             self.std_used[name] = (ours, tl, t.flowed())
         return self.std_used[name][0]
@@ -863,7 +829,7 @@ class Importer:
         ours = self.our(mapname, crystal_label)
         # text only
         if cmds[0][0] in ("jumptextfaceplayer", "jumptext") and len(cmds) == 1:
-            t = self.text_label(cf, mapname, cmds[0][1][0], sign=kind == "bg")
+            t = self.text_label(cf, mapname, cmds[0][1][0])
             if t is None:
                 return None, "text with buffered strings"
             if kind == "bg":
@@ -885,7 +851,7 @@ class Importer:
             while i < len(cmds):
                 c, a = cmds[i]
                 if c == "writetext":
-                    t = self.text_label(cf, mapname, a[0], sign=kind == "bg")
+                    t = self.text_label(cf, mapname, a[0])
                     if t is None:
                         return None, "text with buffered strings"
                     cry = None
@@ -1543,7 +1509,6 @@ def main():
     ap.add_argument("--check", action="store_true", help="after importing, check the Johto maps")
     ap.add_argument("--stats", action="store_true", help="list every stub")
     args = ap.parse_args()
-    load_words(args.crystal.resolve())
     imp = Importer(args.crystal.resolve())
     imp.run()
     imp.report(args.stats)

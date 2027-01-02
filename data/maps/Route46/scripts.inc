@@ -100,6 +100,5 @@ Route46_PicnickerErinAfterBattleText:
 	.string "It's filled with pretty flowers!$"
 
 Route46_SignText:
-	.string "ROUTE 46\n"
-	.string "MOUNTAIN RD. AHEAD$"
+	.string "ROUTE 46 MOUNTAIN RD. AHEAD$"
 @ END ditto:import_crystal_events

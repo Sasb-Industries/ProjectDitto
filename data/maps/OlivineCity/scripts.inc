@@ -194,25 +194,20 @@ OlivineCity_Sailor2Text:
 	.string "Sing with me! Yo-ho! Blow the man down!…$"
 
 OlivineCity_SignText:
-	.string "OLIVINE CITY\p"
+	.string "OLIVINE CITY\n"
 	.string "The Port Closest to Foreign Lands$"
 
 OlivineCity_PortSignText:
-	.string "OLIVINE PORT\n"
-	.string "FAST SHIP PIER$"
+	.string "OLIVINE PORT FAST SHIP PIER$"
 
 OlivineCity_OlivineGymSignText:
-	.string "OLIVINE CITY\n"
-	.string "POKéMON GYM\l"
-	.string "LEADER: JASMINE\p"
-	.string "The Steel-Clad Defense Girl$"
+	.string "OLIVINE CITY POKéMON GYM LEADER:\n"
+	.string "JASMINE The Steel-Clad Defense Girl$"
 
 OlivineCity_OlivineLighthouseSignText:
-	.string "OLIVINE LIGHTHOUSE\n"
-	.string "Also known as the\l"
+	.string "OLIVINE LIGHTHOUSE Also known as the\n"
 	.string "GLITTER LIGHTHOUSE$"
 
 OlivineCity_BattleTowerSignText:
-	.string "BATTLE TOWER AHEAD\n"
-	.string "Opening Now!$"
+	.string "BATTLE TOWER AHEAD Opening Now!$"
 @ END ditto:import_crystal_events

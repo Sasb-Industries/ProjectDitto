@@ -102,7 +102,8 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "Route30_ObjectEvent",
-      "flag": "FLAG_JOHTO_HIDE_ROUTE_30_BATTLE"
+      "flag": "FLAG_JOHTO_HIDE_ROUTE_30_BATTLE",
+      "local_id": "LOCALID_ROUTE30_MIKEY_RATTATA"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_ZIGZAGOON_1",
@@ -115,7 +116,8 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "Route30_ObjectEvent",
-      "flag": "FLAG_JOHTO_HIDE_ROUTE_30_BATTLE"
+      "flag": "FLAG_JOHTO_HIDE_ROUTE_30_BATTLE",
+      "local_id": "LOCALID_ROUTE30_JOEY_RATTATA"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_JOHTO_FRUIT_TREE",

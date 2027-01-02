@@ -141,7 +141,7 @@ Route43_PicnickerTiffanyWantsPicnicText:
 	.string "Won't you join us?$"
 
 Route43_CamperSpencerSeenText:
-	.string "I can do so much with my POKéMON--it's\n"
+	.string "I can do so much with my POKéMON-- it's\n"
 	.string "super-fun!$"
 
 Route43_CamperSpencerBeatenText:
@@ -152,11 +152,11 @@ Route43_CamperSpencerAfterBattleText:
 	.string "We were planning to camp there.$"
 
 Route43_Sign1Text:
-	.string "ROUTE 43\p"
+	.string "ROUTE 43\n"
 	.string "LAKE OF RAGE - MAHOGANY TOWN$"
 
 Route43_Sign2Text:
-	.string "ROUTE 43\p"
+	.string "ROUTE 43\n"
 	.string "LAKE OF RAGE - MAHOGANY TOWN$"
 
 Route43_TrainerTipsText:

@@ -327,8 +327,7 @@ RadioTower5F_BenText:
 	.string "BEN: Do you listen to our music?$"
 
 RadioTower5F_DirectorsOfficeSignText:
-	.string "5F DIRECTOR'S\n"
-	.string "OFFICE$"
+	.string "5F DIRECTOR'S OFFICE$"
 
 RadioTower5F_Studio1SignText:
 	.string "5F STUDIO 1$"

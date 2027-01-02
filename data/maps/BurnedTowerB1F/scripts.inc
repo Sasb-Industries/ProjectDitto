@@ -14,7 +14,7 @@ BurnedTowerB1F_MapScripts::
 BurnedTowerB1F_OnTransition:
 	goto_if_set FLAG_JOHTO_STORY_BEASTS_RELEASED, BurnedTowerB1F_AfterRelease
 	clearflag FLAG_JOHTO_HIDE_BURNED_TOWER_B1F_BEASTS_2
-	setmetatile 7, 15, 0x001, FALSE
+	setmetatile 7, 15, METATILE_Johto_CaveBrown_FLOOR, FALSE
 	end
 
 BurnedTowerB1F_AfterRelease::
@@ -101,7 +101,7 @@ BurnedTowerB1F_ChaseStepKept::
 	setflag FLAG_JOHTO_HIDE_BURNED_TOWER_1F_EUSINE
 	clearflag FLAG_JOHTO_HIDE_EUSINE_IN_BURNED_TOWER
 	addobject LOCALID_BURNED_TOWER_B1F_EUSINE
-	setmetatile 7, 15, 0x016, FALSE
+	setmetatile 7, 15, METATILE_Johto_CaveBrown_LADDER, FALSE
 	special DrawWholeMapView
 	releaseall
 	end

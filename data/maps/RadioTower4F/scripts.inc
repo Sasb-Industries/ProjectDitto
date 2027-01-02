@@ -132,7 +132,7 @@ RadioTower4F_Executivem2AfterBattleText:
 
 RadioTower4F_GruntF4SeenText:
 	.string "Don't I think POKéMON are cute?\p"
-	.string "I'll think my POKéMON are cute--after\n"
+	.string "I'll think my POKéMON are cute-- after\n"
 	.string "they beat yours!$"
 
 RadioTower4F_GruntF4BeatenText:

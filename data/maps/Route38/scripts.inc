@@ -134,7 +134,7 @@ Route38_BeautyOliviaAfterBattleText:
 	.string "sell a bottle at a time.$"
 
 Route38_SignText:
-	.string "ROUTE 38\p"
+	.string "ROUTE 38\n"
 	.string "OLIVINE CITY - ECRUTEAK CITY$"
 
 Route38_TrainerTipsText:

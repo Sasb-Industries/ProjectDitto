@@ -165,10 +165,10 @@ Route39_TrainerTipsText:
 	.string "Use HEADBUTT on any tree you see!$"
 
 Route39_MoomooFarmSignText:
-	.string "MOOMOO FARM\p"
+	.string "MOOMOO FARM\n"
 	.string "Enjoy Our Fresh and Tasty Milk$"
 
 Route39_SignText:
-	.string "ROUTE 39\p"
+	.string "ROUTE 39\n"
 	.string "OLIVINE CITY - ECRUTEAK CITY$"
 @ END ditto:import_crystal_events

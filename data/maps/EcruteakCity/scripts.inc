@@ -131,9 +131,8 @@ EcruteakCity_Gramps3Text:
 	.string "I was a trainer way back when. Hohoho!$"
 
 EcruteakCity_SignText:
-	.string "ECRUTEAK CITY\n"
-	.string "A Historical City\p"
-	.string "Where the Past Meets the Present$"
+	.string "ECRUTEAK CITY A Historical City Where\n"
+	.string "the Past Meets the Present$"
 
 EcruteakCity_TinTowerSignText:
 	.string "TIN TOWER\p"
@@ -141,17 +140,14 @@ EcruteakCity_TinTowerSignText:
 	.string "here.$"
 
 EcruteakCity_EcruteakGymSignText:
-	.string "ECRUTEAK CITY\n"
-	.string "POKéMON GYM\l"
-	.string "LEADER: MORTY\p"
-	.string "The Mystic Seer of the Future$"
+	.string "ECRUTEAK CITY POKéMON GYM LEADER:\n"
+	.string "MORTY The Mystic Seer of the Future$"
 
 EcruteakCity_EcruteakDanceTheaterSignText:
-	.string "ECRUTEAK DANCE\n"
-	.string "THEATER$"
+	.string "ECRUTEAK DANCE THEATER$"
 
 EcruteakCity_BurnedTowerSignText:
-	.string "BURNED TOWER\p"
+	.string "BURNED TOWER\n"
 	.string "It was destroyed by a mysterious fire.\p"
 	.string "Please stay away, as it is unsafe.$"
 @ END ditto:import_crystal_events

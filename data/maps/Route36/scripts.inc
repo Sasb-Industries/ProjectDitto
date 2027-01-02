@@ -46,7 +46,7 @@ Route36_SuicuneScript::
 	releaseall
 	end
 
-@ Crystal's fast_jump_step: two tiles a bound, over whatever is there
+@ Crystal's fast_jump_step covers two tiles: walked one tile at a time it went through the rocks.
 Route36_Movement_SuicuneRuns:
 	jump_2_down
 	jump_2_down
@@ -285,7 +285,7 @@ Route36_Text_FloriaText2:
 Route36_Text_RockSmashGuyText1:
 	.string "Wa-hey!\p"
 	.string "I was going to snap that tree with my\n"
-	.string "straightarm punch.\p"
+	.string "straight-arm punch.\p"
 	.string "But I couldn't! I'm a failure!$"
 
 Route36_Text_RockSmashGuyText2:
@@ -406,8 +406,7 @@ Route36_TrainerTips2Text:
 	.string "and other landmarks.$"
 
 Route36_RuinsOfAlphNorthSignText:
-	.string "RUINS OF ALPH\n"
-	.string "NORTH ENTRANCE$"
+	.string "RUINS OF ALPH NORTH ENTRANCE$"
 
 Route36_SignText:
 	.string "ROUTE 36$"
