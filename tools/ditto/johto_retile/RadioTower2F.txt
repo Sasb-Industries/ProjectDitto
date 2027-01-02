@@ -1,0 +1,6 @@
+# The Radio Tower, 2F: Silph Co.'s offices.
+set RadioTower
+primary Building
+include rooms
+include modern_radio
+rules radio

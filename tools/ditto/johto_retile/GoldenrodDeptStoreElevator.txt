@@ -1,0 +1,6 @@
+# Goldenrod Department Store's elevator: Celadon's.
+set DeptStore
+primary Building
+include rooms
+include modern_dept
+rules dept floor=lift

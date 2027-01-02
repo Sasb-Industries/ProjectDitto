@@ -1,0 +1,12 @@
+# The Radio Tower, 3F: Silph Co.'s offices.
+set RadioTower
+primary Building
+include rooms
+include modern_radio
+rules radio
+# The card-key shutter, when the script has opened it (RadioTower3F_EventScript_OpenShutter).
+extra SHUTTER_SLOT 02E = r.slot
+extra SHUTTER_WALL 002 = r.wall
+extra SHUTTER_SLOTFOOT 030 = r.slotfoot
+extra FLOOR_SHADE 001 = SilphCo:33B
+extra FLOOR 001 = SilphCo:334

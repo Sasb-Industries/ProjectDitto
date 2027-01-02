@@ -5,13 +5,13 @@ GoldenrodDeptStoreB1F_MapScripts::
 	.byte 0
 
 GoldenrodDeptStoreB1F_OnLoad::
-	setmetatile 10, 8, 0x001, FALSE
-	setmetatile 11, 8, 0x001, FALSE
-	setmetatile 10, 9, 0x001, FALSE
-	setmetatile 11, 9, 0x001, FALSE
+	setmetatile 10, 8, METATILE_Johto_Basement_FLOOR, FALSE
+	setmetatile 11, 8, METATILE_Johto_Basement_FLOOR, FALSE
+	setmetatile 10, 9, METATILE_Johto_Basement_FLOOR, FALSE
+	setmetatile 11, 9, METATILE_Johto_Basement_FLOOR, FALSE
 	goto_if_unset FLAG_JOHTO_A7_GOT_CARD_KEY, GoldenrodDeptStoreB1F_OnLoadEnd
-	setmetatile 16, 4, 0x001, FALSE
-	setmetatile 17, 4, 0x001, FALSE
+	setmetatile 16, 4, METATILE_Johto_Basement_FLOOR, FALSE
+	setmetatile 17, 4, METATILE_Johto_Basement_FLOOR, FALSE
 GoldenrodDeptStoreB1F_OnLoadEnd::
 	end
 

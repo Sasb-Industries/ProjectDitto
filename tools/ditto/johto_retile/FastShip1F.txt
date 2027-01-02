@@ -1,0 +1,6 @@
+# The Fast Ship, in the pieces of the S.S. Anne.
+set FastShip
+primary General
+include rooms
+include modern_ship
+rules ship deck

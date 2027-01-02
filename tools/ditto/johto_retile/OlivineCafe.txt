@@ -1,0 +1,6 @@
+# Olivine's cafe, as Celadon's restaurant.
+set GameCorner
+primary Building
+include rooms
+include modern_corner
+rules corner cafe
